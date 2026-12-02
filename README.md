@@ -2,9 +2,9 @@
 
 Independent Rust tooling for extracting, comparing and validating Telegram Bot API contracts, with a Lean specification and source-linked verification planned.
 
-**Status: 0.1.1, reuse-first bootstrap / P0 not yet executed.** Target Bot API 10.5 is a project target, not a verified claim about current deployments. No official OpenAPI, upstream snapshots, accepted API facts, live observations or SDK compatibility guarantees are bundled.
+**Status: 0.1.1, reuse-first bootstrap / P0 research recorded; maintainer review pending.** Current public docs report Bot API 10.5, but this is not an accepted contract or a claim about cloud deployments. Official OpenAPI remains unconfirmed. P1 is blocked pending P0-07 review.
 
-[Русский README](README.ru.md) · [Project specification (RU, original)](spec/project-v0.1.ru.md) · [Agent policy](AGENTS.md) · [P0 tasks](docs/p0.md)
+[Русский README](README.ru.md) · [P0 report (RU)](docs/p0-report.ru.md) · [Project specification (RU, original)](spec/project-v0.1.ru.md) · [Agent policy](AGENTS.md) · [P0 tasks](docs/p0.md)
 
 ## Design
 
@@ -44,7 +44,7 @@ cargo run --offline --locked -- status
 ./scripts/check.sh
 ```
 
-The CLI exposes only help, version and bootstrap status. All extraction, conversion, incident persistence and conformance commands in the design are **proposed**, not implemented. The Rust package contains draft Serde evidence types and a Clap CLI. A test-only Rust JSON Schema validator and two independent Python validation engines exercise a synthetic Draft 7 corpus. Direct pins are exact; Cargo.lock is deliberately absent until actual Cargo resolution. The broader inventory is research, not bundled dependencies. Lean contains a small draft vocabulary and elementary model theorems, not a verified Telegram contract or Rust refinement proof.
+The CLI exposes only help, version and bootstrap status. All extraction, conversion, incident persistence and conformance commands in the design are **proposed**, not implemented. The Rust package contains draft Serde evidence types and a Clap CLI. Test-only Rust and Python JSON Schema validators ran synthetic and pinned Draft 7 suites; known disagreements remain open and the strict differential gate is red. A real Cargo.lock was generated during P0 research (SHA and status in the [P0 report](docs/p0-report.ru.md)); it is currently untracked and not part of a reviewed clean-checkout lock. Python package versions are pinned but wheel hashes are not. Lean contains a small draft vocabulary and abstract theorems, not a verified Telegram contract or Rust refinement proof.
 
 ## Layout
 
@@ -60,7 +60,7 @@ The CLI exposes only help, version and bootstrap status. All extraction, convers
 
 MIT for original project code and documentation unless specifically marked otherwise. GPL-dependent integrations will be separately licensed under the compatible GPL terms required by their dependencies and by project policy. See [licensing](docs/licensing.md). Third-party material retains its original terms; no upstream sources are redistributed in this archive.
 
-Explicit dependency provisioning uses the network; no Telegram API operation, credential, external repository write, publication or live test was performed during archive creation.
+P0 used read-only GETs for public documentation and read-only source research. No Bot API request to `api.telegram.org`, credential, upstream write/issue, publication or live conformance test was performed.
 
 ## Independent differential testing
 
@@ -70,4 +70,4 @@ See [dependency inventory](docs/dependencies.md), [testing policy](docs/differen
 PYTHON=.venv/bin/python ./scripts/differential.sh
 ```
 
-The strict candidate gate currently has observed Python validator divergences; this is not a verified release. Resolve/review the lock before claiming reproducibility; no Rust or Lean compiler was available during archive creation. The partial Python run and individual incident evidence are retained. The known mismatches must not be hidden to get green CI.
+The strict candidate gate has observed validator divergences and execution errors; this is not a verified release. `./scripts/check.sh` passed the bootstrap Rust and Lean checks in an isolated offline environment, but source-linked proofs remain blocked and this check is not a P0 release gate. Review the local lock and dependency/license evidence before claiming reproducibility. The known mismatches must not be hidden to get green CI.

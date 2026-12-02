@@ -9,6 +9,14 @@
 ## Unreleased — bootstrap 0.1.1 (supersedes 0.1.0)
 
 - Reuse-first policy, exact direct experiment pins, dependency candidate matrix, independent test-only oracles, and strict differential gate.
-- Clap CLI, Serde evidence vocabulary, Rust JSON Schema example (uncompiled).
+- Clap CLI, Serde evidence vocabulary, and a compiled test-only Rust JSON Schema oracle.
 - Synthetic Draft 7 corpus and actual Python differential run; mismatches retained as individual incidents.
-- Removed obsolete zero-dependency Cargo.lock; real resolution and review pending. No P0 completion, upstream API facts, live observations or verified Lean proofs claimed.
+- The initial archive omitted a fabricated lock. P0 later generated a real Cargo.lock for local research; it remains untracked pending review. No accepted Telegram facts, live observations or source-linked proofs are claimed.
+
+## Unreleased — P0 research (2026-12-02; review pending)
+
+- Captured and hash-pinned current public documentation bytes and linked Markdown page inventory in ignored `target/research/`; redistribution rights remain unresolved.
+- Recorded that the official OpenAPI URL did not return a schema; the available corefork candidate remains unconfirmed.
+- Ran docs-parser, C++ frontend and Draft 7 validator comparisons on pinned inputs; failures, disagreements, partial independence and untested candidate pairs are preserved in `docs/p0-report.ru.md`.
+- Rust bootstrap checks and five abstract Lean theorem/axiom checks passed in an offline environment. Actual-source Aeneas translation remains blocked; no source-linked proof is claimed.
+- P0-07 maintainer review has not occurred; P1 remains blocked.

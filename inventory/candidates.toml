@@ -1,50 +1,85 @@
-# Candidate inventory only; no revision or availability is asserted.
+# P0 evidence pointers. Local raw captures are ignored under target/research/.
+# Content hashes pin captured bytes, not a publisher-signed release or redistribution grant.
 [target]
 bot_api = "10.5"
-status = "unverified-target"
+status = "observed-in-current-docs; not-accepted-contract"
 
 [[source]]
 id = "telegram-docs-html"
 kind = "D"
 url = "https://core.telegram.org/bots/api"
 lineage = "telegram-docs"
-status = "pending"
+version_claim = "Bot API 10.5 (2026-11-22 changelog)"
+retrieved_at_utc = "2026-12-02T18:18:16Z"
+content_sha256 = "71dc0ac3f493a0b136eea1e836784ed755f73bff7ac2ddee04e5ffffa6c399e1"
+redistribution = "unresolved"
+status = "captured-hash-pinned-mutable-url"
 
 [[source]]
 id = "telegram-docs-md"
 kind = "D"
 url = "https://core.telegram.org/bots/api.md"
 lineage = "telegram-docs"
-status = "pending"
+version_claim = "Bot API 10.5 (2026-11-22 changelog)"
+retrieved_at_utc = "2026-12-02T18:18:16Z"
+content_sha256 = "7e05087eb8ad4d613daaf9c2203b2e0a5e1ea1cb25b707bad595188120c06089"
+redistribution = "unresolved"
+status = "captured-hash-pinned-mutable-url"
 
 [[source]]
 id = "telegram-changelog"
 kind = "D"
 url = "https://core.telegram.org/bots/api-changelog"
 lineage = "telegram-docs"
-status = "pending"
+version_claim = "Bot API 10.5 (2026-11-22)"
+retrieved_at_utc = "2026-12-02T18:18:16Z"
+content_sha256 = "f369a5cb6fcac8f6645cb8e6187f922c0503c0c053b63e9de360e4e709fe9332"
+redistribution = "unresolved"
+status = "captured-hash-pinned-mutable-url"
+
+[[source]]
+id = "telegram-changelog-md"
+kind = "D"
+url = "https://core.telegram.org/bots/api-changelog.md"
+lineage = "telegram-docs"
+version_claim = "Bot API 10.5 (2026-11-22)"
+retrieved_at_utc = "2026-12-02T18:19:23Z"
+content_sha256 = "ffe61253682930fa9bbbd2fb5e99df076b8933f9a6e2f7720052db3a1a5c0bec"
+redistribution = "unresolved"
+status = "captured-hash-pinned-mutable-url"
 
 [[source]]
 id = "openapi-corefork-candidate"
 kind = "O"
 url = "https://corefork.telegram.org/bots/api.json"
-status = "unconfirmed"
+openapi_version_claim = "3.2.0"
+bot_api_version_claim = "10.4"
+content_sha256 = "3139e8d5ee5c6d1e69f671b469dd243a2364922912004085f8d13adf8d2d37b4"
+provenance = "self-claimed; not independently confirmed"
+redistribution = "unresolved"
+status = "available-but-unconfirmed"
 
 [[source]]
 id = "openapi-core-candidate"
 kind = "O"
 url = "https://core.telegram.org/bots/api.json"
-status = "unconfirmed"
+status = "no-schema-html-page-not-found"
 
 [[source]]
 id = "telegram-bot-api-server"
 kind = "C"
 url = "https://github.com/tdlib/telegram-bot-api"
-revision_candidate = "5df614c91dab8662cfbb24a501ec89949fdcfebb"
-status = "pending-reverification"
+revision = "5df614c91dab8662cfbb24a501ec89949fdcfebb"
+tdlib_submodule_revision = "f10611ee1f03f91ddae8185483a1ccfd3d664668"
+bot_api_version_claim = "10.5"
+license = "BSL-1.0"
+status = "pinned-and-measured-for-P0-03-05"
 
 [[source]]
 id = "tdlib"
 kind = "C"
 url = "https://github.com/tdlib/td"
-status = "pending-submodule-pin"
+revision = "f10611ee1f03f91ddae8185483a1ccfd3d664668"
+version_claim = "1.8.71"
+license = "BSL-1.0"
+status = "pinned-submodule-for-P0-03-05"
