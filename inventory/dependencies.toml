@@ -1,0 +1,95 @@
+# Candidate pairs; do not infer independence from different package names.
+[policy]
+production = "Rust-first"
+comparison = "pairwise-plus-independent-goldens"
+conflict_resolution = "individual-incident-no-vote"
+
+[[pair]]
+id = "docs-extraction"
+primary_candidate = "tg-bot-api"
+primary_url = "https://github.com/ark0f/tg-bot-api"
+oracle_candidate = "GramIO schema-parser"
+oracle_url = "https://github.com/gramiojs/schema-parser"
+comparison_scope = "same documents, distinct parser after lineage audit"
+status = "pending-p0"
+independence = "requires-audit"
+
+[[pair]]
+id = "markdown-ast"
+primary_candidate = "comrak"
+primary_url = "https://github.com/kivikakk/comrak"
+oracle_candidate = "markdown-rs"
+oracle_url = "https://github.com/wooorm/markdown-rs"
+comparison_scope = "common Markdown dialect and relevant node semantics"
+status = "pending-p0"
+independence = "requires-audit"
+
+[[pair]]
+id = "cpp-ast"
+primary_candidate = "clang-ast / Clang"
+primary_url = "https://github.com/dtolnay/clang-ast"
+oracle_candidate = "cpp_ls"
+oracle_url = "https://github.com/CppCXY/cpp_ls"
+comparison_scope = "overlap of resolved facts; syntax-only tree-sitter supplementary"
+status = "pending-p0"
+independence = "requires-audit"
+
+[[pair]]
+id = "openapi-validation"
+primary_candidate = "oas3 / openapiv3"
+primary_url = "https://crates.io/crates/oas3"
+oracle_candidate = "kin-openapi"
+oracle_url = "https://github.com/getkin/kin-openapi"
+comparison_scope = "only supported same dialect; import and validation separate"
+status = "pending-p0"
+independence = "requires-audit"
+
+[[pair]]
+id = "json-schema-draft7"
+primary_candidate = "jsonschema (Rust) 0.33.0"
+primary_url = "https://docs.rs/crate/jsonschema/0.33.0"
+oracle_candidate = "jsonschema (Python) 4.26.0 + fastjsonschema 2.21.2"
+oracle_url = "https://github.com/python-jsonschema/jsonschema"
+comparison_scope = "two Python lanes executed; Rust blocked; known disagreements"
+status = "partial-executed"
+independence = "requires-audit"
+
+[[pair]]
+id = "schema-inclusion"
+primary_candidate = "json-schema-diff"
+primary_url = "https://github.com/getsentry/json-schema-diff"
+oracle_candidate = "jsonsubschema"
+oracle_url = "https://github.com/IBM/jsonsubschema"
+comparison_scope = "partial overlap only, independent witness validation; oasdiff separate"
+status = "pending-p0"
+independence = "requires-audit"
+
+[[pair]]
+id = "sdk-codegen"
+primary_candidate = "typify"
+primary_url = "https://github.com/oxidecomputer/typify"
+oracle_candidate = "existing SDK generators"
+oracle_url = "https://github.com/teloxide/teloxide"
+comparison_scope = "wire tests only, not same public API"
+status = "pending-p0"
+independence = "requires-audit"
+
+[[pair]]
+id = "hash"
+primary_candidate = "sha2"
+primary_url = "https://crates.io/crates/sha2"
+oracle_candidate = "OpenSSL"
+oracle_url = "https://github.com/openssl/openssl"
+comparison_scope = "same exact byte stream; verify implementation lineage"
+status = "pending-p0"
+independence = "requires-audit"
+
+[[pair]]
+id = "proof-extraction"
+primary_candidate = "Aeneas"
+primary_url = "https://github.com/AeneasVerif/aeneas"
+oracle_candidate = "hax"
+oracle_url = "https://github.com/cryspen/hax"
+comparison_scope = "candidate alternate source-linked verification; shared compiler TCB"
+status = "pending-p0"
+independence = "requires-audit"

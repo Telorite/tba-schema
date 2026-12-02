@@ -1,0 +1,50 @@
+# Candidate inventory only; no revision or availability is asserted.
+[target]
+bot_api = "10.5"
+status = "unverified-target"
+
+[[source]]
+id = "telegram-docs-html"
+kind = "D"
+url = "https://core.telegram.org/bots/api"
+lineage = "telegram-docs"
+status = "pending"
+
+[[source]]
+id = "telegram-docs-md"
+kind = "D"
+url = "https://core.telegram.org/bots/api.md"
+lineage = "telegram-docs"
+status = "pending"
+
+[[source]]
+id = "telegram-changelog"
+kind = "D"
+url = "https://core.telegram.org/bots/api-changelog"
+lineage = "telegram-docs"
+status = "pending"
+
+[[source]]
+id = "openapi-corefork-candidate"
+kind = "O"
+url = "https://corefork.telegram.org/bots/api.json"
+status = "unconfirmed"
+
+[[source]]
+id = "openapi-core-candidate"
+kind = "O"
+url = "https://core.telegram.org/bots/api.json"
+status = "unconfirmed"
+
+[[source]]
+id = "telegram-bot-api-server"
+kind = "C"
+url = "https://github.com/tdlib/telegram-bot-api"
+revision_candidate = "5df614c91dab8662cfbb24a501ec89949fdcfebb"
+status = "pending-reverification"
+
+[[source]]
+id = "tdlib"
+kind = "C"
+url = "https://github.com/tdlib/td"
+status = "pending-submodule-pin"

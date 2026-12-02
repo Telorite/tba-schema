@@ -1,0 +1,156 @@
+[
+  {
+    "id": "literal-absent",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"p\":{\"const\":true}}}",
+    "instance_json": "{}",
+    "expected": true,
+    "rationale": "Optional field may be absent"
+  },
+  {
+    "id": "literal-true",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"p\":{\"const\":true}}}",
+    "instance_json": "{\"p\":true}",
+    "expected": true,
+    "rationale": "Boolean literal matches"
+  },
+  {
+    "id": "literal-false",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"p\":{\"const\":true}}}",
+    "instance_json": "{\"p\":false}",
+    "expected": false,
+    "rationale": "False is not true"
+  },
+  {
+    "id": "literal-null",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"p\":{\"const\":true}}}",
+    "instance_json": "{\"p\":null}",
+    "expected": false,
+    "rationale": "Null is not boolean true"
+  },
+  {
+    "id": "literal-number",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"p\":{\"const\":true}}}",
+    "instance_json": "{\"p\":1}",
+    "expected": false,
+    "rationale": "Numeric one is not boolean true"
+  },
+  {
+    "id": "const-bool-number",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"const\":true}",
+    "instance_json": "1",
+    "expected": false,
+    "rationale": "Draft 7 core instance equality: distinct primitive types"
+  },
+  {
+    "id": "enum-bool-number",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"enum\":[true]}",
+    "instance_json": "1",
+    "expected": false,
+    "rationale": "Enum uses instance equality"
+  },
+  {
+    "id": "required-absent",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"p\":{\"const\":true}},\"required\":[\"p\"]}",
+    "instance_json": "{}",
+    "expected": false,
+    "rationale": "Required property is missing"
+  },
+  {
+    "id": "nullable-explicit",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"p\":{\"type\":[\"integer\",\"null\"]}}}",
+    "instance_json": "{\"p\":null}",
+    "expected": true,
+    "rationale": "Null is explicitly allowed"
+  },
+  {
+    "id": "integer-false",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"integer\"}",
+    "instance_json": "false",
+    "expected": false,
+    "rationale": "Boolean is not integer"
+  },
+  {
+    "id": "integer-real",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"integer\"}",
+    "instance_json": "1.0",
+    "expected": true,
+    "rationale": "Zero fractional part"
+  },
+  {
+    "id": "i64-max",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"integer\",\"maximum\":9223372036854775807}",
+    "instance_json": "9223372036854775807",
+    "expected": true,
+    "rationale": "Inclusive exact maximum"
+  },
+  {
+    "id": "i64-over",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"integer\",\"maximum\":9223372036854775807}",
+    "instance_json": "9223372036854775808",
+    "expected": false,
+    "rationale": "Above exact maximum"
+  },
+  {
+    "id": "2p53-under",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"integer\",\"minimum\":9007199254740993}",
+    "instance_json": "9007199254740992",
+    "expected": false,
+    "rationale": "Distinct integers beyond binary64 precision"
+  },
+  {
+    "id": "negative-min",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"integer\",\"minimum\":-9223372036854775808}",
+    "instance_json": "-9223372036854775809",
+    "expected": false,
+    "rationale": "Below i64 minimum"
+  },
+  {
+    "id": "unicode-scalar",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"string\",\"maxLength\":1}",
+    "instance_json": "\"😀\"",
+    "expected": true,
+    "rationale": "One Unicode character, not four UTF-8 bytes"
+  },
+  {
+    "id": "unicode-combining",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"string\",\"maxLength\":1}",
+    "instance_json": "\"e\\u0301\"",
+    "expected": false,
+    "rationale": "Two code points, one grapheme"
+  },
+  {
+    "id": "union-overlap",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"oneOf\":[{\"type\":\"integer\"},{\"type\":\"number\"}]}",
+    "instance_json": "1",
+    "expected": false,
+    "rationale": "Exactly one branch must match"
+  },
+  {
+    "id": "union-any",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"anyOf\":[{\"type\":\"integer\"},{\"type\":\"number\"}]}",
+    "instance_json": "1",
+    "expected": true,
+    "rationale": "At least one branch matches"
+  },
+  {
+    "id": "unique-bool-number",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"array\",\"uniqueItems\":true}",
+    "instance_json": "[true,1]",
+    "expected": true,
+    "rationale": "Different JSON primitive types"
+  },
+  {
+    "id": "multiple-decimal",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"multipleOf\":0.1}",
+    "instance_json": "0.3",
+    "expected": true,
+    "rationale": "Mathematical quotient equals integer 3"
+  },
+  {
+    "id": "additional-property",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"p\":{\"type\":\"integer\"}},\"additionalProperties\":false}",
+    "instance_json": "{\"q\":2}",
+    "expected": false,
+    "rationale": "Undeclared property rejected"
+  }
+]
