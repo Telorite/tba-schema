@@ -1,0 +1,75 @@
+[experiment]
+id = "tba-schema-p0-inventory"
+captured_at_utc = "2026-12-02"
+status = "research-only; maintainer P0-07 review pending; P1 blocked"
+
+[project_rust]
+toolchain = "1.85.1"
+cargo_lock = "Cargo.lock"
+cargo_lock_sha256 = "e7261be1a2c1162c84876dfd768b1542a98f08c13b3a5c57127c8d319216a000"
+cargo_deny_version = "0.20.2"
+cargo_deny_config = "research/manifests/cargo-deny-license-audit.toml"
+cargo_deny_config_sha256 = "760c11f1ce4bc6f4f8e2bf72319a17f17b6d999e71b6044742571eeec227f971"
+cargo_deny_result = "licenses ok; unused allowlist warnings; research-only allowlist"
+
+[python]
+runtime = "3.14.10"
+requirements = "differential/requirements.txt"
+requirements_sha256 = "44cce13982873d0707bcb3f30fe0f8a38edae193647543426b5f471df39bfc77"
+wheel_hashes = "not captured"
+virtualenv = "not vendored"
+
+[retention]
+telegram_document_bytes = "not tracked; redistribution rights unresolved"
+third_party_source_checkouts = "not tracked"
+official_json_schema_suite_sources = "not tracked; pinned externally; MIT notice retained"
+generated_json_schema_results = "tracked under research/results/"
+local_cpp_ast_dumps_and_parser_outputs = "not tracked; large and source-derived; scoped summaries are tracked in docs/p0-report.ru.md and research/reports/P0-03-05-cpp-report.md"
+
+[[artifact]]
+path = "research/results/differential-synthetic.json"
+sha256 = "9d8d78a20b7f2f65bef11ea94c10706d6c7c3c0df0a233ecc8c438217259a249"
+content = "generated booleans/errors and case ids for the project-owned synthetic Draft 7 corpus"
+retention = "tracked"
+
+[[artifact]]
+path = "research/results/official-json-schema-draft7-report.json"
+sha256 = "6820101b5f27bc0ba947bf8ebe6df4ab0effde3cfbf9d8397e70570d325b8f36"
+content = "suite case descriptions and per-engine expected/observed booleans/errors; no raw schema/instance payloads"
+retention = "tracked under upstream MIT license notice"
+
+[[artifact]]
+path = "research/results/official-json-schema-draft7-report-before-local-resource-index.json"
+sha256 = "7dd86ba8b76b450040abc25ca39459516b3ec40c731e794094788eece017daff"
+content = "preserved pre-fix suite report for DIFF-009 history"
+retention = "tracked under upstream MIT license notice"
+
+[[artifact]]
+path = "research/results/incident-reverification.json"
+sha256 = "adbeaf76d2a5d9188b1cb74891cfeadb393d1cac417312bc1726f471751952ef"
+content = "focused outcomes for DIFF-001–009, including distinct execution errors; no raw suite schema/instance payloads"
+retention = "tracked under upstream MIT license notice for suite-derived descriptions/outcomes"
+
+[[artifact]]
+path = "research/results/DIFF-009-local-replay.json"
+sha256 = "c36f47c9a22f3e048c1088a626f8e6cba1b75ccb569247a59635f4836ac0ba89"
+content = "focused nested-$id replay outcomes from all three validator lanes"
+retention = "tracked under upstream MIT license notice"
+
+[[artifact]]
+path = "research/results/hash-synthetic-recheck.json"
+sha256 = "b579ebabc1410951ddc4ffbc125ef89963de1de5d9143eeeb7a20d85734fd086"
+content = "RustCrypto/OpenSSL outputs for five project-owned deterministic synthetic byte streams"
+retention = "tracked"
+
+[[artifact]]
+path = "research/reports/P0-03-05-cpp-report.md"
+sha256 = "a215473d2ff7cedd91392670c209d1253d6875649ac9f77e2c0debd03a264bbf"
+content = "scoped C++ frontend measurements, minimized controls and reproduction limits"
+retention = "tracked; source checkouts and source-derived diagnostic outputs are not included"
+
+[[artifact]]
+path = "research/reports/P0-06-hax-legacy-spike.md"
+sha256 = "d5d427449ab35b21ca241bb40533f915c290b35480216aa92b17b936e318e90c"
+content = "pinned Hax legacy candidate and blocked offline execution/license-audit findings"
+retention = "tracked summary only; Hax checkout and generated artifacts are not included"

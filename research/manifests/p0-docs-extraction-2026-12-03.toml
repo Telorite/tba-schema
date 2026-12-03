@@ -1,0 +1,169 @@
+[experiment]
+id = "p0-docs-parser-field-differential"
+date_utc = "2026-12-03"
+status = "executed-same-input; independent-review-pending; no-parser-selected"
+accepted_contract = false
+production_adapter_implemented = false
+
+[input]
+url = "https://core.telegram.org/bots/api"
+captured_at_utc = "2026-12-02T18:18:16Z"
+size_bytes = 912807
+sha256 = "71dc0ac3f493a0b136eea1e836784ed755f73bff7ac2ddee04e5ffffa6c399e1"
+version_claim = "Bot API 10.5; changelog date 2026-11-22"
+retention = "raw bytes ignored under target/research; redistribution rights unresolved"
+
+[toolchain]
+rustc = "1.100.1 (20ddd0171 2026-11-25)"
+cargo = "1.100.1 (3acc79c0c 2026-11-05)"
+node = "26.13.1"
+python = "3.14.10"
+bun = "unavailable"
+gramio_network_isolation = "bwrap --unshare-net"
+replay_network_requests = 0
+
+[parser.tba_parser]
+url = "https://github.com/teloxide/tba-parser"
+revision = "b28b23b983ddd9ae616e699f2b3792c833bc9868"
+declared_license = "MIT OR Apache-2.0"
+checkout_status = "clean pinned checkout; parser modules unmodified"
+original_cargo_lock_sha256 = "42acf2a665ef11b5a340a5896dbe8942dc8cfda0d6524a9a4e99dde423ca06ed"
+extractor_rs_sha256 = "17a928872315fa0a96ce19baa0d56d30c0e6444f5f68c9a76687ae633418de96"
+parser_rs_sha256 = "fb5db1ea14ad4eb2f55657422a4dab529d7020fb3f73de7d24a72631910860aa"
+util_rs_sha256 = "7c5962910e8fe805339f0d55e733a201d0ed7f1e6d04b580173952be090b6bd2"
+run_status = "exit 0; repeated twice with identical output"
+output_sha256 = "edb6fa2edd63125b74c8f66125a5af0073507723ad78af0dac5cb69055732127"
+output_scope = "194 methods; 426 objects; version claim 10.5.0"
+local_projection_change = "tracked runner patch adds existing WithMultipart classification, docs_link projection, local-file input, and isolated workspace boundary; parser modules untouched"
+tracked_runner_replay = "combined patch applied to a clean source copy; updated output hash reproduced twice"
+transient_harness_failure = "initial copy without isolated workspace exited 101 because Cargo inherited the project workspace; tracked patch adds [workspace] and the clean-copy replay then passed"
+
+[parser.ark]
+url = "https://github.com/ark0f/tg-bot-api"
+revision = "8537bb4d61c50594fa67b412f77f3246a0ebda51"
+declared_license = "MIT OR Apache-2.0"
+original_cargo_lock_sha256 = "5cba6ab85ebc808697bb3ca3c4985b391efd4142dff53aa67b7f38a76cd2db8b"
+harness_cargo_lock_sha256 = "9de862f8d178d48b99b16a187fe1a067fa9c67e4de317d8a6bfc457cd96ae71d"
+extractor_rs_sha256 = "17a928872315fa0a96ce19baa0d56d30c0e6444f5f68c9a76687ae633418de96"
+parser_rs_sha256 = "913c48bdd0afa46ad17a43215d8cb0acfa27dde9b36f1be4f95e6efb00e79e08"
+util_rs_sha256 = "babffad9af020ced0c11aa7b57760de96d2f1e96bf56d056182e877011694941"
+run_status = "execution error; exit 1; ParseIntError InvalidDigit; no schema output"
+rerun_log_sha256 = "dfb15498e9761aa31a4ab521cf5a2fdf91017e1712c541bc42487b19a9eddf52"
+diagnostic = "isolated replay localized the integer parse trigger to invoice_payment on TransactionPartnerUser.subscription_period"
+lineage_note = "extractor.rs byte-identical to pinned tba-parser source"
+tracked_runner = "research/p0/docs/ark_local_html.rs"
+tracked_runner_sha256 = "3a781c18ab7aec470a54b0f206f4203a3510f725abc697d5978b1087dfeffd40"
+tracked_runner_status = "compiled with the recorded harness lock and reproduced the same parse error; no output schema"
+tracked_runner_log_sha256 = "8d2a2472be63ecd3493e11fe183045e4c9f125a84e4f9a396052bcedde911254"
+tracked_dev_dependency_patch = "research/p0/docs/ark-harness-dependency.patch"
+tracked_dev_dependency_patch_sha256 = "d47efc94c4668776ac877d9d9c88628b2d9ac5c437b5ce48934f2c2146d2f708"
+
+[parser.gramio]
+url = "https://github.com/gramiojs/schema-parser"
+revision = "1eceae5b6adb8e7f7618a80e533404591f79dad6"
+declared_license = "MIT"
+original_bun_lock_sha256 = "1628d1a6c842993e8e6c6b5b626e0378ef0a21cdc366bf3e87813d5514c5d9864"
+node_harness_direct_dependencies = "cheerio 1.0.0; turndown 7.2.0"
+node_harness_lock_sha256 = "df62faf0c31cbbe060fb8563061035e2174708cfe50c172901d1d3a432c3ea14"
+node_harness_lock_retention = "ignored under target/research; not tracked"
+run_status = "exit 0; repeated twice with identical output in network-isolated namespace"
+output_sha256 = "ae794b60cd839172bf35b4625cfd1332ef774b9a55b3b5180d5797fb15ee6331"
+output_scope = "194 methods; 429 objects including three synthetic APIResponse wrappers; 426 documented types"
+version_claim = "Bot API 10.5; release date 2026-11-22"
+optional_currencies_input = "omitted; seven Currencies references remain without an object"
+dependency_reproducibility = "not complete; package lock hash recorded but dependencies/artifacts not vendored or fully hash-pinned"
+tracked_runner = "research/p0/docs/gramio_local_html.mjs"
+tracked_runner_sha256 = "f0557aed4a55bc6b4c195c92776748ed2c9df155b9df0635f8a9b727c5048c9e"
+tracked_runner_status = "network-isolated output hash matches both earlier reruns"
+
+[parser.butcher]
+candidate = "aiogram Butcher"
+status = "not executed / not comparable"
+blocker = "source pin, license, lock, and same-input parser entry point not verified"
+
+[comparison]
+comparator = "research/p0/docs/compare_outputs.py"
+comparator_sha256 = "cf23bf80b9b1058791a1cb2f73c5ab3d51eef75ef3a7bab22ccc08d55c057493"
+synthetic_tests = "research/p0/docs/test_compare_outputs.py"
+synthetic_tests_sha256 = "433b41b5931c682f93057d51a06873b570a249f87b39d3db2f91cf5c1cb5a696"
+synthetic_test_count = 10
+synthetic_test_result = "10 passed on Python 3.14.10"
+tba_projection_patch = "research/p0/docs/tba-parser-projection.patch"
+tba_projection_patch_sha256 = "42656374d3ddeefd97622e8fbeb71870747ec64e443cbdfae6ede3ccc5081b19"
+tracked_runner_replays = "updated tba output matches twice; GramIO output matches prior reruns; Ark wrapper compiles and reproduces execution error"
+tracked_runner_replay_log_sha256 = "tba-run-1: e827ae576e33da41044c54b260044de3fbde540a5ff76aee0287de25bb2bf1e1; tba-run-2: 3a6553943f205f02371d87ce72938459ca0811b988873b2a2bfb541d001add9f; gramio: 332922210be25c09b32b815f1f51ff319d9284a91256c54fca0c01f0769aa898; ark: 8d2a2472be63ecd3493e11fe183045e4c9f125a84e4f9a396052bcedde911254"
+compact_result = "research/results/docs-parser-differential.json"
+compact_result_sha256 = "2f8753733bd8312c37b37ab6aaa1f73563df110dc69382cbcb1f03ce2b66896f"
+scope = "parser version metadata, field and record descriptions, link fragments, reference resolution and target anchors, field names, requiredness, type shape, annotations, object unions/shapes, multipart classification, semantic markers"
+method_counts = "194 common; 997 parameter pairs; two parameter type-shape differences; zero requiredness/name differences"
+object_counts = "426 common documented object names; 1992 field pairs; 30 field type-shape differences; one object-shape difference"
+description_counts = "methods: 191/194 records exact; parameters: 987/997 exact, 989/997 after whitespace collapse; objects: 394/426 records exact, 423/426 after whitespace collapse; fields: 1957/1992 exact, 1963/1992 after whitespace collapse"
+link_counts = "194/194 method and 426/426 common object fragments match; no missing common anchors or fragment mismatches"
+reference_inventory = "1151 GramIO references resolve with target anchors; 7 Currencies refs unresolved due omitted optional input; no other unresolved refs, missing anchors, or target-anchor mismatches"
+version_metadata = "tba-parser SemVer 10.5.0 vs GramIO structured major/minor 10.5 and date 2026-11-22; major/minor match; recent_changes only in tba projection"
+multipart_counts = "31 marked by each parser; zero name differences"
+union_counts = "29 common union objects; zero variant type-shape differences"
+execution_errors_are_not_absence = true
+agreement_is_not_acceptance = true
+
+[retention]
+raw_html = "not tracked; redistribution rights unresolved"
+full_parser_outputs = "not tracked; ignored under target/research"
+third_party_checkouts = "not tracked"
+logs = "not tracked; hashes retained above"
+tracked_result_content = "aggregate counts and API discrepancy paths; no raw description text or full schema"
+production_choice = "none; maintainer P0-07 review pending"
+
+[[artifact]]
+path = "research/reports/P0-04-docs-parser-diff.md"
+sha256 = "d66a50bc54286487baf31473d290ad67f54abddbdb1078f9ebe306292f3ee5f6"
+content = "field-level parser comparison, execution-error classification, discrepancy scope and blockers"
+retention = "tracked first-party summary; no raw captured descriptions"
+
+[[artifact]]
+path = "research/p0/docs/README.md"
+sha256 = "59a9fe8895d4576a30d7bcc888422420644a8a94a7e35ebc6152f9fa34bbc1b7"
+content = "replay and retention boundary for first-party runners and comparator"
+retention = "tracked"
+
+[[artifact]]
+path = "docs/p0-report.ru.md"
+sha256 = "5f183992f771457fa76216727e2d2c25370f39580abc3a578337eae5053a273c"
+content = "P0 evidence report with updated documentation-parser findings"
+retention = "tracked"
+
+[[artifact]]
+path = "research/p0/docs/gramio_local_html.mjs"
+sha256 = "f0557aed4a55bc6b4c195c92776748ed2c9df155b9df0635f8a9b727c5048c9e"
+content = "local-file-only runner for the pinned GramIO parser"
+retention = "tracked first-party harness"
+
+[[artifact]]
+path = "research/p0/docs/ark_local_html.rs"
+sha256 = "3a781c18ab7aec470a54b0f206f4203a3510f725abc697d5978b1087dfeffd40"
+content = "local-file-only projection harness for the pinned Ark parser public API"
+retention = "tracked first-party harness"
+
+[[artifact]]
+path = "research/p0/docs/tba-parser-projection.patch"
+sha256 = "42656374d3ddeefd97622e8fbeb71870747ec64e443cbdfae6ede3ccc5081b19"
+content = "isolated local-file projection runner patch for the pinned tba-parser"
+retention = "tracked first-party harness patch"
+
+[[artifact]]
+path = "research/p0/docs/compare_outputs.py"
+sha256 = "cf23bf80b9b1058791a1cb2f73c5ab3d51eef75ef3a7bab22ccc08d55c057493"
+content = "hash-pinned comparator for metadata, structural, annotation, description, link and reference evidence"
+retention = "tracked first-party research code"
+
+[[artifact]]
+path = "research/p0/docs/test_compare_outputs.py"
+sha256 = "433b41b5931c682f93057d51a06873b570a249f87b39d3db2f91cf5c1cb5a696"
+content = "ten synthetic comparator tests"
+retention = "tracked first-party research code"
+
+[[artifact]]
+path = "research/results/docs-parser-differential.json"
+sha256 = "2f8753733bd8312c37b37ab6aaa1f73563df110dc69382cbcb1f03ce2b66896f"
+content = "compact permitted comparison result; discrepancy paths, parser metadata, description equality, matching anchors, structural shapes and aggregate evidence"
+retention = "tracked; raw input and complete parser outputs remain external"

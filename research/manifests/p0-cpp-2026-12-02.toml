@@ -1,0 +1,65 @@
+[experiment]
+id = "p0-cpp-frontend-comparison"
+captured_at_utc = "2026-12-02"
+status = "limited measured subset; no production backend selected"
+report = "research/reports/P0-03-05-cpp-report.md"
+report_sha256 = "a215473d2ff7cedd91392670c209d1253d6875649ac9f77e2c0debd03a264bbf"
+harness_directory = "research/p0/cpp/"
+research_root = "target/research/p0-cpp/"
+
+[sources]
+telegram_bot_api_repository = "https://github.com/tdlib/telegram-bot-api"
+telegram_bot_api_commit = "5df614c91dab8662cfbb24a501ec89949fdcfebb"
+telegram_bot_api_declared_license = "BSL-1.0"
+tdlib_submodule_commit = "f10611ee1f03f91ddae8185483a1ccfd3d664668"
+tdlib_declared_license = "BSL-1.0"
+cpp_ls_repository = "https://github.com/CppCXY/cpp_ls"
+cpp_ls_commit = "892bd7d99a6f8d6fae9ff4084cd229812f4c983b"
+cpp_ls_crate = "cpp_inspect 0.6.0"
+
+[source_hashes]
+client_cpp = "e9f7549116ac31fdfe7a66d49265aa482133c24309aea9aa088c7aa820f27cd6"
+client_h = "2b0300336c4fbd4462c793a5f77a3b6f852e906bd044f155c09d66717f730e38"
+webhook_actor_cpp = "b64e2d62034b425673c644cddd47d2d5b87790f141805d2f87b23435fb5aabb7"
+telegram_api_tl = "d0fac4a5a2e2a4ace78dafaed2416179db54362671dddefa370429e41cce69d5"
+server_license_file = "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+
+[toolchain]
+clang = "23.1.5"
+cmake = "4.5.1"
+python = "3.14.10"
+rust_cargo_for_cpp_ls = "1.100.1"
+tree_sitter = "0.25.2"
+tree_sitter_cpp = "0.23.4"
+python_requirements = "research/p0/cpp/requirements.txt"
+python_wheel_hashes = "not captured"
+
+[scope]
+compile_database_entries = 732
+server_translation_units = 9
+selected_calls = 14
+selected_guard_identifiers = 15
+serializer_direct_field_keys = 27
+tree_sitter_whole_file_roots = 11
+cpp_ls_selected_facts = "read from external generated inputs"
+
+[result]
+clang_translation_units_accepted = "9/9"
+cpp_ls_translation_units_summarized = "9/9"
+clang_selected_calls_resolved = "14/14"
+cpp_ls_selected_calls_resolved = "13/14"
+clang_sampled_guards_resolved = "15/15"
+cpp_ls_sampled_guards_resolved = "13/15"
+clang_tree_sitter_serializer_keys_agree = "27/27"
+tree_sitter_roots_with_errors = "3/11 (2/9 translation units)"
+cpp_ls_out_of_line_serializer_facts = "0/2"
+status = "limited findings; no frontend selected for production"
+
+[retention]
+source_checkouts = "not vendored"
+compile_database_and_generated_headers = "ignored under target/research/p0-cpp/"
+clang_ast_dumps = "ignored; source-derived generated outputs"
+cpp_ls_diagnostics = "ignored; may contain source-derived fragments"
+tree_sitter_error_snippets = "ignored; may contain source-derived fragments"
+synthetic_controls = "tracked under research/p0/cpp/"
+summary_metrics = "tracked in report and docs/p0-report.ru.md"

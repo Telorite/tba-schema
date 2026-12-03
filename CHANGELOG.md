@@ -11,7 +11,8 @@
 - Reuse-first policy, exact direct experiment pins, dependency candidate matrix, independent test-only oracles, and strict differential gate.
 - Clap CLI, Serde evidence vocabulary, and a compiled test-only Rust JSON Schema oracle.
 - Synthetic Draft 7 corpus and actual Python differential run; mismatches retained as individual incidents.
-- The initial archive omitted a fabricated lock. P0 later generated a real Cargo.lock for local research; it remains untracked pending review. No accepted Telegram facts, live observations or source-linked proofs are claimed.
+- The initial archive omitted a fabricated lock. P0 later generated a real Cargo.lock, verified it with the pinned Rust toolchain and offline tests, and included it in the P0.1 hardening changes. No accepted Telegram facts, live observations or source-linked proofs are claimed.
+- First-party research harnesses, manifests and permitted minimized results are tracked under `research/`; raw Telegram captures and third-party source checkouts remain excluded.
 
 ## Unreleased — P0 research (2026-12-02; review pending)
 

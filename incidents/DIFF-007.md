@@ -23,4 +23,4 @@ Observed with suite commit `e2a68a15cd490750fd6b95e604e4054d7d978d1f`, Python `j
 
 This is an execution error, not an acceptance/rejection result. The official suite runner retains the entire failed group.
 
-Evidence: official case file SHA-256 `101260a1a2adfbe7e334ec634a49235ddf8345040ea5a715a8a99127aff3cccd`; complete retained cross-engine report SHA-256 `7dd86ba8b76b450040abc25ca39459516b3ec40c731e794094788eece017daff`; suite commit `e2a68a15cd490750fd6b95e604e4054d7d978d1f`. Reproduce with the pinned suite runner described in `docs/p0-report.ru.md`. Disposition remains unresolved.
+Evidence: official case file SHA-256 `101260a1a2adfbe7e334ec634a49235ddf8345040ea5a715a8a99127aff3cccd`; pre-index retained cross-engine report `research/results/official-json-schema-draft7-report-before-local-resource-index.json`, SHA-256 `7dd86ba8b76b450040abc25ca39459516b3ec40c731e794094788eece017daff`; suite commit `e2a68a15cd490750fd6b95e604e4054d7d978d1f`. Reproduce with the pinned suite runner described in `docs/p0-report.ru.md`. Disposition remains unresolved.

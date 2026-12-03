@@ -1,0 +1,48 @@
+[experiment]
+id = "p0-json-schema-draft7"
+captured_at_utc = "2026-12-02"
+dialect = "Draft 7"
+format_assertions = false
+network = "disabled"
+
+[suite]
+repository = "https://github.com/json-schema-org/JSON-Schema-Test-Suite"
+commit = "e2a68a15cd490750fd6b95e604e4054d7d978d1f"
+license = "MIT"
+license_file = "research/licenses/JSON-Schema-Test-Suite-MIT.txt"
+license_file_sha256 = "837402bd25fad9b704265801ca3f92566a98157c1f9a7acd6f446299ba1c305a"
+checkout_policy = "external pinned checkout; suite source and fixtures are not vendored"
+
+[scope]
+included_groups = 285
+included_instances = 972
+excluded_optional_groups = 13
+excluded_proposal_groups = 4
+excluded_incompatible_dialect_groups = 309
+excluded_format_assertion_groups = 19
+runner_path = "research/p0/json-schema/run_official_suite.py"
+incident_reverification_path = "research/p0/json-schema/reverify_incidents.py"
+rust_oracle_path = "examples/_p0_official_suite_oracle.rs"
+
+[engines]
+python = "3.14.10"
+python_jsonschema = "4.26.0"
+fastjsonschema = "2.21.2"
+rust_jsonschema = "0.33.0"
+rust_toolchain = "1.85.1"
+root_cargo_lock_sha256 = "e7261be1a2c1162c84876dfd768b1542a98f08c13b3a5c57127c8d319216a000"
+python_requirements = "differential/requirements.txt"
+python_requirements_sha256 = "44cce13982873d0707bcb3f30fe0f8a38edae193647543426b5f471df39bfc77"
+python_wheel_hashes = "not-captured; exact package versions are pinned but wheel artifacts are not hash-locked"
+
+[result]
+current_report = "research/results/official-json-schema-draft7-report.json"
+current_report_sha256 = "6820101b5f27bc0ba947bf8ebe6df4ab0effde3cfbf9d8397e70570d325b8f36"
+pre_index_report = "research/results/official-json-schema-draft7-report-before-local-resource-index.json"
+pre_index_report_sha256 = "7dd86ba8b76b450040abc25ca39459516b3ec40c731e794094788eece017daff"
+incident_reverification = "research/results/incident-reverification.json"
+incident_reverification_sha256 = "adbeaf76d2a5d9188b1cb74891cfeadb393d1cac417312bc1726f471751952ef"
+diff009_focused_report = "research/results/DIFF-009-local-replay.json"
+diff009_focused_report_sha256 = "c36f47c9a22f3e048c1088a626f8e6cba1b75ccb569247a59635f4836ac0ba89"
+summary = "python-jsonschema 0 errors/0 mismatches; fastjsonschema 24 errors/26 mismatches; rust-jsonschema 0 errors/1 mismatch; 27 pairwise-disagreement instances"
+status = "research-only; strict gate fails; no validator selected"

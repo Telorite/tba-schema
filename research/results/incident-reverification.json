@@ -1,0 +1,470 @@
+{
+  "scope": "focused re-execution of recorded occurrences; no disposition or validator selection",
+  "suite_commit": "e2a68a15cd490750fd6b95e604e4054d7d978d1f",
+  "python": "3.14.10",
+  "packages": {
+    "jsonschema": "4.26.0",
+    "fastjsonschema": "2.21.2",
+    "attrs": "26.1.0",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.5.1",
+    "jsonschema-specifications": "2025.9.1"
+  },
+  "synthetic_corpus_sha256": "a67fc827eacaeb3b5b1656711f1e38c8a07f5aa6b92af382199ad498ba1941d0",
+  "synthetic": {
+    "DIFF-001": {
+      "fixture_id": "literal-number",
+      "occurrence_sha256": "5f20cfe43e97145ced733fac70dd61284b5ae9fd6793ff9bf428d20c67103d72",
+      "expected": false,
+      "engines": {
+        "python-jsonschema": {
+          "results": false
+        },
+        "fastjsonschema": {
+          "results": true
+        },
+        "rust-jsonschema": {
+          "results": false
+        }
+      }
+    },
+    "DIFF-002": {
+      "fixture_id": "const-bool-number",
+      "occurrence_sha256": "ab63304b4f9b1aa1d51e61febd1f7e4f406d403cdf27b4321167e9fc8e3395d9",
+      "expected": false,
+      "engines": {
+        "python-jsonschema": {
+          "results": false
+        },
+        "fastjsonschema": {
+          "results": true
+        },
+        "rust-jsonschema": {
+          "results": false
+        }
+      }
+    },
+    "DIFF-003": {
+      "fixture_id": "enum-bool-number",
+      "occurrence_sha256": "286f20ab6ce1a8c343720381f0d45eedf5eadde6aa8b74adfd6fdaf614c71669",
+      "expected": false,
+      "engines": {
+        "python-jsonschema": {
+          "results": false
+        },
+        "fastjsonschema": {
+          "results": true
+        },
+        "rust-jsonschema": {
+          "results": false
+        }
+      }
+    },
+    "DIFF-004": {
+      "fixture_id": "multiple-decimal",
+      "occurrence_sha256": "2b1eb3186b8a6be359adef5ad371896fa53000e1a252bcaa28e1524f95e83c8a",
+      "expected": true,
+      "engines": {
+        "python-jsonschema": {
+          "results": false
+        },
+        "fastjsonschema": {
+          "results": true
+        },
+        "rust-jsonschema": {
+          "results": true
+        }
+      }
+    },
+    "DIFF-005": {
+      "fixture_id": "negative-min",
+      "occurrence_sha256": "291e9ad3b9631cf29417dcecacf7110e4068dc4d31c031e03dd29d5baba55c50",
+      "expected": false,
+      "engines": {
+        "python-jsonschema": {
+          "results": false
+        },
+        "fastjsonschema": {
+          "results": false
+        },
+        "rust-jsonschema": {
+          "results": true
+        }
+      }
+    }
+  },
+  "official_suite": {
+    "DIFF-006": {
+      "suite_file": "validation/tests/multipleOf.json",
+      "suite_file_sha256": "15d92524119862e71de42533a55b6d574216f1ce859ad64dd897ae825abe850d",
+      "group": "multipleOf number",
+      "test": "-4.5 is multiple of 1.5",
+      "expected": [
+        true
+      ],
+      "engines": {
+        "python-jsonschema": {
+          "results": [
+            true
+          ]
+        },
+        "fastjsonschema": {
+          "results": [
+            true
+          ]
+        },
+        "rust-jsonschema": {
+          "results": [
+            false
+          ]
+        }
+      }
+    },
+    "DIFF-007": {
+      "suite_file": "validation/tests/const.json",
+      "suite_file_sha256": "101260a1a2adfbe7e334ec634a49235ddf8345040ea5a715a8a99127aff3cccd",
+      "group": "nul characters in strings",
+      "expected": [
+        true,
+        false
+      ],
+      "engines": {
+        "python-jsonschema": {
+          "results": [
+            true,
+            false
+          ]
+        },
+        "fastjsonschema": {
+          "error": "SyntaxError",
+          "detail": "source code string cannot contain null bytes"
+        },
+        "rust-jsonschema": {
+          "results": [
+            true,
+            false
+          ]
+        }
+      }
+    },
+    "DIFF-008": [
+      {
+        "suite_file": "validation/tests/anchor-legacy.json",
+        "suite_file_sha256": "f8ad8343f3ae84865b57339551e369305318109fef35ee404f04a90fa7676adc",
+        "group": "Location-independent identifier",
+        "expected": [
+          true,
+          false
+        ],
+        "engines": {
+          "python-jsonschema": {
+            "results": [
+              true,
+              false
+            ]
+          },
+          "fastjsonschema": {
+            "error": "JsonSchemaDefinitionException",
+            "detail": "Unresolvable ref: foo"
+          },
+          "rust-jsonschema": {
+            "results": [
+              true,
+              false
+            ]
+          }
+        }
+      },
+      {
+        "suite_file": "validation/tests/anchor-legacy.json",
+        "suite_file_sha256": "f8ad8343f3ae84865b57339551e369305318109fef35ee404f04a90fa7676adc",
+        "group": "Location-independent identifier with base URI change in subschema",
+        "expected": [
+          true,
+          false
+        ],
+        "engines": {
+          "python-jsonschema": {
+            "results": [
+              true,
+              false
+            ]
+          },
+          "fastjsonschema": {
+            "error": "JsonSchemaDefinitionException",
+            "detail": "Unresolvable ref: foo"
+          },
+          "rust-jsonschema": {
+            "results": [
+              true,
+              false
+            ]
+          }
+        }
+      },
+      {
+        "suite_file": "validation/tests/anchor-legacy.json",
+        "suite_file_sha256": "f8ad8343f3ae84865b57339551e369305318109fef35ee404f04a90fa7676adc",
+        "group": "Reference an anchor with a non-relative URI",
+        "expected": [
+          true,
+          false
+        ],
+        "engines": {
+          "python-jsonschema": {
+            "results": [
+              true,
+              false
+            ]
+          },
+          "fastjsonschema": {
+            "error": "JsonSchemaDefinitionException",
+            "detail": "Unresolvable ref: foo"
+          },
+          "rust-jsonschema": {
+            "results": [
+              true,
+              false
+            ]
+          }
+        }
+      },
+      {
+        "suite_file": "validation/tests/anchor-legacy.json",
+        "suite_file_sha256": "f8ad8343f3ae84865b57339551e369305318109fef35ee404f04a90fa7676adc",
+        "group": "URN base URI with URN and anchor ref",
+        "expected": [
+          true,
+          false
+        ],
+        "engines": {
+          "python-jsonschema": {
+            "results": [
+              true,
+              false
+            ]
+          },
+          "fastjsonschema": {
+            "error": "JsonSchemaDefinitionException",
+            "detail": "Unresolvable ref: something"
+          },
+          "rust-jsonschema": {
+            "results": [
+              true,
+              false
+            ]
+          }
+        }
+      },
+      {
+        "suite_file": "validation/tests/anchor-legacy.json",
+        "suite_file_sha256": "f8ad8343f3ae84865b57339551e369305318109fef35ee404f04a90fa7676adc",
+        "group": "anchor within remote ref",
+        "expected": [
+          true,
+          false
+        ],
+        "engines": {
+          "python-jsonschema": {
+            "results": [
+              true,
+              false
+            ]
+          },
+          "fastjsonschema": {
+            "error": "JsonSchemaDefinitionException",
+            "detail": "Unresolvable ref: foo"
+          },
+          "rust-jsonschema": {
+            "results": [
+              true,
+              false
+            ]
+          }
+        }
+      },
+      {
+        "suite_file": "validation/tests/anchor-legacy.json",
+        "suite_file_sha256": "f8ad8343f3ae84865b57339551e369305318109fef35ee404f04a90fa7676adc",
+        "group": "Location-independent identifier in remote ref",
+        "expected": [
+          true,
+          false
+        ],
+        "engines": {
+          "python-jsonschema": {
+            "results": [
+              true,
+              false
+            ]
+          },
+          "fastjsonschema": {
+            "error": "JsonSchemaDefinitionException",
+            "detail": "Unresolvable ref: foo"
+          },
+          "rust-jsonschema": {
+            "results": [
+              true,
+              false
+            ]
+          }
+        }
+      },
+      {
+        "suite_file": "validation/tests/anchor-legacy.json",
+        "suite_file_sha256": "f8ad8343f3ae84865b57339551e369305318109fef35ee404f04a90fa7676adc",
+        "group": "$ref to $ref finds detached $anchor",
+        "expected": [
+          true,
+          false
+        ],
+        "engines": {
+          "python-jsonschema": {
+            "results": [
+              true,
+              false
+            ]
+          },
+          "fastjsonschema": {
+            "error": "JsonSchemaDefinitionException",
+            "detail": "Unresolvable ref: detached"
+          },
+          "rust-jsonschema": {
+            "results": [
+              true,
+              false
+            ]
+          }
+        }
+      },
+      {
+        "suite_file": "validation/tests/id-legacy.json",
+        "suite_file_sha256": "68a11c1d27bdce54d2168622ead355e7958ec8705716cdd4fc375c6a5f0a5021",
+        "group": "refs with relative uris and defs",
+        "expected": [
+          false,
+          false,
+          true
+        ],
+        "engines": {
+          "python-jsonschema": {
+            "results": [
+              false,
+              false,
+              true
+            ]
+          },
+          "fastjsonschema": {
+            "error": "JsonSchemaDefinitionException",
+            "detail": "Unresolvable ref: definitions"
+          },
+          "rust-jsonschema": {
+            "results": [
+              false,
+              false,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "suite_file": "validation/tests/id-legacy.json",
+        "suite_file_sha256": "68a11c1d27bdce54d2168622ead355e7958ec8705716cdd4fc375c6a5f0a5021",
+        "group": "relative refs with absolute uris and defs",
+        "expected": [
+          false,
+          false,
+          true
+        ],
+        "engines": {
+          "python-jsonschema": {
+            "results": [
+              false,
+              false,
+              true
+            ]
+          },
+          "fastjsonschema": {
+            "error": "JsonSchemaDefinitionException",
+            "detail": "Unresolvable ref: definitions"
+          },
+          "rust-jsonschema": {
+            "results": [
+              false,
+              false,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "suite_file": "validation/tests/id-legacy.json",
+        "suite_file_sha256": "68a11c1d27bdce54d2168622ead355e7958ec8705716cdd4fc375c6a5f0a5021",
+        "group": "URN ref with nested pointer ref",
+        "expected": [
+          true,
+          false
+        ],
+        "engines": {
+          "python-jsonschema": {
+            "results": [
+              true,
+              false
+            ]
+          },
+          "fastjsonschema": {
+            "error": "JsonSchemaDefinitionException",
+            "detail": "Unresolvable ref: bar"
+          },
+          "rust-jsonschema": {
+            "results": [
+              true,
+              false
+            ]
+          }
+        }
+      }
+    ],
+    "DIFF-009": {
+      "suite_file": "validation/tests/id-legacy.json",
+      "suite_file_sha256": "68a11c1d27bdce54d2168622ead355e7958ec8705716cdd4fc375c6a5f0a5021",
+      "group": "remote HTTP ref with nested absolute ref",
+      "expected": [
+        false,
+        true
+      ],
+      "engines": {
+        "python-jsonschema": {
+          "results": [
+            false,
+            true
+          ]
+        },
+        "fastjsonschema": {
+          "results": [
+            false,
+            true
+          ]
+        },
+        "rust-jsonschema": {
+          "results": [
+            false,
+            true
+          ]
+        }
+      },
+      "network": "disabled; only suite-provided resources are registered"
+    }
+  },
+  "documented_observation_reproduced": {
+    "DIFF-001": true,
+    "DIFF-002": true,
+    "DIFF-003": true,
+    "DIFF-004": true,
+    "DIFF-005": true,
+    "DIFF-006": true,
+    "DIFF-007": true,
+    "DIFF-008": true,
+    "DIFF-009": true
+  }
+}

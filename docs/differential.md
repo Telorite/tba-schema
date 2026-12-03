@@ -14,7 +14,7 @@ PYTHON=.venv/bin/python ./scripts/differential.sh
 .venv/bin/python differential/run.py --python-only --report artifacts/python-diff.json
 ```
 
-Exit 0 = full success, 1 = disagreement or golden mismatch, 3 = engine execution error, 4 = partial without mismatches. Missing dependencies/build failures fail before comparison. Reports retain per-engine booleans/errors, input digest and versions. Full gate fails if known mismatches reproduce. Do not mark the candidate audit green by omitting these rows. CI runs ordinary bootstrap checks separately from the intentionally strict research gate; a failing candidate gate blocks adoption in the affected domain. Rust binary hash is captured; exact Cargo graph must be retained with actual lockfile and execution manifest at P0. Python package pins are not proof of artifact reproducibility.
+Exit 0 = full success, 1 = disagreement or golden mismatch, 3 = engine execution error, 4 = partial without mismatches. Missing dependencies/build failures fail before comparison. Reports retain per-engine booleans/errors, input digest and versions. Full gate fails if known mismatches reproduce. Do not mark the candidate audit green by omitting these rows. CI runs ordinary bootstrap checks separately from the intentionally strict research gate; a failing candidate gate blocks adoption in the affected domain. The committed historical result is `research/results/differential-synthetic.json`; the runner defaults to a new ignored file under `target/research/` and never overwrites that baseline. Rust binary hash is captured; exact Cargo graph is retained in `Cargo.lock`. Python package pins are not proof of artifact reproducibility.
 
 ## Next implementation slices
 

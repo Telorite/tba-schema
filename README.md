@@ -44,7 +44,7 @@ cargo run --offline --locked -- status
 ./scripts/check.sh
 ```
 
-The CLI exposes only help, version and bootstrap status. All extraction, conversion, incident persistence and conformance commands in the design are **proposed**, not implemented. The Rust package contains draft Serde evidence types and a Clap CLI. Test-only Rust and Python JSON Schema validators ran synthetic and pinned Draft 7 suites; known disagreements remain open and the strict differential gate is red. A real Cargo.lock was generated during P0 research (SHA and status in the [P0 report](docs/p0-report.ru.md)); it is currently untracked and not part of a reviewed clean-checkout lock. Python package versions are pinned but wheel hashes are not. Lean contains a small draft vocabulary and abstract theorems, not a verified Telegram contract or Rust refinement proof.
+The CLI exposes only help, version and bootstrap status. All extraction, conversion, incident persistence and conformance commands in the design are **proposed**, not implemented. The Rust package contains draft Serde evidence types and a Clap CLI. Test-only Rust and Python JSON Schema validators ran synthetic and pinned Draft 7 suites; known disagreements remain open and the strict differential gate is red. The real Cargo.lock was audited against the pinned Rust toolchain and is included in this P0.1 change; this records dependency resolution, not approval of a production backend. Python package versions are pinned but wheel hashes are not. Tracked, replayable research harnesses and permitted outputs are under [`research/`](research/README.md); raw captures and third-party checkouts remain excluded. Lean contains a small draft vocabulary and abstract theorems, not a verified Telegram contract or Rust refinement proof.
 
 ## Layout
 
@@ -55,6 +55,7 @@ The CLI exposes only help, version and bootstrap status. All extraction, convers
 - `inventory/`: source candidates; not downloaded snapshots.
 - `fixtures/`, `incidents/`, `decisions/`: explicit empty evidence/decision stores and policies.
 - `integrations/gpl/`: reserved separate licensing/build boundary; no GPL-dependent implementation yet.
+- `research/`: first-party P0 harnesses, manifests and permitted results; external checkouts and raw documentation are not vendored.
 
 ## License
 
@@ -70,4 +71,4 @@ See [dependency inventory](docs/dependencies.md), [testing policy](docs/differen
 PYTHON=.venv/bin/python ./scripts/differential.sh
 ```
 
-The strict candidate gate has observed validator divergences and execution errors; this is not a verified release. `./scripts/check.sh` passed the bootstrap Rust and Lean checks in an isolated offline environment, but source-linked proofs remain blocked and this check is not a P0 release gate. Review the local lock and dependency/license evidence before claiming reproducibility. The known mismatches must not be hidden to get green CI.
+The strict candidate gate has observed validator divergences and execution errors; this is not a verified release. A historical isolated run passed bootstrap Rust and Lean checks; the latest P0.1 rerun passed Rust checks but stopped at Lean because `lake` was unavailable (`docs/p0-report.ru.md`). Source-linked proofs remain blocked and the bootstrap check is not a P0 release gate. Review the local lock and dependency/license evidence before claiming reproducibility. The known mismatches must not be hidden to get green CI.
