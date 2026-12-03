@@ -129,14 +129,32 @@ descriptions, full parser outputs, or enum/default values.
 
 ### Comparator verification
 
-The first coarse comparison counted metadata as type mismatches (including 114
-return entries), obscuring the distinction between type shape and annotations.
-The tracked comparator now reports these separately. Ten synthetic tests cover
-nested arrays/unions/references, `InputFile` union shape, enum-key normalization,
-default-vs-const role preservation, one-sided semantic markers, independent
-description comparison, link-fragment matching, version-metadata shape and
-reference-target anchors.
-The tests passed on Python 3.14.10.
+Independent static review found four defects in the first tracked comparator:
+Python equality conflated booleans and numbers; `dict.get`-based extraction
+dropped explicit `null` and empty arrays; dictionary construction silently
+overwrote duplicate names; compact discrepancies lost nested annotation
+locations. The comparator now:
+
+- uses recursive JSON-aware equality (`true` differs from `1`, while `1` and
+  `1.0` remain numerically equal);
+- preserves key-present `null` and empty enum values where the source projection
+  distinguishes presence. The GramIO JSON projection can express that
+  distinction. In the tba-parser projection, Rust `Option::None` serializes as
+  `null` and `one_of` is a `Vec` that serializes as `[]` even when no enum was
+  parsed, so those TBA sentinels remain unknown/absent rather than being
+  promoted to explicit source facts;
+- rejects duplicate method/object/argument/field names as structured
+  `invalid_input_projection` defects, with occurrence indices, before comparing;
+- retains `annotation_path` (and both sides of default/const pairs) in full and
+  compact discrepancy records.
+
+Nineteen synthetic tests pass on Python 3.14.10, including regression cases for
+all four findings. Re-comparing the same hash-pinned projections retained the
+aggregate findings: two method and 30 object-field shape differences, three
+method and four object-field enum differences, and 279 same-value
+default/const pairs. The historical compact result remains unchanged; the
+reviewed output with exact nested paths is
+[`../results/docs-parser-differential-comparator-review-2026-12-03.json`](../results/docs-parser-differential-comparator-review-2026-12-03.json).
 
 Projection hashes are pinned by default in `compare_outputs.py`; its compact
 JSON is generated from the two locally retained outputs. The tracked first-party

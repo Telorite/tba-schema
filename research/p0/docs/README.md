@@ -10,6 +10,9 @@ Source revisions, input/output hashes and dependency limitations are in
 [`../../manifests/p0-docs-extraction-2026-12-03.toml`](../../manifests/p0-docs-extraction-2026-12-03.toml).
 The compact permitted result is
 [`../../results/docs-parser-differential.json`](../../results/docs-parser-differential.json).
+The independently reviewed comparator output, retaining full nested annotation
+paths while preserving the original result, is
+[`../../results/docs-parser-differential-comparator-review-2026-12-03.json`](../../results/docs-parser-differential-comparator-review-2026-12-03.json).
 
 ## Comparator
 
@@ -25,7 +28,9 @@ The `--compact` output omits raw prose and raw annotation values while retaining
 discrepancy paths, counts, structural type shapes and annotation-role
 classifications.
 
-Ten synthetic unit tests exercise the normalizer and comparator independently:
+Nineteen synthetic unit tests exercise the normalizer and comparator
+independently, including JSON bool/number equality, explicit null/empty enum
+presence, duplicate-name rejection, and nested annotation-path retention:
 
 ```sh
 python3 -m unittest discover -s research/p0/docs -p 'test_*.py' -v

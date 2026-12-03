@@ -16,6 +16,18 @@ PYTHON=.venv/bin/python ./scripts/differential.sh
 
 Exit 0 = full success, 1 = disagreement or golden mismatch, 3 = engine execution error, 4 = partial without mismatches. Missing dependencies/build failures fail before comparison. Reports retain per-engine booleans/errors, input digest and versions. Full gate fails if known mismatches reproduce. Do not mark the candidate audit green by omitting these rows. CI runs ordinary bootstrap checks separately from the intentionally strict research gate; a failing candidate gate blocks adoption in the affected domain. The committed historical result is `research/results/differential-synthetic.json`; the runner defaults to a new ignored file under `target/research/` and never overwrites that baseline. Rust binary hash is captured; exact Cargo graph is retained in `Cargo.lock`. Python package pins are not proof of artifact reproducibility.
 
+## Dependency re-verification — 2026-12-03
+
+The historical reports remain immutable. The current Python pin is
+`fastjsonschema==2.22.3`; upstream changelog 2.22.0 records a fix for comparing
+`enum` and `const` values. On the same pinned corpus and official Draft 7 suite,
+2.22.3 yielded two synthetic disagreements and, on the suite, 8 execution
+errors / 0 mismatches (964 instances ran); the Rust lane still has one mismatch.
+The strict gate remains red. Full reports and the exact wheel hash are recorded
+in `research/manifests/json-schema-draft7.toml`. DIFF-001–009 remain open; the
+new version's changed outcomes are evidence for review, not incident
+dispositions.
+
 ## Next implementation slices
 
 1. Import official JSON Schema Test Suite at exact revision/license; run the same dialect subsets, compare validators and standalone parsing (duplicates, invalid Unicode, large numbers). Add deterministic proptest generators and shrinking; persist minimized raw input plus seed and schema ID. Do not use shared normalization that erases the property under test.

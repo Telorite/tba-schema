@@ -1,6 +1,6 @@
 # Proof ledger (bootstrap)
 
-The canonical accepted contract will be Lean, but no Telegram facts are accepted yet. `verification/TbaSchema` has draft definitions only. The five bootstrap theorems (two in Evidence, three in Contract) were built and checked with Lean 4.19.0; `Audit.lean` reports that none depends on axioms. These prove only the abstract draft model. They are not Aeneas output and do not prove the Rust types or Telegram behavior. `docs/p0-report.ru.md` records the successful bootstrap check and the separate failed source-linked Aeneas spike.
+The canonical accepted contract will be Lean, but no Telegram facts are accepted yet. `verification/TbaSchema` has draft definitions only. The five bootstrap theorems (two in Evidence, three in Contract) were built and checked with Lean 4.19.0; `Audit.lean` reports that none depends on axioms. They were rechecked with Nix-store Lean 4.35.0 on 2026-12-03, also passing the build and axiom audit; the project toolchain pin remains 4.19.0. These prove only the abstract draft model. They are not Aeneas output and do not prove the Rust types or Telegram behavior. `docs/p0-report.ru.md` records the checks and the separate failed source-linked Aeneas spike.
 
 | Obligation | Meaning | Status |
 |---|---|---|

@@ -83,17 +83,22 @@ blocker = "source pin, license, lock, and same-input parser entry point not veri
 
 [comparison]
 comparator = "research/p0/docs/compare_outputs.py"
-comparator_sha256 = "cf23bf80b9b1058791a1cb2f73c5ab3d51eef75ef3a7bab22ccc08d55c057493"
+comparator_sha256 = "962a2ad835b90d57150a7b8130840ba0e67eb0dc91b3d4d56dc765838085375a"
+pre_review_comparator_sha256 = "cf23bf80b9b1058791a1cb2f73c5ab3d51eef75ef3a7bab22ccc08d55c057493"
 synthetic_tests = "research/p0/docs/test_compare_outputs.py"
-synthetic_tests_sha256 = "433b41b5931c682f93057d51a06873b570a249f87b39d3db2f91cf5c1cb5a696"
-synthetic_test_count = 10
-synthetic_test_result = "10 passed on Python 3.14.10"
+synthetic_tests_sha256 = "da0aeadfbca2d68fc0049b72b37d128170335fbcccb51a9855995da22be965b3"
+pre_review_synthetic_tests_sha256 = "433b41b5931c682f93057d51a06873b570a249f87b39d3db2f91cf5c1cb5a696"
+synthetic_test_count = 19
+synthetic_test_result = "19 passed on Python 3.14.10; added regressions for JSON bool/number equality including default/const pairing, null/empty-enum presence, duplicate names, and nested annotation paths"
 tba_projection_patch = "research/p0/docs/tba-parser-projection.patch"
 tba_projection_patch_sha256 = "42656374d3ddeefd97622e8fbeb71870747ec64e443cbdfae6ede3ccc5081b19"
 tracked_runner_replays = "updated tba output matches twice; GramIO output matches prior reruns; Ark wrapper compiles and reproduces execution error"
 tracked_runner_replay_log_sha256 = "tba-run-1: e827ae576e33da41044c54b260044de3fbde540a5ff76aee0287de25bb2bf1e1; tba-run-2: 3a6553943f205f02371d87ce72938459ca0811b988873b2a2bfb541d001add9f; gramio: 332922210be25c09b32b815f1f51ff319d9284a91256c54fca0c01f0769aa898; ark: 8d2a2472be63ecd3493e11fe183045e4c9f125a84e4f9a396052bcedde911254"
 compact_result = "research/results/docs-parser-differential.json"
 compact_result_sha256 = "2f8753733bd8312c37b37ab6aaa1f73563df110dc69382cbcb1f03ce2b66896f"
+review_result = "research/results/docs-parser-differential-comparator-review-2026-12-03.json"
+review_result_sha256 = "6e3800d6b52f249ad9921c2f5a87c43e953596c1523e995fe34fb94aae1d5a74"
+review_note = "The compact result now retains nested annotation paths. Aggregate discrepancy counts and source projections are unchanged; the historical compact result is preserved separately."
 scope = "parser version metadata, field and record descriptions, link fragments, reference resolution and target anchors, field names, requiredness, type shape, annotations, object unions/shapes, multipart classification, semantic markers"
 method_counts = "194 common; 997 parameter pairs; two parameter type-shape differences; zero requiredness/name differences"
 object_counts = "426 common documented object names; 1992 field pairs; 30 field type-shape differences; one object-shape difference"
@@ -116,20 +121,20 @@ production_choice = "none; maintainer P0-07 review pending"
 
 [[artifact]]
 path = "research/reports/P0-04-docs-parser-diff.md"
-sha256 = "d66a50bc54286487baf31473d290ad67f54abddbdb1078f9ebe306292f3ee5f6"
-content = "field-level parser comparison, execution-error classification, discrepancy scope and blockers"
+sha256 = "51eab8500c4eff6782766ca25779b7eaecea1280ea16b0d9a69759e8c6ae0a0b"
+content = "field-level parser comparison, comparator review findings, execution-error classification and blockers"
 retention = "tracked first-party summary; no raw captured descriptions"
 
 [[artifact]]
 path = "research/p0/docs/README.md"
-sha256 = "59a9fe8895d4576a30d7bcc888422420644a8a94a7e35ebc6152f9fa34bbc1b7"
-content = "replay and retention boundary for first-party runners and comparator"
+sha256 = "b95c10402068be1bcde056c5083d442f4e9a308521f42301dae1deb25a8fb3e2"
+content = "replay and retention boundary, updated comparator edge-case coverage"
 retention = "tracked"
 
 [[artifact]]
 path = "docs/p0-report.ru.md"
-sha256 = "5f183992f771457fa76216727e2d2c25370f39580abc3a578337eae5053a273c"
-content = "P0 evidence report with updated documentation-parser findings"
+sha256 = "de260ae67e3cb88e8b57187d73502cfdeaa1113a51d4ffc6fbe5aef1f73f1093"
+content = "P0 report with comparator review, validator re-verification and Nix Lean check"
 retention = "tracked"
 
 [[artifact]]
@@ -152,18 +157,24 @@ retention = "tracked first-party harness patch"
 
 [[artifact]]
 path = "research/p0/docs/compare_outputs.py"
-sha256 = "cf23bf80b9b1058791a1cb2f73c5ab3d51eef75ef3a7bab22ccc08d55c057493"
-content = "hash-pinned comparator for metadata, structural, annotation, description, link and reference evidence"
+sha256 = "962a2ad835b90d57150a7b8130840ba0e67eb0dc91b3d4d56dc765838085375a"
+content = "reviewed comparator with JSON-aware equality, projection duplicate checks, null/presence handling, and nested annotation paths"
 retention = "tracked first-party research code"
 
 [[artifact]]
 path = "research/p0/docs/test_compare_outputs.py"
-sha256 = "433b41b5931c682f93057d51a06873b570a249f87b39d3db2f91cf5c1cb5a696"
-content = "ten synthetic comparator tests"
+sha256 = "da0aeadfbca2d68fc0049b72b37d128170335fbcccb51a9855995da22be965b3"
+content = "19 synthetic comparator tests, including reviewer-identified edge cases"
 retention = "tracked first-party research code"
 
 [[artifact]]
 path = "research/results/docs-parser-differential.json"
 sha256 = "2f8753733bd8312c37b37ab6aaa1f73563df110dc69382cbcb1f03ce2b66896f"
 content = "compact permitted comparison result; discrepancy paths, parser metadata, description equality, matching anchors, structural shapes and aggregate evidence"
+retention = "tracked; raw input and complete parser outputs remain external"
+
+[[artifact]]
+path = "research/results/docs-parser-differential-comparator-review-2026-12-03.json"
+sha256 = "6e3800d6b52f249ad9921c2f5a87c43e953596c1523e995fe34fb94aae1d5a74"
+content = "regenerated compact result with exact nested annotation paths; aggregate discrepancy counts unchanged"
 retention = "tracked; raw input and complete parser outputs remain external"

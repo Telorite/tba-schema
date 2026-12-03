@@ -1,0 +1,209 @@
+{
+  "scope": "official JSON Schema Validation Test Suite; Draft 7; required non-format-assertion cases",
+  "suite_commit": "e2a68a15cd490750fd6b95e604e4054d7d978d1f",
+  "suite_commit_date": "2026-11-16",
+  "suite_license_sha256": "837402bd25fad9b704265801ca3f92566a98157c1f9a7acd6f446299ba1c305a",
+  "python": "3.14.10",
+  "packages": {
+    "jsonschema": "4.26.0",
+    "fastjsonschema": "2.22.3",
+    "attrs": "26.1.0",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.5.1",
+    "jsonschema-specifications": "2025.9.1"
+  },
+  "skipped": {
+    "optional-subdirectory": 13,
+    "proposal-subdirectory": 4,
+    "incompatible-dialect": 309,
+    "format-assertion-disabled": 19
+  },
+  "cases": [
+    {
+      "file": "validation/tests/id-legacy.json",
+      "case": "refs with relative uris and defs",
+      "tests": [
+        {
+          "description": "invalid on inner field",
+          "expected": false,
+          "results": {
+            "python-jsonschema": false,
+            "fastjsonschema": null,
+            "rust-jsonschema": false
+          },
+          "pairwise_disagreement": false
+        },
+        {
+          "description": "invalid on outer field",
+          "expected": false,
+          "results": {
+            "python-jsonschema": false,
+            "fastjsonschema": null,
+            "rust-jsonschema": false
+          },
+          "pairwise_disagreement": false
+        },
+        {
+          "description": "valid on both fields",
+          "expected": true,
+          "results": {
+            "python-jsonschema": true,
+            "fastjsonschema": null,
+            "rust-jsonschema": true
+          },
+          "pairwise_disagreement": false
+        }
+      ],
+      "errors": {
+        "fastjsonschema": {
+          "type": "JsonSchemaDefinitionException",
+          "detail": "Unresolvable ref: definitions"
+        }
+      }
+    },
+    {
+      "file": "validation/tests/id-legacy.json",
+      "case": "relative refs with absolute uris and defs",
+      "tests": [
+        {
+          "description": "invalid on inner field",
+          "expected": false,
+          "results": {
+            "python-jsonschema": false,
+            "fastjsonschema": null,
+            "rust-jsonschema": false
+          },
+          "pairwise_disagreement": false
+        },
+        {
+          "description": "invalid on outer field",
+          "expected": false,
+          "results": {
+            "python-jsonschema": false,
+            "fastjsonschema": null,
+            "rust-jsonschema": false
+          },
+          "pairwise_disagreement": false
+        },
+        {
+          "description": "valid on both fields",
+          "expected": true,
+          "results": {
+            "python-jsonschema": true,
+            "fastjsonschema": null,
+            "rust-jsonschema": true
+          },
+          "pairwise_disagreement": false
+        }
+      ],
+      "errors": {
+        "fastjsonschema": {
+          "type": "JsonSchemaDefinitionException",
+          "detail": "Unresolvable ref: definitions"
+        }
+      }
+    },
+    {
+      "file": "validation/tests/id-legacy.json",
+      "case": "URN ref with nested pointer ref",
+      "tests": [
+        {
+          "description": "a string is valid",
+          "expected": true,
+          "results": {
+            "python-jsonschema": true,
+            "fastjsonschema": null,
+            "rust-jsonschema": true
+          },
+          "pairwise_disagreement": false
+        },
+        {
+          "description": "a non-string is invalid",
+          "expected": false,
+          "results": {
+            "python-jsonschema": false,
+            "fastjsonschema": null,
+            "rust-jsonschema": false
+          },
+          "pairwise_disagreement": false
+        }
+      ],
+      "errors": {
+        "fastjsonschema": {
+          "type": "JsonSchemaDefinitionException",
+          "detail": "Unresolvable ref: bar"
+        }
+      }
+    },
+    {
+      "file": "validation/tests/multipleOf.json",
+      "case": "multipleOf number",
+      "tests": [
+        {
+          "description": "zero is multiple of anything",
+          "expected": true,
+          "results": {
+            "python-jsonschema": true,
+            "fastjsonschema": true,
+            "rust-jsonschema": true
+          },
+          "pairwise_disagreement": false
+        },
+        {
+          "description": "4.5 is multiple of 1.5",
+          "expected": true,
+          "results": {
+            "python-jsonschema": true,
+            "fastjsonschema": true,
+            "rust-jsonschema": true
+          },
+          "pairwise_disagreement": false
+        },
+        {
+          "description": "-4.5 is multiple of 1.5",
+          "expected": true,
+          "results": {
+            "python-jsonschema": true,
+            "fastjsonschema": true,
+            "rust-jsonschema": false
+          },
+          "pairwise_disagreement": true
+        },
+        {
+          "description": "35 is not multiple of 1.5",
+          "expected": false,
+          "results": {
+            "python-jsonschema": false,
+            "fastjsonschema": false,
+            "rust-jsonschema": false
+          },
+          "pairwise_disagreement": false
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "included_groups": 285,
+    "included_test_instances": 972,
+    "engines": {
+      "python-jsonschema": {
+        "ran": 972,
+        "errors": 0,
+        "mismatches": 0
+      },
+      "fastjsonschema": {
+        "ran": 964,
+        "errors": 8,
+        "mismatches": 0
+      },
+      "rust-jsonschema": {
+        "ran": 972,
+        "errors": 0,
+        "mismatches": 1
+      }
+    },
+    "groups_with_externalSchemas": 16,
+    "pairwise_disagreement_test_instances": 1,
+    "mismatch_groups_retained": 4
+  }
+}

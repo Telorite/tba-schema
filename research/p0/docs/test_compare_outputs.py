@@ -6,11 +6,15 @@ import unittest
 
 from compare_outputs import (
     annotation_comparison,
+    annotations,
     compare_fields,
     compare_record_descriptions,
     compare_record_links,
     gram_reference_inventory,
+    json_values_equal,
     parser_metadata_comparison,
+    projection_name_defects,
+    selected_annotation_paths,
     type_shape,
 )
 
@@ -65,8 +69,33 @@ class AnnotationTests(unittest.TestCase):
             [
                 {
                     "path": "objects.Sample.flag",
+                    "annotation_path": "default",
+                    "paired_annotation_path": "const",
                     "annotation": "default_vs_const",
                     "same_value": True,
+                }
+            ],
+        )
+
+    def test_default_const_equality_distinguishes_boolean_from_number(self):
+        left = {"type": {"kind": "bool", "default": True}}
+        right = {"type": "boolean", "const": 1}
+        counts, differences = annotation_comparison(
+            left, right, "objects.Sample.flag"
+        )
+        self.assertEqual(
+            counts,
+            {"default_vs_const": {"different_value": 1}},
+        )
+        self.assertEqual(
+            differences,
+            [
+                {
+                    "path": "objects.Sample.flag",
+                    "annotation_path": "default",
+                    "paired_annotation_path": "const",
+                    "annotation": "default_vs_const",
+                    "same_value": False,
                 }
             ],
         )
@@ -77,6 +106,104 @@ class AnnotationTests(unittest.TestCase):
         counts, differences = annotation_comparison(left, right, "methods.sample.mode")
         self.assertEqual(counts, {"enum": {"equal": 1}})
         self.assertEqual(differences, [])
+
+    def test_json_comparison_distinguishes_booleans_from_numbers_recursively(self):
+        self.assertFalse(json_values_equal(True, 1))
+        self.assertFalse(json_values_equal(False, 0))
+        self.assertFalse(json_values_equal([True, {"value": False}], [1, {"value": 0}]))
+        self.assertTrue(json_values_equal([1, {"value": 2.0}], [1.0, {"value": 2}]))
+
+    def test_bool_and_number_annotation_values_are_different(self):
+        left = {"type": {"kind": "integer", "one_of": [True]}}
+        right = {"type": "integer", "enum": [1]}
+        counts, differences = annotation_comparison(left, right, "objects.Sample.mode")
+        self.assertEqual(counts, {"enum": {"different": 1}})
+        self.assertEqual(
+            differences,
+            [
+                {
+                    "path": "objects.Sample.mode",
+                    "annotation_path": "enum",
+                    "annotation": "enum",
+                }
+            ],
+        )
+
+    def test_numeric_int_and_float_annotation_values_are_equivalent(self):
+        left = {"type": {"kind": "integer", "one_of": [1]}}
+        right = {"type": "integer", "enum": [1.0]}
+        counts, differences = annotation_comparison(left, right, "objects.Sample.mode")
+        self.assertEqual(counts, {"enum": {"equal": 1}})
+        self.assertEqual(differences, [])
+
+    def test_explicit_null_and_missing_annotation_remain_distinct(self):
+        left = {"type": {"kind": "string"}}
+        right = {"type": "string", "default": None}
+        self.assertEqual(annotations(right, "gram"), {"default": None})
+        counts, differences = annotation_comparison(left, right, "objects.Sample.value")
+        self.assertEqual(counts, {"default": {"gramio_only": 1}})
+        self.assertEqual(
+            differences,
+            [
+                {
+                    "path": "objects.Sample.value",
+                    "annotation_path": "default",
+                    "annotation": "default",
+                    "presence": "gramio_only",
+                }
+            ],
+        )
+
+    def test_empty_enum_is_preserved_when_projection_distinguishes_it(self):
+        left = {"type": {"kind": "integer", "one_of": []}}
+        right = {"type": "integer", "enum": []}
+        self.assertEqual(annotations(left["type"], "tba"), {})
+        self.assertEqual(annotations(right, "gram"), {"enum": []})
+        counts, differences = annotation_comparison(left, right, "objects.Sample.mode")
+        self.assertEqual(counts, {"enum": {"gramio_only": 1}})
+        self.assertEqual(
+            differences,
+            [
+                {
+                    "path": "objects.Sample.mode",
+                    "annotation_path": "enum",
+                    "annotation": "enum",
+                    "presence": "gramio_only",
+                }
+            ],
+        )
+
+    def test_nested_annotation_path_is_retained(self):
+        left = {
+            "type": {
+                "kind": "or",
+                "items": [
+                    {"kind": "string"},
+                    {"kind": "integer", "one_of": [True]},
+                ],
+            }
+        }
+        right = {
+            "type": "one_of",
+            "variants": [
+                {"type": "string"},
+                {"type": "integer", "enum": [1]},
+            ],
+        }
+        counts, differences = annotation_comparison(
+            left, right, "objects.Sample.mode"
+        )
+        self.assertEqual(counts, {"enum": {"different": 1}})
+        self.assertEqual(differences[0]["annotation_path"], "variants[1].enum")
+        self.assertEqual(
+            selected_annotation_paths(differences, "enum"),
+            [
+                {
+                    "path": "objects.Sample.mode",
+                    "annotation_path": "variants[1].enum",
+                }
+            ],
+        )
 
     def test_semantic_marker_remains_an_explicit_one_sided_fact(self):
         left = {"type": {"kind": "string"}}
@@ -247,6 +374,46 @@ class FieldComparisonTests(unittest.TestCase):
             result["references_to_omitted_currencies_input"],
             [{"path": "objects.Widget.fields[1]", "name": "Currencies"}],
         )
+
+
+class ProjectionValidationTests(unittest.TestCase):
+    def test_duplicate_record_and_field_names_are_reported_with_occurrences(self):
+        tba = {
+            "methods": [
+                {
+                    "name": "sample",
+                    "args": [{"name": "value"}, {"name": "value"}],
+                },
+                {"name": "sample", "args": []},
+            ]
+        }
+        gramio = {"methods": [], "objects": []}
+        self.assertEqual(
+            projection_name_defects(tba, gramio),
+            [
+                {
+                    "projection": "tba",
+                    "path": "methods",
+                    "name": "sample",
+                    "indices": [0, 1],
+                },
+                {
+                    "projection": "tba",
+                    "path": "methods[0].args",
+                    "name": "value",
+                    "indices": [0, 1],
+                },
+            ],
+        )
+
+    def test_compare_fields_fails_closed_on_duplicate_names(self):
+        rows = [
+            {"name": "sample", "args": []},
+            {"name": "sample", "args": []},
+        ]
+        with self.assertRaises(ValueError) as error:
+            compare_fields(rows, [], "methods")
+        self.assertIn("duplicate names", str(error.exception))
 
 
 if __name__ == "__main__":

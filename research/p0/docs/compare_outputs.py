@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 from urllib.parse import urlsplit
 
 EXPECTED_TBA_SHA256 = "edb6fa2edd63125b74c8f66125a5af0073507723ad78af0dac5cb69055732127"
@@ -19,6 +20,91 @@ def sha256(data):
     elif not isinstance(data, bytes):
         data = json.dumps(data, sort_keys=True, ensure_ascii=False).encode()
     return hashlib.sha256(data).hexdigest()
+
+
+def json_values_equal(left, right):
+    """Compare JSON values without Python's bool-as-int equality shortcut."""
+    if isinstance(left, bool) or isinstance(right, bool):
+        return type(left) is bool and type(right) is bool and left is right
+    if isinstance(left, (int, float)) or isinstance(right, (int, float)):
+        return (
+            isinstance(left, (int, float))
+            and isinstance(right, (int, float))
+            and left == right
+        )
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, dict):
+        return left.keys() == right.keys() and all(
+            json_values_equal(left[key], right[key]) for key in left
+        )
+    if isinstance(left, list):
+        return len(left) == len(right) and all(
+            json_values_equal(a, b) for a, b in zip(left, right)
+        )
+    return left == right
+
+
+class ProjectionDefect(ValueError):
+    """Raised when an input projection has duplicate entity/field names."""
+
+    def __init__(self, defects):
+        self.defects = defects
+        super().__init__(f"duplicate names in input projection: {defects}")
+
+
+def _duplicate_name_defects(rows, key, projection, path):
+    positions = {}
+    for index, row in enumerate(rows):
+        name = row.get(key)
+        if name is not None:
+            positions.setdefault(name, []).append(index)
+    return [
+        {
+            "projection": projection,
+            "path": path,
+            "name": name,
+            "indices": indices,
+        }
+        for name, indices in positions.items()
+        if len(indices) > 1
+    ]
+
+
+def _unique_index(rows, key, projection, path):
+    defects = _duplicate_name_defects(rows, key, projection, path)
+    if defects:
+        raise ProjectionDefect(defects)
+    return {row[key]: row for row in rows}
+
+
+def projection_name_defects(tba, gram):
+    """Return duplicate method/object/argument/field names without collapsing them."""
+    defects = []
+    for projection_name, projection, side in (
+        ("tba", tba, "tba"),
+        ("gramio", gram, "gram"),
+    ):
+        for section in ("methods", "objects"):
+            rows = projection.get(section, [])
+            defects.extend(
+                _duplicate_name_defects(rows, "name", projection_name, section)
+            )
+            field_key = "name" if side == "tba" else "key"
+            field_collection = (
+                "args" if section == "methods" and side == "tba" else
+                "parameters" if section == "methods" else
+                "fields"
+            )
+            for index, row in enumerate(rows):
+                fields = field_rows(row, side, section)
+                field_path = f"{section}[{index}].{field_collection}"
+                defects.extend(
+                    _duplicate_name_defects(
+                        fields, field_key, projection_name, field_path
+                    )
+                )
+    return defects
 
 
 def tba_kind(value):
@@ -65,8 +151,10 @@ def annotations(value, side, path=""):
     result = {}
 
     def add(key, item):
-        if item is not None and item != []:
-            result[f"{path}.{key}" if path else key] = item
+        result[f"{path}.{key}" if path else key] = item
+
+    def child_path(segment):
+        return f"{path}.{segment}" if path else segment
 
     if side == "tba":
         for key in ("default", "min", "max", "min_len", "max_len", "one_of"):
@@ -75,13 +163,23 @@ def annotations(value, side, path=""):
                 "max_len": "maxLen",
                 "one_of": "enum",
             }.get(key, key)
-            add(normalized_key, value.get(key))
+            # The TBA projection serializes absent Rust Options as null, and
+            # its one_of Vec uses [] both for “no enum” and an empty enum.
+            # Neither representation proves a source-level null/empty value.
+            if (
+                key in value
+                and value[key] is not None
+                and not (key == "one_of" and value[key] == [])
+            ):
+                add(normalized_key, value[key])
         kind = value.get("kind")
         if kind == "array" and isinstance(value.get("items"), dict):
-            result.update(annotations(value["items"], side, f"{path}.items"))
+            result.update(annotations(value["items"], side, child_path("items")))
         elif kind == "or":
             for index, item in enumerate(value.get("items", [])):
-                result.update(annotations(item, side, f"{path}.variants[{index}]"))
+                result.update(
+                    annotations(item, side, child_path(f"variants[{index}]"))
+                )
         return result
 
     for key in (
@@ -94,13 +192,16 @@ def annotations(value, side, path=""):
         "enum",
         "semanticType",
     ):
-        add(key, value.get(key))
+        if key in value:
+            add(key, value[key])
     kind = value.get("type")
     if kind == "array" and isinstance(value.get("arrayOf"), dict):
-        result.update(annotations(value["arrayOf"], side, f"{path}.items"))
+        result.update(annotations(value["arrayOf"], side, child_path("items")))
     elif kind == "one_of":
         for index, item in enumerate(value.get("variants", [])):
-            result.update(annotations(item, side, f"{path}.variants[{index}]"))
+            result.update(
+                annotations(item, side, child_path(f"variants[{index}]"))
+            )
     return result
 
 
@@ -132,8 +233,8 @@ def description_counts(left, right):
 
 
 def compare_record_descriptions(left_rows, right_rows):
-    left = {row["name"]: row for row in left_rows}
-    right = {row["name"]: row for row in right_rows}
+    left = _unique_index(left_rows, "name", "tba", "records")
+    right = _unique_index(right_rows, "name", "gramio", "records")
     exact = []
     whitespace_only = []
     non_whitespace = []
@@ -167,8 +268,8 @@ def link_fragment(value, side):
 
 
 def compare_record_links(left_rows, right_rows):
-    left = {row["name"]: row for row in left_rows}
-    right = {row["name"]: row for row in right_rows}
+    left = _unique_index(left_rows, "name", "tba", "records")
+    right = _unique_index(right_rows, "name", "gramio", "records")
     matched, missing_left, missing_right, mismatches = [], [], [], []
     for name in sorted(set(left) & set(right)):
         a = link_fragment(left[name].get("docs_link"), "tba")
@@ -251,6 +352,7 @@ def annotation_comparison(left, right, path):
         if const_path in right_annotations:
             default_const_pairs[default_path] = (
                 left_value,
+                const_path,
                 right_annotations[const_path],
             )
     paired_default_paths = set(default_const_pairs)
@@ -269,36 +371,45 @@ def annotation_comparison(left, right, path):
             or annotation_path in paired_const_paths
         ):
             continue
+        has_left = annotation_path in left_annotations
+        has_right = annotation_path in right_annotations
         left_value = left_annotations.get(annotation_path)
         right_value = right_annotations.get(annotation_path)
         left_key = annotation_path.rsplit(".", 1)[-1]
 
-        if left_value is not None and right_value is not None:
-            bucket = "equal" if left_value == right_value else "different"
+        if has_left and has_right:
+            bucket = (
+                "equal"
+                if json_values_equal(left_value, right_value)
+                else "different"
+            )
             bump(left_key, bucket)
             if bucket == "different":
                 details.append(
                     {
-                    "path": path,
-                    "annotation": left_key,
-                }
-            )
-        elif left_value is not None:
+                        "path": path,
+                        "annotation_path": annotation_path,
+                        "annotation": left_key,
+                    }
+                )
+        elif has_left:
             bucket = "tba_only"
             bump(left_key, bucket)
             details.append(
                 {
                     "path": path,
+                    "annotation_path": annotation_path,
                     "annotation": left_key,
                     "presence": "tba_only",
                 }
             )
-        elif right_value is not None:
+        elif has_right:
             bucket = "gramio_only"
             bump(left_key, bucket)
             details.append(
                 {
                     "path": path,
+                    "annotation_path": annotation_path,
                     "annotation": left_key,
                     "presence": "gramio_only",
                 }
@@ -306,12 +417,16 @@ def annotation_comparison(left, right, path):
 
     # A default and a literal constant are intentionally not normalized to
     # the same semantic role. Record exact value equality only as a diagnostic.
-    for left_value, right_value in default_const_pairs.values():
-        same = left_value == right_value
+    for default_path, (left_value, const_path, right_value) in (
+        default_const_pairs.items()
+    ):
+        same = json_values_equal(left_value, right_value)
         bump("default_vs_const", "same_value" if same else "different_value")
         details.append(
             {
                 "path": path,
+                "annotation_path": default_path,
+                "paired_annotation_path": const_path,
                 "annotation": "default_vs_const",
                 "same_value": same,
             }
@@ -321,8 +436,8 @@ def annotation_comparison(left, right, path):
 
 
 def compare_fields(left_rows, right_rows, section):
-    left = {row["name"]: row for row in left_rows}
-    right = {row["name"]: row for row in right_rows}
+    left = _unique_index(left_rows, "name", "tba", f"{section}.records")
+    right = _unique_index(right_rows, "name", "gramio", f"{section}.records")
     name_only_left = sorted(set(left) - set(right))
     name_only_right = sorted(set(right) - set(left))
     missing, extra, required, shapes = [], [], [], []
@@ -333,14 +448,18 @@ def compare_fields(left_rows, right_rows, section):
     description_whitespace_paths, description_non_whitespace_paths = [], []
 
     for record in sorted(set(left) & set(right)):
-        a = {
-            field_name(item, "tba"): item
-            for item in field_rows(left[record], "tba", section)
-        }
-        b = {
-            field_name(item, "gram"): item
-            for item in field_rows(right[record], "gram", section)
-        }
+        a = _unique_index(
+            field_rows(left[record], "tba", section),
+            "name",
+            "tba",
+            f"{section}.{record}.fields",
+        )
+        b = _unique_index(
+            field_rows(right[record], "gram", section),
+            "key",
+            "gramio",
+            f"{section}.{record}.fields",
+        )
         missing.extend((record, key) for key in sorted(set(a) - set(b)))
         extra.extend((record, key) for key in sorted(set(b) - set(a)))
         for key in sorted(set(a) & set(b)):
@@ -412,8 +531,8 @@ def compare_fields(left_rows, right_rows, section):
 
 
 def return_type_comparison(tba_methods, gram_methods):
-    left = {row["name"]: row for row in tba_methods}
-    right = {row["name"]: row for row in gram_methods}
+    left = _unique_index(tba_methods, "name", "tba", "methods")
+    right = _unique_index(gram_methods, "name", "gramio", "methods")
     shape_mismatches = []
     annotation_counts = {}
     annotation_differences = []
@@ -458,8 +577,12 @@ def union_signature_gram(row):
 
 
 def object_shape_comparison(tba, gram):
-    tba_rows = {row["name"]: row for row in tba.get("objects", [])}
-    gram_rows = {row["name"]: row for row in gram.get("objects", [])}
+    tba_rows = _unique_index(
+        tba.get("objects", []), "name", "tba", "objects"
+    )
+    gram_rows = _unique_index(
+        gram.get("objects", []), "name", "gramio", "objects"
+    )
     tba_counts, gram_counts = {}, {}
     for row in tba_rows.values():
         kind = row.get("data", {}).get("kind", "missing")
@@ -544,7 +667,9 @@ def iter_references(value):
 
 
 def gram_reference_inventory(gram):
-    objects = {row["name"]: row for row in gram.get("objects", [])}
+    objects = _unique_index(
+        gram.get("objects", []), "name", "gramio", "objects"
+    )
     references = []
     anchor_mismatches = []
     missing_reference_anchors = []
@@ -604,6 +729,39 @@ def gram_reference_inventory(gram):
     }
 
 
+def selected_annotation_paths(
+    differences, annotation, *, presence=None, same_value=None
+):
+    selected = [
+        item for item in differences if item["annotation"] == annotation
+    ]
+    if presence is not None:
+        selected = [item for item in selected if item.get("presence") == presence]
+    if same_value is not None:
+        selected = [
+            item for item in selected if item.get("same_value") is same_value
+        ]
+    return sorted(
+        [
+            {
+                "path": item["path"],
+                "annotation_path": item["annotation_path"],
+                **(
+                    {"paired_annotation_path": item["paired_annotation_path"]}
+                    if "paired_annotation_path" in item
+                    else {}
+                ),
+            }
+            for item in selected
+        ],
+        key=lambda item: (
+            item["path"],
+            item["annotation_path"],
+            item.get("paired_annotation_path", ""),
+        ),
+    )
+
+
 def compact_report(output):
     def annotation_differences(section):
         return section["annotation_comparison"]["differences"]
@@ -613,16 +771,12 @@ def compact_report(output):
     method_returns = output["methods"]["return_types"]
 
     def selected_paths(section, annotation, *, presence=None, same_value=None):
-        selected = [
-            item
-            for item in annotation_differences(section)
-            if item["annotation"] == annotation
-        ]
-        if presence is not None:
-            selected = [item for item in selected if item.get("presence") == presence]
-        if same_value is not None:
-            selected = [item for item in selected if item.get("same_value") is same_value]
-        return sorted(item["path"] for item in selected)
+        return selected_annotation_paths(
+            annotation_differences(section),
+            annotation,
+            presence=presence,
+            same_value=same_value,
+        )
 
     return {
         "scope": output["scope"],
@@ -759,8 +913,38 @@ def main():
 
     tba = json.loads(tba_path.read_text())
     gram = json.loads(gram_path.read_text())
-    tba_methods = {row["name"]: row for row in tba.get("methods", [])}
-    gram_methods = {row["name"]: row for row in gram.get("methods", [])}
+    projection_defects = projection_name_defects(tba, gram)
+    if projection_defects:
+        result = {
+            "status": "invalid_input_projection",
+            "input_sha256": {
+                "tba_projection": tba_hash,
+                "gramio_projection": gram_hash,
+            },
+            "projection_defects": projection_defects,
+        }
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(
+            json.dumps(result, indent=2, ensure_ascii=False) + "\n"
+        )
+        print(
+            json.dumps(
+                {
+                    "status": result["status"],
+                    "projection_defects": len(projection_defects),
+                    "report_sha256": sha256(args.output),
+                },
+                sort_keys=True,
+            )
+        )
+        return 2
+
+    tba_methods = _unique_index(
+        tba.get("methods", []), "name", "tba", "methods"
+    )
+    gram_methods = _unique_index(
+        gram.get("methods", []), "name", "gramio", "methods"
+    )
     multipart_tba = {
         row["name"] for row in tba.get("methods", []) if row.get("hasMultipart")
     }
@@ -861,7 +1045,8 @@ def main():
             sort_keys=True,
         )
     )
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

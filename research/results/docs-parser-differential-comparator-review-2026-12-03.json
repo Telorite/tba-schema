@@ -1,0 +1,3852 @@
+{
+  "scope": "same-capture parser projection comparison; no raw HTML, descriptions or full parser outputs retained",
+  "input_sha256": {
+    "tba_projection": "edb6fa2edd63125b74c8f66125a5af0073507723ad78af0dac5cb69055732127",
+    "gramio_projection": "ae794b60cd839172bf35b4625cfd1332ef774b9a55b3b5180d5797fb15ee6331"
+  },
+  "version_claims": {
+    "tba_parser": "10.5.0",
+    "gramio": {
+      "major": 10,
+      "minor": 5,
+      "release_date": {
+        "year": 2026,
+        "month": 11,
+        "day": 22
+      }
+    }
+  },
+  "parser_metadata_comparison": {
+    "tba_version_representation": "semver_string",
+    "gramio_version_representation": "structured",
+    "tba_major_minor": [
+      10,
+      5
+    ],
+    "gramio_major_minor": [
+      10,
+      5
+    ],
+    "major_minor_match": true,
+    "gramio_release_date": {
+      "year": 2026,
+      "month": 11,
+      "day": 22
+    },
+    "recent_changes_present": {
+      "tba": true,
+      "gramio": false
+    }
+  },
+  "methods": {
+    "counts": {
+      "tba": 194,
+      "gramio": 194,
+      "common": 194,
+      "parameters_compared": 997
+    },
+    "name_or_requiredness_mismatches": {
+      "method_names": {
+        "tba_only": [],
+        "gramio_only": []
+      },
+      "parameter_names_missing_in_gramio": [],
+      "parameter_names_extra_in_gramio": [],
+      "requiredness": []
+    },
+    "parameter_type_shape_mismatches": [
+      {
+        "record": "createInvoiceLink",
+        "field": "currency",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "reference",
+          "name": "Currencies"
+        }
+      },
+      {
+        "record": "sendInvoice",
+        "field": "currency",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "reference",
+          "name": "Currencies"
+        }
+      }
+    ],
+    "parameter_annotation_differences": {
+      "enum_value_mismatch_paths": [
+        {
+          "path": "methods.createNewStickerSet.sticker_type",
+          "annotation_path": "enum"
+        },
+        {
+          "path": "methods.postStory.active_period",
+          "annotation_path": "enum"
+        },
+        {
+          "path": "methods.repostStory.active_period",
+          "annotation_path": "enum"
+        }
+      ],
+      "tba_default_only_paths": [
+        {
+          "path": "methods.answerCallbackQuery.show_alert",
+          "annotation_path": "default"
+        }
+      ],
+      "gramio_default_only_paths": [],
+      "semantic_marker_only_in_gramio_paths": [
+        {
+          "path": "methods.copyMessage.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.editEphemeralMessageCaption.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.editEphemeralMessageText.text",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.editMessageCaption.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.editMessageText.text",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.editStory.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.getUpdates.allowed_updates",
+          "annotation_path": "items.semanticType"
+        },
+        {
+          "path": "methods.giftPremiumSubscription.text",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.postStory.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.sendAnimation.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.sendAudio.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.sendDocument.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.sendGift.text",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.sendLivePhoto.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.sendMessage.text",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.sendMessageDraft.text",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.sendPaidMedia.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.sendPhoto.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.sendPoll.description",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.sendPoll.explanation",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.sendPoll.question",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.sendSharedWidget.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.sendVideo.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.sendVoice.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.sendWidget.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.setWebhook.allowed_updates",
+          "annotation_path": "items.semanticType"
+        },
+        {
+          "path": "methods.verifyChat.custom_description",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "methods.verifyUser.custom_description",
+          "annotation_path": "semanticType"
+        }
+      ],
+      "property_counts": {
+        "default": {
+          "equal": 14,
+          "tba_only": 1
+        },
+        "maxLen": {
+          "equal": 54
+        },
+        "minLen": {
+          "equal": 54
+        },
+        "enum": {
+          "equal": 10,
+          "different": 3
+        },
+        "semanticType": {
+          "gramio_only": 28
+        },
+        "max": {
+          "equal": 4
+        },
+        "min": {
+          "equal": 4
+        }
+      }
+    },
+    "return_type_shape_mismatches": [],
+    "return_default_vs_const_paths": [
+      {
+        "path": "methods.addStickerToSet.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.answerCallbackQuery.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.answerChatJoinRequestQuery.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.answerInlineQuery.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.answerPreCheckoutQuery.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.answerShippingQuery.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.answerWidgetQuery.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.approveChatJoinRequest.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.approveSuggestedPost.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.banChatMember.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.banChatSenderChat.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.close.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.closeForumTopic.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.closeGeneralForumTopic.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.convertGiftToStars.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.createNewStickerSet.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.declineChatJoinRequest.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.declineSuggestedPost.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.deleteAllMessageReactions.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.deleteBusinessAccountGift.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.deleteBusinessMessages.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.deleteChatPhoto.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.deleteChatStickerSet.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.deleteEphemeralMessage.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.deleteForumTopic.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.deleteMessage.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.deleteMessageReaction.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.deleteMessages.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.deleteMyCommands.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.deleteStickerFromSet.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.deleteStickerSet.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.deleteStory.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.deleteWebhook.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.editEphemeralMessageCaption.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.editEphemeralMessageMedia.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.editEphemeralMessageReplyMarkup.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.editEphemeralMessageText.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.editForumTopic.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.editGeneralForumTopic.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.editMessageCaption.return",
+        "annotation_path": "variants[1].default",
+        "paired_annotation_path": "variants[1].const"
+      },
+      {
+        "path": "methods.editMessageLiveLocation.return",
+        "annotation_path": "variants[1].default",
+        "paired_annotation_path": "variants[1].const"
+      },
+      {
+        "path": "methods.editMessageMedia.return",
+        "annotation_path": "variants[1].default",
+        "paired_annotation_path": "variants[1].const"
+      },
+      {
+        "path": "methods.editMessageReplyMarkup.return",
+        "annotation_path": "variants[1].default",
+        "paired_annotation_path": "variants[1].const"
+      },
+      {
+        "path": "methods.editMessageText.return",
+        "annotation_path": "variants[1].default",
+        "paired_annotation_path": "variants[1].const"
+      },
+      {
+        "path": "methods.editMessageWidgetData.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.editSharedWidgetData.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.editUserStarSubscription.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.giftPremiumSubscription.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.hideGeneralForumTopic.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.leaveChat.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.logOut.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.pinChatMessage.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.promoteChatMember.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.readBusinessMessage.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.refundStarPayment.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.removeBusinessAccountProfilePhoto.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.removeChatVerification.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.removeMyProfilePhoto.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.removeUserVerification.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.reopenForumTopic.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.reopenGeneralForumTopic.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.replaceStickerInSet.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.restrictChatMember.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.sendChatAction.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.sendChatJoinRequestWebApp.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.sendGift.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.sendMessageDraft.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.sendRichMessageDraft.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setBusinessAccountBio.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setBusinessAccountGiftSettings.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setBusinessAccountName.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setBusinessAccountProfilePhoto.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setBusinessAccountUsername.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setChatAdministratorCustomTitle.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setChatDescription.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setChatMemberTag.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setChatMenuButton.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setChatPermissions.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setChatPhoto.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setChatStickerSet.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setChatTitle.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setCustomEmojiStickerSetThumbnail.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setGameScore.return",
+        "annotation_path": "variants[1].default",
+        "paired_annotation_path": "variants[1].const"
+      },
+      {
+        "path": "methods.setManagedBotAccessSettings.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setMessageReaction.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setMyCommands.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setMyDefaultAdministratorRights.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setMyDescription.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setMyName.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setMyProfilePhoto.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setMySettings.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setMyShortDescription.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setPassportDataErrors.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setStickerEmojiList.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setStickerKeywords.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setStickerMaskPosition.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setStickerPositionInSet.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setStickerSetThumbnail.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setStickerSetTitle.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setUserEmojiStatus.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.setWebhook.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.stopMessageLiveLocation.return",
+        "annotation_path": "variants[1].default",
+        "paired_annotation_path": "variants[1].const"
+      },
+      {
+        "path": "methods.transferBusinessAccountStars.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.transferGift.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.unbanChatMember.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.unbanChatSenderChat.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.unhideGeneralForumTopic.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.unpinAllChatMessages.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.unpinAllForumTopicMessages.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.unpinAllGeneralForumTopicMessages.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.unpinChatMessage.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.upgradeGift.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.verifyChat.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      },
+      {
+        "path": "methods.verifyUser.return",
+        "annotation_path": "default",
+        "paired_annotation_path": "const"
+      }
+    ],
+    "multipart": {
+      "tba_count": 31,
+      "gramio_count": 31,
+      "names_only_tba": [],
+      "names_only_gramio": []
+    },
+    "parameter_description_equality_counts": {
+      "exact_equal": 987,
+      "equal_after_whitespace_collapse": 989,
+      "whitespace_only_difference_paths": [
+        "methods.answerCallbackQuery.url",
+        "methods.getUpdates.allowed_updates"
+      ],
+      "non_whitespace_difference_paths": [
+        "methods.getUpdates.offset",
+        "methods.sendAnimation.thumbnail",
+        "methods.sendAudio.thumbnail",
+        "methods.sendDice.emoji",
+        "methods.sendDocument.thumbnail",
+        "methods.sendVideo.cover",
+        "methods.sendVideo.thumbnail",
+        "methods.sendVideoNote.thumbnail"
+      ]
+    },
+    "method_description_comparison": {
+      "compared": 194,
+      "exact_equal": 191,
+      "equal_after_whitespace_collapse": 191,
+      "whitespace_only_difference_paths": [],
+      "non_whitespace_difference_paths": [
+        "answerCallbackQuery",
+        "getGameHighScores",
+        "sendChatAction"
+      ]
+    },
+    "method_link_comparison": {
+      "common_records": 194,
+      "matching_link_fragments": [
+        "addStickerToSet",
+        "answerCallbackQuery",
+        "answerChatJoinRequestQuery",
+        "answerGuestQuery",
+        "answerInlineQuery",
+        "answerPreCheckoutQuery",
+        "answerShippingQuery",
+        "answerWebAppQuery",
+        "answerWidgetQuery",
+        "approveChatJoinRequest",
+        "approveSuggestedPost",
+        "banChatMember",
+        "banChatSenderChat",
+        "close",
+        "closeForumTopic",
+        "closeGeneralForumTopic",
+        "convertGiftToStars",
+        "copyMessage",
+        "copyMessages",
+        "createChatInviteLink",
+        "createChatSubscriptionInviteLink",
+        "createForumTopic",
+        "createInvoiceLink",
+        "createNewStickerSet",
+        "declineChatJoinRequest",
+        "declineSuggestedPost",
+        "deleteAllMessageReactions",
+        "deleteBusinessAccountGift",
+        "deleteBusinessMessages",
+        "deleteChatPhoto",
+        "deleteChatStickerSet",
+        "deleteEphemeralMessage",
+        "deleteForumTopic",
+        "deleteMessage",
+        "deleteMessageReaction",
+        "deleteMessages",
+        "deleteMyCommands",
+        "deleteStickerFromSet",
+        "deleteStickerSet",
+        "deleteStory",
+        "deleteWebhook",
+        "editChatInviteLink",
+        "editChatSubscriptionInviteLink",
+        "editEphemeralMessageCaption",
+        "editEphemeralMessageMedia",
+        "editEphemeralMessageReplyMarkup",
+        "editEphemeralMessageText",
+        "editForumTopic",
+        "editGeneralForumTopic",
+        "editMessageCaption",
+        "editMessageChecklist",
+        "editMessageLiveLocation",
+        "editMessageMedia",
+        "editMessageReplyMarkup",
+        "editMessageText",
+        "editMessageWidgetData",
+        "editSharedWidgetData",
+        "editStory",
+        "editUserStarSubscription",
+        "exportChatInviteLink",
+        "forwardMessage",
+        "forwardMessages",
+        "getAvailableGifts",
+        "getBusinessAccountGifts",
+        "getBusinessAccountStarBalance",
+        "getBusinessConnection",
+        "getChat",
+        "getChatAdministrators",
+        "getChatGifts",
+        "getChatMember",
+        "getChatMemberCount",
+        "getChatMenuButton",
+        "getChatShareThemeBackdrops",
+        "getCustomEmojiStickers",
+        "getFile",
+        "getForumTopicIconStickers",
+        "getGameHighScores",
+        "getManagedBotAccessSettings",
+        "getManagedBotToken",
+        "getMe",
+        "getMyCommands",
+        "getMyDefaultAdministratorRights",
+        "getMyDescription",
+        "getMyName",
+        "getMyShortDescription",
+        "getMyStarBalance",
+        "getStarTransactions",
+        "getStickerSet",
+        "getUniqueGift",
+        "getUpdates",
+        "getUserChatBoosts",
+        "getUserGifts",
+        "getUserPersonalChatMessages",
+        "getUserProfileAudios",
+        "getUserProfilePhotos",
+        "getWebhookInfo",
+        "giftPremiumSubscription",
+        "hideGeneralForumTopic",
+        "leaveChat",
+        "logOut",
+        "pinChatMessage",
+        "postStory",
+        "promoteChatMember",
+        "readBusinessMessage",
+        "refundStarPayment",
+        "removeBusinessAccountProfilePhoto",
+        "removeChatVerification",
+        "removeMyProfilePhoto",
+        "removeUserVerification",
+        "reopenForumTopic",
+        "reopenGeneralForumTopic",
+        "replaceManagedBotToken",
+        "replaceStickerInSet",
+        "repostStory",
+        "restrictChatMember",
+        "revokeChatInviteLink",
+        "savePreparedInlineMessage",
+        "savePreparedKeyboardButton",
+        "sendAnimation",
+        "sendAudio",
+        "sendChatAction",
+        "sendChatJoinRequestWebApp",
+        "sendChecklist",
+        "sendContact",
+        "sendDice",
+        "sendDocument",
+        "sendGame",
+        "sendGift",
+        "sendInvoice",
+        "sendLivePhoto",
+        "sendLocation",
+        "sendMediaGroup",
+        "sendMessage",
+        "sendMessageDraft",
+        "sendPaidMedia",
+        "sendPhoto",
+        "sendPoll",
+        "sendRichMessage",
+        "sendRichMessageDraft",
+        "sendSharedWidget",
+        "sendSticker",
+        "sendVenue",
+        "sendVideo",
+        "sendVideoNote",
+        "sendVoice",
+        "sendWidget",
+        "setBusinessAccountBio",
+        "setBusinessAccountGiftSettings",
+        "setBusinessAccountName",
+        "setBusinessAccountProfilePhoto",
+        "setBusinessAccountUsername",
+        "setChatAdministratorCustomTitle",
+        "setChatDescription",
+        "setChatMemberTag",
+        "setChatMenuButton",
+        "setChatPermissions",
+        "setChatPhoto",
+        "setChatStickerSet",
+        "setChatTitle",
+        "setCustomEmojiStickerSetThumbnail",
+        "setGameScore",
+        "setManagedBotAccessSettings",
+        "setMessageReaction",
+        "setMyCommands",
+        "setMyDefaultAdministratorRights",
+        "setMyDescription",
+        "setMyName",
+        "setMyProfilePhoto",
+        "setMySettings",
+        "setMyShortDescription",
+        "setPassportDataErrors",
+        "setStickerEmojiList",
+        "setStickerKeywords",
+        "setStickerMaskPosition",
+        "setStickerPositionInSet",
+        "setStickerSetThumbnail",
+        "setStickerSetTitle",
+        "setUserEmojiStatus",
+        "setWebhook",
+        "stopMessageLiveLocation",
+        "stopPoll",
+        "transferBusinessAccountStars",
+        "transferGift",
+        "unbanChatMember",
+        "unbanChatSenderChat",
+        "unhideGeneralForumTopic",
+        "unpinAllChatMessages",
+        "unpinAllForumTopicMessages",
+        "unpinAllGeneralForumTopicMessages",
+        "unpinChatMessage",
+        "upgradeGift",
+        "uploadStickerFile",
+        "verifyChat",
+        "verifyUser"
+      ],
+      "tba_link_missing": [],
+      "gramio_anchor_missing": [],
+      "fragment_mismatches": [],
+      "tba_record_count": 194,
+      "tba_records_with_docs_link": 194,
+      "gramio_record_count": 194,
+      "gramio_records_with_anchor": 194
+    }
+  },
+  "objects": {
+    "shape_inventory": {
+      "tba_object_count": 426,
+      "gramio_object_count": 429,
+      "names_only_tba": [],
+      "names_only_gramio": [
+        "APIResponse",
+        "APIResponseError",
+        "APIResponseOk"
+      ],
+      "shape_counts": {
+        "tba": {
+          "fields": 387,
+          "elements": 29,
+          "unknown": 10
+        },
+        "gramio": {
+          "fields": 389,
+          "oneOf": 30,
+          "unknown": 9,
+          "file": 1
+        }
+      },
+      "shape_mismatches": [
+        {
+          "object": "InputFile",
+          "tba_shape": "unknown",
+          "gramio_shape": "file"
+        }
+      ],
+      "union_variant_mismatches": []
+    },
+    "field_counts": {
+      "common_objects": 426,
+      "field_pairs_compared": 1992
+    },
+    "field_name_or_requiredness_mismatches": {
+      "field_names_missing_in_gramio": [],
+      "field_names_extra_in_gramio": [],
+      "requiredness": []
+    },
+    "field_type_shape_mismatches": [
+      {
+        "record": "InputInvoiceMessageContent",
+        "field": "currency",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "reference",
+          "name": "Currencies"
+        }
+      },
+      {
+        "record": "InputMediaAnimation",
+        "field": "media",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputMediaAnimation",
+        "field": "thumbnail",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputMediaAudio",
+        "field": "media",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputMediaAudio",
+        "field": "thumbnail",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputMediaDocument",
+        "field": "media",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputMediaDocument",
+        "field": "thumbnail",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputMediaLivePhoto",
+        "field": "media",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputMediaLivePhoto",
+        "field": "photo",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputMediaPhoto",
+        "field": "media",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputMediaSticker",
+        "field": "media",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputMediaVideo",
+        "field": "cover",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputMediaVideo",
+        "field": "media",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputMediaVideo",
+        "field": "thumbnail",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputMediaVoiceNote",
+        "field": "media",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputPaidMediaLivePhoto",
+        "field": "media",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputPaidMediaLivePhoto",
+        "field": "photo",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputPaidMediaPhoto",
+        "field": "media",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputPaidMediaVideo",
+        "field": "cover",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputPaidMediaVideo",
+        "field": "media",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputPaidMediaVideo",
+        "field": "thumbnail",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputProfilePhotoAnimated",
+        "field": "animation",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputProfilePhotoStatic",
+        "field": "photo",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputSticker",
+        "field": "sticker",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputStoryContentPhoto",
+        "field": "photo",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "InputStoryContentVideo",
+        "field": "video",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "one_of",
+          "variants": [
+            {
+              "kind": "reference",
+              "name": "InputFile"
+            },
+            {
+              "kind": "string"
+            }
+          ]
+        }
+      },
+      {
+        "record": "Invoice",
+        "field": "currency",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "reference",
+          "name": "Currencies"
+        }
+      },
+      {
+        "record": "PreCheckoutQuery",
+        "field": "currency",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "reference",
+          "name": "Currencies"
+        }
+      },
+      {
+        "record": "RefundedPayment",
+        "field": "currency",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "reference",
+          "name": "Currencies"
+        }
+      },
+      {
+        "record": "SuccessfulPayment",
+        "field": "currency",
+        "tba": {
+          "kind": "string"
+        },
+        "gramio": {
+          "kind": "reference",
+          "name": "Currencies"
+        }
+      }
+    ],
+    "field_annotation_differences": {
+      "default_vs_const": {
+        "paths": [
+          {
+            "path": "objects.BackgroundFillFreeformGradient.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BackgroundFillGradient.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BackgroundFillSolid.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BackgroundTypeChatTheme.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BackgroundTypeFill.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BackgroundTypePattern.is_inverted",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BackgroundTypePattern.is_moving",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BackgroundTypePattern.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BackgroundTypeWallpaper.is_blurred",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BackgroundTypeWallpaper.is_moving",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BackgroundTypeWallpaper.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BotCommandScopeAllChatAdministrators.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BotCommandScopeAllGroupChats.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BotCommandScopeAllPrivateChats.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BotCommandScopeChat.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BotCommandScopeChatAdministrators.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BotCommandScopeChatMember.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BotCommandScopeDefault.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BotFullInfo.is_bot",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BusinessBotRights.can_change_gift_settings",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BusinessBotRights.can_convert_gifts_to_stars",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BusinessBotRights.can_delete_all_messages",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BusinessBotRights.can_delete_sent_messages",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BusinessBotRights.can_edit_bio",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BusinessBotRights.can_edit_name",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BusinessBotRights.can_edit_profile_photo",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BusinessBotRights.can_edit_username",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BusinessBotRights.can_manage_stories",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BusinessBotRights.can_read_messages",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BusinessBotRights.can_reply",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BusinessBotRights.can_transfer_and_upgrade_gifts",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BusinessBotRights.can_transfer_stars",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.BusinessBotRights.can_view_gifts_and_stars",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.Chat.is_direct_messages",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.Chat.is_forum",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatBoostSourceGiftCode.source",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatBoostSourceGiveaway.is_unclaimed",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatBoostSourceGiveaway.source",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatBoostSourcePremium.source",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatFullInfo.can_send_paid_media",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatFullInfo.can_set_sticker_set",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatFullInfo.has_aggressive_anti_spam_enabled",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatFullInfo.has_hidden_members",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatFullInfo.has_private_forwards",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatFullInfo.has_protected_content",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatFullInfo.has_restricted_voice_and_video_messages",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatFullInfo.has_visible_history",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatFullInfo.is_direct_messages",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatFullInfo.is_forum",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatFullInfo.join_by_request",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatFullInfo.join_to_send_messages",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatMemberAdministrator.status",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatMemberBanned.status",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatMemberLeft.status",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatMemberMember.status",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatMemberOwner.status",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatMemberRestricted.status",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatShareThemeEmoji.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ChatShareThemeUniqueGift.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.Checklist.others_can_add_tasks",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.Checklist.others_can_mark_tasks_as_done",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.EmojiTypeCustomEmoji.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.EmojiTypeEmoji.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ExternalReplyInfo.has_media_spoiler",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ForceReply.force_reply",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ForumTopic.is_name_implicit",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ForumTopicCreated.is_name_implicit",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.Gift.has_colors",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.Gift.is_premium",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.GiftInfo.can_be_upgraded",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.GiftInfo.is_private",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.GiftInfo.is_upgrade_separate",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.Giveaway.has_public_winners",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.Giveaway.only_new_members",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.GiveawayCompleted.is_star_giveaway",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.GiveawayWinners.only_new_members",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.GiveawayWinners.was_refunded",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InlineQueryResultArticle.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InlineQueryResultAudio.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InlineQueryResultCachedAudio.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InlineQueryResultCachedDocument.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InlineQueryResultCachedGif.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InlineQueryResultCachedMpeg4Gif.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InlineQueryResultCachedPhoto.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InlineQueryResultCachedSticker.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InlineQueryResultCachedVideo.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InlineQueryResultCachedVoice.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InlineQueryResultContact.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InlineQueryResultDocument.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InlineQueryResultGame.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InlineQueryResultGif.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InlineQueryResultLocation.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InlineQueryResultMpeg4Gif.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InlineQueryResultPhoto.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InlineQueryResultVenue.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InlineQueryResultVideo.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InlineQueryResultVoice.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputMediaAnimation.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputMediaAudio.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputMediaDocument.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputMediaLink.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputMediaLivePhoto.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputMediaLocation.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputMediaPhoto.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputMediaSticker.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputMediaVenue.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputMediaVideo.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputMediaVoiceNote.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputPaidMediaLivePhoto.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputPaidMediaPhoto.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputPaidMediaVideo.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputProfilePhotoAnimated.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputProfilePhotoStatic.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockAnchor.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockAnimation.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockAudio.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockBlockQuotation.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockButtons.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockCollage.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockDetails.is_open",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockDetails.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockDivider.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockDocument.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockExpandableBlockQuotation.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockFooter.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockList.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockListItem.has_checkbox",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockListItem.is_checked",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockMap.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockMathematicalExpression.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockParagraph.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockPhoto.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockPreformatted.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockPullQuotation.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockSectionHeading.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockSlideshow.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockTable.is_bordered",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockTable.is_compact",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockTable.is_striped",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockTable.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockThinking.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockVideo.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputRichBlockVoiceNote.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputStoryContentPhoto.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.InputStoryContentVideo.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.MenuButtonCommands.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.MenuButtonDefault.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.MenuButtonWebApp.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.Message.channel_chat_created",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.Message.delete_chat_photo",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.Message.group_chat_created",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.Message.has_media_spoiler",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.Message.has_protected_content",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.Message.is_automatic_forward",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.Message.is_from_offline",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.Message.is_paid_post",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.Message.is_topic_message",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.Message.show_caption_above_media",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.Message.supergroup_chat_created",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.MessageOriginChannel.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.MessageOriginChat.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.MessageOriginHiddenUser.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.MessageOriginUser.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.OwnedGiftRegular.can_be_upgraded",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.OwnedGiftRegular.is_private",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.OwnedGiftRegular.is_saved",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.OwnedGiftRegular.is_upgrade_separate",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.OwnedGiftRegular.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.OwnedGiftRegular.was_refunded",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.OwnedGiftUnique.can_be_transferred",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.OwnedGiftUnique.is_saved",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.OwnedGiftUnique.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.PaidMediaLivePhoto.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.PaidMediaPhoto.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.PaidMediaPreview.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.PaidMediaVideo.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.PassportElementErrorDataField.source",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.PassportElementErrorFile.source",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.PassportElementErrorFiles.source",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.PassportElementErrorFrontSide.source",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.PassportElementErrorReverseSide.source",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.PassportElementErrorSelfie.source",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.PassportElementErrorTranslationFile.source",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.PassportElementErrorTranslationFiles.source",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.PassportElementErrorUnspecified.source",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ReactionTypeCustomEmoji.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ReactionTypeEmoji.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ReactionTypePaid.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RefundedPayment.currency",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.ReplyKeyboardRemove.remove_keyboard",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RevenueWithdrawalStateFailed.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RevenueWithdrawalStatePending.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RevenueWithdrawalStateSucceeded.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockAnchor.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockAnimation.has_spoiler",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockAnimation.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockAudio.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockBlockQuotation.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockButtons.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockCollage.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockDetails.is_open",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockDetails.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockDivider.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockDocument.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockExpandableBlockQuotation.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockFooter.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockList.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockListItem.has_checkbox",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockListItem.is_checked",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockMap.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockMathematicalExpression.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockParagraph.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockPhoto.has_spoiler",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockPhoto.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockPreformatted.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockPullQuotation.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockSectionHeading.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockSlideshow.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockTable.is_bordered",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockTable.is_compact",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockTable.is_striped",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockTable.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockTableCell.is_header",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockThinking.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockVideo.has_spoiler",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockVideo.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichBlockVoiceNote.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextAnchor.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextAnchorLink.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextBankCardNumber.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextBold.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextBotCommand.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextButton.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextCashtag.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextCode.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextCustomEmoji.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextDateTime.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextEmailAddress.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextHashtag.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextItalic.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextMarked.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextMathematicalExpression.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextMention.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextPhoneNumber.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextReference.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextReferenceLink.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextSpoiler.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextStrikethrough.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextSubscript.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextSuperscript.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextTextMention.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextTonAddress.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextUnderline.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.RichTextUrl.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.Sticker.needs_repainting",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.StoryAreaTypeLink.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.StoryAreaTypeLocation.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.StoryAreaTypeSuggestedReaction.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.StoryAreaTypeUniqueGift.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.StoryAreaTypeWeather.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.SuccessfulPayment.is_first_recurring",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.SuccessfulPayment.is_recurring",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.TextQuote.is_manual",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.TransactionPartnerAffiliateProgram.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.TransactionPartnerChat.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.TransactionPartnerFragment.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.TransactionPartnerOther.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.TransactionPartnerTelegramAds.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.TransactionPartnerTelegramApi.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.TransactionPartnerUser.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.UniqueGift.is_burned",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.UniqueGift.is_from_blockchain",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.UniqueGift.is_premium",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.UniqueGiftInfo.is_private",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.User.added_to_attachment_menu",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.User.is_premium",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.WidgetQueryTypeData.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.WidgetQueryTypeSentTransaction.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          },
+          {
+            "path": "objects.WidgetQueryTypeSignData.type",
+            "annotation_path": "default",
+            "paired_annotation_path": "const"
+          }
+        ],
+        "different_value_paths": []
+      },
+      "enum_value_mismatch_paths": [
+        {
+          "path": "objects.InputRichBlockListItem.type",
+          "annotation_path": "enum"
+        },
+        {
+          "path": "objects.KeyboardButtonRequestManagedBot.suggested_username",
+          "annotation_path": "enum"
+        },
+        {
+          "path": "objects.RichBlockListItem.type",
+          "annotation_path": "enum"
+        },
+        {
+          "path": "objects.VideoQuality.codec",
+          "annotation_path": "enum"
+        }
+      ],
+      "tba_default_only_paths": [
+        {
+          "path": "objects.ReplyKeyboardMarkup.is_persistent",
+          "annotation_path": "default"
+        },
+        {
+          "path": "objects.ReplyKeyboardMarkup.one_time_keyboard",
+          "annotation_path": "default"
+        },
+        {
+          "path": "objects.ReplyKeyboardMarkup.resize_keyboard",
+          "annotation_path": "default"
+        }
+      ],
+      "gramio_default_only_paths": [
+        {
+          "path": "objects.InputProfilePhotoAnimated.main_frame_timestamp",
+          "annotation_path": "default"
+        },
+        {
+          "path": "objects.InputStoryContentVideo.cover_frame_timestamp",
+          "annotation_path": "default"
+        }
+      ],
+      "semantic_marker_only_in_gramio_paths": [
+        {
+          "path": "objects.InlineQueryResultAudio.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InlineQueryResultCachedAudio.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InlineQueryResultCachedDocument.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InlineQueryResultCachedGif.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InlineQueryResultCachedMpeg4Gif.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InlineQueryResultCachedPhoto.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InlineQueryResultCachedVideo.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InlineQueryResultCachedVoice.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InlineQueryResultDocument.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InlineQueryResultGif.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InlineQueryResultMpeg4Gif.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InlineQueryResultPhoto.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InlineQueryResultVideo.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InlineQueryResultVoice.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InputChecklist.title",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InputChecklistTask.text",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InputMediaAnimation.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InputMediaAudio.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InputMediaDocument.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InputMediaLivePhoto.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InputMediaPhoto.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InputMediaVideo.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InputMediaVoiceNote.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InputPollOption.text",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InputSharedWidgetMessageContent.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InputTextMessageContent.message_text",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.InputWidgetMessageContent.caption",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.ReplyParameters.quote",
+          "annotation_path": "semanticType"
+        },
+        {
+          "path": "objects.WebhookInfo.allowed_updates",
+          "annotation_path": "items.semanticType"
+        }
+      ],
+      "property_counts": {
+        "default_vs_const": {
+          "same_value": 279
+        },
+        "maxLen": {
+          "equal": 42
+        },
+        "minLen": {
+          "equal": 42
+        },
+        "enum": {
+          "equal": 40,
+          "different": 4
+        },
+        "default": {
+          "equal": 5,
+          "gramio_only": 2,
+          "tba_only": 3
+        },
+        "semanticType": {
+          "gramio_only": 29
+        }
+      }
+    },
+    "field_description_equality_counts": {
+      "exact_equal": 1957,
+      "equal_after_whitespace_collapse": 1963,
+      "whitespace_only_difference_paths": [
+        "objects.InlineKeyboardButton.callback_game",
+        "objects.InlineKeyboardButton.switch_inline_query_current_chat",
+        "objects.InlineQueryResultsButton.start_parameter",
+        "objects.LoginUrl.url",
+        "objects.ReplyKeyboardMarkup.selective",
+        "objects.ReplyKeyboardRemove.selective"
+      ],
+      "non_whitespace_difference_paths": [
+        "objects.Dice.value",
+        "objects.InlineKeyboardButton.pay",
+        "objects.InputMediaAnimation.media",
+        "objects.InputMediaAnimation.thumbnail",
+        "objects.InputMediaAudio.media",
+        "objects.InputMediaAudio.thumbnail",
+        "objects.InputMediaDocument.media",
+        "objects.InputMediaDocument.thumbnail",
+        "objects.InputMediaLivePhoto.media",
+        "objects.InputMediaLivePhoto.photo",
+        "objects.InputMediaPhoto.media",
+        "objects.InputMediaSticker.media",
+        "objects.InputMediaVideo.cover",
+        "objects.InputMediaVideo.media",
+        "objects.InputMediaVideo.thumbnail",
+        "objects.InputMediaVoiceNote.media",
+        "objects.InputPaidMediaLivePhoto.media",
+        "objects.InputPaidMediaLivePhoto.photo",
+        "objects.InputPaidMediaPhoto.media",
+        "objects.InputPaidMediaVideo.cover",
+        "objects.InputPaidMediaVideo.media",
+        "objects.InputPaidMediaVideo.thumbnail",
+        "objects.InputProfilePhotoAnimated.animation",
+        "objects.InputProfilePhotoStatic.photo",
+        "objects.InputSticker.sticker",
+        "objects.InputStoryContentPhoto.photo",
+        "objects.InputStoryContentVideo.video",
+        "objects.ReactionTypeEmoji.emoji",
+        "objects.RichBlockCaption.credit"
+      ]
+    },
+    "object_description_comparison": {
+      "compared": 426,
+      "exact_equal": 394,
+      "equal_after_whitespace_collapse": 423,
+      "whitespace_only_difference_paths": [
+        "BackgroundFill",
+        "BackgroundType",
+        "BotCommandScope",
+        "ChatBoostSource",
+        "ChatMember",
+        "ChatShareTheme",
+        "EmojiType",
+        "InlineQueryResult",
+        "InputMedia",
+        "InputMessageContent",
+        "InputPaidMedia",
+        "InputPollMedia",
+        "InputPollOptionMedia",
+        "InputProfilePhoto",
+        "InputRichBlock",
+        "InputStoryContent",
+        "MaybeInaccessibleMessage",
+        "MenuButton",
+        "MessageOrigin",
+        "OwnedGift",
+        "PaidMedia",
+        "PassportElementError",
+        "ReactionType",
+        "RevenueWithdrawalState",
+        "RichBlock",
+        "RichText",
+        "StoryAreaType",
+        "TransactionPartner",
+        "WidgetQueryType"
+      ],
+      "non_whitespace_difference_paths": [
+        "File",
+        "InlineQueryResultVideo",
+        "LoginUrl"
+      ]
+    },
+    "object_link_comparison": {
+      "common_records": 426,
+      "matching_link_fragments": [
+        "AcceptedGiftTypes",
+        "AffiliateInfo",
+        "Animation",
+        "AreaPosition",
+        "Audio",
+        "BackgroundFill",
+        "BackgroundFillFreeformGradient",
+        "BackgroundFillGradient",
+        "BackgroundFillSolid",
+        "BackgroundType",
+        "BackgroundTypeChatTheme",
+        "BackgroundTypeFill",
+        "BackgroundTypePattern",
+        "BackgroundTypeWallpaper",
+        "Birthdate",
+        "BotAccessSettings",
+        "BotCommand",
+        "BotCommandScope",
+        "BotCommandScopeAllChatAdministrators",
+        "BotCommandScopeAllGroupChats",
+        "BotCommandScopeAllPrivateChats",
+        "BotCommandScopeChat",
+        "BotCommandScopeChatAdministrators",
+        "BotCommandScopeChatMember",
+        "BotCommandScopeDefault",
+        "BotDescription",
+        "BotFullInfo",
+        "BotName",
+        "BotShortDescription",
+        "BotSubscriptionUpdated",
+        "BusinessBotRights",
+        "BusinessConnection",
+        "BusinessIntro",
+        "BusinessLocation",
+        "BusinessMessagesDeleted",
+        "BusinessOpeningHours",
+        "BusinessOpeningHoursInterval",
+        "CallbackGame",
+        "CallbackQuery",
+        "Chat",
+        "ChatAdministratorRights",
+        "ChatBackground",
+        "ChatBoost",
+        "ChatBoostAdded",
+        "ChatBoostRemoved",
+        "ChatBoostSource",
+        "ChatBoostSourceGiftCode",
+        "ChatBoostSourceGiveaway",
+        "ChatBoostSourcePremium",
+        "ChatBoostUpdated",
+        "ChatFullInfo",
+        "ChatInviteLink",
+        "ChatJoinRequest",
+        "ChatLocation",
+        "ChatMember",
+        "ChatMemberAdministrator",
+        "ChatMemberBanned",
+        "ChatMemberLeft",
+        "ChatMemberMember",
+        "ChatMemberOwner",
+        "ChatMemberRestricted",
+        "ChatMemberUpdated",
+        "ChatOwnerChanged",
+        "ChatOwnerLeft",
+        "ChatPermissions",
+        "ChatPhoto",
+        "ChatShareTheme",
+        "ChatShareThemeBackdrop",
+        "ChatShareThemeBackdrops",
+        "ChatShareThemeEmoji",
+        "ChatShareThemeUniqueGift",
+        "ChatShared",
+        "Checklist",
+        "ChecklistTask",
+        "ChecklistTasksAdded",
+        "ChecklistTasksDone",
+        "ChosenInlineResult",
+        "Community",
+        "CommunityChatAdded",
+        "CommunityChatJoined",
+        "CommunityChatRemoved",
+        "Contact",
+        "CopyTextButton",
+        "Dice",
+        "DirectMessagePriceChanged",
+        "DirectMessagesTopic",
+        "DisabledButton",
+        "Document",
+        "EmojiType",
+        "EmojiTypeCustomEmoji",
+        "EmojiTypeEmoji",
+        "EncryptedCredentials",
+        "EncryptedPassportElement",
+        "EphemeralMessageParameters",
+        "ExternalReplyInfo",
+        "File",
+        "ForceReply",
+        "ForumTopic",
+        "ForumTopicClosed",
+        "ForumTopicCreated",
+        "ForumTopicEdited",
+        "ForumTopicReopened",
+        "Game",
+        "GameHighScore",
+        "GeneralForumTopicHidden",
+        "GeneralForumTopicUnhidden",
+        "Gift",
+        "GiftBackground",
+        "GiftInfo",
+        "Gifts",
+        "Giveaway",
+        "GiveawayCompleted",
+        "GiveawayCreated",
+        "GiveawayWinners",
+        "InaccessibleMessage",
+        "InlineKeyboardButton",
+        "InlineKeyboardMarkup",
+        "InlineQuery",
+        "InlineQueryResult",
+        "InlineQueryResultArticle",
+        "InlineQueryResultAudio",
+        "InlineQueryResultCachedAudio",
+        "InlineQueryResultCachedDocument",
+        "InlineQueryResultCachedGif",
+        "InlineQueryResultCachedMpeg4Gif",
+        "InlineQueryResultCachedPhoto",
+        "InlineQueryResultCachedSticker",
+        "InlineQueryResultCachedVideo",
+        "InlineQueryResultCachedVoice",
+        "InlineQueryResultContact",
+        "InlineQueryResultDocument",
+        "InlineQueryResultGame",
+        "InlineQueryResultGif",
+        "InlineQueryResultLocation",
+        "InlineQueryResultMpeg4Gif",
+        "InlineQueryResultPhoto",
+        "InlineQueryResultVenue",
+        "InlineQueryResultVideo",
+        "InlineQueryResultVoice",
+        "InlineQueryResultsButton",
+        "InputChecklist",
+        "InputChecklistTask",
+        "InputContactMessageContent",
+        "InputFile",
+        "InputInvoiceMessageContent",
+        "InputLocationMessageContent",
+        "InputMedia",
+        "InputMediaAnimation",
+        "InputMediaAudio",
+        "InputMediaDocument",
+        "InputMediaLink",
+        "InputMediaLivePhoto",
+        "InputMediaLocation",
+        "InputMediaPhoto",
+        "InputMediaSticker",
+        "InputMediaVenue",
+        "InputMediaVideo",
+        "InputMediaVoiceNote",
+        "InputMessageContent",
+        "InputPaidMedia",
+        "InputPaidMediaLivePhoto",
+        "InputPaidMediaPhoto",
+        "InputPaidMediaVideo",
+        "InputPollMedia",
+        "InputPollOption",
+        "InputPollOptionMedia",
+        "InputProfilePhoto",
+        "InputProfilePhotoAnimated",
+        "InputProfilePhotoStatic",
+        "InputRichBlock",
+        "InputRichBlockAnchor",
+        "InputRichBlockAnimation",
+        "InputRichBlockAudio",
+        "InputRichBlockBlockQuotation",
+        "InputRichBlockButtons",
+        "InputRichBlockCollage",
+        "InputRichBlockDetails",
+        "InputRichBlockDivider",
+        "InputRichBlockDocument",
+        "InputRichBlockExpandableBlockQuotation",
+        "InputRichBlockFooter",
+        "InputRichBlockList",
+        "InputRichBlockListItem",
+        "InputRichBlockMap",
+        "InputRichBlockMathematicalExpression",
+        "InputRichBlockParagraph",
+        "InputRichBlockPhoto",
+        "InputRichBlockPreformatted",
+        "InputRichBlockPullQuotation",
+        "InputRichBlockSectionHeading",
+        "InputRichBlockSlideshow",
+        "InputRichBlockTable",
+        "InputRichBlockThinking",
+        "InputRichBlockVideo",
+        "InputRichBlockVoiceNote",
+        "InputRichMessage",
+        "InputRichMessageContent",
+        "InputRichMessageMedia",
+        "InputSharedWidgetMessageContent",
+        "InputSticker",
+        "InputStoryContent",
+        "InputStoryContentPhoto",
+        "InputStoryContentVideo",
+        "InputTextMessageContent",
+        "InputVenueMessageContent",
+        "InputWidgetMessageContent",
+        "Invoice",
+        "KeyboardButton",
+        "KeyboardButtonPollType",
+        "KeyboardButtonRequestChat",
+        "KeyboardButtonRequestManagedBot",
+        "KeyboardButtonRequestUsers",
+        "LabeledPrice",
+        "Link",
+        "LinkPreviewOptions",
+        "LivePhoto",
+        "Location",
+        "LocationAddress",
+        "LoginUrl",
+        "ManagedBotCreated",
+        "ManagedBotUpdated",
+        "MaskPosition",
+        "MaybeInaccessibleMessage",
+        "MenuButton",
+        "MenuButtonCommands",
+        "MenuButtonDefault",
+        "MenuButtonWebApp",
+        "Message",
+        "MessageAutoDeleteTimerChanged",
+        "MessageEntity",
+        "MessageGenerationStopped",
+        "MessageId",
+        "MessageOrigin",
+        "MessageOriginChannel",
+        "MessageOriginChat",
+        "MessageOriginHiddenUser",
+        "MessageOriginUser",
+        "MessageReactionCountUpdated",
+        "MessageReactionUpdated",
+        "OrderInfo",
+        "OwnedGift",
+        "OwnedGiftRegular",
+        "OwnedGiftUnique",
+        "OwnedGifts",
+        "PaidMedia",
+        "PaidMediaInfo",
+        "PaidMediaLivePhoto",
+        "PaidMediaPhoto",
+        "PaidMediaPreview",
+        "PaidMediaPurchased",
+        "PaidMediaVideo",
+        "PaidMessagePriceChanged",
+        "PaidMessagesWaived",
+        "PassportData",
+        "PassportElementError",
+        "PassportElementErrorDataField",
+        "PassportElementErrorFile",
+        "PassportElementErrorFiles",
+        "PassportElementErrorFrontSide",
+        "PassportElementErrorReverseSide",
+        "PassportElementErrorSelfie",
+        "PassportElementErrorTranslationFile",
+        "PassportElementErrorTranslationFiles",
+        "PassportElementErrorUnspecified",
+        "PassportFile",
+        "PhotoSize",
+        "Poll",
+        "PollAnswer",
+        "PollMedia",
+        "PollOption",
+        "PollOptionAdded",
+        "PollOptionDeleted",
+        "PreCheckoutQuery",
+        "PreparedInlineMessage",
+        "PreparedKeyboardButton",
+        "ProximityAlertTriggered",
+        "ReactionCount",
+        "ReactionType",
+        "ReactionTypeCustomEmoji",
+        "ReactionTypeEmoji",
+        "ReactionTypePaid",
+        "RefundedPayment",
+        "ReplyKeyboardMarkup",
+        "ReplyKeyboardRemove",
+        "ReplyParameters",
+        "ResponseParameters",
+        "RevenueWithdrawalState",
+        "RevenueWithdrawalStateFailed",
+        "RevenueWithdrawalStatePending",
+        "RevenueWithdrawalStateSucceeded",
+        "RichBlock",
+        "RichBlockAnchor",
+        "RichBlockAnimation",
+        "RichBlockAudio",
+        "RichBlockBlockQuotation",
+        "RichBlockButtons",
+        "RichBlockCaption",
+        "RichBlockCollage",
+        "RichBlockDetails",
+        "RichBlockDivider",
+        "RichBlockDocument",
+        "RichBlockExpandableBlockQuotation",
+        "RichBlockFooter",
+        "RichBlockList",
+        "RichBlockListItem",
+        "RichBlockMap",
+        "RichBlockMathematicalExpression",
+        "RichBlockParagraph",
+        "RichBlockPhoto",
+        "RichBlockPreformatted",
+        "RichBlockPullQuotation",
+        "RichBlockSectionHeading",
+        "RichBlockSlideshow",
+        "RichBlockTable",
+        "RichBlockTableCell",
+        "RichBlockThinking",
+        "RichBlockVideo",
+        "RichBlockVoiceNote",
+        "RichMessage",
+        "RichMessageButton",
+        "RichText",
+        "RichTextAnchor",
+        "RichTextAnchorLink",
+        "RichTextBankCardNumber",
+        "RichTextBold",
+        "RichTextBotCommand",
+        "RichTextButton",
+        "RichTextCashtag",
+        "RichTextCode",
+        "RichTextCustomEmoji",
+        "RichTextDateTime",
+        "RichTextEmailAddress",
+        "RichTextHashtag",
+        "RichTextItalic",
+        "RichTextMarked",
+        "RichTextMathematicalExpression",
+        "RichTextMention",
+        "RichTextPhoneNumber",
+        "RichTextReference",
+        "RichTextReferenceLink",
+        "RichTextSpoiler",
+        "RichTextStrikethrough",
+        "RichTextSubscript",
+        "RichTextSuperscript",
+        "RichTextTextMention",
+        "RichTextTonAddress",
+        "RichTextUnderline",
+        "RichTextUrl",
+        "SentGuestMessage",
+        "SentWebAppMessage",
+        "SharedUser",
+        "SharedWidgetQuery",
+        "ShippingAddress",
+        "ShippingOption",
+        "ShippingQuery",
+        "StarAmount",
+        "StarTransaction",
+        "StarTransactions",
+        "Sticker",
+        "StickerSet",
+        "Story",
+        "StoryArea",
+        "StoryAreaType",
+        "StoryAreaTypeLink",
+        "StoryAreaTypeLocation",
+        "StoryAreaTypeSuggestedReaction",
+        "StoryAreaTypeUniqueGift",
+        "StoryAreaTypeWeather",
+        "SuccessfulPayment",
+        "SuggestedPostApprovalFailed",
+        "SuggestedPostApproved",
+        "SuggestedPostDeclined",
+        "SuggestedPostInfo",
+        "SuggestedPostPaid",
+        "SuggestedPostParameters",
+        "SuggestedPostPrice",
+        "SuggestedPostRefunded",
+        "SwitchInlineQueryChosenChat",
+        "TextQuote",
+        "TonNft",
+        "TonNftAttribute",
+        "TonWalletCard",
+        "TonWalletCardSticker",
+        "TonWalletTransfer",
+        "TransactionPartner",
+        "TransactionPartnerAffiliateProgram",
+        "TransactionPartnerChat",
+        "TransactionPartnerFragment",
+        "TransactionPartnerOther",
+        "TransactionPartnerTelegramAds",
+        "TransactionPartnerTelegramApi",
+        "TransactionPartnerUser",
+        "UniqueGift",
+        "UniqueGiftBackdrop",
+        "UniqueGiftBackdropColors",
+        "UniqueGiftColors",
+        "UniqueGiftInfo",
+        "UniqueGiftModel",
+        "UniqueGiftSymbol",
+        "Update",
+        "User",
+        "UserChatBoosts",
+        "UserProfileAudios",
+        "UserProfilePhotos",
+        "UserRating",
+        "UsersShared",
+        "Venue",
+        "Video",
+        "VideoChatEnded",
+        "VideoChatParticipantsInvited",
+        "VideoChatScheduled",
+        "VideoChatStarted",
+        "VideoNote",
+        "VideoQuality",
+        "Voice",
+        "WebAppData",
+        "WebAppInfo",
+        "WebhookInfo",
+        "Widget",
+        "WidgetQuery",
+        "WidgetQueryType",
+        "WidgetQueryTypeData",
+        "WidgetQueryTypeSentTransaction",
+        "WidgetQueryTypeSignData",
+        "WidgetQueryWallet",
+        "WriteAccessAllowed"
+      ],
+      "tba_link_missing": [],
+      "gramio_anchor_missing": [],
+      "fragment_mismatches": [],
+      "tba_record_count": 426,
+      "tba_records_with_docs_link": 426,
+      "gramio_record_count": 429,
+      "gramio_records_with_anchor": 429
+    }
+  },
+  "gramio_semantic_markers": {
+    "counts": {
+      "updateType": 3,
+      "formattable": 54,
+      "markup": 4
+    },
+    "paths": {
+      "updateType": [
+        "methods.getUpdates.allowed_updates.arrayOf",
+        "methods.setWebhook.allowed_updates.arrayOf",
+        "objects.WebhookInfo.allowed_updates.arrayOf"
+      ],
+      "formattable": [
+        "methods.copyMessage.caption",
+        "methods.editEphemeralMessageCaption.caption",
+        "methods.editEphemeralMessageText.text",
+        "methods.editMessageCaption.caption",
+        "methods.editMessageText.text",
+        "methods.editStory.caption",
+        "methods.giftPremiumSubscription.text",
+        "methods.postStory.caption",
+        "methods.sendAnimation.caption",
+        "methods.sendAudio.caption",
+        "methods.sendDocument.caption",
+        "methods.sendGift.text",
+        "methods.sendLivePhoto.caption",
+        "methods.sendMessage.text",
+        "methods.sendMessageDraft.text",
+        "methods.sendPaidMedia.caption",
+        "methods.sendPhoto.caption",
+        "methods.sendPoll.description",
+        "methods.sendPoll.explanation",
+        "methods.sendPoll.question",
+        "methods.sendSharedWidget.caption",
+        "methods.sendVideo.caption",
+        "methods.sendVoice.caption",
+        "methods.sendWidget.caption",
+        "methods.verifyChat.custom_description",
+        "methods.verifyUser.custom_description",
+        "objects.InlineQueryResultAudio.caption",
+        "objects.InlineQueryResultCachedAudio.caption",
+        "objects.InlineQueryResultCachedDocument.caption",
+        "objects.InlineQueryResultCachedGif.caption",
+        "objects.InlineQueryResultCachedMpeg4Gif.caption",
+        "objects.InlineQueryResultCachedPhoto.caption",
+        "objects.InlineQueryResultCachedVideo.caption",
+        "objects.InlineQueryResultCachedVoice.caption",
+        "objects.InlineQueryResultDocument.caption",
+        "objects.InlineQueryResultGif.caption",
+        "objects.InlineQueryResultMpeg4Gif.caption",
+        "objects.InlineQueryResultPhoto.caption",
+        "objects.InlineQueryResultVideo.caption",
+        "objects.InlineQueryResultVoice.caption",
+        "objects.InputChecklist.title",
+        "objects.InputChecklistTask.text",
+        "objects.InputMediaAnimation.caption",
+        "objects.InputMediaAudio.caption",
+        "objects.InputMediaDocument.caption",
+        "objects.InputMediaLivePhoto.caption",
+        "objects.InputMediaPhoto.caption",
+        "objects.InputMediaVideo.caption",
+        "objects.InputMediaVoiceNote.caption",
+        "objects.InputPollOption.text",
+        "objects.InputSharedWidgetMessageContent.caption",
+        "objects.InputTextMessageContent.message_text",
+        "objects.InputWidgetMessageContent.caption",
+        "objects.ReplyParameters.quote"
+      ],
+      "markup": [
+        "objects.ForceReply",
+        "objects.InlineKeyboardMarkup",
+        "objects.ReplyKeyboardMarkup",
+        "objects.ReplyKeyboardRemove"
+      ]
+    }
+  },
+  "gramio_reference_inventory": {
+    "resolved_reference_count": 1151,
+    "unresolved_reference_count": 7,
+    "reference_target_anchor_mismatches": [],
+    "references_missing_anchor": [],
+    "references_to_omitted_currencies_input": [
+      {
+        "path": "methods.sendInvoice.parameters[7]",
+        "name": "Currencies"
+      },
+      {
+        "path": "methods.createInvoiceLink.parameters[5]",
+        "name": "Currencies"
+      },
+      {
+        "path": "objects.InputInvoiceMessageContent.fields[4]",
+        "name": "Currencies"
+      },
+      {
+        "path": "objects.Invoice.fields[3]",
+        "name": "Currencies"
+      },
+      {
+        "path": "objects.SuccessfulPayment.fields[0]",
+        "name": "Currencies"
+      },
+      {
+        "path": "objects.RefundedPayment.fields[0]",
+        "name": "Currencies"
+      },
+      {
+        "path": "objects.PreCheckoutQuery.fields[2]",
+        "name": "Currencies"
+      }
+    ],
+    "other_unresolved_references": []
+  }
+}

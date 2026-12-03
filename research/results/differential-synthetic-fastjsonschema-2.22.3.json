@@ -1,0 +1,422 @@
+{
+  "scope": "synthetic Draft 7; not Telegram or proof evidence",
+  "corpus_sha256": "a67fc827eacaeb3b5b1656711f1e38c8a07f5aa6b92af382199ad498ba1941d0",
+  "python": "3.14.10",
+  "packages": {
+    "jsonschema": "4.26.0",
+    "fastjsonschema": "2.22.3",
+    "attrs": "26.1.0",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.5.1",
+    "jsonschema-specifications": "2025.9.1"
+  },
+  "rust": {
+    "state": "executed",
+    "binary_sha256": "deeef28113fd851606d81ebdc56eaa301879b8300fc4d8f37bf970a4dac52fb5"
+  },
+  "cases": [
+    {
+      "id": "literal-absent",
+      "expected": true,
+      "results": {
+        "python-jsonschema": {
+          "valid": true
+        },
+        "fastjsonschema": {
+          "valid": true
+        },
+        "rust-jsonschema": {
+          "valid": true
+        }
+      },
+      "disagreement": false,
+      "golden_mismatch": false,
+      "incomplete": false
+    },
+    {
+      "id": "literal-true",
+      "expected": true,
+      "results": {
+        "python-jsonschema": {
+          "valid": true
+        },
+        "fastjsonschema": {
+          "valid": true
+        },
+        "rust-jsonschema": {
+          "valid": true
+        }
+      },
+      "disagreement": false,
+      "golden_mismatch": false,
+      "incomplete": false
+    },
+    {
+      "id": "literal-false",
+      "expected": false,
+      "results": {
+        "python-jsonschema": {
+          "valid": false
+        },
+        "fastjsonschema": {
+          "valid": false
+        },
+        "rust-jsonschema": {
+          "valid": false
+        }
+      },
+      "disagreement": false,
+      "golden_mismatch": false,
+      "incomplete": false
+    },
+    {
+      "id": "literal-null",
+      "expected": false,
+      "results": {
+        "python-jsonschema": {
+          "valid": false
+        },
+        "fastjsonschema": {
+          "valid": false
+        },
+        "rust-jsonschema": {
+          "valid": false
+        }
+      },
+      "disagreement": false,
+      "golden_mismatch": false,
+      "incomplete": false
+    },
+    {
+      "id": "literal-number",
+      "expected": false,
+      "results": {
+        "python-jsonschema": {
+          "valid": false
+        },
+        "fastjsonschema": {
+          "valid": false
+        },
+        "rust-jsonschema": {
+          "valid": false
+        }
+      },
+      "disagreement": false,
+      "golden_mismatch": false,
+      "incomplete": false
+    },
+    {
+      "id": "const-bool-number",
+      "expected": false,
+      "results": {
+        "python-jsonschema": {
+          "valid": false
+        },
+        "fastjsonschema": {
+          "valid": false
+        },
+        "rust-jsonschema": {
+          "valid": false
+        }
+      },
+      "disagreement": false,
+      "golden_mismatch": false,
+      "incomplete": false
+    },
+    {
+      "id": "enum-bool-number",
+      "expected": false,
+      "results": {
+        "python-jsonschema": {
+          "valid": false
+        },
+        "fastjsonschema": {
+          "valid": false
+        },
+        "rust-jsonschema": {
+          "valid": false
+        }
+      },
+      "disagreement": false,
+      "golden_mismatch": false,
+      "incomplete": false
+    },
+    {
+      "id": "required-absent",
+      "expected": false,
+      "results": {
+        "python-jsonschema": {
+          "valid": false
+        },
+        "fastjsonschema": {
+          "valid": false
+        },
+        "rust-jsonschema": {
+          "valid": false
+        }
+      },
+      "disagreement": false,
+      "golden_mismatch": false,
+      "incomplete": false
+    },
+    {
+      "id": "nullable-explicit",
+      "expected": true,
+      "results": {
+        "python-jsonschema": {
+          "valid": true
+        },
+        "fastjsonschema": {
+          "valid": true
+        },
+        "rust-jsonschema": {
+          "valid": true
+        }
+      },
+      "disagreement": false,
+      "golden_mismatch": false,
+      "incomplete": false
+    },
+    {
+      "id": "integer-false",
+      "expected": false,
+      "results": {
+        "python-jsonschema": {
+          "valid": false
+        },
+        "fastjsonschema": {
+          "valid": false
+        },
+        "rust-jsonschema": {
+          "valid": false
+        }
+      },
+      "disagreement": false,
+      "golden_mismatch": false,
+      "incomplete": false
+    },
+    {
+      "id": "integer-real",
+      "expected": true,
+      "results": {
+        "python-jsonschema": {
+          "valid": true
+        },
+        "fastjsonschema": {
+          "valid": true
+        },
+        "rust-jsonschema": {
+          "valid": true
+        }
+      },
+      "disagreement": false,
+      "golden_mismatch": false,
+      "incomplete": false
+    },
+    {
+      "id": "i64-max",
+      "expected": true,
+      "results": {
+        "python-jsonschema": {
+          "valid": true
+        },
+        "fastjsonschema": {
+          "valid": true
+        },
+        "rust-jsonschema": {
+          "valid": true
+        }
+      },
+      "disagreement": false,
+      "golden_mismatch": false,
+      "incomplete": false
+    },
+    {
+      "id": "i64-over",
+      "expected": false,
+      "results": {
+        "python-jsonschema": {
+          "valid": false
+        },
+        "fastjsonschema": {
+          "valid": false
+        },
+        "rust-jsonschema": {
+          "valid": false
+        }
+      },
+      "disagreement": false,
+      "golden_mismatch": false,
+      "incomplete": false
+    },
+    {
+      "id": "2p53-under",
+      "expected": false,
+      "results": {
+        "python-jsonschema": {
+          "valid": false
+        },
+        "fastjsonschema": {
+          "valid": false
+        },
+        "rust-jsonschema": {
+          "valid": false
+        }
+      },
+      "disagreement": false,
+      "golden_mismatch": false,
+      "incomplete": false
+    },
+    {
+      "id": "negative-min",
+      "expected": false,
+      "results": {
+        "python-jsonschema": {
+          "valid": false
+        },
+        "fastjsonschema": {
+          "valid": false
+        },
+        "rust-jsonschema": {
+          "valid": true
+        }
+      },
+      "disagreement": true,
+      "golden_mismatch": true,
+      "incomplete": false
+    },
+    {
+      "id": "unicode-scalar",
+      "expected": true,
+      "results": {
+        "python-jsonschema": {
+          "valid": true
+        },
+        "fastjsonschema": {
+          "valid": true
+        },
+        "rust-jsonschema": {
+          "valid": true
+        }
+      },
+      "disagreement": false,
+      "golden_mismatch": false,
+      "incomplete": false
+    },
+    {
+      "id": "unicode-combining",
+      "expected": false,
+      "results": {
+        "python-jsonschema": {
+          "valid": false
+        },
+        "fastjsonschema": {
+          "valid": false
+        },
+        "rust-jsonschema": {
+          "valid": false
+        }
+      },
+      "disagreement": false,
+      "golden_mismatch": false,
+      "incomplete": false
+    },
+    {
+      "id": "union-overlap",
+      "expected": false,
+      "results": {
+        "python-jsonschema": {
+          "valid": false
+        },
+        "fastjsonschema": {
+          "valid": false
+        },
+        "rust-jsonschema": {
+          "valid": false
+        }
+      },
+      "disagreement": false,
+      "golden_mismatch": false,
+      "incomplete": false
+    },
+    {
+      "id": "union-any",
+      "expected": true,
+      "results": {
+        "python-jsonschema": {
+          "valid": true
+        },
+        "fastjsonschema": {
+          "valid": true
+        },
+        "rust-jsonschema": {
+          "valid": true
+        }
+      },
+      "disagreement": false,
+      "golden_mismatch": false,
+      "incomplete": false
+    },
+    {
+      "id": "unique-bool-number",
+      "expected": true,
+      "results": {
+        "python-jsonschema": {
+          "valid": true
+        },
+        "fastjsonschema": {
+          "valid": true
+        },
+        "rust-jsonschema": {
+          "valid": true
+        }
+      },
+      "disagreement": false,
+      "golden_mismatch": false,
+      "incomplete": false
+    },
+    {
+      "id": "multiple-decimal",
+      "expected": true,
+      "results": {
+        "python-jsonschema": {
+          "valid": false
+        },
+        "fastjsonschema": {
+          "valid": true
+        },
+        "rust-jsonschema": {
+          "valid": true
+        }
+      },
+      "disagreement": true,
+      "golden_mismatch": true,
+      "incomplete": false
+    },
+    {
+      "id": "additional-property",
+      "expected": false,
+      "results": {
+        "python-jsonschema": {
+          "valid": false
+        },
+        "fastjsonschema": {
+          "valid": false
+        },
+        "rust-jsonschema": {
+          "valid": false
+        }
+      },
+      "disagreement": false,
+      "golden_mismatch": false,
+      "incomplete": false
+    }
+  ],
+  "summary": {
+    "cases": 22,
+    "lanes": 3,
+    "mismatching_cases": 2,
+    "incomplete_cases": 0,
+    "full_gate": true
+  }
+}
