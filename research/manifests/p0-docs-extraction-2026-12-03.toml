@@ -111,6 +111,27 @@ union_counts = "29 common union objects; zero variant type-shape differences"
 execution_errors_are_not_absence = true
 agreement_is_not_acceptance = true
 
+[semantics]
+experiment = "p0-docs-provisional-evidence-records"
+date_utc = "2026-12-03"
+status = "executed-research-only; representation-decisions-B012-B013; golden-values-unreviewed; no-contract; no-parser-selected"
+decisions = "B012: literal True = optional boolean + const true, never default; B013: requiredness only from Required column, prose conditions unsupported"
+review = "maintainer decided the two representation policies; the five-specimen values still need independent value-level review"
+accepted_contract = false
+production_adapter_implemented = false
+p1_started = false
+specimens = "getUpdates, User, getMe, sendMessage, LivePhoto"
+field_count = 36
+method_returns = 3
+facet_states = "85 present; 5 unsupported; 0 unknown; 0 error"
+comparisons = "83 agree; 2 role_conflict; 5 not_comparable; 0 disagree"
+diagnostics = "7: literal_true_projected_as_default x2; conditional_required_prose_unsupported x2; prose_constraint_not_machine_readable x1; one_sided_semantic_marker x2"
+golden_retention = "tracked manual fixture; names, short type tokens, requiredness, selected constraints and source line anchors; no descriptions"
+source_line_verification = "all five anchors and all 36 field source lines checked against the captured HTML"
+input_hashes = "HTML 71dc0ac3f493a0b136eea1e836784ed755f73bff7ac2ddee04e5ffffa6c399e1; tba projection edb6fa2edd63125b74c8f66125a5af0073507723ad78af0dac5cb69055732127; GramIO projection ae794b60cd839172bf35b4625cfd1332ef774b9a55b3b5180d5797fb15ee6331"
+replay = "python3 research/p0/semantics/extract_evidence.py --html ... --tba ... --gramio ... --output ...; repeated output byte-identical"
+limitations = "manual unreviewed fixture; one mutable-URL capture; partly shared parser lineage; no Teloxide mapping; clean checkout lacks ignored inputs"
+
 [retention]
 raw_html = "not tracked; redistribution rights unresolved"
 full_parser_outputs = "not tracked; ignored under target/research"
@@ -133,7 +154,7 @@ retention = "tracked"
 
 [[artifact]]
 path = "docs/p0-report.ru.md"
-sha256 = "de260ae67e3cb88e8b57187d73502cfdeaa1113a51d4ffc6fbe5aef1f73f1093"
+sha256 = "2cc043b0bc7b5acef838da80ef8857bc3aad19efb4f3bd29a06c1f8e5cc276f0"
 content = "P0 report with comparator review, validator re-verification and Nix Lean check"
 retention = "tracked"
 
@@ -178,3 +199,57 @@ path = "research/results/docs-parser-differential-comparator-review-2026-12-03.j
 sha256 = "6e3800d6b52f249ad9921c2f5a87c43e953596c1523e995fe34fb94aae1d5a74"
 content = "regenerated compact result with exact nested annotation paths; aggregate discrepancy counts unchanged"
 retention = "tracked; raw input and complete parser outputs remain external"
+
+[[artifact]]
+path = "docs/decisions.md"
+sha256 = "a557cde70df27602c65d52f34dc897a8c60497b55e2177cb03fe82937ca1abec"
+content = "bootstrap decision log with B012 literal-True representation and B013 conditional-requiredness policy; engineering choices, not accepted Telegram facts"
+retention = "tracked"
+
+[[artifact]]
+path = "research/p0/semantics/specimens.json"
+sha256 = "22ebe4d583760286159ed35d9919011fd3110e180e25af93f7778274d1fbcbd7"
+content = "manually authored golden fixture for five specimens; names, short type tokens, requiredness, selected constraints and source line anchors; no descriptions"
+retention = "tracked research fixture; unreviewed, not a Telegram contract"
+
+[[artifact]]
+path = "research/p0/semantics/extract_evidence.py"
+sha256 = "3abc853f57ae4e42da87cbb7c7863d07eaa3af2b1594acf50ed50de1794ab0d0"
+content = "provisional evidence-record harness; verifies pinned input hashes and fixture source lines, emits present/unknown/unsupported/error records and references decisions B012/B013"
+retention = "tracked first-party research code"
+
+[[artifact]]
+path = "research/p0/semantics/test_extract_evidence.py"
+sha256 = "f87c51ab7f74fbea7dde4140a02d49795492f92afce2c31005c0def4ac998fba"
+content = "seven fixture and pinned-input tests, including literal-true, conditional-presence and explicit-absence controls"
+retention = "tracked first-party research code"
+
+[[artifact]]
+path = "research/p0/semantics/README.md"
+sha256 = "75e26a5f67eb5e8a592d37f4e5d8c1260edd2bbb021421149639c5829b87505f"
+content = "scope, replay commands and retention limits for the five-specimen evidence spike"
+retention = "tracked"
+
+[[artifact]]
+path = "research/results/provisional-evidence-specimens-2026-12-03.json"
+sha256 = "47707abe48ca45ce6292c7b7df724b193e2e4c30eae0ecc8afcf4bc55e199ca5"
+content = "permitted deterministic evidence result; 5 specimens, 36 fields, 3 returns, 85 present / 5 unsupported, 7 diagnostics, B012/B013 refs; evidence remains provisional"
+retention = "tracked; raw input and complete parser outputs remain external"
+
+[[artifact]]
+path = "research/reports/P0-11-provisional-evidence-records.md"
+sha256 = "0ac6bd3f27e1bed3add20cd35d4f3971126ad7b9112105b61b9d51749c9b7606"
+content = "research report for the five-specimen evidence-record spike; B012/B013 representation decisions, literal-true/default diagnostic, conditional-prose and one-sided-marker findings"
+retention = "tracked first-party summary; no raw descriptions"
+
+[[artifact]]
+path = "docs/p0-07-decision-draft.ru.md"
+sha256 = "fb4996a685dfe1a64942ed84e2ad0d2c5f507c2f39c3e74b4ec3eeff9f38be71"
+content = "P0-07 decision draft with recorded maintainer direction for continued P0 evidence work; P1 still not approved"
+retention = "tracked draft; not an approval"
+
+[[artifact]]
+path = "docs/p0.md"
+sha256 = "77d4ce001018f08398509103050dede72224c20407629255dd002c57cb58b5bf"
+content = "P0 entry document with the P0-11 evidence-record status"
+retention = "tracked"

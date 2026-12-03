@@ -1,0 +1,601 @@
+{
+  "format": "tba-docs-specimen-golden-v0",
+  "status": "provisional; unreviewed; no contract accepted; no parser selected",
+  "source": {
+    "url": "https://core.telegram.org/bots/api",
+    "captured_at_utc": "2026-12-02T18:18:16Z",
+    "size_bytes": 912807,
+    "sha256": "71dc0ac3f493a0b136eea1e836784ed755f73bff7ac2ddee04e5ffffa6c399e1",
+    "version_claim": "Bot API 10.5; changelog date 2026-11-22",
+    "capture_note": "hash-pinned capture of a mutable URL; not an atomic or publisher-signed snapshot",
+    "retention": "raw bytes ignored under target/research; redistribution rights unresolved"
+  },
+  "review": {
+    "state": "unreviewed",
+    "basis": "manual reading of the captured table cells for the five specimens; descriptions are not retained in this fixture",
+    "limitation": "the expected values are a review fixture for this exact capture, not a Telegram normative contract"
+  },
+  "specimens": [
+    {
+      "name": "getUpdates",
+      "kind": "method",
+      "anchor": "#getupdates",
+      "source_line": 406,
+      "description_line": 407,
+      "multipart": false,
+      "return": {
+        "state": "present",
+        "source_line": 407,
+        "type": {
+          "kind": "array",
+          "items": {
+            "kind": "reference",
+            "name": "Update"
+          }
+        }
+      },
+      "fields": [
+        {
+          "name": "offset",
+          "declared_type": "Integer",
+          "required": false,
+          "required_basis": "required_column",
+          "source_line": 419,
+          "facets": {
+            "type": {
+              "kind": "integer"
+            }
+          }
+        },
+        {
+          "name": "limit",
+          "declared_type": "Integer",
+          "required": false,
+          "required_basis": "required_column",
+          "source_line": 425,
+          "facets": {
+            "type": {
+              "kind": "integer"
+            },
+            "default": 100,
+            "range": {
+              "min": 1,
+              "max": 100
+            }
+          }
+        },
+        {
+          "name": "timeout",
+          "declared_type": "Integer",
+          "required": false,
+          "required_basis": "required_column",
+          "source_line": 431,
+          "facets": {
+            "type": {
+              "kind": "integer"
+            },
+            "default": 0,
+            "prose_constraint": {
+              "state": "unsupported",
+              "value": "should_be_positive",
+              "basis": "description_prose"
+            }
+          }
+        },
+        {
+          "name": "allowed_updates",
+          "declared_type": "Array of String",
+          "required": false,
+          "required_basis": "required_column",
+          "source_line": 437,
+          "facets": {
+            "type": {
+              "kind": "array",
+              "items": {
+                "kind": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "kind": "object",
+      "anchor": "#user",
+      "source_line": 697,
+      "description_line": 698,
+      "fields": [
+        {
+          "name": "id",
+          "declared_type": "Integer",
+          "required": true,
+          "required_basis": "absence_of_optional_prefix",
+          "source_line": 709,
+          "facets": {
+            "type": {
+              "kind": "integer"
+            }
+          }
+        },
+        {
+          "name": "is_bot",
+          "declared_type": "Boolean",
+          "required": true,
+          "required_basis": "absence_of_optional_prefix",
+          "source_line": 714,
+          "facets": {
+            "type": {
+              "kind": "boolean"
+            }
+          }
+        },
+        {
+          "name": "first_name",
+          "declared_type": "String",
+          "required": true,
+          "required_basis": "absence_of_optional_prefix",
+          "source_line": 719,
+          "facets": {
+            "type": {
+              "kind": "string"
+            }
+          }
+        },
+        {
+          "name": "last_name",
+          "declared_type": "String",
+          "required": false,
+          "required_basis": "optional_prefix",
+          "source_line": 724,
+          "facets": {
+            "type": {
+              "kind": "string"
+            }
+          }
+        },
+        {
+          "name": "username",
+          "declared_type": "String",
+          "required": false,
+          "required_basis": "optional_prefix",
+          "source_line": 729,
+          "facets": {
+            "type": {
+              "kind": "string"
+            }
+          }
+        },
+        {
+          "name": "language_code",
+          "declared_type": "String",
+          "required": false,
+          "required_basis": "optional_prefix",
+          "source_line": 734,
+          "facets": {
+            "type": {
+              "kind": "string"
+            }
+          }
+        },
+        {
+          "name": "is_premium",
+          "declared_type": "True",
+          "required": false,
+          "required_basis": "optional_prefix",
+          "source_line": 739,
+          "facets": {
+            "type": {
+              "kind": "boolean"
+            },
+            "literal_true": true
+          }
+        },
+        {
+          "name": "added_to_attachment_menu",
+          "declared_type": "True",
+          "required": false,
+          "required_basis": "optional_prefix",
+          "source_line": 744,
+          "facets": {
+            "type": {
+              "kind": "boolean"
+            },
+            "literal_true": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "getMe",
+      "kind": "method",
+      "anchor": "#getme",
+      "source_line": 9979,
+      "description_line": 9980,
+      "multipart": false,
+      "parameters": {
+        "state": "present",
+        "explicit_absence": true,
+        "value": [],
+        "basis": "description_explicit_no_parameters",
+        "source_line": 9980
+      },
+      "return": {
+        "state": "present",
+        "source_line": 9980,
+        "type": {
+          "kind": "reference",
+          "name": "BotFullInfo"
+        }
+      },
+      "fields": []
+    },
+    {
+      "name": "sendMessage",
+      "kind": "method",
+      "anchor": "#sendmessage",
+      "source_line": 9985,
+      "description_line": 9986,
+      "multipart": false,
+      "return": {
+        "state": "present",
+        "source_line": 9986,
+        "type": {
+          "kind": "reference",
+          "name": "Message"
+        }
+      },
+      "fields": [
+        {
+          "name": "business_connection_id",
+          "declared_type": "String",
+          "required": false,
+          "required_basis": "required_column",
+          "source_line": 9998,
+          "facets": {
+            "type": {
+              "kind": "string"
+            }
+          }
+        },
+        {
+          "name": "chat_id",
+          "declared_type": "Integer or String",
+          "required": false,
+          "required_basis": "required_column",
+          "source_line": 10004,
+          "facets": {
+            "type": {
+              "kind": "one_of",
+              "variants": [
+                {
+                  "kind": "integer"
+                },
+                {
+                  "kind": "string"
+                }
+              ]
+            },
+            "condition": {
+              "state": "unsupported",
+              "value": "required_unless_ephemeral_reply",
+              "basis": "description_prose"
+            }
+          }
+        },
+        {
+          "name": "message_thread_id",
+          "declared_type": "Integer",
+          "required": false,
+          "required_basis": "required_column",
+          "source_line": 10010,
+          "facets": {
+            "type": {
+              "kind": "integer"
+            }
+          }
+        },
+        {
+          "name": "direct_messages_topic_id",
+          "declared_type": "Integer",
+          "required": false,
+          "required_basis": "required_column",
+          "source_line": 10016,
+          "facets": {
+            "type": {
+              "kind": "integer"
+            },
+            "condition": {
+              "state": "unsupported",
+              "value": "required_if_direct_messages_chat",
+              "basis": "description_prose"
+            }
+          }
+        },
+        {
+          "name": "ephemeral_message_parameters",
+          "declared_type": "EphemeralMessageParameters",
+          "required": false,
+          "required_basis": "required_column",
+          "source_line": 10022,
+          "facets": {
+            "type": {
+              "kind": "reference",
+              "name": "EphemeralMessageParameters"
+            }
+          }
+        },
+        {
+          "name": "text",
+          "declared_type": "String",
+          "required": true,
+          "required_basis": "required_column",
+          "source_line": 10028,
+          "facets": {
+            "type": {
+              "kind": "string"
+            },
+            "length": {
+              "min": 1,
+              "max": 4096
+            }
+          }
+        },
+        {
+          "name": "parse_mode",
+          "declared_type": "String",
+          "required": false,
+          "required_basis": "required_column",
+          "source_line": 10034,
+          "facets": {
+            "type": {
+              "kind": "string"
+            }
+          }
+        },
+        {
+          "name": "entities",
+          "declared_type": "Array of MessageEntity",
+          "required": false,
+          "required_basis": "required_column",
+          "source_line": 10040,
+          "facets": {
+            "type": {
+              "kind": "array",
+              "items": {
+                "kind": "reference",
+                "name": "MessageEntity"
+              }
+            }
+          }
+        },
+        {
+          "name": "link_preview_options",
+          "declared_type": "LinkPreviewOptions",
+          "required": false,
+          "required_basis": "required_column",
+          "source_line": 10046,
+          "facets": {
+            "type": {
+              "kind": "reference",
+              "name": "LinkPreviewOptions"
+            }
+          }
+        },
+        {
+          "name": "disable_notification",
+          "declared_type": "Boolean",
+          "required": false,
+          "required_basis": "required_column",
+          "source_line": 10052,
+          "facets": {
+            "type": {
+              "kind": "boolean"
+            }
+          }
+        },
+        {
+          "name": "protect_content",
+          "declared_type": "Boolean",
+          "required": false,
+          "required_basis": "required_column",
+          "source_line": 10058,
+          "facets": {
+            "type": {
+              "kind": "boolean"
+            }
+          }
+        },
+        {
+          "name": "allow_paid_broadcast",
+          "declared_type": "Boolean",
+          "required": false,
+          "required_basis": "required_column",
+          "source_line": 10064,
+          "facets": {
+            "type": {
+              "kind": "boolean"
+            }
+          }
+        },
+        {
+          "name": "message_effect_id",
+          "declared_type": "String",
+          "required": false,
+          "required_basis": "required_column",
+          "source_line": 10070,
+          "facets": {
+            "type": {
+              "kind": "string"
+            }
+          }
+        },
+        {
+          "name": "suggested_post_parameters",
+          "declared_type": "SuggestedPostParameters",
+          "required": false,
+          "required_basis": "required_column",
+          "source_line": 10076,
+          "facets": {
+            "type": {
+              "kind": "reference",
+              "name": "SuggestedPostParameters"
+            }
+          }
+        },
+        {
+          "name": "reply_parameters",
+          "declared_type": "ReplyParameters",
+          "required": false,
+          "required_basis": "required_column",
+          "source_line": 10082,
+          "facets": {
+            "type": {
+              "kind": "reference",
+              "name": "ReplyParameters"
+            }
+          }
+        },
+        {
+          "name": "reply_markup",
+          "declared_type": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply",
+          "required": false,
+          "required_basis": "required_column",
+          "source_line": 10088,
+          "facets": {
+            "type": {
+              "kind": "one_of",
+              "variants": [
+                {
+                  "kind": "reference",
+                  "name": "InlineKeyboardMarkup"
+                },
+                {
+                  "kind": "reference",
+                  "name": "ReplyKeyboardMarkup"
+                },
+                {
+                  "kind": "reference",
+                  "name": "ReplyKeyboardRemove"
+                },
+                {
+                  "kind": "reference",
+                  "name": "ForceReply"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "LivePhoto",
+      "kind": "object",
+      "anchor": "#livephoto",
+      "source_line": 2443,
+      "description_line": 2444,
+      "fields": [
+        {
+          "name": "photo",
+          "declared_type": "Array of PhotoSize",
+          "required": false,
+          "required_basis": "optional_prefix",
+          "source_line": 2455,
+          "facets": {
+            "type": {
+              "kind": "array",
+              "items": {
+                "kind": "reference",
+                "name": "PhotoSize"
+              }
+            }
+          }
+        },
+        {
+          "name": "file_id",
+          "declared_type": "String",
+          "required": true,
+          "required_basis": "absence_of_optional_prefix",
+          "source_line": 2460,
+          "facets": {
+            "type": {
+              "kind": "string"
+            }
+          }
+        },
+        {
+          "name": "file_unique_id",
+          "declared_type": "String",
+          "required": true,
+          "required_basis": "absence_of_optional_prefix",
+          "source_line": 2465,
+          "facets": {
+            "type": {
+              "kind": "string"
+            }
+          }
+        },
+        {
+          "name": "width",
+          "declared_type": "Integer",
+          "required": true,
+          "required_basis": "absence_of_optional_prefix",
+          "source_line": 2470,
+          "facets": {
+            "type": {
+              "kind": "integer"
+            }
+          }
+        },
+        {
+          "name": "height",
+          "declared_type": "Integer",
+          "required": true,
+          "required_basis": "absence_of_optional_prefix",
+          "source_line": 2475,
+          "facets": {
+            "type": {
+              "kind": "integer"
+            }
+          }
+        },
+        {
+          "name": "duration",
+          "declared_type": "Integer",
+          "required": true,
+          "required_basis": "absence_of_optional_prefix",
+          "source_line": 2480,
+          "facets": {
+            "type": {
+              "kind": "integer"
+            }
+          }
+        },
+        {
+          "name": "mime_type",
+          "declared_type": "String",
+          "required": false,
+          "required_basis": "optional_prefix",
+          "source_line": 2485,
+          "facets": {
+            "type": {
+              "kind": "string"
+            }
+          }
+        },
+        {
+          "name": "file_size",
+          "declared_type": "Integer",
+          "required": false,
+          "required_basis": "optional_prefix",
+          "source_line": 2490,
+          "facets": {
+            "type": {
+              "kind": "integer"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

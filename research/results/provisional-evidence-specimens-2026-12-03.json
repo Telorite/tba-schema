@@ -1,0 +1,3100 @@
+{
+  "decisions": {
+    "refs": [
+      "B012",
+      "B013"
+    ],
+    "scope": "representation policy only; not a Telegram contract, parser selection or P1 approval"
+  },
+  "diagnostics": [
+    {
+      "code": "literal_true_projected_as_default",
+      "detail": "the captured Type cell is literal True; a default annotation is not the same role, even when the value is true",
+      "gramio": {
+        "role": "const",
+        "value": true
+      },
+      "path": "User.added_to_attachment_menu",
+      "tba": {
+        "role": "default",
+        "value": true
+      }
+    },
+    {
+      "code": "literal_true_projected_as_default",
+      "detail": "the captured Type cell is literal True; a default annotation is not the same role, even when the value is true",
+      "gramio": {
+        "role": "const",
+        "value": true
+      },
+      "path": "User.is_premium",
+      "tba": {
+        "role": "default",
+        "value": true
+      }
+    },
+    {
+      "code": "one_sided_semantic_marker",
+      "detail": "semantic marker exists on one projection only; it is not accepted as a Telegram fact",
+      "marker": "semanticType",
+      "path": "getUpdates.allowed_updates.items.semanticType",
+      "side": "gramio",
+      "value": "updateType"
+    },
+    {
+      "code": "prose_constraint_not_machine_readable",
+      "detail": "the prose constraint is not represented as a machine-readable range by either projection",
+      "gramio": null,
+      "path": "getUpdates.timeout",
+      "tba": null,
+      "value": "should_be_positive"
+    },
+    {
+      "code": "conditional_required_prose_unsupported",
+      "detail": "conditional presence is expressed only in prose and is not structured by either projection",
+      "gramio": null,
+      "path": "sendMessage.chat_id",
+      "tba": null,
+      "value": "required_unless_ephemeral_reply"
+    },
+    {
+      "code": "conditional_required_prose_unsupported",
+      "detail": "conditional presence is expressed only in prose and is not structured by either projection",
+      "gramio": null,
+      "path": "sendMessage.direct_messages_topic_id",
+      "tba": null,
+      "value": "required_if_direct_messages_chat"
+    },
+    {
+      "code": "one_sided_semantic_marker",
+      "detail": "semantic marker exists on one projection only; it is not accepted as a Telegram fact",
+      "marker": "semanticType",
+      "path": "sendMessage.text.semanticType",
+      "side": "gramio",
+      "value": "formattable"
+    }
+  ],
+  "format": "tba-provisional-evidence-v0",
+  "inputs": {
+    "golden_sha256": "22ebe4d583760286159ed35d9919011fd3110e180e25af93f7778274d1fbcbd7",
+    "gramio_parser": {
+      "revision": "1eceae5b6adb8e7f7618a80e533404591f79dad6",
+      "sha256": "ae794b60cd839172bf35b4625cfd1332ef774b9a55b3b5180d5797fb15ee6331"
+    },
+    "html_sha256": "71dc0ac3f493a0b136eea1e836784ed755f73bff7ac2ddee04e5ffffa6c399e1",
+    "tba_parser": {
+      "revision": "b28b23b983ddd9ae616e699f2b3792c833bc9868",
+      "sha256": "edb6fa2edd63125b74c8f66125a5af0073507723ad78af0dac5cb69055732127"
+    }
+  },
+  "limitations": [
+    "the golden fixture is a manual reading of one mutable-URL capture and is not independently reviewed",
+    "no Telegram contract, production parser or Teloxide mapping is selected",
+    "parser agreement is evidence about these projections, not correctness or completeness",
+    "conditional prose semantics remain unsupported and are not converted into requiredness",
+    "raw documentation descriptions are deliberately not retained; only short type tokens, names and line anchors are recorded",
+    "a clean checkout cannot replay this run without the ignored capture and pinned parser outputs"
+  ],
+  "review": {
+    "basis": "manual reading of the captured table cells for the five specimens; descriptions are not retained in this fixture",
+    "limitation": "the expected values are a review fixture for this exact capture, not a Telegram normative contract",
+    "state": "unreviewed"
+  },
+  "source": {
+    "capture_note": "hash-pinned capture of a mutable URL; not an atomic or publisher-signed snapshot",
+    "captured_at_utc": "2026-12-02T18:18:16Z",
+    "retention": "raw bytes ignored under target/research; redistribution rights unresolved",
+    "sha256": "71dc0ac3f493a0b136eea1e836784ed755f73bff7ac2ddee04e5ffffa6c399e1",
+    "size_bytes": 912807,
+    "url": "https://core.telegram.org/bots/api",
+    "version_claim": "Bot API 10.5; changelog date 2026-11-22"
+  },
+  "source_verification": {
+    "html_sha256": "71dc0ac3f493a0b136eea1e836784ed755f73bff7ac2ddee04e5ffffa6c399e1",
+    "verified": true
+  },
+  "specimens": [
+    {
+      "diagnostics": [],
+      "fields": [
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "integer"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "required_column",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "integer"
+              },
+              "gramio": {
+                "kind": "integer"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "integer"
+              },
+              "value": {
+                "kind": "integer"
+              }
+            }
+          },
+          "name": "offset",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "offset",
+              "required": false,
+              "type": {
+                "kind": "integer"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "offset",
+              "required": false,
+              "type": {
+                "kind": "integer"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "Integer",
+            "line": 419
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "default": 100,
+              "range": {
+                "max": 100,
+                "min": 1
+              },
+              "type": {
+                "kind": "integer"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "default": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": 100,
+              "gramio": 100,
+              "state": "present",
+              "tba": 100,
+              "value": 100
+            },
+            "range": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "max": 100,
+                "min": 1
+              },
+              "gramio": {
+                "max": 100,
+                "min": 1
+              },
+              "state": "present",
+              "tba": {
+                "max": 100,
+                "min": 1
+              },
+              "value": {
+                "max": 100,
+                "min": 1
+              }
+            },
+            "required": {
+              "basis": "required_column",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "integer"
+              },
+              "gramio": {
+                "kind": "integer"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "integer"
+              },
+              "value": {
+                "kind": "integer"
+              }
+            }
+          },
+          "name": "limit",
+          "observed": {
+            "gramio": {
+              "annotations": {
+                "default": 100,
+                "max": 100,
+                "min": 1
+              },
+              "name": "limit",
+              "required": false,
+              "type": {
+                "kind": "integer"
+              }
+            },
+            "tba": {
+              "annotations": {
+                "default": 100,
+                "max": 100,
+                "min": 1
+              },
+              "name": "limit",
+              "required": false,
+              "type": {
+                "kind": "integer"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "Integer",
+            "line": 425
+          }
+        },
+        {
+          "diagnostics": [
+            {
+              "code": "prose_constraint_not_machine_readable",
+              "detail": "the prose constraint is not represented as a machine-readable range by either projection",
+              "gramio": null,
+              "path": "getUpdates.timeout",
+              "tba": null,
+              "value": "should_be_positive"
+            }
+          ],
+          "expected": {
+            "facets": {
+              "default": 0,
+              "prose_constraint": {
+                "basis": "description_prose",
+                "state": "unsupported",
+                "value": "should_be_positive"
+              },
+              "type": {
+                "kind": "integer"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "default": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": 0,
+              "gramio": 0,
+              "state": "present",
+              "tba": 0,
+              "value": 0
+            },
+            "prose_constraint": {
+              "basis": "description_prose",
+              "comparison": "not_comparable",
+              "state": "unsupported",
+              "value": "should_be_positive"
+            },
+            "required": {
+              "basis": "required_column",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "integer"
+              },
+              "gramio": {
+                "kind": "integer"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "integer"
+              },
+              "value": {
+                "kind": "integer"
+              }
+            }
+          },
+          "name": "timeout",
+          "observed": {
+            "gramio": {
+              "annotations": {
+                "default": 0
+              },
+              "name": "timeout",
+              "required": false,
+              "type": {
+                "kind": "integer"
+              }
+            },
+            "tba": {
+              "annotations": {
+                "default": 0
+              },
+              "name": "timeout",
+              "required": false,
+              "type": {
+                "kind": "integer"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "Integer",
+            "line": 431
+          }
+        },
+        {
+          "diagnostics": [
+            {
+              "code": "one_sided_semantic_marker",
+              "detail": "semantic marker exists on one projection only; it is not accepted as a Telegram fact",
+              "marker": "semanticType",
+              "path": "getUpdates.allowed_updates.items.semanticType",
+              "side": "gramio",
+              "value": "updateType"
+            }
+          ],
+          "expected": {
+            "facets": {
+              "type": {
+                "items": {
+                  "kind": "string"
+                },
+                "kind": "array"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "required_column",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "semantic_markers": {
+              "basis": "projection_marker",
+              "comparison": "not_comparable",
+              "state": "unsupported",
+              "value": {
+                "gramio": {
+                  "items.semanticType": "updateType"
+                }
+              }
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "items": {
+                  "kind": "string"
+                },
+                "kind": "array"
+              },
+              "gramio": {
+                "items": {
+                  "kind": "string"
+                },
+                "kind": "array"
+              },
+              "state": "present",
+              "tba": {
+                "items": {
+                  "kind": "string"
+                },
+                "kind": "array"
+              },
+              "value": {
+                "items": {
+                  "kind": "string"
+                },
+                "kind": "array"
+              }
+            }
+          },
+          "name": "allowed_updates",
+          "observed": {
+            "gramio": {
+              "annotations": {
+                "items.semanticType": "updateType"
+              },
+              "name": "allowed_updates",
+              "required": false,
+              "type": {
+                "items": {
+                  "kind": "string"
+                },
+                "kind": "array"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "allowed_updates",
+              "required": false,
+              "type": {
+                "items": {
+                  "kind": "string"
+                },
+                "kind": "array"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "Array of String",
+            "line": 437
+          }
+        }
+      ],
+      "kind": "method",
+      "multipart": {
+        "basis": "docs_table",
+        "comparison": "agree",
+        "expected": false,
+        "gramio": false,
+        "state": "present",
+        "tba": false,
+        "value": false
+      },
+      "name": "getUpdates",
+      "return": {
+        "comparison": "agree",
+        "diagnostics": [],
+        "expected": {
+          "items": {
+            "kind": "reference",
+            "name": "Update"
+          },
+          "kind": "array"
+        },
+        "gramio": {
+          "items": {
+            "kind": "reference",
+            "name": "Update"
+          },
+          "kind": "array"
+        },
+        "source_line": 407,
+        "state": "present",
+        "tba": {
+          "items": {
+            "kind": "reference",
+            "name": "Update"
+          },
+          "kind": "array"
+        },
+        "value": {
+          "items": {
+            "kind": "reference",
+            "name": "Update"
+          },
+          "kind": "array"
+        }
+      },
+      "source": {
+        "anchor": "#getupdates",
+        "description_line": 407,
+        "line": 406
+      },
+      "state": "present"
+    },
+    {
+      "diagnostics": [],
+      "fields": [
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "integer"
+              }
+            },
+            "required": true
+          },
+          "facets": {
+            "required": {
+              "basis": "absence_of_optional_prefix",
+              "comparison": "agree",
+              "expected": true,
+              "gramio": true,
+              "state": "present",
+              "tba": true,
+              "value": true
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "integer"
+              },
+              "gramio": {
+                "kind": "integer"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "integer"
+              },
+              "value": {
+                "kind": "integer"
+              }
+            }
+          },
+          "name": "id",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "id",
+              "required": true,
+              "type": {
+                "kind": "integer"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "id",
+              "required": true,
+              "type": {
+                "kind": "integer"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "Integer",
+            "line": 709
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "boolean"
+              }
+            },
+            "required": true
+          },
+          "facets": {
+            "required": {
+              "basis": "absence_of_optional_prefix",
+              "comparison": "agree",
+              "expected": true,
+              "gramio": true,
+              "state": "present",
+              "tba": true,
+              "value": true
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "boolean"
+              },
+              "gramio": {
+                "kind": "boolean"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "boolean"
+              },
+              "value": {
+                "kind": "boolean"
+              }
+            }
+          },
+          "name": "is_bot",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "is_bot",
+              "required": true,
+              "type": {
+                "kind": "boolean"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "is_bot",
+              "required": true,
+              "type": {
+                "kind": "boolean"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "Boolean",
+            "line": 714
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "string"
+              }
+            },
+            "required": true
+          },
+          "facets": {
+            "required": {
+              "basis": "absence_of_optional_prefix",
+              "comparison": "agree",
+              "expected": true,
+              "gramio": true,
+              "state": "present",
+              "tba": true,
+              "value": true
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "string"
+              },
+              "gramio": {
+                "kind": "string"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "string"
+              },
+              "value": {
+                "kind": "string"
+              }
+            }
+          },
+          "name": "first_name",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "first_name",
+              "required": true,
+              "type": {
+                "kind": "string"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "first_name",
+              "required": true,
+              "type": {
+                "kind": "string"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "String",
+            "line": 719
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "string"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "optional_prefix",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "string"
+              },
+              "gramio": {
+                "kind": "string"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "string"
+              },
+              "value": {
+                "kind": "string"
+              }
+            }
+          },
+          "name": "last_name",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "last_name",
+              "required": false,
+              "type": {
+                "kind": "string"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "last_name",
+              "required": false,
+              "type": {
+                "kind": "string"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "String",
+            "line": 724
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "string"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "optional_prefix",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "string"
+              },
+              "gramio": {
+                "kind": "string"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "string"
+              },
+              "value": {
+                "kind": "string"
+              }
+            }
+          },
+          "name": "username",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "username",
+              "required": false,
+              "type": {
+                "kind": "string"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "username",
+              "required": false,
+              "type": {
+                "kind": "string"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "String",
+            "line": 729
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "string"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "optional_prefix",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "string"
+              },
+              "gramio": {
+                "kind": "string"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "string"
+              },
+              "value": {
+                "kind": "string"
+              }
+            }
+          },
+          "name": "language_code",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "language_code",
+              "required": false,
+              "type": {
+                "kind": "string"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "language_code",
+              "required": false,
+              "type": {
+                "kind": "string"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "String",
+            "line": 734
+          }
+        },
+        {
+          "diagnostics": [
+            {
+              "code": "literal_true_projected_as_default",
+              "detail": "the captured Type cell is literal True; a default annotation is not the same role, even when the value is true",
+              "gramio": {
+                "role": "const",
+                "value": true
+              },
+              "path": "User.is_premium",
+              "tba": {
+                "role": "default",
+                "value": true
+              }
+            }
+          ],
+          "expected": {
+            "facets": {
+              "literal_true": true,
+              "type": {
+                "kind": "boolean"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "literal_true": {
+              "basis": "docs_table",
+              "comparison": "role_conflict",
+              "expected": true,
+              "gramio": {
+                "role": "const",
+                "value": true
+              },
+              "state": "present",
+              "tba": {
+                "role": "default",
+                "value": true
+              },
+              "value": true
+            },
+            "required": {
+              "basis": "optional_prefix",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "boolean"
+              },
+              "gramio": {
+                "kind": "boolean"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "boolean"
+              },
+              "value": {
+                "kind": "boolean"
+              }
+            }
+          },
+          "name": "is_premium",
+          "observed": {
+            "gramio": {
+              "annotations": {
+                "const": true
+              },
+              "name": "is_premium",
+              "required": false,
+              "type": {
+                "kind": "boolean"
+              }
+            },
+            "tba": {
+              "annotations": {
+                "default": true
+              },
+              "name": "is_premium",
+              "required": false,
+              "type": {
+                "kind": "boolean"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "True",
+            "line": 739
+          }
+        },
+        {
+          "diagnostics": [
+            {
+              "code": "literal_true_projected_as_default",
+              "detail": "the captured Type cell is literal True; a default annotation is not the same role, even when the value is true",
+              "gramio": {
+                "role": "const",
+                "value": true
+              },
+              "path": "User.added_to_attachment_menu",
+              "tba": {
+                "role": "default",
+                "value": true
+              }
+            }
+          ],
+          "expected": {
+            "facets": {
+              "literal_true": true,
+              "type": {
+                "kind": "boolean"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "literal_true": {
+              "basis": "docs_table",
+              "comparison": "role_conflict",
+              "expected": true,
+              "gramio": {
+                "role": "const",
+                "value": true
+              },
+              "state": "present",
+              "tba": {
+                "role": "default",
+                "value": true
+              },
+              "value": true
+            },
+            "required": {
+              "basis": "optional_prefix",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "boolean"
+              },
+              "gramio": {
+                "kind": "boolean"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "boolean"
+              },
+              "value": {
+                "kind": "boolean"
+              }
+            }
+          },
+          "name": "added_to_attachment_menu",
+          "observed": {
+            "gramio": {
+              "annotations": {
+                "const": true
+              },
+              "name": "added_to_attachment_menu",
+              "required": false,
+              "type": {
+                "kind": "boolean"
+              }
+            },
+            "tba": {
+              "annotations": {
+                "default": true
+              },
+              "name": "added_to_attachment_menu",
+              "required": false,
+              "type": {
+                "kind": "boolean"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "True",
+            "line": 744
+          }
+        }
+      ],
+      "kind": "object",
+      "name": "User",
+      "source": {
+        "anchor": "#user",
+        "description_line": 698,
+        "line": 697
+      },
+      "state": "present"
+    },
+    {
+      "diagnostics": [],
+      "fields": [],
+      "kind": "method",
+      "multipart": {
+        "basis": "docs_table",
+        "comparison": "agree",
+        "expected": false,
+        "gramio": false,
+        "state": "present",
+        "tba": false,
+        "value": false
+      },
+      "name": "getMe",
+      "parameters": {
+        "basis": "description_explicit_no_parameters",
+        "comparison": "agree",
+        "explicit_absence": true,
+        "gramio_count": 0,
+        "source_line": 9980,
+        "state": "present",
+        "tba_count": 0,
+        "value": []
+      },
+      "return": {
+        "comparison": "agree",
+        "diagnostics": [],
+        "expected": {
+          "kind": "reference",
+          "name": "BotFullInfo"
+        },
+        "gramio": {
+          "kind": "reference",
+          "name": "BotFullInfo"
+        },
+        "source_line": 9980,
+        "state": "present",
+        "tba": {
+          "kind": "reference",
+          "name": "BotFullInfo"
+        },
+        "value": {
+          "kind": "reference",
+          "name": "BotFullInfo"
+        }
+      },
+      "source": {
+        "anchor": "#getme",
+        "description_line": 9980,
+        "line": 9979
+      },
+      "state": "present"
+    },
+    {
+      "diagnostics": [],
+      "fields": [
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "string"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "required_column",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "string"
+              },
+              "gramio": {
+                "kind": "string"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "string"
+              },
+              "value": {
+                "kind": "string"
+              }
+            }
+          },
+          "name": "business_connection_id",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "business_connection_id",
+              "required": false,
+              "type": {
+                "kind": "string"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "business_connection_id",
+              "required": false,
+              "type": {
+                "kind": "string"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "String",
+            "line": 9998
+          }
+        },
+        {
+          "diagnostics": [
+            {
+              "code": "conditional_required_prose_unsupported",
+              "detail": "conditional presence is expressed only in prose and is not structured by either projection",
+              "gramio": null,
+              "path": "sendMessage.chat_id",
+              "tba": null,
+              "value": "required_unless_ephemeral_reply"
+            }
+          ],
+          "expected": {
+            "facets": {
+              "condition": {
+                "basis": "description_prose",
+                "state": "unsupported",
+                "value": "required_unless_ephemeral_reply"
+              },
+              "type": {
+                "kind": "one_of",
+                "variants": [
+                  {
+                    "kind": "integer"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "condition": {
+              "basis": "description_prose",
+              "comparison": "not_comparable",
+              "state": "unsupported",
+              "value": "required_unless_ephemeral_reply"
+            },
+            "required": {
+              "basis": "required_column",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "one_of",
+                "variants": [
+                  {
+                    "kind": "integer"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "gramio": {
+                "kind": "one_of",
+                "variants": [
+                  {
+                    "kind": "integer"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "state": "present",
+              "tba": {
+                "kind": "one_of",
+                "variants": [
+                  {
+                    "kind": "integer"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "value": {
+                "kind": "one_of",
+                "variants": [
+                  {
+                    "kind": "integer"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              }
+            }
+          },
+          "name": "chat_id",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "chat_id",
+              "required": false,
+              "type": {
+                "kind": "one_of",
+                "variants": [
+                  {
+                    "kind": "integer"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "chat_id",
+              "required": false,
+              "type": {
+                "kind": "one_of",
+                "variants": [
+                  {
+                    "kind": "integer"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              }
+            }
+          },
+          "source": {
+            "declared_type": "Integer or String",
+            "line": 10004
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "integer"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "required_column",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "integer"
+              },
+              "gramio": {
+                "kind": "integer"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "integer"
+              },
+              "value": {
+                "kind": "integer"
+              }
+            }
+          },
+          "name": "message_thread_id",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "message_thread_id",
+              "required": false,
+              "type": {
+                "kind": "integer"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "message_thread_id",
+              "required": false,
+              "type": {
+                "kind": "integer"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "Integer",
+            "line": 10010
+          }
+        },
+        {
+          "diagnostics": [
+            {
+              "code": "conditional_required_prose_unsupported",
+              "detail": "conditional presence is expressed only in prose and is not structured by either projection",
+              "gramio": null,
+              "path": "sendMessage.direct_messages_topic_id",
+              "tba": null,
+              "value": "required_if_direct_messages_chat"
+            }
+          ],
+          "expected": {
+            "facets": {
+              "condition": {
+                "basis": "description_prose",
+                "state": "unsupported",
+                "value": "required_if_direct_messages_chat"
+              },
+              "type": {
+                "kind": "integer"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "condition": {
+              "basis": "description_prose",
+              "comparison": "not_comparable",
+              "state": "unsupported",
+              "value": "required_if_direct_messages_chat"
+            },
+            "required": {
+              "basis": "required_column",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "integer"
+              },
+              "gramio": {
+                "kind": "integer"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "integer"
+              },
+              "value": {
+                "kind": "integer"
+              }
+            }
+          },
+          "name": "direct_messages_topic_id",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "direct_messages_topic_id",
+              "required": false,
+              "type": {
+                "kind": "integer"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "direct_messages_topic_id",
+              "required": false,
+              "type": {
+                "kind": "integer"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "Integer",
+            "line": 10016
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "reference",
+                "name": "EphemeralMessageParameters"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "required_column",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "reference",
+                "name": "EphemeralMessageParameters"
+              },
+              "gramio": {
+                "kind": "reference",
+                "name": "EphemeralMessageParameters"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "reference",
+                "name": "EphemeralMessageParameters"
+              },
+              "value": {
+                "kind": "reference",
+                "name": "EphemeralMessageParameters"
+              }
+            }
+          },
+          "name": "ephemeral_message_parameters",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "ephemeral_message_parameters",
+              "required": false,
+              "type": {
+                "kind": "reference",
+                "name": "EphemeralMessageParameters"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "ephemeral_message_parameters",
+              "required": false,
+              "type": {
+                "kind": "reference",
+                "name": "EphemeralMessageParameters"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "EphemeralMessageParameters",
+            "line": 10022
+          }
+        },
+        {
+          "diagnostics": [
+            {
+              "code": "one_sided_semantic_marker",
+              "detail": "semantic marker exists on one projection only; it is not accepted as a Telegram fact",
+              "marker": "semanticType",
+              "path": "sendMessage.text.semanticType",
+              "side": "gramio",
+              "value": "formattable"
+            }
+          ],
+          "expected": {
+            "facets": {
+              "length": {
+                "max": 4096,
+                "min": 1
+              },
+              "type": {
+                "kind": "string"
+              }
+            },
+            "required": true
+          },
+          "facets": {
+            "length": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "max": 4096,
+                "min": 1
+              },
+              "gramio": {
+                "max": 4096,
+                "min": 1
+              },
+              "state": "present",
+              "tba": {
+                "max": 4096,
+                "min": 1
+              },
+              "value": {
+                "max": 4096,
+                "min": 1
+              }
+            },
+            "required": {
+              "basis": "required_column",
+              "comparison": "agree",
+              "expected": true,
+              "gramio": true,
+              "state": "present",
+              "tba": true,
+              "value": true
+            },
+            "semantic_markers": {
+              "basis": "projection_marker",
+              "comparison": "not_comparable",
+              "state": "unsupported",
+              "value": {
+                "gramio": {
+                  "semanticType": "formattable"
+                }
+              }
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "string"
+              },
+              "gramio": {
+                "kind": "string"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "string"
+              },
+              "value": {
+                "kind": "string"
+              }
+            }
+          },
+          "name": "text",
+          "observed": {
+            "gramio": {
+              "annotations": {
+                "maxLen": 4096,
+                "minLen": 1,
+                "semanticType": "formattable"
+              },
+              "name": "text",
+              "required": true,
+              "type": {
+                "kind": "string"
+              }
+            },
+            "tba": {
+              "annotations": {
+                "maxLen": 4096,
+                "minLen": 1
+              },
+              "name": "text",
+              "required": true,
+              "type": {
+                "kind": "string"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "String",
+            "line": 10028
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "string"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "required_column",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "string"
+              },
+              "gramio": {
+                "kind": "string"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "string"
+              },
+              "value": {
+                "kind": "string"
+              }
+            }
+          },
+          "name": "parse_mode",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "parse_mode",
+              "required": false,
+              "type": {
+                "kind": "string"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "parse_mode",
+              "required": false,
+              "type": {
+                "kind": "string"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "String",
+            "line": 10034
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "items": {
+                  "kind": "reference",
+                  "name": "MessageEntity"
+                },
+                "kind": "array"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "required_column",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "items": {
+                  "kind": "reference",
+                  "name": "MessageEntity"
+                },
+                "kind": "array"
+              },
+              "gramio": {
+                "items": {
+                  "kind": "reference",
+                  "name": "MessageEntity"
+                },
+                "kind": "array"
+              },
+              "state": "present",
+              "tba": {
+                "items": {
+                  "kind": "reference",
+                  "name": "MessageEntity"
+                },
+                "kind": "array"
+              },
+              "value": {
+                "items": {
+                  "kind": "reference",
+                  "name": "MessageEntity"
+                },
+                "kind": "array"
+              }
+            }
+          },
+          "name": "entities",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "entities",
+              "required": false,
+              "type": {
+                "items": {
+                  "kind": "reference",
+                  "name": "MessageEntity"
+                },
+                "kind": "array"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "entities",
+              "required": false,
+              "type": {
+                "items": {
+                  "kind": "reference",
+                  "name": "MessageEntity"
+                },
+                "kind": "array"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "Array of MessageEntity",
+            "line": 10040
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "reference",
+                "name": "LinkPreviewOptions"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "required_column",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "reference",
+                "name": "LinkPreviewOptions"
+              },
+              "gramio": {
+                "kind": "reference",
+                "name": "LinkPreviewOptions"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "reference",
+                "name": "LinkPreviewOptions"
+              },
+              "value": {
+                "kind": "reference",
+                "name": "LinkPreviewOptions"
+              }
+            }
+          },
+          "name": "link_preview_options",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "link_preview_options",
+              "required": false,
+              "type": {
+                "kind": "reference",
+                "name": "LinkPreviewOptions"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "link_preview_options",
+              "required": false,
+              "type": {
+                "kind": "reference",
+                "name": "LinkPreviewOptions"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "LinkPreviewOptions",
+            "line": 10046
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "boolean"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "required_column",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "boolean"
+              },
+              "gramio": {
+                "kind": "boolean"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "boolean"
+              },
+              "value": {
+                "kind": "boolean"
+              }
+            }
+          },
+          "name": "disable_notification",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "disable_notification",
+              "required": false,
+              "type": {
+                "kind": "boolean"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "disable_notification",
+              "required": false,
+              "type": {
+                "kind": "boolean"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "Boolean",
+            "line": 10052
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "boolean"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "required_column",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "boolean"
+              },
+              "gramio": {
+                "kind": "boolean"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "boolean"
+              },
+              "value": {
+                "kind": "boolean"
+              }
+            }
+          },
+          "name": "protect_content",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "protect_content",
+              "required": false,
+              "type": {
+                "kind": "boolean"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "protect_content",
+              "required": false,
+              "type": {
+                "kind": "boolean"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "Boolean",
+            "line": 10058
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "boolean"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "required_column",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "boolean"
+              },
+              "gramio": {
+                "kind": "boolean"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "boolean"
+              },
+              "value": {
+                "kind": "boolean"
+              }
+            }
+          },
+          "name": "allow_paid_broadcast",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "allow_paid_broadcast",
+              "required": false,
+              "type": {
+                "kind": "boolean"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "allow_paid_broadcast",
+              "required": false,
+              "type": {
+                "kind": "boolean"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "Boolean",
+            "line": 10064
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "string"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "required_column",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "string"
+              },
+              "gramio": {
+                "kind": "string"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "string"
+              },
+              "value": {
+                "kind": "string"
+              }
+            }
+          },
+          "name": "message_effect_id",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "message_effect_id",
+              "required": false,
+              "type": {
+                "kind": "string"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "message_effect_id",
+              "required": false,
+              "type": {
+                "kind": "string"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "String",
+            "line": 10070
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "reference",
+                "name": "SuggestedPostParameters"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "required_column",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "reference",
+                "name": "SuggestedPostParameters"
+              },
+              "gramio": {
+                "kind": "reference",
+                "name": "SuggestedPostParameters"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "reference",
+                "name": "SuggestedPostParameters"
+              },
+              "value": {
+                "kind": "reference",
+                "name": "SuggestedPostParameters"
+              }
+            }
+          },
+          "name": "suggested_post_parameters",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "suggested_post_parameters",
+              "required": false,
+              "type": {
+                "kind": "reference",
+                "name": "SuggestedPostParameters"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "suggested_post_parameters",
+              "required": false,
+              "type": {
+                "kind": "reference",
+                "name": "SuggestedPostParameters"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "SuggestedPostParameters",
+            "line": 10076
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "reference",
+                "name": "ReplyParameters"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "required_column",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "reference",
+                "name": "ReplyParameters"
+              },
+              "gramio": {
+                "kind": "reference",
+                "name": "ReplyParameters"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "reference",
+                "name": "ReplyParameters"
+              },
+              "value": {
+                "kind": "reference",
+                "name": "ReplyParameters"
+              }
+            }
+          },
+          "name": "reply_parameters",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "reply_parameters",
+              "required": false,
+              "type": {
+                "kind": "reference",
+                "name": "ReplyParameters"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "reply_parameters",
+              "required": false,
+              "type": {
+                "kind": "reference",
+                "name": "ReplyParameters"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "ReplyParameters",
+            "line": 10082
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "one_of",
+                "variants": [
+                  {
+                    "kind": "reference",
+                    "name": "InlineKeyboardMarkup"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ReplyKeyboardMarkup"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ReplyKeyboardRemove"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ForceReply"
+                  }
+                ]
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "required_column",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "one_of",
+                "variants": [
+                  {
+                    "kind": "reference",
+                    "name": "InlineKeyboardMarkup"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ReplyKeyboardMarkup"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ReplyKeyboardRemove"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ForceReply"
+                  }
+                ]
+              },
+              "gramio": {
+                "kind": "one_of",
+                "variants": [
+                  {
+                    "kind": "reference",
+                    "name": "InlineKeyboardMarkup"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ReplyKeyboardMarkup"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ReplyKeyboardRemove"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ForceReply"
+                  }
+                ]
+              },
+              "state": "present",
+              "tba": {
+                "kind": "one_of",
+                "variants": [
+                  {
+                    "kind": "reference",
+                    "name": "InlineKeyboardMarkup"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ReplyKeyboardMarkup"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ReplyKeyboardRemove"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ForceReply"
+                  }
+                ]
+              },
+              "value": {
+                "kind": "one_of",
+                "variants": [
+                  {
+                    "kind": "reference",
+                    "name": "InlineKeyboardMarkup"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ReplyKeyboardMarkup"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ReplyKeyboardRemove"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ForceReply"
+                  }
+                ]
+              }
+            }
+          },
+          "name": "reply_markup",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "reply_markup",
+              "required": false,
+              "type": {
+                "kind": "one_of",
+                "variants": [
+                  {
+                    "kind": "reference",
+                    "name": "InlineKeyboardMarkup"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ReplyKeyboardMarkup"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ReplyKeyboardRemove"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ForceReply"
+                  }
+                ]
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "reply_markup",
+              "required": false,
+              "type": {
+                "kind": "one_of",
+                "variants": [
+                  {
+                    "kind": "reference",
+                    "name": "InlineKeyboardMarkup"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ReplyKeyboardMarkup"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ReplyKeyboardRemove"
+                  },
+                  {
+                    "kind": "reference",
+                    "name": "ForceReply"
+                  }
+                ]
+              }
+            }
+          },
+          "source": {
+            "declared_type": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply",
+            "line": 10088
+          }
+        }
+      ],
+      "kind": "method",
+      "multipart": {
+        "basis": "docs_table",
+        "comparison": "agree",
+        "expected": false,
+        "gramio": false,
+        "state": "present",
+        "tba": false,
+        "value": false
+      },
+      "name": "sendMessage",
+      "return": {
+        "comparison": "agree",
+        "diagnostics": [],
+        "expected": {
+          "kind": "reference",
+          "name": "Message"
+        },
+        "gramio": {
+          "kind": "reference",
+          "name": "Message"
+        },
+        "source_line": 9986,
+        "state": "present",
+        "tba": {
+          "kind": "reference",
+          "name": "Message"
+        },
+        "value": {
+          "kind": "reference",
+          "name": "Message"
+        }
+      },
+      "source": {
+        "anchor": "#sendmessage",
+        "description_line": 9986,
+        "line": 9985
+      },
+      "state": "present"
+    },
+    {
+      "diagnostics": [],
+      "fields": [
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "items": {
+                  "kind": "reference",
+                  "name": "PhotoSize"
+                },
+                "kind": "array"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "optional_prefix",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "items": {
+                  "kind": "reference",
+                  "name": "PhotoSize"
+                },
+                "kind": "array"
+              },
+              "gramio": {
+                "items": {
+                  "kind": "reference",
+                  "name": "PhotoSize"
+                },
+                "kind": "array"
+              },
+              "state": "present",
+              "tba": {
+                "items": {
+                  "kind": "reference",
+                  "name": "PhotoSize"
+                },
+                "kind": "array"
+              },
+              "value": {
+                "items": {
+                  "kind": "reference",
+                  "name": "PhotoSize"
+                },
+                "kind": "array"
+              }
+            }
+          },
+          "name": "photo",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "photo",
+              "required": false,
+              "type": {
+                "items": {
+                  "kind": "reference",
+                  "name": "PhotoSize"
+                },
+                "kind": "array"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "photo",
+              "required": false,
+              "type": {
+                "items": {
+                  "kind": "reference",
+                  "name": "PhotoSize"
+                },
+                "kind": "array"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "Array of PhotoSize",
+            "line": 2455
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "string"
+              }
+            },
+            "required": true
+          },
+          "facets": {
+            "required": {
+              "basis": "absence_of_optional_prefix",
+              "comparison": "agree",
+              "expected": true,
+              "gramio": true,
+              "state": "present",
+              "tba": true,
+              "value": true
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "string"
+              },
+              "gramio": {
+                "kind": "string"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "string"
+              },
+              "value": {
+                "kind": "string"
+              }
+            }
+          },
+          "name": "file_id",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "file_id",
+              "required": true,
+              "type": {
+                "kind": "string"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "file_id",
+              "required": true,
+              "type": {
+                "kind": "string"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "String",
+            "line": 2460
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "string"
+              }
+            },
+            "required": true
+          },
+          "facets": {
+            "required": {
+              "basis": "absence_of_optional_prefix",
+              "comparison": "agree",
+              "expected": true,
+              "gramio": true,
+              "state": "present",
+              "tba": true,
+              "value": true
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "string"
+              },
+              "gramio": {
+                "kind": "string"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "string"
+              },
+              "value": {
+                "kind": "string"
+              }
+            }
+          },
+          "name": "file_unique_id",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "file_unique_id",
+              "required": true,
+              "type": {
+                "kind": "string"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "file_unique_id",
+              "required": true,
+              "type": {
+                "kind": "string"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "String",
+            "line": 2465
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "integer"
+              }
+            },
+            "required": true
+          },
+          "facets": {
+            "required": {
+              "basis": "absence_of_optional_prefix",
+              "comparison": "agree",
+              "expected": true,
+              "gramio": true,
+              "state": "present",
+              "tba": true,
+              "value": true
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "integer"
+              },
+              "gramio": {
+                "kind": "integer"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "integer"
+              },
+              "value": {
+                "kind": "integer"
+              }
+            }
+          },
+          "name": "width",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "width",
+              "required": true,
+              "type": {
+                "kind": "integer"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "width",
+              "required": true,
+              "type": {
+                "kind": "integer"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "Integer",
+            "line": 2470
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "integer"
+              }
+            },
+            "required": true
+          },
+          "facets": {
+            "required": {
+              "basis": "absence_of_optional_prefix",
+              "comparison": "agree",
+              "expected": true,
+              "gramio": true,
+              "state": "present",
+              "tba": true,
+              "value": true
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "integer"
+              },
+              "gramio": {
+                "kind": "integer"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "integer"
+              },
+              "value": {
+                "kind": "integer"
+              }
+            }
+          },
+          "name": "height",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "height",
+              "required": true,
+              "type": {
+                "kind": "integer"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "height",
+              "required": true,
+              "type": {
+                "kind": "integer"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "Integer",
+            "line": 2475
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "integer"
+              }
+            },
+            "required": true
+          },
+          "facets": {
+            "required": {
+              "basis": "absence_of_optional_prefix",
+              "comparison": "agree",
+              "expected": true,
+              "gramio": true,
+              "state": "present",
+              "tba": true,
+              "value": true
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "integer"
+              },
+              "gramio": {
+                "kind": "integer"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "integer"
+              },
+              "value": {
+                "kind": "integer"
+              }
+            }
+          },
+          "name": "duration",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "duration",
+              "required": true,
+              "type": {
+                "kind": "integer"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "duration",
+              "required": true,
+              "type": {
+                "kind": "integer"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "Integer",
+            "line": 2480
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "string"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "optional_prefix",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "string"
+              },
+              "gramio": {
+                "kind": "string"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "string"
+              },
+              "value": {
+                "kind": "string"
+              }
+            }
+          },
+          "name": "mime_type",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "mime_type",
+              "required": false,
+              "type": {
+                "kind": "string"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "mime_type",
+              "required": false,
+              "type": {
+                "kind": "string"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "String",
+            "line": 2485
+          }
+        },
+        {
+          "diagnostics": [],
+          "expected": {
+            "facets": {
+              "type": {
+                "kind": "integer"
+              }
+            },
+            "required": false
+          },
+          "facets": {
+            "required": {
+              "basis": "optional_prefix",
+              "comparison": "agree",
+              "expected": false,
+              "gramio": false,
+              "state": "present",
+              "tba": false,
+              "value": false
+            },
+            "type": {
+              "basis": "docs_table",
+              "comparison": "agree",
+              "expected": {
+                "kind": "integer"
+              },
+              "gramio": {
+                "kind": "integer"
+              },
+              "state": "present",
+              "tba": {
+                "kind": "integer"
+              },
+              "value": {
+                "kind": "integer"
+              }
+            }
+          },
+          "name": "file_size",
+          "observed": {
+            "gramio": {
+              "annotations": {},
+              "name": "file_size",
+              "required": false,
+              "type": {
+                "kind": "integer"
+              }
+            },
+            "tba": {
+              "annotations": {},
+              "name": "file_size",
+              "required": false,
+              "type": {
+                "kind": "integer"
+              }
+            }
+          },
+          "source": {
+            "declared_type": "Integer",
+            "line": 2490
+          }
+        }
+      ],
+      "kind": "object",
+      "name": "LivePhoto",
+      "source": {
+        "anchor": "#livephoto",
+        "description_line": 2444,
+        "line": 2443
+      },
+      "state": "present"
+    }
+  ],
+  "status": "provisional; unreviewed; no contract accepted; no parser selected",
+  "summary": {
+    "comparisons": {
+      "agree": 83,
+      "disagree": 0,
+      "not_comparable": 5,
+      "role_conflict": 2
+    },
+    "diagnostics": 7,
+    "diagnostics_by_code": {
+      "conditional_required_prose_unsupported": 2,
+      "literal_true_projected_as_default": 2,
+      "one_sided_semantic_marker": 2,
+      "prose_constraint_not_machine_readable": 1
+    },
+    "facet_states": {
+      "error": 0,
+      "present": 85,
+      "unknown": 0,
+      "unsupported": 5
+    },
+    "fields": 36,
+    "methods": 3,
+    "objects": 2,
+    "returns": 3,
+    "specimens": 5
+  }
+}

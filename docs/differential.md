@@ -6,6 +6,8 @@ The unit under test is an operation on a defined domain, not a library name. For
 
 `fixtures/differential/draft7.json` stores raw schema and instance strings and independently authored expected booleans. Each lane parses the raw strings separately. The two Python lanes share CPython's JSON parser and Python numeric representation; they use independently implemented validators. Rust lane uses serde_json arbitrary_precision and jsonschema with default network/file features disabled. Corpus is fixed synthetic reviewed Draft 7 only, no refs or format assertions, no default insertion, no network/credentials. Do not feed untrusted arbitrary schemas to fastjsonschema (code generation). For general testing enforce OS sandbox and resource limits. Reference for expectations: https://json-schema.org/draft-07/json-schema-core (instance equality), https://json-schema.org/draft-07/json-schema-validation (const, enum, multipleOf, length, integer, oneOf). No claim that these are accepted Telegram facts.
 
+This three-lane harness and its reports are retained for historical replay. By maintainer direction, Python `jsonschema` is excluded from the forward candidate set; new version checks in this follow-up target `fastjsonschema` and Rust `jsonschema`. Do not delete or reinterpret the old lane's measurements.
+
 Provision explicitly then:
 
 ```sh
@@ -27,6 +29,32 @@ The strict gate remains red. Full reports and the exact wheel hash are recorded
 in `research/manifests/json-schema-draft7.toml`. DIFF-001–009 remain open; the
 new version's changed outcomes are evidence for review, not incident
 dispositions.
+
+### Upstream source re-verification — 2026-12-03
+
+The re-run used `fastjsonschema` release `v2.22.3` (`9d3f5ee…`) and upstream
+master (`5902aeb…`) against the same pinned suite. Before any local patch, the
+release failed three of ten focused `$ref` groups; master failed only the URN
+nested JSON Pointer group. The other two groups pass on master because merged
+PR #235 changed schema-array traversal after the release tag. The remaining
+failure is minimized in `research/reports/P0-09-json-schema-upstream-reverification-2026-12-03.md`.
+
+A local-only patch in ignored upstream checkouts preserves the opaque URN base
+for `#/…` references and adds a two-outcome regression. After it, all ten
+focused groups pass on master; the release still has the two relative-URI
+errors already fixed by later master. The complete upstream unit suites passed
+before and after the patch. On the pinned Draft 7 corpus, master changed from
+2 fastjsonschema execution errors to 0; release changed from 8 to 6. The strict
+cross-validator report remains red because the Rust 0.33.0 lane still has one
+mismatch. This experiment is not an upstream submission, a validator choice or
+an incident disposition.
+
+Rust `jsonschema` `rust-v0.64.1` and master were also tested with the DIFF-005
+and DIFF-006 raw JSON literals, with `arbitrary-precision` both off and on.
+Feature-on matches both expected results in both revisions. Feature-off still
+rounds the DIFF-005 instance during `serde_json` parsing; DIFF-006 matches.
+Commands, source/lock hashes, suite outcomes and limitations are in the
+re-verification report and manifest. DIFF-001–009 remain open.
 
 ## Next implementation slices
 

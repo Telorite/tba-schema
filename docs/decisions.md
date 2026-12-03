@@ -16,3 +16,5 @@ These are provisional scaffold choices, not approved accepted-contract decisions
 | B009 | Draft 7 as synthetic validation spike, Python interpreted and compiled validators plus Rust candidate | Chosen for common supported dialect; does not determine target OpenAPI dialect |
 | B010 | Strict candidate gate; no automatic xfail or selection | Known mismatch preserved; affected adoption blocked |
 | B011 | No fabricated Cargo.lock; explicit first resolution | Cargo missing; review resulting lock and compatibility before adoption/release |
+| B012 | Docs Type `True` is represented as optional `boolean` with `const: true`, never as a default that fills absence | Maintainer direction 2026-12-03; P0-11 representation policy, not an accepted Telegram contract. A parser projection using `default: true` remains a lossy diagnostic. |
+| B013 | Requiredness is taken only from the docs Required column; prose-only presence conditions stay `unsupported` and block full field semantics | Maintainer direction 2026-12-03; no inference of conditional requiredness or unconditional optionality. Does not approve P1 or an API contract. |

@@ -1,4 +1,6 @@
 # Exact observed Python dependency versions, not a hash-locked wheel manifest.
+# jsonschema is retained solely to replay historical three-lane reports; it is
+# excluded from the forward validator candidate set by maintainer direction.
 jsonschema==4.26.0
 fastjsonschema==2.22.3
 attrs==26.1.0

@@ -2,7 +2,7 @@
 
 Дата фиксации: **2026-12-03 UTC**. Статус: **исследовательские измерения собраны; P0 review не проведён; P1 заблокирован**.
 
-Этот отчёт сводит P0-01–06 и P0-08–10. Он не утверждает принятый контракт Telegram, не выбирает производственный backend и не заменяет независимое ревью. Все расхождения и ограничения сохранены; голоса источников не подсчитывались.
+Этот отчёт сводит P0-01–06 и P0-08–11. Он не утверждает принятый контракт Telegram, не выбирает производственный backend и не заменяет независимое ревью. Все расхождения и ограничения сохранены; голоса источников не подсчитывались.
 
 ## Краткий вывод
 
@@ -10,7 +10,8 @@
 - Официальный OpenAPI не подтверждён: canonical `core.telegram.org/bots/api.json` вернул HTML-страницу Page not found с HTTP 200. Доступный `corefork`-кандидат заявляет OpenAPI 3.2.0 и Bot API 10.4, но его официальность, происхождение и права не подтверждены.
 - Исследование C++ на закреплённых исходниках выполнено. Clang дал наиболее полные результаты в измеренном подмножестве; это рекомендация для ревью, не утверждённый выбор production backend. Проверка лицензий `cpp_ls` не прошла.
 - Три документационных парсера повторно запущены на одном сохранённом HTML. `tba-parser` и GramIO выдали совпадающие имена 194 методов и 426 документированных типов; field-level diff измерил расхождения форм типов, ограничений и маркеров. Ark повторно завершился execution error, его trigger ранее локализован до конкретного поля и пути разбора; Butcher недоступен. Победитель/backend не выбран.
-- Draft 7 differential повторён с обновлённым `fastjsonschema==2.22.3`: это сократило ошибки/расхождения official suite, но синтетический и полный gates остаются красными; новые результаты сохранены отдельно от исторического baseline.
+- Для пяти specimens собран provisional evidence record: 36 fields, 3 returns, 85 present / 5 unsupported / 0 unknown / 0 error. Структурные имена/типы/requiredness совпали, но обнаружены два literal-true поля, которые `tba-parser` проецирует как `default: true`, и две условные requiredness-ситуации, оставленные как prose/unsupported. Это исследование, не контракт и не P1.
+- Draft 7 differential повторён с `fastjsonschema==2.22.3`, затем отдельно проверены upstream master и Rust `jsonschema` 0.64.1/master. Локальная upstream-only правка устраняет URN nested-pointer occurrence на master, но candidate/gate не выбран и strict gate остаётся красным.
 - `./scripts/check.sh` повторно прошёл exit 0 с Nix-store Lean 4.35.0 / Lake 5.0.0-src в `PATH`: Rust checks, Lake build и axiom audit успешны. Проектная `verification/lean-toolchain` по-прежнему закрепляет 4.19.0, поэтому текущий Nix run не является проверкой именно закреплённой версии. Эти checks не доказывают Rust refinement и не связывают Lean-модель с Telegram. Aeneas не перевёл фактический Rust source; Hax `legacy-lean` закреплён отдельным research-only source pin, но его offline dependency/license audit остановился на отсутствующем в cache crate `extension-traits`, а сам backend не запускался.
 - P0-07 (review и решение maintainer) не выполнен. До него P1 не начинать.
 
@@ -24,10 +25,11 @@
 | P0-04 — парсеры документации | **Field-level сравнение выполнено на общей копии HTML; comparator независимо перепроверен.** Два успешных результата дважды совпали по output hash; 194 метода и 426 документированных типов сопоставлены. Добавлен повторный компактный результат с сохранением вложенных `annotation_path`. | Статические замечания comparer исправлены тестами; TBA `one_of: []` и `Option=None` остаются неоднозначными в исходной проекции и не трактуются как явные значения. Ark повторно упал на parse; lineage частично общая; нет независимого review, полного license audit или решения о повторном использовании. |
 | P0-05 — C++ frontends | **Измерения выполнены** на одной ревизии для Clang, `cpp_ls` и tree-sitter. | Clang — только рекомендация; проверка лицензий `cpp_ls` завершилась ошибками; backend не утверждён. |
 | P0-06 — Rust/Lean/Aeneas | **Блокер подтверждён.** Charon извлёк LLBC, но две версии Aeneas не перевели фактический `src/evidence.rs` в проверяемый Lean. | Source-linked proof отсутствует. Hax commit `7e86dc5…` закреплён только в ignored research checkout; legacy backend и полная dependency/license closure не запускались/не проверены. |
-| P0-07 — review и решение | **Не выполнено.** | Требуется отдельное maintainer review и явное решение о пределах следующего этапа. |
+| P0-07 — review и решение | **Черновик подготовлен; B012/B013 приняты как representation policy; общий review не проведён.** | Остальные решения maintainer ещё требуются; [черновик границ зависимостей и узкого P1](p0-07-decision-draft.ru.md) не утверждает P0/P1 и не выбирает parser/contract. |
 | P0-08 — candidate pairs | **Матрица ниже уточнена; hash-пара исполнена на общем corpus.** | Несколько пар по-прежнему не имеют подходящих закреплённых кандидатов/зависимостей; наличие pin не означает одобрение. |
-| P0-09 — differential | **Исследования и повтор с fastjsonschema 2.22.3 выполнены; gate не пройден.** | DIFF-001–009 остаются открытыми. Для отдельных occurrence результаты изменились; требуется индивидуальный review/disposition, автоматического закрытия нет. |
+| P0-09 — differential | **Исследования и повтор upstream release/master выполнены; gate не пройден.** | Локальный URN-pointer patch — только в ignored upstream worktrees. DIFF-001–009 остаются открытыми до индивидуального review/disposition; автоматического закрытия нет. |
 | P0-10 — расширенные сравнения | **Частично выполнено.** Docs extraction, C++, JSON Schema и ограниченный SHA-256 cross-check измерены; остальные области отмечены как непроверенные или заблокированные. | Нельзя переносить результаты одной области на другую. |
+| P0-11 — provisional evidence records | **Выполнено как исследовательский spike.** Пять specimens, 36 fields, 3 returns; 85 present / 5 unsupported / 0 unknown / 0 error; 7 диагностик. | Golden fixture написан вручную; значения ещё не reviewed независимо. B012/B013 фиксируют форму literal-true и conditional requiredness, но P1 не начат, parser/contract не выбран. |
 
 ## Источники и ключевые измерения
 
@@ -77,6 +79,21 @@ Version metadata представлено по-разному: SemVer `10.5.0` �
 
 Декларируемые package-level licenses: tba-parser и Ark — `MIT OR Apache-2.0`, GramIO — `MIT`. Это не полный аудит транзитивных зависимостей/redistribution. Source pins, повторные output hashes, lock hashes, команды и ограничения записаны в tracked `research/manifests/p0-docs-extraction-2026-12-03.toml` и `research/reports/P0-04-docs-parser-diff.md`; raw inputs, full parser outputs and third-party checkouts не перенесены в Git.
 
+### Provisional evidence records — 2026-12-03
+
+`research/p0/semantics/extract_evidence.py` собрал provisional evidence records для пяти specimens из `docs/p0.md`: `getUpdates`, `User`, `getMe`, `sendMessage`, `LivePhoto`. Использованы уже закреплённые выходы `tba-parser` и GramIO; новые parser runs, сеть и изменения Teloxide не выполнялись. Golden fixture `research/p0/semantics/specimens.json` написан вручную по ячейкам сохранённого HTML, содержит только имена, короткие type-токены, requiredness, отдельные ограничения и номера строк; описания не сохраняются.
+
+Получено **5 specimens, 36 fields, 3 returns**, 85 facet-наблюдений `present`, 5 `unsupported`, 0 `unknown`, 0 `error`. Имена/порядок полей, requiredness, нормализованные type shapes, три return type и multipart-классификация совпали у обеих проекций и с fixture. `getMe` явно не имеет параметров: 0/0, это `explicit_absence`, а не unknown.
+
+Семь диагностик:
+
+- `User.is_premium` и `User.added_to_attachment_menu` имеют в docs Type-ячейку `True`; `tba-parser` проецирует `boolean` с `default: true`, GramIO — `boolean` с `const: true`. Значение совпадает, но роль `default` не эквивалентна literal/const: отсутствие optional-поля нельзя молча заменять на `true`.
+- `sendMessage.chat_id` и `sendMessage.direct_messages_topic_id` отмечены Optional, но описание добавляет условия обязательности; обе проекции оставляют `required: false`, условие остаётся `unsupported`.
+- `getUpdates.timeout` имеет default `0` и prose “should be positive” без формального минимума; default сохранён, range помечен `unsupported`. Для контраста `getUpdates.limit` имеет согласованные default `100` и range `1..100`, а `sendMessage.text` — длину `1..4096`.
+- GramIO-only маркеры `updateType` у `allowed_updates` и `formattable` у `text` записаны как one-sided markers, не как факт Telegram.
+
+Это технический precursor к предложенному `P1-DOCS-EVIDENCE-01`, не сам slice. Maintainer зафиксировал два representation policy: **B012** — literal `True` как optional `boolean` + `const: true`, без default-заполнения отсутствия; **B013** — requiredness только из Required column, prose-условия остаются `unsupported`. Значения fixture ещё требуют независимого value-level review. Подробности, команды и ограничения — в [P0-11 report](../research/reports/P0-11-provisional-evidence-records.md); результат — `research/results/provisional-evidence-specimens-2026-12-03.json`.
+
 ### C++ и TDLib
 
 - Bot API server: commit `5df614c91dab8662cfbb24a501ec89949fdcfebb`; TDLib submodule: `f10611ee1f03f91ddae8185483a1ccfd3d664668` (1.8.71). Обе upstream-позиции объявляют BSL-1.0.
@@ -111,6 +128,33 @@ Version metadata представлено по-разному: SemVer `10.5.0` �
 
 Upstream changelog `2.22.0` отмечает исправление `enum`/`const` comparison. В exact synthetic occurrences DIFF-001–003 fastjsonschema 2.22.3 теперь совпадает с двумя другими lanes и golden expectation; DIFF-007 больше не имеет NUL codegen error; в focused DIFF-008 run осталось 3 ошибки из 10 reference groups. Это меняет текущую наблюдаемость, не закрывает инциденты. **DIFF-001–009 остаются открытыми** до индивидуального независимого review/disposition; Rust сохраняет один mismatch. Внешние issues не создавались; Telegram API не вызывался.
 
+### Upstream source re-verification — 2026-12-03
+
+Release `fastjsonschema v2.22.3` (`9d3f5ee…`) и upstream master
+(`5902aeb…`) проверены на тех же pinned inputs. До локальной правки release
+имел 3 ошибки из 10 focused `$ref` групп; master — одну (`URN ref with nested
+pointer ref`), а две relative-URI ошибки уже были устранены после release в
+merged PR #235. Семь URI/anchor controls проходили на обеих исходных версиях.
+
+Проверяемая локальная правка сохраняет URN base только для JSON Pointer
+fragment `#/…`; в обоих ignored worktrees добавлен положительный/отрицательный
+regression test. Более широкая первая версия ломала отдельный URN-anchor
+control, поэтому она была сужена и контроль повторён. После узкой правки
+focused master — 10/10 без ошибок; release всё ещё имеет две relative-URI
+ошибки, так как tag предшествует PR #235. Полные upstream pytest suites
+завершились exit 0 до и после изменения. На official Draft 7 subset
+fastjsonschema master перешёл с 2 execution errors к 0; release — с 8 к 6.
+Общий strict report по-прежнему exit 1 из-за одного исторически оставшегося
+Rust 0.33.0 mismatch. Это не upstream submission и не disposition DIFF-008.
+
+Rust `jsonschema` `rust-v0.64.1` и upstream master проверены на raw JSON
+литералах DIFF-005/006 с `arbitrary-precision` off/on. При feature on оба
+результата совпадают с expected; при feature off DIFF-005 снова проявляется
+из-за округления внутри `serde_json`, тогда как DIFF-006 совпадает. Это
+targeted probe, не полный Rust upstream suite и не license audit полного
+внешнего графа. Инциденты остаются открытыми. Полные pins, команды, хеши и
+ограничения: [upstream re-verification report](../research/reports/P0-09-json-schema-upstream-reverification-2026-12-03.md).
+
 ## Матрица P0-08 / P0-10
 
 Статусы отражают актуальные проверки по 2026-12-03, не одобрение зависимости.
@@ -121,7 +165,7 @@ Upstream changelog `2.22.0` отмечает исправление `enum`/`cons
 | Markdown AST: comrak ↔ markdown-rs | Общего AST fixture run и закреплённых source/dependency pins нет; кандидаты не установлены для этого spike | Не измерено. Python-Markdown в crawl использовался для link inventory, не как проверка этой пары | Не выполнено; требуется точный scope/dialect, source pins и audit обеих dependency closures. Не выводить результаты crawl на AST-интероперабельность. |
 | C++ AST: Clang ↔ `cpp_ls`; tree-sitter supplementary | Одна закреплённая серверная revision и compile configuration | Числа и ошибки приведены выше; Clang покрыл измеренное семантическое подмножество полнее | Измерено ограниченно; лицензия `cpp_ls` не прошла audit; maintainer decision отсутствует. |
 | OpenAPI validation: `oas3`/`openapiv3` ↔ `kin-openapi` | Нет общего parser/validator run и закреплённого dependency pair | Official OpenAPI не подтверждён; corefork schema — кандидат 3.2.0 / API 10.4. Validation не следует смешивать с import/lowering | Не выполнено; нужны source/dependency pins, подтверждённая dialect compatibility, provenance и license audit. |
-| JSON Schema Draft 7: Rust `jsonschema` ↔ Python `jsonschema` / `fastjsonschema` | Синтетический corpus и закреплённая официальная suite; fastjsonschema повторён на 2.22.3 | Исторически: 5 synthetic disagreements; suite fastjsonschema 26 mismatches/24 errors. Сейчас: 2 synthetic disagreements; suite fastjsonschema 0 mismatches/8 errors; Rust сохраняет 1 mismatch. | Выполнено как исследование; strict gate красный, DIFF-001–009 открыты; 2.22.3 wheel hash записан, полная Python dependency closure не hash-locked. |
+| JSON Schema Draft 7: Rust `jsonschema` ↔ `fastjsonschema` (Python `jsonschema` — только historical lane) | Синтетический corpus, pinned official suite, fastjsonschema release/master, Rust 0.64.1/master focused raw-number probe | Baseline release suite: 8 errors; master: 2; локально patched master: 0 fastjsonschema errors, patched release: 6. Rust 0.33.0 сохраняет 1 mismatch; Rust 0.64.1/master feature-on matches DIFF-005/006. | Исследование выполнено; strict gate красный, DIFF-001–009 открыты. Local patch не продвигает candidate; внешние dependency graphs не полностью locked/audited. |
 | Schema inclusion: `json-schema-diff` ↔ `jsonsubschema` | Нет закреплённых source/dependency pins и общего input/witness corpus | Не измерено; change classification и set inclusion не отождествлялись | Не выполнено; сначала нужны version/domain pins, license/dependency audit и witness protocol. |
 | SDK conversion: `typify` ↔ существующие SDK generators | Нет принятого versioned contract, закреплённых generator sources или wire golden run | Не измерено; SDK surface не нормативен и не эквивалентен один-к-одному | Не выполнено; нельзя выбирать target output до P0 review и contract/version scope. |
 | Hash: Rust `sha2` ↔ OpenSSL | Исторические 8 byte streams; harness и lock tracked | Исторически `sha2` 0.10.9 и OpenSSL/libcrypto 4.1.0 совпали на 8/8 streams и 3/3 стандартных vectors. Из clean checkout воспроизводятся 5 синтетических streams; два raw documentation captures намеренно не сохранены, поэтому полный исторический run повторить нельзя. | Executed-limited research pair; no production dependency selection. Harness, lock и ограничения: `research/p0/hash-spike/`, `research/reports/P0-10-hash-report.md`. |
@@ -143,6 +187,8 @@ Tracked first-party harnesses, manifests and permitted results:
 - `research/README.md` documents the retention boundary and clean-checkout replay limits.
 - `research/p0/json-schema/` contains the official-suite runner, focused DIFF-009 replay and DIFF-001–009 re-verification harnesses.
 - `research/results/` retains historical and `fastjsonschema` 2.22.3 synthetic/official-suite reruns, focused incident re-verification, both documentation-comparer outputs and the five-stream SHA recheck; hashes are recorded in the research manifests.
+- `research/reports/P0-09-json-schema-upstream-reverification-2026-12-03.md` records source pins, focused DIFF-008 results, before/after suite metrics, the local-only patch, Rust raw-literal matrix and external-checkout limitations.
+- `research/p0/semantics/` contains the manual five-specimen golden fixture, evidence-record harness and tests; `research/results/provisional-evidence-specimens-2026-12-03.json` is the permitted result, summarized in `research/reports/P0-11-provisional-evidence-records.md`.
 - `research/p0/hash-spike/` contains the isolated Rust harness/lock, deterministic corpus generator and OpenSSL recheck.
 - `research/p0/cpp/` contains first-party Clang/tree-sitter/cpp_ls measurement harnesses and minimized controls; the detailed scoped summary is `research/reports/P0-03-05-cpp-report.md`.
 - `research/reports/P0-06-hax-legacy-spike.md` retains the exact Hax source pin and offline dependency/license blockers; the external checkout and its generated artifacts are not included.
@@ -168,6 +214,8 @@ P0 gate не считается пройденным: официальный Ope
 
 ### Решения, требующие P0-07 review
 
+Черновик предлагаемой политики и узкого evidence-only P1 находится в [отдельном документе](p0-07-decision-draft.ru.md). Он подготовлен для review и не является решением; production-парсер и Telegram-контракт не выбраны, P0 не пройден, P1 не разрешён.
+
 1. Достаточно ли проверки canonical OpenAPI URL, чтобы считать официальный OpenAPI недоступным для этого среза (не утверждая глобальное отсутствие), или maintainer укажет иной официальный URL?
 2. Принимать ли Clang только как измеренный semantic reference для текущего specimen-набора; остаётся ли `cpp_ls` исключённым до license metadata/allowlist review?
 3. Считать ли текущий Ark commit непригодным для этого corpus после локализации ошибки, либо требуется исследовать другой exact revision; принимать ли частично lineage-shared пару `tba-parser`/GramIO только как исследовательскую?
@@ -175,5 +223,6 @@ P0 gate не считается пройденным: официальный Ope
 5. Какой scope и provenance допустимы для candidate OpenAPI 3.2/API 10.4 и raw documentation; права на распространение не выводить из доступности URL.
 6. Рассмотреть DIFF-001–009 индивидуально, включая уже re-tested DIFF-009; не снимать strict gate голосованием и не менять ожидаемые значения.
 7. Считать ли ограниченный `sha2` ↔ OpenSSL cross-check достаточным только для утилитарного P0 evidence (без выбора production dependency), или нужен иной input/platform scope?
+8. B012/B013 уже фиксируют представление literal `True` и prose-условий; остаётся независимый value-level review пяти-specimen fixture. Это не означает P1 approval.
 
 Следующий разрешённый шаг — **P0-07 review** этого evidence package и явные решения maintainer по ограниченному scope, не начало P1.

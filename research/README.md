@@ -56,6 +56,23 @@ records all DIFF-001–009 observations without changing incident status; its
 not correctness verdicts. The strict full-suite research runner exits 1 on
 known mismatches by design.
 
+`reports/P0-09-json-schema-upstream-reverification-2026-12-03.md` records the
+release/master source checks. Its patched upstream checkouts, full-suite logs,
+Draft 7 replay JSON, Rust raw-literal probe and generated scratch locks remain
+ignored under `target/research/upstream/`; the report and manifest retain their
+pins, outcomes and hashes. The local patch is not an upstream submission, and
+those ignored worktrees are required to replay the patch-specific results.
+
+`p0/semantics/` contains the five-specimen evidence-record spike for
+`getUpdates`, `User`, `getMe`, `sendMessage` and `LivePhoto`. Its manual golden
+fixture and harness retain only names, short type tokens, requiredness, selected
+constraints and source line anchors; descriptions are not copied. Representation
+decisions B012/B013 in `docs/decisions.md` fix literal `True` as optional
+`boolean` + `const: true` (no default) and keep prose-only conditions
+`unsupported`; the fixture values still need independent review. It is research
+evidence, not P1 or a parser selection; the report is
+`reports/P0-11-provisional-evidence-records.md`.
+
 The Python package versions are listed in `differential/requirements.txt`;
 wheel hashes/platform-specific artifacts were not captured. The external test
 suite checkout is not vendored. Full dependency provisioning and an
