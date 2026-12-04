@@ -627,6 +627,7 @@ def build_record(specimen, tba_projection, gramio_projection):
                 tba=tba_multipart,
                 gramio=gram_multipart,
                 comparison=comparison,
+                basis="derived_no_file_parameters",
             )
         if "parameters" in specimen:
             params = specimen["parameters"]
@@ -797,7 +798,7 @@ def build_document(golden, tba_projection, gramio_projection, source_verificatio
     diagnostics.sort(key=lambda item: (item["path"], item["code"], item["detail"]))
     return {
         "format": "tba-provisional-evidence-v0",
-        "status": "provisional; unreviewed; no contract accepted; no parser selected",
+        "status": "provisional; author-self-reviewed; second-person-review-pending; no contract accepted; no parser selected",
         "decisions": {
             "refs": list(DECISION_REFS),
             "scope": DECISION_SCOPE,
@@ -821,10 +822,12 @@ def build_document(golden, tba_projection, gramio_projection, source_verificatio
         "summary": summarize(records),
         "diagnostics": diagnostics,
         "limitations": [
-            "the golden fixture is a manual reading of one mutable-URL capture and is not independently reviewed",
+            "the golden fixture is a manual reading of one mutable-URL capture; the author self-review is not a second-person review",
             "no Telegram contract, production parser or Teloxide mapping is selected",
             "parser agreement is evidence about these projections, not correctness or completeness",
             "conditional prose semantics remain unsupported and are not converted into requiredness",
+            "multipart is derived from the absence of file-upload parameters, not from a documentation table cell",
+            "units, transport/JSON-serialized representation and prose constraints not present as facets remain outside this fixture",
             "raw documentation descriptions are deliberately not retained; only short type tokens, names and line anchors are recorded",
             "a clean checkout cannot replay this run without the ignored capture and pinned parser outputs",
         ],

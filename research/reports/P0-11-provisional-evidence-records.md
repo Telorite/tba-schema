@@ -1,8 +1,8 @@
 # P0-11 — provisional evidence records for five documentation specimens
 
 Date: 2026-12-03 UTC. Status: **research-only; representation policies B012/B013
-decided; specimen values not independently reviewed; no Telegram contract
-accepted; no production parser selected; P1 remains blocked.**
+decided; author self-review completed; second-person review pending; no Telegram
+contract accepted; no production parser selected; P1 remains blocked.**
 
 This spike tests whether the five specimens named in `docs/p0.md` can be
 represented as deterministic provisional evidence records with source-line
@@ -58,8 +58,8 @@ short type tokens, requiredness, selected constraints and source line numbers.
 
 The fixture is deliberately independent of both parsers: its values were read
 from the captured table cells, then compared with the two projections. This is
-an independent golden for this capture, but it is unreviewed and is not a
-Telegram normative contract. A parser disagreement is preserved as a
+an independent golden for this capture, but it has only an author self-review
+and is not a Telegram normative contract. A parser disagreement is preserved as a
 diagnostic; it is not resolved by a vote or by preferring `tba-parser`.
 
 The record has one entry per specimen. Each field records `required`, `type`
@@ -121,6 +121,56 @@ BotFullInfo` and `sendMessage -> Message`; both projections agree on all three.
 `User` and `LivePhoto` each contribute eight field records with matching
 requiredness and type shapes.
 
+## Author self-review — 2026-12-03
+
+`research/p0/semantics/review_specimens.mjs` re-parses the same captured HTML
+with cheerio 1.0.0 from the pinned GramIO checkout. It first checks that the
+supplied HTML matches the fixture's declared capture SHA-256 and byte length. It
+does not read either schema projection and does not use the fixture's values as
+parser input. cheerio's parse5/htmlparser2 stack is also used by the GramIO
+harness, so this is an independent re-parse but not an independent parser
+implementation; shared-parser risk remains. The compact result is
+`research/results/specimen-self-review-2026-12-03.json`.
+
+Verified against the raw table cells:
+
+- 5/5 headings and description lines; 36/36 field names and order.
+- 36/36 field source lines, declared type strings and requiredness.
+- 36/36 `required_basis` labels. For method parameters these are checked against
+  the Required column; for objects the label records derivation from the
+  description's `Optional` prefix, since the docs have no Required column there.
+  It is a derivation label, not an additional independent docs fact.
+- 36/36 recorded facet sets for `type`, `default`, `range`, `length` and
+  `literal_true` equality. `condition` and `prose_constraint` facets are checked
+  only for presence and `unsupported` state; their prose-derived value/basis
+  labels remain manual interpretations and are not re-derived.
+- 3/3 returns and return source lines; the explicit `getMe` no-parameters
+  sentence and its source line.
+- **0 mismatches** in the recorded scope.
+
+This is a **self-review by the fixture author**, not a second-person review.
+The fixture status now records that distinction.
+
+The re-parse also exposed coverage gaps that are not value mismatches:
+
+- Prose constraints not represented as facets: `getUpdates.offset` ordering and
+  negative-offset semantics; the 52-significant-bit representation caveat on
+  `User.id` and `LivePhoto.file_size`; applicability of
+  `sendMessage.message_thread_id`, `message_effect_id` and
+  `suggested_post_parameters`; the paid-broadcast rate/fee statement; and
+  `allowed_updates` empty-list/previous-setting behavior.
+- Units and transport are not modeled: timeout/duration seconds, width/height
+  pixels, file size bytes, “after entities parsing” for `text`, the `@username`
+  form of `chat_id`, and JSON-serialized list/object transport for several
+  parameters.
+- `multipart` is a derived classification from the absence of file-upload
+  parameters, not a documentation table cell. The evidence record now labels
+  its basis accordingly.
+
+These gaps mean the fixture is a verified **selected-facet** fixture, not an
+exhaustive semantic model. They must be either added or explicitly excluded
+before any Teloxide-facing mapping treats it as a baseline.
+
 ## Consequences and limits
 
 - This is useful evidence that the two already-measured projections agree on
@@ -129,10 +179,11 @@ requiredness and type shapes.
 - B012/B013 fix the first two concrete semantic representations that a future
   Teloxide mapping must preserve or explicitly reject. No mapping was attempted
   here because Teloxide has not been pinned or approved for modification.
-- The fixture is manually authored and its values are not independently
-  reviewed; only the two representation policies have maintainer direction. Its
-  line numbers are valid only for this exact capture. The parser lineages remain
-  partly shared, so agreement is not independent confirmation.
+- The fixture is manually authored. Its recorded values passed an author
+  self-review, but no second-person review has been completed; only the two
+  representation policies have maintainer direction. Its line numbers are valid
+  only for this exact capture. The parser lineages remain partly shared, so
+  agreement is not independent confirmation.
 - No raw descriptions are retained in the tracked fixture or result. The
   source line numbers and short type tokens are provenance aids, not a
   redistribution of the documentation.
@@ -157,7 +208,7 @@ the external inputs are present, the full pinned-input summary test.
 
 ## Next smallest task
 
-Independent value-level review of `specimens.json` against the captured cells.
-The representation form is now fixed by B012/B013, but the fixture's 36 fields
-still need a reviewer other than their author. That review remains part of
-P0-07; it is not an authorization to start P1.
+Second-person review of the self-reviewed fixture, and a scoped decision on the
+unrecorded prose/unit/transport facets listed above. The representation form is
+fixed by B012/B013, but the fixture is not yet an exhaustive semantic model.
+That work remains part of P0-07; it is not an authorization to start P1.

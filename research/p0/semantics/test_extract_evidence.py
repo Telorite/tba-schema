@@ -122,6 +122,13 @@ class PinnedInputTests(unittest.TestCase):
         self.assertEqual(codes["one_sided_semantic_marker"], 2)
         self.assertEqual(document["decisions"]["refs"], ["B012", "B013"])
         self.assertIn("representation policy only", document["decisions"]["scope"])
+        self.assertIn("author-self-reviewed", document["status"])
+        for specimen in document["specimens"]:
+            if "multipart" in specimen:
+                self.assertEqual(
+                    specimen["multipart"]["basis"],
+                    "derived_no_file_parameters",
+                )
 
 
 if __name__ == "__main__":

@@ -114,9 +114,14 @@ agreement_is_not_acceptance = true
 [semantics]
 experiment = "p0-docs-provisional-evidence-records"
 date_utc = "2026-12-03"
-status = "executed-research-only; representation-decisions-B012-B013; golden-values-unreviewed; no-contract; no-parser-selected"
+status = "executed-research-only; representation-decisions-B012-B013; author-self-review-0-mismatches; second-person-review-pending; no-contract; no-parser-selected"
 decisions = "B012: literal True = optional boolean + const true, never default; B013: requiredness only from Required column, prose conditions unsupported"
-review = "maintainer decided the two representation policies; the five-specimen values still need independent value-level review"
+review = "maintainer decided the two representation policies; author self-review verified the recorded values; a second-person review is still pending"
+self_review_method = "cheerio 1.0.0 re-parse of the same captured HTML; independent of the schema projections but shares parse5/htmlparser2 lineage with GramIO; no parser projection used as expected values"
+self_review_result = "research/results/specimen-self-review-2026-12-03.json"
+self_review_sha256 = "01a17f677be25f4cf152b66a7471a6b1e999ee14c1db659b0fa527c48b22f0ca"
+self_review_scope = "5 headings, 5 description lines, 36 fields/order/source lines, declared types, requiredness, required_basis, 36 facet sets (condition/prose_constraint presence and unsupported state only), 3 returns and explicit getMe absence; 0 mismatches"
+self_review_gaps = "unrecorded prose constraints, units, transport/JSON-serialized representation, aliases and version skew remain outside the selected-facet fixture"
 accepted_contract = false
 production_adapter_implemented = false
 p1_started = false
@@ -130,7 +135,7 @@ golden_retention = "tracked manual fixture; names, short type tokens, requiredne
 source_line_verification = "all five anchors and all 36 field source lines checked against the captured HTML"
 input_hashes = "HTML 71dc0ac3f493a0b136eea1e836784ed755f73bff7ac2ddee04e5ffffa6c399e1; tba projection edb6fa2edd63125b74c8f66125a5af0073507723ad78af0dac5cb69055732127; GramIO projection ae794b60cd839172bf35b4625cfd1332ef774b9a55b3b5180d5797fb15ee6331"
 replay = "python3 research/p0/semantics/extract_evidence.py --html ... --tba ... --gramio ... --output ...; repeated output byte-identical"
-limitations = "manual unreviewed fixture; one mutable-URL capture; partly shared parser lineage; no Teloxide mapping; clean checkout lacks ignored inputs"
+limitations = "manual author-self-reviewed fixture; no second-person review; selected facets only; one mutable-URL capture; partly shared parser lineage; multipart is derived; no Teloxide mapping; clean checkout lacks ignored inputs"
 
 [retention]
 raw_html = "not tracked; redistribution rights unresolved"
@@ -154,7 +159,7 @@ retention = "tracked"
 
 [[artifact]]
 path = "docs/p0-report.ru.md"
-sha256 = "2cc043b0bc7b5acef838da80ef8857bc3aad19efb4f3bd29a06c1f8e5cc276f0"
+sha256 = "7e488d6d7fcc1c17cd0cb5a593c2667dfa62b7c6f253c74739a2f7734db4c957"
 content = "P0 report with comparator review, validator re-verification and Nix Lean check"
 retention = "tracked"
 
@@ -208,37 +213,49 @@ retention = "tracked"
 
 [[artifact]]
 path = "research/p0/semantics/specimens.json"
-sha256 = "22ebe4d583760286159ed35d9919011fd3110e180e25af93f7778274d1fbcbd7"
+sha256 = "07984b1282082556419ecbb07fbf08a5451f898e3e9cd47691ba27b717dffcc2"
 content = "manually authored golden fixture for five specimens; names, short type tokens, requiredness, selected constraints and source line anchors; no descriptions"
-retention = "tracked research fixture; unreviewed, not a Telegram contract"
+retention = "tracked research fixture; author-self-reviewed, second-person review pending; not a Telegram contract"
 
 [[artifact]]
 path = "research/p0/semantics/extract_evidence.py"
-sha256 = "3abc853f57ae4e42da87cbb7c7863d07eaa3af2b1594acf50ed50de1794ab0d0"
+sha256 = "5c0e87bf4a20cecd414daae15a9e62116d79813e364e008f03ac1736e4983846"
 content = "provisional evidence-record harness; verifies pinned input hashes and fixture source lines, emits present/unknown/unsupported/error records and references decisions B012/B013"
 retention = "tracked first-party research code"
 
 [[artifact]]
 path = "research/p0/semantics/test_extract_evidence.py"
-sha256 = "f87c51ab7f74fbea7dde4140a02d49795492f92afce2c31005c0def4ac998fba"
+sha256 = "6086d4d557c19ad4e3881f67d69b0ed8c54e23b5280986c240a02e049444978f"
 content = "seven fixture and pinned-input tests, including literal-true, conditional-presence and explicit-absence controls"
 retention = "tracked first-party research code"
 
 [[artifact]]
+path = "research/p0/semantics/review_specimens.mjs"
+sha256 = "1297287b9ad0972a15cc16e3104adf701fc81dd87b10642739542ee91aeeeceb"
+content = "author self-review harness; separately reparses the captured HTML with cheerio and compares headings, field order, source lines, types, requiredness and recorded facets; no schema projection used as expected values; shares parse5/htmlparser2 lineage with GramIO"
+retention = "tracked first-party research code; requires ignored cheerio installation"
+
+[[artifact]]
+path = "research/results/specimen-self-review-2026-12-03.json"
+sha256 = "01a17f677be25f4cf152b66a7471a6b1e999ee14c1db659b0fa527c48b22f0ca"
+content = "compact author self-review result; 0 mismatches for 5 headings, 36 fields, 3 returns and recorded facets; explicitly not a second-person review"
+retention = "tracked; raw HTML and cheerio installation remain external"
+
+[[artifact]]
 path = "research/p0/semantics/README.md"
-sha256 = "75e26a5f67eb5e8a592d37f4e5d8c1260edd2bbb021421149639c5829b87505f"
+sha256 = "da4c1d439d104eaad832f6e1a508256843be0ba0fc35c1166e19a7bbab0b4f89"
 content = "scope, replay commands and retention limits for the five-specimen evidence spike"
 retention = "tracked"
 
 [[artifact]]
 path = "research/results/provisional-evidence-specimens-2026-12-03.json"
-sha256 = "47707abe48ca45ce6292c7b7df724b193e2e4c30eae0ecc8afcf4bc55e199ca5"
+sha256 = "50ea5427c8990cadec3caa72b99443aa22c1875374fe3a0e5b17b60d7095dae3"
 content = "permitted deterministic evidence result; 5 specimens, 36 fields, 3 returns, 85 present / 5 unsupported, 7 diagnostics, B012/B013 refs; evidence remains provisional"
 retention = "tracked; raw input and complete parser outputs remain external"
 
 [[artifact]]
 path = "research/reports/P0-11-provisional-evidence-records.md"
-sha256 = "0ac6bd3f27e1bed3add20cd35d4f3971126ad7b9112105b61b9d51749c9b7606"
+sha256 = "a644a4b4210aff9f771128b708b82867f63f3f694318402462c8703a33640edb"
 content = "research report for the five-specimen evidence-record spike; B012/B013 representation decisions, literal-true/default diagnostic, conditional-prose and one-sided-marker findings"
 retention = "tracked first-party summary; no raw descriptions"
 
@@ -250,6 +267,6 @@ retention = "tracked draft; not an approval"
 
 [[artifact]]
 path = "docs/p0.md"
-sha256 = "77d4ce001018f08398509103050dede72224c20407629255dd002c57cb58b5bf"
+sha256 = "a2d11634d5d1164d0de51812c371888ecb9a5dca08012c6403245524181c276a"
 content = "P0 entry document with the P0-11 evidence-record status"
 retention = "tracked"

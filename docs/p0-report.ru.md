@@ -29,7 +29,7 @@
 | P0-08 — candidate pairs | **Матрица ниже уточнена; hash-пара исполнена на общем corpus.** | Несколько пар по-прежнему не имеют подходящих закреплённых кандидатов/зависимостей; наличие pin не означает одобрение. |
 | P0-09 — differential | **Исследования и повтор upstream release/master выполнены; gate не пройден.** | Локальный URN-pointer patch — только в ignored upstream worktrees. DIFF-001–009 остаются открытыми до индивидуального review/disposition; автоматического закрытия нет. |
 | P0-10 — расширенные сравнения | **Частично выполнено.** Docs extraction, C++, JSON Schema и ограниченный SHA-256 cross-check измерены; остальные области отмечены как непроверенные или заблокированные. | Нельзя переносить результаты одной области на другую. |
-| P0-11 — provisional evidence records | **Выполнено как исследовательский spike.** Пять specimens, 36 fields, 3 returns; 85 present / 5 unsupported / 0 unknown / 0 error; 7 диагностик. | Golden fixture написан вручную; значения ещё не reviewed независимо. B012/B013 фиксируют форму literal-true и conditional requiredness, но P1 не начат, parser/contract не выбран. |
+| P0-11 — provisional evidence records | **Выполнено как исследовательский spike.** Пять specimens, 36 fields, 3 returns; 85 present / 5 unsupported / 0 unknown / 0 error; 7 диагностик; author self-review — 0 mismatches в записанном scope. | Golden fixture написан вручную; self-review не заменяет second-person review. Обнаружены не записанные prose/unit/transport facets; B012/B013 фиксируют форму literal-true и conditional requiredness, но P1 не начат, parser/contract не выбран. |
 
 ## Источники и ключевые измерения
 
@@ -92,7 +92,7 @@ Version metadata представлено по-разному: SemVer `10.5.0` �
 - `getUpdates.timeout` имеет default `0` и prose “should be positive” без формального минимума; default сохранён, range помечен `unsupported`. Для контраста `getUpdates.limit` имеет согласованные default `100` и range `1..100`, а `sendMessage.text` — длину `1..4096`.
 - GramIO-only маркеры `updateType` у `allowed_updates` и `formattable` у `text` записаны как one-sided markers, не как факт Telegram.
 
-Это технический precursor к предложенному `P1-DOCS-EVIDENCE-01`, не сам slice. Maintainer зафиксировал два representation policy: **B012** — literal `True` как optional `boolean` + `const: true`, без default-заполнения отсутствия; **B013** — requiredness только из Required column, prose-условия остаются `unsupported`. Значения fixture ещё требуют независимого value-level review. Подробности, команды и ограничения — в [P0-11 report](../research/reports/P0-11-provisional-evidence-records.md); результат — `research/results/provisional-evidence-specimens-2026-12-03.json`.
+Это технический precursor к предложенному `P1-DOCS-EVIDENCE-01`, не сам slice. Maintainer зафиксировал два representation policy: **B012** — literal `True` как optional `boolean` + `const: true`, без default-заполнения отсутствия; **B013** — requiredness только из Required column, prose-условия остаются `unsupported`. Author self-review через отдельный cheerio re-parse того же HTML (та же parse5/htmlparser2 lineage, что и у GramIO) дал **0 mismatches** для 5 headings, 36 fields, 3 returns, source lines, declared types, requiredness и записанных facets. Это не second-person review; обнаружены не записанные prose/unit/transport facets, поэтому fixture остаётся selected-facet, а не полной семантической моделью. Подробности, команды и ограничения — в [P0-11 report](../research/reports/P0-11-provisional-evidence-records.md); результаты — `research/results/provisional-evidence-specimens-2026-12-03.json` и `research/results/specimen-self-review-2026-12-03.json`.
 
 ### C++ и TDLib
 
@@ -223,6 +223,6 @@ P0 gate не считается пройденным: официальный Ope
 5. Какой scope и provenance допустимы для candidate OpenAPI 3.2/API 10.4 и raw documentation; права на распространение не выводить из доступности URL.
 6. Рассмотреть DIFF-001–009 индивидуально, включая уже re-tested DIFF-009; не снимать strict gate голосованием и не менять ожидаемые значения.
 7. Считать ли ограниченный `sha2` ↔ OpenSSL cross-check достаточным только для утилитарного P0 evidence (без выбора production dependency), или нужен иной input/platform scope?
-8. B012/B013 уже фиксируют представление literal `True` и prose-условий; остаётся независимый value-level review пяти-specimen fixture. Это не означает P1 approval.
+8. B012/B013 уже фиксируют представление literal `True` и prose-условий; author self-review записанных значений завершён с 0 mismatches. Остаются second-person review и решение, какие prose/unit/transport facets добавлять или явно исключать. Это не означает P1 approval.
 
 Следующий разрешённый шаг — **P0-07 review** этого evidence package и явные решения maintainer по ограниченному scope, не начало P1.

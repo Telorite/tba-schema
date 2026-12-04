@@ -76,7 +76,7 @@
   ],
   "format": "tba-provisional-evidence-v0",
   "inputs": {
-    "golden_sha256": "22ebe4d583760286159ed35d9919011fd3110e180e25af93f7778274d1fbcbd7",
+    "golden_sha256": "07984b1282082556419ecbb07fbf08a5451f898e3e9cd47691ba27b717dffcc2",
     "gramio_parser": {
       "revision": "1eceae5b6adb8e7f7618a80e533404591f79dad6",
       "sha256": "ae794b60cd839172bf35b4625cfd1332ef774b9a55b3b5180d5797fb15ee6331"
@@ -88,17 +88,24 @@
     }
   },
   "limitations": [
-    "the golden fixture is a manual reading of one mutable-URL capture and is not independently reviewed",
+    "the golden fixture is a manual reading of one mutable-URL capture; the author self-review is not a second-person review",
     "no Telegram contract, production parser or Teloxide mapping is selected",
     "parser agreement is evidence about these projections, not correctness or completeness",
     "conditional prose semantics remain unsupported and are not converted into requiredness",
+    "multipart is derived from the absence of file-upload parameters, not from a documentation table cell",
+    "units, transport/JSON-serialized representation and prose constraints not present as facets remain outside this fixture",
     "raw documentation descriptions are deliberately not retained; only short type tokens, names and line anchors are recorded",
     "a clean checkout cannot replay this run without the ignored capture and pinned parser outputs"
   ],
   "review": {
     "basis": "manual reading of the captured table cells for the five specimens; descriptions are not retained in this fixture",
-    "limitation": "the expected values are a review fixture for this exact capture, not a Telegram normative contract",
-    "state": "unreviewed"
+    "limitation": "the expected values are a review fixture for this exact capture, not a Telegram normative contract; the self-review is not a second-person review",
+    "not_covered": "unrecorded prose constraints, units, transport/JSON-serialized representation, aliases, version skew and completeness of the documentation itself",
+    "review_method": "separate cheerio re-parse of the same captured HTML; no parser projection used as expected values; shares parse5/htmlparser2 lineage with GramIO",
+    "review_result": "research/results/specimen-self-review-2026-12-03.json",
+    "reviewed_at_utc": "2026-12-03",
+    "reviewed_scope": "all five headings, 36 field names/order/source lines, declared types, requiredness and recorded facets; three returns; explicit getMe absence",
+    "state": "author-self-review-completed; second-person-review-pending"
   },
   "source": {
     "capture_note": "hash-pinned capture of a mutable URL; not an atomic or publisher-signed snapshot",
@@ -487,7 +494,7 @@
       ],
       "kind": "method",
       "multipart": {
-        "basis": "docs_table",
+        "basis": "derived_no_file_parameters",
         "comparison": "agree",
         "expected": false,
         "gramio": false,
@@ -1119,7 +1126,7 @@
       "fields": [],
       "kind": "method",
       "multipart": {
-        "basis": "docs_table",
+        "basis": "derived_no_file_parameters",
         "comparison": "agree",
         "expected": false,
         "gramio": false,
@@ -2494,7 +2501,7 @@
       ],
       "kind": "method",
       "multipart": {
-        "basis": "docs_table",
+        "basis": "derived_no_file_parameters",
         "comparison": "agree",
         "expected": false,
         "gramio": false,
@@ -3070,7 +3077,7 @@
       "state": "present"
     }
   ],
-  "status": "provisional; unreviewed; no contract accepted; no parser selected",
+  "status": "provisional; author-self-reviewed; second-person-review-pending; no contract accepted; no parser selected",
   "summary": {
     "comparisons": {
       "agree": 83,

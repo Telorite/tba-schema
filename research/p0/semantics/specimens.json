@@ -1,6 +1,6 @@
 {
   "format": "tba-docs-specimen-golden-v0",
-  "status": "provisional; unreviewed; no contract accepted; no parser selected",
+  "status": "provisional; author-self-reviewed; second-person-review-pending; no contract accepted; no parser selected",
   "source": {
     "url": "https://core.telegram.org/bots/api",
     "captured_at_utc": "2026-12-02T18:18:16Z",
@@ -11,9 +11,14 @@
     "retention": "raw bytes ignored under target/research; redistribution rights unresolved"
   },
   "review": {
-    "state": "unreviewed",
+    "state": "author-self-review-completed; second-person-review-pending",
     "basis": "manual reading of the captured table cells for the five specimens; descriptions are not retained in this fixture",
-    "limitation": "the expected values are a review fixture for this exact capture, not a Telegram normative contract"
+    "reviewed_at_utc": "2026-12-03",
+    "review_method": "separate cheerio re-parse of the same captured HTML; no parser projection used as expected values; shares parse5/htmlparser2 lineage with GramIO",
+    "review_result": "research/results/specimen-self-review-2026-12-03.json",
+    "reviewed_scope": "all five headings, 36 field names/order/source lines, declared types, requiredness and recorded facets; three returns; explicit getMe absence",
+    "not_covered": "unrecorded prose constraints, units, transport/JSON-serialized representation, aliases, version skew and completeness of the documentation itself",
+    "limitation": "the expected values are a review fixture for this exact capture, not a Telegram normative contract; the self-review is not a second-person review"
   },
   "specimens": [
     {

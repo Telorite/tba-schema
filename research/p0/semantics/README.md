@@ -38,7 +38,24 @@ python3 research/p0/semantics/extract_evidence.py \
 python3 -m unittest discover -s research/p0/semantics -p 'test_*.py' -v
 ```
 
-The captured HTML and full parser projections remain ignored under
-`target/research/`; a clean checkout cannot replay the full run without them.
-The fixture and result remain provisional and require independent review. They
-do not select a parser, accept Telegram semantics, or authorize P1.
+`review_specimens.mjs` separately re-parses the captured HTML with cheerio and
+checks the fixture's headings, field order, source lines, declared types,
+requiredness and recorded facets without using either schema projection. cheerio
+shares the parse5/htmlparser2 lineage with the GramIO harness, so this is not an
+independent parser implementation. It requires the ignored GramIO checkout's
+`node_modules`:
+
+```sh
+node research/p0/semantics/review_specimens.mjs \
+  --html target/research/docs-capture-2026-12-02/core.telegram.org_bots_api.body \
+  --fixture research/p0/semantics/specimens.json \
+  --cheerio target/research/p0-docs-extraction/gramio-schema-parser/node_modules/cheerio \
+  --output research/results/specimen-self-review-2026-12-03.json
+```
+
+The author self-review found 0 mismatches in the recorded scope. It is not a
+second-person review, and it identified unrecorded prose/unit/transport facets
+that remain outside the fixture. The captured HTML, full parser projections and
+cheerio installation remain ignored under `target/research/`; a clean checkout
+cannot replay either run. The fixture and result remain provisional and do not
+select a parser, accept Telegram semantics, or authorize P1.

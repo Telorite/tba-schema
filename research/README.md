@@ -69,8 +69,10 @@ fixture and harness retain only names, short type tokens, requiredness, selected
 constraints and source line anchors; descriptions are not copied. Representation
 decisions B012/B013 in `docs/decisions.md` fix literal `True` as optional
 `boolean` + `const: true` (no default) and keep prose-only conditions
-`unsupported`; the fixture values still need independent review. It is research
-evidence, not P1 or a parser selection; the report is
+`unsupported`. An author self-review re-parsed the HTML separately and found
+0 mismatches in the recorded scope; second-person review and decisions about
+unrecorded prose/unit/transport facets remain. It is research evidence, not P1
+or a parser selection; the report is
 `reports/P0-11-provisional-evidence-records.md`.
 
 The Python package versions are listed in `differential/requirements.txt`;

@@ -1,0 +1,43 @@
+{
+  "format": "tba-docs-specimen-self-review-v0",
+  "status": "separate re-parse by the same agent; shares the GramIO parser lineage; not a second-person review; no contract accepted",
+  "inputs": {
+    "html": {
+      "path": "target/research/docs-capture-2026-12-02/core.telegram.org_bots_api.body",
+      "sha256": "71dc0ac3f493a0b136eea1e836784ed755f73bff7ac2ddee04e5ffffa6c399e1"
+    },
+    "fixture": {
+      "path": "research/p0/semantics/specimens.json",
+      "sha256": "07984b1282082556419ecbb07fbf08a5451f898e3e9cd47691ba27b717dffcc2"
+    },
+    "parser": "cheerio 1.0.0 (htmlparser2/parse5) from the pinned GramIO checkout",
+    "node": "v26.13.1"
+  },
+  "summary": {
+    "specimens": 5,
+    "fields": 36,
+    "returns": 3,
+    "heading_anchors": 5,
+    "description_lines": 5,
+    "source_lines": 36,
+    "declared_types": 36,
+    "requiredness": 36,
+    "required_basis": 36,
+    "facet_sets": 36,
+    "return_lines": 3,
+    "parameter_lines": 1,
+    "mismatches": 0
+  },
+  "mismatches": [],
+  "notes": [
+    "The review reparses the same captured HTML with cheerio and compares table cells, row order, source lines and derived facets to the fixture.",
+    "The supplied HTML must match the fixture's declared capture sha256 and byte length.",
+    "It does not use tba-parser or GramIO schema projections as expected values.",
+    "cheerio uses the parse5/htmlparser2 stack also used by the GramIO harness; this is a separate re-parse, not an independent parser implementation, and shared-parser risk remains.",
+    "For objects without a Required column, required_basis records derivation from the description's Optional prefix; it is not an independent docs fact.",
+    "condition and prose_constraint facets are checked for presence and unsupported state only; their prose-derived value/basis labels remain manual interpretations and are not re-derived here.",
+    "It is a self-review by the fixture author, not an independent second-person review.",
+    "multipart classification is derived from the absence of file-upload parameters, not from a docs table cell; it is not counted as a docs-fact match.",
+    "The review depends on the ignored pinned HTML and the ignored GramIO checkout's cheerio installation; a clean checkout cannot replay it."
+  ]
+}
