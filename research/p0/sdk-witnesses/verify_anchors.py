@@ -137,6 +137,20 @@ def load_fixture(root: Path, relative: str, expected_sha: str) -> dict:
         raise ValueError(f"tracked fixture is invalid JSON: {exc}") from exc
 
 
+def fixture_return_type(return_entry: dict) -> str | None:
+    """Render the fixture's small return-type vocabulary for matrix binding."""
+    if return_entry.get("state") != "present":
+        return None
+    type_entry = return_entry.get("type", {})
+    if type_entry.get("kind") == "reference":
+        return type_entry.get("name")
+    if type_entry.get("kind") == "array":
+        item = type_entry.get("items", {})
+        if item.get("kind") == "reference":
+            return f"Array<{item['name']}>"
+    return None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default=".", help="repository root")
@@ -267,12 +281,47 @@ def main() -> int:
 
     returns = result["return_matrix"]
     checker.check(len(returns["docs"]) == 3, "return_matrix.docs: expected 3 returns")
+    fixture_specimens = {
+        specimen["name"]: specimen for specimen in fixture.get("specimens", [])
+    }
+    for name, docs_entry in returns["docs"].items():
+        specimen = fixture_specimens.get(name)
+        if specimen is None:
+            checker.check(False, f"return_matrix.docs: {name} missing from fixture")
+            continue
+        fixture_return = specimen.get("return")
+        checker.check(isinstance(fixture_return, dict),
+                      f"return_matrix.docs: {name} has no fixture return")
+        if not isinstance(fixture_return, dict):
+            continue
+        checker.check(
+            docs_entry["line"] == fixture_return.get("source_line"),
+            f"docs return {name}: source line differs from fixture",
+        )
+        checker.check(
+            docs_entry["type"] == fixture_return_type(fixture_return),
+            f"docs return {name}: type differs from fixture",
+        )
+
+    checker.check(
+        returns.get("classification_basis") == "manual_review",
+        "return_matrix: SDK return classifications must be marked manual_review",
+    )
+    checker.check(
+        bool(returns.get("classification_limitation")),
+        "return_matrix: manual classification limitation must be stated",
+    )
+
     return_classes: dict[str, int] = {}
     for name, docs_entry in returns["docs"].items():
         checker.check(name in returns["observed"].get("aiogram", {}),
                       f"return_matrix: {name} missing from observed matrix")
         for sdk in SDKS:
             entry = returns["observed"][sdk][name]
+            checker.check(
+                entry.get("classification_basis") == "manual_review",
+                f"return_matrix.{name}.{sdk}: classification must be marked manual_review",
+            )
             return_classes[entry["return_class"]] = return_classes.get(entry["return_class"], 0) + 1
 
     checker.check(len(return_classes) == 5, "return_matrix: expected five return classes")
@@ -281,6 +330,8 @@ def main() -> int:
     checker.check(return_classes.get("container", 0) == 1, "return_matrix: expected 1 container")
     checker.check(return_classes.get("narrowed", 0) == 2, "return_matrix: expected 2 narrowed")
     checker.check(return_classes.get("version_skew", 0) == 2, "return_matrix: expected 2 version skew")
+    checker.check(returns.get("class_counts") == return_classes,
+                  "return_matrix: recorded class_counts mismatch")
     checker.check(aggregates["return_target_compatible"] ==
                   return_classes.get("exact", 0) + return_classes.get("array", 0),
                   "aggregates: return_target_compatible mismatch")
@@ -451,6 +502,7 @@ def main() -> int:
     print(f"present fields: {present_counts}")
     print(f"absent fields: {absent_counts}")
     print(f"requiredness mismatches: {requiredness_mismatches}")
+    print("SDK return classifications: manual_review (not semantically verified)")
     if checker.warnings:
         print("warnings:")
         for warning in checker.warnings:

@@ -71,6 +71,29 @@ class CleanCheckoutTest(unittest.TestCase):
         self.assertNotEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn("docs sendMessage.text: requiredness differs from fixture", proc.stdout)
 
+    def test_return_type_substitution_is_rejected(self) -> None:
+        result = self.load_result()
+        result["return_matrix"]["docs"]["getUpdates"]["type"] = "Array<Message>"
+        self.write_result(result)
+
+        proc = run_verifier(self.root)
+        self.assertNotEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn("docs return getUpdates: type differs from fixture", proc.stdout)
+
+    def test_return_classifications_are_explicitly_manual(self) -> None:
+        result = self.load_result()
+        returns = result["return_matrix"]
+        self.assertEqual(returns["classification_basis"], "manual_review")
+        self.assertTrue(returns["classification_limitation"])
+        for methods in returns["observed"].values():
+            for entry in methods.values():
+                self.assertEqual(entry["classification_basis"], "manual_review")
+
+        proc = run_verifier(self.root)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn("manual_review (not semantically verified)", proc.stdout)
+        self.assertIn("result: OK", proc.stdout)
+
 
 class DeclarationRequirednessTest(unittest.TestCase):
     def test_python_required_and_optional(self) -> None:

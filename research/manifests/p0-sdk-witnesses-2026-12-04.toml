@@ -54,10 +54,11 @@ discrepancy_class_count = 14
 adjacent_observation_count = 4
 changelog_anchor_count = 12
 verifier = "research/p0/sdk-witnesses/verify_anchors.py"
-verifier_checks = 757
+verifier_checks = 781
 replay = "python3 research/p0/sdk-witnesses/verify_anchors.py --strict"
 clean_checkout = "exit 0 with warnings; tracked matrix and aggregates are checked without ignored bytes"
 requiredness_basis = "manual reading; docs cells are bound to the P0-11 fixture and declaration optional markers are checked conservatively"
+return_classification_basis = "manual_review; verifier checks docs return type/line against fixture, SDK source anchors when available, and class-count consistency, but not semantic class correctness"
 discrepancy_classes = "absent_due_to_declared_version=version_skew; return_target_due_to_declared_version=version_skew; requiredness_due_to_declared_version=version_skew; literal_true_widened=representation_widened; conditional_requiredness_prose_unsupported=prose_only; open_vs_closed_update_set=unresolved_enum; sdk_enum_narrowing=representation_narrowed; tri_state_sentinel=representation_mechanism; container_mapping=representation_container; return_narrowing=representation_narrowed; unit_representation=representation_unit; constraint_not_enforced=validation_gap; stale_prose_comment=stale_sdk_prose; transport_only_parameters=out_of_scope_transport"
 
 [[witness]]
@@ -192,54 +193,54 @@ production_choice = "none; P0-07 review pending"
 
 [[artifact]]
 path = "research/reports/P0-12-provisional-sdk-witnesses.md"
-sha256 = "7160327375485cd337467652ab327ff70aaaf365838217b9b9c7d43310834c7e"
+sha256 = "e3c4a8fce03b58ff6895c8388b8e15998dec66e52102044145d5b4892b350ac7"
 content = "P0-12 report: pins, per-specimen summary, every discrepancy class, B012/B013 consequences and limitations"
 retention = "tracked first-party summary; no raw SDK source or documentation prose"
 
 [[artifact]]
 path = "research/results/sdk-witness-comparison-2026-12-04.json"
-sha256 = "7e2563e2c3b271d498d1a429fe767226521f508d3c4246d1904e5359ae5223ad"
+sha256 = "e496d75462524106f08b30fcd5d2323969e8941260efbae05e82e56fc43a754d"
 content = "canonical comparison result: six pins, 36-field matrix, three returns, absence reasons, discrepancy evidence and adjacent observations"
 retention = "tracked; raw inputs and complete SDK trees remain external"
 
 [[artifact]]
 path = "research/p0/sdk-witnesses/README.md"
-sha256 = "2ef52d865f420f9121e023238fbc5a287c8c50243a7fbc7f13efc2cc83e3f420"
+sha256 = "3d33a8db777659dcc27e2055c09ce702aaf96c46eac9c91c629f04a62acf436f"
 content = "P0-12 replay and retention boundary; strict/clean-checkout verifier behavior"
 retention = "tracked"
 
 [[artifact]]
 path = "research/p0/sdk-witnesses/verify_anchors.py"
-sha256 = "0cfbad990ab02a200e7aac9acbc00bcd887a379315b8f65b4303c9935b480d8d"
-content = "verifier with separate tracked-matrix and external-byte layers: binds docs cells to the P0-11 fixture, recomputes hashes and aggregates, validates line anchors and checks declaration requiredness markers"
+sha256 = "1302c2fd911247fd0ce1c008fcd98bb6ed07271b820cf5432d63ee941edc9c36"
+content = "verifier with tracked-matrix and external-byte layers: binds docs fields and returns to the P0-11 fixture, recomputes aggregates, validates anchors, conservatively checks declaration requiredness markers, and labels SDK return classes manual"
 retention = "tracked first-party research code"
 
 [[artifact]]
 path = "research/p0/sdk-witnesses/test_verify_anchors.py"
-sha256 = "e3376342cdb2a784af95c12d35730fca390364fc8bb4c8c5ba6917816573dcb7"
-content = "clean-checkout warning path, requiredness-substitution negative case and declaration-marker tests"
+sha256 = "fa590a6a445dbd259281ba4dc35f82435a459f256709fbe52f3e5c749ba0cf95"
+content = "clean-checkout warning path, field/return substitution negative cases, manual return-classification labels and declaration-marker tests"
 retention = "tracked first-party research code"
 
 [[artifact]]
 path = "docs/p0.md"
-sha256 = "4293747ce36dabba6d3c9a8c74789eeac2d3a5adbbfc0073b864907a89b3ba34"
-content = "P0 entry document with the P0-12 comparison status"
+sha256 = "8f054a0a66d257d091883c80f66e9f187b554578be2e7a68180c97a5168c00db"
+content = "P0 entry document with P0-04 reduced harness dependency note and P0-12 comparison status"
 retention = "tracked"
 
 [[artifact]]
 path = "docs/p0-report.ru.md"
-sha256 = "bd00e90cc1735ad12579c876f5504e8dd89b0ccf64b554a74b63c12373e79cc3"
-content = "P0 report with the P0-12 status row, summary and discrepancy section"
+sha256 = "5c93e0f094c9bc7401a20f1cf963bf6f33ea108354cbbdecfa099851c0f51191"
+content = "P0 report with P0-04 reqwest-free harness replay and P0-12 status, manual return-classification limitation and discrepancy summary"
 retention = "tracked"
 
 [[artifact]]
 path = "research/README.md"
-sha256 = "a894d60af24055c0394b7074517060b36137a2f17aa7ea99581773466c606309"
+sha256 = "82cbdfd38a267234fad807a0466796e628f0278bf91d332b091890cf35a135e0"
 content = "research index with the P0-12 comparison and replay boundary"
 retention = "tracked"
 
 [[artifact]]
 path = "research/manifests/p0-docs-extraction-2026-12-03.toml"
-sha256 = "1db813e79d6a9e76c853201797304070772d905c3111d640a503488530756a9d"
-content = "P0-11 manifest with refreshed hashes for the two changed P0 documents"
+sha256 = "12ca87ff9e586ae4ec984b410fc445c9dcee06a3efa32eaf63c752c86de09804"
+content = "P0-04/P0-11 manifest with reqwest-free harness lock data and refreshed artifact hashes"
 retention = "tracked"

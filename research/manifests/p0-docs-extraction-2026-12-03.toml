@@ -28,14 +28,18 @@ revision = "b28b23b983ddd9ae616e699f2b3792c833bc9868"
 declared_license = "MIT OR Apache-2.0"
 checkout_status = "clean pinned checkout; parser modules unmodified"
 original_cargo_lock_sha256 = "42acf2a665ef11b5a340a5896dbe8942dc8cfda0d6524a9a4e99dde423ca06ed"
+harness_cargo_lock_sha256 = "5da2ab704722f8ff63a916d0825a3e61333d7fb968e49f7b654ef3cd50f65b26"
 extractor_rs_sha256 = "17a928872315fa0a96ce19baa0d56d30c0e6444f5f68c9a76687ae633418de96"
 parser_rs_sha256 = "fb5db1ea14ad4eb2f55657422a4dab529d7020fb3f73de7d24a72631910860aa"
 util_rs_sha256 = "7c5962910e8fe805339f0d55e733a201d0ed7f1e6d04b580173952be090b6bd2"
 run_status = "exit 0; repeated twice with identical output"
 output_sha256 = "edb6fa2edd63125b74c8f66125a5af0073507723ad78af0dac5cb69055732127"
 output_scope = "194 methods; 426 objects; version claim 10.5.0"
-local_projection_change = "tracked runner patch adds existing WithMultipart classification, docs_link projection, local-file input, and isolated workspace boundary; parser modules untouched"
-tracked_runner_replay = "combined patch applied to a clean source copy; updated output hash reproduced twice"
+local_projection_change = "tracked runner patch adds existing WithMultipart classification, docs_link projection, local-file input, removes direct reqwest dependency from the research harness, and adds isolated workspace boundary; parser modules untouched"
+tracked_runner_replay = "combined patch applied to clean pinned source copy; original updated output hash reproduced twice; reqwest-free offline harness run also reproduced identical projection SHA-256"
+reqwest_free_harness_check = "cargo +stable check --offline succeeded after regenerating the harness lock; cargo +stable run --locked --offline succeeded on original capture"
+reduced_lock = "SHA-256 5da2ab704722f8ff63a916d0825a3e61333d7fb968e49f7b654ef3cd50f65b26; 131 package entries vs 275 in original lock; no reqwest package"
+reduced_graph_license_audit = "not run; reduced dependency graph remains unaudited and is not approved for production/reuse"
 transient_harness_failure = "initial copy without isolated workspace exited 101 because Cargo inherited the project workspace; tracked patch adds [workspace] and the clean-copy replay then passed"
 
 [parser.ark]
@@ -147,20 +151,26 @@ production_choice = "none; maintainer P0-07 review pending"
 
 [[artifact]]
 path = "research/reports/P0-04-docs-parser-diff.md"
-sha256 = "51eab8500c4eff6782766ca25779b7eaecea1280ea16b0d9a69759e8c6ae0a0b"
-content = "field-level parser comparison, comparator review findings, execution-error classification and blockers"
+sha256 = "fdd7c5726b2b3886a10598f6563e4307ed108eb3f5a100121513475dbf2b4eb3"
+content = "field-level parser comparison, comparator review findings, execution-error classification, reqwest-free local runner replay and remaining blockers"
 retention = "tracked first-party summary; no raw captured descriptions"
 
 [[artifact]]
 path = "research/p0/docs/README.md"
-sha256 = "b95c10402068be1bcde056c5083d442f4e9a308521f42301dae1deb25a8fb3e2"
-content = "replay and retention boundary, updated comparator edge-case coverage"
+sha256 = "cd6db49e550bee5603f58830f4a1aa3e1ba6aa62051d03e59a0ad5159ffb3958"
+content = "replay and retention boundary, comparator edge-case coverage, and reqwest-free local runner dependency note"
 retention = "tracked"
 
 [[artifact]]
 path = "docs/p0-report.ru.md"
-sha256 = "bd00e90cc1735ad12579c876f5504e8dd89b0ccf64b554a74b63c12373e79cc3"
-content = "P0 report with comparator review, validator re-verification and Nix Lean check"
+sha256 = "5c93e0f094c9bc7401a20f1cf963bf6f33ea108354cbbdecfa099851c0f51191"
+content = "P0 report with comparator review, reqwest-free local runner replay, validator re-verification and Nix Lean check"
+retention = "tracked"
+
+[[artifact]]
+path = "docs/p0.md"
+sha256 = "8f054a0a66d257d091883c80f66e9f187b554578be2e7a68180c97a5168c00db"
+content = "P0 entry with P0-04 reduced research-harness dependency note and P0-12 witness status"
 retention = "tracked"
 
 [[artifact]]
@@ -177,8 +187,8 @@ retention = "tracked first-party harness"
 
 [[artifact]]
 path = "research/p0/docs/tba-parser-projection.patch"
-sha256 = "42656374d3ddeefd97622e8fbeb71870747ec64e443cbdfae6ede3ccc5081b19"
-content = "isolated local-file projection runner patch for the pinned tba-parser"
+sha256 = "a8e42e98f33ae3b09d4730c9268d02aad0e0105f9a4e4cc18aa2e35a7dc91cc8"
+content = "isolated local-file projection runner patch for the pinned tba-parser; removes reqwest from the research harness only"
 retention = "tracked first-party harness patch"
 
 [[artifact]]
@@ -267,6 +277,6 @@ retention = "tracked draft; not an approval"
 
 [[artifact]]
 path = "docs/p0.md"
-sha256 = "4293747ce36dabba6d3c9a8c74789eeac2d3a5adbbfc0073b864907a89b3ba34"
-content = "P0 entry document with the P0-11 evidence-record status"
+sha256 = "8f054a0a66d257d091883c80f66e9f187b554578be2e7a68180c97a5168c00db"
+content = "P0 entry with P0-04 reduced research-harness dependency note and P0-12 witness status"
 retention = "tracked"

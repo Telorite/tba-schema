@@ -39,9 +39,12 @@ python3 -m unittest discover -s research/p0/docs -p 'test_*.py' -v
 The tracked first-party runners are `tba-parser-projection.patch`,
 `ark_local_html.rs`, and `gramio_local_html.mjs`. They read the supplied local
 HTML file and serialize each parser's output; none calls Telegram. The
-tba-parser patch changes only its isolated binary runner/workspace boundary and
-exposes the existing `MethodArgs::WithMultipart` classification; pinned parser
-modules are untouched.
+tba-parser patch changes only its isolated binary runner/workspace boundary,
+exposes the existing `MethodArgs::WithMultipart` classification, and removes
+the runner's unused direct `reqwest` dependency; pinned parser modules are
+untouched. After applying the patch, regenerate the ignored lock offline before
+the `--locked` replay. The reduced graph is not yet fully license-audited and
+does not imply parser adoption.
 `ark-harness-dependency.patch` adds the exact serde_json dev dependency needed
 by the local projection example. Apply patches only to isolated research copies,
 not an upstream checkout.

@@ -169,6 +169,18 @@ treated the nested copy as part of this repository's workspace; the tracked
 patch now adds an empty workspace boundary. Applying the complete patch to a
 clean pinned copy then produced the same output hash as the earlier runs.
 
+The local-file runner no longer needs `reqwest`; the tracked research-harness
+patch now removes that direct dependency without changing upstream parser
+modules. On the exact pinned source, an offline `cargo check` regenerated the
+harness lock, followed by a locked offline run against the original capture.
+The reduced lock has SHA-256
+`5da2ab704722f8ff63a916d0825a3e61333d7fb968e49f7b654ef3cd50f65b26`, with 131
+package entries versus 275 in the upstream lock; no `reqwest` package remains.
+The projection SHA-256 remained exactly
+`edb6fa2edd63125b74c8f66125a5af0073507723ad78af0dac5cb69055732127`. This is a
+research-harness dependency reduction, not a parser adoption or a transitive
+license approval; the reduced graph still needs its own license review.
+
 ## Reproducibility and limitations
 
 - On a machine with the pinned external checkouts, harness patches and dependency
@@ -185,6 +197,9 @@ clean pinned copy then produced the same output hash as the earlier runs.
   CAPTURE="$PWD/target/research/docs-capture-2026-12-02/core.telegram.org_bots_api.body"
 
   patch -p1 -d "$ROOT/tba-parser" < research/p0/docs/tba-parser-projection.patch
+  # Resolve/prune the research-harness lock offline after the patch removes reqwest.
+  CARGO_TARGET_DIR="$ROOT/target-tba" \
+    cargo +stable check --manifest-path "$ROOT/tba-parser/Cargo.toml" --offline
   cp research/p0/docs/gramio_local_html.mjs \
     "$ROOT/gramio-schema-parser/gramio_local_html.mjs"
   cp research/p0/docs/ark_local_html.rs \
@@ -230,10 +245,14 @@ clean pinned copy then produced the same output hash as the earlier runs.
   local checkouts. Package-level declarations are tba-parser/Ark `MIT OR
   Apache-2.0` and GramIO `MIT`; this is not a transitive license audit.
 - Cargo locks and the npm harness lock were retained only under ignored
-  `target/research/`. The npm lock hash is recorded, but dependency artifacts
-  are not vendored or fully hash-pinned. A clean checkout cannot reproduce the
-  parser runs without the external capture, checkouts, and provisioned
-  dependency caches.
+  `target/research/`. The tba-parser research-harness lock after removing
+  `reqwest` has SHA-256
+  `5da2ab704722f8ff63a916d0825a3e61333d7fb968e49f7b654ef3cd50f65b26`; the
+  earlier 275-entry upstream lock remains unchanged. The npm lock hash is
+  recorded, but dependency artifacts are not vendored or fully hash-pinned.
+  The reduced Cargo graph has not yet received a transitive license audit. A
+  clean checkout cannot reproduce the parser runs without the external capture,
+  checkouts, and provisioned dependency caches.
 - The compact result and harness do not establish completeness for arbitrary
   Telegram documentation, a normative Bot API schema, parser correctness,
   cloud behavior, or a production backend choice.

@@ -64,6 +64,12 @@ prose-only or validation classes, not primitive-type contradictions.
 Of the 12 SDK-return pairs, 7 are target-compatible (`getUpdates` arrays and
 exact `getMe`/`sendMessage` targets), 1 is a tuple container, 2 narrow
 `sendMessage` to `Message.TextMessage`, and 2 are the pre-10.5 `getMe` targets.
+The three documentation return types and source lines are now checked against
+the corresponding P0-11 fixture entries. The SDK return-type source anchors are
+checked when the ignored trees are available, but `return_class` labels
+(`exact`, `array`, `container`, `narrowed`, `version_skew`) are **manual
+classifications**, not verifier-proved semantic judgments. The result marks
+that basis for each return pair, and the verifier prints the limitation.
 
 ## All observed discrepancies
 
@@ -252,6 +258,10 @@ documentation, and the two TypeScript type packages are related.
 - Requiredness remains a manual reading. The verifier binds the docs cells to
   the tracked P0-11 fixture and checks simple optional markers in the recorded
   declaration lines, but it is not an independent semantic parser.
+- SDK return-class labels are manual. The verifier checks the three docs return
+  types/lines against the fixture, source type anchors when available, and
+  class-count consistency; it does not prove that an SDK return belongs to its
+  recorded semantic class.
 - A clean checkout checks the tracked matrix and aggregate consistency only.
   Archive/file hashes and line anchors require the ignored documentation
   capture and extracted SDK trees.
@@ -283,9 +293,11 @@ python3 -m unittest discover -s research/p0/sdk-witnesses -p 'test_*.py' -v
 The strict run requires the ignored captures, archives and extracted SDK trees
 under `target/research/`; it recomputes hashes, checks all recorded line
 anchors and declaration markers, and validates the tracked matrix and aggregate
-consistency. Without `--strict`, a clean checkout still checks the tracked
-matrix and reports missing ignored inputs as warnings; the clean-checkout test
-above exercises that path and a requiredness-substitution negative case.
+consistency. The verified original-capture run performed 781 checks. Without
+`--strict`, a clean checkout still checks the tracked matrix and reports
+missing ignored inputs as warnings; the tests exercise that path, requiredness
+substitution, return-type substitution, and the explicit manual-classification
+label.
 
 The verifier has two separate layers: a tracked-matrix layer that binds the
 docs cells to the P0-11 fixture and recomputes aggregates, and an external-byte

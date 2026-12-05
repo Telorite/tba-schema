@@ -1820,6 +1820,8 @@
       "narrowed": 2,
       "version_skew": 2
     },
+    "classification_basis": "manual_review",
+    "classification_limitation": "return_class labels are manual judgments from comparing each pinned SDK return type with the docs/fixture type and version context; the verifier checks source anchors and matrix consistency, not semantic class correctness",
     "docs": {
       "getMe": {
         "anchor": "BotFullInfo",
@@ -1840,6 +1842,7 @@
     "observed": {
       "aiogram": {
         "getMe": {
+          "classification_basis": "manual_review",
           "file": "aiogram/methods/get_me.py",
           "line": 14,
           "return_class": "exact",
@@ -1847,6 +1850,7 @@
           "witness": "aiogram"
         },
         "getUpdates": {
+          "classification_basis": "manual_review",
           "file": "aiogram/methods/get_updates.py",
           "line": 22,
           "return_class": "array",
@@ -1854,6 +1858,7 @@
           "witness": "aiogram"
         },
         "sendMessage": {
+          "classification_basis": "manual_review",
           "file": "aiogram/methods/send_message.py",
           "line": 28,
           "return_class": "exact",
@@ -1863,6 +1868,7 @@
       },
       "grammy": {
         "getMe": {
+          "classification_basis": "manual_review",
           "file": "methods.ts",
           "line": 143,
           "return_class": "exact",
@@ -1870,6 +1876,7 @@
           "witness": "grammyjs-types"
         },
         "getUpdates": {
+          "classification_basis": "manual_review",
           "file": "methods.ts",
           "line": 102,
           "return_class": "array",
@@ -1877,6 +1884,7 @@
           "witness": "grammyjs-types"
         },
         "sendMessage": {
+          "classification_basis": "manual_review",
           "file": "methods.ts",
           "line": 191,
           "return_class": "narrowed",
@@ -1886,6 +1894,7 @@
       },
       "python-telegram-bot": {
         "getMe": {
+          "classification_basis": "manual_review",
           "file": "src/telegram/_bot.py",
           "line": 998,
           "return_class": "version_skew",
@@ -1893,6 +1902,7 @@
           "witness": "python-telegram-bot"
         },
         "getUpdates": {
+          "classification_basis": "manual_review",
           "file": "src/telegram/_bot.py",
           "line": 4691,
           "return_class": "container",
@@ -1900,6 +1910,7 @@
           "witness": "python-telegram-bot"
         },
         "sendMessage": {
+          "classification_basis": "manual_review",
           "file": "src/telegram/_bot.py",
           "line": 1042,
           "return_class": "exact",
@@ -1909,6 +1920,7 @@
       },
       "telegraf": {
         "getMe": {
+          "classification_basis": "manual_review",
           "file": "methods.d.ts",
           "line": 74,
           "return_class": "version_skew",
@@ -1916,6 +1928,7 @@
           "witness": "telegraf-types"
         },
         "getUpdates": {
+          "classification_basis": "manual_review",
           "file": "methods.d.ts",
           "line": 37,
           "return_class": "array",
@@ -1923,6 +1936,7 @@
           "witness": "telegraf-types"
         },
         "sendMessage": {
+          "classification_basis": "manual_review",
           "file": "methods.d.ts",
           "line": 101,
           "return_class": "narrowed",

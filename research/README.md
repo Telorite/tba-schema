@@ -96,11 +96,12 @@ python3 -m unittest discover -s research/p0/sdk-witnesses -p 'test_*.py' -v
 The strict run needs the ignored SDK archives/extractions and documentation
 capture under `target/research/`; without `--strict`, a clean checkout checks
 the tracked matrix and reports missing ignored inputs as warnings. The tests
-cover the clean-checkout path and a requiredness-substitution negative case.
-Requiredness remains a manual reading; the declaration-marker check is a
-conservative consistency guard, not a language parser. Raw archives and
-extracted trees are not redistributed, and the PTB license ambiguity is
-recorded for reuse review.
+bind docs returns to the P0-11 fixture and mark SDK return classifications as
+manual. They cover clean-checkout warnings, field/return substitution and
+declaration markers. Requiredness remains a manual reading; the declaration
+marker check is a conservative consistency guard, not a language parser. Raw
+archives and extracted trees are not redistributed, and the PTB license
+ambiguity is recorded for reuse review.
 
 The Python package versions are listed in `differential/requirements.txt`;
 wheel hashes/platform-specific artifacts were not captured. The external test

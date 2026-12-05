@@ -26,14 +26,18 @@ checkout: it binds the docs cells to the P0-11 fixture, checks the 36-field and
 runs only when the ignored captures and extracted SDK trees are available: it
 recomputes the documentation, archive and cited-file SHA-256 values, checks all
 recorded line anchors, and conservatively checks requiredness markers in the
-recorded declaration lines. Requiredness remains a manual reading; the marker
-check is not a Python or TypeScript parser.
+recorded declaration lines. The three docs return types and lines are bound to
+the P0-11 fixture. SDK return-class labels are explicitly marked
+`manual_review`; the verifier checks their counts and source type anchors, but
+does not prove the semantic class. Requiredness remains a manual reading; the
+marker check is not a Python or TypeScript parser.
 
 The strict run requires the ignored inputs under `target/research/`. Without
 `--strict`, a clean checkout checks the tracked matrix, reports missing ignored
 inputs as warnings and exits 0; the unit tests exercise that clean-checkout path
-and a requiredness-substitution negative case. The tests also cover the
-declaration-marker helper for both Python and TypeScript forms.
+requiredness-substitution and return-type-substitution negative cases, explicit
+manual classification labels, and the declaration-marker helper for both
+Python and TypeScript forms.
 
 To rebuild the ignored inputs, download the pinned archives (or the pinned
 `@telegraf/types` npm tarball), verify their SHA-256 values against
