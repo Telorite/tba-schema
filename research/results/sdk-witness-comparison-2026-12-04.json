@@ -206,6 +206,11 @@
       "basis": "Bot API 7.2 added business_connection_id to sendMessage",
       "contains": "business_connection_id",
       "line": 754
+    },
+    {
+      "basis": "Bot API 7.0 (2023-12-29) required explicit subscription for message_reaction updates; reactions predate telegraf Bot API 7.1",
+      "contains": "message_reaction",
+      "line": 807
     }
   ],
   "date_utc": "2026-12-04",
@@ -403,7 +408,7 @@
         431,
         2480
       ],
-      "note": "The docs Type is Integer seconds. PTB lowers the representation to timedelta and converts back to seconds at the request boundary. This is a unit/representation mapping, not a different wire unit.",
+      "note": "The docs Type is Integer seconds. PTB lowers the representation to timedelta and its RequestParameter.from_input emits total seconds: 1 for one second and 1.5 for 1.5 seconds. The emitted wire value can therefore be fractional even though the docs call the field Integer. This is an SDK observation, not evidence that Telegram accepts fractional values.",
       "paths": [
         "getUpdates.timeout (PTB)",
         "LivePhoto.duration (PTB)"
@@ -411,7 +416,7 @@
       "sides": {
         "aiogram": "int seconds / int seconds",
         "grammy": "number seconds / number seconds",
-        "python-telegram-bot": "timeout accepts int | timedelta and serializes total seconds; LivePhoto.duration accepts int | timedelta and stores datetime.timedelta",
+        "python-telegram-bot": "timeout accepts int | timedelta and serializes total seconds; LivePhoto.duration accepts int | timedelta and stores datetime.timedelta; RequestParameter.from_input emits 1 for one second and 1.5 for 1.5 seconds",
         "telegraf": "number seconds / field absent (LivePhoto absent)"
       }
     },
@@ -437,12 +442,13 @@
       }
     },
     {
-      "classification": "version_skew_prose",
+      "classification": "stale_sdk_prose",
       "code": "stale_prose_comment",
       "docs_basis": [
-        437
+        437,
+        807
       ],
-      "note": "The telegraf comment is stale relative to the 10.5 documentation. It is version skew in prose, not a type-shape difference.",
+      "note": "The telegraf comment is stale inside the SDK. Bot API 7.0 (2023-12-29) already stated that message_reaction and message_reaction_count updates require explicit subscription, so the comment is not evidence of different Bot API 7.1 behavior. aiogram, PTB and grammY match the current documentation.",
       "paths": [
         "getUpdates.allowed_updates empty-list exception (telegraf)"
       ],
@@ -450,7 +456,7 @@
         "aiogram": "comment says except chat_member, message_reaction and message_reaction_count",
         "grammy": "comment says except chat_member, message_reaction and message_reaction_count",
         "python-telegram-bot": "docstring says except chat_member, message_reaction and message_reaction_count",
-        "telegraf": "comment says all updates except chat_member (the Bot API 7.1 wording)"
+        "telegraf": "comment says all updates except chat_member (stale internal comment)"
       }
     },
     {
@@ -1706,7 +1712,11 @@
     "no second-person review of this comparison has been completed",
     "raw archives, extracted trees and the documentation captures remain ignored under target/research; only pins, hashes, line anchors and short type tokens are tracked",
     "licenses are recorded from package metadata and license files; this is not a redistribution or transitive-dependency audit",
-    "the docs capture is a mutable-URL snapshot, not an atomic or publisher-signed release"
+    "the docs capture is a mutable-URL snapshot, not an atomic or publisher-signed release",
+    "requiredness remains a manual reading: the verifier binds docs cells to the tracked P0-11 fixture and checks simple declaration markers, but it is not an independent semantic parser",
+    "a clean checkout checks the tracked matrix only; archive/file hashes and line anchors require the ignored documentation capture and extracted SDK trees",
+    "the PTB timedelta serialization observation is SDK behavior; it is not evidence that Telegram accepts fractional duration or timeout values",
+    "the stale telegraf comment is an SDK documentation defect, not evidence of different Bot API 7.1 behavior"
   ],
   "per_sdk": {
     "aiogram": {

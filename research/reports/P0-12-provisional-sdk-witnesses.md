@@ -166,17 +166,24 @@ a schema constraint.
 ### 9. A telegraf comment is stale relative to 10.5
 
 telegraf's `allowed_updates` comment still says an empty list means all updates
-except `chat_member` (the 7.1 wording). aiogram, PTB and grammY say
-`chat_member`, `message_reaction` and `message_reaction_count`, matching the
-10.5 documentation. This is prose version skew, not a type-shape difference.
+except `chat_member`. That is stale inside the SDK, not evidence of a different
+Bot API 7.1 behavior: Bot API 7.0 (2023-12-29) already stated that
+`message_reaction` and `message_reaction_count` updates require explicit
+subscription. aiogram, PTB and grammY match the current documentation, which
+lists `chat_member`, `message_reaction` and `message_reaction_count`. This is a
+stale SDK comment, not evidence of a different Bot API 7.1 contract and not a
+type-shape difference.
 
 ### 10. PTB lowers time units to `timedelta`
 
 `getUpdates.timeout` and `LivePhoto.duration` are Integer seconds in the
 documentation. PTB accepts `int | timedelta` and stores `LivePhoto.duration` as
-`datetime.timedelta`; its request layer serializes `timedelta` back to total
-seconds at the boundary. aiogram, grammY and telegraf keep numeric seconds.
-This is a unit/representation mapping, not a different wire unit.
+`datetime.timedelta`. Its `RequestParameter.from_input` emits total seconds:
+1 second becomes `1`, while 1.5 seconds becomes `1.5`; the emitted wire value
+can therefore be fractional even though the documentation calls the field
+Integer. This is an SDK observation about representation, not evidence that
+Telegram accepts fractional values, and not a different documented wire unit.
+aiogram, grammY and telegraf keep numeric seconds.
 
 ### 11. Container and return mappings
 
@@ -239,7 +246,15 @@ documentation, and the two TypeScript type packages are related.
 ## Limitations
 
 - The comparison is a manual reading of pinned declarations, not execution of
-  the SDKs. No runtime serialization, validation or request was exercised.
+  the SDKs. No runtime serialization, validation or request was exercised. The
+  PTB `timedelta` serialization observation comes from reading
+  `RequestParameter.from_input`, not from a live request.
+- Requiredness remains a manual reading. The verifier binds the docs cells to
+  the tracked P0-11 fixture and checks simple optional markers in the recorded
+  declaration lines, but it is not an independent semantic parser.
+- A clean checkout checks the tracked matrix and aggregate consistency only.
+  Archive/file hashes and line anchors require the ignored documentation
+  capture and extracted SDK trees.
 - The fixture is the P0-11 selected-facet fixture. It does not model every
   prose condition, unit, transport form, alias, deprecated field or nested
   object.
@@ -262,13 +277,21 @@ documentation, and the two TypeScript type packages are related.
 
 ```sh
 python3 research/p0/sdk-witnesses/verify_anchors.py --strict
+python3 -m unittest discover -s research/p0/sdk-witnesses -p 'test_*.py' -v
 ```
 
 The strict run requires the ignored captures, archives and extracted SDK trees
-under `target/research/`; it recomputes hashes and checks 700 anchors and
-consistency assertions. Without `--strict`, a clean checkout can still check the
-tracked result's internal consistency and will report the missing ignored
-inputs as warnings.
+under `target/research/`; it recomputes hashes, checks all recorded line
+anchors and declaration markers, and validates the tracked matrix and aggregate
+consistency. Without `--strict`, a clean checkout still checks the tracked
+matrix and reports missing ignored inputs as warnings; the clean-checkout test
+above exercises that path and a requiredness-substitution negative case.
+
+The verifier has two separate layers: a tracked-matrix layer that binds the
+docs cells to the P0-11 fixture and recomputes aggregates, and an external-byte
+layer that only runs when the ignored inputs are present. Requiredness remains
+a manual reading; the declaration-marker check is a conservative consistency
+guard, not a Python or TypeScript parser.
 
 The canonical result is
 `research/results/sdk-witness-comparison-2026-12-04.json`. The replay and

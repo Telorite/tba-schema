@@ -17,14 +17,23 @@ inputs:
 
 ```sh
 python3 research/p0/sdk-witnesses/verify_anchors.py --strict
+python3 -m unittest discover -s research/p0/sdk-witnesses -p 'test_*.py' -v
 ```
 
-The strict run recomputes the documentation, archive and cited-file SHA-256
-values, checks all recorded line anchors, verifies the 36-field and 3-return
-matrices and the aggregate counts. It requires the ignored captures and
-extracted SDK trees under `target/research/`. Without `--strict`, a clean
-checkout can still check the tracked result's internal consistency and reports
-missing ignored inputs as warnings.
+The verifier has two separate layers. The tracked-matrix layer works in a clean
+checkout: it binds the docs cells to the P0-11 fixture, checks the 36-field and
+3-return matrices and recomputes the aggregate counts. The external-byte layer
+runs only when the ignored captures and extracted SDK trees are available: it
+recomputes the documentation, archive and cited-file SHA-256 values, checks all
+recorded line anchors, and conservatively checks requiredness markers in the
+recorded declaration lines. Requiredness remains a manual reading; the marker
+check is not a Python or TypeScript parser.
+
+The strict run requires the ignored inputs under `target/research/`. Without
+`--strict`, a clean checkout checks the tracked matrix, reports missing ignored
+inputs as warnings and exits 0; the unit tests exercise that clean-checkout path
+and a requiredness-substitution negative case. The tests also cover the
+declaration-marker helper for both Python and TypeScript forms.
 
 To rebuild the ignored inputs, download the pinned archives (or the pinned
 `@telegraf/types` npm tarball), verify their SHA-256 values against

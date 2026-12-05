@@ -84,16 +84,23 @@ pairs, 129 are present and 15 absent, and every absence plus the two
 `sendMessage.chat_id` requiredness differences is explained by the SDK's
 declared Bot API version. The remaining differences are representation,
 prose-only, unit or validation classes; they do not accept a contract or select
-a parser. Verify the tracked pins, hashes, line anchors and aggregates with:
+a parser. The verifier separates a tracked-matrix layer (binds docs cells to
+the P0-11 fixture and recomputes aggregates) from an external-byte layer
+(hashes and line anchors, available only with ignored inputs). Verify with:
 
 ```sh
 python3 research/p0/sdk-witnesses/verify_anchors.py --strict
+python3 -m unittest discover -s research/p0/sdk-witnesses -p 'test_*.py' -v
 ```
 
 The strict run needs the ignored SDK archives/extractions and documentation
 capture under `target/research/`; without `--strict`, a clean checkout checks
-only the result's internal consistency. Raw archives and extracted trees are
-not redistributed, and the PTB license ambiguity is recorded for reuse review.
+the tracked matrix and reports missing ignored inputs as warnings. The tests
+cover the clean-checkout path and a requiredness-substitution negative case.
+Requiredness remains a manual reading; the declaration-marker check is a
+conservative consistency guard, not a language parser. Raw archives and
+extracted trees are not redistributed, and the PTB license ambiguity is
+recorded for reuse review.
 
 The Python package versions are listed in `differential/requirements.txt`;
 wheel hashes/platform-specific artifacts were not captured. The external test

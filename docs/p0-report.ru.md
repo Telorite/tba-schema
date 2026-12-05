@@ -109,11 +109,12 @@ Version metadata представлено по-разному: SemVer `10.5.0` �
 - `parse_mode`: docs Type — `String`; grammY/telegraf сужают до трёх значений, Python оставляют открытую строку с sentinel.
 - `chat_id`/`direct_messages_topic_id`: Optional-ячейка с prose-условием остаётся B013 `unsupported`; SDK условие не структурируют.
 - `limit 1..100`, `timeout > 0`, `text 1..4096` остаются комментариями/константами без runtime validation; наличие `PollingLimit`/`MessageLimit` у PTB не означает enforcement.
-- PTB переводит секунды в `timedelta` и обратно на границе запроса; tuple и `Message.TextMessage` — container/return narrowing; transport kwargs PTB (`read_timeout`, `write_timeout`, `connect_timeout`, `pool_timeout`, `api_kwargs`) исключены из wire-сравнения.
-- Комментарий telegraf про empty `allowed_updates` устарел (7.1: только `chat_member` вместо `chat_member`, `message_reaction`, `message_reaction_count`).
+- PTB переводит секунды в `timedelta`, а `RequestParameter.from_input` выдаёт total seconds: 1 для одной секунды и 1.5 для полутора секунд, то есть отправляемое значение может быть дробным, хотя docs называют поле Integer. Это наблюдение о представлении в SDK, не свидетельство того, что Telegram примет дробные значения.
+- Комментарий telegraf про empty `allowed_updates` устарел внутри SDK: Bot API 7.0 (2023-12-29) уже требовал явной подписки для `message_reaction`/`message_reaction_count`. Это не свидетельство иного поведения 7.1; aiogram, PTB и grammY соответствуют текущим docs.
+- tuple у PTB `getUpdates` и `Message.TextMessage` у grammY/telegraf — container/return narrowing; transport kwargs PTB (`read_timeout`, `write_timeout`, `connect_timeout`, `pool_timeout`, `api_kwargs`) исключены из wire-сравнения.
 - Вне 36 полей: docs `BotFullInfo.is_bot` — `True`, aiogram объявляет `bool`, grammY — `true`; aiogram сохраняет deprecated-поля 10.3/10.5, PTB — pre-split поля `User`, grammY — deprecated `reply_to_message_id`. Эти поверхности не аудировались исчерпывающе.
 
-Сравнение — ручное чтение pinned-деклараций, не исполнение SDK. Совпадение SDK не доказывает корректность Telegram; расхождение само по себе не доказывает дефект. Подробности, полная матрица, line anchors и ограничения — в [P0-12 report](../research/reports/P0-12-provisional-sdk-witnesses.md), `research/results/sdk-witness-comparison-2026-12-04.json` и `research/manifests/p0-sdk-witnesses-2026-12-04.toml`.
+Сравнение — ручное чтение pinned-деклараций, не исполнение SDK. Verifier разделяет tracked-matrix слой (сверяет docs-ячейки с P0-11 fixture и пересчитывает агрегаты) и external-byte слой (хеши и line anchors при наличии ignored inputs); requiredness остаётся ручным чтением, а проверка declaration-маркеров — консервативный consistency guard, не парсер Python/TypeScript. Совпадение SDK не доказывает корректность Telegram; расхождение само по себе не доказывает дефект. Подробности, полная матрица, line anchors и ограничения — в [P0-12 report](../research/reports/P0-12-provisional-sdk-witnesses.md), `research/results/sdk-witness-comparison-2026-12-04.json` и `research/manifests/p0-sdk-witnesses-2026-12-04.toml`.
 
 ### C++ и TDLib
 
