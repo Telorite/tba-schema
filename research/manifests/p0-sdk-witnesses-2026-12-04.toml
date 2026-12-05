@@ -1,0 +1,237 @@
+[experiment]
+id = "p0-sdk-witness-comparison"
+date_utc = "2026-12-04"
+status = "executed-research-only; manual-declaration-reading; all-absences-version-explained; no-contract; no-parser-selected; second-person-review-pending"
+accepted_contract = false
+production_parser_selected = false
+p1_started = false
+second_person_review = false
+comparison_scope = "five P0-11 specimens (getUpdates, User, getMe, sendMessage, LivePhoto); 36 selected-facet fields; 3 method returns; four SDKs plus two wire-type packages"
+sdk_execution = "none; declarations were read from pinned archives/extractions; no runtime serialization, validation or network request was exercised"
+fixture_unchanged = true
+teloxide_modified = false
+network_requests = 0
+agreement_is_not_acceptance = true
+
+[input.docs]
+url = "https://core.telegram.org/bots/api"
+captured_at_utc = "2026-12-02T18:18:16Z"
+size_bytes = 912807
+sha256 = "71dc0ac3f493a0b136eea1e836784ed755f73bff7ac2ddee04e5ffffa6c399e1"
+version_claim = "Bot API 10.5; changelog date 2026-11-22"
+retention = "raw bytes ignored under target/research; redistribution rights unresolved"
+
+[input.changelog]
+url = "https://core.telegram.org/bots/api-changelog"
+size_bytes = 227263
+sha256 = "f369a5cb6fcac8f6645cb8e6187f922c0503c0c053b63e9de360e4e709fe9332"
+retention = "raw bytes ignored under target/research"
+used_for = "version-skew anchor sequence 10.0 LivePhoto; 10.2 ephemeral parameters; 10.3 EphemeralMessageParameters; 10.4 optional chat_id/receiver_user_id; 10.5 BotFullInfo split; plus earlier 7.2/7.4/7.11/9.2 additions"
+
+[input.fixture]
+path = "research/p0/semantics/specimens.json"
+sha256 = "07984b1282082556419ecbb07fbf08a5451f898e3e9cd47691ba27b717dffcc2"
+note = "same manually authored five-specimen fixture used by P0-11; no fixture value was changed for P0-12"
+field_count = 36
+return_count = 3
+
+[comparison]
+sdk_witnesses = 4
+wire_type_packages = 2
+field_pairs = 144
+field_pairs_present = 129
+field_pairs_absent = 15
+absences_all_version_explained = true
+requiredness_matches = 127
+requiredness_mismatches = 2
+requiredness_mismatch_paths = "sendMessage.chat_id (PTB, telegraf)"
+return_pairs = 12
+return_target_compatible = 7
+return_container = 1
+return_narrowed = 2
+return_version_skew = 2
+discrepancy_class_count = 14
+adjacent_observation_count = 4
+changelog_anchor_count = 11
+verifier = "research/p0/sdk-witnesses/verify_anchors.py"
+verifier_checks = 700
+replay = "python3 research/p0/sdk-witnesses/verify_anchors.py --strict"
+discrepancy_classes = "absent_due_to_declared_version=version_skew; return_target_due_to_declared_version=version_skew; requiredness_due_to_declared_version=version_skew; literal_true_widened=representation_widened; conditional_requiredness_prose_unsupported=prose_only; open_vs_closed_update_set=unresolved_enum; sdk_enum_narrowing=representation_narrowed; tri_state_sentinel=representation_mechanism; container_mapping=representation_container; return_narrowing=representation_narrowed; unit_representation=representation_unit; constraint_not_enforced=validation_gap; stale_prose_comment=version_skew_prose; transport_only_parameters=out_of_scope_transport"
+
+[[witness]]
+id = "aiogram"
+display_name = "aiogram"
+language = "Python"
+version = "3.34.0"
+pin_type = "git-tag"
+tag = "v3.34.0"
+revision = "ef9db25b27e5ad9512c3dfc8c896301ad863a5ef"
+release_date_utc = "2026-11-22"
+archive = "aiogram-v3.34.0.tar.gz"
+archive_sha256 = "176c13fb2e6e53edb4424d81a5ec71326c347995908601ac7c18eb0c745ed0c3"
+extracted_dir = "aiogram-v3.34.0"
+declared_bot_api = "10.5"
+declared_bot_api_anchor = { "file" = "aiogram/__meta__.py", "line" = "2", "contains" = "__api_version__ = \"10.5\"" }
+license_declared = "MIT"
+license_files = "LICENSE"
+license_note = "pyproject.toml also declares license = \"MIT\""
+files = "aiogram/__meta__.py, aiogram/types/user.py, aiogram/methods/get_updates.py, aiogram/methods/send_message.py, aiogram/methods/get_me.py, aiogram/types/live_photo.py, aiogram/types/bot_full_info.py, aiogram/types/ephemeral_message_parameters.py, aiogram/types/chat_id_union.py, aiogram/types/reply_markup_union.py, aiogram/client/default.py, pyproject.toml, LICENSE"
+file_sha256 = { "LICENSE" = "91312a0d567a7d84ae14a00447d36fc57eb47a969604a23f87ec46b28894e88c", "aiogram/__meta__.py" = "6dfdf7ed3b2ac436ef2e602b5674eee80916156bc0efe00afe193eace03a58be", "aiogram/client/default.py" = "3aa67d57d06d7f558ae7d07776c5ce2848ed09897f158f3edde047bb79639aac", "aiogram/methods/get_me.py" = "f779d309d3fe620404d910dd9f85a4af8986173fac85ac54225179d9779fa741", "aiogram/methods/get_updates.py" = "41b3e41ead63e82e632e78304d48aa6214fc3dd88ee11be4354e5e6e29f298fb", "aiogram/methods/send_message.py" = "9d171552030edd3fa4718ba683085dc9d08920c2c45d250118e26b3ad3fa46d1", "aiogram/types/bot_full_info.py" = "6a8168b148bcdca79b6f0f1969f62b59257a32515395f04e0f4c77e6991e9ad0", "aiogram/types/chat_id_union.py" = "9ff778155f1f7fe43270142fa51547d346c3cff0d4d87a7df7996f07d521ddb2", "aiogram/types/ephemeral_message_parameters.py" = "0d74e2eb857e9e699c8b20738ea29a5e86aae6afe24b790e8526513009246abe", "aiogram/types/live_photo.py" = "75e977fdf7b99a1d7ca35abd3ee249b54d5ada6dae449044bdd4bb6d7a99dcc5", "aiogram/types/reply_markup_union.py" = "d64ea82f839e2c351c7d856faa747089670cb8703716e4419adeb4b5b0e0d714", "aiogram/types/user.py" = "d2152abf761a6e637e914ca06c013b21fa31f8c631b7241cd0c8dd141eae7be9", "pyproject.toml" = "c5f80215c861e03f86854abb4107089858d5f3041a20faac3a990d005ef864bd" }
+
+[[witness]]
+id = "python-telegram-bot"
+display_name = "python-telegram-bot"
+language = "Python"
+version = "22.8"
+pin_type = "git-tag"
+tag = "v22.8"
+revision = "afb9fc4898a4c84d9766a9b5c9b2bf35da81bd1c"
+release_date_utc = "2026-06-12"
+archive = "python-telegram-bot-v22.8.tar.gz"
+archive_sha256 = "dd2dccfc0d5bc30e4f7266406d9c59dd1ab7fc08206a4a6cc0ef706d55df24e2"
+extracted_dir = "python-telegram-bot-v22.8"
+declared_bot_api = "10.0"
+declared_bot_api_anchor = { "file" = "README.rst", "line" = "80", "contains" = "Bot API **10.0**" }
+license_declared = "LGPL-3.0-only (pyproject.toml metadata); LICENSE.dual permits GPLv3 or LGPLv3"
+license_files = "LICENSE, LICENSE.dual, pyproject.toml"
+license_note = "repository LICENSE is GPLv3 text; LICENSE.dual states either GPLv3 or LGPLv3 may be chosen; package metadata says LGPL-3.0-only. Reuse requires separate license review."
+files = "README.rst, pyproject.toml, LICENSE, LICENSE.dual, src/telegram/_bot.py, src/telegram/_user.py, src/telegram/constants.py, src/telegram/_files/livephoto.py, src/telegram/_utils/types.py, src/telegram/request/_requestparameter.py"
+file_sha256 = { "LICENSE" = "ad8f8603e843f8973885313e3da5e63e5d522d50c3a876875d4b96bbfb49e112", "LICENSE.dual" = "79b96c01d2e6a6f4b1361f2578971e1150b053bacd8ad9c880cb3c5ff90811df", "README.rst" = "938bd9f052138a5c432779a747c14ab73ccc14dcf3113921a0b252fa0b478b5e", "pyproject.toml" = "416e5756cca71b88911005861994d4c7f1014334e6a76b486d360914190aeff3", "src/telegram/_bot.py" = "35a29d3356a32908414520585a90c9217055d1326ec4ecd7c723cf61ef62ae41", "src/telegram/_files/livephoto.py" = "1c5ff9a1af1a37e1a1caebf11536de6ef3e2a744378d344513eb13ebe91b5250", "src/telegram/_user.py" = "73fe36115875fe46e58787136f3c64bdfa493566552bf857c48c9609bf08f1d2", "src/telegram/_utils/types.py" = "1cd60edd0c8fd06e2ccd50a997b6182f00f519932aebad97b07613b8cc073378", "src/telegram/constants.py" = "fb9a137ed7942b7ec19ef7ff13ec65654c5b43fd519e69ddce7e1738753d16fb", "src/telegram/request/_requestparameter.py" = "cc17108109ecd531225529100c8bfeda14bcf5427b61e1519f5aebee3e8af87c" }
+
+[[witness]]
+id = "grammy"
+display_name = "grammY"
+language = "TypeScript"
+version = "1.48.0"
+pin_type = "git-tag"
+tag = "v1.48.0"
+revision = "6388c2ad2a8e28b6cec54d586f74301a68ff4782"
+release_date_utc = "2026-11-22"
+archive = "grammY-v1.48.0.tar.gz"
+archive_sha256 = "596f8f4f72ffd4d00629da715f7bb904316a993de5f70433d4d8a9e9873f4e37"
+extracted_dir = "grammY-v1.48.0"
+declared_bot_api = "10.5"
+declared_bot_api_anchor = { "file" = "README.md", "line" = "13", "contains" = "Bot%20API-10.5" }
+license_declared = "MIT"
+license_files = "LICENSE"
+wire_types_witness = "grammyjs-types"
+files = "README.md, package.json, src/core/api.ts, LICENSE"
+file_sha256 = { "LICENSE" = "025bc2c612e74a74c55a4bf24aa22d0c71a5ae93c81d8194aa6f7532985d4880", "README.md" = "c70e34540c5850e0bfc12f928a46d9032447e016d73d69d00ea92b949e8034aa", "package.json" = "a47228e57c061dff0e41387a6e73160a5b8805a493ad0efbea9220bfdb55361b", "src/core/api.ts" = "dfd8f473713f249fe57d92e35d81dcf5b5bdaea93770b38b9e442dfe2a6b9cb8" }
+
+[[witness]]
+id = "grammyjs-types"
+display_name = "@grammyjs/types"
+language = "TypeScript declarations"
+version = "5.2.0"
+pin_type = "git-annotated-tag"
+tag = "v5.2.0"
+tag_object = "6d5b7ebcecc3964cffb867b2d4581e5e357cdba7"
+revision = "e07aa4a99abf41cb24bd7e2cf6b532594bcf12c2"
+release_date_utc = "2026-11-22"
+archive = "grammyjs-types-v5.2.0.tar.gz"
+archive_sha256 = "bbd1251a6ff461c15c061f88a69ab8a824e15a5c2d07adf2eda79e8d9fb991a7"
+extracted_dir = "grammyjs-types-v5.2.0"
+declared_bot_api = "none"
+declared_bot_api_note = "type package has no independent Bot API version claim; grammY 1.48.0 pins it exactly as 5.2.0"
+license_declared = "MIT"
+license_files = "LICENSE"
+files = "package.json, manage.ts, message.ts, methods.ts, LICENSE"
+file_sha256 = { "LICENSE" = "025bc2c612e74a74c55a4bf24aa22d0c71a5ae93c81d8194aa6f7532985d4880", "manage.ts" = "4dce379180ece926b1d622844ea64f03047a03d38c2608537ae7d834db297632", "message.ts" = "63191860d1711134f2a91968168ab889d0ebb55181d945288e2f4520d1067631", "methods.ts" = "47d44b13737f24189a4006211ddc6c4da49adb961165b407caec00ef1d36846b", "package.json" = "d22ea3a9389156ca9cb503bd72a5a830d420077510fadf8a58c90e7e4318f926" }
+
+[[witness]]
+id = "telegraf"
+display_name = "telegraf"
+language = "TypeScript"
+version = "4.16.3"
+pin_type = "git-tag"
+tag = "v4.16.3"
+revision = "c591338a5b7396c57435d4b29383feea9be71dd5"
+release_date_utc = "2024-02-29"
+archive = "telegraf-v4.16.3.tar.gz"
+archive_sha256 = "3fbf720fd5282817af7d210b505a8cd9d825caeb80e29f9b9f92d4fd5fdc2b85"
+extracted_dir = "telegraf-v4.16.3"
+declared_bot_api = "7.1"
+declared_bot_api_anchor = { "file" = "README.md", "line" = "40", "contains" = "Bot API 7.1" }
+license_declared = "MIT"
+license_files = "LICENSE"
+wire_types_witness = "telegraf-types"
+files = "README.md, package.json, package-lock.json, src/core/types/typegram.ts, LICENSE"
+file_sha256 = { "LICENSE" = "cbeabfcb76acda8e61697b9c6869afb7a9e5bd19805a1e78a37b7b5617e906c6", "README.md" = "7aac7a36d8cdb8a5ae6e5011058f0ca2ca6f3f0da896fececf42a376867368f8", "package-lock.json" = "1ce317a0c74f3aef4fa26c6457737a5220e3d4b6d2185413b3de663bae27d244", "package.json" = "677b8cd8a313c905929bd8f550bef18932d95fb2aa843f1109197c183eae2a9e", "src/core/types/typegram.ts" = "d6ed5e743e1ed23380abfcd2cee1d3e8006b85d3fd680e5be6fa8a3ede2d80ea" }
+
+[[witness]]
+id = "telegraf-types"
+display_name = "@telegraf/types"
+language = "TypeScript declarations"
+version = "7.1.0"
+pin_type = "npm-tarball"
+published_at_utc = "2024-02-19"
+registry = "https://registry.npmjs.org/@telegraf/types"
+dependency_range_in_telegraf = "^7.1.0"
+lock_pin = "telegraf-v4.16.3/package-lock.json records 7.1.0"
+archive = "telegraf-types-7.1.0.tgz"
+archive_sha256 = "312cb6e34a8c731e02dd41e5b9e9dc4dec38ee18290a6126336be651e84a2f36"
+extracted_dir = "telegraf-types-7.1.0"
+declared_bot_api = "none"
+declared_bot_api_note = "type package has no independent Bot API version claim; telegraf 4.16.3 package.json allows ^7.1.0 and its lockfile resolves 7.1.0"
+license_declared = "MIT"
+license_files = "LICENSE"
+files = "package.json, manage.d.ts, methods.d.ts, message.d.ts, LICENSE"
+file_sha256 = { "LICENSE" = "47742023ef90ef065ccf5935a576d988c3fcf357a972f0151646346b330d3427", "manage.d.ts" = "8d0a5965bbb2fddeaad8f0a1de3b82e48d8c381bf61600ae44daac6d8bd3735f", "message.d.ts" = "b757b6d3bf8dee0884325365d173c5b15d8281848f7f10748cc18d050740c99e", "methods.d.ts" = "a229fc72539dccac4b85b2bf71989a898e30f2af6ca59a39cdb6d9eb7bf50415", "package.json" = "817812f2a19e017b0819d6ab7a661accb21fa60d15e0f89536f4a37fec3d8303" }
+
+[retention]
+raw_archives = "not tracked; ignored under target/research/sdk-witnesses"
+extracted_trees = "not tracked; ignored under target/research/sdk-witnesses"
+docs_capture = "not tracked; ignored under target/research/docs-capture-2026-12-02"
+tracked_result_content = "pins, archive/file hashes, line anchors, short type tokens, requiredness, absence reasons and aggregate counts; no SDK source, raw descriptions or full schemas"
+documentation_redistribution = "unresolved; availability of a URL is not a redistribution grant"
+sdk_redistribution = "not audited; only package-level license claims are recorded"
+ptb_license = "ambiguous: LGPL-3.0-only metadata, GPLv3 LICENSE text, GPLv3-or-LGPLv3 LICENSE.dual; reuse review required"
+production_choice = "none; P0-07 review pending"
+
+[[artifact]]
+path = "research/reports/P0-12-provisional-sdk-witnesses.md"
+sha256 = "52d3d5ce8876bb2df0e8350ae7e048f7aab55d06ab1d10ec853ee3ae52aa362a"
+content = "P0-12 report: pins, per-specimen summary, every discrepancy class, B012/B013 consequences and limitations"
+retention = "tracked first-party summary; no raw SDK source or documentation prose"
+
+[[artifact]]
+path = "research/results/sdk-witness-comparison-2026-12-04.json"
+sha256 = "59547e3e94d309be34b3cb5c832f1688eaf04128ac1fdeacd4c48c3eb04e82bc"
+content = "canonical comparison result: six pins, 36-field matrix, three returns, absence reasons, discrepancy evidence and adjacent observations"
+retention = "tracked; raw inputs and complete SDK trees remain external"
+
+[[artifact]]
+path = "research/p0/sdk-witnesses/README.md"
+sha256 = "a38a1ec36bd0891973541d59fcc7b359874d0a31b4c53f0f188d89683e50a5d4"
+content = "P0-12 replay and retention boundary; strict/clean-checkout verifier behavior"
+retention = "tracked"
+
+[[artifact]]
+path = "research/p0/sdk-witnesses/verify_anchors.py"
+sha256 = "029648967435b2be78dcd9e6131d969785670431af18f6e512741a5e41364c8b"
+content = "anchor verifier: recomputes input/archive/file hashes, checks matrix and aggregate consistency, and validates all recorded line anchors"
+retention = "tracked first-party research code"
+
+[[artifact]]
+path = "docs/p0.md"
+sha256 = "45ae9015d1aa2850c0a20cc22895dac05a13f7f99e88a01b616f6d0123b6a860"
+content = "P0 entry document with the P0-12 comparison status"
+retention = "tracked"
+
+[[artifact]]
+path = "docs/p0-report.ru.md"
+sha256 = "9f899bde7b8d21aca8505c4cb7c535e1d152e940741c2b89f681b2905c22e0f1"
+content = "P0 report with the P0-12 status row, summary and discrepancy section"
+retention = "tracked"
+
+[[artifact]]
+path = "research/README.md"
+sha256 = "238e8eff0a1406c3b8c3487b20553a279963b51013d82220c37c7fefee80b4b0"
+content = "research index with the P0-12 comparison and replay boundary"
+retention = "tracked"
+
+[[artifact]]
+path = "research/manifests/p0-docs-extraction-2026-12-03.toml"
+sha256 = "92791c9c5565e75d14b4c7f0faade23b8c3faeba8b4da4787ffcd3ebe17a878d"
+content = "P0-11 manifest with refreshed hashes for the two changed P0 documents"
+retention = "tracked"

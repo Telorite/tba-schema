@@ -75,6 +75,26 @@ unrecorded prose/unit/transport facets remain. It is research evidence, not P1
 or a parser selection; the report is
 `reports/P0-11-provisional-evidence-records.md`.
 
+`p0/sdk-witnesses/` records the P0-12 comparison of the same five specimens
+against aiogram 3.34.0, python-telegram-bot 22.8, grammY 1.48.0 with
+`@grammyjs/types` 5.2.0, and telegraf 4.16.3 with `@telegraf/types` 7.1.0. The
+canonical result is `results/sdk-witness-comparison-2026-12-04.json`; the
+report is `reports/P0-12-provisional-sdk-witnesses.md`. Across 144 SDK-field
+pairs, 129 are present and 15 absent, and every absence plus the two
+`sendMessage.chat_id` requiredness differences is explained by the SDK's
+declared Bot API version. The remaining differences are representation,
+prose-only, unit or validation classes; they do not accept a contract or select
+a parser. Verify the tracked pins, hashes, line anchors and aggregates with:
+
+```sh
+python3 research/p0/sdk-witnesses/verify_anchors.py --strict
+```
+
+The strict run needs the ignored SDK archives/extractions and documentation
+capture under `target/research/`; without `--strict`, a clean checkout checks
+only the result's internal consistency. Raw archives and extracted trees are
+not redistributed, and the PTB license ambiguity is recorded for reuse review.
+
 The Python package versions are listed in `differential/requirements.txt`;
 wheel hashes/platform-specific artifacts were not captured. The external test
 suite checkout is not vendored. Full dependency provisioning and an

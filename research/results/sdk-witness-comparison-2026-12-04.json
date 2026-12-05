@@ -1,0 +1,2215 @@
+{
+  "adjacent_observations": [
+    {
+      "anchors": [
+        {
+          "contains": "<td>is_bot</td>",
+          "line": 611,
+          "note": "BotFullInfo row; next line is Type True",
+          "source": "docs"
+        },
+        {
+          "contains": "<td>True</td>",
+          "line": 612,
+          "source": "docs"
+        },
+        {
+          "contains": "is_bot: bool",
+          "file": "aiogram/types/bot_full_info.py",
+          "line": 17,
+          "witness": "aiogram"
+        },
+        {
+          "contains": "is_bot: true;",
+          "file": "manage.ts",
+          "line": 78,
+          "witness": "grammyjs-types"
+        },
+        {
+          "contains": "is_bot: true;",
+          "file": "manage.d.ts",
+          "line": 44,
+          "witness": "telegraf-types"
+        }
+      ],
+      "classification": "representation_widened",
+      "id": "botfullinfo_is_bot_literal",
+      "note": "Docs BotFullInfo.is_bot is True. aiogram declares bool (widened); grammY declares true; telegraf UserFromGetMe declares true but is a local pre-10.5 object; PTB returns User and is version-skewed. This reinforces B012 but is not part of the 36-field count.",
+      "summary": "The getMe return object has its own literal-true field outside the 36-field fixture."
+    },
+    {
+      "anchors": [
+        {
+          "contains": "receiver_user_id: int | None",
+          "file": "aiogram/types/ephemeral_message_parameters.py",
+          "line": 13,
+          "witness": "aiogram"
+        },
+        {
+          "contains": "callback_query_id: str | None",
+          "file": "aiogram/types/ephemeral_message_parameters.py",
+          "line": 15,
+          "witness": "aiogram"
+        },
+        {
+          "contains": "replace_callback_query_message: bool | None",
+          "file": "aiogram/types/ephemeral_message_parameters.py",
+          "line": 17,
+          "witness": "aiogram"
+        },
+        {
+          "contains": "ephemeral_message_parameters",
+          "line": 10022,
+          "source": "docs"
+        }
+      ],
+      "classification": "version_skew",
+      "id": "ephemeral_message_parameters_shape",
+      "note": "Both present models expose the three optional fields. aiogram additionally retains deprecated top-level receiver_user_id and callback_query_id on sendMessage (10.3 deprecation); PTB/telegraf have neither the nested object nor the top-level ephemeral parameters.",
+      "summary": "aiogram and grammY model the 10.3 EphemeralMessageParameters object; PTB and telegraf predate it."
+    },
+    {
+      "anchors": [
+        {
+          "contains": "can_join_groups: bool | None",
+          "file": "aiogram/types/user.py",
+          "line": 38,
+          "witness": "aiogram"
+        },
+        {
+          "contains": "receiver_user_id: int | None",
+          "file": "aiogram/methods/send_message.py",
+          "line": 63,
+          "witness": "aiogram"
+        },
+        {
+          "contains": "callback_query_id: str | None",
+          "file": "aiogram/methods/send_message.py",
+          "line": 68,
+          "witness": "aiogram"
+        },
+        {
+          "contains": "self.can_join_groups",
+          "file": "src/telegram/_user.py",
+          "line": 247,
+          "witness": "python-telegram-bot"
+        },
+        {
+          "contains": "reply_to_message_id?: number;",
+          "file": "methods.ts",
+          "line": 190,
+          "witness": "grammyjs-types"
+        }
+      ],
+      "classification": "deprecated_extra_surface",
+      "id": "deprecated_surface",
+      "note": "aiogram marks User bot-only fields deprecated at 10.5 and keeps the 10.3 ephemeral top-level fields deprecated; PTB 22.8 keeps the pre-split bot fields on User; grammY retains only the deprecated reply_to_message_id in sendMessage. These extras are not part of the 36-field comparison and were not exhaustively audited.",
+      "summary": "Extra deprecated fields are retained outside the 36-field fixture."
+    },
+    {
+      "anchors": [
+        {
+          "contains": "Requires no parameters",
+          "line": 9980,
+          "source": "docs"
+        },
+        {
+          "contains": "__returning__ = BotFullInfo",
+          "file": "aiogram/methods/get_me.py",
+          "line": 14,
+          "witness": "aiogram"
+        },
+        {
+          "contains": "async def get_me(",
+          "file": "src/telegram/_bot.py",
+          "line": 990,
+          "witness": "python-telegram-bot"
+        }
+      ],
+      "classification": "explicit_absence",
+      "id": "getme_parameters",
+      "note": "aiogram, grammY and telegraf expose zero wire parameters; PTB adds only transport controls and api_kwargs. No SDK exposes a Bot API parameter for getMe.",
+      "summary": "The docs explicit \"Requires no parameters\" is about wire parameters."
+    }
+  ],
+  "aggregates": {
+    "absences_all_version_explained": true,
+    "field_pairs_absent": 15,
+    "field_pairs_present": 129,
+    "field_pairs_total": 144,
+    "fields_total": 36,
+    "requiredness_matches": 127,
+    "requiredness_mismatch_paths": [
+      "sendMessage.chat_id"
+    ],
+    "requiredness_mismatches": 2,
+    "return_container": 1,
+    "return_narrowed": 2,
+    "return_pairs_total": 12,
+    "return_target_compatible": 7,
+    "return_version_skew": 2,
+    "structural_conflicts": [],
+    "structurally_compatible_pairs": 129
+  },
+  "changelog_anchors": [
+    {
+      "basis": "Bot API 10.5 split BotFullInfo from User and removed getMe-only fields from User",
+      "contains": "Split out the class",
+      "line": 69
+    },
+    {
+      "basis": "Bot API 10.4 ephemeral reply condition",
+      "contains": "Allowed bots to send ephemeral replies",
+      "line": 100
+    },
+    {
+      "basis": "Bot API 10.4 made receiver_user_id and chat_id optional",
+      "contains": "chat_id of the mentioned methods are optional now",
+      "line": 101
+    },
+    {
+      "basis": "Bot API 10.3 replaced top-level ephemeral parameters with EphemeralMessageParameters",
+      "contains": "Added the class EphemeralMessageParameters",
+      "line": 149
+    },
+    {
+      "basis": "Bot API 10.2 added ephemeral parameters",
+      "contains": "Added the parameters receiver_user_id",
+      "line": 186
+    },
+    {
+      "basis": "Bot API 10.0 added LivePhoto",
+      "contains": "Added the class LivePhoto",
+      "line": 274
+    },
+    {
+      "basis": "Bot API 9.2 added direct_messages_topic_id",
+      "contains": "direct_messages_topic_id",
+      "line": 423
+    },
+    {
+      "basis": "Bot API 9.2 added SuggestedPostParameters",
+      "contains": "suggested_post_parameters",
+      "line": 427
+    },
+    {
+      "basis": "Bot API 7.11 added allow_paid_broadcast",
+      "contains": "allow_paid_broadcast",
+      "line": 637
+    },
+    {
+      "basis": "Bot API 7.4 added message_effect_id to sendMessage",
+      "contains": "message_effect_id",
+      "line": 719
+    },
+    {
+      "basis": "Bot API 7.2 added business_connection_id to sendMessage",
+      "contains": "business_connection_id",
+      "line": 754
+    }
+  ],
+  "date_utc": "2026-12-04",
+  "discrepancies": [
+    {
+      "classification": "version_skew",
+      "code": "absent_due_to_declared_version",
+      "docs_basis": [
+        186,
+        149,
+        274,
+        423,
+        427,
+        637,
+        719,
+        754
+      ],
+      "note": "All 15 field absences are explained by the SDK declared Bot API version. They are not contradictions and must not be read as evidence that the fields do not exist.",
+      "paths": [
+        "sendMessage.ephemeral_message_parameters (PTB)",
+        "sendMessage.business_connection_id (telegraf)",
+        "sendMessage.direct_messages_topic_id (telegraf)",
+        "sendMessage.ephemeral_message_parameters (telegraf)",
+        "sendMessage.allow_paid_broadcast (telegraf)",
+        "sendMessage.message_effect_id (telegraf)",
+        "sendMessage.suggested_post_parameters (telegraf)",
+        "LivePhoto.photo/file_id/file_unique_id/width/height/duration/mime_type/file_size (telegraf)"
+      ],
+      "sides": {
+        "python-telegram-bot": "1 field absent; declares Bot API 10.0",
+        "telegraf": "14 field occurrences absent (6 sendMessage fields plus the whole 8-field LivePhoto object); declares Bot API 7.1"
+      }
+    },
+    {
+      "classification": "version_skew",
+      "code": "return_target_due_to_declared_version",
+      "docs_basis": [
+        69
+      ],
+      "note": "Bot API 10.5 split BotFullInfo out of User. PTB predates the split; telegraf models a pre-split bot-specific User locally. Neither is a 10.5 BotFullInfo witness.",
+      "paths": [
+        "getMe (PTB)",
+        "getMe (telegraf)"
+      ],
+      "sides": {
+        "python-telegram-bot": "getMe -> User; declares Bot API 10.0",
+        "telegraf": "getMe -> UserFromGetMe, a local extension of User; declares Bot API 7.1"
+      }
+    },
+    {
+      "classification": "version_skew",
+      "code": "requiredness_due_to_declared_version",
+      "docs_basis": [
+        101
+      ],
+      "note": "Bot API 10.4 made chat_id optional for ephemeral replies. aiogram and grammY follow the 10.5 optional cell; PTB and telegraf predate 10.4.",
+      "paths": [
+        "sendMessage.chat_id (PTB)",
+        "sendMessage.chat_id (telegraf)"
+      ],
+      "sides": {
+        "python-telegram-bot": "chat_id is a required positional argument",
+        "telegraf": "chat_id is required"
+      }
+    },
+    {
+      "classification": "representation_widened",
+      "code": "literal_true_widened",
+      "docs_basis": [
+        739,
+        744
+      ],
+      "note": "The docs Type cell is literal True. A bool is value-compatible when present but loses the literal role. B012 keeps optional boolean + const true and never a default. The TS pair is not independent confirmation because @telegraf/types shares attribution with @grammyjs/types.",
+      "paths": [
+        "User.is_premium",
+        "User.added_to_attachment_menu"
+      ],
+      "sides": {
+        "aiogram": "bool | None for both fields",
+        "grammy": "true (optional) for both fields; preserved",
+        "python-telegram-bot": "bool | None for both fields",
+        "telegraf": "true (optional) for both fields; preserved"
+      }
+    },
+    {
+      "classification": "prose_only",
+      "code": "conditional_requiredness_prose_unsupported",
+      "docs_basis": [
+        100,
+        101
+      ],
+      "note": "The Required column says optional while the description adds conditions. Under B013 the table cell remains requiredness evidence and the prose condition remains unsupported. Do not flatten either field to unconditional optional or unconditional required.",
+      "paths": [
+        "sendMessage.chat_id",
+        "sendMessage.direct_messages_topic_id"
+      ],
+      "sides": {
+        "aiogram": "chat_id and direct_messages_topic_id optional; conditions unstructured",
+        "grammy": "chat_id and direct_messages_topic_id optional; conditions unstructured",
+        "python-telegram-bot": "chat_id required by signature; direct_messages_topic_id optional; conditions unstructured",
+        "telegraf": "chat_id required by signature; direct_messages_topic_id absent; conditions unstructured"
+      }
+    },
+    {
+      "classification": "unresolved_enum",
+      "code": "open_vs_closed_update_set",
+      "docs_basis": [
+        437
+      ],
+      "note": "The docs Type cell is Array of String; the description points to Update for the complete list and defines empty-list behavior. The 2:2 SDK split plus Teloxide/Go makes 3:3 overall; closedness is not promoted to a contract fact.",
+      "paths": [
+        "getUpdates.allowed_updates"
+      ],
+      "sides": {
+        "aiogram": "list[str] (open)",
+        "grammy": "ReadonlyArray<Exclude<keyof Update, \"update_id\">> (closed)",
+        "python-telegram-bot": "Sequence[str] (open)",
+        "telegraf": "ReadonlyArray<Exclude<UnionKeys<Update>, \"update_id\">> (closed)"
+      }
+    },
+    {
+      "classification": "representation_narrowed",
+      "code": "sdk_enum_narrowing",
+      "docs_basis": [
+        10034
+      ],
+      "note": "The docs Type cell is String; the formatting-options section enumerates the three modes. The TS narrowing is plausible but is not a Type-cell fact; it is not promoted to the contract.",
+      "paths": [
+        "sendMessage.parse_mode"
+      ],
+      "sides": {
+        "aiogram": "str | Default | None (open string plus sentinel)",
+        "grammy": "ParseMode = \"Markdown\" | \"MarkdownV2\" | \"HTML\"",
+        "python-telegram-bot": "ODVInput[str] (open string plus sentinel)",
+        "telegraf": "ParseMode = \"Markdown\" | \"MarkdownV2\" | \"HTML\""
+      }
+    },
+    {
+      "classification": "representation_mechanism",
+      "code": "tri_state_sentinel",
+      "docs_basis": [
+        10034,
+        10046,
+        10052,
+        10058
+      ],
+      "note": "The sentinels distinguish an omitted value from an explicitly supplied value (and can interact with bot-level defaults). They are client representation mechanisms, not Bot API types, and must not be flattened into schema defaults.",
+      "paths": [
+        "sendMessage.parse_mode",
+        "sendMessage.link_preview_options",
+        "sendMessage.protect_content",
+        "sendMessage.disable_notification"
+      ],
+      "sides": {
+        "aiogram": "Default(...) sentinel on parse_mode, link_preview_options and protect_content; plain None on disable_notification",
+        "grammy": "plain optional fields",
+        "python-telegram-bot": "ODVInput[...] sentinel on parse_mode, link_preview_options, disable_notification and protect_content",
+        "telegraf": "plain optional fields"
+      }
+    },
+    {
+      "classification": "representation_container",
+      "code": "container_mapping",
+      "docs_basis": [
+        407
+      ],
+      "note": "A tuple is an immutable sequence; the wire value remains a JSON array. No contract contradiction.",
+      "paths": [
+        "getUpdates return (PTB)"
+      ],
+      "sides": {
+        "python-telegram-bot": "tuple[Update, ...] instead of a list/array"
+      }
+    },
+    {
+      "classification": "representation_narrowed",
+      "code": "return_narrowing",
+      "docs_basis": [
+        9986
+      ],
+      "note": "Both TS SDKs narrow the generic Message return to the text-message subtype. This is a typed convenience, not a wire-level contradiction; a generic consumer must not assume the narrower type is exhaustive for all sendMessage results.",
+      "paths": [
+        "sendMessage return (grammY)",
+        "sendMessage return (telegraf)"
+      ],
+      "sides": {
+        "grammy": "Message.TextMessage instead of Message",
+        "telegraf": "Message.TextMessage instead of Message"
+      }
+    },
+    {
+      "classification": "representation_unit",
+      "code": "unit_representation",
+      "docs_basis": [
+        431,
+        2480
+      ],
+      "note": "The docs Type is Integer seconds. PTB lowers the representation to timedelta and converts back to seconds at the request boundary. This is a unit/representation mapping, not a different wire unit.",
+      "paths": [
+        "getUpdates.timeout (PTB)",
+        "LivePhoto.duration (PTB)"
+      ],
+      "sides": {
+        "aiogram": "int seconds / int seconds",
+        "grammy": "number seconds / number seconds",
+        "python-telegram-bot": "timeout accepts int | timedelta and serializes total seconds; LivePhoto.duration accepts int | timedelta and stores datetime.timedelta",
+        "telegraf": "number seconds / field absent (LivePhoto absent)"
+      }
+    },
+    {
+      "classification": "validation_gap",
+      "code": "constraint_not_enforced",
+      "docs_basis": [
+        425,
+        431,
+        10028
+      ],
+      "note": "Declared constraints are not enforced by these SDKs. A schema must not infer runtime acceptance from the presence of a comment or an IntEnum constant.",
+      "paths": [
+        "getUpdates.limit (1..100, default 100)",
+        "getUpdates.timeout (should be positive)",
+        "sendMessage.text (1..4096 characters)"
+      ],
+      "sides": {
+        "aiogram": "comments only; no runtime range/length validation",
+        "grammy": "comments only; no runtime validation",
+        "python-telegram-bot": "PollingLimit and MessageLimit constants plus docstrings; no runtime validation",
+        "telegraf": "comments only; no runtime validation"
+      }
+    },
+    {
+      "classification": "version_skew_prose",
+      "code": "stale_prose_comment",
+      "docs_basis": [
+        437
+      ],
+      "note": "The telegraf comment is stale relative to the 10.5 documentation. It is version skew in prose, not a type-shape difference.",
+      "paths": [
+        "getUpdates.allowed_updates empty-list exception (telegraf)"
+      ],
+      "sides": {
+        "aiogram": "comment says except chat_member, message_reaction and message_reaction_count",
+        "grammy": "comment says except chat_member, message_reaction and message_reaction_count",
+        "python-telegram-bot": "docstring says except chat_member, message_reaction and message_reaction_count",
+        "telegraf": "comment says all updates except chat_member (the Bot API 7.1 wording)"
+      }
+    },
+    {
+      "classification": "out_of_scope_transport",
+      "code": "transport_only_parameters",
+      "docs_basis": [
+        9980,
+        407,
+        9986
+      ],
+      "note": "Transport parameters are excluded from the 36-field comparison. The docs getMe sentence \"Requires no parameters\" refers to wire parameters; PTB still adds keyword-only transport controls.",
+      "paths": [
+        "getMe (PTB)",
+        "getUpdates (PTB)",
+        "sendMessage (PTB)"
+      ],
+      "sides": {
+        "aiogram": "no additional wire parameters; pydantic kwargs are not wire parameters",
+        "grammy": "no additional parameters",
+        "python-telegram-bot": "read_timeout, write_timeout, connect_timeout, pool_timeout and api_kwargs are client transport parameters, not Bot API parameters",
+        "telegraf": "no additional parameters"
+      }
+    }
+  ],
+  "field_matrix": {
+    "absent": {
+      "aiogram": {},
+      "grammy": {},
+      "python-telegram-bot": {
+        "sendMessage.ephemeral_message_parameters": {
+          "reason": "ephemeral message parameters were added in Bot API 10.2 and wrapped in EphemeralMessageParameters in 10.3; PTB 22.8 declares Bot API 10.0"
+        }
+      },
+      "telegraf": {
+        "LivePhoto.duration": {
+          "reason": "LivePhoto was added in Bot API 10.0; telegraf 4.16.3 declares Bot API 7.1 and has no LivePhoto object"
+        },
+        "LivePhoto.file_id": {
+          "reason": "LivePhoto was added in Bot API 10.0; telegraf 4.16.3 declares Bot API 7.1 and has no LivePhoto object"
+        },
+        "LivePhoto.file_size": {
+          "reason": "LivePhoto was added in Bot API 10.0; telegraf 4.16.3 declares Bot API 7.1 and has no LivePhoto object"
+        },
+        "LivePhoto.file_unique_id": {
+          "reason": "LivePhoto was added in Bot API 10.0; telegraf 4.16.3 declares Bot API 7.1 and has no LivePhoto object"
+        },
+        "LivePhoto.height": {
+          "reason": "LivePhoto was added in Bot API 10.0; telegraf 4.16.3 declares Bot API 7.1 and has no LivePhoto object"
+        },
+        "LivePhoto.mime_type": {
+          "reason": "LivePhoto was added in Bot API 10.0; telegraf 4.16.3 declares Bot API 7.1 and has no LivePhoto object"
+        },
+        "LivePhoto.photo": {
+          "reason": "LivePhoto was added in Bot API 10.0; telegraf 4.16.3 declares Bot API 7.1 and has no LivePhoto object"
+        },
+        "LivePhoto.width": {
+          "reason": "LivePhoto was added in Bot API 10.0; telegraf 4.16.3 declares Bot API 7.1 and has no LivePhoto object"
+        },
+        "sendMessage.allow_paid_broadcast": {
+          "reason": "allow_paid_broadcast was added in Bot API 7.11; telegraf 4.16.3 declares Bot API 7.1"
+        },
+        "sendMessage.business_connection_id": {
+          "reason": "business_connection_id was added to sendMessage in Bot API 7.2; telegraf 4.16.3 declares Bot API 7.1"
+        },
+        "sendMessage.direct_messages_topic_id": {
+          "reason": "direct_messages_topic_id was added in Bot API 9.2; telegraf 4.16.3 declares Bot API 7.1"
+        },
+        "sendMessage.ephemeral_message_parameters": {
+          "reason": "ephemeral message parameters were added in Bot API 10.2/10.3; telegraf 4.16.3 declares Bot API 7.1"
+        },
+        "sendMessage.message_effect_id": {
+          "reason": "message_effect_id was added to sendMessage in Bot API 7.4; telegraf 4.16.3 declares Bot API 7.1"
+        },
+        "sendMessage.suggested_post_parameters": {
+          "reason": "suggested_post_parameters was added in Bot API 9.2; telegraf 4.16.3 declares Bot API 7.1"
+        }
+      }
+    },
+    "absent_counts": {
+      "aiogram": 0,
+      "grammy": 0,
+      "python-telegram-bot": 1,
+      "telegraf": 14
+    },
+    "docs": {
+      "LivePhoto.duration": {
+        "declared_type": "Integer",
+        "line": 2480,
+        "required": true,
+        "specimen": "LivePhoto"
+      },
+      "LivePhoto.file_id": {
+        "declared_type": "String",
+        "line": 2460,
+        "required": true,
+        "specimen": "LivePhoto"
+      },
+      "LivePhoto.file_size": {
+        "declared_type": "Integer",
+        "line": 2490,
+        "required": false,
+        "specimen": "LivePhoto"
+      },
+      "LivePhoto.file_unique_id": {
+        "declared_type": "String",
+        "line": 2465,
+        "required": true,
+        "specimen": "LivePhoto"
+      },
+      "LivePhoto.height": {
+        "declared_type": "Integer",
+        "line": 2475,
+        "required": true,
+        "specimen": "LivePhoto"
+      },
+      "LivePhoto.mime_type": {
+        "declared_type": "String",
+        "line": 2485,
+        "required": false,
+        "specimen": "LivePhoto"
+      },
+      "LivePhoto.photo": {
+        "declared_type": "Array of PhotoSize",
+        "line": 2455,
+        "required": false,
+        "specimen": "LivePhoto"
+      },
+      "LivePhoto.width": {
+        "declared_type": "Integer",
+        "line": 2470,
+        "required": true,
+        "specimen": "LivePhoto"
+      },
+      "User.added_to_attachment_menu": {
+        "declared_type": "True",
+        "line": 744,
+        "required": false,
+        "specimen": "User"
+      },
+      "User.first_name": {
+        "declared_type": "String",
+        "line": 719,
+        "required": true,
+        "specimen": "User"
+      },
+      "User.id": {
+        "declared_type": "Integer",
+        "line": 709,
+        "required": true,
+        "specimen": "User"
+      },
+      "User.is_bot": {
+        "declared_type": "Boolean",
+        "line": 714,
+        "required": true,
+        "specimen": "User"
+      },
+      "User.is_premium": {
+        "declared_type": "True",
+        "line": 739,
+        "required": false,
+        "specimen": "User"
+      },
+      "User.language_code": {
+        "declared_type": "String",
+        "line": 734,
+        "required": false,
+        "specimen": "User"
+      },
+      "User.last_name": {
+        "declared_type": "String",
+        "line": 724,
+        "required": false,
+        "specimen": "User"
+      },
+      "User.username": {
+        "declared_type": "String",
+        "line": 729,
+        "required": false,
+        "specimen": "User"
+      },
+      "getUpdates.allowed_updates": {
+        "declared_type": "Array of String",
+        "line": 437,
+        "required": false,
+        "specimen": "getUpdates"
+      },
+      "getUpdates.limit": {
+        "declared_type": "Integer",
+        "line": 425,
+        "required": false,
+        "specimen": "getUpdates"
+      },
+      "getUpdates.offset": {
+        "declared_type": "Integer",
+        "line": 419,
+        "required": false,
+        "specimen": "getUpdates"
+      },
+      "getUpdates.timeout": {
+        "declared_type": "Integer",
+        "line": 431,
+        "required": false,
+        "specimen": "getUpdates"
+      },
+      "sendMessage.allow_paid_broadcast": {
+        "declared_type": "Boolean",
+        "line": 10064,
+        "required": false,
+        "specimen": "sendMessage"
+      },
+      "sendMessage.business_connection_id": {
+        "declared_type": "String",
+        "line": 9998,
+        "required": false,
+        "specimen": "sendMessage"
+      },
+      "sendMessage.chat_id": {
+        "declared_type": "Integer or String",
+        "line": 10004,
+        "required": false,
+        "specimen": "sendMessage"
+      },
+      "sendMessage.direct_messages_topic_id": {
+        "declared_type": "Integer",
+        "line": 10016,
+        "required": false,
+        "specimen": "sendMessage"
+      },
+      "sendMessage.disable_notification": {
+        "declared_type": "Boolean",
+        "line": 10052,
+        "required": false,
+        "specimen": "sendMessage"
+      },
+      "sendMessage.entities": {
+        "declared_type": "Array of MessageEntity",
+        "line": 10040,
+        "required": false,
+        "specimen": "sendMessage"
+      },
+      "sendMessage.ephemeral_message_parameters": {
+        "declared_type": "EphemeralMessageParameters",
+        "line": 10022,
+        "required": false,
+        "specimen": "sendMessage"
+      },
+      "sendMessage.link_preview_options": {
+        "declared_type": "LinkPreviewOptions",
+        "line": 10046,
+        "required": false,
+        "specimen": "sendMessage"
+      },
+      "sendMessage.message_effect_id": {
+        "declared_type": "String",
+        "line": 10070,
+        "required": false,
+        "specimen": "sendMessage"
+      },
+      "sendMessage.message_thread_id": {
+        "declared_type": "Integer",
+        "line": 10010,
+        "required": false,
+        "specimen": "sendMessage"
+      },
+      "sendMessage.parse_mode": {
+        "declared_type": "String",
+        "line": 10034,
+        "required": false,
+        "specimen": "sendMessage"
+      },
+      "sendMessage.protect_content": {
+        "declared_type": "Boolean",
+        "line": 10058,
+        "required": false,
+        "specimen": "sendMessage"
+      },
+      "sendMessage.reply_markup": {
+        "declared_type": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply",
+        "line": 10088,
+        "required": false,
+        "specimen": "sendMessage"
+      },
+      "sendMessage.reply_parameters": {
+        "declared_type": "ReplyParameters",
+        "line": 10082,
+        "required": false,
+        "specimen": "sendMessage"
+      },
+      "sendMessage.suggested_post_parameters": {
+        "declared_type": "SuggestedPostParameters",
+        "line": 10076,
+        "required": false,
+        "specimen": "sendMessage"
+      },
+      "sendMessage.text": {
+        "declared_type": "String",
+        "line": 10028,
+        "required": true,
+        "specimen": "sendMessage"
+      }
+    },
+    "observed": {
+      "aiogram": {
+        "LivePhoto.duration": {
+          "file": "aiogram/types/live_photo.py",
+          "line": 26,
+          "required": true,
+          "type": "int",
+          "witness": "aiogram"
+        },
+        "LivePhoto.file_id": {
+          "file": "aiogram/types/live_photo.py",
+          "line": 18,
+          "required": true,
+          "type": "str",
+          "witness": "aiogram"
+        },
+        "LivePhoto.file_size": {
+          "file": "aiogram/types/live_photo.py",
+          "line": 32,
+          "required": false,
+          "type": "int | None",
+          "witness": "aiogram"
+        },
+        "LivePhoto.file_unique_id": {
+          "file": "aiogram/types/live_photo.py",
+          "line": 20,
+          "required": true,
+          "type": "str",
+          "witness": "aiogram"
+        },
+        "LivePhoto.height": {
+          "file": "aiogram/types/live_photo.py",
+          "line": 24,
+          "required": true,
+          "type": "int",
+          "witness": "aiogram"
+        },
+        "LivePhoto.mime_type": {
+          "file": "aiogram/types/live_photo.py",
+          "line": 30,
+          "required": false,
+          "type": "str | None",
+          "witness": "aiogram"
+        },
+        "LivePhoto.photo": {
+          "file": "aiogram/types/live_photo.py",
+          "line": 28,
+          "required": false,
+          "type": "list[PhotoSize] | None",
+          "witness": "aiogram"
+        },
+        "LivePhoto.width": {
+          "file": "aiogram/types/live_photo.py",
+          "line": 22,
+          "required": true,
+          "type": "int",
+          "witness": "aiogram"
+        },
+        "User.added_to_attachment_menu": {
+          "file": "aiogram/types/user.py",
+          "line": 36,
+          "required": false,
+          "type": "bool | None",
+          "witness": "aiogram"
+        },
+        "User.first_name": {
+          "file": "aiogram/types/user.py",
+          "line": 26,
+          "required": true,
+          "type": "str",
+          "witness": "aiogram"
+        },
+        "User.id": {
+          "file": "aiogram/types/user.py",
+          "line": 22,
+          "required": true,
+          "type": "int",
+          "witness": "aiogram"
+        },
+        "User.is_bot": {
+          "file": "aiogram/types/user.py",
+          "line": 24,
+          "required": true,
+          "type": "bool",
+          "witness": "aiogram"
+        },
+        "User.is_premium": {
+          "file": "aiogram/types/user.py",
+          "line": 34,
+          "required": false,
+          "type": "bool | None",
+          "witness": "aiogram"
+        },
+        "User.language_code": {
+          "file": "aiogram/types/user.py",
+          "line": 32,
+          "required": false,
+          "type": "str | None",
+          "witness": "aiogram"
+        },
+        "User.last_name": {
+          "file": "aiogram/types/user.py",
+          "line": 28,
+          "required": false,
+          "type": "str | None",
+          "witness": "aiogram"
+        },
+        "User.username": {
+          "file": "aiogram/types/user.py",
+          "line": 30,
+          "required": false,
+          "type": "str | None",
+          "witness": "aiogram"
+        },
+        "getUpdates.allowed_updates": {
+          "file": "aiogram/methods/get_updates.py",
+          "line": 31,
+          "required": false,
+          "type": "list[str] | None",
+          "witness": "aiogram"
+        },
+        "getUpdates.limit": {
+          "file": "aiogram/methods/get_updates.py",
+          "line": 27,
+          "required": false,
+          "type": "int | None",
+          "witness": "aiogram"
+        },
+        "getUpdates.offset": {
+          "file": "aiogram/methods/get_updates.py",
+          "line": 25,
+          "required": false,
+          "type": "int | None",
+          "witness": "aiogram"
+        },
+        "getUpdates.timeout": {
+          "file": "aiogram/methods/get_updates.py",
+          "line": 29,
+          "required": false,
+          "type": "int | None",
+          "witness": "aiogram"
+        },
+        "sendMessage.allow_paid_broadcast": {
+          "file": "aiogram/methods/send_message.py",
+          "line": 51,
+          "required": false,
+          "type": "bool | None",
+          "witness": "aiogram"
+        },
+        "sendMessage.business_connection_id": {
+          "file": "aiogram/methods/send_message.py",
+          "line": 35,
+          "required": false,
+          "type": "str | None",
+          "witness": "aiogram"
+        },
+        "sendMessage.chat_id": {
+          "file": "aiogram/methods/send_message.py",
+          "line": 31,
+          "required": false,
+          "type": "ChatIdUnion | None",
+          "witness": "aiogram"
+        },
+        "sendMessage.direct_messages_topic_id": {
+          "file": "aiogram/methods/send_message.py",
+          "line": 39,
+          "required": false,
+          "type": "int | None",
+          "witness": "aiogram"
+        },
+        "sendMessage.disable_notification": {
+          "file": "aiogram/methods/send_message.py",
+          "line": 47,
+          "required": false,
+          "type": "bool | None",
+          "witness": "aiogram"
+        },
+        "sendMessage.entities": {
+          "file": "aiogram/methods/send_message.py",
+          "line": 43,
+          "required": false,
+          "type": "list[MessageEntity] | None",
+          "witness": "aiogram"
+        },
+        "sendMessage.ephemeral_message_parameters": {
+          "file": "aiogram/methods/send_message.py",
+          "line": 61,
+          "required": false,
+          "type": "EphemeralMessageParameters | None",
+          "witness": "aiogram"
+        },
+        "sendMessage.link_preview_options": {
+          "file": "aiogram/methods/send_message.py",
+          "line": 45,
+          "required": false,
+          "type": "LinkPreviewOptions | Default | None",
+          "witness": "aiogram"
+        },
+        "sendMessage.message_effect_id": {
+          "file": "aiogram/methods/send_message.py",
+          "line": 53,
+          "required": false,
+          "type": "str | None",
+          "witness": "aiogram"
+        },
+        "sendMessage.message_thread_id": {
+          "file": "aiogram/methods/send_message.py",
+          "line": 37,
+          "required": false,
+          "type": "int | None",
+          "witness": "aiogram"
+        },
+        "sendMessage.parse_mode": {
+          "file": "aiogram/methods/send_message.py",
+          "line": 41,
+          "required": false,
+          "type": "str | Default | None",
+          "witness": "aiogram"
+        },
+        "sendMessage.protect_content": {
+          "file": "aiogram/methods/send_message.py",
+          "line": 49,
+          "required": false,
+          "type": "bool | Default | None",
+          "witness": "aiogram"
+        },
+        "sendMessage.reply_markup": {
+          "file": "aiogram/methods/send_message.py",
+          "line": 59,
+          "required": false,
+          "type": "ReplyMarkupUnion | None",
+          "witness": "aiogram"
+        },
+        "sendMessage.reply_parameters": {
+          "file": "aiogram/methods/send_message.py",
+          "line": 57,
+          "required": false,
+          "type": "ReplyParameters | None",
+          "witness": "aiogram"
+        },
+        "sendMessage.suggested_post_parameters": {
+          "file": "aiogram/methods/send_message.py",
+          "line": 55,
+          "required": false,
+          "type": "SuggestedPostParameters | None",
+          "witness": "aiogram"
+        },
+        "sendMessage.text": {
+          "file": "aiogram/methods/send_message.py",
+          "line": 33,
+          "required": true,
+          "type": "str",
+          "witness": "aiogram"
+        }
+      },
+      "grammy": {
+        "LivePhoto.duration": {
+          "file": "message.ts",
+          "line": 924,
+          "required": true,
+          "type": "number",
+          "witness": "grammyjs-types"
+        },
+        "LivePhoto.file_id": {
+          "file": "message.ts",
+          "line": 916,
+          "required": true,
+          "type": "string",
+          "witness": "grammyjs-types"
+        },
+        "LivePhoto.file_size": {
+          "file": "message.ts",
+          "line": 928,
+          "required": false,
+          "type": "number",
+          "witness": "grammyjs-types"
+        },
+        "LivePhoto.file_unique_id": {
+          "file": "message.ts",
+          "line": 918,
+          "required": true,
+          "type": "string",
+          "witness": "grammyjs-types"
+        },
+        "LivePhoto.height": {
+          "file": "message.ts",
+          "line": 922,
+          "required": true,
+          "type": "number",
+          "witness": "grammyjs-types"
+        },
+        "LivePhoto.mime_type": {
+          "file": "message.ts",
+          "line": 926,
+          "required": false,
+          "type": "string",
+          "witness": "grammyjs-types"
+        },
+        "LivePhoto.photo": {
+          "file": "message.ts",
+          "line": 914,
+          "required": false,
+          "type": "PhotoSize[]",
+          "witness": "grammyjs-types"
+        },
+        "LivePhoto.width": {
+          "file": "message.ts",
+          "line": 920,
+          "required": true,
+          "type": "number",
+          "witness": "grammyjs-types"
+        },
+        "User.added_to_attachment_menu": {
+          "file": "manage.ts",
+          "line": 70,
+          "required": false,
+          "type": "true",
+          "witness": "grammyjs-types"
+        },
+        "User.first_name": {
+          "file": "manage.ts",
+          "line": 60,
+          "required": true,
+          "type": "string",
+          "witness": "grammyjs-types"
+        },
+        "User.id": {
+          "file": "manage.ts",
+          "line": 56,
+          "required": true,
+          "type": "number",
+          "witness": "grammyjs-types"
+        },
+        "User.is_bot": {
+          "file": "manage.ts",
+          "line": 58,
+          "required": true,
+          "type": "boolean",
+          "witness": "grammyjs-types"
+        },
+        "User.is_premium": {
+          "file": "manage.ts",
+          "line": 68,
+          "required": false,
+          "type": "true",
+          "witness": "grammyjs-types"
+        },
+        "User.language_code": {
+          "file": "manage.ts",
+          "line": 66,
+          "required": false,
+          "type": "string",
+          "witness": "grammyjs-types"
+        },
+        "User.last_name": {
+          "file": "manage.ts",
+          "line": 62,
+          "required": false,
+          "type": "string",
+          "witness": "grammyjs-types"
+        },
+        "User.username": {
+          "file": "manage.ts",
+          "line": 64,
+          "required": false,
+          "type": "string",
+          "witness": "grammyjs-types"
+        },
+        "getUpdates.allowed_updates": {
+          "file": "methods.ts",
+          "line": 101,
+          "required": false,
+          "type": "ReadonlyArray<Exclude<keyof Update, \"update_id\">>",
+          "witness": "grammyjs-types"
+        },
+        "getUpdates.limit": {
+          "file": "methods.ts",
+          "line": 95,
+          "required": false,
+          "type": "number",
+          "witness": "grammyjs-types"
+        },
+        "getUpdates.offset": {
+          "file": "methods.ts",
+          "line": 93,
+          "required": false,
+          "type": "number",
+          "witness": "grammyjs-types"
+        },
+        "getUpdates.timeout": {
+          "file": "methods.ts",
+          "line": 97,
+          "required": false,
+          "type": "number",
+          "witness": "grammyjs-types"
+        },
+        "sendMessage.allow_paid_broadcast": {
+          "file": "methods.ts",
+          "line": 176,
+          "required": false,
+          "type": "boolean",
+          "witness": "grammyjs-types"
+        },
+        "sendMessage.business_connection_id": {
+          "file": "methods.ts",
+          "line": 154,
+          "required": false,
+          "type": "string",
+          "witness": "grammyjs-types"
+        },
+        "sendMessage.chat_id": {
+          "file": "methods.ts",
+          "line": 156,
+          "required": false,
+          "type": "number | string",
+          "witness": "grammyjs-types"
+        },
+        "sendMessage.direct_messages_topic_id": {
+          "file": "methods.ts",
+          "line": 160,
+          "required": false,
+          "type": "number",
+          "witness": "grammyjs-types"
+        },
+        "sendMessage.disable_notification": {
+          "file": "methods.ts",
+          "line": 172,
+          "required": false,
+          "type": "boolean",
+          "witness": "grammyjs-types"
+        },
+        "sendMessage.entities": {
+          "file": "methods.ts",
+          "line": 168,
+          "required": false,
+          "type": "MessageEntity[]",
+          "witness": "grammyjs-types"
+        },
+        "sendMessage.ephemeral_message_parameters": {
+          "file": "methods.ts",
+          "line": 162,
+          "required": false,
+          "type": "EphemeralMessageParameters",
+          "witness": "grammyjs-types"
+        },
+        "sendMessage.link_preview_options": {
+          "file": "methods.ts",
+          "line": 170,
+          "required": false,
+          "type": "LinkPreviewOptions",
+          "witness": "grammyjs-types"
+        },
+        "sendMessage.message_effect_id": {
+          "file": "methods.ts",
+          "line": 180,
+          "required": false,
+          "type": "string",
+          "witness": "grammyjs-types"
+        },
+        "sendMessage.message_thread_id": {
+          "file": "methods.ts",
+          "line": 158,
+          "required": false,
+          "type": "number",
+          "witness": "grammyjs-types"
+        },
+        "sendMessage.parse_mode": {
+          "file": "methods.ts",
+          "line": 166,
+          "required": false,
+          "type": "ParseMode",
+          "witness": "grammyjs-types"
+        },
+        "sendMessage.protect_content": {
+          "file": "methods.ts",
+          "line": 174,
+          "required": false,
+          "type": "boolean",
+          "witness": "grammyjs-types"
+        },
+        "sendMessage.reply_markup": {
+          "file": "methods.ts",
+          "line": 184,
+          "line_end": 188,
+          "required": false,
+          "type": "InlineKeyboardMarkup | ReplyKeyboardMarkup | ReplyKeyboardRemove | ForceReply",
+          "witness": "grammyjs-types"
+        },
+        "sendMessage.reply_parameters": {
+          "file": "methods.ts",
+          "line": 182,
+          "required": false,
+          "type": "ReplyParameters",
+          "witness": "grammyjs-types"
+        },
+        "sendMessage.suggested_post_parameters": {
+          "file": "methods.ts",
+          "line": 178,
+          "required": false,
+          "type": "SuggestedPostParameters",
+          "witness": "grammyjs-types"
+        },
+        "sendMessage.text": {
+          "file": "methods.ts",
+          "line": 164,
+          "required": true,
+          "type": "string",
+          "witness": "grammyjs-types"
+        }
+      },
+      "python-telegram-bot": {
+        "LivePhoto.duration": {
+          "file": "src/telegram/_files/livephoto.py",
+          "line": 90,
+          "required": true,
+          "type": "TimePeriod",
+          "witness": "python-telegram-bot"
+        },
+        "LivePhoto.file_id": {
+          "file": "src/telegram/_files/livephoto.py",
+          "line": 86,
+          "required": true,
+          "type": "str",
+          "witness": "python-telegram-bot"
+        },
+        "LivePhoto.file_size": {
+          "file": "src/telegram/_files/livephoto.py",
+          "line": 93,
+          "required": false,
+          "type": "int | None",
+          "witness": "python-telegram-bot"
+        },
+        "LivePhoto.file_unique_id": {
+          "file": "src/telegram/_files/livephoto.py",
+          "line": 87,
+          "required": true,
+          "type": "str",
+          "witness": "python-telegram-bot"
+        },
+        "LivePhoto.height": {
+          "file": "src/telegram/_files/livephoto.py",
+          "line": 89,
+          "required": true,
+          "type": "int",
+          "witness": "python-telegram-bot"
+        },
+        "LivePhoto.mime_type": {
+          "file": "src/telegram/_files/livephoto.py",
+          "line": 92,
+          "required": false,
+          "type": "str | None",
+          "witness": "python-telegram-bot"
+        },
+        "LivePhoto.photo": {
+          "file": "src/telegram/_files/livephoto.py",
+          "line": 91,
+          "required": false,
+          "type": "Sequence[PhotoSize] | None",
+          "witness": "python-telegram-bot"
+        },
+        "LivePhoto.width": {
+          "file": "src/telegram/_files/livephoto.py",
+          "line": 88,
+          "required": true,
+          "type": "int",
+          "witness": "python-telegram-bot"
+        },
+        "User.added_to_attachment_menu": {
+          "file": "src/telegram/_user.py",
+          "line": 251,
+          "required": false,
+          "type": "bool | None",
+          "witness": "python-telegram-bot"
+        },
+        "User.first_name": {
+          "file": "src/telegram/_user.py",
+          "line": 241,
+          "required": true,
+          "type": "str",
+          "witness": "python-telegram-bot"
+        },
+        "User.id": {
+          "file": "src/telegram/_user.py",
+          "line": 240,
+          "required": true,
+          "type": "int",
+          "witness": "python-telegram-bot"
+        },
+        "User.is_bot": {
+          "file": "src/telegram/_user.py",
+          "line": 242,
+          "required": true,
+          "type": "bool",
+          "witness": "python-telegram-bot"
+        },
+        "User.is_premium": {
+          "file": "src/telegram/_user.py",
+          "line": 250,
+          "required": false,
+          "type": "bool | None",
+          "witness": "python-telegram-bot"
+        },
+        "User.language_code": {
+          "file": "src/telegram/_user.py",
+          "line": 246,
+          "required": false,
+          "type": "str | None",
+          "witness": "python-telegram-bot"
+        },
+        "User.last_name": {
+          "file": "src/telegram/_user.py",
+          "line": 244,
+          "required": false,
+          "type": "str | None",
+          "witness": "python-telegram-bot"
+        },
+        "User.username": {
+          "file": "src/telegram/_user.py",
+          "line": 245,
+          "required": false,
+          "type": "str | None",
+          "witness": "python-telegram-bot"
+        },
+        "getUpdates.allowed_updates": {
+          "file": "src/telegram/_bot.py",
+          "line": 4684,
+          "required": false,
+          "type": "Sequence[str] | None",
+          "witness": "python-telegram-bot"
+        },
+        "getUpdates.limit": {
+          "file": "src/telegram/_bot.py",
+          "line": 4682,
+          "required": false,
+          "type": "int | None",
+          "witness": "python-telegram-bot"
+        },
+        "getUpdates.offset": {
+          "file": "src/telegram/_bot.py",
+          "line": 4681,
+          "required": false,
+          "type": "int | None",
+          "witness": "python-telegram-bot"
+        },
+        "getUpdates.timeout": {
+          "file": "src/telegram/_bot.py",
+          "line": 4683,
+          "required": false,
+          "type": "TimePeriod | None",
+          "witness": "python-telegram-bot"
+        },
+        "sendMessage.allow_paid_broadcast": {
+          "file": "src/telegram/_bot.py",
+          "line": 1030,
+          "required": false,
+          "type": "bool | None",
+          "witness": "python-telegram-bot"
+        },
+        "sendMessage.business_connection_id": {
+          "file": "src/telegram/_bot.py",
+          "line": 1028,
+          "required": false,
+          "type": "str | None",
+          "witness": "python-telegram-bot"
+        },
+        "sendMessage.chat_id": {
+          "file": "src/telegram/_bot.py",
+          "line": 1018,
+          "required": true,
+          "type": "int | str",
+          "witness": "python-telegram-bot"
+        },
+        "sendMessage.direct_messages_topic_id": {
+          "file": "src/telegram/_bot.py",
+          "line": 1031,
+          "required": false,
+          "type": "int | None",
+          "witness": "python-telegram-bot"
+        },
+        "sendMessage.disable_notification": {
+          "file": "src/telegram/_bot.py",
+          "line": 1022,
+          "required": false,
+          "type": "ODVInput[bool]",
+          "witness": "python-telegram-bot"
+        },
+        "sendMessage.entities": {
+          "file": "src/telegram/_bot.py",
+          "line": 1021,
+          "required": false,
+          "type": "Sequence[\"MessageEntity\"] | None",
+          "witness": "python-telegram-bot"
+        },
+        "sendMessage.link_preview_options": {
+          "file": "src/telegram/_bot.py",
+          "line": 1026,
+          "required": false,
+          "type": "ODVInput[\"LinkPreviewOptions\"]",
+          "witness": "python-telegram-bot"
+        },
+        "sendMessage.message_effect_id": {
+          "file": "src/telegram/_bot.py",
+          "line": 1029,
+          "required": false,
+          "type": "str | None",
+          "witness": "python-telegram-bot"
+        },
+        "sendMessage.message_thread_id": {
+          "file": "src/telegram/_bot.py",
+          "line": 1025,
+          "required": false,
+          "type": "int | None",
+          "witness": "python-telegram-bot"
+        },
+        "sendMessage.parse_mode": {
+          "file": "src/telegram/_bot.py",
+          "line": 1020,
+          "required": false,
+          "type": "ODVInput[str]",
+          "witness": "python-telegram-bot"
+        },
+        "sendMessage.protect_content": {
+          "file": "src/telegram/_bot.py",
+          "line": 1023,
+          "required": false,
+          "type": "ODVInput[bool]",
+          "witness": "python-telegram-bot"
+        },
+        "sendMessage.reply_markup": {
+          "file": "src/telegram/_bot.py",
+          "line": 1024,
+          "required": false,
+          "type": "ReplyMarkup | None",
+          "witness": "python-telegram-bot"
+        },
+        "sendMessage.reply_parameters": {
+          "file": "src/telegram/_bot.py",
+          "line": 1027,
+          "required": false,
+          "type": "ReplyParameters | None",
+          "witness": "python-telegram-bot"
+        },
+        "sendMessage.suggested_post_parameters": {
+          "file": "src/telegram/_bot.py",
+          "line": 1032,
+          "required": false,
+          "type": "SuggestedPostParameters | None",
+          "witness": "python-telegram-bot"
+        },
+        "sendMessage.text": {
+          "file": "src/telegram/_bot.py",
+          "line": 1019,
+          "required": true,
+          "type": "str",
+          "witness": "python-telegram-bot"
+        }
+      },
+      "telegraf": {
+        "User.added_to_attachment_menu": {
+          "file": "manage.d.ts",
+          "line": 40,
+          "required": false,
+          "type": "true",
+          "witness": "telegraf-types"
+        },
+        "User.first_name": {
+          "file": "manage.d.ts",
+          "line": 30,
+          "required": true,
+          "type": "string",
+          "witness": "telegraf-types"
+        },
+        "User.id": {
+          "file": "manage.d.ts",
+          "line": 26,
+          "required": true,
+          "type": "number",
+          "witness": "telegraf-types"
+        },
+        "User.is_bot": {
+          "file": "manage.d.ts",
+          "line": 28,
+          "required": true,
+          "type": "boolean",
+          "witness": "telegraf-types"
+        },
+        "User.is_premium": {
+          "file": "manage.d.ts",
+          "line": 38,
+          "required": false,
+          "type": "true",
+          "witness": "telegraf-types"
+        },
+        "User.language_code": {
+          "file": "manage.d.ts",
+          "line": 36,
+          "required": false,
+          "type": "string",
+          "witness": "telegraf-types"
+        },
+        "User.last_name": {
+          "file": "manage.d.ts",
+          "line": 32,
+          "required": false,
+          "type": "string",
+          "witness": "telegraf-types"
+        },
+        "User.username": {
+          "file": "manage.d.ts",
+          "line": 34,
+          "required": false,
+          "type": "string",
+          "witness": "telegraf-types"
+        },
+        "getUpdates.allowed_updates": {
+          "file": "methods.d.ts",
+          "line": 36,
+          "required": false,
+          "type": "ReadonlyArray<Exclude<UnionKeys<Update>, \"update_id\">>",
+          "witness": "telegraf-types"
+        },
+        "getUpdates.limit": {
+          "file": "methods.d.ts",
+          "line": 30,
+          "required": false,
+          "type": "number",
+          "witness": "telegraf-types"
+        },
+        "getUpdates.offset": {
+          "file": "methods.d.ts",
+          "line": 28,
+          "required": false,
+          "type": "number",
+          "witness": "telegraf-types"
+        },
+        "getUpdates.timeout": {
+          "file": "methods.d.ts",
+          "line": 32,
+          "required": false,
+          "type": "number",
+          "witness": "telegraf-types"
+        },
+        "sendMessage.chat_id": {
+          "file": "methods.d.ts",
+          "line": 82,
+          "required": true,
+          "type": "number | string",
+          "witness": "telegraf-types"
+        },
+        "sendMessage.disable_notification": {
+          "file": "methods.d.ts",
+          "line": 94,
+          "required": false,
+          "type": "boolean",
+          "witness": "telegraf-types"
+        },
+        "sendMessage.entities": {
+          "file": "methods.d.ts",
+          "line": 90,
+          "required": false,
+          "type": "MessageEntity[]",
+          "witness": "telegraf-types"
+        },
+        "sendMessage.link_preview_options": {
+          "file": "methods.d.ts",
+          "line": 92,
+          "required": false,
+          "type": "LinkPreviewOptions",
+          "witness": "telegraf-types"
+        },
+        "sendMessage.message_thread_id": {
+          "file": "methods.d.ts",
+          "line": 84,
+          "required": false,
+          "type": "number",
+          "witness": "telegraf-types"
+        },
+        "sendMessage.parse_mode": {
+          "file": "methods.d.ts",
+          "line": 88,
+          "required": false,
+          "type": "ParseMode",
+          "witness": "telegraf-types"
+        },
+        "sendMessage.protect_content": {
+          "file": "methods.d.ts",
+          "line": 96,
+          "required": false,
+          "type": "boolean",
+          "witness": "telegraf-types"
+        },
+        "sendMessage.reply_markup": {
+          "file": "methods.d.ts",
+          "line": 100,
+          "required": false,
+          "type": "InlineKeyboardMarkup | ReplyKeyboardMarkup | ReplyKeyboardRemove | ForceReply",
+          "witness": "telegraf-types"
+        },
+        "sendMessage.reply_parameters": {
+          "file": "methods.d.ts",
+          "line": 98,
+          "required": false,
+          "type": "ReplyParameters",
+          "witness": "telegraf-types"
+        },
+        "sendMessage.text": {
+          "file": "methods.d.ts",
+          "line": 86,
+          "required": true,
+          "type": "string",
+          "witness": "telegraf-types"
+        }
+      }
+    },
+    "present_counts": {
+      "aiogram": 36,
+      "grammy": 36,
+      "python-telegram-bot": 35,
+      "telegraf": 22
+    }
+  },
+  "format": "tba-sdk-witness-comparison-v0",
+  "inputs": {
+    "changelog": {
+      "retention": "raw bytes ignored under target/research",
+      "sha256": "f369a5cb6fcac8f6645cb8e6187f922c0503c0c053b63e9de360e4e709fe9332",
+      "size_bytes": 227263,
+      "url": "https://core.telegram.org/bots/api-changelog"
+    },
+    "docs": {
+      "captured_at_utc": "2026-12-02T18:18:16Z",
+      "retention": "raw bytes ignored under target/research; redistribution rights unresolved",
+      "sha256": "71dc0ac3f493a0b136eea1e836784ed755f73bff7ac2ddee04e5ffffa6c399e1",
+      "size_bytes": 912807,
+      "url": "https://core.telegram.org/bots/api",
+      "version_claim": "Bot API 10.5; changelog date 2026-11-22"
+    },
+    "fixture": {
+      "note": "same manually authored five-specimen fixture used by P0-11; no fixture value was changed for P0-12",
+      "path": "research/p0/semantics/specimens.json",
+      "sha256": "07984b1282082556419ecbb07fbf08a5451f898e3e9cd47691ba27b717dffcc2"
+    },
+    "witness_root": "target/research/sdk-witnesses"
+  },
+  "limitations": [
+    "the comparison is a manual reading of pinned SDK declarations, not execution of the SDKs; no runtime behavior, serialization or validation was run",
+    "the 36-field fixture is the P0-11 selected-facet fixture; it does not model every prose condition, unit, transport form, alias or deprecated field",
+    "SDK agreement is witness evidence, not Telegram correctness; all four SDKs are downstream of the same documentation and partly share lineage",
+    "grammY and @grammyjs/types are pinned exactly; telegraf declares ^7.1.0 and only its lockfile pins @telegraf/types 7.1.0, so an unlocked install may resolve different 7.x types",
+    "PTB and telegraf predate Bot API 10.4/10.5; their absences and required chat_id are version skew, not negative evidence",
+    "no second-person review of this comparison has been completed",
+    "raw archives, extracted trees and the documentation captures remain ignored under target/research; only pins, hashes, line anchors and short type tokens are tracked",
+    "licenses are recorded from package metadata and license files; this is not a redistribution or transitive-dependency audit",
+    "the docs capture is a mutable-URL snapshot, not an atomic or publisher-signed release"
+  ],
+  "per_sdk": {
+    "aiogram": {
+      "classes": [
+        "literal_true_widened x2",
+        "conditional_requiredness_prose_unsupported x2",
+        "open_vs_closed_update_set (open)",
+        "tri_state_sentinel x3",
+        "constraint_not_enforced x3",
+        "deprecated_extra_surface (examples)"
+      ],
+      "fields_absent": 0,
+      "fields_present": 36,
+      "requiredness_matches": 36,
+      "requiredness_mismatches": [],
+      "returns": {
+        "container": 0,
+        "exact_or_array": 3,
+        "narrowed": 0,
+        "version_skew": 0
+      }
+    },
+    "grammy": {
+      "classes": [
+        "literal_true_preserved x2",
+        "conditional_requiredness_prose_unsupported x2",
+        "open_vs_closed_update_set (closed)",
+        "sdk_enum_narrowing x1",
+        "return_narrowing x1",
+        "constraint_not_enforced x3"
+      ],
+      "fields_absent": 0,
+      "fields_present": 36,
+      "requiredness_matches": 36,
+      "requiredness_mismatches": [],
+      "returns": {
+        "container": 0,
+        "exact_or_array": 2,
+        "narrowed": 1,
+        "version_skew": 0
+      }
+    },
+    "python-telegram-bot": {
+      "classes": [
+        "literal_true_widened x2",
+        "conditional_requiredness_prose_unsupported x2",
+        "open_vs_closed_update_set (open)",
+        "tri_state_sentinel x4",
+        "unit_representation x2",
+        "constraint_not_enforced x3",
+        "return_version_skew x1",
+        "requiredness_version_skew x1",
+        "container_mapping x1",
+        "transport_only_parameters x3"
+      ],
+      "fields_absent": 1,
+      "fields_present": 35,
+      "requiredness_matches": 34,
+      "requiredness_mismatches": [
+        "sendMessage.chat_id"
+      ],
+      "returns": {
+        "container": 1,
+        "exact_or_array": 1,
+        "narrowed": 0,
+        "version_skew": 1
+      }
+    },
+    "telegraf": {
+      "classes": [
+        "literal_true_preserved x2",
+        "conditional_requiredness_prose_unsupported x1",
+        "open_vs_closed_update_set (closed)",
+        "sdk_enum_narrowing x1",
+        "return_narrowing x1",
+        "constraint_not_enforced x3",
+        "stale_prose_comment x1",
+        "absent_due_to_declared_version x14",
+        "return_version_skew x1",
+        "requiredness_version_skew x1"
+      ],
+      "fields_absent": 14,
+      "fields_present": 22,
+      "requiredness_matches": 21,
+      "requiredness_mismatches": [
+        "sendMessage.chat_id"
+      ],
+      "returns": {
+        "container": 0,
+        "exact_or_array": 1,
+        "narrowed": 1,
+        "version_skew": 1
+      }
+    }
+  },
+  "return_matrix": {
+    "class_counts": {
+      "array": 3,
+      "container": 1,
+      "exact": 4,
+      "narrowed": 2,
+      "version_skew": 2
+    },
+    "docs": {
+      "getMe": {
+        "anchor": "BotFullInfo",
+        "line": 9980,
+        "type": "BotFullInfo"
+      },
+      "getUpdates": {
+        "anchor": "Array of Update",
+        "line": 407,
+        "type": "Array<Update>"
+      },
+      "sendMessage": {
+        "anchor": "Message",
+        "line": 9986,
+        "type": "Message"
+      }
+    },
+    "observed": {
+      "aiogram": {
+        "getMe": {
+          "file": "aiogram/methods/get_me.py",
+          "line": 14,
+          "return_class": "exact",
+          "type": "BotFullInfo",
+          "witness": "aiogram"
+        },
+        "getUpdates": {
+          "file": "aiogram/methods/get_updates.py",
+          "line": 22,
+          "return_class": "array",
+          "type": "list[Update]",
+          "witness": "aiogram"
+        },
+        "sendMessage": {
+          "file": "aiogram/methods/send_message.py",
+          "line": 28,
+          "return_class": "exact",
+          "type": "Message",
+          "witness": "aiogram"
+        }
+      },
+      "grammy": {
+        "getMe": {
+          "file": "methods.ts",
+          "line": 143,
+          "return_class": "exact",
+          "type": "BotFullInfo",
+          "witness": "grammyjs-types"
+        },
+        "getUpdates": {
+          "file": "methods.ts",
+          "line": 102,
+          "return_class": "array",
+          "type": "Update[]",
+          "witness": "grammyjs-types"
+        },
+        "sendMessage": {
+          "file": "methods.ts",
+          "line": 191,
+          "return_class": "narrowed",
+          "type": "Message.TextMessage",
+          "witness": "grammyjs-types"
+        }
+      },
+      "python-telegram-bot": {
+        "getMe": {
+          "file": "src/telegram/_bot.py",
+          "line": 998,
+          "return_class": "version_skew",
+          "type": "User",
+          "witness": "python-telegram-bot"
+        },
+        "getUpdates": {
+          "file": "src/telegram/_bot.py",
+          "line": 4691,
+          "return_class": "container",
+          "type": "tuple[Update, ...]",
+          "witness": "python-telegram-bot"
+        },
+        "sendMessage": {
+          "file": "src/telegram/_bot.py",
+          "line": 1042,
+          "return_class": "exact",
+          "type": "Message",
+          "witness": "python-telegram-bot"
+        }
+      },
+      "telegraf": {
+        "getMe": {
+          "file": "methods.d.ts",
+          "line": 74,
+          "return_class": "version_skew",
+          "type": "UserFromGetMe",
+          "witness": "telegraf-types"
+        },
+        "getUpdates": {
+          "file": "methods.d.ts",
+          "line": 37,
+          "return_class": "array",
+          "type": "Update[]",
+          "witness": "telegraf-types"
+        },
+        "sendMessage": {
+          "file": "methods.d.ts",
+          "line": 101,
+          "return_class": "narrowed",
+          "type": "Message.TextMessage",
+          "witness": "telegraf-types"
+        }
+      }
+    }
+  },
+  "scope": {
+    "field_count": 36,
+    "field_pairs": 144,
+    "method_count": 3,
+    "object_count": 2,
+    "return_count": 3,
+    "return_pairs": 12,
+    "sdk_count": 4,
+    "specimens": [
+      "getUpdates",
+      "User",
+      "getMe",
+      "sendMessage",
+      "LivePhoto"
+    ],
+    "wire_type_package_count": 2
+  },
+  "sdk_witnesses": [
+    {
+      "archive_sha256": "176c13fb2e6e53edb4424d81a5ec71326c347995908601ac7c18eb0c745ed0c3",
+      "declared_bot_api": "10.5",
+      "declared_bot_api_anchor": {
+        "contains": "__api_version__ = \"10.5\"",
+        "file": "aiogram/__meta__.py",
+        "line": 2
+      },
+      "display_name": "aiogram",
+      "extracted_dir": "aiogram-v3.34.0",
+      "file_sha256": {
+        "LICENSE": "91312a0d567a7d84ae14a00447d36fc57eb47a969604a23f87ec46b28894e88c",
+        "aiogram/__meta__.py": "6dfdf7ed3b2ac436ef2e602b5674eee80916156bc0efe00afe193eace03a58be",
+        "aiogram/client/default.py": "3aa67d57d06d7f558ae7d07776c5ce2848ed09897f158f3edde047bb79639aac",
+        "aiogram/methods/get_me.py": "f779d309d3fe620404d910dd9f85a4af8986173fac85ac54225179d9779fa741",
+        "aiogram/methods/get_updates.py": "41b3e41ead63e82e632e78304d48aa6214fc3dd88ee11be4354e5e6e29f298fb",
+        "aiogram/methods/send_message.py": "9d171552030edd3fa4718ba683085dc9d08920c2c45d250118e26b3ad3fa46d1",
+        "aiogram/types/bot_full_info.py": "6a8168b148bcdca79b6f0f1969f62b59257a32515395f04e0f4c77e6991e9ad0",
+        "aiogram/types/chat_id_union.py": "9ff778155f1f7fe43270142fa51547d346c3cff0d4d87a7df7996f07d521ddb2",
+        "aiogram/types/ephemeral_message_parameters.py": "0d74e2eb857e9e699c8b20738ea29a5e86aae6afe24b790e8526513009246abe",
+        "aiogram/types/live_photo.py": "75e977fdf7b99a1d7ca35abd3ee249b54d5ada6dae449044bdd4bb6d7a99dcc5",
+        "aiogram/types/reply_markup_union.py": "d64ea82f839e2c351c7d856faa747089670cb8703716e4419adeb4b5b0e0d714",
+        "aiogram/types/user.py": "d2152abf761a6e637e914ca06c013b21fa31f8c631b7241cd0c8dd141eae7be9",
+        "pyproject.toml": "c5f80215c861e03f86854abb4107089858d5f3041a20faac3a990d005ef864bd"
+      },
+      "files": [
+        "aiogram/__meta__.py",
+        "aiogram/types/user.py",
+        "aiogram/methods/get_updates.py",
+        "aiogram/methods/send_message.py",
+        "aiogram/methods/get_me.py",
+        "aiogram/types/live_photo.py",
+        "aiogram/types/bot_full_info.py",
+        "aiogram/types/ephemeral_message_parameters.py",
+        "aiogram/types/chat_id_union.py",
+        "aiogram/types/reply_markup_union.py",
+        "aiogram/client/default.py",
+        "pyproject.toml",
+        "LICENSE"
+      ],
+      "id": "aiogram",
+      "language": "Python",
+      "license": {
+        "declared": "MIT",
+        "files": [
+          "LICENSE"
+        ],
+        "note": "pyproject.toml also declares license = \"MIT\""
+      },
+      "pin": {
+        "archive": "aiogram-v3.34.0.tar.gz",
+        "release_date_utc": "2026-11-22",
+        "revision": "ef9db25b27e5ad9512c3dfc8c896301ad863a5ef",
+        "tag": "v3.34.0",
+        "type": "git-tag"
+      },
+      "version": "3.34.0"
+    },
+    {
+      "archive_sha256": "dd2dccfc0d5bc30e4f7266406d9c59dd1ab7fc08206a4a6cc0ef706d55df24e2",
+      "declared_bot_api": "10.0",
+      "declared_bot_api_anchor": {
+        "contains": "Bot API **10.0**",
+        "file": "README.rst",
+        "line": 80
+      },
+      "display_name": "python-telegram-bot",
+      "extracted_dir": "python-telegram-bot-v22.8",
+      "file_sha256": {
+        "LICENSE": "ad8f8603e843f8973885313e3da5e63e5d522d50c3a876875d4b96bbfb49e112",
+        "LICENSE.dual": "79b96c01d2e6a6f4b1361f2578971e1150b053bacd8ad9c880cb3c5ff90811df",
+        "README.rst": "938bd9f052138a5c432779a747c14ab73ccc14dcf3113921a0b252fa0b478b5e",
+        "pyproject.toml": "416e5756cca71b88911005861994d4c7f1014334e6a76b486d360914190aeff3",
+        "src/telegram/_bot.py": "35a29d3356a32908414520585a90c9217055d1326ec4ecd7c723cf61ef62ae41",
+        "src/telegram/_files/livephoto.py": "1c5ff9a1af1a37e1a1caebf11536de6ef3e2a744378d344513eb13ebe91b5250",
+        "src/telegram/_user.py": "73fe36115875fe46e58787136f3c64bdfa493566552bf857c48c9609bf08f1d2",
+        "src/telegram/_utils/types.py": "1cd60edd0c8fd06e2ccd50a997b6182f00f519932aebad97b07613b8cc073378",
+        "src/telegram/constants.py": "fb9a137ed7942b7ec19ef7ff13ec65654c5b43fd519e69ddce7e1738753d16fb",
+        "src/telegram/request/_requestparameter.py": "cc17108109ecd531225529100c8bfeda14bcf5427b61e1519f5aebee3e8af87c"
+      },
+      "files": [
+        "README.rst",
+        "pyproject.toml",
+        "LICENSE",
+        "LICENSE.dual",
+        "src/telegram/_bot.py",
+        "src/telegram/_user.py",
+        "src/telegram/constants.py",
+        "src/telegram/_files/livephoto.py",
+        "src/telegram/_utils/types.py",
+        "src/telegram/request/_requestparameter.py"
+      ],
+      "id": "python-telegram-bot",
+      "language": "Python",
+      "license": {
+        "declared": "LGPL-3.0-only (pyproject.toml metadata); LICENSE.dual permits GPLv3 or LGPLv3",
+        "files": [
+          "LICENSE",
+          "LICENSE.dual",
+          "pyproject.toml"
+        ],
+        "note": "repository LICENSE is GPLv3 text; LICENSE.dual states either GPLv3 or LGPLv3 may be chosen; package metadata says LGPL-3.0-only. Reuse requires separate license review."
+      },
+      "pin": {
+        "archive": "python-telegram-bot-v22.8.tar.gz",
+        "release_date_utc": "2026-06-12",
+        "revision": "afb9fc4898a4c84d9766a9b5c9b2bf35da81bd1c",
+        "tag": "v22.8",
+        "type": "git-tag"
+      },
+      "version": "22.8"
+    },
+    {
+      "archive_sha256": "596f8f4f72ffd4d00629da715f7bb904316a993de5f70433d4d8a9e9873f4e37",
+      "declared_bot_api": "10.5",
+      "declared_bot_api_anchor": {
+        "contains": "Bot%20API-10.5",
+        "file": "README.md",
+        "line": 13
+      },
+      "display_name": "grammY",
+      "extracted_dir": "grammY-v1.48.0",
+      "file_sha256": {
+        "LICENSE": "025bc2c612e74a74c55a4bf24aa22d0c71a5ae93c81d8194aa6f7532985d4880",
+        "README.md": "c70e34540c5850e0bfc12f928a46d9032447e016d73d69d00ea92b949e8034aa",
+        "package.json": "a47228e57c061dff0e41387a6e73160a5b8805a493ad0efbea9220bfdb55361b",
+        "src/core/api.ts": "dfd8f473713f249fe57d92e35d81dcf5b5bdaea93770b38b9e442dfe2a6b9cb8"
+      },
+      "files": [
+        "README.md",
+        "package.json",
+        "src/core/api.ts",
+        "LICENSE"
+      ],
+      "id": "grammy",
+      "language": "TypeScript",
+      "license": {
+        "declared": "MIT",
+        "files": [
+          "LICENSE"
+        ]
+      },
+      "pin": {
+        "archive": "grammY-v1.48.0.tar.gz",
+        "release_date_utc": "2026-11-22",
+        "revision": "6388c2ad2a8e28b6cec54d586f74301a68ff4782",
+        "tag": "v1.48.0",
+        "type": "git-tag"
+      },
+      "version": "1.48.0",
+      "wire_types_witness": "grammyjs-types"
+    },
+    {
+      "archive_sha256": "bbd1251a6ff461c15c061f88a69ab8a824e15a5c2d07adf2eda79e8d9fb991a7",
+      "declared_bot_api": null,
+      "declared_bot_api_note": "type package has no independent Bot API version claim; grammY 1.48.0 pins it exactly as 5.2.0",
+      "display_name": "@grammyjs/types",
+      "extracted_dir": "grammyjs-types-v5.2.0",
+      "file_sha256": {
+        "LICENSE": "025bc2c612e74a74c55a4bf24aa22d0c71a5ae93c81d8194aa6f7532985d4880",
+        "manage.ts": "4dce379180ece926b1d622844ea64f03047a03d38c2608537ae7d834db297632",
+        "message.ts": "63191860d1711134f2a91968168ab889d0ebb55181d945288e2f4520d1067631",
+        "methods.ts": "47d44b13737f24189a4006211ddc6c4da49adb961165b407caec00ef1d36846b",
+        "package.json": "d22ea3a9389156ca9cb503bd72a5a830d420077510fadf8a58c90e7e4318f926"
+      },
+      "files": [
+        "package.json",
+        "manage.ts",
+        "message.ts",
+        "methods.ts",
+        "LICENSE"
+      ],
+      "id": "grammyjs-types",
+      "language": "TypeScript declarations",
+      "license": {
+        "declared": "MIT",
+        "files": [
+          "LICENSE"
+        ]
+      },
+      "pin": {
+        "archive": "grammyjs-types-v5.2.0.tar.gz",
+        "release_date_utc": "2026-11-22",
+        "revision": "e07aa4a99abf41cb24bd7e2cf6b532594bcf12c2",
+        "tag": "v5.2.0",
+        "tag_object": "6d5b7ebcecc3964cffb867b2d4581e5e357cdba7",
+        "type": "git-annotated-tag"
+      },
+      "version": "5.2.0"
+    },
+    {
+      "archive_sha256": "3fbf720fd5282817af7d210b505a8cd9d825caeb80e29f9b9f92d4fd5fdc2b85",
+      "declared_bot_api": "7.1",
+      "declared_bot_api_anchor": {
+        "contains": "Bot API 7.1",
+        "file": "README.md",
+        "line": 40
+      },
+      "display_name": "telegraf",
+      "extracted_dir": "telegraf-v4.16.3",
+      "file_sha256": {
+        "LICENSE": "cbeabfcb76acda8e61697b9c6869afb7a9e5bd19805a1e78a37b7b5617e906c6",
+        "README.md": "7aac7a36d8cdb8a5ae6e5011058f0ca2ca6f3f0da896fececf42a376867368f8",
+        "package-lock.json": "1ce317a0c74f3aef4fa26c6457737a5220e3d4b6d2185413b3de663bae27d244",
+        "package.json": "677b8cd8a313c905929bd8f550bef18932d95fb2aa843f1109197c183eae2a9e",
+        "src/core/types/typegram.ts": "d6ed5e743e1ed23380abfcd2cee1d3e8006b85d3fd680e5be6fa8a3ede2d80ea"
+      },
+      "files": [
+        "README.md",
+        "package.json",
+        "package-lock.json",
+        "src/core/types/typegram.ts",
+        "LICENSE"
+      ],
+      "id": "telegraf",
+      "language": "TypeScript",
+      "license": {
+        "declared": "MIT",
+        "files": [
+          "LICENSE"
+        ]
+      },
+      "pin": {
+        "archive": "telegraf-v4.16.3.tar.gz",
+        "release_date_utc": "2024-02-29",
+        "revision": "c591338a5b7396c57435d4b29383feea9be71dd5",
+        "tag": "v4.16.3",
+        "type": "git-tag"
+      },
+      "version": "4.16.3",
+      "wire_types_witness": "telegraf-types"
+    },
+    {
+      "archive_sha256": "312cb6e34a8c731e02dd41e5b9e9dc4dec38ee18290a6126336be651e84a2f36",
+      "declared_bot_api": null,
+      "declared_bot_api_note": "type package has no independent Bot API version claim; telegraf 4.16.3 package.json allows ^7.1.0 and its lockfile resolves 7.1.0",
+      "display_name": "@telegraf/types",
+      "extracted_dir": "telegraf-types-7.1.0",
+      "file_sha256": {
+        "LICENSE": "47742023ef90ef065ccf5935a576d988c3fcf357a972f0151646346b330d3427",
+        "manage.d.ts": "8d0a5965bbb2fddeaad8f0a1de3b82e48d8c381bf61600ae44daac6d8bd3735f",
+        "message.d.ts": "b757b6d3bf8dee0884325365d173c5b15d8281848f7f10748cc18d050740c99e",
+        "methods.d.ts": "a229fc72539dccac4b85b2bf71989a898e30f2af6ca59a39cdb6d9eb7bf50415",
+        "package.json": "817812f2a19e017b0819d6ab7a661accb21fa60d15e0f89536f4a37fec3d8303"
+      },
+      "files": [
+        "package.json",
+        "manage.d.ts",
+        "methods.d.ts",
+        "message.d.ts",
+        "LICENSE"
+      ],
+      "id": "telegraf-types",
+      "language": "TypeScript declarations",
+      "license": {
+        "declared": "MIT",
+        "files": [
+          "LICENSE"
+        ]
+      },
+      "pin": {
+        "archive": "telegraf-types-7.1.0.tgz",
+        "dependency_range_in_telegraf": "^7.1.0",
+        "lock_pin": "telegraf-v4.16.3/package-lock.json records 7.1.0",
+        "published_at_utc": "2024-02-19",
+        "registry": "https://registry.npmjs.org/@telegraf/types",
+        "type": "npm-tarball"
+      },
+      "version": "7.1.0"
+    }
+  ],
+  "status": "research-only; provisional; four external SDK witnesses; all field absences explained by declared Bot API version; no Telegram contract; no production parser selected; second-person review pending"
+}
