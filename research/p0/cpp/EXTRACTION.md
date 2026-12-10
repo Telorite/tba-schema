@@ -142,25 +142,24 @@ target/debug/compare \
   field lists. Residual no-serializer: 0. Serializer coverage
   includes zero-field classes, WebhookActor JsonUpdate, and
   json_store_* delegate expansion (1338 fields over 220 classes).
-- All 1,177 non-agree entries carry a manual classification with
+- All 1,958 non-agree entries carry a manual classification with
   source evidence; comparator reproducibility and manual samples
   were re-verified by independent subagent review (6/6 PASS).
 - Stage-2 fact coverage (extractor v3): td_api request types for
   191 methods, response Json* serializers for 5 methods directly
-  (rest serialize td_api objects downstream), 30 inter-field
-  has_arg/empty-check dependencies over 9 methods, 184 serializer
-  discriminator/constant fields (215 measured, e.g.
-  JsonBackgroundFill.type in {solid, gradient, freeform_gradient};
-  root-literal only - nested literals are not constants), and
+  (rest serialize td_api objects downstream), 31 inter-field
+  has_arg/empty-check dependencies over 9 methods, 263 serializer
+  discriminator/constant fields (root-literal only - nested
+  literals are not constants; ternary joins with `|`), and
   delegate-parser classification for JSON-parsing get_input_*
-  helpers. Request types are extracted from make_object call
-  return types (`object_ptr<td::td_api::X>`) including downstream
-  constructions; junk type names (Function/Object/object_ptr)
-  are filtered. The list is a downstream construction closure
-  (all td_api objects constructed by the handler and its
-  delegates), not a single primary request type. Ternary
-  discriminator writes record both literal branches joined
-  with `|` (e.g. JsonBotMenuButton.type = "commands|default").
+  helpers (167 helpers classified, 62 delegate-or-unknown with
+  diagnostics). Request types are extracted from make_object
+  call return types (`object_ptr<td::td_api::X>`) including
+  downstream constructions; junk type names
+  (Function/Object/object_ptr) are filtered. The list is a
+  downstream construction closure (all td_api objects
+  constructed by the handler and its delegates), not a single
+  primary request type.
 - Specimen tests: synthetic Clang-JSON fixtures exercise the
   inventory/handler/classifier/serializer walkers directly
   (4 unit tests incl. mutation controls: removing the clamp call
@@ -176,12 +175,15 @@ target/debug/compare \
 ## Deepening cycle results (comparator v2 + extractor fixpoint + objects)
 
 - Comparator v2: per-property Equal/Different/Unknown/NotApplicable
-  over ALL reads (no list[0]); overall Equal 117 / Different 278 /
-  Unknown 792 arg entries. No Equal without evidence: downstream-only
-  presence, weak-reject required, doc-null bounds and string/bool
-  defaults are Unknown by construction. Method assessments:
-  multipart, return_type (190 Unknown - serializer coverage direct
-  for only 5 methods).
+  over ALL reads (no list[0]); overall Equal 117 / Different 1144 /
+  Unknown 778 arg entries (Different is dominated by
+  shared-delegate downstream attribution, classified
+  cpp-extractor-error in the manual layer). No Equal without
+  evidence: downstream-only presence, weak-reject required,
+  doc-null bounds and string/bool defaults are Unknown by
+  construction. Method assessments: multipart, return_type
+  (190 Unknown - direct serializer constructions found for only
+  5 methods; the rest serialize td_api objects downstream).
 - Extractor: call-graph fixpoint downstream expansion (45 delegate
   functions, closure reached, budget not exhausted); td_api request
   types from make_object return types (191 methods, junk-free);

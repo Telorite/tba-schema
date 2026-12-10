@@ -604,17 +604,12 @@ fn classify_helper(ctx: &Ctx, name: &str, diagnostics: &mut Vec<String>) -> Help
 fn discover_helpers(client_h: &Path) -> Vec<String> {
     let Ok(text) = std::fs::read_to_string(client_h) else { return vec![] };
     let mut out = BTreeSet::new();
-    for line in text.lines() {
-        let line = line.trim();
-        if !line.starts_with("static") {
-            continue;
-        }
-        let Some(paren) = line.find('(') else { continue };
-        let before = &line[..paren];
-        let Some(name) = before.split_whitespace().last() else { continue };
-        let name = name.trim_end_matches('*').trim_start_matches('*').trim();
-        if name.starts_with("get_") || name.starts_with("check_") || name == "to_bool" {
-            out.insert(name.to_string());
+    for tok in text.split(|c: char| !c.is_ascii_alphanumeric() && c != '_') {
+        if (tok.starts_with("get_") || tok.starts_with("check_") || tok.starts_with("do_") || tok == "to_bool")
+            && tok.len() > 3
+            && text.contains(&format!("{tok}("))
+        {
+            out.insert(tok.to_string());
         }
     }
     out.into_iter().collect()
@@ -1160,7 +1155,15 @@ fn serializer_fields_from_objs(
         .map(|n| (*n).clone());
     let store_kind = {
         let mut knd = "other";
-        for n in &all_nodes {
+        let scoped: Vec<&Value> = match &target {
+            Some(record) => {
+                let mut v = Vec::new();
+                walk(record, &mut v);
+                v
+            }
+            None => Vec::new(),
+        };
+        for n in &scoped {
             if matches!(kind(n), "CallExpr" | "CXXMemberCallExpr" | "CXXOperatorCallExpr") {
                 if let Some(c) = callee_name(n) {
                     if c == "enter_object" {
@@ -1388,6 +1391,9 @@ fn main() {
     let mut helper_kind: HashMap<String, String> = HashMap::new();
     for h in &helper_names {
         let f = classify_helper(&ctx, h, &mut diagnostics);
+        if f.kind == "dump-failed" || f.kind == "no-definition" {
+            continue;
+        }
         helper_kind.insert(f.name.clone(), f.kind.clone());
         helpers_list.push(f);
     }

@@ -388,6 +388,27 @@ fn main() {
         }
     }
     let find_decoder = |oname: &str| -> Option<String> {
+        // Family rules verified in pinned source: BotCommandScope*
+        // subtypes decode via get_bot_command_scope; InputMedia*
+        // via get_input_media overloads.
+        let family_helper = if oname.starts_with("BotCommandScope") {
+            Some("get_bot_command_scope")
+        } else if oname.starts_with("InputMedia") {
+            Some("get_input_media")
+        } else if oname.starts_with("InputRichBlock") {
+            Some("get_input_page_block")
+        } else if oname.starts_with("InputProfilePhoto") {
+            Some("get_input_file")
+        } else if oname.ends_with("MessageContent") {
+            Some("get_input_message_content")
+        } else {
+            None
+        };
+        if let Some(helper) = family_helper {
+            if arr(&observed, "helpers").iter().any(|h| s(h, "name") == helper) {
+                return Some(helper.to_string());
+            }
+        }
         if let Some((_, helper)) = DECODER_MAP.iter().find(|(n, _)| *n == oname) {
             // Exact named decoder from pinned-source investigation.
             let exact = arr(&observed, "helpers").iter().any(|h| s(h, "name") == *helper);
@@ -403,7 +424,25 @@ fn main() {
                 return Some(hn);
             }
         }
-        None
+        // Reverse containment: documented subtype names extend the
+        // decoder family core (InputPaidMediaPhoto -> paid media).
+        let mut best: Option<(usize, String)> = None;
+        for h in arr(&observed, "helpers") {
+            let hn = s(h, "name");
+            let hn_norm = norm_name(&hn);
+            let helper_core = hn_norm
+                .strip_prefix("getinput")
+                .or_else(|| hn_norm.strip_prefix("get"))
+                .or_else(|| hn_norm.strip_prefix("check"))
+                .unwrap_or(&hn_norm);
+            if helper_core.len() >= 5 && core_norm.starts_with(helper_core) {
+                let cand = (helper_core.len(), hn.clone());
+                if best.as_ref().is_none_or(|(l, _)| cand.0 > *l) {
+                    best = Some(cand);
+                }
+            }
+        }
+        best.map(|(_, n)| n)
     };
     let mut object_diffs: Vec<Value> = Vec::new();
     for o in arr(&documented, "objects") {
