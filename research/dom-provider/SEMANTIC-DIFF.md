@@ -1,6 +1,6 @@
 # Semantic diff vs predecessor provider (snapshot 2d8be93c…)
 
-Predecessor summary cee05859… (09f643c base + links/md), successor provider-final. Every changed fact below is classified; unexplained changes: none.
+Predecessor summary cee05859… (09f643c base + links/md), successor provider-final2 (stabilization head). Every changed fact below is classified; unexplained changes: none.
 
 | Category | Count | Meaning |
 |---|---|---|
@@ -8,7 +8,7 @@ Predecessor summary cee05859… (09f643c base + links/md), successor provider-fi
 | enum+default-captured | 1 | missing enum value regular + By-default captured |
 | false-enum-removed | 2 | examples/suffixes no longer harvested as closed enum |
 | numeric-enum-arithmetic | 2 | `6 * 3600` style items evaluated with checked multiplication |
-| sentinel-zero | 1 | Pass 0 sentinel joins one_of, never becomes default |
+| sentinel-zero | 1 | Pass sentinel joins one_of, never becomes default |
 | union-form-preserved | 1 | RichText gains String + Array-of-RichText alternatives before object branches |
 
 ## Non-discriminator changes (detail)
@@ -16,7 +16,7 @@ Predecessor summary cee05859… (09f643c base + links/md), successor provider-fi
 | Field | Before | After | Justification (HTML text) |
 |---|---|---|---|
 | KeyboardButtonRequestManagedBot.suggested_username | `{"default": null, "kind": "string", "max_len": null, "min_len": null, "one_of": ["game", "gay", "bot"]}` | `{"default": null, "kind": "string", "max_len": null, "min_len": null, "one_of": []}` | Optional. Suggested username for the bot. The username must end with “bot”. If the user creating the bot has a Telegram  |
-| RichText | `{"elements": ["RichTextBold", "RichTextItalic", "RichTextUnderline", "RichTextStrikethrough", "RichTextSpoiler` | `{"elements": ["string", "array", "RichTextBold", "RichTextItalic", "RichTextUnderline", "RichTextStrikethrough` | This object represents a rich formatted text. Currently, it can be either a String for plain text, an Array of RichText, |
+| RichText | `["RichTextBold", "RichTextItalic", "RichTextUnderline", "RichTextStrikethrough", "RichTextSpoiler", "RichTextD` | `["string", "array", "RichTextBold", "RichTextItalic", "RichTextUnderline", "RichTextStrikethrough", "RichTextS` | This object represents a rich formatted text. Currently, it can be either a String for plain text, an Array of RichText, |
 | VideoQuality.codec | `{"default": null, "kind": "string", "max_len": null, "min_len": null, "one_of": ["h265", "av01"]}` | `{"default": null, "kind": "string", "max_len": null, "min_len": null, "one_of": []}` | Codec that was used to encode the video, for example, “h264”, “h265”, or “av01” |
 | createNewStickerSet.sticker_type | `{"default": null, "kind": "string", "max_len": null, "min_len": null, "one_of": ["mask", "custom_emoji"]}` | `{"default": "regular", "kind": "string", "max_len": null, "min_len": null, "one_of": ["regular", "mask", "cust` | Type of stickers in the set, pass “regular”, “mask”, or “custom_emoji”. By default, a regular sticker set is created. |
 | postStory.active_period | `{"default": null, "kind": "integer", "max": null, "min": null, "one_of": [86400]}` | `{"default": null, "kind": "integer", "max": null, "min": null, "one_of": [21600, 43200, 86400, 172800]}` | Period after which the story is moved to the archive, in seconds; must be one of 6 * 3600, 12 * 3600, 86400, or 2 * 8640 |

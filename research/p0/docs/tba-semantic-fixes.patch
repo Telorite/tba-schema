@@ -157,7 +157,7 @@ index 1c52d81..99e9aa8 100644
  
  fn main() -> anyhow::Result<()> {
 diff --git a/src/parser.rs b/src/parser.rs
-index 216d255..1ec0ebd 100644
+index 216d255..ba6d5ad 100644
 --- a/src/parser.rs
 +++ b/src/parser.rs
 @@ -64,22 +64,26 @@ pub enum ParseError {
@@ -368,7 +368,7 @@ index 216d255..1ec0ebd 100644
      },
      Bool {
          default: Option<bool>,
-@@ -216,8 +263,308 @@ pub enum Type {
+@@ -216,8 +263,314 @@ pub enum Type {
      Object(String),
  }
  
@@ -396,7 +396,7 @@ index 216d255..1ec0ebd 100644
 +    let segment = segment.split('.').next().unwrap_or(segment);
 +    let strict = segment.contains('*') || segment.contains('+');
 +    let mut values: Vec<i64> = Vec::new();
-+    for raw_item in segment.split(',') {
++    for raw_item in segment.split(',').flat_map(|part| part.split(" or ")) {
 +        let item = raw_item.trim();
 +        let item = item.strip_prefix("or ").unwrap_or(item).trim();
 +        let item = if item.starts_with('(') && item.ends_with(')') {
@@ -446,8 +446,14 @@ index 216d255..1ec0ebd 100644
 +        let mut seen = std::collections::BTreeSet::new();
 +        values.retain(|v| seen.insert(*v));
 +    }
-+    if text.contains("Pass 0 to") && !values.contains(&0) {
-+        values.push(0);
++    if let Some(pos) = text.find("Pass ") {
++        let rest = &text[pos + 5..];
++        let token: String = rest.chars().take_while(|c| c.is_ascii_digit() || *c == '-').collect();
++        if let Ok(sentinel) = token.parse::<i64>() {
++            if !values.contains(&sentinel) {
++                values.push(sentinel);
++            }
++        }
 +    }
 +    ConstEnum::Parsed(values)
 +}
@@ -471,7 +477,7 @@ index 216d255..1ec0ebd 100644
 +    diagnostics: Vec<SemanticDiagnostic>,
 +}
 +
-+type Tok<'a> = (String, bool, bool); // (text, quoted, italic)
++type Tok<'a> = (String, bool, bool, bool); // (text, quoted, italic, code/link value)
 +
 +fn clause_is_example_or_suffix(tokens: &[Tok<'_>]) -> bool {
 +    tokens.windows(2).any(|w| {
@@ -488,7 +494,7 @@ index 216d255..1ec0ebd 100644
 +            let raw = part.as_inner();
 +            let text = raw.strip_suffix(';').unwrap_or(raw).to_string();
 +            let boundary = raw.ends_with(';');
-+            current.push((text, part.has_quotes(), part.is_italic()));
++            current.push((text, part.has_quotes(), part.is_italic(), part.is_value_token() && !part.has_quotes() && !part.is_italic()));
 +            if boundary {
 +                clauses.push(std::mem::take(&mut current));
 +            }
@@ -521,7 +527,7 @@ index 216d255..1ec0ebd 100644
 +        // --- Const / enumeration marker (discriminator forms) ---
 +        let mut clause_enumeration = false;
 +        'const_scan: for (i, w) in clause.windows(2).enumerate() {
-+            if w[0].0.eq_ignore_ascii_case("always") && (w[1].1 || w[1].2) {
++            if w[0].0.eq_ignore_ascii_case("always") && (w[1].1 || w[1].2 || w[1].3) {
 +                if clause.get(i + 2).is_some_and(|n: &Tok<'_>| n.0 == "or") {
 +                    clause_enumeration = true;
 +                    break 'const_scan;
@@ -678,7 +684,7 @@ index 216d255..1ec0ebd 100644
      fn new(s: &str) -> Self {
          const ARRAY_OF: &[&str] = &["Array", "of"];
  
-@@ -243,6 +590,7 @@ impl Type {
+@@ -243,6 +596,7 @@ impl Type {
                  min_len: None,
                  max_len: None,
                  one_of: vec![],
@@ -686,7 +692,7 @@ index 216d255..1ec0ebd 100644
              },
              "Boolean" => Self::Bool { default: None },
              "True" => Self::Bool {
-@@ -277,10 +625,11 @@ impl Type {
+@@ -277,10 +631,11 @@ impl Type {
          }
      }
  
@@ -702,7 +708,7 @@ index 216d255..1ec0ebd 100644
          let min_max = sentence::parse_type_custom(Pattern::MinMax, description, |sentence| {
              let values = sentence.parts().first()?.as_inner();
              let mut split = values.split('-');
-@@ -288,33 +637,6 @@ impl Type {
+@@ -288,33 +643,6 @@ impl Type {
              let max = split.next()?.to_string();
              Some((min, max))
          })?;
@@ -736,7 +742,7 @@ index 216d255..1ec0ebd 100644
  
          let (min, max) = if let Some((min, max)) = min_max {
              (Some(min), Some(max))
-@@ -322,6 +644,15 @@ impl Type {
+@@ -322,6 +650,15 @@ impl Type {
              (None, None)
          };
  
@@ -752,7 +758,7 @@ index 216d255..1ec0ebd 100644
          let ty = match Type::new(s) {
              Type::Integer {
                  default: type_default,
-@@ -329,20 +660,38 @@ impl Type {
+@@ -329,20 +666,47 @@ impl Type {
                  max: type_max,
                  one_of: type_one_of,
              } => {
@@ -781,8 +787,17 @@ index 216d255..1ec0ebd 100644
                  } else {
                      type_one_of
                  };
-+                if plain_description.contains("Pass 0 to") && !one_of.contains(&0) && !one_of.is_empty() {
-+                    one_of.push(0);
++                if !one_of.is_empty() {
++                    if let Some(pos) = plain_description.find("Pass ") {
++                        let rest = &plain_description[pos + 5..];
++                        let token: String =
++                            rest.chars().take_while(|c| c.is_ascii_digit() || *c == '-').collect();
++                        if let Ok(sentinel) = token.parse::<i64>() {
++                            if !one_of.contains(&sentinel) {
++                                one_of.push(sentinel);
++                            }
++                        }
++                    }
 +                }
  
                  Type::Integer {
@@ -799,7 +814,7 @@ index 216d255..1ec0ebd 100644
                          .or(type_default),
                      min: min.as_deref().map(str::parse).transpose()?.or(type_min),
                      max: max.as_deref().map(str::parse).transpose()?.or(type_max),
-@@ -352,12 +701,10 @@ impl Type {
+@@ -352,12 +716,10 @@ impl Type {
              Type::Bool {
                  default: type_default,
              } => Type::Bool {
@@ -815,7 +830,7 @@ index 216d255..1ec0ebd 100644
                      .or(type_default),
              },
              Type::String {
-@@ -365,18 +712,66 @@ impl Type {
+@@ -365,18 +727,66 @@ impl Type {
                  min_len: type_min_len,
                  max_len: type_max_len,
                  one_of: type_one_if,
@@ -889,7 +904,7 @@ index 216d255..1ec0ebd 100644
      }
  
      pub fn extract_from_text(text: TypeParsingUnit) -> Result<Self> {
-@@ -695,7 +1090,8 @@ mod tests {
+@@ -695,7 +1105,8 @@ mod tests {
                      default: None,
                      min_len: None,
                      max_len: None,
@@ -900,7 +915,7 @@ index 216d255..1ec0ebd 100644
              ])
          )
 diff --git a/src/parser/sentence.rs b/src/parser/sentence.rs
-index 93dc764..dceb406 100644
+index 93dc764..c532ec7 100644
 --- a/src/parser/sentence.rs
 +++ b/src/parser/sentence.rs
 @@ -9,7 +9,6 @@ use std::{mem, ops::Index, ptr, slice::SliceIndex};
@@ -960,7 +975,22 @@ index 93dc764..dceb406 100644
  
      fn by_quotes(mut self) -> Self {
          self.parts.push(SearchBy::quotes());
-@@ -269,7 +242,6 @@ enum PartKind {
+@@ -237,6 +210,14 @@ impl Part {
+         self
+     }
+ 
++    pub fn is_value_token(&self) -> bool {
++        self.has_quotes
++            || matches!(
++                self.kind,
++                PartKind::Italic | PartKind::Code | PartKind::Bold | PartKind::Link(_)
++            )
++    }
++
+     pub fn has_quotes(&self) -> bool {
+         self.has_quotes
+     }
+@@ -269,7 +250,6 @@ enum PartKind {
  #[derive(Debug, Clone, PartialEq)]
  enum SearchBy {
      Word(String),
@@ -968,7 +998,7 @@ index 93dc764..dceb406 100644
      Quotes,
  }
  
-@@ -278,9 +250,6 @@ impl SearchBy {
+@@ -278,9 +258,6 @@ impl SearchBy {
          Self::Word(inner.into())
      }
  
@@ -978,7 +1008,7 @@ index 93dc764..dceb406 100644
  
      fn quotes() -> Self {
          Self::Quotes
-@@ -291,7 +260,6 @@ impl PartialEq<Part> for SearchBy {
+@@ -291,7 +268,6 @@ impl PartialEq<Part> for SearchBy {
      fn eq(&self, other: &Part) -> bool {
          match self {
              SearchBy::Word(inner) => other.inner == *inner,
@@ -986,7 +1016,16 @@ index 93dc764..dceb406 100644
              SearchBy::Quotes => other.has_quotes,
          }
      }
-@@ -522,17 +490,54 @@ where
+@@ -477,6 +453,8 @@ pub(crate) fn parse_node(elem: NodeRef<Node>) -> Result<Vec<Sentence>, ParseErro
+                     }
+                     ("br", _) => None,
+                     ("li", _) => {
++                        quote = QuoteState::None;
++                        quote_part_start = 0;
+                         if !parts.is_empty() {
+                             sentences.push(Sentence {
+                                 parts: mem::take(&mut parts),
+@@ -522,17 +500,54 @@ where
      }
  
      'sentences: for sentence in &sentences {

@@ -20,9 +20,9 @@ MUTANTS = [
     (
         "M1-sentinel-removed",
         "src/parser.rs",
-        'push(0);',
+        'push(sentinel);',
         '',
-        'Pass 0 to',
+        'push(sentinel);',
     ),
     (
         "M2-always-const-disabled",

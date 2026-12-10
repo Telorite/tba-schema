@@ -210,6 +210,14 @@ impl Part {
         self
     }
 
+    pub fn is_value_token(&self) -> bool {
+        self.has_quotes
+            || matches!(
+                self.kind,
+                PartKind::Italic | PartKind::Code | PartKind::Bold | PartKind::Link(_)
+            )
+    }
+
     pub fn has_quotes(&self) -> bool {
         self.has_quotes
     }
@@ -445,6 +453,8 @@ pub(crate) fn parse_node(elem: NodeRef<Node>) -> Result<Vec<Sentence>, ParseErro
                     }
                     ("br", _) => None,
                     ("li", _) => {
+                        quote = QuoteState::None;
+                        quote_part_start = 0;
                         if !parts.is_empty() {
                             sentences.push(Sentence {
                                 parts: mem::take(&mut parts),

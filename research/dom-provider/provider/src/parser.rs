@@ -287,7 +287,7 @@ fn const_enum(text: &str) -> ConstEnum {
     let segment = segment.split('.').next().unwrap_or(segment);
     let strict = segment.contains('*') || segment.contains('+');
     let mut values: Vec<i64> = Vec::new();
-    for raw_item in segment.split(',') {
+    for raw_item in segment.split(',').flat_map(|part| part.split(" or ")) {
         let item = raw_item.trim();
         let item = item.strip_prefix("or ").unwrap_or(item).trim();
         let item = if item.starts_with('(') && item.ends_with(')') {
@@ -337,8 +337,14 @@ fn const_enum(text: &str) -> ConstEnum {
         let mut seen = std::collections::BTreeSet::new();
         values.retain(|v| seen.insert(*v));
     }
-    if text.contains("Pass 0 to") && !values.contains(&0) {
-        values.push(0);
+    if let Some(pos) = text.find("Pass ") {
+        let rest = &text[pos + 5..];
+        let token: String = rest.chars().take_while(|c| c.is_ascii_digit() || *c == '-').collect();
+        if let Ok(sentinel) = token.parse::<i64>() {
+            if !values.contains(&sentinel) {
+                values.push(sentinel);
+            }
+        }
     }
     ConstEnum::Parsed(values)
 }
@@ -362,7 +368,7 @@ struct ClauseFacts {
     diagnostics: Vec<SemanticDiagnostic>,
 }
 
-type Tok<'a> = (String, bool, bool); // (text, quoted, italic)
+type Tok<'a> = (String, bool, bool, bool); // (text, quoted, italic, code/link value)
 
 fn clause_is_example_or_suffix(tokens: &[Tok<'_>]) -> bool {
     tokens.windows(2).any(|w| {
@@ -379,7 +385,7 @@ fn segment_clauses(description: TypeParsingUnit) -> Result<Vec<Vec<Tok<'static>>
             let raw = part.as_inner();
             let text = raw.strip_suffix(';').unwrap_or(raw).to_string();
             let boundary = raw.ends_with(';');
-            current.push((text, part.has_quotes(), part.is_italic()));
+            current.push((text, part.has_quotes(), part.is_italic(), part.is_value_token() && !part.has_quotes() && !part.is_italic()));
             if boundary {
                 clauses.push(std::mem::take(&mut current));
             }
@@ -412,7 +418,7 @@ fn extract_clause_facts(
         // --- Const / enumeration marker (discriminator forms) ---
         let mut clause_enumeration = false;
         'const_scan: for (i, w) in clause.windows(2).enumerate() {
-            if w[0].0.eq_ignore_ascii_case("always") && (w[1].1 || w[1].2) {
+            if w[0].0.eq_ignore_ascii_case("always") && (w[1].1 || w[1].2 || w[1].3) {
                 if clause.get(i + 2).is_some_and(|n: &Tok<'_>| n.0 == "or") {
                     clause_enumeration = true;
                     break 'const_scan;
@@ -680,8 +686,17 @@ impl Type {
                 } else {
                     type_one_of
                 };
-                if plain_description.contains("Pass 0 to") && !one_of.contains(&0) && !one_of.is_empty() {
-                    one_of.push(0);
+                if !one_of.is_empty() {
+                    if let Some(pos) = plain_description.find("Pass ") {
+                        let rest = &plain_description[pos + 5..];
+                        let token: String =
+                            rest.chars().take_while(|c| c.is_ascii_digit() || *c == '-').collect();
+                        if let Ok(sentinel) = token.parse::<i64>() {
+                            if !one_of.contains(&sentinel) {
+                                one_of.push(sentinel);
+                            }
+                        }
+                    }
                 }
 
                 Type::Integer {
