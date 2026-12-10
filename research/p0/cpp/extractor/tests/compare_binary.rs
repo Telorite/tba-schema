@@ -48,3 +48,52 @@ fn downstream_only_read_is_not_reported_missing() {
     assert_eq!(entry["via_downstream"], true, "{entry}");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn scalar_bool_return_equal_only_with_answer_evidence() {
+    let manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let dir = manifest.join(format!("target/test-tmp/compare-bool-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let m = |name: &str| {
+        json!({"name": name, "hasMultipart": false,
+            "return_type": {"kind": "bool", "default": null}, "args": []})
+    };
+    let documented = json!({
+        "methods": [m("fakeBoolOk"), m("fakeBoolUnknown")],
+        "objects": []
+    });
+    let om = |reg: &str, aks: serde_json::Value| {
+        json!({"registered_name": reg, "handler": "process_fake_query",
+            "arg_reads": [], "downstream_arg_reads": [], "rejects": [],
+            "delegates": [], "request_types": [], "response_serializers": [],
+            "dependencies": [], "answer_kinds": aks, "callbacks": [],
+            "callback_result_types": []})
+    };
+    let observed = json!({
+        "helpers": [],
+        "methods": [om("fakeboolok", json!(["true"])), om("fakeboolunknown", json!([]))],
+        "serializers": [], "diagnostics": [], "consts": {}, "source": {}
+    });
+    let doc_path = dir.join("documented.json");
+    let obs_path = dir.join("observed.json");
+    let out_path = dir.join("diff.json");
+    std::fs::write(&doc_path, serde_json::to_string(&documented).unwrap()).unwrap();
+    std::fs::write(&obs_path, serde_json::to_string(&observed).unwrap()).unwrap();
+    let status = Command::new(env!("CARGO_BIN_EXE_compare"))
+        .args(["--documented", &doc_path.to_string_lossy(), "--observed", &obs_path.to_string_lossy(),
+               "--out", &out_path.to_string_lossy(), "--out-md", &dir.join("diff.md").to_string_lossy()])
+        .status()
+        .expect("run compare binary");
+    assert!(status.success());
+    let diff: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&out_path).unwrap()).unwrap();
+    let verdict = |name: &str| {
+        diff["method_assessments"].as_array().unwrap()
+            .iter().find(|a| a["method"] == name)
+            .map(|a| a["properties"]["return_type"]["verdict"].as_str().unwrap_or("?").to_string())
+            .unwrap_or_else(|| "missing".into())
+    };
+    assert_eq!(verdict("fakeBoolOk"), "Equal");
+    assert_eq!(verdict("fakeBoolUnknown"), "Unknown");
+    let _ = std::fs::remove_dir_all(&dir);
+}

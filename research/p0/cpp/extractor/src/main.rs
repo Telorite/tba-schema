@@ -436,6 +436,7 @@ struct DependencyFact {
 struct MethodFact {
     callbacks: Vec<String>,
     callback_result_types: Vec<String>,
+    answer_kinds: Vec<String>,
     registered_name: String,
     handler: String,
     provenance_line: Option<u64>,
@@ -567,6 +568,14 @@ fn inventory(ctx: &Ctx) -> Result<Vec<(String, String, Option<u64>)>, String> {
     Ok(inventory_from_objs(&objs, &|v| ctx.line_at(v)))
 }
 
+fn normalize_type_sig(qt: &str) -> String {
+    qt.replace("const ", "")
+        .replace('&', "")
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join("")
+}
+
 fn classify_from_objs(objs: &[Value], name: &str) -> Vec<HelperFact> {
     let arr = Value::Array(objs.to_vec());
     let mut all_nodes = Vec::new();
@@ -592,7 +601,7 @@ fn classify_from_objs(objs: &[Value], name: &str) -> Vec<HelperFact> {
             "other"
         }
     }
-    let mut by_sig: BTreeMap<(usize, String), Vec<&Value>> = BTreeMap::new();
+    let mut by_sig: BTreeMap<(usize, String, String), Vec<&Value>> = BTreeMap::new();
     for n in &all_nodes {
         if kind(n) == "CXXMethodDecl"
             && n.get("name").and_then(|v| v.as_str()) == Some(name)
@@ -614,20 +623,47 @@ fn classify_from_objs(objs: &[Value], name: &str) -> Vec<HelperFact> {
                         .map(|q| param_family(q).to_string())
                 })
                 .unwrap_or_else(|| "none".to_string());
-            by_sig.entry((arity, family)).or_default().push(n);
+            let typesig: String = inner
+                .map(|a| {
+                    a.iter()
+                        .filter(|c| kind(c) == "ParmVarDecl")
+                        .filter_map(|pp| pp.get("type").and_then(|t| t.get("qualType")).and_then(|q| q.as_str()))
+                        .map(normalize_type_sig)
+                        .collect::<Vec<_>>()
+                        .join("+")
+                })
+                .unwrap_or_default();
+            by_sig.entry((arity, family, typesig)).or_default().push(n);
         }
     }
     let by_arity: BTreeMap<usize, Vec<&Value>> = by_sig
         .iter()
-        .map(|((arity, _), decls)| (*arity, decls.clone()))
+        .map(|((arity, _, _), decls)| (*arity, decls.clone()))
         .collect();
     let _ = &by_arity;
     if by_sig.is_empty() {
         return vec![HelperFact { name: name.into(), kind: "no-definition".into(), patterns: vec![] }];
     }
-    let multi = by_sig.len() > 1;
+    // Effective groups: (arity,family) collisions with 2..=4
+    // distinct typesigs are true source overload sets and keep
+    // the full typesig in the key. Larger clouds are template
+    // instantiation sites (get_array<T>...) and merge by
+    // (arity,family), as before typesig keying.
+    let mut merged: BTreeMap<(usize, String, String), Vec<&Value>> = BTreeMap::new();
+    {
+        let mut counts: BTreeMap<(usize, String), usize> = BTreeMap::new();
+        for (arity, family, _) in by_sig.keys() {
+            *counts.entry((*arity, family.clone())).or_insert(0) += 1;
+        }
+        for ((arity, family, typesig), decls) in &by_sig {
+            let n = counts.get(&(*arity, family.clone())).copied().unwrap_or(1);
+            let eff_typesig = if (2..=4).contains(&n) { typesig.clone() } else { String::new() };
+            merged.entry((*arity, family.clone(), eff_typesig)).or_default().extend(decls.iter().copied());
+        }
+    }
+    let multi = merged.len() > 1;
     let mut out = Vec::new();
-    for ((arity, family), decls) in &by_sig {
+    for ((arity, family, typesig), decls) in &merged {
         let mut nodes = Vec::new();
         for d in decls {
             walk(d, &mut nodes);
@@ -666,7 +702,13 @@ fn classify_from_objs(objs: &[Value], name: &str) -> Vec<HelperFact> {
         } else {
             "delegate-or-unknown"
         };
-        let key = if multi { format!("{name}/{arity}:{family}") } else { name.to_string() };
+        let key = if !multi {
+            name.to_string()
+        } else if !typesig.is_empty() {
+            format!("{name}/{arity}:{family}:{typesig}")
+        } else {
+            format!("{name}/{arity}:{family}")
+        };
         out.push(HelperFact { name: key, kind: kind.into(), patterns });
     }
     out
@@ -867,6 +909,7 @@ struct HandlerFacts {
     dependencies: Vec<DependencyFact>,
     callbacks: Vec<String>,
     callback_result_types: Vec<String>,
+    answer_kinds: Vec<String>,
 }
 
 fn handler_facts_from_objs(
@@ -972,12 +1015,33 @@ fn handler_facts_from_objs(
             } else {
                 "other"
             };
+            // Full normalized type signature from actual arg types
+            // (ImplicitCastExpr qualTypes carry target types in real
+            // Clang dumps); distinguishes same-arity+same-family
+            // overloads differing in later parameters.
+            let call_typesig: String = n
+                .get("inner")
+                .and_then(|i| i.as_array())
+                .map(|a| {
+                    a.iter()
+                        .skip(1)
+                        .filter_map(|x| x.get("type").and_then(|t| t.get("qualType")).and_then(|q| q.as_str()))
+                        .map(normalize_type_sig)
+                        .collect::<Vec<_>>()
+                        .join("+")
+                })
+                .unwrap_or_default();
+            let full_key = format!("{callee}/{arity}:{fam}:{call_typesig}");
             let sig_key = format!("{callee}/{arity}:{fam}");
             let arity_key = format!("{callee}/{arity}");
-            if helpers.contains_key(&sig_key) {
+            if helpers.contains_key(&full_key) {
+                full_key
+            } else if helpers.contains_key(&sig_key) {
                 sig_key
             } else if helpers.contains_key(&arity_key) {
                 arity_key
+            } else if helpers.keys().filter(|k| k.starts_with(&format!("{sig_key}:"))).count() == 1 {
+                helpers.keys().find(|k| k.starts_with(&format!("{sig_key}:"))).unwrap().clone()
             } else {
                 // Unique family variant for this arity (arg type
                 // expressions often lack the parameter's exact type).
@@ -1118,6 +1182,42 @@ fn handler_facts_from_objs(
         }
         acc.into_iter().collect()
     };
+    // Scalar answer shapes: answer_query(...) first arguments
+    // wrapping JsonTrue / VirtuallyJsonableString / JsonString /
+    // VirtuallyJsonableInt constructions evidence documented
+    // bool/string/integer returns. Restricted to the first-arg
+    // subtree so serializer field JsonTrue()s never count.
+    let answer_kinds: Vec<String> = {
+        let mut acc = BTreeSet::new();
+        for n in &nodes {
+            if callee_name(n).as_deref() != Some("answer_query") {
+                continue;
+            }
+            let first_arg = n
+                .get("inner")
+                .and_then(|i| i.as_array())
+                .and_then(|a| a.get(1));
+            let Some(first_arg) = first_arg else { continue };
+            let mut sub = Vec::new();
+            walk(first_arg, &mut sub);
+            for x in sub {
+                let qt = x
+                    .get("type")
+                    .and_then(|t| t.get("qualType"))
+                    .and_then(|q| q.as_str())
+                    .unwrap_or("");
+                let cn = callee_name(x).unwrap_or_default();
+                if qt.contains("JsonTrue") || cn == "JsonTrue" {
+                    acc.insert("true".to_string());
+                } else if qt.contains("VirtuallyJsonableString") || qt.contains("JsonString") || cn == "VirtuallyJsonableString" || cn == "JsonString" {
+                    acc.insert("string".to_string());
+                } else if qt.contains("VirtuallyJsonableInt") || qt.contains("JsonInt") || cn == "VirtuallyJsonableInt" || cn == "JsonInt" {
+                    acc.insert("int".to_string());
+                }
+            }
+        }
+        acc.into_iter().collect()
+    };
     HandlerFacts {
         reads: arg_reads,
         rejects,
@@ -1127,6 +1227,7 @@ fn handler_facts_from_objs(
         dependencies,
         callbacks: callbacks.into_iter().collect(),
         callback_result_types,
+        answer_kinds,
     }
 }
 
@@ -1136,7 +1237,13 @@ fn handler_facts(
     helpers: &HashMap<String, String>,
     consts: &BTreeMap<String, i64>,
 ) -> (HandlerFacts, Vec<String>) {
-    let filter = format!("Client::{handler}");
+    // on_cmd special cases (close/logout) live in Client::on_cmd;
+    // both branches use TdOnOkQueryCallback (bool evidence).
+    let filter = if let Some(_name) = handler.strip_prefix("on_cmd-special-case:") {
+        "Client::on_cmd".to_string()
+    } else {
+        format!("Client::{handler}")
+    };
     match ctx.dump(&filter) {
         Ok(objs) => (
             handler_facts_from_objs(&objs, helpers, consts, &|v| ctx.line_at(v)),
@@ -1152,6 +1259,7 @@ fn handler_facts(
                 dependencies: vec![],
                 callbacks: vec![],
                 callback_result_types: vec![],
+                answer_kinds: vec![],
             },
             vec![format!("handler {handler}: dump failed: {e}")],
         ),
@@ -1615,6 +1723,7 @@ fn main() {
             methods.push(MethodFact {
                 callbacks: facts.callbacks.clone(),
                 callback_result_types: vec![],
+                answer_kinds: facts.answer_kinds.clone(),
                 registered_name: reg_name.clone(),
                 handler: handler.clone(),
                 provenance_line: *line,
@@ -1633,7 +1742,7 @@ fn main() {
     // reachable from each handler, attributed via the chain.
     {
         use std::collections::HashMap as StdMap;
-        let mut fn_cache: StdMap<String, (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>)> = StdMap::new();
+        let mut fn_cache: StdMap<String, (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>)> = StdMap::new();
         let collect_delegates = |methods: &[MethodFact]| -> Vec<String> {
             let mut set = BTreeSet::new();
             for m in methods {
@@ -1660,16 +1769,16 @@ fn main() {
             frontier.clear();
             let results = parallel_map(wanted, 8, |callee| {
                 let (facts, diags) = handler_facts(&ctx, callee, &helper_kind, &consts);
-                (callee.clone(), facts.reads, facts.delegates, facts.request_types, facts.response_serializers, diags)
+                (callee.clone(), facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, diags)
             });
-            for (callee, reads, dels, reqs, sers, diags) in results {
+            for (callee, reads, dels, reqs, sers, cbs, aks, diags) in results {
                 diagnostics.extend(diags);
                 for d in &dels {
                     if !fn_cache.contains_key(d) {
                         frontier.insert(d.clone());
                     }
                 }
-                fn_cache.insert(callee, (reads, dels, reqs, sers));
+                fn_cache.insert(callee, (reads, dels, reqs, sers, cbs, aks));
             }
         }
         if !frontier.is_empty() {
@@ -1689,7 +1798,20 @@ fn main() {
                 if !visited.insert(callee.clone()) {
                     continue;
                 }
-                if let Some((reads, dels, reqs, sers)) = fn_cache.get(&callee) {
+                if let Some((reads, dels, reqs, sers, cbs, aks)) = fn_cache.get(&callee) {
+                    // Delegate-reachable callbacks (e.g. copyMessage
+                    // -> do_send_message -> TdOnSendMessageCallback)
+                    // seed the callback BFS below.
+                    for cb in cbs {
+                        if !m.callbacks.contains(cb) {
+                            m.callbacks.push(cb.clone());
+                        }
+                    }
+                    for ak in aks {
+                        if !m.answer_kinds.contains(ak) {
+                            m.answer_kinds.push(ak.clone());
+                        }
+                    }
                     for r in reqs {
                         if !m.request_types.contains(r) {
                             m.request_types.push(r.clone());
@@ -1722,7 +1844,7 @@ fn main() {
     // callback). Expand the reachable callback graph to a
     // fixpoint with memoization per class name.
     {
-        let mut cb_facts: std::collections::HashMap<String, (Vec<String>, Vec<String>, Vec<String>, Vec<String>)> =
+        let mut cb_facts: std::collections::HashMap<String, (Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>)> =
             std::collections::HashMap::new();
         let mut queue: std::collections::VecDeque<String> = std::collections::VecDeque::new();
         for m in &methods {
@@ -1740,6 +1862,7 @@ fn main() {
             let mut reqs: Vec<String> = Vec::new();
             let mut outgoing: Vec<String> = Vec::new();
             let mut result_types: Vec<String> = Vec::new();
+            let mut answer_kinds: Vec<String> = Vec::new();
             for filter in [format!("Client::{cb}"), cb.clone()] {
                 match ctx.dump(&filter) {
                     Ok(objs) => {
@@ -1748,6 +1871,7 @@ fn main() {
                         reqs = f.request_types;
                         outgoing = f.callbacks;
                         result_types = f.callback_result_types;
+                        answer_kinds = f.answer_kinds;
                         break;
                     }
                     Err(e) => diagnostics.push(format!("callback {cb} filter {filter}: {e}")),
@@ -1758,7 +1882,7 @@ fn main() {
                     queue.push_back(o.clone());
                 }
             }
-            cb_facts.insert(cb, (sers, reqs, outgoing, result_types));
+            cb_facts.insert(cb, (sers, reqs, outgoing, result_types, answer_kinds));
         }
         if !queue.is_empty() {
             diagnostics.push(format!(
@@ -1773,7 +1897,12 @@ fn main() {
                 if !visited.insert(cb.clone()) {
                     continue;
                 }
-                if let Some((sers, reqs, outgoing, rts)) = cb_facts.get(&cb) {
+                if let Some((sers, reqs, outgoing, rts, aks)) = cb_facts.get(&cb) {
+                    for ak in aks {
+                        if !m.answer_kinds.contains(ak) {
+                            m.answer_kinds.push(ak.clone());
+                        }
+                    }
                     for r in rts {
                         if !m.callback_result_types.contains(r) {
                             m.callback_result_types.push(r.clone());
@@ -2284,6 +2413,27 @@ mod tests {
     }
 
     #[test]
+    fn answer_kinds_only_from_answer_query_first_arg() {
+        let construct = |ty: &str| {
+            json!({"kind": "CXXConstructExpr", "type": {"qualType": ty}, "inner": []})
+        };
+        let fixture = vec![json!({"kind": "CXXMethodDecl", "name": "process_x", "inner": [
+            {"kind": "CompoundStmt", "inner": [
+                // Direct bool answer.
+                call("answer_query", vec![construct("td::JsonTrue"), declref("query")]),
+                // String answer wrapper.
+                call("answer_query", vec![construct("td::VirtuallyJsonableString"), declref("query")]),
+                // Serializer-field JsonTrue outside answer_query: must NOT count.
+                call("object", vec![strlit("is_premium"), construct("td::JsonTrue")])
+            ]}
+        ]})];
+        let facts = handler_facts_from_objs(&fixture, &HashMap::new(), &BTreeMap::new(), &|_| None);
+        assert!(facts.answer_kinds.contains(&"true".to_string()), "{:?}", facts.answer_kinds);
+        assert!(facts.answer_kinds.contains(&"string".to_string()), "{:?}", facts.answer_kinds);
+        assert_eq!(facts.answer_kinds.len(), 2, "field-level JsonTrue must not leak: {:?}", facts.answer_kinds);
+    }
+
+    #[test]
     fn minimizer_shrinks_failing_fixture() {
         let helpers: HashMap<String, String> =
             HashMap::from([("get_integer_arg".into(), "clamp".into())]);
@@ -2346,6 +2496,69 @@ mod tests {
         let hf = handler_facts_from_objs(&handler, &helpers, &consts, &|_| None);
         let ra = hf.reads.iter().find(|f| f.field == "a").expect("query-family read");
         assert_eq!(ra.helper, "get_thing2/2:query");
+    }
+
+    #[test]
+    fn same_arity_same_family_overloads_resolve_by_typesig() {
+        // Both overloads: (Query*, X). Differ only in 2nd param type
+        // (JsonValue&& vs Slice) — the get_input_checklist shape.
+        let parm_typed = |n: &str, ty: &str| {
+            json!({"kind": "ParmVarDecl", "name": n, "type": {"qualType": ty}})
+        };
+        let decl_j = json!({"kind": "CXXMethodDecl", "name": "get_thing3", "inner": [
+            parm_typed("query", "const telegram_bot_api::Query *"), parm_typed("v", "td::JsonValue &&"),
+            {"kind": "CompoundStmt", "inner": [
+                json!({"kind": "MemberExpr", "name": "empty", "inner": []}),
+                call("Error", vec![intlit("400")])
+            ]}
+        ]});
+        let decl_s = json!({"kind": "CXXMethodDecl", "name": "get_thing3", "inner": [
+            parm_typed("query", "const telegram_bot_api::Query *"), parm_typed("name", "td::Slice"),
+            {"kind": "CompoundStmt", "inner": [call("clamp", vec![declref("value")])]}
+        ]});
+        let facts = classify_from_objs(&[decl_j, decl_s], "get_thing3");
+        assert_eq!(
+            kind_of(&facts, "get_thing3/2:query:telegram_bot_api::Query*+td::JsonValue"),
+            "reject-if-empty"
+        );
+        assert_eq!(
+            kind_of(&facts, "get_thing3/2:query:telegram_bot_api::Query*+td::Slice"),
+            "clamp"
+        );
+        let helpers: HashMap<String, String> =
+            facts.iter().map(|f| (f.name.clone(), f.kind.clone())).collect();
+        let consts: BTreeMap<String, i64> = BTreeMap::new();
+        // Arg nodes carry the target-type qualType (as ImplicitCastExpr
+        // does in real dumps) and embed the field string literal.
+        let typed_arg = |name: &str, ty: &str, field: &str| {
+            json!({"kind": "ImplicitCastExpr", "type": {"qualType": ty}, "inner": [
+                {"kind": "DeclRefExpr", "referencedDecl": {"name": name}},
+                strlit(field)
+            ]})
+        };
+        let qarg = |field: &str| {
+            json!({"kind": "DeclRefExpr", "referencedDecl": {"name": "query"},
+                   "type": {"qualType": "const telegram_bot_api::Query *"},
+                   "inner": [strlit(field)]})
+        };
+        let handler = vec![json!({"kind": "CXXMethodDecl", "name": "process_y", "inner": [
+            {"kind": "CompoundStmt", "inner": [
+                call("get_thing3", vec![
+                    json!({"kind": "DeclRefExpr", "referencedDecl": {"name": "query"},
+                           "type": {"qualType": "const telegram_bot_api::Query *"}}),
+                    typed_arg("item", "td::JsonValue", "jfield")
+                ]),
+                call("get_thing3", vec![
+                    qarg("sfield"),
+                    typed_arg("nm", "td::Slice", "sfield")
+                ])
+            ]}
+        ]})];
+        let hf = handler_facts_from_objs(&handler, &helpers, &consts, &|_| None);
+        let rj = hf.reads.iter().find(|f| f.field == "jfield").expect("jsonvalue-overload read");
+        let rs = hf.reads.iter().find(|f| f.field == "sfield").expect("slice-overload read");
+        assert_eq!(rj.helper, "get_thing3/2:query:telegram_bot_api::Query*+td::JsonValue");
+        assert_eq!(rs.helper, "get_thing3/2:query:telegram_bot_api::Query*+td::Slice");
     }
 
     #[test]

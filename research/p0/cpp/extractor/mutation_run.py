@@ -65,6 +65,12 @@ MUTANTS = [
     ("M14-nonquery-first-arg-accepted", "src/main.rs",
      'if helpers.contains_key(&resolved_helper) && first_is_query {',
      'if helpers.contains_key(&resolved_helper) {', 1),
+    ("M15-scalar-bool-answer-evidence-dropped", "src/bin/compare.rs",
+     '"bool" => answer_kinds.contains(&"true"),',
+     '"bool" => false,', 1),
+    ("M16-answer-kinds-scan-removed", "src/main.rs",
+     'if callee_name(n).as_deref() != Some("answer_query") {',
+     'if true || callee_name(n).as_deref() != Some("answer_query") {', 1),
 ]
 
 

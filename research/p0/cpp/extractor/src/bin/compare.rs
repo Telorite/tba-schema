@@ -235,8 +235,14 @@ fn main() {
                                 }
                             }
                             "array" | "or" => {
-                                if let Some(items) = t.get("items") {
-                                    collect_refs(items, out);
+                                // items is a list for `or`, a single
+                                // type object for `array`.
+                                if let Some(items) = t.get("items").and_then(|v| v.as_array()) {
+                                    for it in items {
+                                        collect_refs(it, out);
+                                    }
+                                } else if let Some(item) = t.get("items") {
+                                    collect_refs(item, out);
                                 }
                             }
                             _ => {}
@@ -253,8 +259,22 @@ fn main() {
                         .iter()
                         .filter_map(|v| v.as_str())
                         .any(|rt| ret_refs.iter().any(|r| norm_name(rt) == norm_name(r)));
+                    let answer_kinds: Vec<&str> = arr(o, "answer_kinds")
+                        .iter()
+                        .filter_map(|v| v.as_str())
+                        .collect();
+                    let scalar_match = match ret_kind.as_str() {
+                        "bool" => answer_kinds.contains(&"true"),
+                        "string" => answer_kinds.contains(&"string"),
+                        "integer" => answer_kinds.contains(&"int"),
+                        _ => false,
+                    };
                     let ret_verdict = if ret_refs.is_empty() {
-                        "Unknown"
+                        // Scalar documented returns: server-side
+                        // answer_query scalar constructions are
+                        // direct evidence; TL-only mapping stays
+                        // Unknown.
+                        if scalar_match { "Equal" } else { "Unknown" }
                     } else if sers.iter().any(|ser| {
                         ret_refs.iter().any(|r| {
                             norm_name(ser) == norm_name(r)
@@ -286,7 +306,11 @@ fn main() {
                             }
                             if let Some(c) = m {
                                 let res = s(c, "result");
-                                found = ret_refs.iter().any(|r| norm_name(r) == norm_name(&res));
+                                found = ret_refs.iter().any(|r| {
+                                    norm_name(r) == norm_name(&res)
+                                        || (ret_kind == "array"
+                                            && norm_name(&res) == format!("{}s", norm_name(r)))
+                                });
                             }
                             found
                         };

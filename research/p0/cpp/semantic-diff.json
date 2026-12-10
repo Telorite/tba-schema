@@ -55,9 +55,9 @@
     "prop:required=Equal": 665,
     "prop:required=NotApplicable": 1042,
     "prop:required=Unknown": 300,
-    "prop:return_type=Different": 11,
-    "prop:return_type=Equal": 31,
-    "prop:return_type=Unknown": 152,
+    "prop:return_type=Different": 12,
+    "prop:return_type=Equal": 174,
+    "prop:return_type=Unknown": 8,
     "prop:sentinel=NotApplicable": 2038,
     "prop:sentinel=Unknown": 1,
     "prop:serialization_condition=NotApplicable": 2039,
@@ -2955,7 +2955,7 @@
       "legacy_status": "optional-vs-reject-helper",
       "manual_classification": {
         "classification": "conditional-call-either-or",
-        "evidence": "documented optional but read via get_inline_query_results_button at Client.cpp:16211; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: auto next_offset = query->arg(\"next_offset\"); | TRY_RESULT(button, get_inline_query_results_button(query->arg(\"button\"))); | if (button == nullptr) {",
+        "evidence": "documented optional but read via get_inline_query_results_button/1:slice at Client.cpp:16211; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: auto next_offset = query->arg(\"next_offset\"); | TRY_RESULT(button, get_inline_query_results_button(query->arg(\"button\"))); | if (button == nullptr) {",
         "source": "manual-review"
       },
       "method": "answerInlineQuery",
@@ -10409,7 +10409,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "helper get_forum_topic_id/2 at Client.cpp:16993 does not reject absent; documented required=true",
+        "evidence": "helper get_forum_topic_id/2:query at Client.cpp:16993 does not reject absent; documented required=true",
         "source": "manual-review"
       },
       "method": "closeForumTopic",
@@ -12863,7 +12863,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "copyMessage",
@@ -14805,7 +14805,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'direct', 15094)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'direct', 15094)]",
         "source": "manual-review"
       },
       "method": "copyMessages",
@@ -21086,7 +21086,7 @@
       "legacy_status": "optional-vs-reject-helper",
       "manual_classification": {
         "classification": "conditional-call-either-or",
-        "evidence": "documented optional but read via get_sticker_type at Client.cpp:17524; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx:  | TRY_RESULT(sticker_type, get_sticker_type(query->arg(\"sticker_type\"))); | if (to_bool(query->arg(\"contains_masks\"))) {",
+        "evidence": "documented optional but read via get_sticker_type/1:slice at Client.cpp:17524; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx:  | TRY_RESULT(sticker_type, get_sticker_type(query->arg(\"sticker_type\"))); | if (to_bool(query->arg(\"contains_masks\"))) {",
         "source": "manual-review"
       },
       "method": "createNewStickerSet",
@@ -26634,7 +26634,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "helper get_forum_topic_id/2 at Client.cpp:17017 does not reject absent; documented required=true",
+        "evidence": "helper get_forum_topic_id/2:query at Client.cpp:17017 does not reject absent; documented required=true",
         "source": "manual-review"
       },
       "method": "deleteForumTopic",
@@ -34271,7 +34271,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_media/2', 'direct', 15694)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_media/2:query', 'direct', 15694)]",
         "source": "manual-review"
       },
       "method": "editEphemeralMessageMedia",
@@ -37079,7 +37079,7 @@
       "legacy_status": "optional-vs-reject-helper",
       "manual_classification": {
         "classification": "conditional-call-either-or",
-        "evidence": "documented optional but read via get_input_message_text/4 at Client.cpp:12636; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(link_preview_options, get_link_preview_options(query)); | return get_input_message_text(query->arg(\"text\").str(), std::move(link_preview_o | query->arg(\"parse_mode\").str(), get_input_entities(query, \"entities\"));",
+        "evidence": "documented optional but read via get_input_message_text/4:other at Client.cpp:12636; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(link_preview_options, get_link_preview_options(query)); | return get_input_message_text(query->arg(\"text\").str(), std::move(link_preview_o | query->arg(\"parse_mode\").str(), get_input_entities(query, \"entities\"));",
         "source": "manual-review"
       },
       "method": "editEphemeralMessageText",
@@ -37843,7 +37843,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "helper get_forum_topic_id/2 at Client.cpp:16976 does not reject absent; documented required=true",
+        "evidence": "helper get_forum_topic_id/2:query at Client.cpp:16976 does not reject absent; documented required=true",
         "source": "manual-review"
       },
       "method": "editForumTopic",
@@ -40672,7 +40672,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_checklist', 'direct', 15571)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_checklist/2:query:Query*+td::Slice', 'direct', 15571)]",
         "source": "manual-review"
       },
       "method": "editMessageChecklist",
@@ -40681,7 +40681,7 @@
           "ref:query",
           "str:checklist"
         ],
-        "helper": "get_input_checklist",
+        "helper": "get_input_checklist/2:query:Query*+td::Slice",
         "helper_kind": "delegate-parser",
         "reads": 1
       },
@@ -40708,7 +40708,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"get_input_checklist\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"get_input_checklist/2:query:Query*+td::Slice\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -40734,7 +40734,7 @@
             "ref:query",
             "str:checklist"
           ],
-          "helper": "get_input_checklist",
+          "helper": "get_input_checklist/2:query:Query*+td::Slice",
           "helper_kind": "delegate-parser",
           "layer": "direct",
           "line": 15571,
@@ -43197,7 +43197,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_media/2', 'direct', 15470)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_media/2:query', 'direct', 15470)]",
         "source": "manual-review"
       },
       "method": "editMessageMedia",
@@ -46134,7 +46134,7 @@
       "legacy_status": "optional-vs-reject-helper",
       "manual_classification": {
         "classification": "conditional-call-either-or",
-        "evidence": "documented optional but read via get_input_message_text/4 at Client.cpp:12636; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(link_preview_options, get_link_preview_options(query)); | return get_input_message_text(query->arg(\"text\").str(), std::move(link_preview_o | query->arg(\"parse_mode\").str(), get_input_entities(query, \"entities\"));",
+        "evidence": "documented optional but read via get_input_message_text/4:other at Client.cpp:12636; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(link_preview_options, get_link_preview_options(query)); | return get_input_message_text(query->arg(\"text\").str(), std::move(link_preview_o | query->arg(\"parse_mode\").str(), get_input_entities(query, \"entities\"));",
         "source": "manual-review"
       },
       "method": "editMessageText",
@@ -50313,7 +50313,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "forwardMessage",
@@ -52059,7 +52059,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'direct', 15161)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'direct', 15161)]",
         "source": "manual-review"
       },
       "method": "forwardMessages",
@@ -70556,7 +70556,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "helper get_forum_topic_id/2 at Client.cpp:17005 does not reject absent; documented required=true",
+        "evidence": "helper get_forum_topic_id/2:query at Client.cpp:17005 does not reject absent; documented required=true",
         "source": "manual-review"
       },
       "method": "reopenForumTopic",
@@ -77336,7 +77336,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14688)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3:query', 'direct', 14688)]",
         "source": "manual-review"
       },
       "method": "sendAnimation",
@@ -78768,7 +78768,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendAnimation",
@@ -79818,7 +79818,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'downstream', 11368)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3:query', 'downstream', 11368)]",
         "source": "manual-review"
       },
       "method": "sendAnimation",
@@ -80234,7 +80234,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14708)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3:query', 'direct', 14708)]",
         "source": "manual-review"
       },
       "method": "sendAudio",
@@ -81478,7 +81478,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendAudio",
@@ -82523,7 +82523,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'downstream', 11368)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3:query', 'downstream', 11368)]",
         "source": "manual-review"
       },
       "method": "sendAudio",
@@ -83242,7 +83242,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'direct', 15271)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'direct', 15271)]",
         "source": "manual-review"
       },
       "method": "sendChatAction",
@@ -84408,7 +84408,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_checklist', 'direct', 15062)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_checklist/2:query:Query*+td::Slice', 'direct', 15062)]",
         "source": "manual-review"
       },
       "method": "sendChecklist",
@@ -84417,7 +84417,7 @@
           "ref:query",
           "str:checklist"
         ],
-        "helper": "get_input_checklist",
+        "helper": "get_input_checklist/2:query:Query*+td::Slice",
         "helper_kind": "delegate-parser",
         "reads": 1
       },
@@ -84444,7 +84444,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"get_input_checklist\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"get_input_checklist/2:query:Query*+td::Slice\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -84470,7 +84470,7 @@
             "ref:query",
             "str:checklist"
           ],
-          "helper": "get_input_checklist",
+          "helper": "get_input_checklist/2:query:Query*+td::Slice",
           "helper_kind": "delegate-parser",
           "layer": "direct",
           "line": 15062,
@@ -86849,7 +86849,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendContact",
@@ -89010,7 +89010,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendDice",
@@ -91019,7 +91019,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14732)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3:query', 'direct', 14732)]",
         "source": "manual-review"
       },
       "method": "sendDocument",
@@ -91274,7 +91274,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendDocument",
@@ -92236,7 +92236,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'downstream', 11368)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3:query', 'downstream', 11368)]",
         "source": "manual-review"
       },
       "method": "sendDocument",
@@ -93482,7 +93482,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendGame",
@@ -96911,7 +96911,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendInvoice",
@@ -100856,7 +100856,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14763)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3:query', 'direct', 14763)]",
         "source": "manual-review"
       },
       "method": "sendLivePhoto",
@@ -101027,7 +101027,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendLivePhoto",
@@ -101278,7 +101278,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14767)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3:query', 'direct', 14767)]",
         "source": "manual-review"
       },
       "method": "sendLivePhoto",
@@ -103653,7 +103653,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendLocation",
@@ -105591,7 +105591,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'direct', 15209)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'direct', 15209)]",
         "source": "manual-review"
       },
       "method": "sendMediaGroup",
@@ -107519,7 +107519,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendMessage",
@@ -108407,7 +108407,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'required': 'Unknown', 'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_message_text/4', 'downstream', 12636)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'required': 'Unknown', 'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_message_text/4:other', 'downstream', 12636)]",
         "source": "manual-review"
       },
       "method": "sendMessage",
@@ -109302,7 +109302,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'direct', 15302)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'direct', 15302)]",
         "source": "manual-review"
       },
       "method": "sendMessageDraft",
@@ -111077,7 +111077,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendPaidMedia",
@@ -113609,7 +113609,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendPhoto",
@@ -113860,7 +113860,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14748)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3:query', 'direct', 14748)]",
         "source": "manual-review"
       },
       "method": "sendPhoto",
@@ -116727,7 +116727,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_poll_media/2', 'direct', 14947)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_poll_media/2:query', 'direct', 14947)]",
         "source": "manual-review"
       },
       "method": "sendPoll",
@@ -117164,7 +117164,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_poll_media/2', 'direct', 14991), ('get_input_poll_media/3', 'downstream', 13796)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_poll_media/2:query', 'direct', 14991), ('get_input_poll_media/3:query', 'downstream', 13796)]",
         "source": "manual-review"
       },
       "method": "sendPoll",
@@ -117433,7 +117433,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendPoll",
@@ -120186,7 +120186,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendRichMessage",
@@ -122163,7 +122163,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'direct', 15321)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'direct', 15321)]",
         "source": "manual-review"
       },
       "method": "sendRichMessageDraft",
@@ -123968,7 +123968,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendSharedWidget",
@@ -126209,7 +126209,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendSticker",
@@ -126929,7 +126929,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14783)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3:query', 'direct', 14783)]",
         "source": "manual-review"
       },
       "method": "sendSticker",
@@ -128866,7 +128866,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendVenue",
@@ -130693,7 +130693,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14803)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_file/3:query', 'direct', 14803)]",
         "source": "manual-review"
       },
       "method": "sendVideo",
@@ -131413,7 +131413,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendVideo",
@@ -132651,7 +132651,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'downstream', 11368)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3:query', 'downstream', 11368)]",
         "source": "manual-review"
       },
       "method": "sendVideo",
@@ -132739,7 +132739,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14795)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3:query', 'direct', 14795)]",
         "source": "manual-review"
       },
       "method": "sendVideo",
@@ -134237,7 +134237,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendVideoNote",
@@ -135115,7 +135115,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'downstream', 11368)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3:query', 'downstream', 11368)]",
         "source": "manual-review"
       },
       "method": "sendVideoNote",
@@ -135203,7 +135203,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14819)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3:query', 'direct', 14819)]",
         "source": "manual-review"
       },
       "method": "sendVideoNote",
@@ -136675,7 +136675,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendVoice",
@@ -137563,7 +137563,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14834)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3:query', 'direct', 14834)]",
         "source": "manual-review"
       },
       "method": "sendVoice",
@@ -139330,7 +139330,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendWidget",
@@ -145251,7 +145251,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 16755), ('direct-query-arg', 'direct', 16757)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3:query', 'direct', 16755), ('direct-query-arg', 'direct', 16757)]",
         "source": "manual-review"
       },
       "method": "setChatPhoto",
@@ -152404,7 +152404,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_sticker_emojis', 'direct', 17633), ('direct-query-arg', 'direct', 17633)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_sticker_emojis/1:slice', 'direct', 17633), ('direct-query-arg', 'direct', 17633)]",
         "source": "manual-review"
       },
       "method": "setStickerEmojiList",
@@ -152750,7 +152750,7 @@
       "legacy_status": "optional-vs-reject-helper",
       "manual_classification": {
         "classification": "conditional-call-either-or",
-        "evidence": "documented optional but read via get_mask_position/2 at Client.cpp:17669; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(input_file, get_sticker_input_file(query.get())); | TRY_RESULT(mask_position, get_mask_position(query.get(), \"mask_position\")); | ",
+        "evidence": "documented optional but read via get_mask_position/2:query at Client.cpp:17669; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(input_file, get_sticker_input_file(query.get())); | TRY_RESULT(mask_position, get_mask_position(query.get(), \"mask_position\")); | ",
         "source": "manual-review"
       },
       "method": "setStickerMaskPosition",
@@ -153276,7 +153276,7 @@
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
         "classification": "undocumented-behavior",
-        "evidence": "C++ handler reads thumb (helper get_input_file/3 at Client.cpp:17582); absent from documented args and from the method section of frozen HTML",
+        "evidence": "C++ handler reads thumb (helper get_input_file/3:query at Client.cpp:17582); absent from documented args and from the method section of frozen HTML",
         "source": "manual-review"
       },
       "method": "setStickerSetThumbnail",
@@ -153356,7 +153356,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 17580)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_file/3:query', 'direct', 17580)]",
         "source": "manual-review"
       },
       "method": "setStickerSetThumbnail",
@@ -160504,7 +160504,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "helper get_forum_topic_id/2 at Client.cpp:17029 does not reject absent; documented required=true",
+        "evidence": "helper get_forum_topic_id/2:query at Client.cpp:17029 does not reject absent; documented required=true",
         "source": "manual-review"
       },
       "method": "unpinAllForumTopicMessages",
@@ -162473,7 +162473,7 @@
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
         "classification": "undocumented-behavior",
-        "evidence": "C++ handler reads png_sticker (helper get_input_file/3 at Client.cpp:17504); absent from documented args and from the method section of frozen HTML",
+        "evidence": "C++ handler reads png_sticker (helper get_input_file/3:query at Client.cpp:17504); absent from documented args and from the method section of frozen HTML",
         "source": "manual-review"
       },
       "method": "uploadStickerFile",
@@ -162553,7 +162553,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown', 'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 17501)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown', 'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3:query', 'direct', 17501)]",
         "source": "manual-review"
       },
       "method": "uploadStickerFile",
@@ -164046,7 +164046,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164067,7 +164067,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164088,7 +164088,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164130,7 +164130,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164151,7 +164151,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164172,7 +164172,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164214,7 +164214,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164235,7 +164235,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164256,7 +164256,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164277,7 +164277,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164298,7 +164298,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164319,7 +164319,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164340,7 +164340,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164361,7 +164361,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164382,7 +164382,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164402,8 +164402,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=MessageId; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=MessageId; observed response_serializers=[\"Message\"]",
+          "verdict": "Different"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164508,7 +164508,7 @@
         },
         "return_type": {
           "detail": "documented return kind=string name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164529,7 +164529,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[\"StickerSet\"]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164550,7 +164550,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164571,7 +164571,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164592,7 +164592,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164613,7 +164613,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164634,7 +164634,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164655,7 +164655,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164676,7 +164676,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164697,7 +164697,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164718,7 +164718,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164739,7 +164739,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164760,7 +164760,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164781,7 +164781,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164802,7 +164802,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164823,7 +164823,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164844,7 +164844,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164865,7 +164865,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164886,7 +164886,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164949,7 +164949,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164970,7 +164970,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164991,7 +164991,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165012,7 +165012,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165033,7 +165033,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165054,7 +165054,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165074,8 +165074,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=or name=; observed response_serializers=[\"Message\"]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=or name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165116,8 +165116,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=or name=; observed response_serializers=[\"Message\"]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=or name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165137,8 +165137,8 @@
           "verdict": "Unknown"
         },
         "return_type": {
-          "detail": "documented return kind=or name=; observed response_serializers=[\"Message\"]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=or name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165158,8 +165158,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=or name=; observed response_serializers=[\"Message\"]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=or name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165179,8 +165179,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=or name=; observed response_serializers=[\"Message\"]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=or name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165201,7 +165201,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165222,7 +165222,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165264,7 +165264,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165285,7 +165285,7 @@
         },
         "return_type": {
           "detail": "documented return kind=string name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165305,8 +165305,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165516,7 +165516,7 @@
         },
         "return_type": {
           "detail": "documented return kind=integer name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165579,7 +165579,7 @@
         },
         "return_type": {
           "detail": "documented return kind=array name=Sticker; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165621,7 +165621,7 @@
         },
         "return_type": {
           "detail": "documented return kind=array name=Sticker; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165684,7 +165684,7 @@
         },
         "return_type": {
           "detail": "documented return kind=string name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166062,7 +166062,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166083,7 +166083,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166104,7 +166104,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166125,7 +166125,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166146,7 +166146,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166188,7 +166188,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166209,7 +166209,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166230,7 +166230,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166251,7 +166251,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166272,7 +166272,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166293,7 +166293,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166314,7 +166314,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166335,7 +166335,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166356,7 +166356,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166377,7 +166377,7 @@
         },
         "return_type": {
           "detail": "documented return kind=string name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166398,7 +166398,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166440,7 +166440,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166523,8 +166523,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166544,8 +166544,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166566,7 +166566,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166587,7 +166587,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166607,8 +166607,8 @@
           "verdict": "Unknown"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166628,8 +166628,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166649,8 +166649,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166670,8 +166670,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166691,8 +166691,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166713,7 +166713,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166733,8 +166733,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166754,8 +166754,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166775,8 +166775,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166817,7 +166817,7 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
           "verdict": "Equal"
         },
         "tl_field_types": {
@@ -166839,7 +166839,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166859,8 +166859,8 @@
           "verdict": "Unknown"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166880,8 +166880,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166901,8 +166901,8 @@
           "verdict": "Unknown"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166922,8 +166922,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166944,7 +166944,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166964,8 +166964,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166985,8 +166985,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167006,8 +167006,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167027,8 +167027,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167048,8 +167048,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167069,8 +167069,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167090,8 +167090,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167112,7 +167112,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167133,7 +167133,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167154,7 +167154,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167175,7 +167175,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167196,7 +167196,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167217,7 +167217,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167238,7 +167238,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167259,7 +167259,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167280,7 +167280,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167301,7 +167301,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167322,7 +167322,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167343,7 +167343,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167364,7 +167364,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167385,7 +167385,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167405,8 +167405,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=or name=; observed response_serializers=[\"Message\"]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=or name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167427,7 +167427,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167448,7 +167448,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167469,7 +167469,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167490,7 +167490,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167511,7 +167511,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167532,7 +167532,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167553,7 +167553,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167574,7 +167574,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167595,7 +167595,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167616,7 +167616,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167637,7 +167637,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167658,7 +167658,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167679,7 +167679,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167700,7 +167700,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167721,7 +167721,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167742,7 +167742,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167763,7 +167763,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167784,7 +167784,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167804,8 +167804,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=or name=; observed response_serializers=[\"Message\"]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=or name=Message; observed response_serializers=[\"Message\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167847,7 +167847,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167868,7 +167868,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167889,7 +167889,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167910,7 +167910,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167931,7 +167931,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167952,7 +167952,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167973,7 +167973,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -167994,7 +167994,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -168015,7 +168015,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -168036,7 +168036,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -168078,7 +168078,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -168099,7 +168099,7 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -175468,7 +175468,7 @@
       "detail": "request-side object; decoded by C++ helper get_ephemeral_message_parameters/1:jsonvalue (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_ephemeral_message_parameters; no serializer exists by design (request-side object; decoded by C++ helper get_ephemeral_message_parameters (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper get_ephemeral_message_parameters/1:jsonvalue; no serializer exists by design (request-side object; decoded by C++ helper get_ephemeral_message_parameters/1:jsonvalue (no serializer by design))",
         "source": "manual-review"
       },
       "object": "EphemeralMessageParameters",
@@ -176362,11 +176362,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_checklist",
-      "detail": "request-side object; decoded by C++ helper get_input_checklist (no serializer by design)",
+      "decoder_helper": "get_input_checklist/2:query:Query*+td::JsonValue",
+      "detail": "request-side object; decoded by C++ helper get_input_checklist/2:query:Query*+td::JsonValue (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_checklist; no serializer exists by design (request-side object; decoded by C++ helper get_input_checklist (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper get_input_checklist/2:query:Query*+td::JsonValue; no serializer exists by design (request-side object; decoded by C++ helper get_input_checklist/2:query:Query*+td::JsonValue (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputChecklist",
@@ -176965,7 +176965,7 @@
       "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_suggested_post_info; no serializer exists by design (request-side object; decoded by C++ helper get_input_suggested_post_info (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "SuggestedPostParameters",
@@ -176987,7 +176987,7 @@
       "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_reply_markup; no serializer exists by design (request-side object; decoded by C++ helper get_reply_markup (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "ReplyKeyboardMarkup",
@@ -177119,7 +177119,7 @@
       "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_reply_markup; no serializer exists by design (request-side object; decoded by C++ helper get_reply_markup (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "ReplyKeyboardRemove",
@@ -177605,7 +177605,7 @@
       "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_reply_markup; no serializer exists by design (request-side object; decoded by C++ helper get_reply_markup (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "ForceReply",
@@ -178780,7 +178780,7 @@
       "detail": "request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper check_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design))",
         "source": "manual-review"
       },
       "object": "BotCommandScopeDefault",
@@ -178802,7 +178802,7 @@
       "detail": "request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper check_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design))",
         "source": "manual-review"
       },
       "object": "BotCommandScopeAllPrivateChats",
@@ -178824,7 +178824,7 @@
       "detail": "request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper check_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design))",
         "source": "manual-review"
       },
       "object": "BotCommandScopeAllGroupChats",
@@ -178846,7 +178846,7 @@
       "detail": "request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper check_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design))",
         "source": "manual-review"
       },
       "object": "BotCommandScopeAllChatAdministrators",
@@ -178868,7 +178868,7 @@
       "detail": "request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper check_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design))",
         "source": "manual-review"
       },
       "object": "BotCommandScopeChat",
@@ -178890,7 +178890,7 @@
       "detail": "request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper check_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design))",
         "source": "manual-review"
       },
       "object": "BotCommandScopeChatAdministrators",
@@ -178912,7 +178912,7 @@
       "detail": "request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper check_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design))",
         "source": "manual-review"
       },
       "object": "BotCommandScopeChatMember",
@@ -179487,11 +179487,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_paid_media",
-      "detail": "request-side object; decoded by C++ helper get_input_paid_media (no serializer by design)",
+      "decoder_helper": "get_paid_media",
+      "detail": "request-side object; decoded by C++ helper get_paid_media (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_paid_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_paid_media (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper get_paid_media; no serializer exists by design (request-side object; decoded by C++ helper get_paid_media (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputPaidMediaLivePhoto",
@@ -179509,11 +179509,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_paid_media",
-      "detail": "request-side object; decoded by C++ helper get_input_paid_media (no serializer by design)",
+      "decoder_helper": "get_paid_media",
+      "detail": "request-side object; decoded by C++ helper get_paid_media (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_paid_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_paid_media (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper get_paid_media; no serializer exists by design (request-side object; decoded by C++ helper get_paid_media (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputPaidMediaPhoto",
@@ -179531,11 +179531,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_paid_media",
-      "detail": "request-side object; decoded by C++ helper get_input_paid_media (no serializer by design)",
+      "decoder_helper": "get_paid_media",
+      "detail": "request-side object; decoded by C++ helper get_paid_media (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_paid_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_paid_media (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper get_paid_media; no serializer exists by design (request-side object; decoded by C++ helper get_paid_media (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputPaidMediaVideo",
@@ -180229,7 +180229,7 @@
       "detail": "request-side object; decoded by C++ helper get_input_rich_message/1:query (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_rich_message/1; no serializer exists by design (request-side object; decoded by C++ helper get_input_rich_message/1 (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper get_input_rich_message/1:query; no serializer exists by design (request-side object; decoded by C++ helper get_input_rich_message/1:query (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputRichMessage",
@@ -182264,7 +182264,7 @@
       "detail": "request-side object; decoded by C++ helper get_inline_query_results_button/1:jsonvalue (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_results_button; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_results_button (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper get_inline_query_results_button/1:jsonvalue; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_results_button/1:jsonvalue (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultsButton",

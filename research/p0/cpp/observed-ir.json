@@ -537,7 +537,15 @@
       ]
     },
     {
-      "name": "get_input_checklist",
+      "name": "get_input_checklist/2:query:Query*+td::JsonValue",
+      "kind": "delegate-parser",
+      "patterns": [
+        "status-error",
+        "json-decode"
+      ]
+    },
+    {
+      "name": "get_input_checklist/2:query:Query*+td::Slice",
       "kind": "delegate-parser",
       "patterns": [
         "status-error",
@@ -672,10 +680,18 @@
       "patterns": []
     },
     {
-      "name": "get_input_paid_media",
+      "name": "get_input_paid_media/2:query:Query*+td::JsonValue",
       "kind": "clamp",
       "patterns": [
         "clamp",
+        "status-error",
+        "json-decode"
+      ]
+    },
+    {
+      "name": "get_input_paid_media/2:query:Query*+td::Slice",
+      "kind": "delegate-parser",
+      "patterns": [
         "status-error",
         "json-decode"
       ]
@@ -1406,9 +1422,17 @@
   "methods": [
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckUsersCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "user"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "addstickertoset",
       "handler": "process_add_sticker_to_set_query",
       "provenance_line": 399,
@@ -1551,7 +1575,8 @@
         "inputFileLocal",
         "inputFileRemote",
         "getUser",
-        "error"
+        "error",
+        "user"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -1561,6 +1586,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "answercallbackquery",
       "handler": "process_answer_callback_query_query",
       "provenance_line": 322,
@@ -1639,6 +1667,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "answerchatjoinrequestquery",
       "handler": "process_answer_chat_join_request_query_query",
       "provenance_line": 318,
@@ -1689,6 +1720,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "answercustomquery",
       "handler": "process_answer_custom_query_query",
       "provenance_line": 413,
@@ -1729,6 +1763,7 @@
       "callback_result_types": [
         "inlineMessageId"
       ],
+      "answer_kinds": [],
       "registered_name": "answerguestquery",
       "handler": "process_answer_guest_query_query",
       "provenance_line": 316,
@@ -2043,6 +2078,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "answerinlinequery",
       "handler": "process_answer_inline_query_query",
       "provenance_line": 317,
@@ -2438,6 +2476,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "answerprecheckoutquery",
       "handler": "process_answer_pre_checkout_query_query",
       "provenance_line": 325,
@@ -2495,6 +2536,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "answershippingquery",
       "handler": "process_answer_shipping_query_query",
       "provenance_line": 324,
@@ -2577,6 +2621,7 @@
       "callback_result_types": [
         "inlineMessageId"
       ],
+      "answer_kinds": [],
       "registered_name": "answerwebappquery",
       "handler": "process_answer_web_app_query_query",
       "provenance_line": 315,
@@ -2891,6 +2936,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "answerwidgetquery",
       "handler": "process_answer_widget_query_query",
       "provenance_line": 323,
@@ -2926,9 +2974,19 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "approvechatjoinrequest",
       "handler": "process_approve_chat_join_request_query",
       "provenance_line": 392,
@@ -3054,16 +3112,34 @@
         "chatPermissions",
         "getChatMember",
         "messageSenderUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckMessagesCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "approvesuggestedpost",
       "handler": "process_approve_suggested_post_query",
       "provenance_line": 361,
@@ -3201,16 +3277,32 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "error"
+        "chat",
+        "error",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "messageTopicForum"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "banchatmember",
       "handler": "process_ban_chat_member_query",
       "provenance_line": 386,
@@ -3367,16 +3459,28 @@
         "chatAdministratorRights",
         "chatPermissions",
         "getChatMember",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chat",
+        "chatMember"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "banchatsenderchat",
       "handler": "process_ban_chat_sender_chat_query",
       "provenance_line": 390,
@@ -3515,22 +3619,10 @@
         "messageSenderUser",
         "getUser",
         "searchPublicChat",
-        "error"
+        "chat",
+        "error",
+        "chatMember"
       ],
-      "response_serializers": [],
-      "dependencies": []
-    },
-    {
-      "callbacks": [],
-      "callback_result_types": [],
-      "registered_name": "close",
-      "handler": "on_cmd-special-case:close",
-      "provenance_line": 14341,
-      "arg_reads": [],
-      "downstream_arg_reads": [],
-      "rejects": [],
-      "delegates": [],
-      "request_types": [],
       "response_serializers": [],
       "dependencies": []
     },
@@ -3539,6 +3631,42 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
+      "registered_name": "close",
+      "handler": "on_cmd-special-case:close",
+      "provenance_line": 14341,
+      "arg_reads": [],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [
+        "do_send_request",
+        "process_check_error"
+      ],
+      "request_types": [
+        "close",
+        "logOut",
+        "error"
+      ],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
+      ],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "closeforumtopic",
       "handler": "process_close_forum_topic_query",
       "provenance_line": 368,
@@ -3663,16 +3791,28 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "closegeneralforumtopic",
       "handler": "process_close_general_forum_topic_query",
       "provenance_line": 373,
@@ -3787,16 +3927,24 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "businessConnection"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "convertgifttostars",
       "handler": "process_convert_gift_to_stars_query",
       "provenance_line": 346,
@@ -3828,14 +3976,36 @@
       "request_types": [
         "sellGift",
         "getBusinessConnection",
+        "businessConnection",
         "error"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback",
+        "TdOnCheckMessagesCallback"
+      ],
+      "callback_result_types": [
+        "messages",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "copymessage",
       "handler": "process_copy_message_query",
       "provenance_line": 264,
@@ -4300,19 +4470,40 @@
         "getChat",
         "searchPublicChat",
         "getBusinessConnection",
-        "getMessages"
+        "getMessages",
+        "messages",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnForwardMessagesCallback"
+        "TdOnForwardMessagesCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckMessagesCallback"
       ],
       "callback_result_types": [
-        "message",
-        "messages"
+        "messages",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message"
       ],
+      "answer_kinds": [],
       "registered_name": "copymessages",
       "handler": "process_copy_messages_query",
       "provenance_line": 265,
@@ -4569,19 +4760,31 @@
         "searchPublicChat",
         "getMessages",
         "error",
-        "messages"
+        "messages",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnGetChatInviteLinkCallback"
+        "TdOnGetChatInviteLinkCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
       "callback_result_types": [
+        "chatMember",
+        "chat",
         "chatInviteLink",
         "chatInviteLinks"
       ],
+      "answer_kinds": [],
       "registered_name": "createchatinvitelink",
       "handler": "process_create_chat_invite_link_query",
       "provenance_line": 327,
@@ -4749,9 +4952,11 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
+        "chatMember",
+        "error",
+        "chat",
         "chatInviteLink",
-        "chatInviteLinks",
-        "error"
+        "chatInviteLinks"
       ],
       "response_serializers": [
         "JsonChatInviteLink"
@@ -4760,12 +4965,19 @@
     },
     {
       "callbacks": [
-        "TdOnGetChatInviteLinkCallback"
+        "TdOnGetChatInviteLinkCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
       "callback_result_types": [
+        "chatMember",
+        "chat",
         "chatInviteLink",
         "chatInviteLinks"
       ],
+      "answer_kinds": [],
       "registered_name": "createchatsubscriptioninvitelink",
       "handler": "process_create_chat_subscription_invite_link_query",
       "provenance_line": 328,
@@ -4916,9 +5128,11 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
+        "chatMember",
+        "error",
+        "chat",
         "chatInviteLink",
-        "chatInviteLinks",
-        "error"
+        "chatInviteLinks"
       ],
       "response_serializers": [
         "JsonChatInviteLink"
@@ -4927,11 +5141,18 @@
     },
     {
       "callbacks": [
-        "TdOnGetForumTopicInfoCallback"
+        "TdOnGetForumTopicInfoCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
       "callback_result_types": [
+        "chatMember",
+        "chat",
         "forumTopicInfo"
       ],
+      "answer_kinds": [],
       "registered_name": "createforumtopic",
       "handler": "process_create_forum_topic_query",
       "provenance_line": 366,
@@ -5078,7 +5299,9 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
+        "chatMember",
         "error",
+        "chat",
         "forumTopicInfo"
       ],
       "response_serializers": [
@@ -5088,10 +5311,15 @@
     },
     {
       "callbacks": [
-        "TdOnCreateInvoiceLinkCallback"
+        "TdOnCreateInvoiceLinkCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
       "callback_result_types": [
+        "businessConnection",
         "httpUrl"
+      ],
+      "answer_kinds": [
+        "string"
       ],
       "registered_name": "createinvoicelink",
       "handler": "process_create_invoice_link_query",
@@ -5397,6 +5625,7 @@
         "inputRichMessageMedia",
         "newSticker",
         "getBusinessConnection",
+        "businessConnection",
         "error",
         "httpUrl"
       ],
@@ -5405,10 +5634,17 @@
     },
     {
       "callbacks": [
-        "TdOnReturnStickerSetCallback"
+        "TdOnReturnStickerSetCallback",
+        "TdOnCheckUserCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckUsersCallback"
       ],
       "callback_result_types": [
+        "user",
         "stickerSet"
+      ],
+      "answer_kinds": [
+        "true"
       ],
       "registered_name": "createnewstickerset",
       "handler": "process_create_new_sticker_set_query",
@@ -5636,6 +5872,7 @@
         "inputFileRemote",
         "getUser",
         "error",
+        "user",
         "stickerSet"
       ],
       "response_serializers": [
@@ -5645,9 +5882,19 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "declinechatjoinrequest",
       "handler": "process_decline_chat_join_request_query",
       "provenance_line": 393,
@@ -5773,16 +6020,34 @@
         "chatPermissions",
         "getChatMember",
         "messageSenderUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckMessagesCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "declinesuggestedpost",
       "handler": "process_decline_suggested_post_query",
       "provenance_line": 362,
@@ -5920,16 +6185,32 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "error"
+        "chat",
+        "error",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "messageTopicForum"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckChatCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chat",
+        "chatMember"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "deleteallmessagereactions",
       "handler": "process_delete_all_message_reactions_query",
       "provenance_line": 290,
@@ -6075,16 +6356,24 @@
         "chatPermissions",
         "getChatMember",
         "searchPublicChat",
-        "error"
+        "chat",
+        "error",
+        "chatMember"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "businessConnection"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "deletebusinessaccountgift",
       "handler": "process_delete_business_account_gift_query",
       "provenance_line": 347,
@@ -6116,6 +6405,7 @@
       "request_types": [
         "deleteGift",
         "getBusinessConnection",
+        "businessConnection",
         "error"
       ],
       "response_serializers": [],
@@ -6123,9 +6413,15 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "businessConnection"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "deletebusinessmessages",
       "handler": "process_delete_business_messages_query",
       "provenance_line": 334,
@@ -6159,6 +6455,7 @@
       "request_types": [
         "deleteBusinessMessages",
         "getBusinessConnection",
+        "businessConnection",
         "error"
       ],
       "response_serializers": [],
@@ -6166,9 +6463,19 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "deletechatphoto",
       "handler": "process_delete_chat_photo_query",
       "provenance_line": 354,
@@ -6283,16 +6590,28 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chat",
+        "chatMember"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "deletechatstickerset",
       "handler": "process_delete_chat_sticker_set_query",
       "provenance_line": 364,
@@ -6410,16 +6729,28 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "error"
+        "chat",
+        "error",
+        "chatMember"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "deleteephemeralmessage",
       "handler": "process_delete_ephemeral_message_query",
       "provenance_line": 288,
@@ -6557,16 +6888,28 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "deleteforumtopic",
       "handler": "process_delete_forum_topic_query",
       "provenance_line": 370,
@@ -6691,16 +7034,34 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckMessagesCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "deletemessage",
       "handler": "process_delete_message_query",
       "provenance_line": 286,
@@ -6829,16 +7190,38 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "error"
+        "chat",
+        "error",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "messageTopicForum"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckMessagesCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "deletemessagereaction",
       "handler": "process_delete_message_reaction_query",
       "provenance_line": 289,
@@ -6998,16 +7381,34 @@
         "getChatMember",
         "getChat",
         "searchPublicChat",
-        "error"
+        "chat",
+        "error",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "messageTopicForum"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckMessagesCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat",
+        "messages"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "deletemessages",
       "handler": "process_delete_messages_query",
       "provenance_line": 287,
@@ -7134,16 +7535,29 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat",
+        "messages"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "deletemycommands",
       "handler": "process_delete_my_commands_query",
       "provenance_line": 225,
@@ -7276,7 +7690,9 @@
         "chatPermissions",
         "getChatMember",
         "messageSenderUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -7286,6 +7702,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "deletestickerfromset",
       "handler": "process_delete_sticker_from_set_query",
       "provenance_line": 407,
@@ -7317,6 +7736,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "deletestickerset",
       "handler": "process_delete_sticker_set_query",
       "provenance_line": 405,
@@ -7343,9 +7765,15 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "businessConnection"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "deletestory",
       "handler": "process_delete_story_query",
       "provenance_line": 294,
@@ -7381,6 +7809,7 @@
       "request_types": [
         "deleteBusinessStory",
         "getBusinessConnection",
+        "businessConnection",
         "error"
       ],
       "response_serializers": [],
@@ -7389,6 +7818,9 @@
     {
       "callbacks": [],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "deletewebhook",
       "handler": "process_set_webhook_query",
       "provenance_line": 416,
@@ -7531,12 +7963,19 @@
     },
     {
       "callbacks": [
-        "TdOnGetChatInviteLinkCallback"
+        "TdOnGetChatInviteLinkCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
       "callback_result_types": [
+        "chatMember",
+        "chat",
         "chatInviteLink",
         "chatInviteLinks"
       ],
+      "answer_kinds": [],
       "registered_name": "editchatinvitelink",
       "handler": "process_edit_chat_invite_link_query",
       "provenance_line": 329,
@@ -7713,9 +8152,11 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
+        "chatMember",
+        "error",
+        "chat",
         "chatInviteLink",
-        "chatInviteLinks",
-        "error"
+        "chatInviteLinks"
       ],
       "response_serializers": [
         "JsonChatInviteLink"
@@ -7724,12 +8165,19 @@
     },
     {
       "callbacks": [
-        "TdOnGetChatInviteLinkCallback"
+        "TdOnGetChatInviteLinkCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
       "callback_result_types": [
+        "chatMember",
+        "chat",
         "chatInviteLink",
         "chatInviteLinks"
       ],
+      "answer_kinds": [],
       "registered_name": "editchatsubscriptioninvitelink",
       "handler": "process_edit_chat_subscription_invite_link_query",
       "provenance_line": 330,
@@ -7862,9 +8310,11 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
+        "chatMember",
+        "error",
+        "chat",
         "chatInviteLink",
-        "chatInviteLinks",
-        "error"
+        "chatInviteLinks"
       ],
       "response_serializers": [
         "JsonChatInviteLink"
@@ -7873,9 +8323,19 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "editephemeralmessagecaption",
       "handler": "process_edit_ephemeral_message_caption_query",
       "provenance_line": 284,
@@ -8107,14 +8567,28 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
+      ],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "editephemeralmessagemedia",
       "handler": "process_edit_ephemeral_message_media_query",
       "provenance_line": 283,
@@ -8304,14 +8778,29 @@
         "chatPermissions",
         "getChatMember",
         "messageSenderUser",
-        "getUser"
+        "getUser",
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
+      ],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "editephemeralmessagereplymarkup",
       "handler": "process_edit_ephemeral_message_reply_markup_query",
       "provenance_line": 285,
@@ -8490,14 +8979,29 @@
         "chatPermissions",
         "getChatMember",
         "messageSenderUser",
-        "getUser"
+        "getUser",
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
+      ],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "editephemeralmessagetext",
       "handler": "process_edit_ephemeral_message_text_query",
       "provenance_line": 282,
@@ -8840,16 +9344,28 @@
         "chatPermissions",
         "getChatMember",
         "messageSenderUser",
-        "getUser"
+        "getUser",
+        "chatMember",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "editforumtopic",
       "handler": "process_edit_forum_topic_query",
       "provenance_line": 367,
@@ -8992,16 +9508,28 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "editgeneralforumtopic",
       "handler": "process_edit_general_forum_topic_query",
       "provenance_line": 372,
@@ -9125,7 +9653,9 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -9134,11 +9664,27 @@
       "callbacks": [
         "TdOnEditInlineMessageCallback",
         "TdOnEditMessageCallback",
-        "TdOnReturnBusinessMessageCallback"
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckMessagesCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
       "callback_result_types": [
-        "businessMessage",
-        "message"
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "businessMessage"
+      ],
+      "answer_kinds": [
+        "true"
       ],
       "registered_name": "editmessagecaption",
       "handler": "process_edit_message_caption_query",
@@ -9385,9 +9931,15 @@
         "getChat",
         "searchPublicChat",
         "getBusinessConnection",
-        "businessMessage",
+        "businessConnection",
         "error",
-        "message"
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "messageTopicForum",
+        "businessMessage"
       ],
       "response_serializers": [
         "JsonMessage"
@@ -9397,12 +9949,26 @@
     {
       "callbacks": [
         "TdOnEditMessageCallback",
-        "TdOnReturnBusinessMessageCallback"
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckMessagesCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
       "callback_result_types": [
-        "businessMessage",
-        "message"
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "businessMessage"
       ],
+      "answer_kinds": [],
       "registered_name": "editmessagechecklist",
       "handler": "process_edit_message_checklist_query",
       "provenance_line": 278,
@@ -9437,7 +10003,7 @@
         },
         {
           "field": "checklist",
-          "helper": "get_input_checklist",
+          "helper": "get_input_checklist/2:query:Query*+td::Slice",
           "args": [
             "ref:query",
             "str:checklist"
@@ -9598,9 +10164,15 @@
         "getChat",
         "searchPublicChat",
         "getBusinessConnection",
-        "businessMessage",
+        "businessConnection",
         "error",
-        "message"
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "messageTopicForum",
+        "businessMessage"
       ],
       "response_serializers": [
         "JsonMessage"
@@ -9611,11 +10183,27 @@
       "callbacks": [
         "TdOnEditInlineMessageCallback",
         "TdOnEditMessageCallback",
-        "TdOnReturnBusinessMessageCallback"
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckMessagesCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
       "callback_result_types": [
-        "businessMessage",
-        "message"
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "businessMessage"
+      ],
+      "answer_kinds": [
+        "true"
       ],
       "registered_name": "editmessagelivelocation",
       "handler": "process_edit_message_live_location_query",
@@ -9881,9 +10469,15 @@
         "getChat",
         "searchPublicChat",
         "getBusinessConnection",
-        "businessMessage",
+        "businessConnection",
         "error",
-        "message"
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "messageTopicForum",
+        "businessMessage"
       ],
       "response_serializers": [
         "JsonMessage"
@@ -9894,11 +10488,27 @@
       "callbacks": [
         "TdOnEditInlineMessageCallback",
         "TdOnEditMessageCallback",
-        "TdOnReturnBusinessMessageCallback"
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckMessagesCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
       "callback_result_types": [
-        "businessMessage",
-        "message"
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "businessMessage"
+      ],
+      "answer_kinds": [
+        "true"
       ],
       "registered_name": "editmessagemedia",
       "handler": "process_edit_message_media_query",
@@ -10105,9 +10715,15 @@
         "getChat",
         "searchPublicChat",
         "getBusinessConnection",
-        "businessMessage",
+        "businessConnection",
         "error",
-        "message"
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "messageTopicForum",
+        "businessMessage"
       ],
       "response_serializers": [
         "JsonMessage"
@@ -10118,11 +10734,27 @@
       "callbacks": [
         "TdOnEditInlineMessageCallback",
         "TdOnEditMessageCallback",
-        "TdOnReturnBusinessMessageCallback"
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckMessagesCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
       "callback_result_types": [
-        "businessMessage",
-        "message"
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "businessMessage"
+      ],
+      "answer_kinds": [
+        "true"
       ],
       "registered_name": "editmessagereplymarkup",
       "handler": "process_edit_message_reply_markup_query",
@@ -10319,9 +10951,15 @@
         "getChat",
         "searchPublicChat",
         "getBusinessConnection",
-        "businessMessage",
+        "businessConnection",
         "error",
-        "message"
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "messageTopicForum",
+        "businessMessage"
       ],
       "response_serializers": [
         "JsonMessage"
@@ -10332,11 +10970,27 @@
       "callbacks": [
         "TdOnEditInlineMessageCallback",
         "TdOnEditMessageCallback",
-        "TdOnReturnBusinessMessageCallback"
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckMessagesCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
       "callback_result_types": [
-        "businessMessage",
-        "message"
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "businessMessage"
+      ],
+      "answer_kinds": [
+        "true"
       ],
       "registered_name": "editmessagetext",
       "handler": "process_edit_message_text_query",
@@ -10697,8 +11351,14 @@
         "getChat",
         "searchPublicChat",
         "getBusinessConnection",
-        "businessMessage",
-        "message"
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "messageTopicForum",
+        "businessMessage"
       ],
       "response_serializers": [
         "JsonMessage"
@@ -10707,9 +11367,25 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckMessagesCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "editmessagewidgetdata",
       "handler": "process_edit_message_widget_data_query",
       "provenance_line": 280,
@@ -10867,7 +11543,13 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "error"
+        "chat",
+        "error",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "messageTopicForum"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -10877,6 +11559,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "editsharedwidgetdata",
       "handler": "process_edit_shared_widget_data_query",
       "provenance_line": 281,
@@ -10925,11 +11610,14 @@
     },
     {
       "callbacks": [
-        "TdOnGetStoryCallback"
+        "TdOnGetStoryCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
       "callback_result_types": [
+        "businessConnection",
         "story"
       ],
+      "answer_kinds": [],
       "registered_name": "editstory",
       "handler": "process_edit_story_query",
       "provenance_line": 293,
@@ -11035,6 +11723,7 @@
         "inputRichMessageMedia",
         "newSticker",
         "getBusinessConnection",
+        "businessConnection",
         "error"
       ],
       "response_serializers": [
@@ -11044,9 +11733,13 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "edituserstarsubscription",
       "handler": "process_edit_user_star_subscription_query",
       "provenance_line": 299,
@@ -11104,10 +11797,19 @@
     },
     {
       "callbacks": [
-        "TdOnReplacePrimaryChatInviteLinkCallback"
+        "TdOnReplacePrimaryChatInviteLinkCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
       "callback_result_types": [
+        "chatMember",
+        "chat",
         "chatInviteLink"
+      ],
+      "answer_kinds": [
+        "string"
       ],
       "registered_name": "exportchatinvitelink",
       "handler": "process_export_chat_invite_link_query",
@@ -11223,15 +11925,38 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "chatInviteLink",
-        "error"
+        "chatMember",
+        "error",
+        "chat",
+        "chatInviteLink"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback",
+        "TdOnCheckMessagesCallback"
+      ],
+      "callback_result_types": [
+        "messages",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "forwardmessage",
       "handler": "process_forward_message_query",
       "provenance_line": 266,
@@ -11646,19 +12371,40 @@
         "getChat",
         "searchPublicChat",
         "getBusinessConnection",
-        "getMessages"
+        "getMessages",
+        "messages",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnForwardMessagesCallback"
+        "TdOnForwardMessagesCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckMessagesCallback"
       ],
       "callback_result_types": [
-        "message",
-        "messages"
+        "messages",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message"
       ],
+      "answer_kinds": [],
       "registered_name": "forwardmessages",
       "handler": "process_forward_messages_query",
       "provenance_line": 267,
@@ -11897,7 +12643,12 @@
         "searchPublicChat",
         "getMessages",
         "error",
-        "messages"
+        "messages",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -11910,6 +12661,7 @@
         "availableGift",
         "availableGifts"
       ],
+      "answer_kinds": [],
       "registered_name": "getavailablegifts",
       "handler": "process_get_available_gifts_query",
       "provenance_line": 300,
@@ -11927,11 +12679,14 @@
     },
     {
       "callbacks": [
-        "TdOnGetReceivedGiftsCallback"
+        "TdOnGetReceivedGiftsCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
       "callback_result_types": [
+        "businessConnection",
         "receivedGifts"
       ],
+      "answer_kinds": [],
       "registered_name": "getbusinessaccountgifts",
       "handler": "process_get_business_account_gifts_query",
       "provenance_line": 343,
@@ -12139,6 +12894,7 @@
         "getReceivedGifts",
         "messageSenderUser",
         "getBusinessConnection",
+        "businessConnection",
         "error",
         "receivedGifts"
       ],
@@ -12147,11 +12903,14 @@
     },
     {
       "callbacks": [
-        "TdOnGetStarAmountCallback"
+        "TdOnGetStarAmountCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
       "callback_result_types": [
+        "businessConnection",
         "starAmount"
       ],
+      "answer_kinds": [],
       "registered_name": "getbusinessaccountstarbalance",
       "handler": "process_get_business_account_star_balance_query",
       "provenance_line": 341,
@@ -12174,6 +12933,7 @@
       "request_types": [
         "getBusinessAccountStarAmount",
         "getBusinessConnection",
+        "businessConnection",
         "error",
         "starAmount"
       ],
@@ -12183,8 +12943,13 @@
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection"
+      ],
+      "answer_kinds": [],
       "registered_name": "getbusinessconnection",
       "handler": "process_get_business_connection_query",
       "provenance_line": 332,
@@ -12205,7 +12970,9 @@
         "check_business_connection"
       ],
       "request_types": [
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "error"
       ],
       "response_serializers": [
         "JsonBusinessConnection"
@@ -12214,11 +12981,18 @@
     },
     {
       "callbacks": [
-        "TdOnGetChatFullInfoCallback"
+        "TdOnGetChatFullInfoCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback"
       ],
       "callback_result_types": [
+        "chat",
+        "chatMember",
         "message"
       ],
+      "answer_kinds": [],
       "registered_name": "getchat",
       "handler": "process_get_chat_query",
       "provenance_line": 351,
@@ -12337,7 +13111,9 @@
         "getUser",
         "getChat",
         "searchPublicChat",
+        "chat",
         "error",
+        "chatMember",
         "getChatPinnedMessage",
         "message"
       ],
@@ -12347,12 +13123,19 @@
     {
       "callbacks": [
         "TdOnGetGroupMembersCallback",
-        "TdOnGetSupergroupMembersCallback"
+        "TdOnGetSupergroupMembersCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback"
       ],
       "callback_result_types": [
+        "chat",
+        "chatMember",
         "chatMembers",
         "basicGroupFullInfo"
       ],
+      "answer_kinds": [],
       "registered_name": "getchatadministrators",
       "handler": "process_get_chat_administrators_query",
       "provenance_line": 379,
@@ -12472,8 +13255,10 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "chatMembers",
+        "chat",
         "error",
+        "chatMember",
+        "chatMembers",
         "basicGroupFullInfo"
       ],
       "response_serializers": [
@@ -12483,11 +13268,18 @@
     },
     {
       "callbacks": [
-        "TdOnGetReceivedGiftsCallback"
+        "TdOnGetReceivedGiftsCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
       "callback_result_types": [
+        "chatMember",
+        "chat",
         "receivedGifts"
       ],
+      "answer_kinds": [],
       "registered_name": "getchatgifts",
       "handler": "process_get_chat_gifts_query",
       "provenance_line": 345,
@@ -12769,15 +13561,26 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
+        "chatMember",
         "error",
+        "chat",
         "receivedGifts"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback"
+      ],
+      "callback_result_types": [
+        "chat",
+        "chatMember"
+      ],
+      "answer_kinds": [],
       "registered_name": "getchatmember",
       "handler": "process_get_chat_member_query",
       "provenance_line": 378,
@@ -12902,7 +13705,10 @@
         "messageSenderUser",
         "getUser",
         "getChat",
-        "searchPublicChat"
+        "searchPublicChat",
+        "chat",
+        "error",
+        "chatMember"
       ],
       "response_serializers": [
         "JsonChatMember"
@@ -12911,10 +13717,19 @@
     },
     {
       "callbacks": [
-        "TdOnGetSupergroupMemberCountCallback"
+        "TdOnGetSupergroupMemberCountCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback"
       ],
       "callback_result_types": [
+        "chat",
+        "chatMember",
         "supergroupFullInfo"
+      ],
+      "answer_kinds": [
+        "int"
       ],
       "registered_name": "getchatmembercount",
       "handler": "process_get_chat_member_count_query",
@@ -13033,7 +13848,9 @@
         "getUser",
         "getChat",
         "searchPublicChat",
+        "chat",
         "error",
+        "chatMember",
         "supergroupFullInfo"
       ],
       "response_serializers": [],
@@ -13041,10 +13858,19 @@
     },
     {
       "callbacks": [
-        "TdOnGetSupergroupMemberCountCallback"
+        "TdOnGetSupergroupMemberCountCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback"
       ],
       "callback_result_types": [
+        "chat",
+        "chatMember",
         "supergroupFullInfo"
+      ],
+      "answer_kinds": [
+        "int"
       ],
       "registered_name": "getchatmemberscount",
       "handler": "process_get_chat_member_count_query",
@@ -13163,7 +13989,9 @@
         "getUser",
         "getChat",
         "searchPublicChat",
+        "chat",
         "error",
+        "chatMember",
         "supergroupFullInfo"
       ],
       "response_serializers": [],
@@ -13171,11 +13999,16 @@
     },
     {
       "callbacks": [
-        "TdOnGetMenuButtonCallback"
+        "TdOnGetMenuButtonCallback",
+        "TdOnCheckUserCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckUsersCallback"
       ],
       "callback_result_types": [
+        "user",
         "botMenuButton"
       ],
+      "answer_kinds": [],
       "registered_name": "getchatmenubutton",
       "handler": "process_get_chat_menu_button_query",
       "provenance_line": 237,
@@ -13199,8 +14032,9 @@
       "request_types": [
         "getMenuButton",
         "getUser",
-        "botMenuButton",
-        "error"
+        "error",
+        "user",
+        "botMenuButton"
       ],
       "response_serializers": [
         "JsonBotMenuButton"
@@ -13223,6 +14057,7 @@
       "callback_result_types": [
         "profileShareThemeBackdrops"
       ],
+      "answer_kinds": [],
       "registered_name": "getchatsharethemebackdrops",
       "handler": "process_get_chat_share_theme_backdrops_query",
       "provenance_line": 302,
@@ -13247,6 +14082,7 @@
       "callback_result_types": [
         "stickers"
       ],
+      "answer_kinds": [],
       "registered_name": "getcustomemojistickers",
       "handler": "process_get_custom_emoji_stickers_query",
       "provenance_line": 396,
@@ -13314,8 +14150,14 @@
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnDownloadFileCallback",
+        "TdOnCheckRemoteFileIdCallback"
+      ],
+      "callback_result_types": [
+        "file"
+      ],
+      "answer_kinds": [],
       "registered_name": "getfile",
       "handler": "process_get_file_query",
       "provenance_line": 418,
@@ -13339,7 +14181,8 @@
       "request_types": [
         "file",
         "downloadFile",
-        "getRemoteFile"
+        "getRemoteFile",
+        "error"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -13351,6 +14194,7 @@
       "callback_result_types": [
         "stickers"
       ],
+      "answer_kinds": [],
       "registered_name": "getforumtopiciconstickers",
       "handler": "process_get_forum_topic_icon_stickers_query",
       "provenance_line": 365,
@@ -13368,12 +14212,25 @@
     },
     {
       "callbacks": [
-        "TdOnGetGameHighScoresCallback"
+        "TdOnGetGameHighScoresCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckMessagesCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback"
       ],
       "callback_result_types": [
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
         "gameHighScore",
         "gameHighScores"
       ],
+      "answer_kinds": [],
       "registered_name": "getgamehighscores",
       "handler": "process_get_game_high_scores_query",
       "provenance_line": 314,
@@ -13524,7 +14381,13 @@
         "messageSenderUser",
         "getChat",
         "searchPublicChat",
+        "chat",
         "error",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "messageTopicForum",
         "gameHighScores"
       ],
       "response_serializers": [
@@ -13534,11 +14397,16 @@
     },
     {
       "callbacks": [
-        "TdOnGetBotAccessSettingsCallback"
+        "TdOnGetBotAccessSettingsCallback",
+        "TdOnCheckUserCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckUsersCallback"
       ],
       "callback_result_types": [
+        "user",
         "botAccessSettings"
       ],
+      "answer_kinds": [],
       "registered_name": "getmanagedbotaccesssettings",
       "handler": "process_get_managed_bot_access_settings_query",
       "provenance_line": 306,
@@ -13562,8 +14430,9 @@
       "request_types": [
         "getManagedBotAccessSettings",
         "getUser",
-        "botAccessSettings",
-        "error"
+        "error",
+        "user",
+        "botAccessSettings"
       ],
       "response_serializers": [
         "JsonBotAccessSettings"
@@ -13572,10 +14441,17 @@
     },
     {
       "callbacks": [
-        "TdOnGetBotTokenCallback"
+        "TdOnGetBotTokenCallback",
+        "TdOnCheckUserCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckUsersCallback"
       ],
       "callback_result_types": [
+        "user",
         "text"
+      ],
+      "answer_kinds": [
+        "string"
       ],
       "registered_name": "getmanagedbottoken",
       "handler": "process_get_managed_bot_token_query",
@@ -13601,6 +14477,7 @@
         "getManagedBotToken",
         "getUser",
         "error",
+        "user",
         "text"
       ],
       "response_serializers": [],
@@ -13609,6 +14486,7 @@
     {
       "callbacks": [],
       "callback_result_types": [],
+      "answer_kinds": [],
       "registered_name": "getme",
       "handler": "process_get_me_query",
       "provenance_line": 222,
@@ -13632,12 +14510,19 @@
     },
     {
       "callbacks": [
-        "TdOnGetMyCommandsCallback"
+        "TdOnGetMyCommandsCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback"
       ],
       "callback_result_types": [
+        "chatMember",
+        "chat",
         "botCommand",
         "botCommands"
       ],
+      "answer_kinds": [],
       "registered_name": "getmycommands",
       "handler": "process_get_my_commands_query",
       "provenance_line": 223,
@@ -13770,8 +14655,10 @@
         "chatPermissions",
         "getChatMember",
         "messageSenderUser",
-        "botCommands",
-        "error"
+        "chatMember",
+        "error",
+        "chat",
+        "botCommands"
       ],
       "response_serializers": [
         "JsonBotCommand"
@@ -13785,6 +14672,7 @@
       "callback_result_types": [
         "userFullInfo"
       ],
+      "answer_kinds": [],
       "registered_name": "getmydefaultadministratorrights",
       "handler": "process_get_my_default_administrator_rights_query",
       "provenance_line": 226,
@@ -13828,6 +14716,7 @@
       "callback_result_types": [
         "text"
       ],
+      "answer_kinds": [],
       "registered_name": "getmydescription",
       "handler": "process_get_my_description_query",
       "provenance_line": 232,
@@ -13862,6 +14751,7 @@
       "callback_result_types": [
         "text"
       ],
+      "answer_kinds": [],
       "registered_name": "getmyname",
       "handler": "process_get_my_name_query",
       "provenance_line": 228,
@@ -13896,6 +14786,7 @@
       "callback_result_types": [
         "text"
       ],
+      "answer_kinds": [],
       "registered_name": "getmyshortdescription",
       "handler": "process_get_my_short_description_query",
       "provenance_line": 234,
@@ -13930,6 +14821,7 @@
       "callback_result_types": [
         "starTransactions"
       ],
+      "answer_kinds": [],
       "registered_name": "getmystarbalance",
       "handler": "process_get_my_star_balance_query",
       "provenance_line": 296,
@@ -13956,6 +14848,7 @@
         "starTransactionTypeGiftPurchase",
         "starTransactions"
       ],
+      "answer_kinds": [],
       "registered_name": "getstartransactions",
       "handler": "process_get_star_transactions_query",
       "provenance_line": 297,
@@ -14006,6 +14899,9 @@
       "callback_result_types": [
         "stickerSet"
       ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "getstickerset",
       "handler": "process_get_sticker_set_query",
       "provenance_line": 395,
@@ -14041,6 +14937,7 @@
       "callback_result_types": [
         "upgradedGift"
       ],
+      "answer_kinds": [],
       "registered_name": "getuniquegift",
       "handler": "process_get_unique_gift_query",
       "provenance_line": 301,
@@ -14067,8 +14964,11 @@
       "dependencies": []
     },
     {
-      "callbacks": [],
+      "callbacks": [
+        "TdOnOkCallback"
+      ],
       "callback_result_types": [],
+      "answer_kinds": [],
       "registered_name": "getupdates",
       "handler": "process_get_updates_query",
       "provenance_line": 414,
@@ -14119,7 +15019,8 @@
         "do_get_updates"
       ],
       "request_types": [
-        "setBotUpdatesStatus"
+        "setBotUpdatesStatus",
+        "error"
       ],
       "response_serializers": [
         "JsonUpdates"
@@ -14128,11 +15029,18 @@
     },
     {
       "callbacks": [
-        "TdOnGetUserChatBoostsCallback"
+        "TdOnGetUserChatBoostsCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback"
       ],
       "callback_result_types": [
+        "chatMember",
+        "chat",
         "foundChatBoosts"
       ],
+      "answer_kinds": [],
       "registered_name": "getuserchatboosts",
       "handler": "process_get_user_chat_boosts_query",
       "provenance_line": 394,
@@ -14258,7 +15166,9 @@
         "chatPermissions",
         "getChatMember",
         "messageSenderUser",
+        "chatMember",
         "error",
+        "chat",
         "foundChatBoosts"
       ],
       "response_serializers": [
@@ -14268,11 +15178,16 @@
     },
     {
       "callbacks": [
-        "TdOnGetReceivedGiftsCallback"
+        "TdOnGetReceivedGiftsCallback",
+        "TdOnCheckUserCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckUsersCallback"
       ],
       "callback_result_types": [
+        "user",
         "receivedGifts"
       ],
+      "answer_kinds": [],
       "registered_name": "getusergifts",
       "handler": "process_get_user_gifts_query",
       "provenance_line": 344,
@@ -14428,6 +15343,7 @@
         "messageSenderUser",
         "getUser",
         "error",
+        "user",
         "receivedGifts"
       ],
       "response_serializers": [],
@@ -14435,11 +15351,16 @@
     },
     {
       "callbacks": [
-        "TdOnGetMessagesCallback"
+        "TdOnGetMessagesCallback",
+        "TdOnCheckUserCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckUsersCallback"
       ],
       "callback_result_types": [
+        "user",
         "messages"
       ],
+      "answer_kinds": [],
       "registered_name": "getuserpersonalchatmessages",
       "handler": "process_get_user_personal_chat_messages_query",
       "provenance_line": 352,
@@ -14477,6 +15398,7 @@
         "getPersonalChatHistory",
         "getUser",
         "error",
+        "user",
         "message",
         "messages"
       ],
@@ -14488,11 +15410,16 @@
     },
     {
       "callbacks": [
-        "TdOnGetUserProfileAudiosCallback"
+        "TdOnGetUserProfileAudiosCallback",
+        "TdOnCheckUserCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckUsersCallback"
       ],
       "callback_result_types": [
+        "user",
         "audios"
       ],
+      "answer_kinds": [],
       "registered_name": "getuserprofileaudios",
       "handler": "process_get_user_profile_audios_query",
       "provenance_line": 240,
@@ -14542,8 +15469,9 @@
       "request_types": [
         "getUserProfileAudios",
         "getUser",
-        "audios",
-        "error"
+        "error",
+        "user",
+        "audios"
       ],
       "response_serializers": [
         "JsonAudios"
@@ -14552,11 +15480,16 @@
     },
     {
       "callbacks": [
-        "TdOnGetUserProfilePhotosCallback"
+        "TdOnGetUserProfilePhotosCallback",
+        "TdOnCheckUserCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckUsersCallback"
       ],
       "callback_result_types": [
+        "user",
         "chatPhotos"
       ],
+      "answer_kinds": [],
       "registered_name": "getuserprofilephotos",
       "handler": "process_get_user_profile_photos_query",
       "provenance_line": 239,
@@ -14606,8 +15539,9 @@
       "request_types": [
         "getUserProfilePhotos",
         "getUser",
-        "chatPhotos",
-        "error"
+        "error",
+        "user",
+        "chatPhotos"
       ],
       "response_serializers": [
         "JsonChatPhotos"
@@ -14617,6 +15551,7 @@
     {
       "callbacks": [],
       "callback_result_types": [],
+      "answer_kinds": [],
       "registered_name": "getwebhookinfo",
       "handler": "process_get_webhook_info_query",
       "provenance_line": 417,
@@ -14632,9 +15567,17 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckUsersCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "user"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "giftpremiumsubscription",
       "handler": "process_gift_premium_subscription_query",
       "provenance_line": 304,
@@ -14720,16 +15663,27 @@
         "formattedText",
         "giftPremiumWithStars",
         "getUser",
-        "error"
+        "error",
+        "user"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "hidegeneralforumtopic",
       "handler": "process_hide_general_forum_topic_query",
       "provenance_line": 375,
@@ -14844,16 +15798,28 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "kickchatmember",
       "handler": "process_ban_chat_member_query",
       "provenance_line": 387,
@@ -15010,16 +15976,28 @@
         "chatAdministratorRights",
         "chatPermissions",
         "getChatMember",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "leavechat",
       "handler": "process_leave_chat_query",
       "provenance_line": 382,
@@ -15134,22 +16112,10 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
-      "response_serializers": [],
-      "dependencies": []
-    },
-    {
-      "callbacks": [],
-      "callback_result_types": [],
-      "registered_name": "logout",
-      "handler": "on_cmd-special-case:logout",
-      "provenance_line": 14349,
-      "arg_reads": [],
-      "downstream_arg_reads": [],
-      "rejects": [],
-      "delegates": [],
-      "request_types": [],
       "response_serializers": [],
       "dependencies": []
     },
@@ -15158,6 +16124,50 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
+      "registered_name": "logout",
+      "handler": "on_cmd-special-case:logout",
+      "provenance_line": 14349,
+      "arg_reads": [],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [
+        "do_send_request",
+        "process_check_error"
+      ],
+      "request_types": [
+        "close",
+        "logOut",
+        "error"
+      ],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [
+        "TdOnOkQueryCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckMessagesCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "pinchatmessage",
       "handler": "process_pin_chat_message_query",
       "provenance_line": 358,
@@ -15316,18 +16326,28 @@
         "getChat",
         "searchPublicChat",
         "getBusinessConnection",
-        "error"
+        "businessConnection",
+        "error",
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "messageTopicForum"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnPostStoryCallback"
+        "TdOnPostStoryCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
       "callback_result_types": [
+        "businessConnection",
         "story"
       ],
+      "answer_kinds": [],
       "registered_name": "poststory",
       "handler": "process_post_story_query",
       "provenance_line": 291,
@@ -15469,6 +16489,7 @@
         "inputRichMessageMedia",
         "newSticker",
         "getBusinessConnection",
+        "businessConnection",
         "error",
         "story"
       ],
@@ -15477,9 +16498,19 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chat",
+        "chatMember"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "promotechatmember",
       "handler": "process_promote_chat_member_query",
       "provenance_line": 383,
@@ -15950,16 +16981,24 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "error"
+        "chat",
+        "error",
+        "chatMember"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "businessConnection"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "readbusinessmessage",
       "handler": "process_read_business_message_query",
       "provenance_line": 333,
@@ -16001,6 +17040,7 @@
       "request_types": [
         "readBusinessMessage",
         "getBusinessConnection",
+        "businessConnection",
         "error"
       ],
       "response_serializers": [],
@@ -16008,9 +17048,13 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "refundstarpayment",
       "handler": "process_refund_star_payment_query",
       "provenance_line": 298,
@@ -16051,9 +17095,15 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "businessConnection"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "removebusinessaccountprofilephoto",
       "handler": "process_remove_business_account_profile_photo_query",
       "provenance_line": 339,
@@ -16094,6 +17144,7 @@
       "request_types": [
         "setBusinessAccountProfilePhoto",
         "getBusinessConnection",
+        "businessConnection",
         "error"
       ],
       "response_serializers": [],
@@ -16101,9 +17152,17 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "removechatverification",
       "handler": "process_remove_chat_verification_query",
       "provenance_line": 312,
@@ -16218,6 +17277,7 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
+        "chatMember",
         "error"
       ],
       "response_serializers": [],
@@ -16228,6 +17288,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "removemyprofilephoto",
       "handler": "process_remove_my_profile_photo_query",
       "provenance_line": 231,
@@ -16244,9 +17307,13 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "removeuserverification",
       "handler": "process_remove_user_verification_query",
       "provenance_line": 311,
@@ -16278,9 +17345,19 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "reopenforumtopic",
       "handler": "process_reopen_forum_topic_query",
       "provenance_line": 369,
@@ -16405,16 +17482,28 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "reopengeneralforumtopic",
       "handler": "process_reopen_general_forum_topic_query",
       "provenance_line": 374,
@@ -16529,17 +17618,26 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnGetBotTokenCallback"
+        "TdOnGetBotTokenCallback",
+        "TdOnCheckUserCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckUsersCallback"
       ],
       "callback_result_types": [
+        "user",
         "text"
+      ],
+      "answer_kinds": [
+        "string"
       ],
       "registered_name": "replacemanagedbottoken",
       "handler": "process_replace_managed_bot_token_query",
@@ -16565,6 +17663,7 @@
         "getManagedBotToken",
         "getUser",
         "error",
+        "user",
         "text"
       ],
       "response_serializers": [],
@@ -16572,9 +17671,17 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckUsersCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "user"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "replacestickerinset",
       "handler": "process_replace_sticker_in_set_query",
       "provenance_line": 400,
@@ -16727,18 +17834,28 @@
         "inputFileLocal",
         "inputFileRemote",
         "getUser",
-        "error"
+        "error",
+        "user"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnRepostStoryCallback"
+        "TdOnRepostStoryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
       "callback_result_types": [
+        "businessConnection",
+        "chatMember",
+        "chat",
         "story"
       ],
+      "answer_kinds": [],
       "registered_name": "repoststory",
       "handler": "process_repost_story_query",
       "provenance_line": 292,
@@ -16929,7 +18046,10 @@
         "messageSenderUser",
         "getUser",
         "getBusinessConnection",
+        "businessConnection",
         "error",
+        "chatMember",
+        "chat",
         "story"
       ],
       "response_serializers": [
@@ -16939,9 +18059,19 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chat",
+        "chatMember"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "restrictchatmember",
       "handler": "process_restrict_chat_member_query",
       "provenance_line": 388,
@@ -17146,19 +18276,28 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "error"
+        "chat",
+        "error",
+        "chatMember"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnGetChatInviteLinkCallback"
+        "TdOnGetChatInviteLinkCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
       "callback_result_types": [
+        "chatMember",
+        "chat",
         "chatInviteLink",
         "chatInviteLinks"
       ],
+      "answer_kinds": [],
       "registered_name": "revokechatinvitelink",
       "handler": "process_revoke_chat_invite_link_query",
       "provenance_line": 331,
@@ -17282,9 +18421,11 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
+        "chatMember",
+        "error",
+        "chat",
         "chatInviteLink",
-        "chatInviteLinks",
-        "error"
+        "chatInviteLinks"
       ],
       "response_serializers": [
         "JsonChatInviteLink"
@@ -17298,6 +18439,7 @@
       "callback_result_types": [
         "preparedInlineMessageId"
       ],
+      "answer_kinds": [],
       "registered_name": "savepreparedinlinemessage",
       "handler": "process_save_prepared_inline_message_query",
       "provenance_line": 320,
@@ -17687,6 +18829,7 @@
       "callback_result_types": [
         "text"
       ],
+      "answer_kinds": [],
       "registered_name": "savepreparedkeyboardbutton",
       "handler": "process_save_prepared_keyboard_button_query",
       "provenance_line": 321,
@@ -17768,8 +18911,27 @@
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "sendanimation",
       "handler": "process_send_animation_query",
       "provenance_line": 243,
@@ -18302,14 +19464,42 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "sendaudio",
       "handler": "process_send_audio_query",
       "provenance_line": 244,
@@ -18798,16 +19988,37 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "businessConnection",
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "sendchataction",
       "handler": "process_send_chat_action_query",
       "provenance_line": 269,
@@ -18962,7 +20173,10 @@
         "messageSenderUser",
         "getUser",
         "getBusinessConnection",
-        "error"
+        "businessConnection",
+        "error",
+        "chatMember",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -18972,6 +20186,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "sendchatjoinrequestwebapp",
       "handler": "process_send_chat_join_request_web_app_query",
       "provenance_line": 319,
@@ -19007,15 +20224,34 @@
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "sendchecklist",
       "handler": "process_send_checklist_query",
       "provenance_line": 261,
       "arg_reads": [
         {
           "field": "checklist",
-          "helper": "get_input_checklist",
+          "helper": "get_input_checklist/2:query:Query*+td::Slice",
           "args": [
             "ref:query",
             "str:checklist"
@@ -19399,14 +20635,42 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "sendcontact",
       "handler": "process_send_contact_query",
       "provenance_line": 258,
@@ -19825,9 +21089,18 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
@@ -19837,6 +21110,7 @@
       "callback_result_types": [
         "customRequestResult"
       ],
+      "answer_kinds": [],
       "registered_name": "sendcustomrequest",
       "handler": "process_send_custom_request_query",
       "provenance_line": 412,
@@ -19875,8 +21149,27 @@
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "senddice",
       "handler": "process_send_dice_query",
       "provenance_line": 245,
@@ -20265,14 +21558,42 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "senddocument",
       "handler": "process_send_document_query",
       "provenance_line": 246,
@@ -20748,14 +22069,42 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "sendgame",
       "handler": "process_send_game_query",
       "provenance_line": 254,
@@ -21145,16 +22494,38 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckUsersCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat",
+        "user"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "sendgift",
       "handler": "process_send_gift_query",
       "provenance_line": 303,
@@ -21348,7 +22719,10 @@
         "chatAdministratorRights",
         "chatPermissions",
         "getChatMember",
-        "error"
+        "chatMember",
+        "error",
+        "chat",
+        "user"
       ],
       "response_serializers": [],
       "dependencies": [
@@ -21371,8 +22745,27 @@
       ]
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "sendinvoice",
       "handler": "process_send_invoice_query",
       "provenance_line": 255,
@@ -22021,14 +23414,42 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "sendlivephoto",
       "handler": "process_send_live_photo_query",
       "provenance_line": 247,
@@ -22514,14 +23935,42 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "sendlocation",
       "handler": "process_send_location_query",
       "provenance_line": 256,
@@ -22971,20 +24420,42 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
       "callbacks": [
         "TdOnSendBusinessMessageAlbumCallback",
-        "TdOnSendMessageAlbumCallback"
+        "TdOnSendMessageAlbumCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
       "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
         "messages",
         "businessMessages"
       ],
+      "answer_kinds": [],
       "registered_name": "sendmediagroup",
       "handler": "process_send_media_group_query",
       "provenance_line": 268,
@@ -23345,6 +24816,12 @@
         "getChat",
         "searchPublicChat",
         "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
         "messages",
         "businessMessages"
       ],
@@ -23355,8 +24832,27 @@
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "sendmessage",
       "handler": "process_send_message_query",
       "provenance_line": 241,
@@ -23796,16 +25292,35 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "sendmessagedraft",
       "handler": "process_send_message_draft_query",
       "provenance_line": 270,
@@ -24015,14 +25530,35 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "sendpaidmedia",
       "handler": "process_send_paid_media_query",
       "provenance_line": 253,
@@ -24483,14 +26019,42 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "sendphoto",
       "handler": "process_send_photo_query",
       "provenance_line": 248,
@@ -24958,14 +26522,42 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "sendpoll",
       "handler": "process_send_poll_query",
       "provenance_line": 259,
@@ -25756,9 +27348,18 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": [
         {
           "condition_field": "is_anonymous",
@@ -25803,8 +27404,27 @@
       ]
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "sendrichmessage",
       "handler": "process_send_rich_message_query",
       "provenance_line": 242,
@@ -26277,16 +27897,35 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "sendrichmessagedraft",
       "handler": "process_send_rich_message_draft_query",
       "provenance_line": 271,
@@ -26575,14 +28214,35 @@
         "chatPermissions",
         "getChatMember",
         "messageSenderUser",
-        "getUser"
+        "getUser",
+        "chatMember",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "sendsharedwidget",
       "handler": "process_send_shared_widget_query",
       "provenance_line": 263,
@@ -27029,14 +28689,42 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "sendsticker",
       "handler": "process_send_sticker_query",
       "provenance_line": 249,
@@ -27446,14 +29134,42 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "sendvenue",
       "handler": "process_send_venue_query",
       "provenance_line": 257,
@@ -27917,14 +29633,42 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "sendvideo",
       "handler": "process_send_video_query",
       "provenance_line": 250,
@@ -28499,14 +30243,42 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "sendvideonote",
       "handler": "process_send_video_note_query",
       "provenance_line": 251,
@@ -28959,14 +30731,42 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "sendvoice",
       "handler": "process_send_voice_query",
       "provenance_line": 252,
@@ -29411,14 +31211,42 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
-      "callbacks": [],
-      "callback_result_types": [],
+      "callbacks": [
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnSendMessageCallback",
+        "TdOnReplyToCallbackQueryCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
+      ],
+      "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "message",
+        "businessMessage"
+      ],
+      "answer_kinds": [],
       "registered_name": "sendwidget",
       "handler": "process_send_widget_query",
       "provenance_line": 262,
@@ -29937,16 +31765,31 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "getBusinessConnection"
+        "getBusinessConnection",
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "forumTopic",
+        "messageTopicForum",
+        "message",
+        "businessMessage"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessage"
+      ],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "businessConnection"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setbusinessaccountbio",
       "handler": "process_set_business_account_bio_query",
       "provenance_line": 337,
@@ -29978,6 +31821,7 @@
       "request_types": [
         "setBusinessAccountBio",
         "getBusinessConnection",
+        "businessConnection",
         "error"
       ],
       "response_serializers": [],
@@ -29985,9 +31829,15 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "businessConnection"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setbusinessaccountgiftsettings",
       "handler": "process_set_business_account_gift_settings_query",
       "provenance_line": 340,
@@ -30041,6 +31891,7 @@
         "giftSettings",
         "setBusinessAccountGiftSettings",
         "getBusinessConnection",
+        "businessConnection",
         "error"
       ],
       "response_serializers": [],
@@ -30048,9 +31899,15 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "businessConnection"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setbusinessaccountname",
       "handler": "process_set_business_account_name_query",
       "provenance_line": 335,
@@ -30092,6 +31949,7 @@
       "request_types": [
         "setBusinessAccountName",
         "getBusinessConnection",
+        "businessConnection",
         "error"
       ],
       "response_serializers": [],
@@ -30099,9 +31957,15 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "businessConnection"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setbusinessaccountprofilephoto",
       "handler": "process_set_business_account_profile_photo_query",
       "provenance_line": 338,
@@ -30159,6 +32023,7 @@
         "inputFileLocal",
         "inputFileRemote",
         "getBusinessConnection",
+        "businessConnection",
         "error"
       ],
       "response_serializers": [],
@@ -30166,9 +32031,15 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "businessConnection"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setbusinessaccountusername",
       "handler": "process_set_business_account_username_query",
       "provenance_line": 336,
@@ -30200,6 +32071,7 @@
       "request_types": [
         "setBusinessAccountUsername",
         "getBusinessConnection",
+        "businessConnection",
         "error"
       ],
       "response_serializers": [],
@@ -30207,9 +32079,19 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chat",
+        "chatMember"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setchatadministratorcustomtitle",
       "handler": "process_set_chat_administrator_custom_title_query",
       "provenance_line": 384,
@@ -30346,16 +32228,28 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "error"
+        "chat",
+        "error",
+        "chatMember"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setchatdescription",
       "handler": "process_set_chat_description_query",
       "provenance_line": 357,
@@ -30479,16 +32373,28 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chat",
+        "chatMember"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setchatmembertag",
       "handler": "process_set_chat_member_tag_query",
       "provenance_line": 385,
@@ -30624,16 +32530,26 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "error"
+        "chat",
+        "error",
+        "chatMember"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckUsersCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "user"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setchatmenubutton",
       "handler": "process_set_chat_menu_button_query",
       "provenance_line": 238,
@@ -30669,7 +32585,8 @@
         "botMenuButton",
         "setMenuButton",
         "getUser",
-        "error"
+        "error",
+        "user"
       ],
       "response_serializers": [],
       "dependencies": [
@@ -30685,9 +32602,19 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setchatpermissions",
       "handler": "process_set_chat_permissions_query",
       "provenance_line": 356,
@@ -30867,16 +32794,28 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setchatphoto",
       "handler": "process_set_chat_photo_query",
       "provenance_line": 353,
@@ -31028,16 +32967,28 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chat",
+        "chatMember"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setchatstickerset",
       "handler": "process_set_chat_sticker_set_query",
       "provenance_line": 363,
@@ -31164,16 +33115,28 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "error"
+        "chat",
+        "error",
+        "chatMember"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setchattitle",
       "handler": "process_set_chat_title_query",
       "provenance_line": 355,
@@ -31297,7 +33260,9 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -31307,6 +33272,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setcustomemojistickersetthumbnail",
       "handler": "process_set_custom_emoji_sticker_set_thumbnail_query",
       "provenance_line": 404,
@@ -31343,10 +33311,24 @@
     {
       "callbacks": [
         "TdOnEditInlineMessageCallback",
-        "TdOnEditMessageCallback"
+        "TdOnEditMessageCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckMessagesCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback"
       ],
       "callback_result_types": [
-        "message"
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic"
+      ],
+      "answer_kinds": [
+        "true"
       ],
       "registered_name": "setgamescore",
       "handler": "process_set_game_score_query",
@@ -31561,8 +33543,13 @@
         "messageSenderUser",
         "getChat",
         "searchPublicChat",
+        "chat",
         "error",
-        "message"
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "messageTopicForum"
       ],
       "response_serializers": [
         "JsonMessage"
@@ -31596,9 +33583,13 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUsersCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setmanagedbotaccesssettings",
       "handler": "process_set_managed_bot_access_settings_query",
       "provenance_line": 307,
@@ -31668,9 +33659,25 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckMessagesCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setmessagereaction",
       "handler": "process_set_message_reaction_query",
       "provenance_line": 272,
@@ -31837,16 +33844,32 @@
         "getUser",
         "getChat",
         "searchPublicChat",
-        "error"
+        "chat",
+        "error",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "messageTopicForum"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setmycommands",
       "handler": "process_set_my_commands_query",
       "provenance_line": 224,
@@ -31999,7 +34022,9 @@
         "chatPermissions",
         "getChatMember",
         "messageSenderUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -32009,6 +34034,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setmydefaultadministratorrights",
       "handler": "process_set_my_default_administrator_rights_query",
       "provenance_line": 227,
@@ -32061,6 +34089,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setmydescription",
       "handler": "process_set_my_description_query",
       "provenance_line": 233,
@@ -32099,6 +34130,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setmyname",
       "handler": "process_set_my_name_query",
       "provenance_line": 229,
@@ -32137,6 +34171,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setmyprofilephoto",
       "handler": "process_set_my_profile_photo_query",
       "provenance_line": 230,
@@ -32174,6 +34211,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setmysettings",
       "handler": "process_set_my_settings_query",
       "provenance_line": 236,
@@ -32586,6 +34626,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setmyshortdescription",
       "handler": "process_set_my_short_description_query",
       "provenance_line": 235,
@@ -32621,9 +34664,17 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckUsersCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "user"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setpassportdataerrors",
       "handler": "process_set_passport_data_errors_query",
       "provenance_line": 411,
@@ -32668,7 +34719,8 @@
         "inputRichMessageMedia",
         "newSticker",
         "getUser",
-        "error"
+        "error",
+        "user"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -32678,6 +34730,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setstickeremojilist",
       "handler": "process_set_sticker_emoji_list_query",
       "provenance_line": 408,
@@ -32727,6 +34782,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setstickerkeywords",
       "handler": "process_set_sticker_keywords_query",
       "provenance_line": 409,
@@ -32809,6 +34867,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setstickermaskposition",
       "handler": "process_set_sticker_mask_position_query",
       "provenance_line": 410,
@@ -32851,6 +34912,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setstickerpositioninset",
       "handler": "process_set_sticker_position_in_set_query",
       "provenance_line": 406,
@@ -32892,9 +34956,17 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckUsersCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "user"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setstickersetthumb",
       "handler": "process_set_sticker_set_thumbnail_query",
       "provenance_line": 402,
@@ -32964,16 +35036,25 @@
         "stickerFormatWebm",
         "stickerFormatWebp",
         "getUser",
-        "error"
+        "error",
+        "user"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckUsersCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "user"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setstickersetthumbnail",
       "handler": "process_set_sticker_set_thumbnail_query",
       "provenance_line": 403,
@@ -33043,7 +35124,8 @@
         "stickerFormatWebm",
         "stickerFormatWebp",
         "getUser",
-        "error"
+        "error",
+        "user"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -33053,6 +35135,9 @@
         "TdOnOkQueryCallback"
       ],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setstickersettitle",
       "handler": "process_set_sticker_set_title_query",
       "provenance_line": 401,
@@ -33088,9 +35173,17 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckUsersCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "user"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setuseremojistatus",
       "handler": "process_set_user_emoji_status_query",
       "provenance_line": 350,
@@ -33134,7 +35227,8 @@
         "emojiStatusTypeCustomEmoji",
         "setUserEmojiStatus",
         "getUser",
-        "error"
+        "error",
+        "user"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -33142,6 +35236,9 @@
     {
       "callbacks": [],
       "callback_result_types": [],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "setwebhook",
       "handler": "process_set_webhook_query",
       "provenance_line": 415,
@@ -33286,11 +35383,27 @@
       "callbacks": [
         "TdOnEditInlineMessageCallback",
         "TdOnEditMessageCallback",
-        "TdOnReturnBusinessMessageCallback"
+        "TdOnReturnBusinessMessageCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckMessagesCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
       "callback_result_types": [
-        "businessMessage",
-        "message"
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "businessMessage"
+      ],
+      "answer_kinds": [
+        "true"
       ],
       "registered_name": "stopmessagelivelocation",
       "handler": "process_edit_message_live_location_query",
@@ -33556,9 +35669,15 @@
         "getChat",
         "searchPublicChat",
         "getBusinessConnection",
-        "businessMessage",
+        "businessConnection",
         "error",
-        "message"
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "messageTopicForum",
+        "businessMessage"
       ],
       "response_serializers": [
         "JsonMessage"
@@ -33568,12 +35687,27 @@
     {
       "callbacks": [
         "TdOnStopBusinessPollCallback",
-        "TdOnStopPollCallback"
+        "TdOnStopPollCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckMessagesCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
       "callback_result_types": [
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
         "messagePoll",
         "businessMessage"
       ],
+      "answer_kinds": [],
       "registered_name": "stoppoll",
       "handler": "process_stop_poll_query",
       "provenance_line": 260,
@@ -33758,7 +35892,14 @@
         "getChat",
         "searchPublicChat",
         "getBusinessConnection",
+        "businessConnection",
         "error",
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "messageTopicForum",
         "businessMessage"
       ],
       "response_serializers": [
@@ -33768,9 +35909,15 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "businessConnection"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "transferbusinessaccountstars",
       "handler": "process_transfer_business_account_stars_query",
       "provenance_line": 342,
@@ -33806,6 +35953,7 @@
       "request_types": [
         "transferBusinessAccountStars",
         "getBusinessConnection",
+        "businessConnection",
         "error"
       ],
       "response_serializers": [],
@@ -33813,9 +35961,15 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "businessConnection"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "transfergift",
       "handler": "process_transfer_gift_query",
       "provenance_line": 349,
@@ -33870,6 +36024,7 @@
         "messageSenderChat",
         "transferGift",
         "getBusinessConnection",
+        "businessConnection",
         "error"
       ],
       "response_serializers": [],
@@ -33877,9 +36032,19 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chat",
+        "chatMember"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "unbanchatmember",
       "handler": "process_unban_chat_member_query",
       "provenance_line": 389,
@@ -34027,16 +36192,28 @@
         "chatPermissions",
         "getChat",
         "searchPublicChat",
-        "error"
+        "chat",
+        "error",
+        "chatMember"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chat",
+        "chatMember"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "unbanchatsenderchat",
       "handler": "process_unban_chat_sender_chat_query",
       "provenance_line": 391,
@@ -34163,16 +36340,28 @@
         "messageSenderUser",
         "getUser",
         "searchPublicChat",
-        "error"
+        "chat",
+        "error",
+        "chatMember"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "unhidegeneralforumtopic",
       "handler": "process_unhide_general_forum_topic_query",
       "provenance_line": 376,
@@ -34287,16 +36476,28 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "unpinallchatmessages",
       "handler": "process_unpin_all_chat_messages_query",
       "provenance_line": 360,
@@ -34411,16 +36612,28 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "unpinallforumtopicmessages",
       "handler": "process_unpin_all_forum_topic_messages_query",
       "provenance_line": 371,
@@ -34545,16 +36758,28 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "unpinallgeneralforumtopicmessages",
       "handler": "process_unpin_all_general_forum_topic_messages_query",
       "provenance_line": 377,
@@ -34669,7 +36894,9 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -34677,10 +36904,26 @@
     {
       "callbacks": [
         "TdOnGetChatPinnedMessageToUnpinCallback",
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckForumTopicCallback",
+        "TdOnCheckMessageCallback",
+        "TdOnCheckMessagesCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
       "callback_result_types": [
-        "message"
+        "businessConnection",
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic"
+      ],
+      "answer_kinds": [
+        "true"
       ],
       "registered_name": "unpinchatmessage",
       "handler": "process_unpin_chat_message_query",
@@ -34824,17 +37067,29 @@
         "getChat",
         "searchPublicChat",
         "getBusinessConnection",
+        "businessConnection",
         "error",
-        "message"
+        "chat",
+        "chatMember",
+        "messages",
+        "message",
+        "forumTopic",
+        "messageTopicForum"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnUpgradeGiftCallback"
+        "TdOnUpgradeGiftCallback",
+        "TdOnCheckBusinessConnectionCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "businessConnection"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "upgradegift",
       "handler": "process_upgrade_gift_query",
       "provenance_line": 348,
@@ -34897,6 +37152,7 @@
       "request_types": [
         "upgradeGift",
         "getBusinessConnection",
+        "businessConnection",
         "error"
       ],
       "response_serializers": [],
@@ -34904,11 +37160,16 @@
     },
     {
       "callbacks": [
-        "TdOnReturnFileCallback"
+        "TdOnReturnFileCallback",
+        "TdOnCheckUserCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckUsersCallback"
       ],
       "callback_result_types": [
+        "user",
         "file"
       ],
+      "answer_kinds": [],
       "registered_name": "uploadstickerfile",
       "handler": "process_upload_sticker_file_query",
       "provenance_line": 397,
@@ -34976,6 +37237,7 @@
         "uploadStickerFile",
         "getUser",
         "error",
+        "user",
         "file"
       ],
       "response_serializers": [
@@ -34994,9 +37256,19 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckChatCallback",
+        "TdOnCheckChatNoFailCallback",
+        "TdOnGetChatMemberCallback",
+        "TdOnCheckUserNoFailCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chatMember",
+        "chat"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "verifychat",
       "handler": "process_verify_chat_query",
       "provenance_line": 310,
@@ -35152,16 +37424,26 @@
         "getChatMember",
         "messageSenderUser",
         "getUser",
-        "error"
+        "chatMember",
+        "error",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": []
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnCheckUserCallback",
+        "TdOnCheckUserNoFailCallback",
+        "TdOnCheckUsersCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "user"
+      ],
+      "answer_kinds": [
+        "true"
+      ],
       "registered_name": "verifyuser",
       "handler": "process_verify_user_query",
       "provenance_line": 309,
@@ -35226,7 +37508,8 @@
         "messageSenderUser",
         "setMessageSenderBotVerification",
         "getUser",
-        "error"
+        "error",
+        "user"
       ],
       "response_serializers": [],
       "dependencies": []
