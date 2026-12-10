@@ -11,7 +11,7 @@ fn description_links_keep_their_targets() {
 <h4><a href="#botfullinfo">BotFullInfo</a></h4><p>Basic bot information.</p>
 <table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td>id</td><td>Integer</td><td>Optional. Unique <a href="#botfullinfo">identifier</a> here, see <a href="https://telegram.org/faq">FAQ</a></td></tr>
+<tr><td>id</td><td>Integer</td><td>Optional. Unique <a href="#botfullinfo">identifier</a> here, see <a href="https://telegram.org/faq">FAQ</a>. Requires the <em>can_manage_stories</em> right and <strong>must</strong> use <code>code</code></td></tr>
 </tbody></table>"##;
     let parsed = get(html).expect("mini doc parses");
     let method = &parsed.methods[0];
@@ -34,6 +34,10 @@ fn description_links_keep_their_targets() {
     );
     assert_eq!(
         fields[0].description,
-        "Optional. Unique identifier here, see FAQ"
+        "Optional. Unique identifier here, see FAQ. Requires the can_manage_stories right and must use code"
+    );
+    assert_eq!(
+        fields[0].description_md,
+        "Optional. Unique [identifier] here, see [FAQ]. Requires the _can_manage_stories_ right and **must** use `code`"
     );
 }
