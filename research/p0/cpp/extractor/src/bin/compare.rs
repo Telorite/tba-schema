@@ -249,6 +249,10 @@ fn main() {
                         .iter()
                         .filter_map(|v| v.as_str().map(|x| x.strip_prefix("Json").unwrap_or(x).to_string()))
                         .collect();
+                    let cb_result_match = arr(o, "callback_result_types")
+                        .iter()
+                        .filter_map(|v| v.as_str())
+                        .any(|rt| ret_refs.iter().any(|r| norm_name(rt) == norm_name(r)));
                     let ret_verdict = if ret_refs.is_empty() {
                         "Unknown"
                     } else if sers.iter().any(|ser| {
@@ -257,6 +261,10 @@ fn main() {
                                 || norm_name(ser) == format!("{}s", norm_name(r))
                         })
                     }) {
+                        "Equal"
+                    } else if cb_result_match {
+                        // Callback on_result receives exactly the
+                        // documented result type from TDLib.
                         "Equal"
                     } else if !ret_refs.is_empty() {
                         // TL constructor result as secondary evidence:

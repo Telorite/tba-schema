@@ -77,7 +77,7 @@
   "method_arg_diffs": [
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_new_sticker/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_new_sticker/3:query)",
       "field": "auto",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -87,7 +87,7 @@
       },
       "method": "addStickerToSet",
       "observed_helpers": [
-        "get_new_sticker/3"
+        "get_new_sticker/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -139,7 +139,7 @@
             "ref:r_value",
             "str:auto"
           ],
-          "helper": "get_new_sticker/3",
+          "helper": "get_new_sticker/3:query",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12275,
@@ -223,7 +223,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_mask_position/2)",
+      "detail": "C++ reads arg not in documented args (helpers: get_mask_position/2:query)",
       "field": "mask_position",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -233,7 +233,7 @@
       },
       "method": "addStickerToSet",
       "observed_helpers": [
-        "get_mask_position/2"
+        "get_mask_position/2:query"
       ],
       "overall": "Different",
       "properties": {
@@ -284,7 +284,7 @@
             "ref:query",
             "str:mask_position"
           ],
-          "helper": "get_mask_position/2",
+          "helper": "get_mask_position/2:query",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12292,
@@ -379,7 +379,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "png_sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -389,7 +389,7 @@
       },
       "method": "addStickerToSet",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -441,7 +441,7 @@
             "str:png_sticker",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12287,
@@ -681,7 +681,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "tgs_sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -691,7 +691,7 @@
       },
       "method": "addStickerToSet",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -743,7 +743,7 @@
             "str:tgs_sticker",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12294,
@@ -849,7 +849,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "webm_sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -859,7 +859,7 @@
       },
       "method": "addStickerToSet",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -911,7 +911,7 @@
             "str:webm_sticker",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12298,
@@ -1611,7 +1611,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_link_preview_options)",
+      "detail": "C++ reads arg not in documented args (helpers: get_link_preview_options/1:other)",
       "field": "disable_web_page_preview",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -1621,7 +1621,7 @@
       },
       "method": "answerGuestQuery",
       "observed_helpers": [
-        "get_link_preview_options"
+        "get_link_preview_options/1:other"
       ],
       "overall": "Different",
       "properties": {
@@ -1671,8 +1671,8 @@
           "args": [
             "ref:to_bool+ref:query+str:disable_web_page_preview"
           ],
-          "helper": "get_link_preview_options",
-          "helper_kind": "reject-if-empty",
+          "helper": "get_link_preview_options/1:other",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12607,
           "via": "get_inline_query_result->get_link_preview_options"
@@ -2647,7 +2647,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_message_text/4)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_message_text/4:other)",
       "field": "text",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -2657,7 +2657,7 @@
       },
       "method": "answerGuestQuery",
       "observed_helpers": [
-        "get_input_message_text/4"
+        "get_input_message_text/4:other"
       ],
       "overall": "Different",
       "properties": {
@@ -2710,7 +2710,7 @@
             "ref:query+str:parse_mode",
             "ref:get_input_entities+ref:query+str:entities"
           ],
-          "helper": "get_input_message_text/4",
+          "helper": "get_input_message_text/4:other",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12636,
@@ -2722,7 +2722,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -2732,7 +2732,7 @@
       },
       "method": "answerGuestQuery",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -2784,7 +2784,7 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
@@ -2796,7 +2796,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumbnail",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -2806,7 +2806,7 @@
       },
       "method": "answerGuestQuery",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -2858,7 +2858,7 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
@@ -2943,7 +2943,7 @@
     },
     {
       "classification": "insufficient-evidence",
-      "detail": "documented required=false but C++ helper get_inline_query_results_button (reject-if-empty) rejects absent; may be conditional call",
+      "detail": "documented required=false but C++ helper get_inline_query_results_button/1:slice (reject-if-empty) rejects absent; may be conditional call",
       "documented": {
         "default": null,
         "kind": "reference",
@@ -2963,7 +2963,7 @@
         "args": [
           "ref:operator->+ref:query+str:button"
         ],
-        "helper": "get_inline_query_results_button",
+        "helper": "get_inline_query_results_button/1:slice",
         "helper_kind": "reject-if-empty",
         "reads": 2
       },
@@ -2990,7 +2990,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "mixed reads [\"get_inline_query_results_button\", \"direct-query-arg\"]; rejecting reads may be conditional",
+          "detail": "mixed reads [\"get_inline_query_results_button/1:slice\", \"direct-query-arg\"]; rejecting reads may be conditional",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -3015,7 +3015,7 @@
           "args": [
             "ref:operator->+ref:query+str:button"
           ],
-          "helper": "get_inline_query_results_button",
+          "helper": "get_inline_query_results_button/1:slice",
           "helper_kind": "reject-if-empty",
           "layer": "direct",
           "line": 16211,
@@ -3136,7 +3136,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_link_preview_options)",
+      "detail": "C++ reads arg not in documented args (helpers: get_link_preview_options/1:other)",
       "field": "disable_web_page_preview",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -3146,7 +3146,7 @@
       },
       "method": "answerInlineQuery",
       "observed_helpers": [
-        "get_link_preview_options"
+        "get_link_preview_options/1:other"
       ],
       "overall": "Different",
       "properties": {
@@ -3196,8 +3196,8 @@
           "args": [
             "ref:to_bool+ref:query+str:disable_web_page_preview"
           ],
-          "helper": "get_link_preview_options",
-          "helper_kind": "reject-if-empty",
+          "helper": "get_link_preview_options/1:other",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12607,
           "via": "get_inline_query_results->get_inline_query_result->get_link_preview_options"
@@ -4495,7 +4495,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_message_text/4)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_message_text/4:other)",
       "field": "text",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -4505,7 +4505,7 @@
       },
       "method": "answerInlineQuery",
       "observed_helpers": [
-        "get_input_message_text/4"
+        "get_input_message_text/4:other"
       ],
       "overall": "Different",
       "properties": {
@@ -4558,7 +4558,7 @@
             "ref:query+str:parse_mode",
             "ref:get_input_entities+ref:query+str:entities"
           ],
-          "helper": "get_input_message_text/4",
+          "helper": "get_input_message_text/4:other",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12636,
@@ -4570,7 +4570,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -4580,7 +4580,7 @@
       },
       "method": "answerInlineQuery",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -4632,7 +4632,7 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
@@ -4644,7 +4644,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumbnail",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -4654,7 +4654,7 @@
       },
       "method": "answerInlineQuery",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -4706,7 +4706,7 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
@@ -5399,7 +5399,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_link_preview_options)",
+      "detail": "C++ reads arg not in documented args (helpers: get_link_preview_options/1:other)",
       "field": "disable_web_page_preview",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -5409,7 +5409,7 @@
       },
       "method": "answerWebAppQuery",
       "observed_helpers": [
-        "get_link_preview_options"
+        "get_link_preview_options/1:other"
       ],
       "overall": "Different",
       "properties": {
@@ -5459,8 +5459,8 @@
           "args": [
             "ref:to_bool+ref:query+str:disable_web_page_preview"
           ],
-          "helper": "get_link_preview_options",
-          "helper_kind": "reject-if-empty",
+          "helper": "get_link_preview_options/1:other",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12607,
           "via": "get_inline_query_result->get_link_preview_options"
@@ -6352,7 +6352,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_message_text/4)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_message_text/4:other)",
       "field": "text",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -6362,7 +6362,7 @@
       },
       "method": "answerWebAppQuery",
       "observed_helpers": [
-        "get_input_message_text/4"
+        "get_input_message_text/4:other"
       ],
       "overall": "Different",
       "properties": {
@@ -6415,7 +6415,7 @@
             "ref:query+str:parse_mode",
             "ref:get_input_entities+ref:query+str:entities"
           ],
-          "helper": "get_input_message_text/4",
+          "helper": "get_input_message_text/4:other",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12636,
@@ -6427,7 +6427,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -6437,7 +6437,7 @@
       },
       "method": "answerWebAppQuery",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -6489,7 +6489,7 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
@@ -6501,7 +6501,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumbnail",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -6511,7 +6511,7 @@
       },
       "method": "answerWebAppQuery",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -6563,7 +6563,7 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
@@ -10397,7 +10397,7 @@
     },
     {
       "classification": "doc-required-vs-cpp-optional-or-unobserved",
-      "detail": "documented required=true but C++ helper get_forum_topic_id/2 (default-if-empty) does not reject absent",
+      "detail": "documented required=true but C++ helper get_forum_topic_id/2:query (default-if-empty) does not reject absent",
       "documented": {
         "default": null,
         "kind": "integer",
@@ -10418,7 +10418,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -10454,7 +10454,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_forum_topic_id/2\"]; absent arg is defaulted/coerced server-side",
+          "detail": "only lenient reads [\"get_forum_topic_id/2:query\"]; absent arg is defaulted/coerced server-side",
           "verdict": "Different"
         },
         "sentinel": {
@@ -10480,7 +10480,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 16993,
@@ -12872,7 +12872,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -12934,7 +12934,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -14814,7 +14814,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -14876,7 +14876,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 15094,
@@ -20373,7 +20373,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_new_sticker/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_new_sticker/3:query)",
       "field": "auto",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -20383,7 +20383,7 @@
       },
       "method": "createNewStickerSet",
       "observed_helpers": [
-        "get_new_sticker/3"
+        "get_new_sticker/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -20435,7 +20435,7 @@
             "ref:r_value",
             "str:auto"
           ],
-          "helper": "get_new_sticker/3",
+          "helper": "get_new_sticker/3:query",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12275,
@@ -20601,7 +20601,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_mask_position/2)",
+      "detail": "C++ reads arg not in documented args (helpers: get_mask_position/2:query)",
       "field": "mask_position",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -20611,7 +20611,7 @@
       },
       "method": "createNewStickerSet",
       "observed_helpers": [
-        "get_mask_position/2"
+        "get_mask_position/2:query"
       ],
       "overall": "Different",
       "properties": {
@@ -20662,7 +20662,7 @@
             "ref:query",
             "str:mask_position"
           ],
-          "helper": "get_mask_position/2",
+          "helper": "get_mask_position/2:query",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12292,
@@ -20845,7 +20845,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "png_sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -20855,7 +20855,7 @@
       },
       "method": "createNewStickerSet",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -20907,7 +20907,7 @@
             "str:png_sticker",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12287,
@@ -21074,7 +21074,7 @@
     },
     {
       "classification": "insufficient-evidence",
-      "detail": "documented required=false but C++ helper get_sticker_type (reject-if-empty) rejects absent; may be conditional call",
+      "detail": "documented required=false but C++ helper get_sticker_type/1:slice (reject-if-empty) rejects absent; may be conditional call",
       "documented": {
         "default": "regular",
         "kind": "string",
@@ -21094,7 +21094,7 @@
         "args": [
           "ref:operator->+ref:query+str:sticker_type"
         ],
-        "helper": "get_sticker_type",
+        "helper": "get_sticker_type/1:slice",
         "helper_kind": "reject-if-empty",
         "reads": 2
       },
@@ -21121,7 +21121,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "mixed reads [\"get_sticker_type\", \"direct-query-arg\"]; rejecting reads may be conditional",
+          "detail": "mixed reads [\"get_sticker_type/1:slice\", \"direct-query-arg\"]; rejecting reads may be conditional",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -21146,7 +21146,7 @@
           "args": [
             "ref:operator->+ref:query+str:sticker_type"
           ],
-          "helper": "get_sticker_type",
+          "helper": "get_sticker_type/1:slice",
           "helper_kind": "reject-if-empty",
           "layer": "direct",
           "line": 17524,
@@ -21261,7 +21261,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "tgs_sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -21271,7 +21271,7 @@
       },
       "method": "createNewStickerSet",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -21323,7 +21323,7 @@
             "str:tgs_sticker",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12294,
@@ -21512,7 +21512,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "webm_sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -21522,7 +21522,7 @@
       },
       "method": "createNewStickerSet",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -21574,7 +21574,7 @@
             "str:webm_sticker",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12298,
@@ -26622,7 +26622,7 @@
     },
     {
       "classification": "doc-required-vs-cpp-optional-or-unobserved",
-      "detail": "documented required=true but C++ helper get_forum_topic_id/2 (default-if-empty) does not reject absent",
+      "detail": "documented required=true but C++ helper get_forum_topic_id/2:query (default-if-empty) does not reject absent",
       "documented": {
         "default": null,
         "kind": "integer",
@@ -26643,7 +26643,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -26679,7 +26679,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_forum_topic_id/2\"]; absent arg is defaulted/coerced server-side",
+          "detail": "only lenient reads [\"get_forum_topic_id/2:query\"]; absent arg is defaulted/coerced server-side",
           "verdict": "Different"
         },
         "sentinel": {
@@ -26705,7 +26705,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 17017,
@@ -34280,7 +34280,7 @@
           "ref:query",
           "str:media"
         ],
-        "helper": "get_input_media/2",
+        "helper": "get_input_media/2:query",
         "helper_kind": "delegate-parser",
         "reads": 1
       },
@@ -34307,7 +34307,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"get_input_media/2\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"get_input_media/2:query\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -34333,7 +34333,7 @@
             "ref:query",
             "str:media"
           ],
-          "helper": "get_input_media/2",
+          "helper": "get_input_media/2:query",
           "helper_kind": "delegate-parser",
           "layer": "direct",
           "line": 15694,
@@ -36074,7 +36074,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_link_preview_options)",
+      "detail": "C++ reads arg not in documented args (helpers: get_link_preview_options/1:other)",
       "field": "disable_web_page_preview",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -36084,7 +36084,7 @@
       },
       "method": "editEphemeralMessageText",
       "observed_helpers": [
-        "get_link_preview_options"
+        "get_link_preview_options/1:other"
       ],
       "overall": "Different",
       "properties": {
@@ -36134,8 +36134,8 @@
           "args": [
             "ref:to_bool+ref:query+str:disable_web_page_preview"
           ],
-          "helper": "get_link_preview_options",
-          "helper_kind": "reject-if-empty",
+          "helper": "get_link_preview_options/1:other",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12607,
           "via": "get_input_message_text->get_link_preview_options"
@@ -37067,7 +37067,7 @@
     },
     {
       "classification": "insufficient-evidence",
-      "detail": "documented required=false but C++ helper get_input_message_text/4 (reject-if-empty) rejects absent; may be conditional call",
+      "detail": "documented required=false but C++ helper get_input_message_text/4:other (reject-if-empty) rejects absent; may be conditional call",
       "documented": {
         "default": null,
         "kind": "string",
@@ -37090,7 +37090,7 @@
           "ref:query+str:parse_mode",
           "ref:get_input_entities+ref:query+str:entities"
         ],
-        "helper": "get_input_message_text/4",
+        "helper": "get_input_message_text/4:other",
         "helper_kind": "reject-if-empty",
         "reads": 1
       },
@@ -37117,7 +37117,7 @@
           "verdict": "Unknown"
         },
         "required": {
-          "detail": "mixed reads [\"get_input_message_text/4\"]; rejecting reads may be conditional",
+          "detail": "mixed reads [\"get_input_message_text/4:other\"]; rejecting reads may be conditional",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -37145,7 +37145,7 @@
             "ref:query+str:parse_mode",
             "ref:get_input_entities+ref:query+str:entities"
           ],
-          "helper": "get_input_message_text/4",
+          "helper": "get_input_message_text/4:other",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12636,
@@ -37157,7 +37157,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -37167,7 +37167,7 @@
       },
       "method": "editEphemeralMessageText",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -37219,7 +37219,7 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
@@ -37231,7 +37231,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumbnail",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -37241,7 +37241,7 @@
       },
       "method": "editEphemeralMessageText",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -37293,7 +37293,7 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
@@ -37831,7 +37831,7 @@
     },
     {
       "classification": "doc-required-vs-cpp-optional-or-unobserved",
-      "detail": "documented required=true but C++ helper get_forum_topic_id/2 (default-if-empty) does not reject absent",
+      "detail": "documented required=true but C++ helper get_forum_topic_id/2:query (default-if-empty) does not reject absent",
       "documented": {
         "default": null,
         "kind": "integer",
@@ -37852,7 +37852,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -37888,7 +37888,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_forum_topic_id/2\"]; absent arg is defaulted/coerced server-side",
+          "detail": "only lenient reads [\"get_forum_topic_id/2:query\"]; absent arg is defaulted/coerced server-side",
           "verdict": "Different"
         },
         "sentinel": {
@@ -37914,7 +37914,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 16976,
@@ -43206,7 +43206,7 @@
           "ref:query",
           "str:media"
         ],
-        "helper": "get_input_media/2",
+        "helper": "get_input_media/2:query",
         "helper_kind": "delegate-parser",
         "reads": 1
       },
@@ -43233,7 +43233,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"get_input_media/2\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"get_input_media/2:query\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -43259,7 +43259,7 @@
             "ref:query",
             "str:media"
           ],
-          "helper": "get_input_media/2",
+          "helper": "get_input_media/2:query",
           "helper_kind": "delegate-parser",
           "layer": "direct",
           "line": 15470,
@@ -45146,7 +45146,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_link_preview_options)",
+      "detail": "C++ reads arg not in documented args (helpers: get_link_preview_options/1:other)",
       "field": "disable_web_page_preview",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -45156,7 +45156,7 @@
       },
       "method": "editMessageText",
       "observed_helpers": [
-        "get_link_preview_options"
+        "get_link_preview_options/1:other"
       ],
       "overall": "Different",
       "properties": {
@@ -45206,8 +45206,8 @@
           "args": [
             "ref:to_bool+ref:query+str:disable_web_page_preview"
           ],
-          "helper": "get_link_preview_options",
-          "helper_kind": "reject-if-empty",
+          "helper": "get_link_preview_options/1:other",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12607,
           "via": "get_input_message_text->get_link_preview_options"
@@ -46122,7 +46122,7 @@
     },
     {
       "classification": "insufficient-evidence",
-      "detail": "documented required=false but C++ helper get_input_message_text/4 (reject-if-empty) rejects absent; may be conditional call",
+      "detail": "documented required=false but C++ helper get_input_message_text/4:other (reject-if-empty) rejects absent; may be conditional call",
       "documented": {
         "default": null,
         "kind": "string",
@@ -46145,7 +46145,7 @@
           "ref:query+str:parse_mode",
           "ref:get_input_entities+ref:query+str:entities"
         ],
-        "helper": "get_input_message_text/4",
+        "helper": "get_input_message_text/4:other",
         "helper_kind": "reject-if-empty",
         "reads": 1
       },
@@ -46172,7 +46172,7 @@
           "verdict": "Unknown"
         },
         "required": {
-          "detail": "mixed reads [\"get_input_message_text/4\"]; rejecting reads may be conditional",
+          "detail": "mixed reads [\"get_input_message_text/4:other\"]; rejecting reads may be conditional",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -46200,7 +46200,7 @@
             "ref:query+str:parse_mode",
             "ref:get_input_entities+ref:query+str:entities"
           ],
-          "helper": "get_input_message_text/4",
+          "helper": "get_input_message_text/4:other",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12636,
@@ -46212,7 +46212,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -46222,7 +46222,7 @@
       },
       "method": "editMessageText",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -46274,7 +46274,7 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
@@ -46286,7 +46286,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumbnail",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -46296,7 +46296,7 @@
       },
       "method": "editMessageText",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -46348,7 +46348,7 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
@@ -50322,7 +50322,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -50384,7 +50384,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -52068,7 +52068,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -52130,7 +52130,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 15161,
@@ -70544,7 +70544,7 @@
     },
     {
       "classification": "doc-required-vs-cpp-optional-or-unobserved",
-      "detail": "documented required=true but C++ helper get_forum_topic_id/2 (default-if-empty) does not reject absent",
+      "detail": "documented required=true but C++ helper get_forum_topic_id/2:query (default-if-empty) does not reject absent",
       "documented": {
         "default": null,
         "kind": "integer",
@@ -70565,7 +70565,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -70601,7 +70601,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_forum_topic_id/2\"]; absent arg is defaulted/coerced server-side",
+          "detail": "only lenient reads [\"get_forum_topic_id/2:query\"]; absent arg is defaulted/coerced server-side",
           "verdict": "Different"
         },
         "sentinel": {
@@ -70627,7 +70627,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 17005,
@@ -71485,7 +71485,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_new_sticker/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_new_sticker/3:query)",
       "field": "auto",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -71495,7 +71495,7 @@
       },
       "method": "replaceStickerInSet",
       "observed_helpers": [
-        "get_new_sticker/3"
+        "get_new_sticker/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -71547,7 +71547,7 @@
             "ref:r_value",
             "str:auto"
           ],
-          "helper": "get_new_sticker/3",
+          "helper": "get_new_sticker/3:query",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12275,
@@ -71631,7 +71631,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_mask_position/2)",
+      "detail": "C++ reads arg not in documented args (helpers: get_mask_position/2:query)",
       "field": "mask_position",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -71641,7 +71641,7 @@
       },
       "method": "replaceStickerInSet",
       "observed_helpers": [
-        "get_mask_position/2"
+        "get_mask_position/2:query"
       ],
       "overall": "Different",
       "properties": {
@@ -71692,7 +71692,7 @@
             "ref:query",
             "str:mask_position"
           ],
-          "helper": "get_mask_position/2",
+          "helper": "get_mask_position/2:query",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12292,
@@ -71872,7 +71872,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "png_sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -71882,7 +71882,7 @@
       },
       "method": "replaceStickerInSet",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -71934,7 +71934,7 @@
             "str:png_sticker",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12287,
@@ -72174,7 +72174,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "tgs_sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -72184,7 +72184,7 @@
       },
       "method": "replaceStickerInSet",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -72236,7 +72236,7 @@
             "str:tgs_sticker",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12294,
@@ -72342,7 +72342,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "webm_sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -72352,7 +72352,7 @@
       },
       "method": "replaceStickerInSet",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -72404,7 +72404,7 @@
             "str:webm_sticker",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12298,
@@ -75577,7 +75577,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_link_preview_options)",
+      "detail": "C++ reads arg not in documented args (helpers: get_link_preview_options/1:other)",
       "field": "disable_web_page_preview",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -75587,7 +75587,7 @@
       },
       "method": "savePreparedInlineMessage",
       "observed_helpers": [
-        "get_link_preview_options"
+        "get_link_preview_options/1:other"
       ],
       "overall": "Different",
       "properties": {
@@ -75637,8 +75637,8 @@
           "args": [
             "ref:to_bool+ref:query+str:disable_web_page_preview"
           ],
-          "helper": "get_link_preview_options",
-          "helper_kind": "reject-if-empty",
+          "helper": "get_link_preview_options/1:other",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12607,
           "via": "get_inline_query_result->get_link_preview_options"
@@ -76530,7 +76530,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_message_text/4)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_message_text/4:other)",
       "field": "text",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -76540,7 +76540,7 @@
       },
       "method": "savePreparedInlineMessage",
       "observed_helpers": [
-        "get_input_message_text/4"
+        "get_input_message_text/4:other"
       ],
       "overall": "Different",
       "properties": {
@@ -76593,7 +76593,7 @@
             "ref:query+str:parse_mode",
             "ref:get_input_entities+ref:query+str:entities"
           ],
-          "helper": "get_input_message_text/4",
+          "helper": "get_input_message_text/4:other",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12636,
@@ -76605,7 +76605,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -76615,7 +76615,7 @@
       },
       "method": "savePreparedInlineMessage",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -76667,7 +76667,7 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
@@ -76679,7 +76679,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumbnail",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -76689,7 +76689,7 @@
       },
       "method": "savePreparedInlineMessage",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -76741,7 +76741,7 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
@@ -77346,7 +77346,7 @@
           "str:animation",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file/3",
+        "helper": "get_input_file/3:query",
         "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
@@ -77373,7 +77373,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"get_input_file/3:query\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -77400,7 +77400,7 @@
             "str:animation",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14688,
@@ -78777,7 +78777,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -78839,7 +78839,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -79732,7 +79732,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -79742,7 +79742,7 @@
       },
       "method": "sendAnimation",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -79794,7 +79794,7 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
@@ -79828,7 +79828,7 @@
           "str:thumbnail",
           "CXXBoolLiteralExpr"
         ],
-        "helper": "get_input_file/3",
+        "helper": "get_input_file/3:query",
         "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
@@ -79882,7 +79882,7 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
@@ -80244,7 +80244,7 @@
           "str:audio",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file/3",
+        "helper": "get_input_file/3:query",
         "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
@@ -80271,7 +80271,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"get_input_file/3:query\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -80298,7 +80298,7 @@
             "str:audio",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14708,
@@ -81487,7 +81487,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -81549,7 +81549,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -82437,7 +82437,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -82447,7 +82447,7 @@
       },
       "method": "sendAudio",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -82499,7 +82499,7 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
@@ -82533,7 +82533,7 @@
           "str:thumbnail",
           "CXXBoolLiteralExpr"
         ],
-        "helper": "get_input_file/3",
+        "helper": "get_input_file/3:query",
         "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
@@ -82587,7 +82587,7 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
@@ -83251,7 +83251,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -83313,7 +83313,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 15271,
@@ -84793,7 +84793,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_forum_topic_id/2)",
+      "detail": "C++ reads arg not in documented args (helpers: get_forum_topic_id/2:query)",
       "field": "message_thread_id",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -84803,7 +84803,7 @@
       },
       "method": "sendChecklist",
       "observed_helpers": [
-        "get_forum_topic_id/2"
+        "get_forum_topic_id/2:query"
       ],
       "overall": "Different",
       "properties": {
@@ -84854,7 +84854,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -86858,7 +86858,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -86920,7 +86920,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -89019,7 +89019,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -89081,7 +89081,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -91029,7 +91029,7 @@
           "str:document",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file/3",
+        "helper": "get_input_file/3:query",
         "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
@@ -91056,7 +91056,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"get_input_file/3:query\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -91083,7 +91083,7 @@
             "str:document",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14732,
@@ -91283,7 +91283,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -91345,7 +91345,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -92150,7 +92150,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -92160,7 +92160,7 @@
       },
       "method": "sendDocument",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -92212,7 +92212,7 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
@@ -92246,7 +92246,7 @@
           "str:thumbnail",
           "CXXBoolLiteralExpr"
         ],
-        "helper": "get_input_file/3",
+        "helper": "get_input_file/3:query",
         "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
@@ -92300,7 +92300,7 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
@@ -93491,7 +93491,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -93553,7 +93553,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -96920,7 +96920,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -96982,7 +96982,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -100866,7 +100866,7 @@
           "str:live_photo",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file/3",
+        "helper": "get_input_file/3:query",
         "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
@@ -100893,7 +100893,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"get_input_file/3:query\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -100920,7 +100920,7 @@
             "str:live_photo",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14763,
@@ -101036,7 +101036,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -101098,7 +101098,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -101288,7 +101288,7 @@
           "str:photo",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file/3",
+        "helper": "get_input_file/3:query",
         "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
@@ -101315,7 +101315,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"get_input_file/3:query\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -101342,7 +101342,7 @@
             "str:photo",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14767,
@@ -103662,7 +103662,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -103724,7 +103724,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -105600,7 +105600,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -105662,7 +105662,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 15209,
@@ -107097,7 +107097,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_link_preview_options)",
+      "detail": "C++ reads arg not in documented args (helpers: get_link_preview_options/1:other)",
       "field": "disable_web_page_preview",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -107107,7 +107107,7 @@
       },
       "method": "sendMessage",
       "observed_helpers": [
-        "get_link_preview_options"
+        "get_link_preview_options/1:other"
       ],
       "overall": "Different",
       "properties": {
@@ -107157,8 +107157,8 @@
           "args": [
             "ref:to_bool+ref:query+str:disable_web_page_preview"
           ],
-          "helper": "get_link_preview_options",
-          "helper_kind": "reject-if-empty",
+          "helper": "get_link_preview_options/1:other",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12607,
           "via": "get_input_message_text->get_link_preview_options"
@@ -107528,7 +107528,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -107590,7 +107590,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -108418,7 +108418,7 @@
           "ref:query+str:parse_mode",
           "ref:get_input_entities+ref:query+str:entities"
         ],
-        "helper": "get_input_message_text/4",
+        "helper": "get_input_message_text/4:other",
         "helper_kind": "reject-if-empty",
         "reads": 1
       },
@@ -108445,7 +108445,7 @@
           "verdict": "Unknown"
         },
         "required": {
-          "detail": "reject-kind reads present but none is the strong get_required_string_arg form: [\"get_input_message_text/4\"]",
+          "detail": "reject-kind reads present but none is the strong get_required_string_arg form: [\"get_input_message_text/4:other\"]",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -108473,7 +108473,7 @@
             "ref:query+str:parse_mode",
             "ref:get_input_entities+ref:query+str:entities"
           ],
-          "helper": "get_input_message_text/4",
+          "helper": "get_input_message_text/4:other",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12636,
@@ -109311,7 +109311,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -109373,7 +109373,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 15302,
@@ -111086,7 +111086,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -111148,7 +111148,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -113618,7 +113618,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -113680,7 +113680,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -113870,7 +113870,7 @@
           "str:photo",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file/3",
+        "helper": "get_input_file/3:query",
         "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
@@ -113897,7 +113897,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"get_input_file/3:query\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -113924,7 +113924,7 @@
             "str:photo",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14748,
@@ -116736,7 +116736,7 @@
           "ref:query",
           "str:explanation_media"
         ],
-        "helper": "get_input_poll_media/2",
+        "helper": "get_input_poll_media/2:query",
         "helper_kind": "delegate-parser",
         "reads": 1
       },
@@ -116789,7 +116789,7 @@
             "ref:query",
             "str:explanation_media"
           ],
-          "helper": "get_input_poll_media/2",
+          "helper": "get_input_poll_media/2:query",
           "helper_kind": "delegate-parser",
           "layer": "direct",
           "line": 14947,
@@ -117173,7 +117173,7 @@
           "ref:query",
           "str:media"
         ],
-        "helper": "get_input_poll_media/2",
+        "helper": "get_input_poll_media/2:query",
         "helper_kind": "delegate-parser",
         "reads": 1
       },
@@ -117226,7 +117226,7 @@
             "ref:query",
             "str:media"
           ],
-          "helper": "get_input_poll_media/2",
+          "helper": "get_input_poll_media/2:query",
           "helper_kind": "delegate-parser",
           "layer": "direct",
           "line": 14991,
@@ -117238,7 +117238,7 @@
             "ref:object+str:media",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_poll_media/3",
+          "helper": "get_input_poll_media/3:query",
           "helper_kind": "delegate-parser",
           "layer": "downstream",
           "line": 13796,
@@ -117442,7 +117442,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -117504,7 +117504,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -120195,7 +120195,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -120257,7 +120257,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -121062,7 +121062,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -121072,7 +121072,7 @@
       },
       "method": "sendRichMessage",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -121124,7 +121124,7 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
@@ -121136,7 +121136,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumbnail",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -121146,7 +121146,7 @@
       },
       "method": "sendRichMessage",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -121198,7 +121198,7 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
@@ -122172,7 +122172,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -122234,7 +122234,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 15321,
@@ -122484,7 +122484,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -122494,7 +122494,7 @@
       },
       "method": "sendRichMessageDraft",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -122546,7 +122546,7 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
@@ -122558,7 +122558,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumbnail",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -122568,7 +122568,7 @@
       },
       "method": "sendRichMessageDraft",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -122620,7 +122620,7 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
@@ -123977,7 +123977,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -124039,7 +124039,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -126218,7 +126218,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -126280,7 +126280,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -126939,7 +126939,7 @@
           "str:sticker",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file/3",
+        "helper": "get_input_file/3:query",
         "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
@@ -126966,7 +126966,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"get_input_file/3:query\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -126993,7 +126993,7 @@
             "str:sticker",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14783,
@@ -128875,7 +128875,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -128937,7 +128937,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -130703,7 +130703,7 @@
           "str:cover",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file/3",
+        "helper": "get_input_file/3:query",
         "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
@@ -130757,7 +130757,7 @@
             "str:cover",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14803,
@@ -131422,7 +131422,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -131484,7 +131484,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -132565,7 +132565,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -132575,7 +132575,7 @@
       },
       "method": "sendVideo",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -132627,7 +132627,7 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
@@ -132661,7 +132661,7 @@
           "str:thumbnail",
           "CXXBoolLiteralExpr"
         ],
-        "helper": "get_input_file/3",
+        "helper": "get_input_file/3:query",
         "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
@@ -132715,7 +132715,7 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
@@ -132749,7 +132749,7 @@
           "str:video",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file/3",
+        "helper": "get_input_file/3:query",
         "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
@@ -132776,7 +132776,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"get_input_file/3:query\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -132803,7 +132803,7 @@
             "str:video",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14795,
@@ -134246,7 +134246,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -134308,7 +134308,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -135029,7 +135029,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -135039,7 +135039,7 @@
       },
       "method": "sendVideoNote",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -135091,7 +135091,7 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
@@ -135125,7 +135125,7 @@
           "str:thumbnail",
           "CXXBoolLiteralExpr"
         ],
-        "helper": "get_input_file/3",
+        "helper": "get_input_file/3:query",
         "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
@@ -135179,7 +135179,7 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
@@ -135213,7 +135213,7 @@
           "str:video_note",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file/3",
+        "helper": "get_input_file/3:query",
         "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
@@ -135240,7 +135240,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"get_input_file/3:query\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -135267,7 +135267,7 @@
             "str:video_note",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14819,
@@ -136684,7 +136684,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -136746,7 +136746,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -137573,7 +137573,7 @@
           "str:voice",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file/3",
+        "helper": "get_input_file/3:query",
         "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
@@ -137600,7 +137600,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"get_input_file/3:query\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -137627,7 +137627,7 @@
             "str:voice",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14834,
@@ -139339,7 +139339,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -139401,7 +139401,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -145261,7 +145261,7 @@
           "str:photo",
           "CXXBoolLiteralExpr"
         ],
-        "helper": "get_input_file/3",
+        "helper": "get_input_file/3:query",
         "helper_kind": "delegate-or-unknown",
         "reads": 2
       },
@@ -145288,7 +145288,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"get_input_file/3\", \"direct-query-arg\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"get_input_file/3:query\", \"direct-query-arg\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -145315,7 +145315,7 @@
             "str:photo",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 16755,
@@ -152412,7 +152412,7 @@
         "args": [
           "ref:operator->+ref:query+str:emoji_list"
         ],
-        "helper": "get_sticker_emojis",
+        "helper": "get_sticker_emojis/1:slice",
         "helper_kind": "reject",
         "reads": 2
       },
@@ -152439,7 +152439,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "reject-kind reads present but none is the strong get_required_string_arg form: [\"get_sticker_emojis\", \"direct-query-arg\"]",
+          "detail": "reject-kind reads present but none is the strong get_required_string_arg form: [\"get_sticker_emojis/1:slice\", \"direct-query-arg\"]",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -152464,7 +152464,7 @@
           "args": [
             "ref:operator->+ref:query+str:emoji_list"
           ],
-          "helper": "get_sticker_emojis",
+          "helper": "get_sticker_emojis/1:slice",
           "helper_kind": "reject",
           "layer": "direct",
           "line": 17633,
@@ -152738,7 +152738,7 @@
     },
     {
       "classification": "insufficient-evidence",
-      "detail": "documented required=false but C++ helper get_mask_position/2 (reject-if-empty) rejects absent; may be conditional call",
+      "detail": "documented required=false but C++ helper get_mask_position/2:query (reject-if-empty) rejects absent; may be conditional call",
       "documented": {
         "default": null,
         "kind": "reference",
@@ -152759,7 +152759,7 @@
           "ref:query",
           "str:mask_position"
         ],
-        "helper": "get_mask_position/2",
+        "helper": "get_mask_position/2:query",
         "helper_kind": "reject-if-empty",
         "reads": 1
       },
@@ -152786,7 +152786,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "mixed reads [\"get_mask_position/2\"]; rejecting reads may be conditional",
+          "detail": "mixed reads [\"get_mask_position/2:query\"]; rejecting reads may be conditional",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -152812,7 +152812,7 @@
             "ref:query",
             "str:mask_position"
           ],
-          "helper": "get_mask_position/2",
+          "helper": "get_mask_position/2:query",
           "helper_kind": "reject-if-empty",
           "layer": "direct",
           "line": 17669,
@@ -153271,7 +153271,7 @@
     },
     {
       "classification": "legacy-or-undocumented",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -153281,7 +153281,7 @@
       },
       "method": "setStickerSetThumbnail",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -153333,7 +153333,7 @@
             "str:thumb",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 17582,
@@ -153366,7 +153366,7 @@
           "str:thumbnail",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file/3",
+        "helper": "get_input_file/3:query",
         "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
@@ -153420,7 +153420,7 @@
             "str:thumbnail",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 17580,
@@ -160492,7 +160492,7 @@
     },
     {
       "classification": "doc-required-vs-cpp-optional-or-unobserved",
-      "detail": "documented required=true but C++ helper get_forum_topic_id/2 (default-if-empty) does not reject absent",
+      "detail": "documented required=true but C++ helper get_forum_topic_id/2:query (default-if-empty) does not reject absent",
       "documented": {
         "default": null,
         "kind": "integer",
@@ -160513,7 +160513,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id/2",
+        "helper": "get_forum_topic_id/2:query",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -160549,7 +160549,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_forum_topic_id/2\"]; absent arg is defaulted/coerced server-side",
+          "detail": "only lenient reads [\"get_forum_topic_id/2:query\"]; absent arg is defaulted/coerced server-side",
           "verdict": "Different"
         },
         "sentinel": {
@@ -160575,7 +160575,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 17029,
@@ -162468,7 +162468,7 @@
     },
     {
       "classification": "legacy-or-undocumented",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
       "field": "png_sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -162478,7 +162478,7 @@
       },
       "method": "uploadStickerFile",
       "observed_helpers": [
-        "get_input_file/3"
+        "get_input_file/3:query"
       ],
       "overall": "Different",
       "properties": {
@@ -162530,7 +162530,7 @@
             "str:png_sticker",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 17504,
@@ -162563,7 +162563,7 @@
           "str:sticker",
           "CXXBoolLiteralExpr"
         ],
-        "helper": "get_input_file/3",
+        "helper": "get_input_file/3:query",
         "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
@@ -162590,7 +162590,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"get_input_file/3:query\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -162617,7 +162617,7 @@
             "str:sticker",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 17501,
@@ -175464,8 +175464,8 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_ephemeral_message_parameters",
-      "detail": "request-side object; decoded by C++ helper get_ephemeral_message_parameters (no serializer by design)",
+      "decoder_helper": "get_ephemeral_message_parameters/1:jsonvalue",
+      "detail": "request-side object; decoded by C++ helper get_ephemeral_message_parameters/1:jsonvalue (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
         "evidence": "request-side object decoded by C++ helper get_ephemeral_message_parameters; no serializer exists by design (request-side object; decoded by C++ helper get_ephemeral_message_parameters (no serializer by design))",
@@ -176961,8 +176961,8 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_suggested_post_info",
-      "detail": "request-side object; decoded by C++ helper get_input_suggested_post_info (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
         "evidence": "request-side object decoded by C++ helper get_input_suggested_post_info; no serializer exists by design (request-side object; decoded by C++ helper get_input_suggested_post_info (no serializer by design))",
@@ -176983,8 +176983,8 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_reply_markup",
-      "detail": "request-side object; decoded by C++ helper get_reply_markup (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
         "evidence": "request-side object decoded by C++ helper get_reply_markup; no serializer exists by design (request-side object; decoded by C++ helper get_reply_markup (no serializer by design))",
@@ -177115,8 +177115,8 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_reply_markup",
-      "detail": "request-side object; decoded by C++ helper get_reply_markup (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
         "evidence": "request-side object decoded by C++ helper get_reply_markup; no serializer exists by design (request-side object; decoded by C++ helper get_reply_markup (no serializer by design))",
@@ -177601,8 +177601,8 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_reply_markup",
-      "detail": "request-side object; decoded by C++ helper get_reply_markup (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
         "evidence": "request-side object decoded by C++ helper get_reply_markup; no serializer exists by design (request-side object; decoded by C++ helper get_reply_markup (no serializer by design))",
@@ -178776,8 +178776,8 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_bot_command_scope",
-      "detail": "request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design)",
+      "decoder_helper": "check_bot_command_scope",
+      "detail": "request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
         "evidence": "request-side object decoded by C++ helper get_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design))",
@@ -178798,8 +178798,8 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_bot_command_scope",
-      "detail": "request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design)",
+      "decoder_helper": "check_bot_command_scope",
+      "detail": "request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
         "evidence": "request-side object decoded by C++ helper get_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design))",
@@ -178820,8 +178820,8 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_bot_command_scope",
-      "detail": "request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design)",
+      "decoder_helper": "check_bot_command_scope",
+      "detail": "request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
         "evidence": "request-side object decoded by C++ helper get_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design))",
@@ -178842,8 +178842,8 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_bot_command_scope",
-      "detail": "request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design)",
+      "decoder_helper": "check_bot_command_scope",
+      "detail": "request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
         "evidence": "request-side object decoded by C++ helper get_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design))",
@@ -178864,8 +178864,8 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_bot_command_scope",
-      "detail": "request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design)",
+      "decoder_helper": "check_bot_command_scope",
+      "detail": "request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
         "evidence": "request-side object decoded by C++ helper get_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design))",
@@ -178886,8 +178886,8 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_bot_command_scope",
-      "detail": "request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design)",
+      "decoder_helper": "check_bot_command_scope",
+      "detail": "request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
         "evidence": "request-side object decoded by C++ helper get_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design))",
@@ -178908,8 +178908,8 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_bot_command_scope",
-      "detail": "request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design)",
+      "decoder_helper": "check_bot_command_scope",
+      "detail": "request-side object; decoded by C++ helper check_bot_command_scope (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
         "evidence": "request-side object decoded by C++ helper get_bot_command_scope; no serializer exists by design (request-side object; decoded by C++ helper get_bot_command_scope (no serializer by design))",
@@ -180225,8 +180225,8 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_rich_message/1",
-      "detail": "request-side object; decoded by C++ helper get_input_rich_message/1 (no serializer by design)",
+      "decoder_helper": "get_input_rich_message/1:query",
+      "detail": "request-side object; decoded by C++ helper get_input_rich_message/1:query (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
         "evidence": "request-side object decoded by C++ helper get_input_rich_message/1; no serializer exists by design (request-side object; decoded by C++ helper get_input_rich_message/1 (no serializer by design))",
@@ -182260,8 +182260,8 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_results_button",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_results_button (no serializer by design)",
+      "decoder_helper": "get_inline_query_results_button/1:jsonvalue",
+      "detail": "request-side object; decoded by C++ helper get_inline_query_results_button/1:jsonvalue (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
         "evidence": "request-side object decoded by C++ helper get_inline_query_results_button; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_results_button (no serializer by design))",

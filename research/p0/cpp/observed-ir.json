@@ -161,7 +161,15 @@
       ]
     },
     {
-      "name": "get_accepted_gift_types",
+      "name": "get_accepted_gift_types/1:jsonvalue",
+      "kind": "reject",
+      "patterns": [
+        "status-error",
+        "json-decode"
+      ]
+    },
+    {
+      "name": "get_accepted_gift_types/1:query",
       "kind": "reject-if-empty",
       "patterns": [
         "status-error",
@@ -206,7 +214,16 @@
       ]
     },
     {
-      "name": "get_bot_command_scope",
+      "name": "get_bot_command_scope/1:jsonvalue",
+      "kind": "reject-if-empty",
+      "patterns": [
+        "status-error",
+        "empty-check",
+        "json-decode"
+      ]
+    },
+    {
+      "name": "get_bot_command_scope/1:query",
       "kind": "reject-if-empty",
       "patterns": [
         "status-error",
@@ -229,7 +246,15 @@
       "patterns": []
     },
     {
-      "name": "get_bot_menu_button",
+      "name": "get_bot_menu_button/1:jsonvalue",
+      "kind": "reject",
+      "patterns": [
+        "status-error",
+        "json-decode"
+      ]
+    },
+    {
+      "name": "get_bot_menu_button/1:query",
       "kind": "reject-if-empty",
       "patterns": [
         "status-error",
@@ -280,7 +305,15 @@
       "patterns": []
     },
     {
-      "name": "get_chat_administrator_rights",
+      "name": "get_chat_administrator_rights/1:jsonvalue",
+      "kind": "reject",
+      "patterns": [
+        "status-error",
+        "json-decode"
+      ]
+    },
+    {
+      "name": "get_chat_administrator_rights/1:query",
       "kind": "reject-if-empty",
       "patterns": [
         "status-error",
@@ -340,7 +373,15 @@
       ]
     },
     {
-      "name": "get_ephemeral_message_parameters",
+      "name": "get_ephemeral_message_parameters/1:jsonvalue",
+      "kind": "reject",
+      "patterns": [
+        "status-error",
+        "json-decode"
+      ]
+    },
+    {
+      "name": "get_ephemeral_message_parameters/1:query",
       "kind": "reject-if-empty",
       "patterns": [
         "status-error",
@@ -358,12 +399,12 @@
       ]
     },
     {
-      "name": "get_forum_topic_id/1",
+      "name": "get_forum_topic_id/1:other",
       "kind": "delegate-or-unknown",
       "patterns": []
     },
     {
-      "name": "get_forum_topic_id/2",
+      "name": "get_forum_topic_id/2:query",
       "kind": "default-if-empty",
       "patterns": [
         "empty-check",
@@ -419,7 +460,7 @@
       ]
     },
     {
-      "name": "get_inline_query_result/2",
+      "name": "get_inline_query_result/2:query",
       "kind": "reject-if-empty",
       "patterns": [
         "status-error",
@@ -428,7 +469,7 @@
       ]
     },
     {
-      "name": "get_inline_query_result/3",
+      "name": "get_inline_query_result/3:query",
       "kind": "reject-if-empty",
       "patterns": [
         "status-error",
@@ -446,7 +487,15 @@
       ]
     },
     {
-      "name": "get_inline_query_results_button",
+      "name": "get_inline_query_results_button/1:jsonvalue",
+      "kind": "reject",
+      "patterns": [
+        "status-error",
+        "json-decode"
+      ]
+    },
+    {
+      "name": "get_inline_query_results_button/1:slice",
       "kind": "reject-if-empty",
       "patterns": [
         "status-error",
@@ -471,7 +520,7 @@
       ]
     },
     {
-      "name": "get_input_chat_photo/1",
+      "name": "get_input_chat_photo/1:query",
       "kind": "delegate-parser",
       "patterns": [
         "status-error",
@@ -480,7 +529,7 @@
       ]
     },
     {
-      "name": "get_input_chat_photo/2",
+      "name": "get_input_chat_photo/2:query",
       "kind": "delegate-parser",
       "patterns": [
         "status-error",
@@ -512,19 +561,19 @@
       ]
     },
     {
-      "name": "get_input_file/3",
+      "name": "get_input_file/3:query",
       "kind": "delegate-or-unknown",
       "patterns": []
     },
     {
-      "name": "get_input_file/4",
+      "name": "get_input_file/4:query",
       "kind": "default-if-empty",
       "patterns": [
         "empty-check"
       ]
     },
     {
-      "name": "get_input_media/2",
+      "name": "get_input_media/2:query",
       "kind": "delegate-parser",
       "patterns": [
         "status-error",
@@ -532,7 +581,7 @@
       ]
     },
     {
-      "name": "get_input_media/3",
+      "name": "get_input_media/3:query",
       "kind": "delegate-parser",
       "patterns": [
         "status-error",
@@ -540,7 +589,7 @@
       ]
     },
     {
-      "name": "get_input_media/8",
+      "name": "get_input_media/8:query",
       "kind": "delegate-parser",
       "patterns": [
         "status-error",
@@ -588,12 +637,12 @@
       ]
     },
     {
-      "name": "get_input_message_text/1",
+      "name": "get_input_message_text/1:query",
       "kind": "delegate-or-unknown",
       "patterns": []
     },
     {
-      "name": "get_input_message_text/4",
+      "name": "get_input_message_text/4:other",
       "kind": "reject-if-empty",
       "patterns": [
         "status-error",
@@ -640,7 +689,7 @@
       ]
     },
     {
-      "name": "get_input_poll_media/2",
+      "name": "get_input_poll_media/2:query",
       "kind": "delegate-parser",
       "patterns": [
         "status-error",
@@ -649,7 +698,7 @@
       ]
     },
     {
-      "name": "get_input_poll_media/3",
+      "name": "get_input_poll_media/3:query",
       "kind": "delegate-parser",
       "patterns": [
         "status-error",
@@ -665,7 +714,7 @@
       ]
     },
     {
-      "name": "get_input_rich_message/1",
+      "name": "get_input_rich_message/1:query",
       "kind": "delegate-parser",
       "patterns": [
         "status-error",
@@ -674,7 +723,7 @@
       ]
     },
     {
-      "name": "get_input_rich_message/2",
+      "name": "get_input_rich_message/2:query",
       "kind": "delegate-parser",
       "patterns": [
         "status-error",
@@ -720,7 +769,7 @@
       ]
     },
     {
-      "name": "get_input_story_content/1",
+      "name": "get_input_story_content/1:query",
       "kind": "delegate-parser",
       "patterns": [
         "status-error",
@@ -729,7 +778,7 @@
       ]
     },
     {
-      "name": "get_input_story_content/2",
+      "name": "get_input_story_content/2:query",
       "kind": "delegate-parser",
       "patterns": [
         "status-error",
@@ -737,7 +786,15 @@
       ]
     },
     {
-      "name": "get_input_suggested_post_info",
+      "name": "get_input_suggested_post_info/1:jsonvalue",
+      "kind": "delegate-parser",
+      "patterns": [
+        "status-error",
+        "json-decode"
+      ]
+    },
+    {
+      "name": "get_input_suggested_post_info/1:query",
       "kind": "delegate-parser",
       "patterns": [
         "status-error",
@@ -746,12 +803,12 @@
       ]
     },
     {
-      "name": "get_input_thumbnail/1",
+      "name": "get_input_thumbnail/1:query",
       "kind": "delegate-or-unknown",
       "patterns": []
     },
     {
-      "name": "get_input_thumbnail/3",
+      "name": "get_input_thumbnail/3:query",
       "kind": "delegate-parser",
       "patterns": [
         "empty-check",
@@ -821,7 +878,20 @@
       ]
     },
     {
-      "name": "get_link_preview_options",
+      "name": "get_link_preview_options/1:jsonvalue",
+      "kind": "reject",
+      "patterns": [
+        "status-error",
+        "json-decode"
+      ]
+    },
+    {
+      "name": "get_link_preview_options/1:other",
+      "kind": "delegate-or-unknown",
+      "patterns": []
+    },
+    {
+      "name": "get_link_preview_options/1:query",
       "kind": "reject-if-empty",
       "patterns": [
         "status-error",
@@ -835,17 +905,23 @@
       "patterns": []
     },
     {
-      "name": "get_location",
-      "kind": "reject-if-empty",
+      "name": "get_location/1:jsonobject",
+      "kind": "delegate-or-unknown",
       "patterns": [
-        "status-error",
-        "empty-check",
-        "to-double",
         "json-decode"
       ]
     },
     {
-      "name": "get_mask_position/1",
+      "name": "get_location/1:query",
+      "kind": "reject-if-empty",
+      "patterns": [
+        "status-error",
+        "empty-check",
+        "to-double"
+      ]
+    },
+    {
+      "name": "get_mask_position/1:jsonvalue",
       "kind": "reject",
       "patterns": [
         "status-error",
@@ -853,7 +929,7 @@
       ]
     },
     {
-      "name": "get_mask_position/2",
+      "name": "get_mask_position/2:query",
       "kind": "reject-if-empty",
       "patterns": [
         "status-error",
@@ -905,7 +981,7 @@
       "patterns": []
     },
     {
-      "name": "get_new_sticker/1",
+      "name": "get_new_sticker/1:query",
       "kind": "reject",
       "patterns": [
         "status-error",
@@ -913,7 +989,7 @@
       ]
     },
     {
-      "name": "get_new_sticker/3",
+      "name": "get_new_sticker/3:query",
       "kind": "reject-if-empty",
       "patterns": [
         "status-error",
@@ -986,7 +1062,12 @@
       ]
     },
     {
-      "name": "get_passport_element_type",
+      "name": "get_passport_element_type/1:other",
+      "kind": "delegate-or-unknown",
+      "patterns": []
+    },
+    {
+      "name": "get_passport_element_type/1:slice",
       "kind": "delegate-or-unknown",
       "patterns": []
     },
@@ -1023,7 +1104,7 @@
       ]
     },
     {
-      "name": "get_reply_markup",
+      "name": "get_reply_markup/2:jsonvalue",
       "kind": "reject-if-empty",
       "patterns": [
         "status-error",
@@ -1032,7 +1113,24 @@
       ]
     },
     {
-      "name": "get_reply_parameters",
+      "name": "get_reply_markup/2:query",
+      "kind": "reject-if-empty",
+      "patterns": [
+        "status-error",
+        "empty-check",
+        "json-decode"
+      ]
+    },
+    {
+      "name": "get_reply_parameters/1:jsonvalue",
+      "kind": "reject",
+      "patterns": [
+        "status-error",
+        "json-decode"
+      ]
+    },
+    {
+      "name": "get_reply_parameters/1:query",
       "kind": "reject-if-empty",
       "patterns": [
         "status-error",
@@ -1108,7 +1206,14 @@
       "patterns": []
     },
     {
-      "name": "get_sticker_emojis",
+      "name": "get_sticker_emojis/1:jsonvalue",
+      "kind": "reject",
+      "patterns": [
+        "status-error"
+      ]
+    },
+    {
+      "name": "get_sticker_emojis/1:slice",
       "kind": "reject",
       "patterns": [
         "status-error",
@@ -1143,7 +1248,12 @@
       ]
     },
     {
-      "name": "get_sticker_type",
+      "name": "get_sticker_type/1:other",
+      "kind": "delegate-or-unknown",
+      "patterns": []
+    },
+    {
+      "name": "get_sticker_type/1:slice",
       "kind": "reject-if-empty",
       "patterns": [
         "status-error",
@@ -1298,6 +1408,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "addstickertoset",
       "handler": "process_add_sticker_to_set_query",
       "provenance_line": 399,
@@ -1334,7 +1445,7 @@
         },
         {
           "field": "auto",
-          "helper": "get_new_sticker/3",
+          "helper": "get_new_sticker/3:query",
           "args": [
             "ref:query",
             "ref:r_value",
@@ -1372,7 +1483,7 @@
         },
         {
           "field": "png_sticker",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:png_sticker",
@@ -1383,7 +1494,7 @@
         },
         {
           "field": "mask_position",
-          "helper": "get_mask_position/2",
+          "helper": "get_mask_position/2:query",
           "args": [
             "ref:query",
             "str:mask_position"
@@ -1393,7 +1504,7 @@
         },
         {
           "field": "tgs_sticker",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:tgs_sticker",
@@ -1404,7 +1515,7 @@
         },
         {
           "field": "webm_sticker",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:webm_sticker",
@@ -1449,6 +1560,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "answercallbackquery",
       "handler": "process_answer_callback_query_query",
       "provenance_line": 322,
@@ -1526,6 +1638,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "answerchatjoinrequestquery",
       "handler": "process_answer_chat_join_request_query_query",
       "provenance_line": 318,
@@ -1575,6 +1688,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "answercustomquery",
       "handler": "process_answer_custom_query_query",
       "provenance_line": 413,
@@ -1611,6 +1725,9 @@
     {
       "callbacks": [
         "TdOnAnswerWebAppQueryCallback"
+      ],
+      "callback_result_types": [
+        "inlineMessageId"
       ],
       "registered_name": "answerguestquery",
       "handler": "process_answer_guest_query_query",
@@ -1692,7 +1809,7 @@
         },
         {
           "field": "disable_web_page_preview",
-          "helper": "get_link_preview_options",
+          "helper": "get_link_preview_options/1:other",
           "args": [
             "ref:to_bool+ref:query+str:disable_web_page_preview"
           ],
@@ -1701,7 +1818,7 @@
         },
         {
           "field": "text",
-          "helper": "get_input_message_text/4",
+          "helper": "get_input_message_text/4:other",
           "args": [
             "ref:query+str:text",
             "ref:move+ref:link_preview_options",
@@ -1773,7 +1890,7 @@
         },
         {
           "field": "thumbnail",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumbnail",
@@ -1784,7 +1901,7 @@
         },
         {
           "field": "thumb",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumb",
@@ -1925,6 +2042,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "answerinlinequery",
       "handler": "process_answer_inline_query_query",
       "provenance_line": 317,
@@ -1980,7 +2098,7 @@
         },
         {
           "field": "button",
-          "helper": "get_inline_query_results_button",
+          "helper": "get_inline_query_results_button/1:slice",
           "args": [
             "ref:operator->+ref:query+str:button"
           ],
@@ -2090,7 +2208,7 @@
         },
         {
           "field": "disable_web_page_preview",
-          "helper": "get_link_preview_options",
+          "helper": "get_link_preview_options/1:other",
           "args": [
             "ref:to_bool+ref:query+str:disable_web_page_preview"
           ],
@@ -2099,7 +2217,7 @@
         },
         {
           "field": "text",
-          "helper": "get_input_message_text/4",
+          "helper": "get_input_message_text/4:other",
           "args": [
             "ref:query+str:text",
             "ref:move+ref:link_preview_options",
@@ -2171,7 +2289,7 @@
         },
         {
           "field": "thumbnail",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumbnail",
@@ -2182,7 +2300,7 @@
         },
         {
           "field": "thumb",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumb",
@@ -2319,6 +2437,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "answerprecheckoutquery",
       "handler": "process_answer_pre_checkout_query_query",
       "provenance_line": 325,
@@ -2375,6 +2494,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "answershippingquery",
       "handler": "process_answer_shipping_query_query",
       "provenance_line": 324,
@@ -2453,6 +2573,9 @@
     {
       "callbacks": [
         "TdOnAnswerWebAppQueryCallback"
+      ],
+      "callback_result_types": [
+        "inlineMessageId"
       ],
       "registered_name": "answerwebappquery",
       "handler": "process_answer_web_app_query_query",
@@ -2534,7 +2657,7 @@
         },
         {
           "field": "disable_web_page_preview",
-          "helper": "get_link_preview_options",
+          "helper": "get_link_preview_options/1:other",
           "args": [
             "ref:to_bool+ref:query+str:disable_web_page_preview"
           ],
@@ -2543,7 +2666,7 @@
         },
         {
           "field": "text",
-          "helper": "get_input_message_text/4",
+          "helper": "get_input_message_text/4:other",
           "args": [
             "ref:query+str:text",
             "ref:move+ref:link_preview_options",
@@ -2615,7 +2738,7 @@
         },
         {
           "field": "thumbnail",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumbnail",
@@ -2626,7 +2749,7 @@
         },
         {
           "field": "thumb",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumb",
@@ -2767,6 +2890,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "answerwidgetquery",
       "handler": "process_answer_widget_query_query",
       "provenance_line": 323,
@@ -2804,6 +2928,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "approvechatjoinrequest",
       "handler": "process_approve_chat_join_request_query",
       "provenance_line": 392,
@@ -2938,6 +3063,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "approvesuggestedpost",
       "handler": "process_approve_suggested_post_query",
       "provenance_line": 361,
@@ -3084,6 +3210,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "banchatmember",
       "handler": "process_ban_chat_member_query",
       "provenance_line": 386,
@@ -3249,6 +3376,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "banchatsenderchat",
       "handler": "process_ban_chat_sender_chat_query",
       "provenance_line": 390,
@@ -3394,6 +3522,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "close",
       "handler": "on_cmd-special-case:close",
       "provenance_line": 14341,
@@ -3409,6 +3538,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "closeforumtopic",
       "handler": "process_close_forum_topic_query",
       "provenance_line": 368,
@@ -3424,7 +3554,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -3542,6 +3672,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "closegeneralforumtopic",
       "handler": "process_close_general_forum_topic_query",
       "provenance_line": 373,
@@ -3665,6 +3796,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "convertgifttostars",
       "handler": "process_convert_gift_to_stars_query",
       "provenance_line": 346,
@@ -3703,6 +3835,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "copymessage",
       "handler": "process_copy_message_query",
       "provenance_line": 264,
@@ -3801,7 +3934,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -4176,6 +4309,10 @@
       "callbacks": [
         "TdOnForwardMessagesCallback"
       ],
+      "callback_result_types": [
+        "message",
+        "messages"
+      ],
       "registered_name": "copymessages",
       "handler": "process_copy_messages_query",
       "provenance_line": 265,
@@ -4191,7 +4328,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -4441,6 +4578,10 @@
       "callbacks": [
         "TdOnGetChatInviteLinkCallback"
       ],
+      "callback_result_types": [
+        "chatInviteLink",
+        "chatInviteLinks"
+      ],
       "registered_name": "createchatinvitelink",
       "handler": "process_create_chat_invite_link_query",
       "provenance_line": 327,
@@ -4621,6 +4762,10 @@
       "callbacks": [
         "TdOnGetChatInviteLinkCallback"
       ],
+      "callback_result_types": [
+        "chatInviteLink",
+        "chatInviteLinks"
+      ],
       "registered_name": "createchatsubscriptioninvitelink",
       "handler": "process_create_chat_subscription_invite_link_query",
       "provenance_line": 328,
@@ -4784,6 +4929,9 @@
       "callbacks": [
         "TdOnGetForumTopicInfoCallback"
       ],
+      "callback_result_types": [
+        "forumTopicInfo"
+      ],
       "registered_name": "createforumtopic",
       "handler": "process_create_forum_topic_query",
       "provenance_line": 366,
@@ -4941,6 +5089,9 @@
     {
       "callbacks": [
         "TdOnCreateInvoiceLinkCallback"
+      ],
+      "callback_result_types": [
+        "httpUrl"
       ],
       "registered_name": "createinvoicelink",
       "handler": "process_create_invoice_link_query",
@@ -5256,6 +5407,9 @@
       "callbacks": [
         "TdOnReturnStickerSetCallback"
       ],
+      "callback_result_types": [
+        "stickerSet"
+      ],
       "registered_name": "createnewstickerset",
       "handler": "process_create_new_sticker_set_query",
       "provenance_line": 398,
@@ -5308,7 +5462,7 @@
         },
         {
           "field": "sticker_type",
-          "helper": "get_sticker_type",
+          "helper": "get_sticker_type/1:slice",
           "args": [
             "ref:operator->+ref:query+str:sticker_type"
           ],
@@ -5373,7 +5527,7 @@
         },
         {
           "field": "auto",
-          "helper": "get_new_sticker/3",
+          "helper": "get_new_sticker/3:query",
           "args": [
             "ref:query",
             "ref:r_value",
@@ -5411,7 +5565,7 @@
         },
         {
           "field": "png_sticker",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:png_sticker",
@@ -5422,7 +5576,7 @@
         },
         {
           "field": "mask_position",
-          "helper": "get_mask_position/2",
+          "helper": "get_mask_position/2:query",
           "args": [
             "ref:query",
             "str:mask_position"
@@ -5432,7 +5586,7 @@
         },
         {
           "field": "tgs_sticker",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:tgs_sticker",
@@ -5443,7 +5597,7 @@
         },
         {
           "field": "webm_sticker",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:webm_sticker",
@@ -5493,6 +5647,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "declinechatjoinrequest",
       "handler": "process_decline_chat_join_request_query",
       "provenance_line": 393,
@@ -5627,6 +5782,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "declinesuggestedpost",
       "handler": "process_decline_suggested_post_query",
       "provenance_line": 362,
@@ -5773,6 +5929,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "deleteallmessagereactions",
       "handler": "process_delete_all_message_reactions_query",
       "provenance_line": 290,
@@ -5927,6 +6084,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "deletebusinessaccountgift",
       "handler": "process_delete_business_account_gift_query",
       "provenance_line": 347,
@@ -5967,6 +6125,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "deletebusinessmessages",
       "handler": "process_delete_business_messages_query",
       "provenance_line": 334,
@@ -6009,6 +6168,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "deletechatphoto",
       "handler": "process_delete_chat_photo_query",
       "provenance_line": 354,
@@ -6132,6 +6292,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "deletechatstickerset",
       "handler": "process_delete_chat_sticker_set_query",
       "provenance_line": 364,
@@ -6258,6 +6419,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "deleteephemeralmessage",
       "handler": "process_delete_ephemeral_message_query",
       "provenance_line": 288,
@@ -6404,6 +6566,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "deleteforumtopic",
       "handler": "process_delete_forum_topic_query",
       "provenance_line": 370,
@@ -6419,7 +6582,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -6537,6 +6700,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "deletemessage",
       "handler": "process_delete_message_query",
       "provenance_line": 286,
@@ -6674,6 +6838,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "deletemessagereaction",
       "handler": "process_delete_message_reaction_query",
       "provenance_line": 289,
@@ -6842,6 +7007,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "deletemessages",
       "handler": "process_delete_messages_query",
       "provenance_line": 287,
@@ -6977,6 +7143,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "deletemycommands",
       "handler": "process_delete_my_commands_query",
       "provenance_line": 225,
@@ -7118,6 +7285,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "deletestickerfromset",
       "handler": "process_delete_sticker_from_set_query",
       "provenance_line": 407,
@@ -7148,6 +7316,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "deletestickerset",
       "handler": "process_delete_sticker_set_query",
       "provenance_line": 405,
@@ -7176,6 +7345,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "deletestory",
       "handler": "process_delete_story_query",
       "provenance_line": 294,
@@ -7218,6 +7388,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "deletewebhook",
       "handler": "process_set_webhook_query",
       "provenance_line": 416,
@@ -7361,6 +7532,10 @@
     {
       "callbacks": [
         "TdOnGetChatInviteLinkCallback"
+      ],
+      "callback_result_types": [
+        "chatInviteLink",
+        "chatInviteLinks"
       ],
       "registered_name": "editchatinvitelink",
       "handler": "process_edit_chat_invite_link_query",
@@ -7551,6 +7726,10 @@
       "callbacks": [
         "TdOnGetChatInviteLinkCallback"
       ],
+      "callback_result_types": [
+        "chatInviteLink",
+        "chatInviteLinks"
+      ],
       "registered_name": "editchatsubscriptioninvitelink",
       "handler": "process_edit_chat_subscription_invite_link_query",
       "provenance_line": 330,
@@ -7696,6 +7875,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "editephemeralmessagecaption",
       "handler": "process_edit_ephemeral_message_caption_query",
       "provenance_line": 284,
@@ -7934,13 +8114,14 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "editephemeralmessagemedia",
       "handler": "process_edit_ephemeral_message_media_query",
       "provenance_line": 283,
       "arg_reads": [
         {
           "field": "media",
-          "helper": "get_input_media/2",
+          "helper": "get_input_media/2:query",
           "args": [
             "ref:query",
             "str:media"
@@ -8130,6 +8311,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "editephemeralmessagereplymarkup",
       "handler": "process_edit_ephemeral_message_reply_markup_query",
       "provenance_line": 285,
@@ -8315,6 +8497,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "editephemeralmessagetext",
       "handler": "process_edit_ephemeral_message_text_query",
       "provenance_line": 282,
@@ -8363,7 +8546,7 @@
         },
         {
           "field": "thumbnail",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumbnail",
@@ -8374,7 +8557,7 @@
         },
         {
           "field": "thumb",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumb",
@@ -8385,7 +8568,7 @@
         },
         {
           "field": "text",
-          "helper": "get_input_message_text/4",
+          "helper": "get_input_message_text/4:other",
           "args": [
             "ref:query+str:text",
             "ref:move+ref:link_preview_options",
@@ -8425,7 +8608,7 @@
         },
         {
           "field": "disable_web_page_preview",
-          "helper": "get_link_preview_options",
+          "helper": "get_link_preview_options/1:other",
           "args": [
             "ref:to_bool+ref:query+str:disable_web_page_preview"
           ],
@@ -8666,6 +8849,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "editforumtopic",
       "handler": "process_edit_forum_topic_query",
       "provenance_line": 367,
@@ -8681,7 +8865,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -8817,6 +9001,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "editgeneralforumtopic",
       "handler": "process_edit_general_forum_topic_query",
       "provenance_line": 372,
@@ -8950,6 +9135,10 @@
         "TdOnEditInlineMessageCallback",
         "TdOnEditMessageCallback",
         "TdOnReturnBusinessMessageCallback"
+      ],
+      "callback_result_types": [
+        "businessMessage",
+        "message"
       ],
       "registered_name": "editmessagecaption",
       "handler": "process_edit_message_caption_query",
@@ -9210,6 +9399,10 @@
         "TdOnEditMessageCallback",
         "TdOnReturnBusinessMessageCallback"
       ],
+      "callback_result_types": [
+        "businessMessage",
+        "message"
+      ],
       "registered_name": "editmessagechecklist",
       "handler": "process_edit_message_checklist_query",
       "provenance_line": 278,
@@ -9419,6 +9612,10 @@
         "TdOnEditInlineMessageCallback",
         "TdOnEditMessageCallback",
         "TdOnReturnBusinessMessageCallback"
+      ],
+      "callback_result_types": [
+        "businessMessage",
+        "message"
       ],
       "registered_name": "editmessagelivelocation",
       "handler": "process_edit_message_live_location_query",
@@ -9699,6 +9896,10 @@
         "TdOnEditMessageCallback",
         "TdOnReturnBusinessMessageCallback"
       ],
+      "callback_result_types": [
+        "businessMessage",
+        "message"
+      ],
       "registered_name": "editmessagemedia",
       "handler": "process_edit_message_media_query",
       "provenance_line": 276,
@@ -9733,7 +9934,7 @@
         },
         {
           "field": "media",
-          "helper": "get_input_media/2",
+          "helper": "get_input_media/2:query",
           "args": [
             "ref:query",
             "str:media"
@@ -9918,6 +10119,10 @@
         "TdOnEditInlineMessageCallback",
         "TdOnEditMessageCallback",
         "TdOnReturnBusinessMessageCallback"
+      ],
+      "callback_result_types": [
+        "businessMessage",
+        "message"
       ],
       "registered_name": "editmessagereplymarkup",
       "handler": "process_edit_message_reply_markup_query",
@@ -10129,6 +10334,10 @@
         "TdOnEditMessageCallback",
         "TdOnReturnBusinessMessageCallback"
       ],
+      "callback_result_types": [
+        "businessMessage",
+        "message"
+      ],
       "registered_name": "editmessagetext",
       "handler": "process_edit_message_text_query",
       "provenance_line": 273,
@@ -10225,7 +10434,7 @@
         },
         {
           "field": "thumbnail",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumbnail",
@@ -10236,7 +10445,7 @@
         },
         {
           "field": "thumb",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumb",
@@ -10247,7 +10456,7 @@
         },
         {
           "field": "text",
-          "helper": "get_input_message_text/4",
+          "helper": "get_input_message_text/4:other",
           "args": [
             "ref:query+str:text",
             "ref:move+ref:link_preview_options",
@@ -10287,7 +10496,7 @@
         },
         {
           "field": "disable_web_page_preview",
-          "helper": "get_link_preview_options",
+          "helper": "get_link_preview_options/1:other",
           "args": [
             "ref:to_bool+ref:query+str:disable_web_page_preview"
           ],
@@ -10500,6 +10709,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "editmessagewidgetdata",
       "handler": "process_edit_message_widget_data_query",
       "provenance_line": 280,
@@ -10666,6 +10876,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "editsharedwidgetdata",
       "handler": "process_edit_shared_widget_data_query",
       "provenance_line": 281,
@@ -10715,6 +10926,9 @@
     {
       "callbacks": [
         "TdOnGetStoryCallback"
+      ],
+      "callback_result_types": [
+        "story"
       ],
       "registered_name": "editstory",
       "handler": "process_edit_story_query",
@@ -10832,6 +11046,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "edituserstarsubscription",
       "handler": "process_edit_user_star_subscription_query",
       "provenance_line": 299,
@@ -10890,6 +11105,9 @@
     {
       "callbacks": [
         "TdOnReplacePrimaryChatInviteLinkCallback"
+      ],
+      "callback_result_types": [
+        "chatInviteLink"
       ],
       "registered_name": "exportchatinvitelink",
       "handler": "process_export_chat_invite_link_query",
@@ -11013,6 +11231,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "forwardmessage",
       "handler": "process_forward_message_query",
       "provenance_line": 266,
@@ -11063,7 +11282,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -11436,6 +11655,10 @@
       "callbacks": [
         "TdOnForwardMessagesCallback"
       ],
+      "callback_result_types": [
+        "message",
+        "messages"
+      ],
       "registered_name": "forwardmessages",
       "handler": "process_forward_messages_query",
       "provenance_line": 267,
@@ -11451,7 +11674,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -11683,6 +11906,10 @@
       "callbacks": [
         "TdOnGetGiftsCallback"
       ],
+      "callback_result_types": [
+        "availableGift",
+        "availableGifts"
+      ],
       "registered_name": "getavailablegifts",
       "handler": "process_get_available_gifts_query",
       "provenance_line": 300,
@@ -11701,6 +11928,9 @@
     {
       "callbacks": [
         "TdOnGetReceivedGiftsCallback"
+      ],
+      "callback_result_types": [
+        "receivedGifts"
       ],
       "registered_name": "getbusinessaccountgifts",
       "handler": "process_get_business_account_gifts_query",
@@ -11919,6 +12149,9 @@
       "callbacks": [
         "TdOnGetStarAmountCallback"
       ],
+      "callback_result_types": [
+        "starAmount"
+      ],
       "registered_name": "getbusinessaccountstarbalance",
       "handler": "process_get_business_account_star_balance_query",
       "provenance_line": 341,
@@ -11951,6 +12184,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "getbusinessconnection",
       "handler": "process_get_business_connection_query",
       "provenance_line": 332,
@@ -11981,6 +12215,9 @@
     {
       "callbacks": [
         "TdOnGetChatFullInfoCallback"
+      ],
+      "callback_result_types": [
+        "message"
       ],
       "registered_name": "getchat",
       "handler": "process_get_chat_query",
@@ -12111,6 +12348,10 @@
       "callbacks": [
         "TdOnGetGroupMembersCallback",
         "TdOnGetSupergroupMembersCallback"
+      ],
+      "callback_result_types": [
+        "chatMembers",
+        "basicGroupFullInfo"
       ],
       "registered_name": "getchatadministrators",
       "handler": "process_get_chat_administrators_query",
@@ -12243,6 +12484,9 @@
     {
       "callbacks": [
         "TdOnGetReceivedGiftsCallback"
+      ],
+      "callback_result_types": [
+        "receivedGifts"
       ],
       "registered_name": "getchatgifts",
       "handler": "process_get_chat_gifts_query",
@@ -12533,6 +12777,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "getchatmember",
       "handler": "process_get_chat_member_query",
       "provenance_line": 378,
@@ -12668,6 +12913,9 @@
       "callbacks": [
         "TdOnGetSupergroupMemberCountCallback"
       ],
+      "callback_result_types": [
+        "supergroupFullInfo"
+      ],
       "registered_name": "getchatmembercount",
       "handler": "process_get_chat_member_count_query",
       "provenance_line": 380,
@@ -12794,6 +13042,9 @@
     {
       "callbacks": [
         "TdOnGetSupergroupMemberCountCallback"
+      ],
+      "callback_result_types": [
+        "supergroupFullInfo"
       ],
       "registered_name": "getchatmemberscount",
       "handler": "process_get_chat_member_count_query",
@@ -12922,6 +13173,9 @@
       "callbacks": [
         "TdOnGetMenuButtonCallback"
       ],
+      "callback_result_types": [
+        "botMenuButton"
+      ],
       "registered_name": "getchatmenubutton",
       "handler": "process_get_chat_menu_button_query",
       "provenance_line": 237,
@@ -12966,6 +13220,9 @@
       "callbacks": [
         "TdOnGetChatShareThemeBackdropsCallback"
       ],
+      "callback_result_types": [
+        "profileShareThemeBackdrops"
+      ],
       "registered_name": "getchatsharethemebackdrops",
       "handler": "process_get_chat_share_theme_backdrops_query",
       "provenance_line": 302,
@@ -12986,6 +13243,9 @@
     {
       "callbacks": [
         "TdOnGetStickersCallback"
+      ],
+      "callback_result_types": [
+        "stickers"
       ],
       "registered_name": "getcustomemojistickers",
       "handler": "process_get_custom_emoji_stickers_query",
@@ -13055,6 +13315,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "getfile",
       "handler": "process_get_file_query",
       "provenance_line": 418,
@@ -13087,6 +13348,9 @@
       "callbacks": [
         "TdOnGetStickersCallback"
       ],
+      "callback_result_types": [
+        "stickers"
+      ],
       "registered_name": "getforumtopiciconstickers",
       "handler": "process_get_forum_topic_icon_stickers_query",
       "provenance_line": 365,
@@ -13105,6 +13369,10 @@
     {
       "callbacks": [
         "TdOnGetGameHighScoresCallback"
+      ],
+      "callback_result_types": [
+        "gameHighScore",
+        "gameHighScores"
       ],
       "registered_name": "getgamehighscores",
       "handler": "process_get_game_high_scores_query",
@@ -13268,6 +13536,9 @@
       "callbacks": [
         "TdOnGetBotAccessSettingsCallback"
       ],
+      "callback_result_types": [
+        "botAccessSettings"
+      ],
       "registered_name": "getmanagedbotaccesssettings",
       "handler": "process_get_managed_bot_access_settings_query",
       "provenance_line": 306,
@@ -13303,6 +13574,9 @@
       "callbacks": [
         "TdOnGetBotTokenCallback"
       ],
+      "callback_result_types": [
+        "text"
+      ],
       "registered_name": "getmanagedbottoken",
       "handler": "process_get_managed_bot_token_query",
       "provenance_line": 305,
@@ -13334,6 +13608,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "getme",
       "handler": "process_get_me_query",
       "provenance_line": 222,
@@ -13358,6 +13633,10 @@
     {
       "callbacks": [
         "TdOnGetMyCommandsCallback"
+      ],
+      "callback_result_types": [
+        "botCommand",
+        "botCommands"
       ],
       "registered_name": "getmycommands",
       "handler": "process_get_my_commands_query",
@@ -13503,6 +13782,9 @@
       "callbacks": [
         "TdOnGetMyDefaultAdministratorRightsCallback"
       ],
+      "callback_result_types": [
+        "userFullInfo"
+      ],
       "registered_name": "getmydefaultadministratorrights",
       "handler": "process_get_my_default_administrator_rights_query",
       "provenance_line": 226,
@@ -13543,6 +13825,9 @@
       "callbacks": [
         "TdOnGetMyDescriptionCallback"
       ],
+      "callback_result_types": [
+        "text"
+      ],
       "registered_name": "getmydescription",
       "handler": "process_get_my_description_query",
       "provenance_line": 232,
@@ -13573,6 +13858,9 @@
     {
       "callbacks": [
         "TdOnGetMyNameCallback"
+      ],
+      "callback_result_types": [
+        "text"
       ],
       "registered_name": "getmyname",
       "handler": "process_get_my_name_query",
@@ -13605,6 +13893,9 @@
       "callbacks": [
         "TdOnGetMyShortDescriptionCallback"
       ],
+      "callback_result_types": [
+        "text"
+      ],
       "registered_name": "getmyshortdescription",
       "handler": "process_get_my_short_description_query",
       "provenance_line": 234,
@@ -13636,6 +13927,9 @@
       "callbacks": [
         "TdOnGetMyStarBalanceCallback"
       ],
+      "callback_result_types": [
+        "starTransactions"
+      ],
       "registered_name": "getmystarbalance",
       "handler": "process_get_my_star_balance_query",
       "provenance_line": 296,
@@ -13657,6 +13951,10 @@
     {
       "callbacks": [
         "TdOnGetStarTransactionsCallback"
+      ],
+      "callback_result_types": [
+        "starTransactionTypeGiftPurchase",
+        "starTransactions"
       ],
       "registered_name": "getstartransactions",
       "handler": "process_get_star_transactions_query",
@@ -13705,6 +14003,9 @@
       "callbacks": [
         "TdOnReturnStickerSetCallback"
       ],
+      "callback_result_types": [
+        "stickerSet"
+      ],
       "registered_name": "getstickerset",
       "handler": "process_get_sticker_set_query",
       "provenance_line": 395,
@@ -13737,6 +14038,9 @@
       "callbacks": [
         "TdOnGetUniqueGiftCallback"
       ],
+      "callback_result_types": [
+        "upgradedGift"
+      ],
       "registered_name": "getuniquegift",
       "handler": "process_get_unique_gift_query",
       "provenance_line": 301,
@@ -13764,6 +14068,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "getupdates",
       "handler": "process_get_updates_query",
       "provenance_line": 414,
@@ -13824,6 +14129,9 @@
     {
       "callbacks": [
         "TdOnGetUserChatBoostsCallback"
+      ],
+      "callback_result_types": [
+        "foundChatBoosts"
       ],
       "registered_name": "getuserchatboosts",
       "handler": "process_get_user_chat_boosts_query",
@@ -13961,6 +14269,9 @@
     {
       "callbacks": [
         "TdOnGetReceivedGiftsCallback"
+      ],
+      "callback_result_types": [
+        "receivedGifts"
       ],
       "registered_name": "getusergifts",
       "handler": "process_get_user_gifts_query",
@@ -14126,6 +14437,9 @@
       "callbacks": [
         "TdOnGetMessagesCallback"
       ],
+      "callback_result_types": [
+        "messages"
+      ],
       "registered_name": "getuserpersonalchatmessages",
       "handler": "process_get_user_personal_chat_messages_query",
       "provenance_line": 352,
@@ -14175,6 +14489,9 @@
     {
       "callbacks": [
         "TdOnGetUserProfileAudiosCallback"
+      ],
+      "callback_result_types": [
+        "audios"
       ],
       "registered_name": "getuserprofileaudios",
       "handler": "process_get_user_profile_audios_query",
@@ -14237,6 +14554,9 @@
       "callbacks": [
         "TdOnGetUserProfilePhotosCallback"
       ],
+      "callback_result_types": [
+        "chatPhotos"
+      ],
       "registered_name": "getuserprofilephotos",
       "handler": "process_get_user_profile_photos_query",
       "provenance_line": 239,
@@ -14296,6 +14616,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "getwebhookinfo",
       "handler": "process_get_webhook_info_query",
       "provenance_line": 417,
@@ -14313,6 +14634,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "giftpremiumsubscription",
       "handler": "process_gift_premium_subscription_query",
       "provenance_line": 304,
@@ -14407,6 +14729,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "hidegeneralforumtopic",
       "handler": "process_hide_general_forum_topic_query",
       "provenance_line": 375,
@@ -14530,6 +14853,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "kickchatmember",
       "handler": "process_ban_chat_member_query",
       "provenance_line": 387,
@@ -14695,6 +15019,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "leavechat",
       "handler": "process_leave_chat_query",
       "provenance_line": 382,
@@ -14816,6 +15141,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "logout",
       "handler": "on_cmd-special-case:logout",
       "provenance_line": 14349,
@@ -14831,6 +15157,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "pinchatmessage",
       "handler": "process_pin_chat_message_query",
       "provenance_line": 358,
@@ -14998,6 +15325,9 @@
       "callbacks": [
         "TdOnPostStoryCallback"
       ],
+      "callback_result_types": [
+        "story"
+      ],
       "registered_name": "poststory",
       "handler": "process_post_story_query",
       "provenance_line": 291,
@@ -15149,6 +15479,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "promotechatmember",
       "handler": "process_promote_chat_member_query",
       "provenance_line": 383,
@@ -15628,6 +15959,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "readbusinessmessage",
       "handler": "process_read_business_message_query",
       "provenance_line": 333,
@@ -15678,6 +16010,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "refundstarpayment",
       "handler": "process_refund_star_payment_query",
       "provenance_line": 298,
@@ -15720,6 +16053,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "removebusinessaccountprofilephoto",
       "handler": "process_remove_business_account_profile_photo_query",
       "provenance_line": 339,
@@ -15769,6 +16103,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "removechatverification",
       "handler": "process_remove_chat_verification_query",
       "provenance_line": 312,
@@ -15892,6 +16227,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "removemyprofilephoto",
       "handler": "process_remove_my_profile_photo_query",
       "provenance_line": 231,
@@ -15910,6 +16246,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "removeuserverification",
       "handler": "process_remove_user_verification_query",
       "provenance_line": 311,
@@ -15943,6 +16280,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "reopenforumtopic",
       "handler": "process_reopen_forum_topic_query",
       "provenance_line": 369,
@@ -15958,7 +16296,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -16076,6 +16414,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "reopengeneralforumtopic",
       "handler": "process_reopen_general_forum_topic_query",
       "provenance_line": 374,
@@ -16199,6 +16538,9 @@
       "callbacks": [
         "TdOnGetBotTokenCallback"
       ],
+      "callback_result_types": [
+        "text"
+      ],
       "registered_name": "replacemanagedbottoken",
       "handler": "process_replace_managed_bot_token_query",
       "provenance_line": 308,
@@ -16232,6 +16574,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "replacestickerinset",
       "handler": "process_replace_sticker_in_set_query",
       "provenance_line": 400,
@@ -16278,7 +16621,7 @@
         },
         {
           "field": "auto",
-          "helper": "get_new_sticker/3",
+          "helper": "get_new_sticker/3:query",
           "args": [
             "ref:query",
             "ref:r_value",
@@ -16316,7 +16659,7 @@
         },
         {
           "field": "png_sticker",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:png_sticker",
@@ -16327,7 +16670,7 @@
         },
         {
           "field": "mask_position",
-          "helper": "get_mask_position/2",
+          "helper": "get_mask_position/2:query",
           "args": [
             "ref:query",
             "str:mask_position"
@@ -16337,7 +16680,7 @@
         },
         {
           "field": "tgs_sticker",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:tgs_sticker",
@@ -16348,7 +16691,7 @@
         },
         {
           "field": "webm_sticker",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:webm_sticker",
@@ -16392,6 +16735,9 @@
     {
       "callbacks": [
         "TdOnRepostStoryCallback"
+      ],
+      "callback_result_types": [
+        "story"
       ],
       "registered_name": "repoststory",
       "handler": "process_repost_story_query",
@@ -16595,6 +16941,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "restrictchatmember",
       "handler": "process_restrict_chat_member_query",
       "provenance_line": 388,
@@ -16808,6 +17155,10 @@
       "callbacks": [
         "TdOnGetChatInviteLinkCallback"
       ],
+      "callback_result_types": [
+        "chatInviteLink",
+        "chatInviteLinks"
+      ],
       "registered_name": "revokechatinvitelink",
       "handler": "process_revoke_chat_invite_link_query",
       "provenance_line": 331,
@@ -16943,6 +17294,9 @@
     {
       "callbacks": [
         "TdOnSavePreparedInlineMessageCallback"
+      ],
+      "callback_result_types": [
+        "preparedInlineMessageId"
       ],
       "registered_name": "savepreparedinlinemessage",
       "handler": "process_save_prepared_inline_message_query",
@@ -17097,7 +17451,7 @@
         },
         {
           "field": "disable_web_page_preview",
-          "helper": "get_link_preview_options",
+          "helper": "get_link_preview_options/1:other",
           "args": [
             "ref:to_bool+ref:query+str:disable_web_page_preview"
           ],
@@ -17106,7 +17460,7 @@
         },
         {
           "field": "text",
-          "helper": "get_input_message_text/4",
+          "helper": "get_input_message_text/4:other",
           "args": [
             "ref:query+str:text",
             "ref:move+ref:link_preview_options",
@@ -17178,7 +17532,7 @@
         },
         {
           "field": "thumbnail",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumbnail",
@@ -17189,7 +17543,7 @@
         },
         {
           "field": "thumb",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumb",
@@ -17330,6 +17684,9 @@
       "callbacks": [
         "TdOnSavePreparedKeyboardButtonCallback"
       ],
+      "callback_result_types": [
+        "text"
+      ],
       "registered_name": "savepreparedkeyboardbutton",
       "handler": "process_save_prepared_keyboard_button_query",
       "provenance_line": 321,
@@ -17412,13 +17769,14 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "sendanimation",
       "handler": "process_send_animation_query",
       "provenance_line": 243,
       "arg_reads": [
         {
           "field": "animation",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:animation",
@@ -17506,7 +17864,7 @@
       "downstream_arg_reads": [
         {
           "field": "thumbnail",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumbnail",
@@ -17517,7 +17875,7 @@
         },
         {
           "field": "thumb",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumb",
@@ -17567,7 +17925,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -17951,13 +18309,14 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "sendaudio",
       "handler": "process_send_audio_query",
       "provenance_line": 244,
       "arg_reads": [
         {
           "field": "audio",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:audio",
@@ -18001,7 +18360,7 @@
       "downstream_arg_reads": [
         {
           "field": "thumbnail",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumbnail",
@@ -18012,7 +18371,7 @@
         },
         {
           "field": "thumb",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumb",
@@ -18062,7 +18421,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -18448,6 +18807,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "sendchataction",
       "handler": "process_send_chat_action_query",
       "provenance_line": 269,
@@ -18463,7 +18823,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -18611,6 +18971,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "sendchatjoinrequestwebapp",
       "handler": "process_send_chat_join_request_web_app_query",
       "provenance_line": 319,
@@ -18647,6 +19008,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "sendchecklist",
       "handler": "process_send_checklist_query",
       "provenance_line": 261,
@@ -18674,7 +19036,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -19044,6 +19406,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "sendcontact",
       "handler": "process_send_contact_query",
       "provenance_line": 258,
@@ -19099,7 +19462,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -19471,6 +19834,9 @@
       "callbacks": [
         "TdOnSendCustomRequestCallback"
       ],
+      "callback_result_types": [
+        "customRequestResult"
+      ],
       "registered_name": "sendcustomrequest",
       "handler": "process_send_custom_request_query",
       "provenance_line": 412,
@@ -19510,6 +19876,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "senddice",
       "handler": "process_send_dice_query",
       "provenance_line": 245,
@@ -19536,7 +19903,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -19905,13 +20272,14 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "senddocument",
       "handler": "process_send_document_query",
       "provenance_line": 246,
       "arg_reads": [
         {
           "field": "document",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:document",
@@ -19942,7 +20310,7 @@
       "downstream_arg_reads": [
         {
           "field": "thumbnail",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumbnail",
@@ -19953,7 +20321,7 @@
         },
         {
           "field": "thumb",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumb",
@@ -20003,7 +20371,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -20387,6 +20755,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "sendgame",
       "handler": "process_send_game_query",
       "provenance_line": 254,
@@ -20414,7 +20783,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -20785,6 +21154,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "sendgift",
       "handler": "process_send_gift_query",
       "provenance_line": 303,
@@ -21002,6 +21372,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "sendinvoice",
       "handler": "process_send_invoice_query",
       "provenance_line": 255,
@@ -21285,7 +21656,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -21657,13 +22028,14 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "sendlivephoto",
       "handler": "process_send_live_photo_query",
       "provenance_line": 247,
       "arg_reads": [
         {
           "field": "live_photo",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:live_photo",
@@ -21674,7 +22046,7 @@
         },
         {
           "field": "photo",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:photo",
@@ -21762,7 +22134,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -22149,6 +22521,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "sendlocation",
       "handler": "process_send_location_query",
       "provenance_line": 256,
@@ -22232,7 +22605,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -22608,6 +22981,10 @@
         "TdOnSendBusinessMessageAlbumCallback",
         "TdOnSendMessageAlbumCallback"
       ],
+      "callback_result_types": [
+        "messages",
+        "businessMessages"
+      ],
       "registered_name": "sendmediagroup",
       "handler": "process_send_media_group_query",
       "provenance_line": 268,
@@ -22623,7 +23000,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -22979,6 +23356,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "sendmessage",
       "handler": "process_send_message_query",
       "provenance_line": 241,
@@ -22996,7 +23374,7 @@
       "downstream_arg_reads": [
         {
           "field": "text",
-          "helper": "get_input_message_text/4",
+          "helper": "get_input_message_text/4:other",
           "args": [
             "ref:query+str:text",
             "ref:move+ref:link_preview_options",
@@ -23036,7 +23414,7 @@
         },
         {
           "field": "disable_web_page_preview",
-          "helper": "get_link_preview_options",
+          "helper": "get_link_preview_options/1:other",
           "args": [
             "ref:to_bool+ref:query+str:disable_web_page_preview"
           ],
@@ -23054,7 +23432,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -23427,6 +23805,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "sendmessagedraft",
       "handler": "process_send_message_draft_query",
       "provenance_line": 270,
@@ -23442,7 +23821,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -23643,6 +24022,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "sendpaidmedia",
       "handler": "process_send_paid_media_query",
       "provenance_line": 253,
@@ -23740,7 +24120,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -24110,13 +24490,14 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "sendphoto",
       "handler": "process_send_photo_query",
       "provenance_line": 248,
       "arg_reads": [
         {
           "field": "photo",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:photo",
@@ -24204,7 +24585,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -24584,6 +24965,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "sendpoll",
       "handler": "process_send_poll_query",
       "provenance_line": 259,
@@ -24752,7 +25134,7 @@
         },
         {
           "field": "explanation_media",
-          "helper": "get_input_poll_media/2",
+          "helper": "get_input_poll_media/2:query",
           "args": [
             "ref:query",
             "str:explanation_media"
@@ -24929,7 +25311,7 @@
         },
         {
           "field": "media",
-          "helper": "get_input_poll_media/2",
+          "helper": "get_input_poll_media/2:query",
           "args": [
             "ref:query",
             "str:media"
@@ -24950,7 +25332,7 @@
         },
         {
           "field": "media",
-          "helper": "get_input_poll_media/3",
+          "helper": "get_input_poll_media/3:query",
           "args": [
             "ref:query",
             "ref:object+str:media",
@@ -24970,7 +25352,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -25422,6 +25804,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "sendrichmessage",
       "handler": "process_send_rich_message_query",
       "provenance_line": 242,
@@ -25480,7 +25863,7 @@
         },
         {
           "field": "thumbnail",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumbnail",
@@ -25491,7 +25874,7 @@
         },
         {
           "field": "thumb",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumb",
@@ -25511,7 +25894,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -25903,6 +26286,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "sendrichmessagedraft",
       "handler": "process_send_rich_message_draft_query",
       "provenance_line": 271,
@@ -25918,7 +26302,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -26016,7 +26400,7 @@
         },
         {
           "field": "thumbnail",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumbnail",
@@ -26027,7 +26411,7 @@
         },
         {
           "field": "thumb",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumb",
@@ -26198,6 +26582,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "sendsharedwidget",
       "handler": "process_send_shared_widget_query",
       "provenance_line": 263,
@@ -26281,7 +26666,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -26651,13 +27036,14 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "sendsticker",
       "handler": "process_send_sticker_query",
       "provenance_line": 249,
       "arg_reads": [
         {
           "field": "sticker",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:sticker",
@@ -26688,7 +27074,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -27067,6 +27453,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "sendvenue",
       "handler": "process_send_venue_query",
       "provenance_line": 257,
@@ -27165,7 +27552,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -27537,13 +27924,14 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "sendvideo",
       "handler": "process_send_video_query",
       "provenance_line": 250,
       "arg_reads": [
         {
           "field": "video",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:video",
@@ -27593,7 +27981,7 @@
         },
         {
           "field": "cover",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:cover",
@@ -27673,7 +28061,7 @@
       "downstream_arg_reads": [
         {
           "field": "thumbnail",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumbnail",
@@ -27684,7 +28072,7 @@
         },
         {
           "field": "thumb",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumb",
@@ -27734,7 +28122,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -28118,13 +28506,14 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "sendvideonote",
       "handler": "process_send_video_note_query",
       "provenance_line": 251,
       "arg_reads": [
         {
           "field": "video_note",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:video_note",
@@ -28163,7 +28552,7 @@
       "downstream_arg_reads": [
         {
           "field": "thumbnail",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumbnail",
@@ -28174,7 +28563,7 @@
         },
         {
           "field": "thumb",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumb",
@@ -28194,7 +28583,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -28577,13 +28966,14 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "sendvoice",
       "handler": "process_send_voice_query",
       "provenance_line": 252,
       "arg_reads": [
         {
           "field": "voice",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:voice",
@@ -28648,7 +29038,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -29028,6 +29418,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "sendwidget",
       "handler": "process_send_widget_query",
       "provenance_line": 262,
@@ -29183,7 +29574,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -29555,6 +29946,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setbusinessaccountbio",
       "handler": "process_set_business_account_bio_query",
       "provenance_line": 337,
@@ -29595,6 +29987,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setbusinessaccountgiftsettings",
       "handler": "process_set_business_account_gift_settings_query",
       "provenance_line": 340,
@@ -29657,6 +30050,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setbusinessaccountname",
       "handler": "process_set_business_account_name_query",
       "provenance_line": 335,
@@ -29707,6 +30101,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setbusinessaccountprofilephoto",
       "handler": "process_set_business_account_profile_photo_query",
       "provenance_line": 338,
@@ -29773,6 +30168,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setbusinessaccountusername",
       "handler": "process_set_business_account_username_query",
       "provenance_line": 336,
@@ -29813,6 +30209,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setchatadministratorcustomtitle",
       "handler": "process_set_chat_administrator_custom_title_query",
       "provenance_line": 384,
@@ -29958,6 +30355,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setchatdescription",
       "handler": "process_set_chat_description_query",
       "provenance_line": 357,
@@ -30090,6 +30488,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setchatmembertag",
       "handler": "process_set_chat_member_tag_query",
       "provenance_line": 385,
@@ -30234,6 +30633,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setchatmenubutton",
       "handler": "process_set_chat_menu_button_query",
       "provenance_line": 238,
@@ -30287,6 +30687,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setchatpermissions",
       "handler": "process_set_chat_permissions_query",
       "provenance_line": 356,
@@ -30475,6 +30876,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setchatphoto",
       "handler": "process_set_chat_photo_query",
       "provenance_line": 353,
@@ -30490,7 +30892,7 @@
         },
         {
           "field": "photo",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:photo",
@@ -30635,6 +31037,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setchatstickerset",
       "handler": "process_set_chat_sticker_set_query",
       "provenance_line": 363,
@@ -30770,6 +31173,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setchattitle",
       "handler": "process_set_chat_title_query",
       "provenance_line": 355,
@@ -30902,6 +31306,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setcustomemojistickersetthumbnail",
       "handler": "process_set_custom_emoji_sticker_set_thumbnail_query",
       "provenance_line": 404,
@@ -30939,6 +31344,9 @@
       "callbacks": [
         "TdOnEditInlineMessageCallback",
         "TdOnEditMessageCallback"
+      ],
+      "callback_result_types": [
+        "message"
       ],
       "registered_name": "setgamescore",
       "handler": "process_set_game_score_query",
@@ -31190,6 +31598,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setmanagedbotaccesssettings",
       "handler": "process_set_managed_bot_access_settings_query",
       "provenance_line": 307,
@@ -31261,6 +31670,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setmessagereaction",
       "handler": "process_set_message_reaction_query",
       "provenance_line": 272,
@@ -31436,6 +31846,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setmycommands",
       "handler": "process_set_my_commands_query",
       "provenance_line": 224,
@@ -31597,6 +32008,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setmydefaultadministratorrights",
       "handler": "process_set_my_default_administrator_rights_query",
       "provenance_line": 227,
@@ -31648,6 +32060,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setmydescription",
       "handler": "process_set_my_description_query",
       "provenance_line": 233,
@@ -31685,6 +32098,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setmyname",
       "handler": "process_set_my_name_query",
       "provenance_line": 229,
@@ -31722,6 +32136,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setmyprofilephoto",
       "handler": "process_set_my_profile_photo_query",
       "provenance_line": 230,
@@ -31758,6 +32173,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setmysettings",
       "handler": "process_set_my_settings_query",
       "provenance_line": 236,
@@ -32169,6 +32585,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setmyshortdescription",
       "handler": "process_set_my_short_description_query",
       "provenance_line": 235,
@@ -32206,6 +32623,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setpassportdataerrors",
       "handler": "process_set_passport_data_errors_query",
       "provenance_line": 411,
@@ -32259,6 +32677,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setstickeremojilist",
       "handler": "process_set_sticker_emoji_list_query",
       "provenance_line": 408,
@@ -32275,7 +32694,7 @@
         },
         {
           "field": "emoji_list",
-          "helper": "get_sticker_emojis",
+          "helper": "get_sticker_emojis/1:slice",
           "args": [
             "ref:operator->+ref:query+str:emoji_list"
           ],
@@ -32307,6 +32726,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setstickerkeywords",
       "handler": "process_set_sticker_keywords_query",
       "provenance_line": 409,
@@ -32388,6 +32808,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setstickermaskposition",
       "handler": "process_set_sticker_mask_position_query",
       "provenance_line": 410,
@@ -32404,7 +32825,7 @@
         },
         {
           "field": "mask_position",
-          "helper": "get_mask_position/2",
+          "helper": "get_mask_position/2:query",
           "args": [
             "ref:query",
             "str:mask_position"
@@ -32429,6 +32850,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setstickerpositioninset",
       "handler": "process_set_sticker_position_in_set_query",
       "provenance_line": 406,
@@ -32472,6 +32894,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setstickersetthumb",
       "handler": "process_set_sticker_set_thumbnail_query",
       "provenance_line": 402,
@@ -32497,7 +32920,7 @@
         },
         {
           "field": "thumbnail",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumbnail",
@@ -32508,7 +32931,7 @@
         },
         {
           "field": "thumb",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumb",
@@ -32550,6 +32973,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setstickersetthumbnail",
       "handler": "process_set_sticker_set_thumbnail_query",
       "provenance_line": 403,
@@ -32575,7 +32999,7 @@
         },
         {
           "field": "thumbnail",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumbnail",
@@ -32586,7 +33010,7 @@
         },
         {
           "field": "thumb",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:thumb",
@@ -32628,6 +33052,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setstickersettitle",
       "handler": "process_set_sticker_set_title_query",
       "provenance_line": 401,
@@ -32665,6 +33090,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "setuseremojistatus",
       "handler": "process_set_user_emoji_status_query",
       "provenance_line": 350,
@@ -32715,6 +33141,7 @@
     },
     {
       "callbacks": [],
+      "callback_result_types": [],
       "registered_name": "setwebhook",
       "handler": "process_set_webhook_query",
       "provenance_line": 415,
@@ -32860,6 +33287,10 @@
         "TdOnEditInlineMessageCallback",
         "TdOnEditMessageCallback",
         "TdOnReturnBusinessMessageCallback"
+      ],
+      "callback_result_types": [
+        "businessMessage",
+        "message"
       ],
       "registered_name": "stopmessagelivelocation",
       "handler": "process_edit_message_live_location_query",
@@ -33139,6 +33570,10 @@
         "TdOnStopBusinessPollCallback",
         "TdOnStopPollCallback"
       ],
+      "callback_result_types": [
+        "messagePoll",
+        "businessMessage"
+      ],
       "registered_name": "stoppoll",
       "handler": "process_stop_poll_query",
       "provenance_line": 260,
@@ -33335,6 +33770,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "transferbusinessaccountstars",
       "handler": "process_transfer_business_account_stars_query",
       "provenance_line": 342,
@@ -33379,6 +33815,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "transfergift",
       "handler": "process_transfer_gift_query",
       "provenance_line": 349,
@@ -33442,6 +33879,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "unbanchatmember",
       "handler": "process_unban_chat_member_query",
       "provenance_line": 389,
@@ -33598,6 +34036,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "unbanchatsenderchat",
       "handler": "process_unban_chat_sender_chat_query",
       "provenance_line": 391,
@@ -33733,6 +34172,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "unhidegeneralforumtopic",
       "handler": "process_unhide_general_forum_topic_query",
       "provenance_line": 376,
@@ -33856,6 +34296,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "unpinallchatmessages",
       "handler": "process_unpin_all_chat_messages_query",
       "provenance_line": 360,
@@ -33979,6 +34420,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "unpinallforumtopicmessages",
       "handler": "process_unpin_all_forum_topic_messages_query",
       "provenance_line": 371,
@@ -33994,7 +34436,7 @@
         },
         {
           "field": "message_thread_id",
-          "helper": "get_forum_topic_id/2",
+          "helper": "get_forum_topic_id/2:query",
           "args": [
             "ref:query",
             "str:message_thread_id"
@@ -34112,6 +34554,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "unpinallgeneralforumtopicmessages",
       "handler": "process_unpin_all_general_forum_topic_messages_query",
       "provenance_line": 377,
@@ -34235,6 +34678,9 @@
       "callbacks": [
         "TdOnGetChatPinnedMessageToUnpinCallback",
         "TdOnOkQueryCallback"
+      ],
+      "callback_result_types": [
+        "message"
       ],
       "registered_name": "unpinchatmessage",
       "handler": "process_unpin_chat_message_query",
@@ -34388,6 +34834,7 @@
       "callbacks": [
         "TdOnUpgradeGiftCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "upgradegift",
       "handler": "process_upgrade_gift_query",
       "provenance_line": 348,
@@ -34459,6 +34906,9 @@
       "callbacks": [
         "TdOnReturnFileCallback"
       ],
+      "callback_result_types": [
+        "file"
+      ],
       "registered_name": "uploadstickerfile",
       "handler": "process_upload_sticker_file_query",
       "provenance_line": 397,
@@ -34493,7 +34943,7 @@
         },
         {
           "field": "sticker",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:sticker",
@@ -34504,7 +34954,7 @@
         },
         {
           "field": "png_sticker",
-          "helper": "get_input_file/3",
+          "helper": "get_input_file/3:query",
           "args": [
             "ref:query",
             "str:png_sticker",
@@ -34546,6 +34996,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "verifychat",
       "handler": "process_verify_chat_query",
       "provenance_line": 310,
@@ -34710,6 +35161,7 @@
       "callbacks": [
         "TdOnOkQueryCallback"
       ],
+      "callback_result_types": [],
       "registered_name": "verifyuser",
       "handler": "process_verify_user_query",
       "provenance_line": 309,
@@ -100665,25 +101117,28 @@
     "helper get_closing_error: classification undetermined (patterns=[])",
     "helper get_community_info: classification undetermined (patterns=[])",
     "helper get_date_time_format: classification undetermined (patterns=[])",
-    "helper get_forum_topic_id/1: classification undetermined (patterns=[])",
+    "helper get_forum_topic_id/1:other: classification undetermined (patterns=[])",
     "helper get_gift_sticker_set_ids: classification undetermined (patterns=[])",
     "helper get_group_info: classification undetermined (patterns=[])",
     "helper get_implicit_reply_to_message_id: classification undetermined (patterns=[])",
-    "helper get_input_file/3: classification undetermined (patterns=[])",
+    "helper get_input_file/3:query: classification undetermined (patterns=[])",
     "helper get_input_message_reply_to: classification undetermined (patterns=[])",
-    "helper get_input_message_text/1: classification undetermined (patterns=[])",
+    "helper get_input_message_text/1:query: classification undetermined (patterns=[])",
     "helper get_input_page_blocks: classification undetermined (patterns=[])",
     "helper get_input_rich_message_medias: classification undetermined (patterns=[])",
-    "helper get_input_thumbnail/1: classification undetermined (patterns=[])",
+    "helper get_input_thumbnail/1:query: classification undetermined (patterns=[])",
     "helper get_keyboard_button_type: classification undetermined (patterns=[\"json-decode\"])",
     "helper get_labeled_price_parts: classification undetermined (patterns=[])",
+    "helper get_link_preview_options/1:other: classification undetermined (patterns=[])",
     "helper get_local_file_path: classification undetermined (patterns=[])",
+    "helper get_location/1:jsonobject: classification undetermined (patterns=[\"json-decode\"])",
     "helper get_message: classification undetermined (patterns=[])",
     "helper get_message_content_sticker_set_ids: classification undetermined (patterns=[])",
     "helper get_message_editable: classification undetermined (patterns=[])",
     "helper get_message_send_options: classification undetermined (patterns=[])",
     "helper get_message_sticker_set_ids: classification undetermined (patterns=[])",
-    "helper get_passport_element_type: classification undetermined (patterns=[])",
+    "helper get_passport_element_type/1:other: classification undetermined (patterns=[])",
+    "helper get_passport_element_type/1:slice: classification undetermined (patterns=[])",
     "helper get_pending_update_count: classification undetermined (patterns=[])",
     "helper get_poll_media_sticker_set_ids: classification undetermined (patterns=[])",
     "helper get_profile_share_theme_sticker_set_ids: classification undetermined (patterns=[])",
@@ -100693,6 +101148,7 @@
     "helper get_sent_gift_sticker_set_ids: classification undetermined (patterns=[])",
     "helper get_status_custom_emoji_id: classification undetermined (patterns=[])",
     "helper get_sticker_set_name: classification undetermined (patterns=[])",
+    "helper get_sticker_type/1:other: classification undetermined (patterns=[])",
     "helper get_suggested_tip_amounts: classification undetermined (patterns=[])",
     "helper get_supergroup_chat_id: classification undetermined (patterns=[])",
     "helper get_supergroup_info: classification undetermined (patterns=[])",
