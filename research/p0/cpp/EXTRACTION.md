@@ -161,7 +161,11 @@ target/debug/compare \
   constructed by the handler and its delegates), not a single
   primary request type.
 - Specimen tests: synthetic Clang-JSON fixtures exercise the
-  inventory/handler/classifier/serializer walkers directly
+  inventory/handler/classifier/serializer walkers directly,
+  plus seeded mutation fuzzing (256 mutated fixtures: cores
+  never panic, no invented helpers/consts) and metamorphic
+  invariance tests (statement reorder, unrelated-code scoping,
+  query-parameter renaming sensitivity)
   (4 unit tests incl. mutation controls: removing the clamp call
   removes the fact; declaration-only helpers do not classify).
 - Doc-parser-error category: 0 found. Documented IR arg names

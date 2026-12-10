@@ -1717,6 +1717,129 @@ mod tests {
         assert_eq!(classify_from_objs(&decl_only, "get_integer_arg").kind, "no-definition");
     }
 
+    fn mutate_value(v: &mut Value, rng: &mut u64) {
+        fn next(rng: &mut u64) -> u64 {
+            *rng ^= *rng << 13;
+            *rng ^= *rng >> 7;
+            *rng ^= *rng << 17;
+            *rng
+        }
+        match v {
+            Value::Object(m) => {
+                let keys: Vec<String> = m.keys().cloned().collect();
+                if !keys.is_empty() {
+                    let k = &keys[(next(rng) as usize) % keys.len()];
+                    match next(rng) % 3 {
+                        0 => {
+                            m.remove(k);
+                        }
+                        1 => {
+                            if let Some(val) = m.get_mut(k) {
+                                *val = Value::String("mutated".into());
+                            }
+                        }
+                        _ => {
+                            if let Some(val) = m.get_mut(k) {
+                                mutate_value(val, rng);
+                            }
+                        }
+                    }
+                }
+            }
+            Value::Array(a) => {
+                if !a.is_empty() && next(rng) % 2 == 0 {
+                    a.remove((next(rng) as usize) % a.len());
+                }
+                for item in a.iter_mut() {
+                    if next(rng) % 3 == 0 {
+                        mutate_value(item, rng);
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+
+    #[test]
+    fn walker_cores_never_panic_on_mutated_fixtures() {
+        let helpers: HashMap<String, String> = HashMap::from([
+            ("get_integer_arg".into(), "clamp".into()),
+            ("get_required_string_arg".into(), "reject-if-empty".into()),
+        ]);
+        let consts: BTreeMap<String, i64> = BTreeMap::new();
+        let mut rng: u64 = 0x1234_5678_9ABC_DEF0;
+        for _ in 0..256 {
+            let mut fixture = handler_fixture(true);
+            for obj in fixture.iter_mut() {
+                mutate_value(obj, &mut rng);
+            }
+            // Must not panic; facts, if any, only reference helpers
+            // from the registry or direct-query-arg.
+            let facts = handler_facts_from_objs(&fixture, &helpers, &consts, &|_| None);
+            for f in &facts.reads {
+                assert!(
+                    helpers.contains_key(&f.helper) || f.helper == "direct-query-arg",
+                    "invented helper {}",
+                    f.helper
+                );
+            }
+            let c = classify_from_objs(&fixture, "get_integer_arg");
+            assert!(
+                ["clamp", "reject-if-empty", "reject", "default-if-empty", "coerce-bool", "delegate-parser", "delegate-or-unknown", "no-definition"].contains(&c.kind.as_str()),
+                "unexpected classifier kind {}",
+                c.kind
+            );
+            let (fields, _found, _) = serializer_fields_from_objs(&fixture, "JsonFake", &|_| None);
+            let fixture_text = serde_json::to_string(&fixture).unwrap();
+            for f in &fields {
+                if let Some(cv) = &f.const_value {
+                    for part in cv.split('|') {
+                        assert!(
+                            part == "true" || fixture_text.contains(part),
+                            "const_value {part} not present in mutated input"
+                        );
+                    }
+                }
+            }
+            let _ = inventory_from_objs(&fixture, &|_| None);
+        }
+    }
+
+    #[test]
+    fn metamorphic_reorder_and_unrelated_code_invariance() {
+        let helpers: HashMap<String, String> =
+            HashMap::from([("get_integer_arg".into(), "clamp".into())]);
+        let consts: BTreeMap<String, i64> = BTreeMap::new();
+        let call_a = call("get_integer_arg", vec![declref("query"), strlit("a"), intlit("1"), intlit("0"), intlit("9")]);
+        let call_b = call("get_integer_arg", vec![declref("query"), strlit("b"), intlit("2"), intlit("0"), intlit("9")]);
+        let mk = |stmts: Vec<Value>| {
+            vec![json!({"kind": "CXXMethodDecl", "name": "process_m", "inner": [
+                {"kind": "CompoundStmt", "inner": stmts}
+            ]})]
+        };
+        let f1 = handler_facts_from_objs(&mk(vec![call_a.clone(), call_b.clone()]), &helpers, &consts, &|_| None);
+        let f2 = handler_facts_from_objs(&mk(vec![call_b, call_a]), &helpers, &consts, &|_| None);
+        let set1: std::collections::BTreeSet<&str> = f1.reads.iter().map(|f| f.field.as_str()).collect();
+        let set2: std::collections::BTreeSet<&str> = f2.reads.iter().map(|f| f.field.as_str()).collect();
+        assert_eq!(set1, set2, "statement reorder must preserve read set");
+        // Unrelated extra function must not change classification
+        // (classifier scopes to the named definition body only).
+        let mut with_extra = vec![json!({"kind": "CXXMethodDecl", "name": "get_integer_arg", "inner": [
+            {"kind": "CompoundStmt", "inner": [call("clamp", vec![declref("value")])]}
+        ]})];
+        with_extra.push(json!({"kind": "CXXMethodDecl", "name": "unrelated", "inner": [
+            {"kind": "CompoundStmt", "inner": [call("Error", vec![intlit("400")])]}
+        ]}));
+        assert_eq!(classify_from_objs(&with_extra, "get_integer_arg").kind, "clamp");
+        // Renaming the query parameter drops reads (pinned
+        // first_is_query semantics of the real extractor).
+        let renamed = vec![json!({"kind": "CompoundStmt", "inner": [
+            call("get_integer_arg", vec![declref("q"), strlit("a"), intlit("1"), intlit("0"), intlit("9")])
+        ]})];
+        let f3 = handler_facts_from_objs(&renamed, &helpers, &consts, &|_| None);
+        assert!(f3.reads.is_empty(), "non-query first arg must be dropped");
+    }
+
     #[test]
     fn line_at_prefers_expansion_loc() {
         let ctx = Ctx {
