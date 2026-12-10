@@ -193,15 +193,59 @@ impl Ctx {
     /// when Clang emitted it, else binary search on byte offset
     /// (Clang JSON omits unchanged line/col fields).
     fn line_at(&self, v: &Value) -> Option<u64> {
-        let begin = v.get("range")?.get("begin")?;
+        fn offset_line(ctx_line_starts: &[usize], offset: usize) -> u64 {
+            match ctx_line_starts.binary_search(&offset) {
+                Ok(i) => i as u64 + 1,
+                Err(i) => i as u64,
+            }
+        }
+        fn deep_loc(v: &Value, prefer_expansion: bool) -> Option<(Option<u64>, Option<usize>)> {
+            match v {
+                Value::Object(m) => {
+                    if prefer_expansion {
+                        for key in ["expansionLoc", "spellingLoc"] {
+                            if let Some(sub) = m.get(key) {
+                                if let Some(r) = deep_loc(sub, prefer_expansion) {
+                                    return Some(r);
+                                }
+                            }
+                        }
+                    }
+                    let line = m.get("line").and_then(|l| l.as_u64());
+                    let off = m.get("offset").and_then(|o| o.as_u64()).map(|o| o as usize);
+                    if line.is_some() || off.is_some() {
+                        return Some((line, off));
+                    }
+                    for x in m.values() {
+                        if let Some(r) = deep_loc(x, prefer_expansion) {
+                            return Some(r);
+                        }
+                    }
+                    None
+                }
+                Value::Array(a) => a.iter().find_map(|x| deep_loc(x, prefer_expansion)),
+                _ => None,
+            }
+        }
+        let range = v.get("range")?;
+        // Macro-expansion locations point at the call site in
+        // Client.cpp; prefer them when present.
+        if let Some((line, off)) = deep_loc(range, true) {
+            if let Some(line) = line {
+                // Only trust deep lines from expansionLoc subtrees:
+                // a plain begin.line is handled below identically.
+                return Some(line);
+            }
+            if let Some(off) = off {
+                return Some(offset_line(&self.line_starts, off));
+            }
+        }
+        let begin = range.get("begin")?;
         if let Some(line) = begin.get("line").and_then(|l| l.as_u64()) {
             return Some(line);
         }
         let offset = begin.get("offset")?.as_u64()? as usize;
-        match self.line_starts.binary_search(&offset) {
-            Ok(i) => Some(i as u64 + 1),
-            Err(i) => Some(i as u64),
-        }
+        Some(offset_line(&self.line_starts, offset))
     }
 
     fn dump(&self, filter: &str) -> Result<Vec<Value>, String> {

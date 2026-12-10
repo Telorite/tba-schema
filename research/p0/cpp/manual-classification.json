@@ -61,7 +61,7 @@
  },
  "answerInlineQuery|button": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_inline_query_results_button at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_inline_query_results_button at Client.cpp:16211; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: auto next_offset = query->arg(\"next_offset\"); | TRY_RESULT(button, get_inline_query_results_button(query->arg(\"button\"))); | if (button == nullptr) {",
   "source": "manual-review"
  },
  "answerInlineQuery|inline_query_id": {
@@ -86,7 +86,7 @@
  },
  "answerPreCheckoutQuery|error_message": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_required_string_arg at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_required_string_arg at Client.cpp:16343; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (!ok) { | TRY_RESULT_ASSIGN(error_message, get_required_string_arg(query.get(), \"error_mes | }",
   "source": "manual-review"
  },
  "answerPreCheckoutQuery|ok": {
@@ -101,7 +101,7 @@
  },
  "answerShippingQuery|error_message": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_required_string_arg at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_required_string_arg at Client.cpp:16330; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: } else { | TRY_RESULT_ASSIGN(error_message, get_required_string_arg(query.get(), \"error_mes | }",
   "source": "manual-review"
  },
  "answerShippingQuery|ok": {
@@ -111,7 +111,7 @@
  },
  "answerShippingQuery|shipping_options": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_required_string_arg at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_required_string_arg at Client.cpp:11267; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td::vector<td_api::object_ptr<td_api::shippingOption>>> Client::get_s | TRY_RESULT(shipping_options, get_required_string_arg(query, \"shipping_options\")) | ",
   "source": "manual-review"
  },
  "answerShippingQuery|shipping_query_id": {
@@ -231,7 +231,7 @@
  },
  "copyMessage|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "copyMessage|replace_callback_query_message": {
@@ -406,7 +406,7 @@
  },
  "createNewStickerSet|sticker_type": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_sticker_type at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_sticker_type at Client.cpp:17524; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx:  | TRY_RESULT(sticker_type, get_sticker_type(query->arg(\"sticker_type\"))); | if (to_bool(query->arg(\"contains_masks\"))) {",
   "source": "manual-review"
  },
  "createNewStickerSet|stickers": {
@@ -656,7 +656,7 @@
  },
  "editMessageCaption|inline_message_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15524; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | resolve_reply_markup_bot_usernames(",
   "source": "manual-review"
  },
  "editMessageChecklist|business_connection_id": {
@@ -681,7 +681,7 @@
  },
  "editMessageLiveLocation|inline_message_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15425; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | resolve_reply_markup_bot_usernames(",
   "source": "manual-review"
  },
  "editMessageLiveLocation|latitude": {
@@ -696,7 +696,7 @@
  },
  "editMessageMedia|inline_message_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15473; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | resolve_reply_markup_bot_usernames(",
   "source": "manual-review"
  },
  "editMessageMedia|media": {
@@ -706,7 +706,7 @@
  },
  "editMessageReplyMarkup|inline_message_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15645; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | resolve_reply_markup_bot_usernames(",
   "source": "manual-review"
  },
  "editMessageText|disable_web_page_preview": {
@@ -716,7 +716,7 @@
  },
  "editMessageText|inline_message_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15367; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | resolve_reply_markup_bot_usernames(",
   "source": "manual-review"
  },
  "editMessageText|rich_message": {
@@ -731,7 +731,7 @@
  },
  "editMessageWidgetData|inline_message_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15611; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | auto request = make_object<td_api::editInlineMessageWidgetData>(",
   "source": "manual-review"
  },
  "editSharedWidgetData|public_data": {
@@ -816,7 +816,7 @@
  },
  "forwardMessage|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "forwardMessage|replace_callback_query_message": {
@@ -906,7 +906,7 @@
  },
  "getChatMenuButton|chat_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_user_id at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_user_id at Client.cpp:14604; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (query->has_arg(\"chat_id\")) { | TRY_RESULT(user_id, get_user_id(query.get(), \"chat_id\")); | check_user(user_id, std::move(query), [this, user_id](PromisedQueryPtr query) {",
   "source": "manual-review"
  },
  "getFile|file_id": {
@@ -916,7 +916,7 @@
  },
  "getGameHighScores|inline_message_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:16153; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | check_user_no_fail(user_id, std::move(query),",
   "source": "manual-review"
  },
  "getStickerSet|name": {
@@ -956,7 +956,7 @@
  },
  "giftPremiumSubscription|text": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:16005; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: auto month_count = get_integer_arg(query.get(), \"month_count\", 0, 0, 1000); | TRY_RESULT(text, get_formatted_text(query->arg(\"text\").str(), query->arg(\"text_p | get_input_entities(query.get(), \"text_entities\")));",
   "source": "manual-review"
  },
  "hideGeneralForumTopic|chat_id": {
@@ -1071,7 +1071,7 @@
  },
  "repostStory|from_chat_id": {
   "classification": "doc-type-narrower-than-impl",
-  "evidence": "documented kind integer but server reads required string at Client.cpp:None and parses via check_chat (numeric-or-@username union) - server accepts a superset of documented integer form",
+  "evidence": "documented kind integer but server reads required string at Client.cpp:15846 and parses via check_chat (numeric-or-@username union) - server accepts a superset of documented integer form",
   "source": "manual-review"
  },
  "repostStory|from_story_id": {
@@ -1161,7 +1161,7 @@
  },
  "sendAnimation|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendAnimation|replace_callback_query_message": {
@@ -1201,7 +1201,7 @@
  },
  "sendAudio|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendAudio|replace_callback_query_message": {
@@ -1281,7 +1281,7 @@
  },
  "sendChecklist|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendChecklist|replace_callback_query_message": {
@@ -1311,7 +1311,7 @@
  },
  "sendContact|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendContact|replace_callback_query_message": {
@@ -1346,7 +1346,7 @@
  },
  "sendDice|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendDice|replace_callback_query_message": {
@@ -1381,7 +1381,7 @@
  },
  "sendDocument|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendDocument|replace_callback_query_message": {
@@ -1426,7 +1426,7 @@
  },
  "sendGame|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendGame|replace_callback_query_message": {
@@ -1451,12 +1451,12 @@
  },
  "sendGift|text": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:15979; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: auto pay_for_upgrade = to_bool(query->arg(\"pay_for_upgrade\")); | TRY_RESULT(text, get_formatted_text(query->arg(\"text\").str(), query->arg(\"text_p | get_input_entities(query.get(), \"text_entities\")));",
   "source": "manual-review"
  },
  "sendGift|user_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_user_id at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_user_id at Client.cpp:15990; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: } else { | TRY_RESULT(user_id, get_user_id(query.get())); | check_user(user_id, std::move(query),",
   "source": "manual-review"
  },
  "sendInvoice|allow_sending_without_reply": {
@@ -1566,7 +1566,7 @@
  },
  "sendInvoice|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendInvoice|replace_callback_query_message": {
@@ -1631,7 +1631,7 @@
  },
  "sendLivePhoto|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendLivePhoto|replace_callback_query_message": {
@@ -1666,7 +1666,7 @@
  },
  "sendLocation|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendLocation|replace_callback_query_message": {
@@ -1721,7 +1721,7 @@
  },
  "sendMessage|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendMessage|replace_callback_query_message": {
@@ -1746,7 +1746,7 @@
  },
  "sendMessageDraft|text": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:15306; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: auto keep_on_stop = to_bool(query->arg(\"keep_on_stop\")); | TRY_RESULT(text, get_formatted_text(query->arg(\"text\").str(), query->arg(\"parse_ | get_input_entities(query.get(), \"entities\")));",
   "source": "manual-review"
  },
  "sendPaidMedia|allow_sending_without_reply": {
@@ -1786,7 +1786,7 @@
  },
  "sendPaidMedia|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPaidMedia|replace_callback_query_message": {
@@ -1826,7 +1826,7 @@
  },
  "sendPhoto|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPhoto|replace_callback_query_message": {
@@ -1861,12 +1861,12 @@
  },
  "sendPoll|country_codes": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_strings at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_strings at Client.cpp:14990; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: auto members_only = to_bool(query->arg(\"members_only\")); | TRY_RESULT(country_codes, get_strings(query.get(), 12, \"country_codes\")); | TRY_RESULT(media, get_input_poll_media(query.get(), \"media\"));",
   "source": "manual-review"
  },
  "sendPoll|description": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:14932; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(options, get_input_poll_options(query.get())); | TRY_RESULT(description, | get_formatted_text(query->arg(\"description\").str(), query->arg(\"description_pars",
   "source": "manual-review"
  },
  "sendPoll|direct_messages_topic_id": {
@@ -1881,7 +1881,7 @@
  },
  "sendPoll|explanation": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:14944; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (type == \"quiz\") { | TRY_RESULT(explanation, | get_formatted_text(query->arg(\"explanation\").str(), query->arg(\"explanation_pars",
   "source": "manual-review"
  },
  "sendPoll|explanation_media": {
@@ -1901,7 +1901,7 @@
  },
  "sendPoll|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPoll|replace_callback_query_message": {
@@ -1931,7 +1931,7 @@
  },
  "sendRichMessage|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendRichMessage|replace_callback_query_message": {
@@ -2001,7 +2001,7 @@
  },
  "sendSharedWidget|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendSharedWidget|replace_callback_query_message": {
@@ -2036,7 +2036,7 @@
  },
  "sendSticker|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendSticker|replace_callback_query_message": {
@@ -2086,7 +2086,7 @@
  },
  "sendVenue|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVenue|replace_callback_query_message": {
@@ -2126,7 +2126,7 @@
  },
  "sendVideo|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVideo|replace_callback_query_message": {
@@ -2161,7 +2161,7 @@
  },
  "sendVideoNote|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVideoNote|replace_callback_query_message": {
@@ -2201,7 +2201,7 @@
  },
  "sendVoice|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVoice|replace_callback_query_message": {
@@ -2256,7 +2256,7 @@
  },
  "sendWidget|receiver_user_id": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10748); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendWidget|replace_callback_query_message": {
@@ -2336,7 +2336,7 @@
  },
  "setChatMenuButton|chat_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_user_id at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_user_id at Client.cpp:14618; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (query->has_arg(\"chat_id\")) { | TRY_RESULT(user_id, get_user_id(query.get(), \"chat_id\")); | check_user(user_id, std::move(query),",
   "source": "manual-review"
  },
  "setChatPermissions|can_add_web_page_previews": {
@@ -2411,7 +2411,7 @@
  },
  "setGameScore|inline_message_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:16124; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | check_user_no_fail(",
   "source": "manual-review"
  },
  "setGameScore|score": {
@@ -2421,7 +2421,7 @@
  },
  "setManagedBotAccessSettings|added_user_ids": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_user_ids at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_user_ids at Client.cpp:16048; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (is_restricted && query->has_arg(\"added_user_ids\")) { | TRY_RESULT_ASSIGN(added_user_ids, get_user_ids(query.get(), 10u, \"added_user_ids | }",
   "source": "manual-review"
  },
  "setManagedBotAccessSettings|is_access_restricted": {
@@ -2456,7 +2456,7 @@
  },
  "setStickerMaskPosition|mask_position": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_mask_position at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_mask_position at Client.cpp:17669; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(input_file, get_sticker_input_file(query.get())); | TRY_RESULT(mask_position, get_mask_position(query.get(), \"mask_position\")); | ",
   "source": "manual-review"
  },
  "setStickerPositionInSet|position": {
@@ -2516,7 +2516,7 @@
  },
  "stopMessageLiveLocation|inline_message_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15425; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | resolve_reply_markup_bot_usernames(",
   "source": "manual-review"
  },
  "stopMessageLiveLocation|latitude": {
@@ -2641,12 +2641,12 @@
  },
  "verifyChat|custom_description": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:16078; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: auto chat_id = query->arg(\"chat_id\"); | TRY_RESULT(custom_description, get_formatted_text(query->arg(\"custom_description | query->arg(\"custom_description_parse_mode\").str(),",
   "source": "manual-review"
  },
  "verifyUser|custom_description": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:None; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: ",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:16064; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(user_id, get_user_id(query.get())); | TRY_RESULT(custom_description, get_formatted_text(query->arg(\"custom_description | query->arg(\"custom_description_parse_mode\").str(),",
   "source": "manual-review"
  },
  "Update": {
