@@ -71,6 +71,9 @@ MUTANTS = [
     ("M16-answer-kinds-scan-removed", "src/main.rs",
      'if callee_name(n).as_deref() != Some("answer_query") {',
      'if true || callee_name(n).as_deref() != Some("answer_query") {', 1),
+    ("M17-dispatch-method-cmp-removed", "src/main.rs",
+     'callee_name(x).as_deref() == Some("method")',
+     'callee_name(x).as_deref() == Some("method_never")', 1),
 ]
 
 

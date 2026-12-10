@@ -1231,6 +1231,175 @@ fn handler_facts_from_objs(
     }
 }
 
+/// Discover Client member functions whose bodies both dispatch
+/// on `query->method() == "name"` string comparisons and call
+/// `answer_query` (update-dispatch flows such as
+/// on_message_send_succeeded, Client.cpp:14261/14278). Answers
+/// in those functions are attributed per comparison branch in
+/// `dispatch_answers_from_objs`.
+fn dispatch_answer_functions(text: &str) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    let mut search = 0usize;
+    while let Some(pos) = text[search..].find("Client::") {
+        let abs = search + pos;
+        search = abs + 7;
+        // Definition-line prefix check: no `=`/`return`/`(` before
+        // Client:: on this line, and not a class definition.
+        let line_start = text[..abs].rfind('\n').map(|i| i + 1).unwrap_or(0);
+        let prefix = &text[line_start..abs];
+        if prefix.contains('=') || prefix.contains("return") || prefix.contains('(') || prefix.trim_start().starts_with("class") {
+            continue;
+        }
+        let rest = &text[abs + 8..];
+        let name: String = rest.chars().take_while(|c| c.is_ascii_alphanumeric() || *c == '_').collect();
+        if name.is_empty() || name == "Client" || out.contains(&name) {
+            continue;
+        }
+        // Find the parameter list close, then the body opening
+        // brace; a `;` first means declaration, not definition.
+        let after_name = abs + 8 + name.len();
+        let Some(open_paren) = text[after_name..].find('(').map(|i| after_name + i) else { continue };
+        let mut depth = 0i32;
+        let mut close_paren: Option<usize> = None;
+        for (i, ch) in text[open_paren..].char_indices() {
+            match ch {
+                '(' => depth += 1,
+                ')' => {
+                    depth -= 1;
+                    if depth == 0 {
+                        close_paren = Some(open_paren + i);
+                        break;
+                    }
+                }
+                _ => {}
+            }
+        }
+        let Some(cp) = close_paren else { continue };
+        let mut body_start: Option<usize> = None;
+        for (i, ch) in text[cp..].char_indices() {
+            match ch {
+                '{' => {
+                    body_start = Some(cp + i);
+                    break;
+                }
+                ';' => break,
+                _ => {}
+            }
+            if i > 400 {
+                break;
+            }
+        }
+        let Some(bs) = body_start else { continue };
+        // Brace-match the body.
+        let mut depth = 0i32;
+        let mut end: Option<usize> = None;
+        for (i, ch) in text[bs..].char_indices() {
+            match ch {
+                '{' => depth += 1,
+                '}' => {
+                    depth -= 1;
+                    if depth == 0 {
+                        end = Some(bs + i);
+                        break;
+                    }
+                }
+                _ => {}
+            }
+        }
+        let Some(be) = end else { continue };
+        let body = &text[bs..=be];
+        if body.contains("method() == \"") && body.contains("answer_query(") {
+            out.push(name);
+        }
+    }
+    out
+}
+
+/// Attribute Json* serializer constructions in method-name
+/// dispatch functions: for each IfStmt whose condition compares
+/// `method()` against string literals, constructions in the
+/// then-branch are answers for exactly those method names.
+fn dispatch_answers_from_objs(objs: &[Value]) -> BTreeMap<String, BTreeSet<String>> {
+    const TD_INFRA_JSON: &[&str] = &[
+        "JsonObject", "JsonValue", "JsonBool", "JsonTrue", "JsonString", "JsonArray",
+        "JsonNumber", "JsonNull", "Jsonable", "JsonValueScope", "JsonObjectScope",
+    ];
+    let arr = Value::Array(objs.to_vec());
+    let mut nodes = Vec::new();
+    walk(&arr, &mut nodes);
+    let mut out: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    for n in &nodes {
+        if kind(n) != "IfStmt" {
+            continue;
+        }
+        let Some(inner) = n.get("inner").and_then(|i| i.as_array()) else { continue };
+        let (Some(cond), Some(then_branch)) = (inner.first(), inner.get(1)) else { continue };
+        // Method names compared in the condition.
+        let mut cond_nodes = Vec::new();
+        walk(cond, &mut cond_nodes);
+        let mut method_names: Vec<String> = Vec::new();
+        for c in &cond_nodes {
+            // String comparisons on Slice/tstring method() results
+            // appear as CXXOperatorCallExpr (operator==), synthetic
+            // fixtures as BinaryOperator with opcode "==".
+            let is_cmp = (kind(c) == "BinaryOperator"
+                && c.get("opcode").and_then(|v| v.as_str()) == Some("=="))
+                || kind(c) == "CXXOperatorCallExpr";
+            if is_cmp {
+                let mut sub = Vec::new();
+                walk(c, &mut sub);
+                let compares_method = sub.iter().any(|x| callee_name(x).as_deref() == Some("method"));
+                if compares_method {
+                    for x in &sub {
+                        if let Some(lit) = str_lit(x) {
+                            method_names.push(lit);
+                        }
+                    }
+                }
+            }
+        }
+        if method_names.is_empty() {
+            continue;
+        }
+        // Json* constructions in the then-branch.
+        let mut then_nodes = Vec::new();
+        walk(then_branch, &mut then_nodes);
+        let mut sers: BTreeSet<String> = BTreeSet::new();
+        for x in &then_nodes {
+            if !matches!(kind(x), "CXXConstructExpr" | "CXXTemporaryObjectExpr") {
+                continue;
+            }
+            let qt = x
+                .get("type")
+                .and_then(|t| t.get("qualType"))
+                .and_then(|q| q.as_str())
+                .unwrap_or("");
+            let mut idx = 0;
+            let bytes = qt.as_bytes();
+            while idx + 4 <= bytes.len() {
+                if &qt[idx..idx + 4] == "Json" {
+                    let rest = &qt[idx + 4..];
+                    let name: String = rest.chars().take_while(|c| c.is_ascii_alphanumeric() || *c == '_').collect();
+                    let full = format!("Json{name}");
+                    if !name.is_empty()
+                        && name.chars().next().is_some_and(|c| c.is_ascii_uppercase())
+                        && !TD_INFRA_JSON.contains(&full.as_str())
+                    {
+                        sers.insert(full);
+                    }
+                    idx += 4 + name.len();
+                } else {
+                    idx += 1;
+                }
+            }
+        }
+        for mname in method_names {
+            out.entry(mname).or_default().extend(sers.iter().cloned());
+        }
+    }
+    out
+}
+
 fn handler_facts(
     ctx: &Ctx,
     handler: &str,
@@ -1926,6 +2095,36 @@ fn main() {
         }
         println!("callback expansion done ({} callback classes)", cb_facts.len());
     }
+    // Method-name-dispatched answers (TDLib update flow): functions
+    // branching on query->method() string comparisons and calling
+    // answer_query attribute Json* serializers per method name
+    // (e.g. on_message_send_succeeded answers JsonMessageId for
+    // copymessage and encodes JsonMessageId elements for
+    // forwardmessages/copymessages, Client.cpp:14261-14282).
+    {
+        let text = std::fs::read_to_string(&client_cpp).unwrap_or_default();
+        let dispatch_fns = dispatch_answer_functions(&text);
+        for f in &dispatch_fns {
+            match ctx.dump(&format!("Client::{f}")) {
+                Ok(objs) => {
+                    let attributed = dispatch_answers_from_objs(&objs);
+                    for (mname, sers) in &attributed {
+                        for m in &mut methods {
+                            if &m.registered_name == mname {
+                                for ser in sers {
+                                    if !m.response_serializers.contains(ser) {
+                                        m.response_serializers.push(ser.clone());
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    println!("dispatch answers from {f}: {:?}", attributed.keys().collect::<Vec<_>>());
+                }
+                Err(e) => diagnostics.push(format!("dispatch function {f}: dump failed: {e}")),
+            }
+        }
+    }
     methods.sort_by(|a, b| a.registered_name.cmp(&b.registered_name));
     let total_args: usize = methods.iter().map(|m| m.arg_reads.len()).sum();
     println!("methods emitted: {}, arg facts: {}", methods.len(), total_args);
@@ -2431,6 +2630,71 @@ mod tests {
         assert!(facts.answer_kinds.contains(&"true".to_string()), "{:?}", facts.answer_kinds);
         assert!(facts.answer_kinds.contains(&"string".to_string()), "{:?}", facts.answer_kinds);
         assert_eq!(facts.answer_kinds.len(), 2, "field-level JsonTrue must not leak: {:?}", facts.answer_kinds);
+    }
+
+    #[test]
+    fn dispatch_answers_attribute_by_method_name_branch() {
+        let construct = |ty: &str| {
+            json!({"kind": "CXXConstructExpr", "type": {"qualType": ty}, "inner": []})
+        };
+        let method_cmp = |name: &str| {
+            json!({"kind": "BinaryOperator", "opcode": "==", "inner": [
+                call("method", vec![]), strlit(name)
+            ]})
+        };
+        let fixture = vec![json!({"kind": "CXXMethodDecl", "name": "on_message_send_succeeded", "inner": [
+            {"kind": "CompoundStmt", "inner": [
+                // if (method()=="copymessage" || method()=="forwardmessages")
+                //   answer JsonMessageId  else-branch JsonMessage (not attributed)
+                {"kind": "IfStmt", "inner": [
+                    {"kind": "BinaryOperator", "opcode": "||", "inner": [
+                        method_cmp("copymessage"), method_cmp("forwardmessages")
+                    ]},
+                    {"kind": "CompoundStmt", "inner": [
+                        call("answer_query", vec![construct("JsonMessageId"), declref("query")])
+                    ]},
+                    {"kind": "CompoundStmt", "inner": [
+                        call("answer_query", vec![construct("JsonMessage"), declref("query")])
+                    ]}
+                ]},
+                // Non-method comparison: must not attribute.
+                {"kind": "IfStmt", "inner": [
+                    {"kind": "BinaryOperator", "opcode": "==", "inner": [
+                        declref("code"), intlit("200")
+                    ]},
+                    {"kind": "CompoundStmt", "inner": [construct("JsonChat")]}
+                ]}
+            ]}
+        ]})];
+        let attributed = dispatch_answers_from_objs(&fixture);
+        let cm = attributed.get("copymessage").expect("copymessage attribution");
+        assert!(cm.contains("JsonMessageId"), "{cm:?}");
+        assert!(!cm.contains("JsonMessage"), "else-branch serializer must not leak: {cm:?}");
+        let fm = attributed.get("forwardmessages").expect("forwardmessages attribution");
+        assert!(fm.contains("JsonMessageId"), "{fm:?}");
+        assert!(!attributed.contains_key("code"), "non-method comparisons must not attribute");
+    }
+
+    #[test]
+    fn dispatch_discovery_requires_method_cmp_and_answer_query() {
+        let text = r#"
+void Client::on_message_send_succeeded(object_ptr<td_api::message> &&message, int64 old_message_id) {
+  if (query.query->method() == "copymessage") {
+    answer_query(JsonMessageId(new_message_id), std::move(query.query));
+  }
+}
+td::Status Client::process_plain_query(PromisedQueryPtr &query) {
+  if (query->method() == "plain") {
+    return td::Status::OK();
+  }
+  return td::Status::Error(400, "x");
+}
+void Client::answer_only(PromisedQueryPtr query) {
+  answer_query(td::JsonTrue(), std::move(query));
+}
+"#;
+        let fns = dispatch_answer_functions(text);
+        assert_eq!(fns, vec!["on_message_send_succeeded".to_string()], "{fns:?}");
     }
 
     #[test]

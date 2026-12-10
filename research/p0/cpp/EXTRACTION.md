@@ -171,15 +171,17 @@ target/debug/compare \
   such as copyMessage -> do_send_message), and scalar answers
   are evidenced by `answer_query` first-argument constructions
   (JsonTrue/VirtuallyJsonableString/VirtuallyJsonableInt,
-  124 methods): return_type Equal 174 / Different 12 /
-  Unknown 8. The 8 Unknown are genuine Bot<->TL wrapper
-  transformations (Gifts/OwnedGifts/UniqueGift vs
-  AvailableGifts/ReceivedGifts/UpgradedGift, ChatFullInfo,
-  MessageId arrays answered conditionally in
-  on_message_send_succeeded - Client.cpp:14279 - reached only
-  via TDLib update dispatch, a diagnosed tracing boundary;
-  the same boundary makes copyMessage's Different verdict a
-  name-level signal, not a proven mismatch). TL schema
+  124 methods). Method-name-dispatched answers in TDLib update
+  flows are attributed per `method() == "name"` comparison
+  branch (text-discovered functions containing both patterns:
+  on_message_send_succeeded answers JsonMessageId for
+  copymessage and encodes JsonMessageId elements for
+  forwardmessages/copymessages - Client.cpp:14261-14282):
+  return_type Equal 177 / Different 11 / Unknown 6. The
+  6 Unknown are genuine Bot<->TL wrapper transformations
+  (Gifts/OwnedGifts/UniqueGift vs
+  AvailableGifts/ReceivedGifts/UpgradedGift, ChatFullInfo).
+  TL schema
   property: Equal 80 / Unknown 114 (presence subset); per-field
   TL type compatibility Equal 100 / Different 2 / Unknown 92
   (remaining Different are literal name-level signals, mostly
@@ -211,7 +213,7 @@ target/debug/compare \
   evidence: downstream-only presence, weak-reject required,
   doc-null bounds and string/bool defaults are Unknown by
   construction. Method assessments: multipart, return_type
-  (Equal 174 / Different 12 / Unknown 8 of 194; see above).
+  (Equal 177 / Different 11 / Unknown 6 of 194; see above).
 - Extractor: call-graph fixpoint downstream expansion (106 delegate
   functions cached, closure reached, budget not exhausted); td_api request
   types from make_object return types (191 methods, junk-free);
@@ -227,8 +229,9 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 16/16 compiled mutants detected (incl.
-  scalar-answer evidence mutants M15/M16)
+- Mutation campaign: 17/17 compiled mutants detected (incl.
+  scalar-answer evidence mutants M15/M16 and dispatch
+  attribution mutant M17)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/
@@ -252,10 +255,11 @@ target/debug/compare \
 - JSON-object field reads inside get_input_* parsers are counted
   as downstream reads of the handler, not attributed per-field
   to the top-level method.
-- Answers dispatched through TDLib update handling
-  (on_message_send_succeeded and similar pending-query flows)
-  are outside the traced callback graph; affected methods keep
-  Unknown or name-level-signal Different verdicts (see above).
+- Pending-query answer flows reached only through TDLib update
+  registration are traced only where the answering function
+  dispatches on `method() == "name"` comparisons (branch
+  attribution); other indirect flows (lambda registrations,
+  std::function chains) remain a diagnosed boundary.
 - Object correspondence uses serializer class-name matching;
   nested/generic serialization paths appear as
   insufficient-evidence.

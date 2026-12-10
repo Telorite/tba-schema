@@ -4481,7 +4481,8 @@
         "businessMessage"
       ],
       "response_serializers": [
-        "JsonMessage"
+        "JsonMessage",
+        "JsonMessageId"
       ],
       "dependencies": []
     },
@@ -4767,7 +4768,9 @@
         "messageTopicForum",
         "message"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessageId"
+      ],
       "dependencies": []
     },
     {
@@ -12650,7 +12653,9 @@
         "messageTopicForum",
         "message"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonMessageId"
+      ],
       "dependencies": []
     },
     {
