@@ -157,7 +157,7 @@ index 1c52d81..99e9aa8 100644
  
  fn main() -> anyhow::Result<()> {
 diff --git a/src/parser.rs b/src/parser.rs
-index 216d255..d0f91ed 100644
+index 216d255..8c61940 100644
 --- a/src/parser.rs
 +++ b/src/parser.rs
 @@ -64,22 +64,26 @@ pub enum ParseError {
@@ -368,7 +368,7 @@ index 216d255..d0f91ed 100644
      },
      Bool {
          default: Option<bool>,
-@@ -216,8 +263,471 @@ pub enum Type {
+@@ -216,8 +263,470 @@ pub enum Type {
      Object(String),
  }
  
@@ -625,7 +625,6 @@ index 216d255..d0f91ed 100644
 +            ])
 +            .flatten()
 +            .min()
-+            .copied()
 +            .unwrap_or(0);
 +            // Backtrack over immediately preceding value tokens so
 +            // the first list item (before a quoted-or window) is kept.
@@ -841,7 +840,7 @@ index 216d255..d0f91ed 100644
      fn new(s: &str) -> Self {
          const ARRAY_OF: &[&str] = &["Array", "of"];
  
-@@ -243,6 +753,7 @@ impl Type {
+@@ -243,6 +752,7 @@ impl Type {
                  min_len: None,
                  max_len: None,
                  one_of: vec![],
@@ -849,7 +848,7 @@ index 216d255..d0f91ed 100644
              },
              "Boolean" => Self::Bool { default: None },
              "True" => Self::Bool {
-@@ -277,10 +788,11 @@ impl Type {
+@@ -277,10 +787,11 @@ impl Type {
          }
      }
  
@@ -865,7 +864,7 @@ index 216d255..d0f91ed 100644
          let min_max = sentence::parse_type_custom(Pattern::MinMax, description, |sentence| {
              let values = sentence.parts().first()?.as_inner();
              let mut split = values.split('-');
-@@ -288,33 +800,6 @@ impl Type {
+@@ -288,33 +799,6 @@ impl Type {
              let max = split.next()?.to_string();
              Some((min, max))
          })?;
@@ -899,7 +898,7 @@ index 216d255..d0f91ed 100644
  
          let (min, max) = if let Some((min, max)) = min_max {
              (Some(min), Some(max))
-@@ -322,6 +807,15 @@ impl Type {
+@@ -322,6 +806,15 @@ impl Type {
              (None, None)
          };
  
@@ -915,7 +914,7 @@ index 216d255..d0f91ed 100644
          let ty = match Type::new(s) {
              Type::Integer {
                  default: type_default,
-@@ -329,20 +823,47 @@ impl Type {
+@@ -329,20 +822,47 @@ impl Type {
                  max: type_max,
                  one_of: type_one_of,
              } => {
@@ -971,7 +970,7 @@ index 216d255..d0f91ed 100644
                          .or(type_default),
                      min: min.as_deref().map(str::parse).transpose()?.or(type_min),
                      max: max.as_deref().map(str::parse).transpose()?.or(type_max),
-@@ -352,12 +873,10 @@ impl Type {
+@@ -352,12 +872,10 @@ impl Type {
              Type::Bool {
                  default: type_default,
              } => Type::Bool {
@@ -987,7 +986,7 @@ index 216d255..d0f91ed 100644
                      .or(type_default),
              },
              Type::String {
-@@ -365,18 +884,66 @@ impl Type {
+@@ -365,18 +883,66 @@ impl Type {
                  min_len: type_min_len,
                  max_len: type_max_len,
                  one_of: type_one_if,
@@ -1061,7 +1060,7 @@ index 216d255..d0f91ed 100644
      }
  
      pub fn extract_from_text(text: TypeParsingUnit) -> Result<Self> {
-@@ -695,7 +1262,8 @@ mod tests {
+@@ -695,7 +1261,8 @@ mod tests {
                      default: None,
                      min_len: None,
                      max_len: None,

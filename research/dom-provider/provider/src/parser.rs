@@ -516,7 +516,6 @@ fn extract_clause_facts(
             ])
             .flatten()
             .min()
-            .copied()
             .unwrap_or(0);
             // Backtrack over immediately preceding value tokens so
             // the first list item (before a quoted-or window) is kept.
