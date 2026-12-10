@@ -135,11 +135,14 @@ target/debug/compare \
     (alias of `can_manage_video_chats`).
   - Undocumented accepted args: `message_effect_id` on
     copy/forwardMessages, `until_date` on banChatSenderChat.
-- Objects: 150/426 documented objects matched a Json* serializer
-  (1038 serializer fields over 182 classes); 276 with no matching
-  serializer (generic/TDLib serialization - insufficient
-  evidence, not absence).
-- All 1,150 non-agree entries carry a manual classification with
+- Objects: all 426 documented objects have an evidence-based
+  mapping status: 170 matched a Json* serializer (directly or
+  via alias map), 116 input-only decoders, 101 union subtypes
+  via base serializer with discriminator, 39 union bases without
+  field lists. Residual no-serializer: 0. Serializer coverage
+  includes zero-field classes, WebhookActor JsonUpdate, and
+  json_store_* delegate expansion (1338 fields over 220 classes).
+- All 1,177 non-agree entries carry a manual classification with
   source evidence; comparator reproducibility and manual samples
   were re-verified by independent subagent review (6/6 PASS).
 - Stage-2 fact coverage (extractor v3): td_api request types for

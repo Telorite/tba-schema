@@ -434,6 +434,7 @@ struct DependencyFact {
 
 #[derive(Serialize, Clone)]
 struct MethodFact {
+    callbacks: Vec<String>,
     registered_name: String,
     handler: String,
     provenance_line: Option<u64>,
@@ -778,6 +779,7 @@ struct HandlerFacts {
     request_types: Vec<String>,
     response_serializers: Vec<String>,
     dependencies: Vec<DependencyFact>,
+    callbacks: Vec<String>,
 }
 
 fn handler_facts_from_objs(
@@ -906,6 +908,31 @@ fn handler_facts_from_objs(
             }
         }
     }
+    // TdOn*Callback class names referenced in this function
+    // (continuation classes that transform td_api results into
+    // Json* answers - expanded in a later pass).
+    let mut callbacks: BTreeSet<String> = BTreeSet::new();
+    for n in &nodes {
+        let texts: Vec<String> = [
+            n.get("type").and_then(|t| t.get("qualType")).and_then(|q| q.as_str()).map(|x| x.to_string()),
+            decl_ref_name(n),
+        ]
+        .into_iter()
+        .flatten()
+        .collect();
+        for text in &texts {
+            let mut search = 0;
+            while let Some(pos) = text[search..].find("TdOn") {
+                let abs = search + pos;
+                let rest = &text[abs..];
+                let name: String = rest.chars().take_while(|c| c.is_ascii_alphanumeric() || *c == '_').collect();
+                if name.len() > 5 && name.ends_with("Callback") {
+                    callbacks.insert(name.clone());
+                }
+                search = abs + 4;
+            }
+        }
+    }
     let mut dependencies = Vec::new();
     collect_dependencies(&arr, helpers, consts, &|v| line_of(v), &mut dependencies);
     HandlerFacts {
@@ -915,6 +942,7 @@ fn handler_facts_from_objs(
         request_types: request_types.into_iter().collect(),
         response_serializers: response_serializers.into_iter().collect(),
         dependencies,
+        callbacks: callbacks.into_iter().collect(),
     }
 }
 
@@ -938,6 +966,7 @@ fn handler_facts(
                 request_types: vec![],
                 response_serializers: vec![],
                 dependencies: vec![],
+                callbacks: vec![],
             },
             vec![format!("handler {handler}: dump failed: {e}")],
         ),
@@ -1387,6 +1416,7 @@ fn main() {
         diagnostics.extend(diags);
         for (reg_name, line) in &by_handler[&handler] {
             methods.push(MethodFact {
+                callbacks: facts.callbacks.clone(),
                 registered_name: reg_name.clone(),
                 handler: handler.clone(),
                 provenance_line: *line,
@@ -1487,6 +1517,60 @@ fn main() {
             m.downstream_arg_reads = downstream;
         }
         println!("downstream expansion done ({} delegate functions cached)", fn_cache.len());
+    }
+    // Callback-class expansion: TdOn*Callback continuations
+    // construct the Json* response serializers for most get*
+    // methods. Dump each distinct callback class once and merge
+    // its constructed serializers/request types into callers.
+    {
+        let mut wanted: BTreeSet<String> = BTreeSet::new();
+        for m in &methods {
+            for c in &m.callbacks {
+                wanted.insert(c.clone());
+            }
+        }
+        let wanted_vec: Vec<String> = wanted.into_iter().collect();
+        let cb_results = parallel_map(wanted_vec, 8, |cb| {
+            let mut sers: Vec<String> = Vec::new();
+            let mut reqs: Vec<String> = Vec::new();
+            let mut diags: Vec<String> = Vec::new();
+            for filter in [format!("Client::{cb}"), cb.clone()] {
+                match ctx.dump(&filter) {
+                    Ok(objs) => {
+                        let f = handler_facts_from_objs(&objs, &helper_kind, &consts, &|v| ctx.line_at(v));
+                        sers = f.response_serializers;
+                        reqs = f.request_types;
+                        break;
+                    }
+                    Err(e) => diags.push(format!("callback {cb} filter {filter}: {e}")),
+                }
+            }
+            (cb.clone(), sers, reqs, diags)
+        });
+        let cb_map: std::collections::HashMap<String, (Vec<String>, Vec<String>)> = cb_results
+            .into_iter()
+            .map(|(cb, sers, reqs, diags)| {
+                diagnostics.extend(diags);
+                (cb, (sers, reqs))
+            })
+            .collect();
+        for m in &mut methods {
+            for cb in &m.callbacks {
+                if let Some((sers, reqs)) = cb_map.get(cb) {
+                    for ser in sers {
+                        if !m.response_serializers.contains(ser) {
+                            m.response_serializers.push(ser.clone());
+                        }
+                    }
+                    for r in reqs {
+                        if !m.request_types.contains(r) {
+                            m.request_types.push(r.clone());
+                        }
+                    }
+                }
+            }
+        }
+        println!("callback expansion done ({} callback classes)", cb_map.len());
     }
     methods.sort_by(|a, b| a.registered_name.cmp(&b.registered_name));
     let total_args: usize = methods.iter().map(|m| m.arg_reads.len()).sum();

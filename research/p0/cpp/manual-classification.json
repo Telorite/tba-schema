@@ -2854,9 +2854,24 @@
   "evidence": "documented field url not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
   "source": "manual-review"
  },
- "BotFullInfo": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches BotFullInfo; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+ "BotFullInfo|added_to_attachment_menu": {
+  "classification": "insufficient-evidence",
+  "evidence": "serializer writes added_to_attachment_menu (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
+  "source": "manual-review"
+ },
+ "BotFullInfo|is_premium": {
+  "classification": "insufficient-evidence",
+  "evidence": "serializer writes is_premium (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
+  "source": "manual-review"
+ },
+ "BotFullInfo|language_code": {
+  "classification": "insufficient-evidence",
+  "evidence": "serializer writes language_code (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
+  "source": "manual-review"
+ },
+ "BotFullInfo|last_name": {
+  "classification": "insufficient-evidence",
+  "evidence": "serializer writes last_name (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
  "User|active_usernames": {
@@ -4100,8 +4115,8 @@
   "source": "manual-review"
  },
  "EphemeralMessageParameters": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches EphemeralMessageParameters; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_ephemeral_message_parameters; no serializer exists by design (request-side object; decoded by C++ helper get_ephemeral_message_parameters (no serializer by design))",
   "source": "manual-review"
  },
  "MessageOrigin": {
@@ -4304,11 +4319,6 @@
   "evidence": "documented field proximity_alert_radius not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
   "source": "manual-review"
  },
- "MessageAutoDeleteTimerChanged": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches MessageAutoDeleteTimerChanged; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
-  "source": "manual-review"
- },
  "PollOptionAdded|option_text_entities": {
   "classification": "insufficient-evidence",
   "evidence": "documented field option_text_entities not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
@@ -4414,29 +4424,19 @@
   "evidence": "documented union/unknown object without field list; per-field comparison not applicable (subtypes mapped via base serializer where present)",
   "source": "manual-review"
  },
- "VideoChatParticipantsInvited": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches VideoChatParticipantsInvited; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
-  "source": "manual-review"
- },
  "PaidMessagesWaived": {
   "classification": "insufficient-evidence",
   "evidence": "documented union/unknown object without field list; per-field comparison not applicable (subtypes mapped via base serializer where present)",
   "source": "manual-review"
  },
  "SuggestedPostParameters": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches SuggestedPostParameters; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
-  "source": "manual-review"
- },
- "UserProfileAudios": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches UserProfileAudios; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_input_suggested_post_info; no serializer exists by design (request-side object; decoded by C++ helper get_input_suggested_post_info (no serializer by design))",
   "source": "manual-review"
  },
  "ReplyKeyboardMarkup": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches ReplyKeyboardMarkup; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_reply_markup; no serializer exists by design (request-side object; decoded by C++ helper get_reply_markup (no serializer by design))",
   "source": "manual-review"
  },
  "KeyboardButton": {
@@ -4445,28 +4445,28 @@
   "source": "manual-review"
  },
  "KeyboardButtonRequestUsers": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches KeyboardButtonRequestUsers; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_keyboard_button_type; no serializer exists by design (request-side object; decoded by C++ helper get_keyboard_button_type (no serializer by design))",
   "source": "manual-review"
  },
  "KeyboardButtonRequestChat": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches KeyboardButtonRequestChat; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_keyboard_button_type; no serializer exists by design (request-side object; decoded by C++ helper get_keyboard_button_type (no serializer by design))",
   "source": "manual-review"
  },
  "KeyboardButtonRequestManagedBot": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches KeyboardButtonRequestManagedBot; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_keyboard_button_type; no serializer exists by design (request-side object; decoded by C++ helper get_keyboard_button_type (no serializer by design))",
   "source": "manual-review"
  },
  "KeyboardButtonPollType": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches KeyboardButtonPollType; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_keyboard_button_type; no serializer exists by design (request-side object; decoded by C++ helper get_keyboard_button_type (no serializer by design))",
   "source": "manual-review"
  },
  "ReplyKeyboardRemove": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches ReplyKeyboardRemove; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_reply_markup; no serializer exists by design (request-side object; decoded by C++ helper get_reply_markup (no serializer by design))",
   "source": "manual-review"
  },
  "InlineKeyboardButton|login_url": {
@@ -4500,13 +4500,13 @@
   "source": "manual-review"
  },
  "LoginUrl": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches LoginUrl; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_keyboard_button_type; no serializer exists by design (request-side object; decoded by C++ helper get_keyboard_button_type (no serializer by design))",
   "source": "manual-review"
  },
  "SwitchInlineQueryChosenChat": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches SwitchInlineQueryChosenChat; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_keyboard_button_type; no serializer exists by design (request-side object; decoded by C++ helper get_keyboard_button_type (no serializer by design))",
   "source": "manual-review"
  },
  "DisabledButton": {
@@ -4565,8 +4565,8 @@
   "source": "manual-review"
  },
  "ForceReply": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches ForceReply; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_reply_markup; no serializer exists by design (request-side object; decoded by C++ helper get_reply_markup (no serializer by design))",
   "source": "manual-review"
  },
  "ChatPhoto|big_file_id": {
@@ -4627,11 +4627,6 @@
  "ChatPermissions|can_send_media_messages": {
   "classification": "insufficient-evidence",
   "evidence": "serializer writes can_send_media_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-  "source": "manual-review"
- },
- "BusinessIntro": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches BusinessIntro; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
   "source": "manual-review"
  },
  "TonNft|address": {
@@ -4700,8 +4695,8 @@
   "source": "manual-review"
  },
  "LocationAddress": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches LocationAddress; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_input_story_area_type; no serializer exists by design (request-side object; decoded by C++ helper get_input_story_area_type (no serializer by design))",
   "source": "manual-review"
  },
  "StoryAreaType": {
@@ -4710,33 +4705,33 @@
   "source": "manual-review"
  },
  "StoryAreaTypeLocation": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches StoryAreaTypeLocation; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_input_story_area_type; no serializer exists by design (request-side object; decoded by C++ helper get_input_story_area_type (no serializer by design))",
   "source": "manual-review"
  },
  "StoryAreaTypeSuggestedReaction": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches StoryAreaTypeSuggestedReaction; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_input_story_area_type; no serializer exists by design (request-side object; decoded by C++ helper get_input_story_area_type (no serializer by design))",
   "source": "manual-review"
  },
  "StoryAreaTypeLink": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches StoryAreaTypeLink; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_input_story_area_type; no serializer exists by design (request-side object; decoded by C++ helper get_input_story_area_type (no serializer by design))",
   "source": "manual-review"
  },
  "StoryAreaTypeWeather": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches StoryAreaTypeWeather; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_input_story_area_type; no serializer exists by design (request-side object; decoded by C++ helper get_input_story_area_type (no serializer by design))",
   "source": "manual-review"
  },
  "StoryAreaTypeUniqueGift": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches StoryAreaTypeUniqueGift; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_input_story_area_type; no serializer exists by design (request-side object; decoded by C++ helper get_input_story_area_type (no serializer by design))",
   "source": "manual-review"
  },
  "StoryArea": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches StoryArea; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_input_story_area; no serializer exists by design (request-side object; decoded by C++ helper get_input_story_area (no serializer by design))",
   "source": "manual-review"
  },
  "ReactionType": {
@@ -4794,14 +4789,9 @@
   "evidence": "serializer writes rarity_per_mille (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "GiftInfo": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches GiftInfo; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
-  "source": "manual-review"
- },
- "UniqueGiftInfo": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches UniqueGiftInfo; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+ "UniqueGiftInfo|last_resale_star_count": {
+  "classification": "insufficient-evidence",
+  "evidence": "serializer writes last_resale_star_count (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
  "OwnedGift": {
@@ -4810,18 +4800,13 @@
   "source": "manual-review"
  },
  "OwnedGiftRegular": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches OwnedGiftRegular; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "union-subtype-via-base-serializer",
+  "evidence": "union subtype of ReceivedGift; serialized by the base Json* serializer discriminator cases (union subtype serialized by JsonReceivedGift base serializer with discriminator \"regular\" (Client.cpp switch case))",
   "source": "manual-review"
  },
  "OwnedGiftUnique": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches OwnedGiftUnique; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
-  "source": "manual-review"
- },
- "OwnedGifts": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches OwnedGifts; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "union-subtype-via-base-serializer",
+  "evidence": "union subtype of ReceivedGift; serialized by the base Json* serializer discriminator cases (union subtype serialized by JsonReceivedGift base serializer with discriminator \"unique\" (Client.cpp switch case))",
   "source": "manual-review"
  },
  "BotCommandScope": {
@@ -4909,19 +4894,14 @@
   "evidence": "serializer writes can_reply (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "SentWebAppMessage": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches SentWebAppMessage; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+ "ResponseParameters|migrate_to_chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "documented field migrate_to_chat_id not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
   "source": "manual-review"
  },
- "SentGuestMessage": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches SentGuestMessage; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
-  "source": "manual-review"
- },
- "ResponseParameters": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches ResponseParameters; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+ "ResponseParameters|retry_after": {
+  "classification": "insufficient-evidence",
+  "evidence": "documented field retry_after not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
   "source": "manual-review"
  },
  "InputMedia": {
@@ -5760,8 +5740,8 @@
   "source": "manual-review"
  },
  "ShippingOption": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches ShippingOption; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_shipping_option; no serializer exists by design (request-side object; decoded by C++ helper get_shipping_option (no serializer by design))",
   "source": "manual-review"
  },
  "SuccessfulPayment|invoice_payload": {
@@ -5810,38 +5790,38 @@
   "source": "manual-review"
  },
  "TransactionPartnerUser": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches TransactionPartnerUser; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "union-subtype-via-base-serializer",
+  "evidence": "union subtype of StarTransactionType; serialized by the base Json* serializer discriminator cases (union subtype serialized by JsonStarTransactionType base serializer with discriminator \"user\" (Client.cpp switch case))",
   "source": "manual-review"
  },
  "TransactionPartnerChat": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches TransactionPartnerChat; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "union-subtype-via-base-serializer",
+  "evidence": "union subtype of StarTransactionType; serialized by the base Json* serializer discriminator cases (union subtype serialized by JsonStarTransactionType base serializer with discriminator \"chat\" (Client.cpp switch case))",
   "source": "manual-review"
  },
  "TransactionPartnerAffiliateProgram": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches TransactionPartnerAffiliateProgram; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "union-subtype-via-base-serializer",
+  "evidence": "union subtype of StarTransactionType; serialized by the base Json* serializer discriminator cases (union subtype serialized by JsonStarTransactionType base serializer with discriminator \"affiliate_program\" (Client.cpp switch case))",
   "source": "manual-review"
  },
  "TransactionPartnerFragment": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches TransactionPartnerFragment; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "union-subtype-via-base-serializer",
+  "evidence": "union subtype of StarTransactionType; serialized by the base Json* serializer discriminator cases (union subtype serialized by JsonStarTransactionType base serializer with discriminator \"fragment\" (Client.cpp switch case))",
   "source": "manual-review"
  },
  "TransactionPartnerTelegramAds": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches TransactionPartnerTelegramAds; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "union-subtype-via-base-serializer",
+  "evidence": "union subtype of StarTransactionType; serialized by the base Json* serializer discriminator cases (union subtype serialized by JsonStarTransactionType base serializer with discriminator \"telegram_ads\" (Client.cpp switch case))",
   "source": "manual-review"
  },
  "TransactionPartnerTelegramApi": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches TransactionPartnerTelegramApi; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "union-subtype-via-base-serializer",
+  "evidence": "union subtype of StarTransactionType; serialized by the base Json* serializer discriminator cases (union subtype serialized by JsonStarTransactionType base serializer with discriminator \"telegram_api\" (Client.cpp switch case))",
   "source": "manual-review"
  },
  "TransactionPartnerOther": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches TransactionPartnerOther; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "union-subtype-via-base-serializer",
+  "evidence": "union subtype of StarTransactionType; serialized by the base Json* serializer discriminator cases (union subtype serialized by JsonStarTransactionType base serializer with discriminator \"other\" (Client.cpp switch case))",
   "source": "manual-review"
  },
  "PassportFile|file_path": {
@@ -5855,48 +5835,48 @@
   "source": "manual-review"
  },
  "PassportElementErrorDataField": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches PassportElementErrorDataField; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_passport_element_error_source; no serializer exists by design (request-side object; decoded by C++ helper get_passport_element_error_source (no serializer by design))",
   "source": "manual-review"
  },
  "PassportElementErrorFrontSide": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches PassportElementErrorFrontSide; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_passport_element_error_source; no serializer exists by design (request-side object; decoded by C++ helper get_passport_element_error_source (no serializer by design))",
   "source": "manual-review"
  },
  "PassportElementErrorReverseSide": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches PassportElementErrorReverseSide; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_passport_element_error_source; no serializer exists by design (request-side object; decoded by C++ helper get_passport_element_error_source (no serializer by design))",
   "source": "manual-review"
  },
  "PassportElementErrorSelfie": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches PassportElementErrorSelfie; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_passport_element_error_source; no serializer exists by design (request-side object; decoded by C++ helper get_passport_element_error_source (no serializer by design))",
   "source": "manual-review"
  },
  "PassportElementErrorFile": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches PassportElementErrorFile; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_passport_element_error_source; no serializer exists by design (request-side object; decoded by C++ helper get_passport_element_error_source (no serializer by design))",
   "source": "manual-review"
  },
  "PassportElementErrorFiles": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches PassportElementErrorFiles; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_passport_element_error_source; no serializer exists by design (request-side object; decoded by C++ helper get_passport_element_error_source (no serializer by design))",
   "source": "manual-review"
  },
  "PassportElementErrorTranslationFile": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches PassportElementErrorTranslationFile; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_passport_element_error_source; no serializer exists by design (request-side object; decoded by C++ helper get_passport_element_error_source (no serializer by design))",
   "source": "manual-review"
  },
  "PassportElementErrorTranslationFiles": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches PassportElementErrorTranslationFiles; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_passport_element_error_source; no serializer exists by design (request-side object; decoded by C++ helper get_passport_element_error_source (no serializer by design))",
   "source": "manual-review"
  },
  "PassportElementErrorUnspecified": {
-  "classification": "insufficient-evidence-generic-serialization",
-  "evidence": "no Client::Json* serializer class matches PassportElementErrorUnspecified; object may be serialized via td_api Jsonable/generic td JSON or nested inside another serializer",
+  "classification": "input-only-decoder",
+  "evidence": "request-side object decoded by C++ helper get_passport_element_error_source; no serializer exists by design (request-side object; decoded by C++ helper get_passport_element_error_source (no serializer by design))",
   "source": "manual-review"
  },
  "CallbackGame": {

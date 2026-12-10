@@ -303,6 +303,61 @@ fn main() {
         ("SuccessfulPayment", "SuccessfulPaymentBot"),
         ("CallbackGame", "EmptyObject"),
         ("ChatFullInfo", "Chat"),
+        ("BotFullInfo", "User"),
+        ("MessageAutoDeleteTimerChanged", "ChatSetMessageAutoDeleteTime"),
+        ("VideoChatParticipantsInvited", "InviteVideoChatParticipants"),
+        ("UserProfileAudios", "Audios"),
+        ("BusinessIntro", "BusinessStartPage"),
+        ("GiftInfo", "GiftMessage"),
+        ("UniqueGiftInfo", "UniqueGiftMessage"),
+        ("OwnedGifts", "ReceivedGifts"),
+        ("SentWebAppMessage", "InlineMessageId"),
+        ("SentGuestMessage", "InlineMessageId"),
+        ("ResponseParameters", "Parameters"),
+    ];
+    // Union subtypes keyed by base serializer (stripped name) +
+    // documented discriminator value (verified in pinned source).
+    const SUBTYPE_BASE: &[(&str, &str, &str)] = &[
+        ("OwnedGiftRegular", "ReceivedGift", "regular"),
+        ("OwnedGiftUnique", "ReceivedGift", "unique"),
+        ("TransactionPartnerUser", "StarTransactionType", "user"),
+        ("TransactionPartnerChat", "StarTransactionType", "chat"),
+        ("TransactionPartnerAffiliateProgram", "StarTransactionType", "affiliate_program"),
+        ("TransactionPartnerFragment", "StarTransactionType", "fragment"),
+        ("TransactionPartnerTelegramAds", "StarTransactionType", "telegram_ads"),
+        ("TransactionPartnerTelegramApi", "StarTransactionType", "telegram_api"),
+        ("TransactionPartnerOther", "StarTransactionType", "other"),
+    ];
+    // Request-side objects decoded by named helpers (input-only).
+    const DECODER_MAP: &[(&str, &str)] = &[
+        ("EphemeralMessageParameters", "get_ephemeral_message_parameters"),
+        ("SuggestedPostParameters", "get_input_suggested_post_info"),
+        ("ReplyKeyboardMarkup", "get_reply_markup"),
+        ("ReplyKeyboardRemove", "get_reply_markup"),
+        ("ForceReply", "get_reply_markup"),
+        ("KeyboardButtonRequestUsers", "get_keyboard_button_type"),
+        ("KeyboardButtonRequestChat", "get_keyboard_button_type"),
+        ("KeyboardButtonRequestManagedBot", "get_keyboard_button_type"),
+        ("KeyboardButtonPollType", "get_keyboard_button_type"),
+        ("LocationAddress", "get_input_story_area_type"),
+        ("StoryArea", "get_input_story_area"),
+        ("StoryAreaTypeLocation", "get_input_story_area_type"),
+        ("StoryAreaTypeSuggestedReaction", "get_input_story_area_type"),
+        ("StoryAreaTypeLink", "get_input_story_area_type"),
+        ("StoryAreaTypeWeather", "get_input_story_area_type"),
+        ("StoryAreaTypeUniqueGift", "get_input_story_area_type"),
+        ("ShippingOption", "get_shipping_option"),
+        ("LoginUrl", "get_keyboard_button_type"),
+        ("SwitchInlineQueryChosenChat", "get_keyboard_button_type"),
+        ("PassportElementErrorDataField", "get_passport_element_error_source"),
+        ("PassportElementErrorFrontSide", "get_passport_element_error_source"),
+        ("PassportElementErrorReverseSide", "get_passport_element_error_source"),
+        ("PassportElementErrorSelfie", "get_passport_element_error_source"),
+        ("PassportElementErrorFile", "get_passport_element_error_source"),
+        ("PassportElementErrorFiles", "get_passport_element_error_source"),
+        ("PassportElementErrorTranslationFile", "get_passport_element_error_source"),
+        ("PassportElementErrorTranslationFiles", "get_passport_element_error_source"),
+        ("PassportElementErrorUnspecified", "get_passport_element_error_source"),
     ];
     const DECODER_ONLY: &[&str] = &["ReplyParameters", "KeyboardButton", "LabeledPrice"];
     let mut serializers_by_stripped: BTreeMap<String, &Value> = BTreeMap::new();
@@ -333,6 +388,13 @@ fn main() {
         }
     }
     let find_decoder = |oname: &str| -> Option<String> {
+        if let Some((_, helper)) = DECODER_MAP.iter().find(|(n, _)| *n == oname) {
+            // Exact named decoder from pinned-source investigation.
+            let exact = arr(&observed, "helpers").iter().any(|h| s(h, "name") == *helper);
+            if exact {
+                return Some(helper.to_string());
+            }
+        }
         let core = oname.strip_prefix("Input").unwrap_or(oname);
         let core_norm = norm_name(core);
         for h in arr(&observed, "helpers") {
@@ -374,6 +436,7 @@ fn main() {
         let ser = lookup_serializer(&oname);
         let is_input_side = oname.starts_with("Input")
             || DECODER_ONLY.contains(&oname.as_str())
+            || DECODER_MAP.iter().any(|(n, _)| *n == oname)
             || oname.starts_with("BotCommandScope")
             || oname.starts_with("InlineQueryResult");
         if ser.is_none() && is_input_side {
@@ -472,6 +535,28 @@ fn main() {
                 }
             }
             None => {
+                // Explicit subtype->base-serializer mapping first
+                // (discriminator cases verified in pinned source).
+                let explicit_base = SUBTYPE_BASE.iter().find(|(n, _, _)| *n == oname);
+                if let Some((_, base_ser_name, discr)) = explicit_base {
+                    if let Some(base_ser) = serializers_by_stripped.get(&norm_name(base_ser_name)) {
+                        bump(&mut counts, "object-union-subtype-via-base");
+                        object_diffs.push(json!({
+                            "object": oname,
+                            "status": "union-subtype-via-base-serializer",
+                            "classification": "insufficient-evidence",
+                            "detail": format!("union subtype serialized by {} base serializer with discriminator {:?} (Client.cpp switch case)", s(base_ser, "class"), discr),
+                            "base_object": base_ser_name,
+                            "discriminator": discr,
+                            "properties": {
+                                "presence": {"verdict": "Unknown", "detail": "variant fields are a subset of base serializer writes"},
+                                "serialization_condition": {"verdict": "Unknown", "detail": "discriminator case conditions not extracted per variant"},
+                            },
+                            "manual_classification": manual_class(&oname),
+                        }));
+                        continue;
+                    }
+                }
                 // Union subtype of a matched base?
                 let base = union_bases.iter().find(|b| {
                     oname.starts_with(b.as_str()) && **b != oname && lookup_serializer(b).is_some()

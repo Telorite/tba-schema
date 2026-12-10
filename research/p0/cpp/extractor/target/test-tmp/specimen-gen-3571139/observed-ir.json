@@ -1,0 +1,4376 @@
+{
+  "source": {
+    "client_cpp": "telegram-bot-api/Client.cpp",
+    "extractor": "tba-cpp-extractor (Rust, Clang AST JSON dumps)",
+    "server_commit": "6041e6a648e391ddafbb7c3a0462ba1df7bd9786",
+    "td_commit": ""
+  },
+  "consts": {},
+  "helpers": [
+    {
+      "name": "get_integer_arg",
+      "kind": "clamp",
+      "patterns": [
+        "clamp",
+        "empty-check",
+        "to-integer"
+      ]
+    },
+    {
+      "name": "get_required_string_arg",
+      "kind": "reject-if-empty",
+      "patterns": [
+        "status-error",
+        "empty-check"
+      ]
+    },
+    {
+      "name": "to_bool",
+      "kind": "coerce-bool",
+      "patterns": [
+        "bool-literals"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "callbacks": [],
+      "registered_name": "gen0",
+      "handler": "process_gen0_query",
+      "provenance_line": 30,
+      "arg_reads": [],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [
+        "GenType0"
+      ],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen1",
+      "handler": "process_gen1_query",
+      "provenance_line": 31,
+      "arg_reads": [
+        {
+          "field": "arg1",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg1"
+          ],
+          "line": 119,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": [
+        {
+          "condition_field": "cond1",
+          "condition_kind": "has_arg",
+          "line": 118,
+          "conditioned_fields": [
+            "arg1"
+          ]
+        }
+      ]
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen10",
+      "handler": "process_gen10_query",
+      "provenance_line": 40,
+      "arg_reads": [
+        {
+          "field": "arg10",
+          "helper": "get_integer_arg",
+          "args": [
+            "ref:query",
+            "str:arg10",
+            "int:60",
+            "int:18",
+            "int:77"
+          ],
+          "line": 167,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen11",
+      "handler": "process_gen11_query",
+      "provenance_line": 41,
+      "arg_reads": [
+        {
+          "field": "arg11",
+          "helper": "get_integer_arg",
+          "args": [
+            "ref:query",
+            "str:arg11",
+            "int:123",
+            "int:9",
+            "int:579"
+          ],
+          "line": 172,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen12",
+      "handler": "process_gen12_query",
+      "provenance_line": 42,
+      "arg_reads": [],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [
+        "GenType12"
+      ],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen13",
+      "handler": "process_gen13_query",
+      "provenance_line": 43,
+      "arg_reads": [
+        {
+          "field": "arg13",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg13"
+          ],
+          "line": 183,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": [
+        {
+          "condition_field": "cond13",
+          "condition_kind": "has_arg",
+          "line": 182,
+          "conditioned_fields": [
+            "arg13"
+          ]
+        }
+      ]
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen14",
+      "handler": "process_gen14_query",
+      "provenance_line": 44,
+      "arg_reads": [
+        {
+          "field": "arg14",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg14"
+          ],
+          "line": 190,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": [
+        {
+          "condition_field": "cond14",
+          "condition_kind": "has_arg",
+          "line": 189,
+          "conditioned_fields": [
+            "arg14"
+          ]
+        }
+      ]
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen15",
+      "handler": "process_gen15_query",
+      "provenance_line": 45,
+      "arg_reads": [
+        {
+          "field": "arg15",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg15"
+          ],
+          "line": 197,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": [
+        {
+          "condition_field": "cond15",
+          "condition_kind": "has_arg",
+          "line": 196,
+          "conditioned_fields": [
+            "arg15"
+          ]
+        }
+      ]
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen16",
+      "handler": "process_gen16_query",
+      "provenance_line": 46,
+      "arg_reads": [
+        {
+          "field": "arg16",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg16"
+          ],
+          "line": 203,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen17",
+      "handler": "process_gen17_query",
+      "provenance_line": 47,
+      "arg_reads": [],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [
+        "GenType17"
+      ],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen18",
+      "handler": "process_gen18_query",
+      "provenance_line": 48,
+      "arg_reads": [
+        {
+          "field": "arg18",
+          "helper": "get_integer_arg",
+          "args": [
+            "ref:query",
+            "str:arg18",
+            "int:275",
+            "int:26",
+            "int:389"
+          ],
+          "line": 213,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen19",
+      "handler": "process_gen19_query",
+      "provenance_line": 49,
+      "arg_reads": [
+        {
+          "field": "arg19",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg19"
+          ],
+          "line": 219,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": [
+        {
+          "condition_field": "cond19",
+          "condition_kind": "has_arg",
+          "line": 218,
+          "conditioned_fields": [
+            "arg19"
+          ]
+        }
+      ]
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen2",
+      "handler": "process_gen2_query",
+      "provenance_line": 32,
+      "arg_reads": [
+        {
+          "field": "arg2",
+          "helper": "get_integer_arg",
+          "args": [
+            "ref:query",
+            "str:arg2",
+            "int:361",
+            "int:11",
+            "int:642"
+          ],
+          "line": 125,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen20",
+      "handler": "process_gen20_query",
+      "provenance_line": 50,
+      "arg_reads": [],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [
+        "GenType20"
+      ],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen21",
+      "handler": "process_gen21_query",
+      "provenance_line": 51,
+      "arg_reads": [],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [
+        "GenType21"
+      ],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen22",
+      "handler": "process_gen22_query",
+      "provenance_line": 52,
+      "arg_reads": [
+        {
+          "field": "arg22",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg22"
+          ],
+          "line": 235,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen23",
+      "handler": "process_gen23_query",
+      "provenance_line": 53,
+      "arg_reads": [
+        {
+          "field": "arg23",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg23"
+          ],
+          "line": 240,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen24",
+      "handler": "process_gen24_query",
+      "provenance_line": 54,
+      "arg_reads": [],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [
+        "GenType24"
+      ],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen25",
+      "handler": "process_gen25_query",
+      "provenance_line": 55,
+      "arg_reads": [
+        {
+          "field": "arg25",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg25"
+          ],
+          "line": 250,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen26",
+      "handler": "process_gen26_query",
+      "provenance_line": 56,
+      "arg_reads": [
+        {
+          "field": "arg26",
+          "helper": "get_integer_arg",
+          "args": [
+            "ref:query",
+            "str:arg26",
+            "int:500",
+            "int:23",
+            "int:752"
+          ],
+          "line": 255,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen27",
+      "handler": "process_gen27_query",
+      "provenance_line": 57,
+      "arg_reads": [
+        {
+          "field": "arg27",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg27"
+          ],
+          "line": 260,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen28",
+      "handler": "process_gen28_query",
+      "provenance_line": 58,
+      "arg_reads": [
+        {
+          "field": "arg28",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg28"
+          ],
+          "line": 266,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": [
+        {
+          "condition_field": "cond28",
+          "condition_kind": "has_arg",
+          "line": 265,
+          "conditioned_fields": [
+            "arg28"
+          ]
+        }
+      ]
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen29",
+      "handler": "process_gen29_query",
+      "provenance_line": 59,
+      "arg_reads": [
+        {
+          "field": "arg29",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg29"
+          ],
+          "line": 273,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": [
+        {
+          "condition_field": "cond29",
+          "condition_kind": "has_arg",
+          "line": 272,
+          "conditioned_fields": [
+            "arg29"
+          ]
+        }
+      ]
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen3",
+      "handler": "process_gen3_query",
+      "provenance_line": 33,
+      "arg_reads": [
+        {
+          "field": "arg3",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg3"
+          ],
+          "line": 130,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen30",
+      "handler": "process_gen30_query",
+      "provenance_line": 60,
+      "arg_reads": [
+        {
+          "field": "arg30",
+          "helper": "get_integer_arg",
+          "args": [
+            "ref:query",
+            "str:arg30",
+            "int:298",
+            "int:31",
+            "int:560"
+          ],
+          "line": 279,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen31",
+      "handler": "process_gen31_query",
+      "provenance_line": 61,
+      "arg_reads": [
+        {
+          "field": "arg31",
+          "helper": "get_integer_arg",
+          "args": [
+            "ref:query",
+            "str:arg31",
+            "int:66",
+            "int:6",
+            "int:373"
+          ],
+          "line": 284,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen32",
+      "handler": "process_gen32_query",
+      "provenance_line": 62,
+      "arg_reads": [
+        {
+          "field": "arg32",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg32"
+          ],
+          "line": 290,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": [
+        {
+          "condition_field": "cond32",
+          "condition_kind": "has_arg",
+          "line": 289,
+          "conditioned_fields": [
+            "arg32"
+          ]
+        }
+      ]
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen33",
+      "handler": "process_gen33_query",
+      "provenance_line": 63,
+      "arg_reads": [
+        {
+          "field": "arg33",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg33"
+          ],
+          "line": 296,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen34",
+      "handler": "process_gen34_query",
+      "provenance_line": 64,
+      "arg_reads": [
+        {
+          "field": "arg34",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg34"
+          ],
+          "line": 301,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen35",
+      "handler": "process_gen35_query",
+      "provenance_line": 65,
+      "arg_reads": [],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [
+        "GenType35"
+      ],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen36",
+      "handler": "process_gen36_query",
+      "provenance_line": 66,
+      "arg_reads": [
+        {
+          "field": "arg36",
+          "helper": "get_integer_arg",
+          "args": [
+            "ref:query",
+            "str:arg36",
+            "int:209",
+            "int:-8",
+            "int:513"
+          ],
+          "line": 311,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen37",
+      "handler": "process_gen37_query",
+      "provenance_line": 67,
+      "arg_reads": [
+        {
+          "field": "arg37",
+          "helper": "get_integer_arg",
+          "args": [
+            "ref:query",
+            "str:arg37",
+            "int:826",
+            "int:8",
+            "int:964"
+          ],
+          "line": 316,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen38",
+      "handler": "process_gen38_query",
+      "provenance_line": 68,
+      "arg_reads": [
+        {
+          "field": "arg38",
+          "helper": "get_integer_arg",
+          "args": [
+            "ref:query",
+            "str:arg38",
+            "int:751",
+            "int:5",
+            "int:899"
+          ],
+          "line": 321,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen39",
+      "handler": "process_gen39_query",
+      "provenance_line": 69,
+      "arg_reads": [
+        {
+          "field": "arg39",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg39"
+          ],
+          "line": 327,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": [
+        {
+          "condition_field": "cond39",
+          "condition_kind": "has_arg",
+          "line": 326,
+          "conditioned_fields": [
+            "arg39"
+          ]
+        }
+      ]
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen4",
+      "handler": "process_gen4_query",
+      "provenance_line": 34,
+      "arg_reads": [],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [
+        "GenType4"
+      ],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen40",
+      "handler": "process_gen40_query",
+      "provenance_line": 70,
+      "arg_reads": [
+        {
+          "field": "arg40",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg40"
+          ],
+          "line": 334,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": [
+        {
+          "condition_field": "cond40",
+          "condition_kind": "has_arg",
+          "line": 333,
+          "conditioned_fields": [
+            "arg40"
+          ]
+        }
+      ]
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen41",
+      "handler": "process_gen41_query",
+      "provenance_line": 71,
+      "arg_reads": [
+        {
+          "field": "arg41",
+          "helper": "get_integer_arg",
+          "args": [
+            "ref:query",
+            "str:arg41",
+            "int:83",
+            "int:17",
+            "int:635"
+          ],
+          "line": 340,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen42",
+      "handler": "process_gen42_query",
+      "provenance_line": 72,
+      "arg_reads": [
+        {
+          "field": "arg42",
+          "helper": "get_integer_arg",
+          "args": [
+            "ref:query",
+            "str:arg42",
+            "int:419",
+            "int:23",
+            "int:535"
+          ],
+          "line": 345,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen43",
+      "handler": "process_gen43_query",
+      "provenance_line": 73,
+      "arg_reads": [],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [
+        "GenType43"
+      ],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen44",
+      "handler": "process_gen44_query",
+      "provenance_line": 74,
+      "arg_reads": [
+        {
+          "field": "arg44",
+          "helper": "get_integer_arg",
+          "args": [
+            "ref:query",
+            "str:arg44",
+            "int:434",
+            "int:11",
+            "int:869"
+          ],
+          "line": 355,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen45",
+      "handler": "process_gen45_query",
+      "provenance_line": 75,
+      "arg_reads": [
+        {
+          "field": "arg45",
+          "helper": "get_integer_arg",
+          "args": [
+            "ref:query",
+            "str:arg45",
+            "int:354",
+            "int:-3",
+            "int:485"
+          ],
+          "line": 360,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen46",
+      "handler": "process_gen46_query",
+      "provenance_line": 76,
+      "arg_reads": [],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [
+        "GenType46"
+      ],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen47",
+      "handler": "process_gen47_query",
+      "provenance_line": 77,
+      "arg_reads": [
+        {
+          "field": "arg47",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg47"
+          ],
+          "line": 371,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": [
+        {
+          "condition_field": "cond47",
+          "condition_kind": "has_arg",
+          "line": 370,
+          "conditioned_fields": [
+            "arg47"
+          ]
+        }
+      ]
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen48",
+      "handler": "process_gen48_query",
+      "provenance_line": 78,
+      "arg_reads": [
+        {
+          "field": "arg48",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg48"
+          ],
+          "line": 377,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen49",
+      "handler": "process_gen49_query",
+      "provenance_line": 79,
+      "arg_reads": [
+        {
+          "field": "arg49",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg49"
+          ],
+          "line": 382,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen5",
+      "handler": "process_gen5_query",
+      "provenance_line": 35,
+      "arg_reads": [
+        {
+          "field": "arg5",
+          "helper": "get_integer_arg",
+          "args": [
+            "ref:query",
+            "str:arg5",
+            "int:277",
+            "int:20",
+            "int:290"
+          ],
+          "line": 140,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen50",
+      "handler": "process_gen50_query",
+      "provenance_line": 80,
+      "arg_reads": [],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [
+        "GenType50"
+      ],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen51",
+      "handler": "process_gen51_query",
+      "provenance_line": 81,
+      "arg_reads": [
+        {
+          "field": "arg51",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg51"
+          ],
+          "line": 392,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen52",
+      "handler": "process_gen52_query",
+      "provenance_line": 82,
+      "arg_reads": [
+        {
+          "field": "arg52",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg52"
+          ],
+          "line": 397,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen53",
+      "handler": "process_gen53_query",
+      "provenance_line": 83,
+      "arg_reads": [
+        {
+          "field": "arg53",
+          "helper": "get_integer_arg",
+          "args": [
+            "ref:query",
+            "str:arg53",
+            "int:5",
+            "int:0",
+            "int:192"
+          ],
+          "line": 402,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen54",
+      "handler": "process_gen54_query",
+      "provenance_line": 84,
+      "arg_reads": [
+        {
+          "field": "arg54",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg54"
+          ],
+          "line": 407,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen55",
+      "handler": "process_gen55_query",
+      "provenance_line": 85,
+      "arg_reads": [
+        {
+          "field": "arg55",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg55"
+          ],
+          "line": 412,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen56",
+      "handler": "process_gen56_query",
+      "provenance_line": 86,
+      "arg_reads": [
+        {
+          "field": "arg56",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg56"
+          ],
+          "line": 417,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen57",
+      "handler": "process_gen57_query",
+      "provenance_line": 87,
+      "arg_reads": [
+        {
+          "field": "arg57",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg57"
+          ],
+          "line": 422,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen58",
+      "handler": "process_gen58_query",
+      "provenance_line": 88,
+      "arg_reads": [],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [
+        "GenType58"
+      ],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen59",
+      "handler": "process_gen59_query",
+      "provenance_line": 89,
+      "arg_reads": [
+        {
+          "field": "arg59",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg59"
+          ],
+          "line": 433,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": [
+        {
+          "condition_field": "cond59",
+          "condition_kind": "has_arg",
+          "line": 432,
+          "conditioned_fields": [
+            "arg59"
+          ]
+        }
+      ]
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen6",
+      "handler": "process_gen6_query",
+      "provenance_line": 36,
+      "arg_reads": [
+        {
+          "field": "arg6",
+          "helper": "get_integer_arg",
+          "args": [
+            "ref:query",
+            "str:arg6",
+            "int:725",
+            "int:35",
+            "int:851"
+          ],
+          "line": 145,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen60",
+      "handler": "process_gen60_query",
+      "provenance_line": 90,
+      "arg_reads": [
+        {
+          "field": "arg60",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg60"
+          ],
+          "line": 440,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": [
+        {
+          "condition_field": "cond60",
+          "condition_kind": "has_arg",
+          "line": 439,
+          "conditioned_fields": [
+            "arg60"
+          ]
+        }
+      ]
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen61",
+      "handler": "process_gen61_query",
+      "provenance_line": 91,
+      "arg_reads": [
+        {
+          "field": "arg61",
+          "helper": "get_integer_arg",
+          "args": [
+            "ref:query",
+            "str:arg61",
+            "int:57",
+            "int:39",
+            "int:81"
+          ],
+          "line": 446,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen62",
+      "handler": "process_gen62_query",
+      "provenance_line": 92,
+      "arg_reads": [],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [
+        "GenType62"
+      ],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen63",
+      "handler": "process_gen63_query",
+      "provenance_line": 93,
+      "arg_reads": [
+        {
+          "field": "arg63",
+          "helper": "get_integer_arg",
+          "args": [
+            "ref:query",
+            "str:arg63",
+            "int:584",
+            "int:37",
+            "int:697"
+          ],
+          "line": 456,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen64",
+      "handler": "process_gen64_query",
+      "provenance_line": 94,
+      "arg_reads": [
+        {
+          "field": "arg64",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg64"
+          ],
+          "line": 462,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": [
+        {
+          "condition_field": "cond64",
+          "condition_kind": "has_arg",
+          "line": 461,
+          "conditioned_fields": [
+            "arg64"
+          ]
+        }
+      ]
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen65",
+      "handler": "process_gen65_query",
+      "provenance_line": 95,
+      "arg_reads": [
+        {
+          "field": "arg65",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg65"
+          ],
+          "line": 468,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen66",
+      "handler": "process_gen66_query",
+      "provenance_line": 96,
+      "arg_reads": [],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [
+        "GenType66"
+      ],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen67",
+      "handler": "process_gen67_query",
+      "provenance_line": 97,
+      "arg_reads": [],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [
+        "GenType67"
+      ],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen68",
+      "handler": "process_gen68_query",
+      "provenance_line": 98,
+      "arg_reads": [
+        {
+          "field": "arg68",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg68"
+          ],
+          "line": 483,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen69",
+      "handler": "process_gen69_query",
+      "provenance_line": 99,
+      "arg_reads": [
+        {
+          "field": "arg69",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg69"
+          ],
+          "line": 489,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": [
+        {
+          "condition_field": "cond69",
+          "condition_kind": "has_arg",
+          "line": 488,
+          "conditioned_fields": [
+            "arg69"
+          ]
+        }
+      ]
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen7",
+      "handler": "process_gen7_query",
+      "provenance_line": 37,
+      "arg_reads": [
+        {
+          "field": "arg7",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg7"
+          ],
+          "line": 151,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": [
+        {
+          "condition_field": "cond7",
+          "condition_kind": "has_arg",
+          "line": 150,
+          "conditioned_fields": [
+            "arg7"
+          ]
+        }
+      ]
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen70",
+      "handler": "process_gen70_query",
+      "provenance_line": 100,
+      "arg_reads": [],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [
+        "GenType70"
+      ],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen71",
+      "handler": "process_gen71_query",
+      "provenance_line": 101,
+      "arg_reads": [
+        {
+          "field": "arg71",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg71"
+          ],
+          "line": 500,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen72",
+      "handler": "process_gen72_query",
+      "provenance_line": 102,
+      "arg_reads": [
+        {
+          "field": "arg72",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg72"
+          ],
+          "line": 506,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": [
+        {
+          "condition_field": "cond72",
+          "condition_kind": "has_arg",
+          "line": 505,
+          "conditioned_fields": [
+            "arg72"
+          ]
+        }
+      ]
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen73",
+      "handler": "process_gen73_query",
+      "provenance_line": 103,
+      "arg_reads": [
+        {
+          "field": "arg73",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg73"
+          ],
+          "line": 513,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": [
+        {
+          "condition_field": "cond73",
+          "condition_kind": "has_arg",
+          "line": 512,
+          "conditioned_fields": [
+            "arg73"
+          ]
+        }
+      ]
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen74",
+      "handler": "process_gen74_query",
+      "provenance_line": 104,
+      "arg_reads": [
+        {
+          "field": "arg74",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg74"
+          ],
+          "line": 519,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen75",
+      "handler": "process_gen75_query",
+      "provenance_line": 105,
+      "arg_reads": [
+        {
+          "field": "arg75",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg75"
+          ],
+          "line": 524,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen76",
+      "handler": "process_gen76_query",
+      "provenance_line": 106,
+      "arg_reads": [
+        {
+          "field": "arg76",
+          "helper": "get_integer_arg",
+          "args": [
+            "ref:query",
+            "str:arg76",
+            "int:107",
+            "int:39",
+            "int:915"
+          ],
+          "line": 529,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen77",
+      "handler": "process_gen77_query",
+      "provenance_line": 107,
+      "arg_reads": [
+        {
+          "field": "arg77",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg77"
+          ],
+          "line": 534,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen78",
+      "handler": "process_gen78_query",
+      "provenance_line": 108,
+      "arg_reads": [
+        {
+          "field": "arg78",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg78"
+          ],
+          "line": 540,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": [
+        {
+          "condition_field": "cond78",
+          "condition_kind": "has_arg",
+          "line": 539,
+          "conditioned_fields": [
+            "arg78"
+          ]
+        }
+      ]
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen79",
+      "handler": "process_gen79_query",
+      "provenance_line": 109,
+      "arg_reads": [],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [
+        "GenType79"
+      ],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen8",
+      "handler": "process_gen8_query",
+      "provenance_line": 38,
+      "arg_reads": [
+        {
+          "field": "arg8",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg8"
+          ],
+          "line": 157,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    },
+    {
+      "callbacks": [],
+      "registered_name": "gen9",
+      "handler": "process_gen9_query",
+      "provenance_line": 39,
+      "arg_reads": [
+        {
+          "field": "arg9",
+          "helper": "get_required_string_arg",
+          "args": [
+            "ref:query",
+            "str:arg9"
+          ],
+          "line": 162,
+          "via": ""
+        }
+      ],
+      "downstream_arg_reads": [],
+      "rejects": [],
+      "delegates": [],
+      "request_types": [],
+      "response_serializers": [],
+      "dependencies": []
+    }
+  ],
+  "serializers": [
+    {
+      "class": "JsonBool",
+      "store_kind": "other",
+      "fields": []
+    },
+    {
+      "class": "JsonGen0",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 228,
+          "conditions": [],
+          "const_value": "gen0",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 229,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt0",
+          "line": 231,
+          "conditions": [
+            230
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen1",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 241,
+          "conditions": [],
+          "const_value": "gen1",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 242,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt1",
+          "line": 244,
+          "conditions": [
+            243
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen10",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 358,
+          "conditions": [],
+          "const_value": "gen10",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 359,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt10",
+          "line": 361,
+          "conditions": [
+            360
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen11",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 371,
+          "conditions": [],
+          "const_value": "gen11",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 372,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt11",
+          "line": 374,
+          "conditions": [
+            373
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen12",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 384,
+          "conditions": [],
+          "const_value": "gen12",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 385,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt12",
+          "line": 387,
+          "conditions": [
+            386
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen13",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 397,
+          "conditions": [],
+          "const_value": "gen13",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 398,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt13",
+          "line": 400,
+          "conditions": [
+            399
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen14",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 410,
+          "conditions": [],
+          "const_value": "gen14",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 411,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt14",
+          "line": 413,
+          "conditions": [
+            412
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen15",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 423,
+          "conditions": [],
+          "const_value": "gen15",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 424,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt15",
+          "line": 426,
+          "conditions": [
+            425
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen16",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 436,
+          "conditions": [],
+          "const_value": "gen16",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 437,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt16",
+          "line": 439,
+          "conditions": [
+            438
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen17",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 449,
+          "conditions": [],
+          "const_value": "gen17",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 450,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt17",
+          "line": 452,
+          "conditions": [
+            451
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen18",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 462,
+          "conditions": [],
+          "const_value": "gen18",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 463,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt18",
+          "line": 465,
+          "conditions": [
+            464
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen19",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 475,
+          "conditions": [],
+          "const_value": "gen19",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 476,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt19",
+          "line": 478,
+          "conditions": [
+            477
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen2",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 254,
+          "conditions": [],
+          "const_value": "gen2",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 255,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt2",
+          "line": 257,
+          "conditions": [
+            256
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen20",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 488,
+          "conditions": [],
+          "const_value": "gen20",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 489,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt20",
+          "line": 491,
+          "conditions": [
+            490
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen21",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 501,
+          "conditions": [],
+          "const_value": "gen21",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 502,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt21",
+          "line": 504,
+          "conditions": [
+            503
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen22",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 514,
+          "conditions": [],
+          "const_value": "gen22",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 515,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt22",
+          "line": 517,
+          "conditions": [
+            516
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen23",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 527,
+          "conditions": [],
+          "const_value": "gen23",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 528,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt23",
+          "line": 530,
+          "conditions": [
+            529
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen24",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 540,
+          "conditions": [],
+          "const_value": "gen24",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 541,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt24",
+          "line": 543,
+          "conditions": [
+            542
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen25",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 553,
+          "conditions": [],
+          "const_value": "gen25",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 554,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt25",
+          "line": 556,
+          "conditions": [
+            555
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen26",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 566,
+          "conditions": [],
+          "const_value": "gen26",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 567,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt26",
+          "line": 569,
+          "conditions": [
+            568
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen27",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 579,
+          "conditions": [],
+          "const_value": "gen27",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 580,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt27",
+          "line": 582,
+          "conditions": [
+            581
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen28",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 592,
+          "conditions": [],
+          "const_value": "gen28",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 593,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt28",
+          "line": 595,
+          "conditions": [
+            594
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen29",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 605,
+          "conditions": [],
+          "const_value": "gen29",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 606,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt29",
+          "line": 608,
+          "conditions": [
+            607
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen3",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 267,
+          "conditions": [],
+          "const_value": "gen3",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 268,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt3",
+          "line": 270,
+          "conditions": [
+            269
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen30",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 618,
+          "conditions": [],
+          "const_value": "gen30",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 619,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt30",
+          "line": 621,
+          "conditions": [
+            620
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen31",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 631,
+          "conditions": [],
+          "const_value": "gen31",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 632,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt31",
+          "line": 634,
+          "conditions": [
+            633
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen32",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 644,
+          "conditions": [],
+          "const_value": "gen32",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 645,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt32",
+          "line": 647,
+          "conditions": [
+            646
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen33",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 657,
+          "conditions": [],
+          "const_value": "gen33",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 658,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt33",
+          "line": 660,
+          "conditions": [
+            659
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen34",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 670,
+          "conditions": [],
+          "const_value": "gen34",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 671,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt34",
+          "line": 673,
+          "conditions": [
+            672
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen35",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 683,
+          "conditions": [],
+          "const_value": "gen35",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 684,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt35",
+          "line": 686,
+          "conditions": [
+            685
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen36",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 696,
+          "conditions": [],
+          "const_value": "gen36",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 697,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt36",
+          "line": 699,
+          "conditions": [
+            698
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen37",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 709,
+          "conditions": [],
+          "const_value": "gen37",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 710,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt37",
+          "line": 712,
+          "conditions": [
+            711
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen38",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 722,
+          "conditions": [],
+          "const_value": "gen38",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 723,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt38",
+          "line": 725,
+          "conditions": [
+            724
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen39",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 735,
+          "conditions": [],
+          "const_value": "gen39",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 736,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt39",
+          "line": 738,
+          "conditions": [
+            737
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen4",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 280,
+          "conditions": [],
+          "const_value": "gen4",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 281,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt4",
+          "line": 283,
+          "conditions": [
+            282
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen40",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 748,
+          "conditions": [],
+          "const_value": "gen40",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 749,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt40",
+          "line": 751,
+          "conditions": [
+            750
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen41",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 761,
+          "conditions": [],
+          "const_value": "gen41",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 762,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt41",
+          "line": 764,
+          "conditions": [
+            763
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen42",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 774,
+          "conditions": [],
+          "const_value": "gen42",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 775,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt42",
+          "line": 777,
+          "conditions": [
+            776
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen43",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 787,
+          "conditions": [],
+          "const_value": "gen43",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 788,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt43",
+          "line": 790,
+          "conditions": [
+            789
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen44",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 800,
+          "conditions": [],
+          "const_value": "gen44",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 801,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt44",
+          "line": 803,
+          "conditions": [
+            802
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen45",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 813,
+          "conditions": [],
+          "const_value": "gen45",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 814,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt45",
+          "line": 816,
+          "conditions": [
+            815
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen46",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 826,
+          "conditions": [],
+          "const_value": "gen46",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 827,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt46",
+          "line": 829,
+          "conditions": [
+            828
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen47",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 839,
+          "conditions": [],
+          "const_value": "gen47",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 840,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt47",
+          "line": 842,
+          "conditions": [
+            841
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen48",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 852,
+          "conditions": [],
+          "const_value": "gen48",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 853,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt48",
+          "line": 855,
+          "conditions": [
+            854
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen49",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 865,
+          "conditions": [],
+          "const_value": "gen49",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 866,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt49",
+          "line": 868,
+          "conditions": [
+            867
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen5",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 293,
+          "conditions": [],
+          "const_value": "gen5",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 294,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt5",
+          "line": 296,
+          "conditions": [
+            295
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen50",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 878,
+          "conditions": [],
+          "const_value": "gen50",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 879,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt50",
+          "line": 881,
+          "conditions": [
+            880
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen51",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 891,
+          "conditions": [],
+          "const_value": "gen51",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 892,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt51",
+          "line": 894,
+          "conditions": [
+            893
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen52",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 904,
+          "conditions": [],
+          "const_value": "gen52",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 905,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt52",
+          "line": 907,
+          "conditions": [
+            906
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen53",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 917,
+          "conditions": [],
+          "const_value": "gen53",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 918,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt53",
+          "line": 920,
+          "conditions": [
+            919
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen54",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 930,
+          "conditions": [],
+          "const_value": "gen54",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 931,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt54",
+          "line": 933,
+          "conditions": [
+            932
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen55",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 943,
+          "conditions": [],
+          "const_value": "gen55",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 944,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt55",
+          "line": 946,
+          "conditions": [
+            945
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen56",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 956,
+          "conditions": [],
+          "const_value": "gen56",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 957,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt56",
+          "line": 959,
+          "conditions": [
+            958
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen57",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 969,
+          "conditions": [],
+          "const_value": "gen57",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 970,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt57",
+          "line": 972,
+          "conditions": [
+            971
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen58",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 982,
+          "conditions": [],
+          "const_value": "gen58",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 983,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt58",
+          "line": 985,
+          "conditions": [
+            984
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen59",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 995,
+          "conditions": [],
+          "const_value": "gen59",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 996,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt59",
+          "line": 998,
+          "conditions": [
+            997
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen6",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 306,
+          "conditions": [],
+          "const_value": "gen6",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 307,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt6",
+          "line": 309,
+          "conditions": [
+            308
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen60",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 1008,
+          "conditions": [],
+          "const_value": "gen60",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 1009,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt60",
+          "line": 1011,
+          "conditions": [
+            1010
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen61",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 1021,
+          "conditions": [],
+          "const_value": "gen61",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 1022,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt61",
+          "line": 1024,
+          "conditions": [
+            1023
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen62",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 1034,
+          "conditions": [],
+          "const_value": "gen62",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 1035,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt62",
+          "line": 1037,
+          "conditions": [
+            1036
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen63",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 1047,
+          "conditions": [],
+          "const_value": "gen63",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 1048,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt63",
+          "line": 1050,
+          "conditions": [
+            1049
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen64",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 1060,
+          "conditions": [],
+          "const_value": "gen64",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 1061,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt64",
+          "line": 1063,
+          "conditions": [
+            1062
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen65",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 1073,
+          "conditions": [],
+          "const_value": "gen65",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 1074,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt65",
+          "line": 1076,
+          "conditions": [
+            1075
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen66",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 1086,
+          "conditions": [],
+          "const_value": "gen66",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 1087,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt66",
+          "line": 1089,
+          "conditions": [
+            1088
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen67",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 1099,
+          "conditions": [],
+          "const_value": "gen67",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 1100,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt67",
+          "line": 1102,
+          "conditions": [
+            1101
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen68",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 1112,
+          "conditions": [],
+          "const_value": "gen68",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 1113,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt68",
+          "line": 1115,
+          "conditions": [
+            1114
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen69",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 1125,
+          "conditions": [],
+          "const_value": "gen69",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 1126,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt69",
+          "line": 1128,
+          "conditions": [
+            1127
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen7",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 319,
+          "conditions": [],
+          "const_value": "gen7",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 320,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt7",
+          "line": 322,
+          "conditions": [
+            321
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen70",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 1138,
+          "conditions": [],
+          "const_value": "gen70",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 1139,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt70",
+          "line": 1141,
+          "conditions": [
+            1140
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen71",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 1151,
+          "conditions": [],
+          "const_value": "gen71",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 1152,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt71",
+          "line": 1154,
+          "conditions": [
+            1153
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen72",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 1164,
+          "conditions": [],
+          "const_value": "gen72",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 1165,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt72",
+          "line": 1167,
+          "conditions": [
+            1166
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen73",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 1177,
+          "conditions": [],
+          "const_value": "gen73",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 1178,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt73",
+          "line": 1180,
+          "conditions": [
+            1179
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen74",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 1190,
+          "conditions": [],
+          "const_value": "gen74",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 1191,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt74",
+          "line": 1193,
+          "conditions": [
+            1192
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen75",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 1203,
+          "conditions": [],
+          "const_value": "gen75",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 1204,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt75",
+          "line": 1206,
+          "conditions": [
+            1205
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen76",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 1216,
+          "conditions": [],
+          "const_value": "gen76",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 1217,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt76",
+          "line": 1219,
+          "conditions": [
+            1218
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen77",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 1229,
+          "conditions": [],
+          "const_value": "gen77",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 1230,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt77",
+          "line": 1232,
+          "conditions": [
+            1231
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen78",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 1242,
+          "conditions": [],
+          "const_value": "gen78",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 1243,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt78",
+          "line": 1245,
+          "conditions": [
+            1244
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen79",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 1255,
+          "conditions": [],
+          "const_value": "gen79",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 1256,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt79",
+          "line": 1258,
+          "conditions": [
+            1257
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen8",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 332,
+          "conditions": [],
+          "const_value": "gen8",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 333,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt8",
+          "line": 335,
+          "conditions": [
+            334
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonGen9",
+      "store_kind": "other",
+      "fields": [
+        {
+          "key": "type",
+          "line": 345,
+          "conditions": [],
+          "const_value": "gen9",
+          "via": ""
+        },
+        {
+          "key": "id",
+          "line": 346,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "opt9",
+          "line": 348,
+          "conditions": [
+            347
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
+    },
+    {
+      "class": "JsonObjectScope",
+      "store_kind": "other",
+      "fields": []
+    },
+    {
+      "class": "JsonTrue",
+      "store_kind": "other",
+      "fields": []
+    }
+  ],
+  "diagnostics": [
+    "server pin mismatch: 6041e6a648e391ddafbb7c3a0462ba1df7bd9786 != 5df614c91dab8662cfbb24a501ec89949fdcfebb",
+    "td pin mismatch:  != f10611ee1f03f91ddae8185483a1ccfd3d664668"
+  ]
+}
