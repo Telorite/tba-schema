@@ -996,3 +996,13 @@ fn field_rules_round3_variants() {
     let rules = field_rules(&ty_str, "No attach:// references in multipart/form-data requests please.");
     assert!(!rules.contains(&FieldRule::MultipartReference), "{rules:?}");
 }
+
+#[test]
+fn multiword_unquoted_enum_values_group_by_commas() {
+    let k = field_kind(
+        "Must be one of high quality, low quality, or standard.",
+        "String",
+    );
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["high quality", "low quality", "standard"]);
+}

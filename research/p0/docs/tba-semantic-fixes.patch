@@ -265,7 +265,7 @@ index 1c52d81..9e26209 100644
  
  fn main() -> anyhow::Result<()> {
 diff --git a/src/parser.rs b/src/parser.rs
-index 216d255..71e2b0a 100644
+index 216d255..98f71ea 100644
 --- a/src/parser.rs
 +++ b/src/parser.rs
 @@ -33,6 +33,8 @@ pub enum ParseError {
@@ -549,7 +549,7 @@ index 216d255..71e2b0a 100644
      },
      Bool {
          default: Option<bool>,
-@@ -216,18 +327,1247 @@ pub enum Type {
+@@ -216,18 +327,1283 @@ pub enum Type {
      Object(String),
  }
  
@@ -745,7 +745,7 @@ index 216d255..71e2b0a 100644
 +    }
 +}
 +
-+type Tok<'a> = (String, bool, bool, bool); // (text, quoted, italic, code/link value)
++type Tok<'a> = (String, bool, bool, bool, bool); // (text, quoted, italic, code/link value, preceded_by_comma)
 +
 +fn segment_clauses(description: TypeParsingUnit) -> Result<Vec<Vec<Tok<'static>>>> {
 +    let mut clauses = Vec::new();
@@ -756,7 +756,7 @@ index 216d255..71e2b0a 100644
 +            let raw = part.as_inner();
 +            let text = raw.strip_suffix(';').unwrap_or(raw).to_string();
 +            let boundary = raw.ends_with(';');
-+            current.push((text, part.has_quotes(), part.is_italic(), part.is_value_token() && !part.has_quotes() && !part.is_italic()));
++            current.push((text, part.has_quotes(), part.is_italic(), part.is_value_token() && !part.has_quotes() && !part.is_italic(), part.preceded_by_comma()));
 +            if boundary {
 +                clauses.push(std::mem::take(&mut current));
 +            }
@@ -1254,17 +1254,53 @@ index 216d255..71e2b0a 100644
 +                facts.enumeration = true;
 +            }
 +            if bare_list {
-+                for (j, tok) in tail.iter().enumerate() {
-+                    // Skip a leading article ("either a ...").
-+                    if j == 0
-+                        && matches!(tok.0.as_str(), "a" | "an" | "the")
-+                        && !is_val(tok)
-+                        && tail.get(1).is_some_and(is_val)
-+                    {
-+                        continue;
++                if tail.iter().any(|t| t.4) {
++                    // Comma-aware grouping: multiword plain values
++                    // ("high quality, low quality, or standard")
++                    // are single items split at comma boundaries.
++                    let mut group: Vec<String> = Vec::new();
++                    for (j, tok) in tail.iter().enumerate() {
++                        if is_val(tok) || tok.0 == "or" || tok.0 == "and" {
++                            if !group.is_empty() {
++                                push_distinct(
++                                    &mut facts.enum_strings,
++                                    group.join(" "),
++                                );
++                                group.clear();
++                            }
++                            continue;
++                        }
++                        if tok.0.is_empty() {
++                            continue;
++                        }
++                        if j == 0
++                            && matches!(tok.0.as_str(), "a" | "an" | "the")
++                            && tail.get(1).is_some_and(is_val)
++                        {
++                            continue;
++                        }
++                        if tok.4 && !group.is_empty() {
++                            push_distinct(&mut facts.enum_strings, group.join(" "));
++                            group.clear();
++                        }
++                        group.push(tok.0.clone());
 +                    }
-+                    if !is_val(tok) && tok.0 != "or" && tok.0 != "and" && !tok.0.is_empty() {
-+                        push_distinct(&mut facts.enum_strings, tok.0.clone());
++                    if !group.is_empty() {
++                        push_distinct(&mut facts.enum_strings, group.join(" "));
++                    }
++                } else {
++                    for (j, tok) in tail.iter().enumerate() {
++                        // Skip a leading article ("either a ...").
++                        if j == 0
++                            && matches!(tok.0.as_str(), "a" | "an" | "the")
++                            && !is_val(tok)
++                            && tail.get(1).is_some_and(is_val)
++                        {
++                            continue;
++                        }
++                        if !is_val(tok) && tok.0 != "or" && tok.0 != "and" && !tok.0.is_empty() {
++                            push_distinct(&mut facts.enum_strings, tok.0.clone());
++                        }
 +                    }
 +                }
 +                if facts.enum_strings.len() > enum_before {
@@ -1800,7 +1836,7 @@ index 216d255..71e2b0a 100644
                  .collect()
          }
  
-@@ -243,6 +1583,7 @@ impl Type {
+@@ -243,6 +1619,7 @@ impl Type {
                  min_len: None,
                  max_len: None,
                  one_of: vec![],
@@ -1808,7 +1844,7 @@ index 216d255..71e2b0a 100644
              },
              "Boolean" => Self::Bool { default: None },
              "True" => Self::Bool {
-@@ -252,22 +1593,23 @@ impl Type {
+@@ -252,22 +1629,23 @@ impl Type {
              _ => {
                  let parser = Sentences::parse(s);
                  if let Some(sentence) = parser.find(&["or"]) {
@@ -1836,7 +1872,7 @@ index 216d255..71e2b0a 100644
                      };
                      Self::Array(Box::new(ty))
                  } else {
-@@ -277,43 +1619,39 @@ impl Type {
+@@ -277,43 +1655,39 @@ impl Type {
          }
      }
  
@@ -1910,7 +1946,7 @@ index 216d255..71e2b0a 100644
          })?;
  
          let (min, max) = if let Some((min, max)) = min_max {
-@@ -322,6 +1660,47 @@ impl Type {
+@@ -322,6 +1696,47 @@ impl Type {
              (None, None)
          };
  
@@ -1958,7 +1994,7 @@ index 216d255..71e2b0a 100644
          let ty = match Type::new(s) {
              Type::Integer {
                  default: type_default,
-@@ -329,54 +1708,184 @@ impl Type {
+@@ -329,54 +1744,184 @@ impl Type {
                  max: type_max,
                  one_of: type_one_of,
              } => {
@@ -2170,7 +2206,7 @@ index 216d255..71e2b0a 100644
      }
  
      pub fn extract_from_text(text: TypeParsingUnit) -> Result<Self> {
-@@ -388,7 +1897,10 @@ impl Type {
+@@ -388,7 +1933,10 @@ impl Type {
              s
          }
  
@@ -2182,7 +2218,7 @@ index 216d255..71e2b0a 100644
              const ARRAY: &str = "Array";
              const AN_ARRAY_OF: &[&str] = &["an", "array", "of"];
              const OTHERWISE: &[&str] = &["otherwise"];
-@@ -399,7 +1911,7 @@ impl Type {
+@@ -399,7 +1947,7 @@ impl Type {
                      .iter()
                      .filter(|part| !part.as_inner().is_first_letter_lowercase())
                      .map(SentenceRef::from_part)
@@ -2191,7 +2227,7 @@ index 216d255..71e2b0a 100644
                      .collect::<Option<_>>()?;
                  Some(Type::Or(types))
              } else {
-@@ -412,12 +1924,12 @@ impl Type {
+@@ -412,12 +1960,12 @@ impl Type {
  
                  if ty == ARRAY {
                      let sentence = &sentence[pos + 1..];
@@ -2206,7 +2242,7 @@ index 216d255..71e2b0a 100644
                      Some(Type::Array(Box::new(ty)))
                  } else {
                      Some(Type::new(ty))
-@@ -425,7 +1937,7 @@ impl Type {
+@@ -425,7 +1973,7 @@ impl Type {
              }
          }
  
@@ -2215,7 +2251,7 @@ index 216d255..71e2b0a 100644
              .transpose()
              .ok_or_else(|| ParseError::TypeExtractionFailed(text.plain_text()))?
      }
-@@ -544,9 +2056,11 @@ impl Argument {
+@@ -544,9 +2092,11 @@ impl Argument {
      }
  }
  
@@ -2230,7 +2266,7 @@ index 216d255..71e2b0a 100644
  }
  
  /// A hyperlink inside a documented description: (link text, href as
-@@ -576,10 +2090,29 @@ fn links_of_element(elem: &ElementRef) -> Vec<DocLink> {
+@@ -576,10 +2126,29 @@ fn links_of_element(elem: &ElementRef) -> Vec<DocLink> {
  /// `` `x` ``, `<a>` -> `[x]`), text otherwise verbatim. This is the
  /// form doc generation consumes; `plain_text` remains for semantics.
  fn markdown_of(node: ego_tree::NodeRef<'_, Node>) -> String {
@@ -2261,7 +2297,7 @@ index 216d255..71e2b0a 100644
              match elem.name() {
                  "a" => format!("[{inner}]"),
                  "em" | "i" => format!("_{inner}_"),
-@@ -695,7 +2228,8 @@ mod tests {
+@@ -695,7 +2264,8 @@ mod tests {
                      default: None,
                      min_len: None,
                      max_len: None,
@@ -2272,7 +2308,7 @@ index 216d255..71e2b0a 100644
              ])
          )
 diff --git a/src/parser/sentence.rs b/src/parser/sentence.rs
-index 93dc764..db615ca 100644
+index 93dc764..c4f72c4 100644
 --- a/src/parser/sentence.rs
 +++ b/src/parser/sentence.rs
 @@ -9,7 +9,6 @@ use std::{mem, ops::Index, ptr, slice::SliceIndex};
@@ -2332,10 +2368,45 @@ index 93dc764..db615ca 100644
  
      fn by_quotes(mut self) -> Self {
          self.parts.push(SearchBy::quotes());
-@@ -237,6 +210,14 @@ impl Part {
+@@ -123,7 +96,7 @@ impl PartialEq<&[Part]> for SearcherPattern {
+ }
+ 
+ #[derive(Debug, Clone, Logos, Eq, PartialEq)]
+-#[logos(skip r"[, ]")]
++#[logos(skip r"[ ]")]
+ #[logos(skip "\n")]
+ enum SentenceLexer {
+     #[regex(r"\.[A-Z][A-Z\d]{2,}")]
+@@ -132,6 +105,8 @@ enum SentenceLexer {
+     Word,
+     #[token(".")]
+     Dot,
++    #[token(",")]
++    Comma,
+     #[token("\"")]
+     #[token("“")]
+     #[token("”")]
+@@ -190,6 +165,7 @@ pub struct Part {
+     inner: String,
+     has_quotes: bool,
+     kind: PartKind,
++    preceded_by_comma: bool,
+ }
+ 
+ impl Part {
+@@ -237,6 +213,23 @@ impl Part {
          self
      }
  
++    fn with_comma_before(mut self, preceded_by_comma: bool) -> Self {
++        self.preceded_by_comma = preceded_by_comma;
++        self
++    }
++
++    pub fn preceded_by_comma(&self) -> bool {
++        self.preceded_by_comma
++    }
++
 +    pub fn is_value_token(&self) -> bool {
 +        self.has_quotes
 +            || matches!(
@@ -2347,7 +2418,7 @@ index 93dc764..db615ca 100644
      pub fn has_quotes(&self) -> bool {
          self.has_quotes
      }
-@@ -269,7 +250,6 @@ enum PartKind {
+@@ -269,7 +262,6 @@ enum PartKind {
  #[derive(Debug, Clone, PartialEq)]
  enum SearchBy {
      Word(String),
@@ -2355,7 +2426,7 @@ index 93dc764..db615ca 100644
      Quotes,
  }
  
-@@ -278,9 +258,6 @@ impl SearchBy {
+@@ -278,9 +270,6 @@ impl SearchBy {
          Self::Word(inner.into())
      }
  
@@ -2365,7 +2436,7 @@ index 93dc764..db615ca 100644
  
      fn quotes() -> Self {
          Self::Quotes
-@@ -291,7 +268,6 @@ impl PartialEq<Part> for SearchBy {
+@@ -291,7 +280,6 @@ impl PartialEq<Part> for SearchBy {
      fn eq(&self, other: &Part) -> bool {
          match self {
              SearchBy::Word(inner) => other.inner == *inner,
@@ -2373,7 +2444,7 @@ index 93dc764..db615ca 100644
              SearchBy::Quotes => other.has_quotes,
          }
      }
-@@ -386,108 +362,184 @@ impl QuoteState {
+@@ -386,112 +374,239 @@ impl QuoteState {
      }
  }
  
@@ -2415,7 +2486,7 @@ index 93dc764..db615ca 100644
      let mut quote = QuoteState::None;
      let mut quote_part_start = 0;
      let mut paren = false;
- 
+-
 -    for node in elem.children() {
 -        match node.value() {
 -            Node::Text(text) => {
@@ -2431,13 +2502,8 @@ index 93dc764..db615ca 100644
 -                                input: text.to_string(),
 -                                span,
 -                            });
--                        }
--                    };
--
--                    match token {
--                        SentenceLexer::FileExt => {
--                            let part = Part::new(lexeme.to_string());
--                            parts.push(part);
++    let mut pending_comma = false;
++
 +    macro_rules! lex_text_into {
 +        ($owned:expr) => {{
 +            let text_owned: String = $owned;
@@ -2456,13 +2522,25 @@ index 93dc764..db615ca 100644
 +                    }
 +                };
 +                match token {
++                    SentenceLexer::Comma => {
++                        pending_comma = true;
++                    }
 +                    SentenceLexer::FileExt => {
-+                        parts.push(Part::new(lexeme.to_string()));
++                        parts.push(
++                            Part::new(lexeme.to_string())
++                                .with_comma_before(pending_comma),
++                        );
++                        pending_comma = false;
 +                    }
 +                    SentenceLexer::Word if !paren => {
-+                        parts.push(Part::new(lexeme.to_string()));
++                        parts.push(
++                            Part::new(lexeme.to_string())
++                                .with_comma_before(pending_comma),
++                        );
++                        pending_comma = false;
 +                    }
 +                    SentenceLexer::Dot if !paren && quote != QuoteState::Left => {
++                        pending_comma = false;
 +                        sentences.push(Sentence {
 +                            parts: mem::take(&mut parts),
 +                        });
@@ -2474,22 +2552,40 @@ index 93dc764..db615ca 100644
 +                                quote_part_start = parts.len();
 +                            }
 +                            QuoteState::Right => {
++                                let comma_before = parts
++                                    .get(quote_part_start)
++                                    .map(|p| p.preceded_by_comma)
++                                    .unwrap_or(false);
 +                                let part = parts
 +                                    .drain(quote_part_start..)
 +                                    .map(|part| part.inner)
 +                                    .join(" ");
-+                                parts.push(Part::new(part).with_quotes(true));
++                                parts.push(
++                                    Part::new(part)
++                                        .with_quotes(true)
++                                        .with_comma_before(comma_before),
++                                );
++                                pending_comma = false;
 +                                quote_part_start = 0;
 +                                quote = QuoteState::None;
 +                            }
 +                            QuoteState::None => unreachable!(),
                          }
--                        SentenceLexer::Word if !paren => {
+-                    };
+-
+-                    match token {
+-                        SentenceLexer::FileExt => {
 -                            let part = Part::new(lexeme.to_string());
 -                            parts.push(part);
 +                    }
-+                    SentenceLexer::LParen => paren = true,
-+                    SentenceLexer::RParen => paren = false,
++                    SentenceLexer::LParen => {
++                        paren = true;
++                        pending_comma = false;
++                    }
++                    SentenceLexer::RParen => {
++                        paren = false;
++                        pending_comma = false;
++                    }
 +                    _ => continue,
 +                }
 +            }
@@ -2510,22 +2606,42 @@ index 93dc764..db615ca 100644
 +                        lex_text_into!(owned);
 +                    }
 +                    Node::Element(e) => match e.name() {
-+                        "code" => parts.push(Part::code(descendant_text(n))),
-+                        "em" => parts.push(Part::italic(descendant_text(n))),
-+                        "strong" => parts.push(Part::bold(descendant_text(n))),
-+                        "a" => {
-+                            let text = descendant_text(n);
-+                            match e.a_href() {
-+                                Ok(link) => parts.push(Part::link(text, link.to_string())),
-+                                Err(_) => parts.push(Part::new(text)),
-+                            }
++                        "code" => {
++                            parts.push(
++                                Part::code(descendant_text(n))
++                                    .with_comma_before(pending_comma),
++                            );
++                            pending_comma = false;
++                        }
++                        "em" => {
++                            parts.push(
++                                Part::italic(descendant_text(n))
++                                    .with_comma_before(pending_comma),
++                            );
++                            pending_comma = false;
+                         }
+-                        SentenceLexer::Word if !paren => {
+-                            let part = Part::new(lexeme.to_string());
+-                            parts.push(part);
++                        "strong" => {
++                            parts.push(
++                                Part::bold(descendant_text(n))
++                                    .with_comma_before(pending_comma),
++                            );
++                            pending_comma = false;
                          }
 -                        SentenceLexer::Dot if !paren && quote != QuoteState::Left => {
 -                            sentences.push(Sentence {
 -                                parts: mem::take(&mut parts),
 -                            });
-+                        "img" => {
-+                            parts.push(Part::new(e.attr("alt").unwrap_or("").to_string()))
++                        "a" => {
++                            let text = descendant_text(n);
++                            let part = match e.a_href() {
++                                Ok(link) => Part::link(text, link.to_string()),
++                                Err(_) => Part::new(text),
++                            };
++                            parts.push(part.with_comma_before(pending_comma));
++                            pending_comma = false;
                          }
 -                        SentenceLexer::Quote if !paren => {
 -                            quote = quote.next_state();
@@ -2546,6 +2662,9 @@ index 93dc764..db615ca 100644
 -                                    quote = QuoteState::None;
 -                                }
 -                                QuoteState::None => unreachable!(),
++                        "img" => {
++                            parts.push(Part::new(e.attr("alt").unwrap_or("").to_string()))
++                        }
 +                        "br" => {}
 +                        _ => {
 +                            let ch: Vec<NodeRef<Node>> = n.children().collect();
@@ -2635,7 +2754,15 @@ index 93dc764..db615ca 100644
                          None
                      }
                  };
-@@ -522,17 +574,54 @@ where
+-                parts.extend(part);
++                if let Some(part) = part {
++                    parts.push(part.with_comma_before(pending_comma));
++                    pending_comma = false;
++                }
+             }
+             _ => continue,
+         }
+@@ -522,17 +637,54 @@ where
      }
  
      'sentences: for sentence in &sentences {

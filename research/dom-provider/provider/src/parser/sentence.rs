@@ -96,7 +96,7 @@ impl PartialEq<&[Part]> for SearcherPattern {
 }
 
 #[derive(Debug, Clone, Logos, Eq, PartialEq)]
-#[logos(skip r"[, ]")]
+#[logos(skip r"[ ]")]
 #[logos(skip "\n")]
 enum SentenceLexer {
     #[regex(r"\.[A-Z][A-Z\d]{2,}")]
@@ -105,6 +105,8 @@ enum SentenceLexer {
     Word,
     #[token(".")]
     Dot,
+    #[token(",")]
+    Comma,
     #[token("\"")]
     #[token("“")]
     #[token("”")]
@@ -163,6 +165,7 @@ pub struct Part {
     inner: String,
     has_quotes: bool,
     kind: PartKind,
+    preceded_by_comma: bool,
 }
 
 impl Part {
@@ -208,6 +211,15 @@ impl Part {
     fn with_quotes(mut self, has_quotes: bool) -> Self {
         self.has_quotes = has_quotes;
         self
+    }
+
+    fn with_comma_before(mut self, preceded_by_comma: bool) -> Self {
+        self.preceded_by_comma = preceded_by_comma;
+        self
+    }
+
+    pub fn preceded_by_comma(&self) -> bool {
+        self.preceded_by_comma
     }
 
     pub fn is_value_token(&self) -> bool {
@@ -400,6 +412,7 @@ fn parse_node_depth(
     let mut quote = QuoteState::None;
     let mut quote_part_start = 0;
     let mut paren = false;
+    let mut pending_comma = false;
 
     macro_rules! lex_text_into {
         ($owned:expr) => {{
@@ -419,13 +432,25 @@ fn parse_node_depth(
                     }
                 };
                 match token {
+                    SentenceLexer::Comma => {
+                        pending_comma = true;
+                    }
                     SentenceLexer::FileExt => {
-                        parts.push(Part::new(lexeme.to_string()));
+                        parts.push(
+                            Part::new(lexeme.to_string())
+                                .with_comma_before(pending_comma),
+                        );
+                        pending_comma = false;
                     }
                     SentenceLexer::Word if !paren => {
-                        parts.push(Part::new(lexeme.to_string()));
+                        parts.push(
+                            Part::new(lexeme.to_string())
+                                .with_comma_before(pending_comma),
+                        );
+                        pending_comma = false;
                     }
                     SentenceLexer::Dot if !paren && quote != QuoteState::Left => {
+                        pending_comma = false;
                         sentences.push(Sentence {
                             parts: mem::take(&mut parts),
                         });
@@ -437,19 +462,34 @@ fn parse_node_depth(
                                 quote_part_start = parts.len();
                             }
                             QuoteState::Right => {
+                                let comma_before = parts
+                                    .get(quote_part_start)
+                                    .map(|p| p.preceded_by_comma)
+                                    .unwrap_or(false);
                                 let part = parts
                                     .drain(quote_part_start..)
                                     .map(|part| part.inner)
                                     .join(" ");
-                                parts.push(Part::new(part).with_quotes(true));
+                                parts.push(
+                                    Part::new(part)
+                                        .with_quotes(true)
+                                        .with_comma_before(comma_before),
+                                );
+                                pending_comma = false;
                                 quote_part_start = 0;
                                 quote = QuoteState::None;
                             }
                             QuoteState::None => unreachable!(),
                         }
                     }
-                    SentenceLexer::LParen => paren = true,
-                    SentenceLexer::RParen => paren = false,
+                    SentenceLexer::LParen => {
+                        paren = true;
+                        pending_comma = false;
+                    }
+                    SentenceLexer::RParen => {
+                        paren = false;
+                        pending_comma = false;
+                    }
                     _ => continue,
                 }
             }
@@ -470,15 +510,35 @@ fn parse_node_depth(
                         lex_text_into!(owned);
                     }
                     Node::Element(e) => match e.name() {
-                        "code" => parts.push(Part::code(descendant_text(n))),
-                        "em" => parts.push(Part::italic(descendant_text(n))),
-                        "strong" => parts.push(Part::bold(descendant_text(n))),
+                        "code" => {
+                            parts.push(
+                                Part::code(descendant_text(n))
+                                    .with_comma_before(pending_comma),
+                            );
+                            pending_comma = false;
+                        }
+                        "em" => {
+                            parts.push(
+                                Part::italic(descendant_text(n))
+                                    .with_comma_before(pending_comma),
+                            );
+                            pending_comma = false;
+                        }
+                        "strong" => {
+                            parts.push(
+                                Part::bold(descendant_text(n))
+                                    .with_comma_before(pending_comma),
+                            );
+                            pending_comma = false;
+                        }
                         "a" => {
                             let text = descendant_text(n);
-                            match e.a_href() {
-                                Ok(link) => parts.push(Part::link(text, link.to_string())),
-                                Err(_) => parts.push(Part::new(text)),
-                            }
+                            let part = match e.a_href() {
+                                Ok(link) => Part::link(text, link.to_string()),
+                                Err(_) => Part::new(text),
+                            };
+                            parts.push(part.with_comma_before(pending_comma));
+                            pending_comma = false;
                         }
                         "img" => {
                             parts.push(Part::new(e.attr("alt").unwrap_or("").to_string()))
@@ -543,7 +603,10 @@ fn parse_node_depth(
                         None
                     }
                 };
-                parts.extend(part);
+                if let Some(part) = part {
+                    parts.push(part.with_comma_before(pending_comma));
+                    pending_comma = false;
+                }
             }
             _ => continue,
         }

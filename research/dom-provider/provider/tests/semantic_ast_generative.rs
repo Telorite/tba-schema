@@ -7,18 +7,70 @@ use common::{doc_for, generate_ast, normalize, project, render, Rng};
 
 #[test]
 fn generative_ast_roundtrip_100k_unique() {
+    // Distinctness is enforced on the *normalized* oracle form:
+    // generation repeats until 100,000 distinct normalized ASTs
+    // have been accepted and round-tripped (collisions are
+    // redrawn, never counted). Filler numbers come from the
+    // attempt counter so HTML inputs are distinct by construction.
     let mut rng = Rng::new(0x5EED_1234);
     let mut failures: Vec<String> = Vec::new();
     let mut unique: std::collections::HashSet<String> = Default::default();
     let mut unique_asts: std::collections::HashSet<String> = Default::default();
+    let mut unique_normalized: std::collections::HashSet<String> = Default::default();
     let mut unique_shapes: std::collections::HashSet<String> = Default::default();
     let mut coverage: std::collections::BTreeMap<String, usize> = Default::default();
     let mut sub_trailing = 0usize;
     let mut sub_sentinel_neg = 0usize;
     let mut sub_paren = 0usize;
     let mut sub_annotated = 0usize;
-    for case in 0..100_000u32 {
+    let mut attempt = 0u32;
+    let mut accepted = 0usize;
+    // Acceptance: a case counts toward the 100k distinct
+    // normalized ASTs when its normalized form is new; kinds
+    // whose normalized space is tiny (direction-only diagnostics,
+    // boolean modality) are additionally accepted up to a
+    // per-kind quota so their render/value diversity is covered.
+    while unique_normalized.len() < 100_000
+        || coverage.len() < 24
+        || coverage.values().any(|c| *c < 200)
+    {
+        attempt += 1;
+        assert!(attempt < 5_000_000, "normalized space exhausted before 100k distinct ASTs");
         let ast = generate_ast(&mut rng);
+        let expected = normalize(&ast);
+        let is_new_normalized = unique_normalized.insert(format!("{expected:?}"));
+        let kind_pre = match &ast {
+            common::Ast::Const(_) => "Const",
+            common::Ast::Default(_) => "Default",
+            common::Ast::ConditionalDefault { .. } => "ConditionalDefault",
+            common::Ast::Enumeration(_) => "Enumeration",
+            common::Ast::EnumWithDefault(_, _) => "EnumWithDefault",
+            common::Ast::EnumWithExample(_, _) => "EnumWithExample",
+            common::Ast::EnumWithSentinel { .. } => "EnumWithSentinel",
+            common::Ast::IntArithmetic(_) => "IntArithmetic",
+            common::Ast::ConstWithExample(_, _) => "ConstWithExample",
+            common::Ast::EnumWithConditionalDefault(_, _, _) => "EnumWithConditionalDefault",
+            common::Ast::UnlessDefault { .. } => "UnlessDefault",
+            common::Ast::IntOverflow(_) => "IntOverflow",
+            common::Ast::NegatedEnumFirst { .. } => "NegatedEnumFirst",
+            common::Ast::NegatedAlways { .. } => "NegatedAlways",
+            common::Ast::StringLengthRange { .. } => "StringLengthRange",
+            common::Ast::IntRange { .. } => "IntRange",
+            common::Ast::IntRangeWithDefault { .. } => "IntRangeWithDefault",
+            common::Ast::EnumWithLength { .. } => "EnumWithLength",
+            common::Ast::ConstWithLength { .. } => "ConstWithLength",
+            common::Ast::UnquotedMultiwordEnum(_) => "UnquotedMultiwordEnum",
+            common::Ast::UnquotedAndEnum(_) => "UnquotedAndEnum",
+            common::Ast::TrailingNegationDefault(_) => "TrailingNegationDefault",
+            common::Ast::StrictlyIncreasingModality { .. } => "StrictlyIncreasingModality",
+            common::Ast::RequiredUnlessEphemeral { .. } => "RequiredUnlessEphemeral",
+        };
+        let quota_left = coverage.get(kind_pre).copied().unwrap_or(0) < 200;
+        if !is_new_normalized && !quota_left {
+            continue;
+        }
+        accepted += 1;
+        let case = attempt;
         let kind_name = match &ast {
             common::Ast::Const(_) => "Const",
             common::Ast::Default(_) => "Default",
@@ -32,6 +84,18 @@ fn generative_ast_roundtrip_100k_unique() {
             common::Ast::EnumWithConditionalDefault(_, _, _) => "EnumWithConditionalDefault",
             common::Ast::UnlessDefault { .. } => "UnlessDefault",
             common::Ast::IntOverflow(_) => "IntOverflow",
+            common::Ast::NegatedEnumFirst { .. } => "NegatedEnumFirst",
+            common::Ast::NegatedAlways { .. } => "NegatedAlways",
+            common::Ast::StringLengthRange { .. } => "StringLengthRange",
+            common::Ast::IntRange { .. } => "IntRange",
+            common::Ast::IntRangeWithDefault { .. } => "IntRangeWithDefault",
+            common::Ast::EnumWithLength { .. } => "EnumWithLength",
+            common::Ast::ConstWithLength { .. } => "ConstWithLength",
+            common::Ast::UnquotedMultiwordEnum(_) => "UnquotedMultiwordEnum",
+            common::Ast::UnquotedAndEnum(_) => "UnquotedAndEnum",
+            common::Ast::TrailingNegationDefault(_) => "TrailingNegationDefault",
+            common::Ast::StrictlyIncreasingModality { .. } => "StrictlyIncreasingModality",
+            common::Ast::RequiredUnlessEphemeral { .. } => "RequiredUnlessEphemeral",
         };
         *coverage.entry(kind_name.to_string()).or_insert(0) += 1;
         match &ast {
@@ -50,8 +114,9 @@ fn generative_ast_roundtrip_100k_unique() {
         let (mut desc, field_type) = render(&ast, &mut rng);
         {
             // Semantically inert filler sentence: expands the input
-            // space without changing facts.
-            let mut filler = format!("Note {}", rng.below(1_000_000));
+            // space without changing facts. Numbered by attempt so
+            // HTML inputs are distinct by construction.
+            let mut filler = format!("Note {attempt}");
             for _ in 0..(1 + rng.below(3)) {
                 filler.push(' ');
                 filler.push_str(&common::random_word_public(&mut rng));
@@ -68,7 +133,6 @@ fn generative_ast_roundtrip_100k_unique() {
         unique.insert(html.clone());
         unique_asts.insert(format!("{ast:?}"));
         unique_shapes.insert(shape_of(&ast));
-        let expected = normalize(&ast);
         let actual = project(&html);
         if actual != expected {
             if failures.len() < 40 {
@@ -82,26 +146,29 @@ fn generative_ast_roundtrip_100k_unique() {
     }
     let total_failures = failures.len();
     let shown: Vec<String> = failures.into_iter().filter(|f| !f.is_empty()).take(12).collect();
-    assert_eq!(unique.len(), 100_000, "all generative inputs distinct");
-    assert!(
-        unique_asts.len() >= 60_000,
-        "distinct generated ASTs (values matter): {}",
-        unique_asts.len()
+    assert_eq!(unique.len(), accepted, "all generative inputs distinct");
+    assert_eq!(
+        unique_normalized.len(),
+        100_000,
+        "100,000 distinct normalized ASTs round-tripped"
     );
+    eprintln!("generative coverage: {coverage:?}");
     eprintln!(
-        "generative uniqueness: html={} distinct_asts={} distinct_shapes={}",
+        "generative uniqueness: html={} distinct_normalized={} distinct_asts={} distinct_shapes={} accepted={} attempts={attempt}",
         unique.len(),
+        unique_normalized.len(),
         unique_asts.len(),
-        unique_shapes.len()
+        unique_shapes.len(),
+        accepted
     );
     assert!(
-        unique_shapes.len() >= 30,
+        unique_shapes.len() >= 45,
         "distinct AST shapes (values abstracted): {}",
         unique_shapes.len()
     );
-    assert_eq!(coverage.len(), 12, "all AST kinds covered: {coverage:?}");
+    assert_eq!(coverage.len(), 24, "all AST kinds covered: {coverage:?}");
     for (kind, count) in &coverage {
-        assert!(*count >= 1000, "kind {kind} underrepresented: {count}");
+        assert!(*count >= 200, "kind {} underrepresented: {}", kind, count);
     }
     assert!(sub_trailing >= 50, "trailing conditional underrepresented: {sub_trailing}");
     assert!(sub_sentinel_neg >= 50, "negative sentinel underrepresented: {sub_sentinel_neg}");
@@ -185,5 +252,27 @@ fn shape_of(ast: &common::Ast) -> String {
         }
         common::Ast::UnlessDefault { .. } => "UnlessDefault".into(),
         common::Ast::IntOverflow(_) => "IntOverflow".into(),
+        common::Ast::NegatedEnumFirst { negated, kept } => {
+            format!("NegatedEnumFirst(n={},k={})", negated.len(), kept.len())
+        }
+        common::Ast::NegatedAlways { .. } => "NegatedAlways".into(),
+        common::Ast::StringLengthRange { .. } => "StringLengthRange".into(),
+        common::Ast::IntRange { min, .. } => format!("IntRange(negmin={})", *min < 0),
+        common::Ast::IntRangeWithDefault { min, .. } => {
+            format!("IntRangeWithDefault(negmin={})", *min < 0)
+        }
+        common::Ast::EnumWithLength { values, .. } => {
+            format!("EnumWithLength(n={})", values.len())
+        }
+        common::Ast::ConstWithLength { .. } => "ConstWithLength".into(),
+        common::Ast::UnquotedMultiwordEnum(v) => format!("UnquotedMultiwordEnum(n={})", v.len()),
+        common::Ast::UnquotedAndEnum(v) => format!("UnquotedAndEnum(n={})", v.len()),
+        common::Ast::TrailingNegationDefault(_) => "TrailingNegationDefault".into(),
+        common::Ast::StrictlyIncreasingModality { positive } => {
+            format!("StrictlyIncreasingModality(positive={positive})")
+        }
+        common::Ast::RequiredUnlessEphemeral { negated } => {
+            format!("RequiredUnlessEphemeral(negated={negated})")
+        }
     }
 }

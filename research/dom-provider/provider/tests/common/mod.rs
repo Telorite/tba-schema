@@ -19,6 +19,19 @@ pub enum Ast {
     EnumWithConditionalDefault(Vec<String>, String, String),
     UnlessDefault { value: String, condition: String },
     IntOverflow(String),
+    // Compositional variants (round 3 grammar extension).
+    NegatedEnumFirst { negated: Vec<String>, kept: Vec<String> },
+    NegatedAlways { negated: String, kept: String },
+    StringLengthRange { min: u64, max: u64 },
+    IntRange { min: i64, max: i64 },
+    IntRangeWithDefault { min: i64, max: i64, default: i64 },
+    EnumWithLength { values: Vec<String>, min: u64, max: u64 },
+    ConstWithLength { value: String, min: u64, max: u64 },
+    UnquotedMultiwordEnum(Vec<String>),
+    UnquotedAndEnum(Vec<String>),
+    TrailingNegationDefault(String),
+    StrictlyIncreasingModality { positive: bool },
+    RequiredUnlessEphemeral { negated: bool },
 }
 
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -33,6 +46,7 @@ pub struct Expected {
     pub max_len: Option<u64>,
     pub diagnostics: Vec<&'static str>,
     pub diagnostic_messages: Vec<String>,
+    pub rules: Vec<String>,
 }
 
 pub fn normalize(ast: &Ast) -> Expected {
@@ -100,6 +114,68 @@ pub fn normalize(ast: &Ast) -> Expected {
             )],
             ..Default::default()
         },
+        Ast::NegatedEnumFirst { kept, .. } => Expected {
+            enum_strings: kept.clone(),
+            ..Default::default()
+        },
+        Ast::NegatedAlways { kept, .. } => Expected {
+            const_value: Some(kept.clone()),
+            enum_strings: vec![kept.clone()],
+            ..Default::default()
+        },
+        Ast::StringLengthRange { min, max } => Expected {
+            min_len: Some(*min),
+            max_len: Some(*max),
+            ..Default::default()
+        },
+        Ast::IntRange { min, max } => Expected {
+            min: Some(*min),
+            max: Some(*max),
+            ..Default::default()
+        },
+        Ast::IntRangeWithDefault { min, max, default } => Expected {
+            min: Some(*min),
+            max: Some(*max),
+            default: Some(default.to_string()),
+            ..Default::default()
+        },
+        Ast::EnumWithLength { values, min, max } => Expected {
+            enum_strings: values.clone(),
+            min_len: Some(*min),
+            max_len: Some(*max),
+            ..Default::default()
+        },
+        Ast::ConstWithLength { value, min, max } => Expected {
+            const_value: Some(value.clone()),
+            enum_strings: vec![value.clone()],
+            min_len: Some(*min),
+            max_len: Some(*max),
+            ..Default::default()
+        },
+        Ast::UnquotedMultiwordEnum(values) | Ast::UnquotedAndEnum(values) => Expected {
+            enum_strings: values.clone(),
+            ..Default::default()
+        },
+        Ast::TrailingNegationDefault(v) => Expected {
+            default: Some(v.clone()),
+            ..Default::default()
+        },
+        Ast::StrictlyIncreasingModality { positive } => Expected {
+            rules: if *positive {
+                vec!["StrictlyIncreasing".to_string()]
+            } else {
+                vec![]
+            },
+            ..Default::default()
+        },
+        Ast::RequiredUnlessEphemeral { negated } => Expected {
+            rules: if *negated {
+                vec![]
+            } else {
+                vec!["RequiredUnlessEphemeralReply".to_string()]
+            },
+            ..Default::default()
+        },
     }
 }
 
@@ -124,10 +200,11 @@ impl Rng {
 }
 
 fn quote(rng: &mut Rng, v: &str) -> String {
-    match rng.below(3) {
+    match rng.below(4) {
         0 => format!("“{v}”"),
         1 => format!("\"{v}\""),
-        _ => format!("<em>{v}</em>"),
+        2 => format!("<em>{v}</em>"),
+        _ => format!("<code>{v}</code>"),
     }
 }
 
@@ -242,6 +319,88 @@ pub fn render(ast: &Ast, rng: &mut Rng) -> (String, &'static str) {
         Ast::IntOverflow(expr) => {
             (format!("Period; must be one of {expr}, or 7."), "Integer")
         }
+        Ast::NegatedEnumFirst { negated, kept } => {
+            let n: Vec<String> = negated.iter().map(|v| quote(rng, v)).collect();
+            let k: Vec<String> = kept.iter().map(|v| quote(rng, v)).collect();
+            (
+                format!(
+                    "Level. It need not be one of {}, but must be one of {}.",
+                    join_values(rng, &n),
+                    join_values(rng, &k)
+                ),
+                "String",
+            )
+        }
+        Ast::NegatedAlways { negated, kept } => {
+            let n = quote(rng, negated);
+            let k = quote(rng, kept);
+            (format!("Type is not always {n}, but always {k}."), "String")
+        }
+        Ast::StringLengthRange { min, max } => {
+            let desc = match rng.below(2) {
+                0 => format!("Values between {min} and {max} characters."),
+                _ => format!("Values {min}-{max} characters."),
+            };
+            (desc, "String")
+        }
+        Ast::IntRange { min, max } => {
+            (format!("Values between {min} and {max}."), "Integer")
+        }
+        Ast::IntRangeWithDefault { min, max, default } => (
+            format!("Values between {min} and {max}. Defaults to {default}."),
+            "Integer",
+        ),
+        Ast::EnumWithLength { values, min, max } => {
+            let items: Vec<String> = values.iter().map(|v| quote(rng, v)).collect();
+            (
+                format!(
+                    "Level. Must be one of {}. Values between {min} and {max} characters.",
+                    join_values(rng, &items)
+                ),
+                "String",
+            )
+        }
+        Ast::ConstWithLength { value, min, max } => {
+            let q = quote(rng, value);
+            (
+                format!("Type of the media, must be {q}. Values between {min} and {max} characters."),
+                "String",
+            )
+        }
+        Ast::UnquotedMultiwordEnum(values) => {
+            let head = values[..values.len() - 1].join(", ");
+            (
+                format!("Level. Must be one of {head}, or {}.", values[values.len() - 1]),
+                "String",
+            )
+        }
+        Ast::UnquotedAndEnum(values) => {
+            let head = values[..values.len() - 1].join(", ");
+            (
+                format!("Level. Must be one of {head}, and {}.", values[values.len() - 1]),
+                "String",
+            )
+        }
+        Ast::TrailingNegationDefault(v) => {
+            let q = quote(rng, v);
+            (format!("Optional. Mode. Defaults to {q} and never changes."), "String")
+        }
+        Ast::StrictlyIncreasingModality { positive } => {
+            let desc = if *positive {
+                "Items must be strictly increased."
+            } else {
+                "Items must not be strictly increased."
+            };
+            (desc.to_string(), "Array of Integer")
+        }
+        Ast::RequiredUnlessEphemeral { negated } => {
+            let desc = if *negated {
+                "Optional. It is not required unless the message is sent as an ephemeral reply to a callback query."
+            } else {
+                "Optional. It is required unless the message is sent as an ephemeral reply to a callback query."
+            };
+            (desc.to_string(), "String")
+        }
     }
 }
 
@@ -271,6 +430,10 @@ pub fn project(html: &str) -> Expected {
         return Expected { diagnostics: vec!["parse-error"], ..Default::default() };
     };
     let mut out = Expected {
+        rules: tba_parser::semantics::field_rules(&fields[0].kind, &fields[0].description)
+            .iter()
+            .map(|r| format!("{r:?}"))
+            .collect(),
         diagnostics: parsed.diagnostics.iter().map(|d| d.kind).collect(),
         diagnostic_messages: parsed
             .diagnostics
@@ -294,7 +457,8 @@ pub fn project(html: &str) -> Expected {
             out.max = *max;
         }
         _ => {
-            return Expected { diagnostics: vec!["parse-error"], ..Default::default() };
+            // Non-scalar kinds (Array/Object): only rules and any
+            // diagnostics are projected; type facts stay empty.
         }
     }
     out
@@ -329,7 +493,7 @@ pub fn generate_ast(rng: &mut Rng) -> Ast {
         }
         v
     };
-    match rng.below(12) {
+    match rng.below(24) {
         0 => Ast::Const(pick_word(rng)),
         1 => Ast::Default(pick_word(rng)),
         2 => Ast::ConditionalDefault {
@@ -400,10 +564,97 @@ pub fn generate_ast(rng: &mut Rng) -> Ast {
             value: pick_word(rng),
             condition: "x is not specified".to_string(),
         },
-        _ => Ast::IntOverflow(
+        11 => Ast::IntOverflow(
             rng.pick(&["9223372036854775807 * 2", "3037000500 * 3037000500", "(9223372036854775807 * 2)"])
                 .to_string(),
         ),
+        12 => {
+            let negated = pick_values(rng, 2);
+            let mut kept = Vec::new();
+            while kept.len() < 2 {
+                let w = pick_word(rng);
+                if !negated.contains(&w) && !kept.contains(&w) {
+                    kept.push(w);
+                }
+            }
+            Ast::NegatedEnumFirst { negated, kept }
+        }
+        13 => {
+            let kept = pick_word(rng);
+            let mut negated = pick_word(rng);
+            while negated == kept {
+                negated = pick_word(rng);
+            }
+            Ast::NegatedAlways { negated, kept }
+        }
+        14 => {
+            let min = rng.below(500) as u64;
+            let span = 1 + rng.below(2000) as u64;
+            Ast::StringLengthRange { min, max: min + span }
+        }
+        15 => {
+            let min = rng.below(2000) as i64 - 1000;
+            let span = 1 + rng.below(5000) as i64;
+            Ast::IntRange { min, max: min + span }
+        }
+        16 => {
+            let min = rng.below(2000) as i64 - 1000;
+            let span = 1 + rng.below(5000) as i64;
+            let max = min + span;
+            let default = min + rng.below(span as usize) as i64;
+            Ast::IntRangeWithDefault { min, max, default }
+        }
+        17 => {
+            let n = 2 + rng.below(3);
+            let values = pick_values(rng, n);
+            let min = rng.below(100) as u64;
+            let span = 1 + rng.below(500) as u64;
+            Ast::EnumWithLength { values, min, max: min + span }
+        }
+        18 => {
+            let min = rng.below(100) as u64;
+            let span = 1 + rng.below(500) as u64;
+            Ast::ConstWithLength { value: pick_word(rng), min, max: min + span }
+        }
+        19 => {
+            // Unquoted items cannot be separator/function words:
+            // those spellings are ambiguous by construction.
+            const BANNED: &[&str] = &[
+                "or", "and", "in", "be", "on", "at", "to", "of", "by", "the", "a", "an",
+                "for", "when", "if", "unless", "is", "are", "was", "were", "been", "with",
+                "from", "per", "used", "use", "can", "must", "either",
+            ];
+            let pick_clean = |rng: &mut Rng| {
+                loop {
+                    let w = pick_word(rng);
+                    if !BANNED.contains(&w.as_str()) {
+                        return w;
+                    }
+                }
+            };
+            let values: Vec<String> = (0..3)
+                .map(|_| format!("{} {}", pick_clean(rng), pick_clean(rng)))
+                .collect();
+            Ast::UnquotedMultiwordEnum(values)
+        }
+        20 => {
+            const BANNED: &[&str] = &[
+                "or", "and", "in", "be", "on", "at", "to", "of", "by", "the", "a", "an",
+                "for", "when", "if", "unless", "is", "are", "was", "were", "been", "with",
+                "from", "per", "used", "use", "can", "must", "either",
+            ];
+            let mut values = Vec::new();
+            while values.len() < 3 {
+                let w = pick_word(rng);
+                if !BANNED.contains(&w.as_str()) && !values.contains(&w) {
+                    values.push(w);
+                }
+            }
+            Ast::UnquotedAndEnum(values)
+        }
+        21 => Ast::TrailingNegationDefault(pick_word(rng)),
+        22 => Ast::StrictlyIncreasingModality { positive: rng.coin() },
+        _ => Ast::RequiredUnlessEphemeral { negated: rng.coin() },
     }
 }
 

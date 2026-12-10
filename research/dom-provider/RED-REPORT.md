@@ -76,8 +76,12 @@ in two paths; mutant updated to remove both sites.)
 
 ## Final re-review round outcome
 
-- Generative oracle: 100,000 distinct HTML inputs, 63,655 distinct
-  generated ASTs (Debug form, filler-independent), 36 distinct AST shapes; 0 mismatches. Diagnostic
+- Generative oracle: 101,511 accepted cases covering 100,000
+  distinct HTML inputs and 100,000 distinct *normalized* ASTs
+  (dedup loop over normalize(ast); 168,524 attempts), 54 distinct
+  AST shapes over a 24-kind compositional grammar (negations,
+  modalities via field_rules, length/int ranges, compound
+  restrictions, code-token forms); 0 mismatches. Diagnostic
   messages (incl. condition direction) are part of the projection.
 - Implementation mutants: 10/10 detected (sentinel, always-const,
   example-clause, by-default, quoted-numerics, conditional-default,
@@ -91,7 +95,10 @@ in two paths; mutant updated to remove both sites.)
 - Remaining documented limits: conditional consts/defaults stay
   prose + diagnostic; facts on Float/Object/Array carriers stay
   prose + diagnostic; RichText sniffing requires the
-  "any of the following types" marker.
+  "any of the following types" marker. Unquoted enum items that
+  are separator/function words (or/and/in/be/...) are outside the
+  supported grammar by construction (ambiguous spellings);
+  multiword unquoted values are comma-grouped correctly.
 
 ## Invariant re-review round 2 outcome
 
@@ -103,7 +110,6 @@ li/ul/div/span inline-kind walks, per-node link fallbacks,
 summary arg md/links). Snapshot type facts and diagnostics are
 unchanged vs the previous candidate; only summary arg
 description_md/links were added. Mutants: 10/10 with updated
-markers. Documented remaining limits: multiword unquoted enum
-values (commas are not retained by the sentence lexer), DOM
+markers. Documented remaining limits: DOM
 subtree truncation beyond depth 256, element enum/default facts
 on Array carriers (diagnosed, kept as prose).

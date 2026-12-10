@@ -519,7 +519,7 @@ fn push_distinct(values: &mut Vec<String>, v: String) {
     }
 }
 
-type Tok<'a> = (String, bool, bool, bool); // (text, quoted, italic, code/link value)
+type Tok<'a> = (String, bool, bool, bool, bool); // (text, quoted, italic, code/link value, preceded_by_comma)
 
 fn segment_clauses(description: TypeParsingUnit) -> Result<Vec<Vec<Tok<'static>>>> {
     let mut clauses = Vec::new();
@@ -530,7 +530,7 @@ fn segment_clauses(description: TypeParsingUnit) -> Result<Vec<Vec<Tok<'static>>
             let raw = part.as_inner();
             let text = raw.strip_suffix(';').unwrap_or(raw).to_string();
             let boundary = raw.ends_with(';');
-            current.push((text, part.has_quotes(), part.is_italic(), part.is_value_token() && !part.has_quotes() && !part.is_italic()));
+            current.push((text, part.has_quotes(), part.is_italic(), part.is_value_token() && !part.has_quotes() && !part.is_italic(), part.preceded_by_comma()));
             if boundary {
                 clauses.push(std::mem::take(&mut current));
             }
@@ -1028,17 +1028,53 @@ fn extract_clause_facts(
                 facts.enumeration = true;
             }
             if bare_list {
-                for (j, tok) in tail.iter().enumerate() {
-                    // Skip a leading article ("either a ...").
-                    if j == 0
-                        && matches!(tok.0.as_str(), "a" | "an" | "the")
-                        && !is_val(tok)
-                        && tail.get(1).is_some_and(is_val)
-                    {
-                        continue;
+                if tail.iter().any(|t| t.4) {
+                    // Comma-aware grouping: multiword plain values
+                    // ("high quality, low quality, or standard")
+                    // are single items split at comma boundaries.
+                    let mut group: Vec<String> = Vec::new();
+                    for (j, tok) in tail.iter().enumerate() {
+                        if is_val(tok) || tok.0 == "or" || tok.0 == "and" {
+                            if !group.is_empty() {
+                                push_distinct(
+                                    &mut facts.enum_strings,
+                                    group.join(" "),
+                                );
+                                group.clear();
+                            }
+                            continue;
+                        }
+                        if tok.0.is_empty() {
+                            continue;
+                        }
+                        if j == 0
+                            && matches!(tok.0.as_str(), "a" | "an" | "the")
+                            && tail.get(1).is_some_and(is_val)
+                        {
+                            continue;
+                        }
+                        if tok.4 && !group.is_empty() {
+                            push_distinct(&mut facts.enum_strings, group.join(" "));
+                            group.clear();
+                        }
+                        group.push(tok.0.clone());
                     }
-                    if !is_val(tok) && tok.0 != "or" && tok.0 != "and" && !tok.0.is_empty() {
-                        push_distinct(&mut facts.enum_strings, tok.0.clone());
+                    if !group.is_empty() {
+                        push_distinct(&mut facts.enum_strings, group.join(" "));
+                    }
+                } else {
+                    for (j, tok) in tail.iter().enumerate() {
+                        // Skip a leading article ("either a ...").
+                        if j == 0
+                            && matches!(tok.0.as_str(), "a" | "an" | "the")
+                            && !is_val(tok)
+                            && tail.get(1).is_some_and(is_val)
+                        {
+                            continue;
+                        }
+                        if !is_val(tok) && tok.0 != "or" && tok.0 != "and" && !tok.0.is_empty() {
+                            push_distinct(&mut facts.enum_strings, tok.0.clone());
+                        }
                     }
                 }
                 if facts.enum_strings.len() > enum_before {
