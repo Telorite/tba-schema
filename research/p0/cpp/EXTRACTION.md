@@ -204,6 +204,11 @@ target/debug/compare \
 
 ## Limitations
 
+- `method_assessments` (multipart/return_type per method) are
+  coverage metrics, not diff entries; they carry no
+  manual_classification by design. Manual coverage applies to
+  all 1,181 diff entries (540 method/arg + 641 object).
+
 - Static extraction only: downstream validation inside TDLib is
   marked insufficient-evidence, never assumed.
 - Downstream expansion is depth 2 over Client methods; deeper
