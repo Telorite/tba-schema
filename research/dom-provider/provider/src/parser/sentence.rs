@@ -24,6 +24,7 @@ impl Pattern {
                 SearcherPattern::default().by_word("Returns"),
             ],
             Pattern::Default => vec![
+                SearcherPattern::default().by_word("By").by_word("default").with_offset(1),
                 SearcherPattern::default().by_word("Defaults").by_word("to"),
                 SearcherPattern::default()
                     .by_word("defaults")
@@ -55,6 +56,11 @@ impl Pattern {
             ],
             Pattern::OneOf => {
                 vec![
+                    // Examples and suffix rules are not closed enums:
+                    // "for example, “h264”" and "must end with “bot”"
+                    // must never be harvested as whole-string values.
+                    SearcherPattern::default().by_word("for").by_word("example").exclude(),
+                    SearcherPattern::default().by_word("end").by_word("with").exclude(),
                     SearcherPattern::default()
                         .by_word("Can")
                         .by_word("be")
@@ -73,7 +79,7 @@ impl Pattern {
                         .by_quotes()
                         .by_word("or")
                         .by_quotes()
-                        .with_offset(-3),
+                        .with_offset(-4),
                     SearcherPattern::default().by_word("Choose").by_word("one"),
                 ]
             }

@@ -15,8 +15,13 @@ fn type_summary(ty: &Type) -> serde_json::Value {
             min_len,
             max_len,
             one_of,
+            const_value,
         } => {
-            json!({"kind":"string", "default":default, "min_len":min_len, "max_len":max_len, "one_of":one_of})
+            let mut value = json!({"kind":"string", "default":default, "min_len":min_len, "max_len":max_len, "one_of":one_of});
+            if let Some(c) = const_value {
+                value["const"] = json!(c);
+            }
+            value
         }
         Type::Bool { default } => json!({"kind":"bool", "default":default}),
         Type::Float => json!({"kind":"float"}),

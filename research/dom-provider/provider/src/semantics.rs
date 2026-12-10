@@ -89,17 +89,20 @@ pub fn field_rules(ty: &Type, description: &str) -> Vec<FieldRule> {
             condition: Condition::PaymentInTelegramStars,
         });
     }
-    if clauses.contains("must be specified in a strictly increasing order") {
+    if clauses.contains("must be specified in a strictly increasing order")
+        || clauses.contains("strictly increased")
+    {
         rules.push(FieldRule::StrictlyIncreasing);
     }
     rules
 }
 
 /// Only the exact anchored literal clauses currently reviewed. A default is not a literal.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Literal {
     Bool(bool),
     Integer(i64),
+    String(String),
 }
 
 pub fn literal(object: &str, field: &crate::Field) -> Option<Literal> {
@@ -116,6 +119,17 @@ pub fn literal(object: &str, field: &crate::Field) -> Option<Literal> {
             Type::Integer { .. },
             "Always 0. The field can be used to differentiate regular and inaccessible messages.",
         ) => Some(Literal::Integer(0)),
+        (_, _, Type::String { const_value: Some(value), .. }, _) => {
+            Some(Literal::String(value.clone()))
+        }
         _ => None,
     }
+}
+
+/// True when the object's prose says a plain String may be used
+/// instead of the object (e.g. KeyboardButton text buttons). The
+/// String alternative is a usage form, not a field of the object;
+/// it must not be collapsed into a default or dropped.
+pub fn string_alternative(object: &crate::Object) -> bool {
+    object.description.contains("String can be used instead of this object")
 }

@@ -103,13 +103,26 @@ fn parse_object(raw_object: RawObject) -> Result<Object> {
             ObjectData::Fields(fields.into_iter().map(parse_field).collect::<Result<_>>()?)
         }
         RawObjectData::Fields(_) => ObjectData::Unknown,
-        RawObjectData::Elements(elements) => ObjectData::Elements(
-            elements
-                .into_iter()
-                .map(|elem| elem.plain_text())
-                .map(|s| Type::new(&s))
-                .collect(),
-        ),
+        RawObjectData::Elements(elements) => {
+            let mut items: Vec<Type> = Vec::new();
+            // Prose alternatives before the object listing, e.g.
+            // RichText: "either a String for plain text, an Array of
+            // RichText, or any of the following types:" — preserve
+            // them in prose order instead of dropping them.
+            if description.contains("either a String") {
+                items.push(Type::new("String"));
+            }
+            if description.contains(&format!("an Array of {name}")) {
+                items.push(Type::Array(Box::new(Type::Object(name.clone()))));
+            }
+            items.extend(
+                elements
+                    .into_iter()
+                    .map(|elem| elem.plain_text())
+                    .map(|s| Type::new(&s)),
+            );
+            ObjectData::Elements(items)
+        }
     };
     let docs_link = raw_object.name.a_href().map(make_url_from_fragment)?;
     Ok(Object {
@@ -206,6 +219,10 @@ pub enum Type {
         min_len: Option<u64>,
         max_len: Option<u64>,
         one_of: Vec<String>,
+        /// Literal discriminator value (`always “x”` in the docs):
+        /// the field, when present, is exactly this string. Distinct
+        /// from `default`, which only fills absence.
+        const_value: Option<String>,
     },
     Bool {
         default: Option<bool>,
@@ -215,6 +232,60 @@ pub enum Type {
     Array(Box<Type>),
     Object(String),
 }
+
+/// Constant-integer enum from prose like
+/// "must be one of 6 * 3600, 12 * 3600, 86400, or 2 * 86400".
+/// Bounded arithmetic only: each item is an integer literal or a
+/// product of literals, evaluated with checked multiplication.
+/// A trailing "Pass 0 to ..." clause adds 0 as a sentinel value
+/// (never as a default). Returns None on any unparsable item so the
+/// caller falls back to the generic extraction.
+fn const_enum_values(text: &str) -> Option<Vec<i64>> {
+    let lower = text.to_ascii_lowercase();
+    let start = lower.find("must be one of")? + "must be one of".len();
+    let segment = text[start..].split('.').next()?;
+    let mut values: Vec<i64> = Vec::new();
+    for item in segment.split(',') {
+        let item = item.trim();
+        let item = item.strip_prefix("or ").unwrap_or(item).trim();
+        if item.is_empty() {
+            continue;
+        }
+        let mut acc: Option<i64> = None;
+        for factor in item.split('*') {
+            let v: i64 = factor.trim().parse().ok()?;
+            acc = Some(match acc {
+                None => v,
+                Some(a) => a.checked_mul(v)?,
+            });
+        }
+        values.push(acc?);
+    }
+    if values.is_empty() {
+        return None;
+    }
+    values.dedup();
+    if text.contains("Pass 0 to") && !values.contains(&0) {
+        values.push(0);
+    }
+    Some(values)
+}
+
+/// Value of an `always “x”` clause, if present: a literal constant,
+/// as opposed to a default that only fills absence.
+fn always_quoted_value(description: TypeParsingUnit) -> Result<Option<String>> {
+    for sentence in description.sentences()? {
+        let sentence_ref: &SentenceRef = sentence.as_ref();
+        let parts = sentence_ref.parts();
+        for w in parts.windows(2) {
+            if w[0].as_inner().eq_ignore_ascii_case("always") && w[1].has_quotes() {
+                return Ok(Some(w[1].as_inner().clone()));
+            }
+        }
+    }
+    Ok(None)
+}
+
 
 impl Type {
     // this function parses types from `Type` column in docs
@@ -243,6 +314,7 @@ impl Type {
                 min_len: None,
                 max_len: None,
                 one_of: vec![],
+                const_value: None,
             },
             "Boolean" => Self::Bool { default: None },
             "True" => Self::Bool {
@@ -277,6 +349,7 @@ impl Type {
         }
     }
 
+
     fn new_with_description(s: &str, description: TypeParsingUnit) -> Result<Self> {
         let default = sentence::parse_type_custom(Pattern::Default, description, |sentence| {
             sentence.parts().first().map(|part| part.as_inner().clone())
@@ -289,7 +362,10 @@ impl Type {
             Some((min, max))
         })?;
         let one_of = sentence::parse_type_custom(Pattern::OneOf, description, |sentence| {
-            let mut one_of = sentence
+            // Quoted parts are kept even when numeric (“1” is a real
+            // list-label enum value); only unquoted numerics are
+            // dropped when mixed with string values.
+            let mut parts: Vec<(String, bool)> = sentence
                 .parts()
                 .iter()
                 .filter(|part| {
@@ -297,23 +373,18 @@ impl Type {
                         || part.is_italic()
                         || part.as_inner().chars().all(|c| c.is_ascii_digit())
                 })
-                .map(|part| part.as_inner())
-                .cloned()
-                .dedup()
-                .collect::<Vec<_>>();
+                .map(|part| (part.as_inner().clone(), part.has_quotes()))
+                .collect();
+            parts.dedup_by(|a, b| a.0 == b.0);
 
             let is_everything_numeric =
-                one_of.iter().all(|w| w.chars().all(|c| c.is_ascii_digit()));
+                parts.iter().all(|(w, _)| w.chars().all(|c| c.is_ascii_digit()));
 
             if !is_everything_numeric {
-                one_of = one_of
-                    .iter()
-                    .filter(|w| !w.chars().all(|c| c.is_ascii_digit()))
-                    .cloned()
-                    .collect();
+                parts.retain(|(w, quoted)| *quoted || !w.chars().all(|c| c.is_ascii_digit()));
             }
 
-            Some(one_of)
+            Some(parts.into_iter().map(|(w, _)| w).collect::<Vec<_>>())
         })?;
 
         let (min, max) = if let Some((min, max)) = min_max {
@@ -322,6 +393,10 @@ impl Type {
             (None, None)
         };
 
+        let plain_description = description.plain_text();
+        let const_enum = const_enum_values(&plain_description);
+        let always_const = always_quoted_value(description)?;
+
         let ty = match Type::new(s) {
             Type::Integer {
                 default: type_default,
@@ -329,9 +404,14 @@ impl Type {
                 max: type_max,
                 one_of: type_one_of,
             } => {
-                let one_of = if let Some(one_of) = one_of {
+                let one_of = if let Some(values) = const_enum {
+                    values
+                } else if let Some(one_of) = one_of {
+                    // Integer enums keep only digit parts; quoted
+                    // non-numeric words in the same sentence are prose.
                     one_of
                         .into_iter()
+                        .filter(|x| x.chars().all(|c| c.is_ascii_digit()))
                         .map(|x| x.parse::<i64>())
                         .collect::<Result<_, ParseIntError>>()?
                 } else {
@@ -339,11 +419,10 @@ impl Type {
                 };
 
                 Type::Integer {
-                    default: default
-                        .as_deref()
-                        .map(str::parse)
-                        .transpose()?
-                        .or(type_default),
+                    // A prose "By default, ..." clause on an integer
+                    // field (e.g. "By default, all photos...") is not a
+                    // numeric default; ignore unparsable values.
+                    default: default.as_deref().and_then(|d| d.parse().ok()).or(type_default),
                     min: min.as_deref().map(str::parse).transpose()?.or(type_min),
                     max: max.as_deref().map(str::parse).transpose()?.or(type_max),
                     one_of,
@@ -354,10 +433,7 @@ impl Type {
             } => Type::Bool {
                 default: default
                     .as_deref()
-                    .map(str::to_lowercase)
-                    .as_deref()
-                    .map(str::parse)
-                    .transpose()?
+                    .and_then(|d| d.to_lowercase().parse().ok())
                     .or(type_default),
             },
             Type::String {
@@ -365,12 +441,31 @@ impl Type {
                 min_len: type_min_len,
                 max_len: type_max_len,
                 one_of: type_one_if,
-            } if default.is_some() || min.is_some() || max.is_some() || one_of.is_some() => {
-                Type::String {
-                    default: default.or(type_default),
-                    min_len: min.as_deref().map(str::parse).transpose()?.or(type_min_len),
-                    max_len: max.as_deref().map(str::parse).transpose()?.or(type_max_len),
-                    one_of: one_of.unwrap_or(type_one_if),
+                const_value: type_const,
+            } if default.is_some()
+                || min.is_some()
+                || max.is_some()
+                || one_of.is_some()
+                || always_const.is_some() =>
+            {
+                match always_const {
+                    Some(c) => {
+                        let cv = c.clone();
+                        Type::String {
+                            default: None,
+                            min_len: min.as_deref().map(str::parse).transpose()?.or(type_min_len),
+                            max_len: max.as_deref().map(str::parse).transpose()?.or(type_max_len),
+                            one_of: vec![c],
+                            const_value: Some(cv),
+                        }
+                    }
+                    None => Type::String {
+                        default: default.or(type_default),
+                        min_len: min.as_deref().map(str::parse).transpose()?.or(type_min_len),
+                        max_len: max.as_deref().map(str::parse).transpose()?.or(type_max_len),
+                        one_of: one_of.unwrap_or(type_one_if),
+                        const_value: type_const,
+                    },
                 }
             }
             x => x,
@@ -695,7 +790,8 @@ mod tests {
                     default: None,
                     min_len: None,
                     max_len: None,
-                    one_of: vec![]
+                    one_of: vec![],
+                    const_value: None,
                 }
             ])
         )

@@ -65,6 +65,8 @@ enum Kind {
         #[serde(skip_serializing_if = "Option::is_none")]
         max_len: Option<u64>,
         enumeration: Vec<String>,
+        #[serde(rename = "const", skip_serializing_if = "Option::is_none")]
+        const_value: Option<String>,
     },
     Bool {
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -107,11 +109,13 @@ impl From<crate::Type> for KindWrapper {
                 min_len,
                 max_len,
                 one_of,
+                const_value,
             } => Kind::String {
                 default,
                 min_len,
                 max_len,
                 enumeration: one_of,
+                const_value,
             },
             Type::Bool { default } => Kind::Bool { default },
             Type::Float => Kind::Float,
