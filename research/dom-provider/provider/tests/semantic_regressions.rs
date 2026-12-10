@@ -293,12 +293,50 @@ fn strictly_increased_requires_array_and_requirement_modality() {
 }
 
 #[test]
-fn enum_window_at_sentence_start_does_not_panic() {
+fn enum_window_at_sentence_start_does_not_panic_and_keeps_enum() {
     // Regression: offset -4 with match at position 0 underflowed usize.
+    // The fix must preserve the enumeration, not merely avoid panic.
     let html = doc_with_object_field("“regular” or “quiz”", "String");
     let parsed = get(&html).expect("must not panic");
     let (_, fields) = field_of(&parsed);
-    let _ = &fields[0].kind;
+    let Type::String { one_of, const_value, .. } = &fields[0].kind else {
+        panic!("expected string")
+    };
+    assert_eq!(one_of, &vec!["regular".to_string(), "quiz".to_string()]);
+    assert_eq!(*const_value, None);
+}
+
+#[test]
+fn must_be_or_is_enumeration_not_constant() {
+    let html = doc_with_object_field("The value must be “a” or “b”.", "String");
+    let parsed = get(&html).unwrap();
+    let (name, fields) = field_of(&parsed);
+    let Type::String { default, one_of, const_value, .. } = &fields[0].kind else {
+        panic!("expected string")
+    };
+    assert_eq!(*const_value, None, "must be or-form is an enum, not a const");
+    assert_eq!(*default, None);
+    assert_eq!(one_of, &vec!["a".to_string(), "b".to_string()]);
+    assert_eq!(literal(&name, &fields[0]), None);
+}
+
+#[test]
+fn plus_arithmetic_overflow_is_invalid_not_fallback() {
+    let html = doc_with_method_arg("Period; must be one of 1 + 2, or 7.", "Integer");
+    assert!(get(&html).is_err(), "unsupported arithmetic must be diagnosed");
+}
+
+#[test]
+fn strictly_increased_modality_is_clause_local() {
+    let array_ty =
+        Type::Array(Box::new(Type::Integer { default: None, min: None, max: None, one_of: vec![] }));
+    // must in one sentence, increased in another: no requirement.
+    let desc = "The array must contain two elements. Values were previously strictly increased.";
+    assert!(!field_rules(&array_ty, desc).contains(&FieldRule::StrictlyIncreasing));
+    // Real requirement survives unrelated negation in another sentence.
+    let desc2 =
+        "Values must be specified in a strictly increasing order. The array need not contain ten elements.";
+    assert!(field_rules(&array_ty, desc2).contains(&FieldRule::StrictlyIncreasing));
 }
 
 #[test]
@@ -311,7 +349,8 @@ fn keyboard_button_string_alternative_reaches_summary_export() {
 <p>This object represents one button. For simple text buttons, String can be used instead of this object to specify the button text.</p>
 <table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody><tr><td>text</td><td>String</td><td>Text of the button.</td></tr></tbody></table>"##;
-    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("target/test-tmp");
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join(format!("target/test-tmp/kb-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let html_path = dir.join("kb.html");
     let out_path = dir.join("kb-summary.json");
@@ -332,4 +371,5 @@ fn keyboard_button_string_alternative_reaches_summary_export() {
         .find(|o| o["name"] == "KeyboardButton")
         .expect("KeyboardButton in summary");
     assert_eq!(kb["string_alternative"], serde_json::Value::Bool(true));
+    let _ = std::fs::remove_dir_all(&dir);
 }

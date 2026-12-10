@@ -257,7 +257,7 @@ fn const_enum(text: &str) -> ConstEnum {
     };
     let segment = &text[mark + "must be one of".len()..];
     let segment = segment.split('.').next().unwrap_or(segment);
-    let strict = segment.contains('*');
+    let strict = segment.contains('*') || segment.contains('+');
     let mut values: Vec<i64> = Vec::new();
     for raw_item in segment.split(',') {
         let item = raw_item.trim();
@@ -301,7 +301,10 @@ fn const_enum(text: &str) -> ConstEnum {
             ConstEnum::NotApplicable
         };
     }
-    values.dedup();
+    {
+        let mut seen = std::collections::BTreeSet::new();
+        values.retain(|v| seen.insert(*v));
+    }
     if text.contains("Pass 0 to") && !values.contains(&0) {
         values.push(0);
     }
@@ -312,13 +315,28 @@ fn const_enum(text: &str) -> ConstEnum {
 /// `must be x` / `must be “x”` at sentence end. Distinct from a
 /// default, which only fills absence. `must be one of ...` is an
 /// enumeration, not a constant, and is excluded.
-fn discriminator_const_value(description: TypeParsingUnit, field_name: &str) -> Result<Option<String>> {
+enum Discriminator {
+    Const(String),
+    /// `must be “a” or “b”` / `always “a” or “b”`: an enumeration,
+    /// not a constant — no const value and no default from the
+    /// must-be Default pattern.
+    Enumeration,
+    None,
+}
+
+fn discriminator_const_value(
+    description: TypeParsingUnit,
+    field_name: &str,
+) -> Result<Discriminator> {
     for sentence in description.sentences()? {
         let sentence_ref: &SentenceRef = sentence.as_ref();
         let parts = sentence_ref.parts();
-        for w in parts.windows(2) {
+        for (i, w) in parts.windows(2).enumerate() {
             if w[0].as_inner().eq_ignore_ascii_case("always") && w[1].has_quotes() {
-                return Ok(Some(w[1].as_inner().clone()));
+                if parts.get(i + 2).is_some_and(|n| n.as_inner() == "or") {
+                    return Ok(Discriminator::Enumeration);
+                }
+                return Ok(Discriminator::Const(w[1].as_inner().clone()));
             }
         }
         for (i, w) in parts.windows(3).enumerate() {
@@ -331,13 +349,18 @@ fn discriminator_const_value(description: TypeParsingUnit, field_name: &str) -> 
                 // "background must be used" would become a constant.
                 let plain_word = matches!(field_name, "type" | "source" | "status" | "currency")
                     && !matches!(x.as_inner().as_str(), "one" | "a" | "an");
+                // `must be “a” or “b”` is an enumeration, not a constant.
+                let follows_or = parts.get(i + 3).is_some_and(|n| n.as_inner() == "or");
+                if follows_or {
+                    return Ok(Discriminator::Enumeration);
+                }
                 if x.has_quotes() || x.is_italic() || (is_last && plain_word) {
-                    return Ok(Some(x.as_inner().clone()));
+                    return Ok(Discriminator::Const(x.as_inner().clone()));
                 }
             }
         }
     }
-    Ok(None)
+    Ok(Discriminator::None)
 }
 
 impl Type {
@@ -401,7 +424,7 @@ impl Type {
         }
     }
 
-    fn new_with_description(s: &str, description: TypeParsingUnit, field_name: &str) -> Result<Self> {
+fn new_with_description(s: &str, description: TypeParsingUnit, field_name: &str) -> Result<Self> {
         let default = sentence::parse_type_custom(Pattern::Default, description, |sentence| {
             sentence.parts().first().map(|part| part.as_inner().clone())
         })?;
@@ -517,10 +540,10 @@ impl Type {
                 || min.is_some()
                 || max.is_some()
                 || one_of.is_some()
-                || always_const.is_some() =>
+                || !matches!(always_const, Discriminator::None) =>
             {
                 match always_const {
-                    Some(c) => {
+                    Discriminator::Const(c) => {
                         let cv = c.clone();
                         Type::String {
                             default: None,
@@ -530,7 +553,14 @@ impl Type {
                             const_value: Some(cv),
                         }
                     }
-                    None => Type::String {
+                    Discriminator::Enumeration => Type::String {
+                        default: None,
+                        min_len: min.as_deref().map(str::parse).transpose()?.or(type_min_len),
+                        max_len: max.as_deref().map(str::parse).transpose()?.or(type_max_len),
+                        one_of: one_of.unwrap_or(type_one_if),
+                        const_value: type_const,
+                    },
+                    Discriminator::None => Type::String {
                         default: default.or(type_default),
                         min_len: min.as_deref().map(str::parse).transpose()?.or(type_min_len),
                         max_len: max.as_deref().map(str::parse).transpose()?.or(type_max_len),

@@ -553,16 +553,19 @@ where
                         continue 'sentences;
                     }
 
-                    // Negative offsets are not clamped: a match whose
-                    // extraction window would start before the sentence
-                    // is not a valid extraction site for this pattern.
+                    // Extraction window starts at the computed offset
+                    // but never before the sentence start: when the
+                    // backtracking offset would cross the start, the
+                    // window itself (starting at word_idx) is the
+                    // extraction site. Offsets past the sentence end
+                    // are not valid extraction sites.
                     let offset_signed = word_idx as isize
                         + pattern.parts.len() as isize
                         + pattern.offset;
-                    if offset_signed < 0 || offset_signed as usize > sentence.parts.len() {
+                    if offset_signed as usize > sentence.parts.len() && offset_signed > 0 {
                         continue;
                     }
-                    let offset = offset_signed as usize;
+                    let offset = offset_signed.max(0) as usize;
                     if offset > one_of_cut {
                         continue;
                     }

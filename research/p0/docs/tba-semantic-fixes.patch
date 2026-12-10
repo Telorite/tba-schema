@@ -1,5 +1,5 @@
 diff --git a/src/custom2.rs b/src/custom2.rs
-index 51aa48b..98ee672 100644
+index 51aa48b..d71b636 100644
 --- a/src/custom2.rs
 +++ b/src/custom2.rs
 @@ -65,6 +65,8 @@ enum Kind {
@@ -25,7 +25,7 @@ index 51aa48b..98ee672 100644
              },
              Type::Bool { default } => Kind::Bool { default },
              Type::Float => Kind::Float,
-@@ -182,6 +186,12 @@ struct Object {
+@@ -182,15 +186,23 @@ struct Object {
      #[serde(flatten)]
      data: ObjectData,
      documentation_link: String,
@@ -38,11 +38,14 @@ index 51aa48b..98ee672 100644
  }
  
  impl From<crate::Object> for Object {
-@@ -191,6 +201,7 @@ impl From<crate::Object> for Object {
+     fn from(object: crate::Object) -> Self {
++        let string_alternative = crate::semantics::string_alternative(&object);
+         Self {
+             name: object.name,
              description: object.description,
              data: ObjectData::from(object.data),
              documentation_link: object.docs_link,
-+            string_alternative: crate::semantics::string_alternative(&object),
++            string_alternative,
          }
      }
  }
@@ -75,7 +78,7 @@ index 1c52d81..83b5784 100644
      json!({"version":parsed.version.to_string(), "recent_changes":parsed.recent_changes.to_string(), "methods":methods, "objects":objects})
  }
 diff --git a/src/parser.rs b/src/parser.rs
-index 216d255..665c9fc 100644
+index 216d255..4916421 100644
 --- a/src/parser.rs
 +++ b/src/parser.rs
 @@ -103,13 +103,26 @@ fn parse_object(raw_object: RawObject) -> Result<Object> {
@@ -139,7 +142,7 @@ index 216d255..665c9fc 100644
      },
      Bool {
          default: Option<bool>,
-@@ -216,8 +235,112 @@ pub enum Type {
+@@ -216,8 +235,135 @@ pub enum Type {
      Object(String),
  }
  
@@ -165,7 +168,7 @@ index 216d255..665c9fc 100644
 +    };
 +    let segment = &text[mark + "must be one of".len()..];
 +    let segment = segment.split('.').next().unwrap_or(segment);
-+    let strict = segment.contains('*');
++    let strict = segment.contains('*') || segment.contains('+');
 +    let mut values: Vec<i64> = Vec::new();
 +    for raw_item in segment.split(',') {
 +        let item = raw_item.trim();
@@ -209,7 +212,10 @@ index 216d255..665c9fc 100644
 +            ConstEnum::NotApplicable
 +        };
 +    }
-+    values.dedup();
++    {
++        let mut seen = std::collections::BTreeSet::new();
++        values.retain(|v| seen.insert(*v));
++    }
 +    if text.contains("Pass 0 to") && !values.contains(&0) {
 +        values.push(0);
 +    }
@@ -220,13 +226,28 @@ index 216d255..665c9fc 100644
 +/// `must be x` / `must be “x”` at sentence end. Distinct from a
 +/// default, which only fills absence. `must be one of ...` is an
 +/// enumeration, not a constant, and is excluded.
-+fn discriminator_const_value(description: TypeParsingUnit, field_name: &str) -> Result<Option<String>> {
++enum Discriminator {
++    Const(String),
++    /// `must be “a” or “b”` / `always “a” or “b”`: an enumeration,
++    /// not a constant — no const value and no default from the
++    /// must-be Default pattern.
++    Enumeration,
++    None,
++}
++
++fn discriminator_const_value(
++    description: TypeParsingUnit,
++    field_name: &str,
++) -> Result<Discriminator> {
 +    for sentence in description.sentences()? {
 +        let sentence_ref: &SentenceRef = sentence.as_ref();
 +        let parts = sentence_ref.parts();
-+        for w in parts.windows(2) {
++        for (i, w) in parts.windows(2).enumerate() {
 +            if w[0].as_inner().eq_ignore_ascii_case("always") && w[1].has_quotes() {
-+                return Ok(Some(w[1].as_inner().clone()));
++                if parts.get(i + 2).is_some_and(|n| n.as_inner() == "or") {
++                    return Ok(Discriminator::Enumeration);
++                }
++                return Ok(Discriminator::Const(w[1].as_inner().clone()));
 +            }
 +        }
 +        for (i, w) in parts.windows(3).enumerate() {
@@ -239,13 +260,18 @@ index 216d255..665c9fc 100644
 +                // "background must be used" would become a constant.
 +                let plain_word = matches!(field_name, "type" | "source" | "status" | "currency")
 +                    && !matches!(x.as_inner().as_str(), "one" | "a" | "an");
++                // `must be “a” or “b”` is an enumeration, not a constant.
++                let follows_or = parts.get(i + 3).is_some_and(|n| n.as_inner() == "or");
++                if follows_or {
++                    return Ok(Discriminator::Enumeration);
++                }
 +                if x.has_quotes() || x.is_italic() || (is_last && plain_word) {
-+                    return Ok(Some(x.as_inner().clone()));
++                    return Ok(Discriminator::Const(x.as_inner().clone()));
 +                }
 +            }
 +        }
 +    }
-+    Ok(None)
++    Ok(Discriminator::None)
 +}
 +
  impl Type {
@@ -253,7 +279,7 @@ index 216d255..665c9fc 100644
      fn new(s: &str) -> Self {
          const ARRAY_OF: &[&str] = &["Array", "of"];
  
-@@ -243,6 +366,7 @@ impl Type {
+@@ -243,6 +389,7 @@ impl Type {
                  min_len: None,
                  max_len: None,
                  one_of: vec![],
@@ -261,16 +287,16 @@ index 216d255..665c9fc 100644
              },
              "Boolean" => Self::Bool { default: None },
              "True" => Self::Bool {
-@@ -277,7 +401,7 @@ impl Type {
+@@ -277,7 +424,7 @@ impl Type {
          }
      }
  
 -    fn new_with_description(s: &str, description: TypeParsingUnit) -> Result<Self> {
-+    fn new_with_description(s: &str, description: TypeParsingUnit, field_name: &str) -> Result<Self> {
++fn new_with_description(s: &str, description: TypeParsingUnit, field_name: &str) -> Result<Self> {
          let default = sentence::parse_type_custom(Pattern::Default, description, |sentence| {
              sentence.parts().first().map(|part| part.as_inner().clone())
          })?;
-@@ -289,31 +413,43 @@ impl Type {
+@@ -289,31 +436,43 @@ impl Type {
              Some((min, max))
          })?;
          let one_of = sentence::parse_type_custom(Pattern::OneOf, description, |sentence| {
@@ -327,7 +353,7 @@ index 216d255..665c9fc 100644
          })?;
  
          let (min, max) = if let Some((min, max)) = min_max {
-@@ -322,6 +458,9 @@ impl Type {
+@@ -322,6 +481,9 @@ impl Type {
              (None, None)
          };
  
@@ -337,7 +363,7 @@ index 216d255..665c9fc 100644
          let ty = match Type::new(s) {
              Type::Integer {
                  default: type_default,
-@@ -329,9 +468,21 @@ impl Type {
+@@ -329,9 +491,21 @@ impl Type {
                  max: type_max,
                  one_of: type_one_of,
              } => {
@@ -360,7 +386,7 @@ index 216d255..665c9fc 100644
                          .map(|x| x.parse::<i64>())
                          .collect::<Result<_, ParseIntError>>()?
                  } else {
-@@ -339,11 +490,10 @@ impl Type {
+@@ -339,11 +513,10 @@ impl Type {
                  };
  
                  Type::Integer {
@@ -376,7 +402,7 @@ index 216d255..665c9fc 100644
                      min: min.as_deref().map(str::parse).transpose()?.or(type_min),
                      max: max.as_deref().map(str::parse).transpose()?.or(type_max),
                      one_of,
-@@ -354,10 +504,7 @@ impl Type {
+@@ -354,10 +527,7 @@ impl Type {
              } => Type::Bool {
                  default: default
                      .as_deref()
@@ -388,7 +414,7 @@ index 216d255..665c9fc 100644
                      .or(type_default),
              },
              Type::String {
-@@ -365,12 +512,31 @@ impl Type {
+@@ -365,12 +535,38 @@ impl Type {
                  min_len: type_min_len,
                  max_len: type_max_len,
                  one_of: type_one_if,
@@ -403,10 +429,10 @@ index 216d255..665c9fc 100644
 +                || min.is_some()
 +                || max.is_some()
 +                || one_of.is_some()
-+                || always_const.is_some() =>
++                || !matches!(always_const, Discriminator::None) =>
 +            {
 +                match always_const {
-+                    Some(c) => {
++                    Discriminator::Const(c) => {
 +                        let cv = c.clone();
 +                        Type::String {
 +                            default: None,
@@ -416,7 +442,14 @@ index 216d255..665c9fc 100644
 +                            const_value: Some(cv),
 +                        }
 +                    }
-+                    None => Type::String {
++                    Discriminator::Enumeration => Type::String {
++                        default: None,
++                        min_len: min.as_deref().map(str::parse).transpose()?.or(type_min_len),
++                        max_len: max.as_deref().map(str::parse).transpose()?.or(type_max_len),
++                        one_of: one_of.unwrap_or(type_one_if),
++                        const_value: type_const,
++                    },
++                    Discriminator::None => Type::String {
 +                        default: default.or(type_default),
 +                        min_len: min.as_deref().map(str::parse).transpose()?.or(type_min_len),
 +                        max_len: max.as_deref().map(str::parse).transpose()?.or(type_max_len),
@@ -426,7 +459,7 @@ index 216d255..665c9fc 100644
                  }
              }
              x => x,
-@@ -695,7 +861,8 @@ mod tests {
+@@ -695,7 +891,8 @@ mod tests {
                      default: None,
                      min_len: None,
                      max_len: None,
@@ -437,7 +470,7 @@ index 216d255..665c9fc 100644
              ])
          )
 diff --git a/src/parser/sentence.rs b/src/parser/sentence.rs
-index 93dc764..ec102e5 100644
+index 93dc764..c559bf9 100644
 --- a/src/parser/sentence.rs
 +++ b/src/parser/sentence.rs
 @@ -24,6 +24,7 @@ impl Pattern {
@@ -457,7 +490,7 @@ index 93dc764..ec102e5 100644
                      SearcherPattern::default().by_word("Choose").by_word("one"),
                  ]
              }
-@@ -522,17 +523,51 @@ where
+@@ -522,17 +523,54 @@ where
      }
  
      'sentences: for sentence in &sentences {
@@ -493,16 +526,19 @@ index 93dc764..ec102e5 100644
  
 -                    let offset = (word_idx as isize + pattern.parts.len() as isize + pattern.offset)
 -                        as usize;
-+                    // Negative offsets are not clamped: a match whose
-+                    // extraction window would start before the sentence
-+                    // is not a valid extraction site for this pattern.
++                    // Extraction window starts at the computed offset
++                    // but never before the sentence start: when the
++                    // backtracking offset would cross the start, the
++                    // window itself (starting at word_idx) is the
++                    // extraction site. Offsets past the sentence end
++                    // are not valid extraction sites.
 +                    let offset_signed = word_idx as isize
 +                        + pattern.parts.len() as isize
 +                        + pattern.offset;
-+                    if offset_signed < 0 || offset_signed as usize > sentence.parts.len() {
++                    if offset_signed as usize > sentence.parts.len() && offset_signed > 0 {
 +                        continue;
 +                    }
-+                    let offset = offset_signed as usize;
++                    let offset = offset_signed.max(0) as usize;
 +                    if offset > one_of_cut {
 +                        continue;
 +                    }
@@ -513,22 +549,26 @@ index 93dc764..ec102e5 100644
                      break 'sentences;
                  }
 diff --git a/src/semantics.rs b/src/semantics.rs
-index d55c335..f47d77a 100644
+index d55c335..79b862e 100644
 --- a/src/semantics.rs
 +++ b/src/semantics.rs
-@@ -89,17 +89,26 @@ pub fn field_rules(ty: &Type, description: &str) -> Vec<FieldRule> {
+@@ -89,17 +89,30 @@ pub fn field_rules(ty: &Type, description: &str) -> Vec<FieldRule> {
              condition: Condition::PaymentInTelegramStars,
          });
      }
 -    if clauses.contains("must be specified in a strictly increasing order") {
-+    // Ordering requirement, not a historical observation: applies
-+    // only to collections, only in a must/required modality, and
-+    // never under negation ("need not", "not required").
-+    let ordering_required = !clauses.contains("need not")
-+        && !clauses.contains("not required")
-+        && (clauses.contains("must be specified in a strictly increasing order")
-+            || (clauses.contains("strictly increased")
-+                && (clauses.contains("must") || clauses.contains("required"))));
++    // Ordering requirement, not a historical observation: modality
++    // and negation bind within the same sentence, and the rule
++    // applies only to collections.
++    let ordering_required = clauses.split('.').any(|sentence| {
++        let negated = sentence.contains("need not")
++            || sentence.contains("not required")
++            || sentence.contains("never");
++        !negated
++            && (sentence.contains("must be specified in a strictly increasing order")
++                || (sentence.contains("strictly increased")
++                    && (sentence.contains("must") || sentence.contains("required"))))
++    });
 +    if ordering_required && matches!(ty, Type::Array(_)) {
          rules.push(FieldRule::StrictlyIncreasing);
      }
@@ -545,7 +585,7 @@ index d55c335..f47d77a 100644
  }
  
  pub fn literal(object: &str, field: &crate::Field) -> Option<Literal> {
-@@ -116,6 +125,17 @@ pub fn literal(object: &str, field: &crate::Field) -> Option<Literal> {
+@@ -116,6 +129,17 @@ pub fn literal(object: &str, field: &crate::Field) -> Option<Literal> {
              Type::Integer { .. },
              "Always 0. The field can be used to differentiate regular and inaccessible messages.",
          ) => Some(Literal::Integer(0)),

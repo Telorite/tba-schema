@@ -196,12 +196,13 @@ fn is_false(b: &bool) -> bool {
 
 impl From<crate::Object> for Object {
     fn from(object: crate::Object) -> Self {
+        let string_alternative = crate::semantics::string_alternative(&object);
         Self {
             name: object.name,
             description: object.description,
             data: ObjectData::from(object.data),
             documentation_link: object.docs_link,
-            string_alternative: crate::semantics::string_alternative(&object),
+            string_alternative,
         }
     }
 }

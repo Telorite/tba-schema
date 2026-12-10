@@ -89,14 +89,18 @@ pub fn field_rules(ty: &Type, description: &str) -> Vec<FieldRule> {
             condition: Condition::PaymentInTelegramStars,
         });
     }
-    // Ordering requirement, not a historical observation: applies
-    // only to collections, only in a must/required modality, and
-    // never under negation ("need not", "not required").
-    let ordering_required = !clauses.contains("need not")
-        && !clauses.contains("not required")
-        && (clauses.contains("must be specified in a strictly increasing order")
-            || (clauses.contains("strictly increased")
-                && (clauses.contains("must") || clauses.contains("required"))));
+    // Ordering requirement, not a historical observation: modality
+    // and negation bind within the same sentence, and the rule
+    // applies only to collections.
+    let ordering_required = clauses.split('.').any(|sentence| {
+        let negated = sentence.contains("need not")
+            || sentence.contains("not required")
+            || sentence.contains("never");
+        !negated
+            && (sentence.contains("must be specified in a strictly increasing order")
+                || (sentence.contains("strictly increased")
+                    && (sentence.contains("must") || sentence.contains("required"))))
+    });
     if ordering_required && matches!(ty, Type::Array(_)) {
         rules.push(FieldRule::StrictlyIncreasing);
     }
