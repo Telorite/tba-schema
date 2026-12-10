@@ -88,6 +88,19 @@ fn callee_name(call: &Value) -> Option<String> {
 
 /// Compact positional-arg representation for a call argument node.
 fn arg_repr(a: &Value) -> String {
+    if kind(a) == "UnaryOperator"
+        && a.get("opcode").and_then(|o| o.as_str()) == Some("-")
+    {
+        let mut sub = Vec::new();
+        walk(a, &mut sub);
+        if let Some(lit) = sub
+            .iter()
+            .find(|x| kind(x) == "IntegerLiteral")
+            .and_then(|x| x.get("value").and_then(|v| v.as_str()))
+        {
+            return format!("int:-{lit}");
+        }
+    }
     // Unary minus on a literal: "-1" is UnaryOperator(-) over
     // IntegerLiteral(1); without this the sign is lost.
     if kind(a) == "UnaryOperator"
@@ -382,6 +395,14 @@ struct RejectFact {
 }
 
 #[derive(Serialize, Clone)]
+struct DependencyFact {
+    condition_field: String,
+    condition_kind: String,
+    line: Option<u64>,
+    conditioned_fields: Vec<String>,
+}
+
+#[derive(Serialize, Clone)]
 struct MethodFact {
     registered_name: String,
     handler: String,
@@ -390,6 +411,9 @@ struct MethodFact {
     downstream_arg_reads: Vec<Fact>,
     rejects: Vec<RejectFact>,
     delegates: Vec<String>,
+    request_types: Vec<String>,
+    response_serializers: Vec<String>,
+    dependencies: Vec<DependencyFact>,
 }
 
 #[derive(Serialize, Clone)]
@@ -404,6 +428,7 @@ struct SerializerField {
     key: String,
     line: Option<u64>,
     conditions: Vec<u64>,
+    const_value: Option<String>,
 }
 
 #[derive(Serialize, Clone)]
@@ -424,9 +449,11 @@ struct ObservedIr {
 
 // ---------- extraction stages ----------
 
-fn inventory(ctx: &Ctx) -> Result<Vec<(String, String, Option<u64>)>, String> {
-    let objs = ctx.dump("Client::init_methods")?;
-    let arr = Value::Array(objs);
+fn inventory_from_objs(
+    objs: &[Value],
+    line_of: &dyn Fn(&Value) -> Option<u64>,
+) -> Vec<(String, String, Option<u64>)> {
+    let arr = Value::Array(objs.to_vec());
     let mut nodes = Vec::new();
     walk(&arr, &mut nodes);
     let mut pairs = Vec::new();
@@ -445,24 +472,21 @@ fn inventory(ctx: &Ctx) -> Result<Vec<(String, String, Option<u64>)>, String> {
             .find(|name| name.starts_with("process_"));
         if let (Some(m), Some(h)) = (method, handler) {
             if seen.insert(m.clone()) {
-                pairs.push((m, h, ctx.line_at(n)));
+                pairs.push((m, h, line_of(n)));
             }
         }
     }
     pairs.sort();
-    Ok(pairs)
+    pairs
 }
 
-fn classify_helper(ctx: &Ctx, name: &str, diagnostics: &mut Vec<String>) -> HelperFact {
-    let filter = format!("Client::{name}");
-    let objs = match ctx.dump(&filter) {
-        Ok(o) => o,
-        Err(e) => {
-            diagnostics.push(format!("helper {name}: dump failed: {e}"));
-            return HelperFact { name: name.into(), kind: "dump-failed".into(), patterns: vec![] };
-        }
-    };
-    let arr = Value::Array(objs);
+fn inventory(ctx: &Ctx) -> Result<Vec<(String, String, Option<u64>)>, String> {
+    let objs = ctx.dump("Client::init_methods")?;
+    Ok(inventory_from_objs(&objs, &|v| ctx.line_at(v)))
+}
+
+fn classify_from_objs(objs: &[Value], name: &str) -> HelperFact {
+    let arr = Value::Array(objs.to_vec());
     let mut all_nodes = Vec::new();
     walk(&arr, &mut all_nodes);
     // Scope to the definition body of this helper only: filtered
@@ -482,7 +506,6 @@ fn classify_helper(ctx: &Ctx, name: &str, diagnostics: &mut Vec<String>) -> Help
         }
     }
     if !scoped {
-        diagnostics.push(format!("helper {name}: definition body not found in dump"));
         return HelperFact { name: name.into(), kind: "no-definition".into(), patterns: vec![] };
     }
     let mut patterns: Vec<String> = Vec::new();
@@ -506,11 +529,13 @@ fn classify_helper(ctx: &Ctx, name: &str, diagnostics: &mut Vec<String>) -> Help
     has("empty-check", nodes.iter().any(|n| kind(n) == "MemberExpr" && n.get("name").and_then(|s| s.as_str()) == Some("empty")), &mut patterns);
     has("to-integer", any_callee(&|c| c.contains("to_integer")), &mut patterns);
     has("to-double", any_callee(&|c| c.contains("to_double")), &mut patterns);
-    has("json-decode", any_callee(&|c| c.contains("json") || c.contains("Json")), &mut patterns);
+    has("json-decode", any_callee(&|c| c.contains("json") || c.contains("Json") || c.starts_with("get_optional") || c.starts_with("get_required")), &mut patterns);
     has("bool-literals", nodes.iter().any(|n| kind(n) == "StringLiteral" && str_lit(n).as_deref() == Some("true")), &mut patterns);
     let _ = any_kind_substr;
     let kind = if patterns.contains(&"clamp".to_string()) {
         "clamp"
+    } else if name.starts_with("get_input_") && patterns.contains(&"json-decode".to_string()) {
+        "delegate-parser"
     } else if patterns.contains(&"status-error".to_string()) && patterns.contains(&"empty-check".to_string()) {
         "reject-if-empty"
     } else if patterns.contains(&"status-error".to_string()) {
@@ -522,10 +547,25 @@ fn classify_helper(ctx: &Ctx, name: &str, diagnostics: &mut Vec<String>) -> Help
     } else {
         "delegate-or-unknown"
     };
-    if kind == "delegate-or-unknown" {
-        diagnostics.push(format!("helper {name}: classification undetermined (patterns={patterns:?})"));
-    }
     HelperFact { name: name.into(), kind: kind.into(), patterns }
+}
+
+fn classify_helper(ctx: &Ctx, name: &str, diagnostics: &mut Vec<String>) -> HelperFact {
+    let filter = format!("Client::{name}");
+    let objs = match ctx.dump(&filter) {
+        Ok(o) => o,
+        Err(e) => {
+            diagnostics.push(format!("helper {name}: dump failed: {e}"));
+            return HelperFact { name: name.into(), kind: "dump-failed".into(), patterns: vec![] };
+        }
+    };
+    let fact = classify_from_objs(&objs, name);
+    if fact.kind == "no-definition" {
+        diagnostics.push(format!("helper {name}: definition body not found in dump"));
+    } else if fact.kind == "delegate-or-unknown" {
+        diagnostics.push(format!("helper {name}: classification undetermined (patterns={:?})", fact.patterns));
+    }
+    fact
 }
 
 fn discover_helpers(client_h: &Path) -> Vec<String> {
@@ -547,39 +587,21 @@ fn discover_helpers(client_h: &Path) -> Vec<String> {
     out.into_iter().collect()
 }
 
-fn handler_facts(
-    ctx: &Ctx,
-    handler: &str,
-    helpers: &HashMap<String, String>,
+fn call_args(
+    n: &Value,
     consts: &BTreeMap<String, i64>,
-) -> (Vec<Fact>, Vec<RejectFact>, Vec<String>, Vec<String>) {
-    let filter = format!("Client::{handler}");
-    let mut diagnostics: Vec<String> = Vec::new();
-    let objs = match ctx.dump(&filter) {
-        Ok(o) => o,
-        Err(e) => {
-            diagnostics.push(format!("handler {handler}: dump failed: {e}"));
-            return (vec![], vec![], vec![], diagnostics);
-        }
-    };
-    let arr = Value::Array(objs);
-    let mut nodes = Vec::new();
-    walk(&arr, &mut nodes);
-    let mut arg_reads: Vec<Fact> = Vec::new();
-    let mut rejects: Vec<RejectFact> = Vec::new();
-    let mut delegates: BTreeSet<String> = BTreeSet::new();
-    let mut seen = std::collections::HashSet::new();
-    for n in nodes.iter().copied() {
-        if !matches!(kind(n), "CallExpr" | "CXXMemberCallExpr") {
-            continue;
-        }
-        let Some(callee) = callee_name(n) else { continue };
-        let inner: Vec<&Value> = n.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
-        let args: Vec<String> = inner.iter().skip(1).map(|a| {
+) -> Vec<String> {
+    let inner: Vec<&Value> = n
+        .get("inner")
+        .and_then(|i| i.as_array())
+        .map(|a| a.iter().collect())
+        .unwrap_or_default();
+    inner
+        .iter()
+        .skip(1)
+        .map(|a| {
             let r = arg_repr(a);
             let r = resolve_arg_repr(&r, consts);
-            // Clang-materialized declaration defaults for
-            // get_integer_arg bounds (numeric_limits min/max).
             if r == "ref:min" {
                 "unbounded-min".to_string()
             } else if r == "ref:max" {
@@ -587,20 +609,213 @@ fn handler_facts(
             } else {
                 r
             }
-        }).collect();
-        let line = ctx.line_at(n);
+        })
+        .collect()
+}
+
+fn call_field_literal(n: &Value) -> Option<String> {
+    let inner: Vec<&Value> = n
+        .get("inner")
+        .and_then(|i| i.as_array())
+        .map(|a| a.iter().collect())
+        .unwrap_or_default();
+    inner.iter().skip(1).find_map(|a| {
+        let mut sub = Vec::new();
+        walk(a, &mut sub);
+        sub.iter()
+            .find(|x| kind(x) == "StringLiteral")
+            .and_then(|s| str_lit(s))
+    })
+}
+
+/// Inter-field dependencies: IfStmt conditions testing presence of
+/// one arg (has_arg / arg(...).empty()) guarding reads of others.
+fn collect_dependencies(
+    v: &Value,
+    helpers: &HashMap<String, String>,
+    consts: &BTreeMap<String, i64>,
+    line_of: &dyn Fn(&Value) -> Option<u64>,
+    out: &mut Vec<DependencyFact>,
+) {
+    match v {
+        Value::Object(_) => {
+            if kind(v) == "IfStmt" {
+                let inner: Vec<&Value> = v
+                    .get("inner")
+                    .and_then(|i| i.as_array())
+                    .map(|a| a.iter().collect())
+                    .unwrap_or_default();
+                if let Some(cond) = inner.first() {
+                    // condition field detection
+                    let mut csub = Vec::new();
+                    walk(cond, &mut csub);
+                    let mut cond_field: Option<(String, String)> = None;
+                    for cn in &csub {
+                        if matches!(kind(cn), "CallExpr" | "CXXMemberCallExpr" | "CXXOperatorCallExpr") {
+                            let cal = callee_name(cn).unwrap_or_default();
+                            if cal == "has_arg" {
+                                if let Some(f) = call_field_literal(cn) {
+                                    cond_field = Some((f, "has_arg".to_string()));
+                                    break;
+                                }
+                            }
+                            if cal == "arg" {
+                                let has_empty = {
+                                    let mut s2 = Vec::new();
+                                    walk(cn, &mut s2);
+                                    s2.iter().any(|x| {
+                                        kind(x) == "MemberExpr"
+                                            && x.get("name").and_then(|n| n.as_str())
+                                                == Some("empty")
+                                    })
+                                };
+                                if has_empty {
+                                    if let Some(f) = call_field_literal(cn) {
+                                        cond_field = Some((f, "arg-empty-check".to_string()));
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if let Some((cfield, ckind)) = cond_field {
+                        // then-branch = inner[1], else-branch = inner[2]
+                        let branch_fields = |branch: &Value| -> Vec<String> {
+                            let mut bnodes = Vec::new();
+                            walk(branch, &mut bnodes);
+                            let mut fields = BTreeSet::new();
+                            for bn in bnodes {
+                                if !matches!(kind(bn), "CallExpr" | "CXXMemberCallExpr") {
+                                    continue;
+                                }
+                                let Some(cal) = callee_name(bn) else { continue };
+                                let bargs = call_args(bn, consts);
+                                let first_q = bargs.first().is_some_and(|a| a.contains("query"));
+                                if (helpers.contains_key(&cal) && first_q) || cal == "arg" {
+                                    if let Some(f) = call_field_literal(bn) {
+                                        fields.insert(f);
+                                    }
+                                }
+                            }
+                            fields.into_iter().collect()
+                        };
+                        if let Some(then_b) = inner.get(1) {
+                            let fields = branch_fields(then_b);
+                            if !fields.is_empty() {
+                                out.push(DependencyFact {
+                                    condition_field: cfield.clone(),
+                                    condition_kind: ckind.clone(),
+                                    line: line_of(cond),
+                                    conditioned_fields: fields,
+                                });
+                            }
+                        }
+                        if let Some(else_b) = inner.get(2) {
+                            let fields = branch_fields(else_b);
+                            if !fields.is_empty() {
+                                out.push(DependencyFact {
+                                    condition_field: cfield,
+                                    condition_kind: format!("{ckind}-else"),
+                                    line: line_of(cond),
+                                    conditioned_fields: fields,
+                                });
+                            }
+                        }
+                    }
+                }
+            }
+            if let Value::Object(m) = v {
+                for x in m.values() {
+                    collect_dependencies(x, helpers, consts, line_of, out);
+                }
+            }
+        }
+        Value::Array(a) => {
+            for x in a {
+                collect_dependencies(x, helpers, consts, line_of, out);
+            }
+        }
+        _ => {}
+    }
+}
+
+struct HandlerFacts {
+    reads: Vec<Fact>,
+    rejects: Vec<RejectFact>,
+    delegates: Vec<String>,
+    request_types: Vec<String>,
+    response_serializers: Vec<String>,
+    dependencies: Vec<DependencyFact>,
+}
+
+fn handler_facts_from_objs(
+    objs: &[Value],
+    helpers: &HashMap<String, String>,
+    consts: &BTreeMap<String, i64>,
+    line_of: &dyn Fn(&Value) -> Option<u64>,
+) -> HandlerFacts {
+    let arr = Value::Array(objs.to_vec());
+    let mut nodes = Vec::new();
+    walk(&arr, &mut nodes);
+    let mut arg_reads: Vec<Fact> = Vec::new();
+    let mut rejects: Vec<RejectFact> = Vec::new();
+    let mut delegates: BTreeSet<String> = BTreeSet::new();
+    let mut seen = std::collections::HashSet::new();
+
+    // td_api request types + Json* response serializers from
+    // CXXConstructExpr type strings.
+    let mut request_types: BTreeSet<String> = BTreeSet::new();
+    let mut response_serializers: BTreeSet<String> = BTreeSet::new();
+    const TD_INFRA_JSON: &[&str] = &[
+        "JsonObject", "JsonValue", "JsonBool", "JsonTrue", "JsonString", "JsonArray",
+        "JsonNumber", "JsonNull", "Jsonable", "JsonValueScope", "JsonObjectScope",
+    ];
+    for n in &nodes {
+        if !matches!(kind(n), "CXXConstructExpr" | "CXXTemporaryObjectExpr") {
+            continue;
+        }
+        let qt = n
+            .get("type")
+            .and_then(|t| t.get("qualType"))
+            .and_then(|q| q.as_str())
+            .unwrap_or("");
+        if let Some(pos) = qt.find("td_api::") {
+            let rest = &qt[pos + "td_api::".len()..];
+            let name: String = rest.chars().take_while(|c| c.is_ascii_alphanumeric() || *c == '_').collect();
+            if !name.is_empty() {
+                request_types.insert(name);
+            }
+        }
+        let mut idx = 0;
+        let bytes = qt.as_bytes();
+        while idx + 4 <= bytes.len() {
+            if &qt[idx..idx + 4] == "Json" {
+                let rest = &qt[idx + 4..];
+                let name: String = rest.chars().take_while(|c| c.is_ascii_alphanumeric() || *c == '_').collect();
+                let full = format!("Json{name}");
+                if !name.is_empty()
+                    && name.chars().next().is_some_and(|c| c.is_ascii_uppercase())
+                    && !TD_INFRA_JSON.contains(&full.as_str())
+                {
+                    response_serializers.insert(full);
+                }
+                idx += 4 + name.len();
+            } else {
+                idx += 1;
+            }
+        }
+    }
+
+    for n in nodes.iter().copied() {
+        if !matches!(kind(n), "CallExpr" | "CXXMemberCallExpr") {
+            continue;
+        }
+        let Some(callee) = callee_name(n) else { continue };
+        let args = call_args(n, consts);
+        let line = line_of(n);
         let first_is_query = args.first().is_some_and(|a| a.contains("query"));
         if helpers.contains_key(&callee) && first_is_query {
-            // arg[1] (index 1 in args after query repr at 0, or field at 0 for direct calls)
-            let field = inner
-                .iter()
-                .skip(1)
-                .find_map(|a| {
-                    let mut sub = Vec::new();
-                    walk(a, &mut sub);
-                    sub.iter().find(|x| kind(x) == "StringLiteral").and_then(|s| str_lit(s))
-                });
-            if let Some(field) = field {
+            if let Some(field) = call_field_literal(n) {
                 let key = format!("{callee}:{field}:{:?}", args);
                 if seen.insert(key) {
                     arg_reads.push(Fact { field, helper: callee.clone(), args, line, via: String::new() });
@@ -609,11 +824,7 @@ fn handler_facts(
             }
         }
         if callee == "arg" {
-            if let Some(field) = inner.iter().skip(1).find_map(|a| {
-                let mut sub = Vec::new();
-                walk(a, &mut sub);
-                sub.iter().find(|x| kind(x) == "StringLiteral").and_then(|s| str_lit(s))
-            }) {
+            if let Some(field) = call_field_literal(n) {
                 let key = format!("direct:{field}");
                 if seen.insert(key) {
                     arg_reads.push(Fact { field, helper: "direct-query-arg".into(), args, line, via: String::new() });
@@ -625,16 +836,11 @@ fn handler_facts(
             delegates.insert(callee.clone());
             continue;
         }
-        // Query-derived parser helpers without a field literal
-        // (get_input_message_text(query), get_formatted_text(...),
-        // get_reply_parameters(...)) are delegation edges: their
-        // own arg reads are collected by downstream expansion.
         if helpers.contains_key(&callee) {
             delegates.insert(callee.clone());
             continue;
         }
     }
-    // Status::Error constructions anywhere in handler -> rejects.
     for n in nodes.iter() {
         if matches!(kind(n), "CallExpr" | "CXXMemberCallExpr" | "CXXConstructExpr") {
             if callee_name(n).is_some_and(|c| c.contains("Error")) {
@@ -649,40 +855,105 @@ fn handler_facts(
                     .filter(|x| kind(x) == "StringLiteral")
                     .filter_map(|x| str_lit(x))
                     .collect();
-                rejects.push(RejectFact { line: ctx.line_at(n), error_code: code, messages });
+                rejects.push(RejectFact { line: line_of(n), error_code: code, messages });
             }
         }
     }
-    (arg_reads, rejects, delegates.into_iter().collect(), diagnostics)
+    let mut dependencies = Vec::new();
+    collect_dependencies(&arr, helpers, consts, &|v| line_of(v), &mut dependencies);
+    HandlerFacts {
+        reads: arg_reads,
+        rejects,
+        delegates: delegates.into_iter().collect(),
+        request_types: request_types.into_iter().collect(),
+        response_serializers: response_serializers.into_iter().collect(),
+        dependencies,
+    }
 }
 
-fn serializer_fields(ctx: &Ctx, class: &str) -> (Vec<SerializerField>, Vec<String>) {
-    let filter = format!("Client::{class}");
-    let objs = match ctx.dump(&filter) {
-        Ok(o) => o,
-        Err(e) => {
-            return (vec![], vec![format!("serializer {class}: dump failed: {e}")]);
+fn handler_facts(
+    ctx: &Ctx,
+    handler: &str,
+    helpers: &HashMap<String, String>,
+    consts: &BTreeMap<String, i64>,
+) -> (HandlerFacts, Vec<String>) {
+    let filter = format!("Client::{handler}");
+    match ctx.dump(&filter) {
+        Ok(objs) => (
+            handler_facts_from_objs(&objs, helpers, consts, &|v| ctx.line_at(v)),
+            Vec::new(),
+        ),
+        Err(e) => (
+            HandlerFacts {
+                reads: vec![],
+                rejects: vec![],
+                delegates: vec![],
+                request_types: vec![],
+                response_serializers: vec![],
+                dependencies: vec![],
+            },
+            vec![format!("handler {handler}: dump failed: {e}")],
+        ),
+    }
+}
+
+fn const_value_of(v: &Value) -> Option<String> {
+    let mut sub = Vec::new();
+    walk(v, &mut sub);
+    // JsonTrue()/JsonBool(true) constructions.
+    for n in &sub {
+        if kind(n) == "CXXBoolLiteralExpr" {
+            if let Some(val) = n.get("value").and_then(|x| x.as_str()) {
+                return Some(val.to_string());
+            }
         }
-    };
-    // Walk with an IfStmt condition stack (line numbers).
-    fn walk_if(v: &Value, conds: &mut Vec<u64>, out: &mut Vec<SerializerField>, ctx: &Ctx) {
+    }
+    if sub.iter().any(|n| {
+        matches!(kind(n), "CallExpr" | "CXXMemberCallExpr" | "CXXConstructExpr")
+            && callee_name(n).is_some_and(|c| c == "JsonTrue")
+    }) {
+        return Some("true".to_string());
+    }
+    for n in &sub {
+        match kind(n) {
+            "StringLiteral" => return str_lit(n),
+            "IntegerLiteral" => {
+                return n.get("value").and_then(|x| x.as_str()).map(|s| s.to_string())
+            }
+            "FloatingLiteral" => {
+                return n.get("value").and_then(|x| x.as_str()).map(|s| s.to_string())
+            }
+            _ => {}
+        }
+    }
+    None
+}
+
+fn serializer_fields_from_objs(
+    objs: &[Value],
+    class: &str,
+    line_of: &dyn Fn(&Value) -> Option<u64>,
+) -> (Vec<SerializerField>, bool) {
+    fn walk_if(
+        v: &Value,
+        conds: &mut Vec<u64>,
+        out: &mut Vec<SerializerField>,
+        line_of: &dyn Fn(&Value) -> Option<u64>,
+    ) {
         match v {
             Value::Object(_) => {
                 let k = kind(v);
                 if k == "IfStmt" {
                     let inner: Vec<&Value> = v.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
                     if let Some(cond) = inner.first() {
-                        conds.push(ctx.line_at(cond).unwrap_or(0));
+                        conds.push(line_of(cond).unwrap_or(0));
                         for child in inner.iter().skip(1) {
-                            walk_if(child, conds, out, ctx);
+                            walk_if(child, conds, out, line_of);
                         }
                         conds.pop();
                         return;
                     }
                 }
-                // object("key", v) is a call through the JsonObjectScope
-                // lambda: CXXOperatorCallExpr to operator() returning
-                // JsonObjectScope& (or a plain `object` declref).
                 let is_object_write = matches!(k, "CallExpr" | "CXXMemberCallExpr" | "CXXOperatorCallExpr") && {
                     let inner0 = v.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first());
                     match inner0 {
@@ -709,28 +980,26 @@ fn serializer_fields(ctx: &Ctx, class: &str) -> (Vec<SerializerField>, Vec<Strin
                         walk(a, &mut sub);
                         sub.iter().find(|x| kind(x) == "StringLiteral").and_then(|s| str_lit(s))
                     }) {
-                        out.push(SerializerField { key: field, line: ctx.line_at(v), conditions: conds.clone() });
+                        let const_value = inner.last().copied().and_then(const_value_of);
+                        out.push(SerializerField { key: field, line: line_of(v), conditions: conds.clone(), const_value });
                     }
                 }
                 if let Value::Object(m) = v {
                     for x in m.values() {
-                        walk_if(x, conds, out, ctx);
+                        walk_if(x, conds, out, line_of);
                     }
                 }
             }
             Value::Array(a) => {
                 for x in a {
-                    walk_if(x, conds, out, ctx);
+                    walk_if(x, conds, out, line_of);
                 }
             }
             _ => {}
         }
     }
-    let mut out = Vec::new();
-    // Scope to the target class definition record only: the
-    // filtered dump also contains neighbouring Json* records.
     let mut all_nodes: Vec<&Value> = Vec::new();
-    for o in &objs {
+    for o in objs {
         walk(o, &mut all_nodes);
     }
     let target = all_nodes
@@ -743,12 +1012,31 @@ fn serializer_fields(ctx: &Ctx, class: &str) -> (Vec<SerializerField>, Vec<Strin
                     .is_some_and(|a| !a.is_empty())
         })
         .map(|n| (*n).clone());
-    let mut diagnostics: Vec<String> = Vec::new();
+    let mut out = Vec::new();
     match target {
-        Some(record) => walk_if(&record, &mut Vec::new(), &mut out, ctx),
-        None => diagnostics.push(format!("serializer {class}: definition record not found in dump")),
+        Some(record) => {
+            walk_if(&record, &mut Vec::new(), &mut out, line_of);
+            (out, true)
+        }
+        None => (out, false),
     }
-    (out, diagnostics)
+}
+
+fn serializer_fields(ctx: &Ctx, class: &str) -> (Vec<SerializerField>, Vec<String>) {
+    let filter = format!("Client::{class}");
+    let objs = match ctx.dump(&filter) {
+        Ok(o) => o,
+        Err(e) => {
+            return (vec![], vec![format!("serializer {class}: dump failed: {e}")]);
+        }
+    };
+    let (fields, found) = serializer_fields_from_objs(&objs, class, &|v| ctx.line_at(v));
+    let diags = if found {
+        Vec::new()
+    } else {
+        vec![format!("serializer {class}: definition record not found in dump")]
+    };
+    (fields, diags)
 }
 
 fn serializer_classes(client_h: &Path, client_cpp: &Path) -> Vec<String> {
@@ -921,21 +1209,23 @@ fn main() {
         .collect();
     println!("handlers to extract: {}", handler_filter.len());
     let handler_results = parallel_map(handler_filter.clone(), 8, |handler| {
-        let (arg_reads, rejects, delegates, diags) =
-            handler_facts(&ctx, handler, &helper_kind, &consts);
-        (handler.clone(), arg_reads, rejects, delegates, diags)
+        let (facts, diags) = handler_facts(&ctx, handler, &helper_kind, &consts);
+        (handler.clone(), facts, diags)
     });
-    for (handler, arg_reads, rejects, delegates, diags) in handler_results {
+    for (handler, facts, diags) in handler_results {
         diagnostics.extend(diags);
         for (reg_name, line) in &by_handler[&handler] {
             methods.push(MethodFact {
                 registered_name: reg_name.clone(),
                 handler: handler.clone(),
                 provenance_line: *line,
-                arg_reads: arg_reads.clone(),
+                arg_reads: facts.reads.clone(),
                 downstream_arg_reads: vec![],
-                rejects: rejects.clone(),
-                delegates: delegates.clone(),
+                rejects: facts.rejects.clone(),
+                delegates: facts.delegates.clone(),
+                request_types: facts.request_types.clone(),
+                response_serializers: facts.response_serializers.clone(),
+                dependencies: facts.dependencies.clone(),
             });
         }
     }
@@ -944,7 +1234,7 @@ fn main() {
     // reachable from each handler, attributed via the chain.
     {
         use std::collections::HashMap as StdMap;
-        let mut fn_cache: StdMap<String, (Vec<Fact>, Vec<String>)> = StdMap::new();
+        let mut fn_cache: StdMap<String, (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>)> = StdMap::new();
         let collect_delegates = |methods: &[MethodFact]| -> Vec<String> {
             let mut set = BTreeSet::new();
             for m in methods {
@@ -969,7 +1259,7 @@ fn main() {
                     }
                 }
                 if depth == 1 {
-                    for (_, (_, dels)) in &fn_cache {
+                    for (_, (_, dels, _, _)) in &fn_cache {
                         for d in dels {
                             if !fn_cache.contains_key(d) {
                                 set.insert(d.clone());
@@ -983,12 +1273,12 @@ fn main() {
                 break;
             }
             let results = parallel_map(wanted, 8, |callee| {
-                let (reads, _rej, dels, diags) = handler_facts(&ctx, callee, &helper_kind, &consts);
-                (callee.clone(), reads, dels, diags)
+                let (facts, diags) = handler_facts(&ctx, callee, &helper_kind, &consts);
+                (callee.clone(), facts.reads, facts.delegates, facts.request_types, facts.response_serializers, diags)
             });
-            for (callee, reads, dels, diags) in results {
+            for (callee, reads, dels, reqs, sers, diags) in results {
                 diagnostics.extend(diags);
-                fn_cache.insert(callee, (reads, dels));
+                fn_cache.insert(callee, (reads, dels, reqs, sers));
             }
         }
         let _ = collect_delegates(&methods);
@@ -1001,7 +1291,17 @@ fn main() {
                 if !visited.insert(callee.clone()) {
                     continue;
                 }
-                if let Some((reads, dels)) = fn_cache.get(&callee) {
+                if let Some((reads, dels, reqs, sers)) = fn_cache.get(&callee) {
+                    for r in reqs {
+                        if !m.request_types.contains(r) {
+                            m.request_types.push(r.clone());
+                        }
+                    }
+                    for ser in sers {
+                        if !m.response_serializers.contains(ser) {
+                            m.response_serializers.push(ser.clone());
+                        }
+                    }
                     for f in reads {
                         if seen_keys.insert(format!("{}|{}", f.field, via)) {
                             let mut nf = f.clone();
@@ -1059,4 +1359,130 @@ fn main() {
     }
     std::fs::write(&out_path, serde_json::to_string_pretty(&ir).unwrap()).expect("write observed IR");
     println!("wrote {}", out_path.display());
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn declref(name: &str) -> Value {
+        json!({"kind": "DeclRefExpr", "referencedDecl": {"name": name}})
+    }
+    fn strlit(s: &str) -> Value {
+        json!({"kind": "StringLiteral", "value": format!("\"{s}\"")})
+    }
+    fn intlit(s: &str) -> Value {
+        json!({"kind": "IntegerLiteral", "value": s})
+    }
+    fn call(callee: &str, args: Vec<Value>) -> Value {
+        let mut inner = vec![declref(callee)];
+        inner.extend(args);
+        json!({"kind": "CallExpr", "inner": inner})
+    }
+    fn member_call(member: &str, args: Vec<Value>) -> Value {
+        let mut inner = vec![json!({"kind": "MemberExpr", "name": member})];
+        inner.extend(args);
+        json!({"kind": "CXXMemberCallExpr", "inner": inner})
+    }
+
+    #[test]
+    fn inventory_from_synthetic_dump() {
+        let emplace = |name: &str, handler: &str| {
+            json!({"kind": "CXXMemberCallExpr", "inner": [
+                declref("emplace"), strlit(name), declref(handler)
+            ]})
+        };
+        let objs = vec![json!({"kind": "CXXMethodDecl", "name": "init_methods",
+            "inner": [emplace("getme", "process_get_me_query"),
+                      emplace("getchatmembercount", "process_get_chat_member_count_query"),
+                      emplace("getchatmemberscount", "process_get_chat_member_count_query")]})];
+        let pairs = inventory_from_objs(&objs, &|_| None);
+        assert_eq!(pairs.len(), 3);
+        assert_eq!(pairs[0].0, "getchatmembercount");
+        assert_eq!(pairs[2].1, "process_get_me_query");
+    }
+
+    fn handler_fixture(with_clamp: bool) -> Vec<Value> {
+        let limit_call = if with_clamp {
+            call("get_integer_arg", vec![declref("query"), strlit("limit"), intlit("100"), intlit("1"), intlit("50")])
+        } else {
+            declref("query")
+        };
+        let text_cond = member_call("has_arg", vec![strlit("text")]);
+        let caption_call = call("get_required_string_arg", vec![declref("query"), strlit("caption")]);
+        vec![json!({"kind": "CXXMethodDecl", "name": "process_fake_query", "inner": [
+            {"kind": "CompoundStmt", "inner": [
+                limit_call,
+                {"kind": "IfStmt", "inner": [text_cond, caption_call]},
+                {"kind": "CXXConstructExpr", "type": {"qualType": "td::object_ptr<td_api::sendMessage>"}, "inner": []},
+                {"kind": "CXXTemporaryObjectExpr", "type": {"qualType": "telegram_bot_api::Client::JsonPhoto"}, "inner": []}
+            ]}
+        ]})]
+    }
+
+    #[test]
+    fn handler_facts_from_synthetic_dump() {
+        let helpers: HashMap<String, String> =
+            HashMap::from([("get_integer_arg".into(), "clamp".into()), ("get_required_string_arg".into(), "reject-if-empty".into())]);
+        let consts: BTreeMap<String, i64> = BTreeMap::new();
+        let facts = handler_facts_from_objs(&handler_fixture(true), &helpers, &consts, &|_| None);
+        let limit = facts.reads.iter().find(|f| f.field == "limit").expect("limit read");
+        assert_eq!(limit.helper, "get_integer_arg");
+        assert!(limit.args.iter().any(|a| a == "int:100"), "{:?}", limit.args);
+        assert!(facts.request_types.contains(&"sendMessage".to_string()), "{:?}", facts.request_types);
+        assert!(facts.response_serializers.contains(&"JsonPhoto".to_string()), "{:?}", facts.response_serializers);
+        assert_eq!(facts.dependencies.len(), 1, "{:?}", facts.dependencies.iter().map(|d| (d.condition_field.clone(), d.condition_kind.clone())).collect::<Vec<_>>());
+        assert_eq!(facts.dependencies[0].condition_field, "text");
+        assert!(facts.dependencies[0].conditioned_fields.contains(&"caption".to_string()));
+        let mutant = handler_facts_from_objs(&handler_fixture(false), &helpers, &consts, &|_| None);
+        assert!(mutant.reads.iter().all(|f| f.field != "limit"), "limit fact must depend on the clamp call");
+    }
+
+    #[test]
+    fn classify_from_synthetic_bodies() {
+        let clamp_body = vec![json!({"kind": "CXXMethodDecl", "name": "get_integer_arg", "inner": [
+            {"kind": "CompoundStmt", "inner": [call("clamp", vec![declref("value")])]}
+        ]})];
+        assert_eq!(classify_from_objs(&clamp_body, "get_integer_arg").kind, "clamp");
+        let reject_body = vec![json!({"kind": "CXXMethodDecl", "name": "get_required_string_arg", "inner": [
+            {"kind": "CompoundStmt", "inner": [
+                json!({"kind": "MemberExpr", "name": "empty", "inner": []}),
+                call("Error", vec![intlit("400")])
+            ]}
+        ]})];
+        assert_eq!(classify_from_objs(&reject_body, "get_required_string_arg").kind, "reject-if-empty");
+        let decl_only = vec![json!({"kind": "CXXMethodDecl", "name": "get_integer_arg", "inner": []})];
+        assert_eq!(classify_from_objs(&decl_only, "get_integer_arg").kind, "no-definition");
+    }
+
+    #[test]
+    fn serializer_fields_from_synthetic_dump() {
+        let object_write = |key: &str, value: Value| {
+            json!({"kind": "CXXOperatorCallExpr", "inner": [
+                {"kind": "ImplicitCastExpr", "inner": [
+                    {"kind": "DeclRefExpr", "referencedDecl": {"name": "operator()"},
+                     "type": {"qualType": "JsonObjectScope &(Slice, const long &)"}}
+                ]},
+                strlit(key), value
+            ]})
+        };
+        let objs = vec![json!({"kind": "CXXRecordDecl", "name": "JsonFake", "inner": [
+            {"kind": "CXXMethodDecl", "name": "store", "inner": [
+                {"kind": "CompoundStmt", "inner": [
+                    object_write("type", strlit("photo")),
+                    {"kind": "IfStmt", "inner": [declref("cond"), object_write("id", declref("user_id"))]}
+                ]}
+            ]}
+        ]})];
+        let (fields, found) = serializer_fields_from_objs(&objs, "JsonFake", &|_| None);
+        assert!(found);
+        assert_eq!(fields.len(), 2);
+        assert_eq!(fields[0].key, "type");
+        assert_eq!(fields[0].const_value.as_deref(), Some("photo"));
+        assert!(fields[0].conditions.is_empty());
+        assert_eq!(fields[1].key, "id");
+        assert_eq!(fields[1].const_value, None);
+        assert_eq!(fields[1].conditions.len(), 1);
+    }
 }

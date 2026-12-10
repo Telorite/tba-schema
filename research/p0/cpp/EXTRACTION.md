@@ -142,6 +142,24 @@ target/debug/compare \
 - All 1,150 non-agree entries carry a manual classification with
   source evidence; comparator reproducibility and manual samples
   were re-verified by independent subagent review (6/6 PASS).
+- Stage-2 fact coverage (extractor v3): td_api request types for
+  191 methods, response Json* serializers for 5 methods directly
+  (rest serialize td_api objects downstream), 30 inter-field
+  has_arg/empty-check dependencies over 9 methods, 184 serializer
+  discriminator/constant fields (e.g. JsonBackgroundFill.type in
+  {solid, gradient, freeform_gradient}), and delegate-parser
+  classification for JSON-parsing get_input_* helpers.
+- Specimen tests: synthetic Clang-JSON fixtures exercise the
+  inventory/handler/classifier/serializer walkers directly
+  (4 unit tests incl. mutation controls: removing the clamp call
+  removes the fact; declaration-only helpers do not classify).
+- Doc-parser-error category: 0 found. Documented IR arg names
+  were cross-checked against frozen-HTML method tables
+  programmatically (185 methods with tables, 0 mismatches);
+  remaining diffs are classified doc-vs-impl divergence, legacy,
+  undocumented behavior, TDLib delegation, or
+  insufficient-evidence / cpp-extractor-error (depth-2 and
+  shared-delegate attribution limits, 260 entries).
 
 ## Limitations
 

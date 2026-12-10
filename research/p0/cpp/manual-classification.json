@@ -30,8 +30,8 @@
   "source": "manual-review"
  },
  "addStickerToSet|sticker": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [12233, 12266, 12267, 14783, 17499] inside get_new_sticker, process_send_sticker_query, process_upload_sticker_file_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [12233, 12266, 12267, 14783, 17499] inside get_new_sticker, process_send_sticker_query, process_upload_sticker_file_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "answerCallbackQuery|callback_query_id": {
@@ -55,8 +55,8 @@
   "source": "manual-review"
  },
  "answerGuestQuery|result": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11610, 16235] inside get_inline_query_result, process_answer_chat_join_request_query_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11610, 16235] inside get_inline_query_result, process_answer_chat_join_request_query_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "answerInlineQuery|button": {
@@ -70,8 +70,8 @@
   "source": "manual-review"
  },
  "answerInlineQuery|results": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11591] inside get_inline_query_results; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11591] inside get_inline_query_results beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "answerInlineQuery|switch_pm_parameter": {
@@ -120,8 +120,8 @@
   "source": "manual-review"
  },
  "answerWebAppQuery|result": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11610, 16235] inside get_inline_query_result, process_answer_chat_join_request_query_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11610, 16235] inside get_inline_query_result, process_answer_chat_join_request_query_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "answerWebAppQuery|web_app_query_id": {
@@ -195,18 +195,18 @@
   "source": "manual-review"
  },
  "copyMessage|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "copyMessage|business_connection_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message (Client.cpp:18129); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message (Client.cpp:18129); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "copyMessage|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "copyMessage|caption": {
@@ -220,8 +220,8 @@
   "source": "manual-review"
  },
  "copyMessage|ephemeral_message_parameters": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "copyMessage|message_id": {
@@ -230,18 +230,18 @@
   "source": "manual-review"
  },
  "copyMessage|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "copyMessage|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "copyMessage|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "copyMessages|chat_id": {
@@ -255,8 +255,8 @@
   "source": "manual-review"
  },
  "copyMessages|suggested_post_parameters": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_input_suggested_post_info (Client.cpp:11166); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_suggested_post_info (Client.cpp:11166); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "createChatInviteLink|chat_id": {
@@ -290,108 +290,108 @@
   "source": "manual-review"
  },
  "createInvoiceLink|currency": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11149, 11500, 13709] inside get_input_message_content, get_input_message_invoice, get_suggested_post_price; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11149, 11500, 13709] inside get_input_message_content, get_input_message_invoice, get_suggested_post_price beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createInvoiceLink|description": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11494, 11693, 11732, 11820, 11858] inside get_bot_command, get_inline_query_result, get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11494, 11693, 11732, 11820, 11858] inside get_bot_command, get_inline_query_result, get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createInvoiceLink|is_flexible": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11516, 13753] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11516, 13753] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createInvoiceLink|max_tip_amount": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11504, 13722] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11504, 13722] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createInvoiceLink|need_email": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11512, 13749] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11512, 13749] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createInvoiceLink|need_name": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11510, 13747] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11510, 13747] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createInvoiceLink|need_phone_number": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11511, 13748] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11511, 13748] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createInvoiceLink|need_shipping_address": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11513, 13750] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11513, 13750] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createInvoiceLink|payload": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11495, 13702, 14851] inside get_input_message_content, get_input_message_invoice, process_send_paid_media_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11495, 13702, 14851] inside get_input_message_content, get_input_message_invoice, process_send_paid_media_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createInvoiceLink|photo_height": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11509, 11823, 13745] inside get_inline_query_result, get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11509, 11823, 13745] inside get_inline_query_result, get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createInvoiceLink|photo_size": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11507, 13743] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11507, 13743] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createInvoiceLink|photo_url": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11506, 11821, 13742] inside get_inline_query_result, get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11506, 11821, 13742] inside get_inline_query_result, get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createInvoiceLink|photo_width": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11508, 11822, 13744] inside get_inline_query_result, get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11508, 11822, 13744] inside get_inline_query_result, get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createInvoiceLink|prices": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13711] inside get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13711] inside get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createInvoiceLink|provider_data": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11503, 13707] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11503, 13707] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createInvoiceLink|provider_token": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11499, 13706] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11499, 13706] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createInvoiceLink|send_email_to_provider": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11515, 13752] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11515, 13752] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createInvoiceLink|send_phone_number_to_provider": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11514, 13751] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11514, 13751] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createInvoiceLink|subscription_period": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13764, 16381] inside get_input_message_invoice, process_create_chat_subscription_invite_link_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13764, 16381] inside get_input_message_invoice, process_create_chat_subscription_invite_link_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createInvoiceLink|suggested_tip_amounts": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11505, 13731] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11505, 13731] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createInvoiceLink|title": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11251, 11493, 11692, 11703, 11704] inside get_inline_query_result, get_input_audio, get_input_checklist, get_input_message_content; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11251, 11493, 11692, 11703, 11704] inside get_inline_query_result, get_input_audio, get_input_checklist, get_input_message_content beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createNewStickerSet|contains_masks": {
@@ -410,8 +410,8 @@
   "source": "manual-review"
  },
  "createNewStickerSet|stickers": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [12318, 12320] inside get_new_stickers; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [12318, 12320] inside get_new_stickers beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "createNewStickerSet|title": {
@@ -590,8 +590,8 @@
   "source": "manual-review"
  },
  "editEphemeralMessageMedia|media": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13079, 13083, 13422, 13517, 13623] inside get_input_media, get_input_paid_media, get_input_poll_media, get_input_poll_options; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13079, 13083, 13422, 13517, 13623] inside get_input_media, get_input_paid_media, get_input_poll_media, get_input_poll_options beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "editEphemeralMessageReplyMarkup|chat_id": {
@@ -610,8 +610,8 @@
   "source": "manual-review"
  },
  "editEphemeralMessageText|disable_web_page_preview": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_input_message_text->get_link_preview_options (Client.cpp:12607); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_message_text->get_link_preview_options (Client.cpp:12607); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "editEphemeralMessageText|ephemeral_message_id": {
@@ -620,8 +620,8 @@
   "source": "manual-review"
  },
  "editEphemeralMessageText|rich_message": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13050, 15355, 15684] inside get_input_rich_message, process_edit_ephemeral_message_text_query, process_edit_message_text_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13050, 15355, 15684] inside get_input_rich_message, process_edit_ephemeral_message_text_query, process_edit_message_text_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "editEphemeralMessageText|text": {
@@ -670,8 +670,8 @@
   "source": "manual-review"
  },
  "editMessageChecklist|checklist": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [15062, 15571] inside process_edit_message_checklist_query, process_send_checklist_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [15062, 15571] inside process_edit_message_checklist_query, process_send_checklist_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "editMessageChecklist|message_id": {
@@ -700,8 +700,8 @@
   "source": "manual-review"
  },
  "editMessageMedia|media": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13079, 13083, 13422, 13517, 13623] inside get_input_media, get_input_paid_media, get_input_poll_media, get_input_poll_options; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13079, 13083, 13422, 13517, 13623] inside get_input_media, get_input_paid_media, get_input_poll_media, get_input_poll_options beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "editMessageReplyMarkup|inline_message_id": {
@@ -710,8 +710,8 @@
   "source": "manual-review"
  },
  "editMessageText|disable_web_page_preview": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_input_message_text->get_link_preview_options (Client.cpp:12607); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_message_text->get_link_preview_options (Client.cpp:12607); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "editMessageText|inline_message_id": {
@@ -720,8 +720,8 @@
   "source": "manual-review"
  },
  "editMessageText|rich_message": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13050, 15355, 15684] inside get_input_rich_message, process_edit_ephemeral_message_text_query, process_edit_message_text_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13050, 15355, 15684] inside get_input_rich_message, process_edit_ephemeral_message_text_query, process_edit_message_text_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "editMessageText|text": {
@@ -755,8 +755,8 @@
   "source": "manual-review"
  },
  "editStory|content": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [14011] inside get_input_story_content; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [14011] inside get_input_story_content beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "editStory|story_id": {
@@ -780,23 +780,23 @@
   "source": "manual-review"
  },
  "forwardMessage|allow_paid_broadcast": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message (Client.cpp:18152); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message (Client.cpp:18152); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "forwardMessage|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "forwardMessage|business_connection_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message (Client.cpp:18129); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message (Client.cpp:18129); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "forwardMessage|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "forwardMessage|chat_id": {
@@ -805,8 +805,8 @@
   "source": "manual-review"
  },
  "forwardMessage|ephemeral_message_parameters": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "forwardMessage|message_id": {
@@ -815,28 +815,28 @@
   "source": "manual-review"
  },
  "forwardMessage|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "forwardMessage|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "forwardMessage|reply_markup": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_markup (Client.cpp:11069); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_markup (Client.cpp:11069); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "forwardMessage|reply_parameters": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10684); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10684); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "forwardMessage|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "forwardMessages|chat_id": {
@@ -850,8 +850,8 @@
   "source": "manual-review"
  },
  "forwardMessages|suggested_post_parameters": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_input_suggested_post_info (Client.cpp:11166); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_suggested_post_info (Client.cpp:11166); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "getBusinessAccountGifts|business_connection_id": {
@@ -885,8 +885,8 @@
   "source": "manual-review"
  },
  "getChatAdministrators|return_bots": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [8419, 8444] inside is_local_method; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [8419, 8444] inside is_local_method beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "getChatGifts|chat_id": {
@@ -930,8 +930,8 @@
   "source": "manual-review"
  },
  "getUpdates|allowed_updates": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [19154] inside update_allowed_update_types; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [19154] inside update_allowed_update_types beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "getUserChatBoosts|chat_id": {
@@ -995,8 +995,8 @@
   "source": "manual-review"
  },
  "postStory|content": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [14011] inside get_input_story_content; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [14011] inside get_input_story_content beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "promoteChatMember|can_manage_voice_chats": {
@@ -1055,8 +1055,8 @@
   "source": "manual-review"
  },
  "replaceStickerInSet|sticker": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [12233, 12266, 12267, 14783, 17499] inside get_new_sticker, process_send_sticker_query, process_upload_sticker_file_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [12233, 12266, 12267, 14783, 17499] inside get_new_sticker, process_send_sticker_query, process_upload_sticker_file_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "repostStory|active_period": {
@@ -1085,23 +1085,23 @@
   "source": "manual-review"
  },
  "restrictChatMember|can_add_web_page_previews": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_chat_permissions (Client.cpp:13242); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_chat_permissions (Client.cpp:13242); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "restrictChatMember|can_send_media_messages": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_chat_permissions (Client.cpp:13240); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_chat_permissions (Client.cpp:13240); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "restrictChatMember|can_send_messages": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_chat_permissions (Client.cpp:13239); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_chat_permissions (Client.cpp:13239); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "restrictChatMember|can_send_other_messages": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_chat_permissions (Client.cpp:13241); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_chat_permissions (Client.cpp:13241); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "restrictChatMember|chat_id": {
@@ -1125,8 +1125,8 @@
   "source": "manual-review"
  },
  "savePreparedInlineMessage|result": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11610, 16235] inside get_inline_query_result, process_answer_chat_join_request_query_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11610, 16235] inside get_inline_query_result, process_answer_chat_join_request_query_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "savePreparedKeyboardButton|button": {
@@ -1135,23 +1135,23 @@
   "source": "manual-review"
  },
  "savePreparedKeyboardButton|rights": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_keyboard_button->get_keyboard_button_type->get_chat_administrator_rights (Client.cpp:12067); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_keyboard_button->get_keyboard_button_type->get_chat_administrator_rights (Client.cpp:12067); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendAnimation|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendAnimation|animation": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13952, 14688] inside get_input_chat_photo, process_send_animation_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13952, 14688] inside get_input_chat_photo, process_send_animation_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendAnimation|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendAnimation|caption": {
@@ -1160,38 +1160,38 @@
   "source": "manual-review"
  },
  "sendAnimation|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendAnimation|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendAnimation|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendAnimation|thumbnail": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11368, 11381, 11388, 11397, 17580] inside get_input_thumbnail, process_set_sticker_set_thumbnail_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11368, 11381, 11388, 11397, 17580] inside get_input_thumbnail, process_set_sticker_set_thumbnail_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendAudio|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendAudio|audio": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [14708] inside process_send_audio_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [14708] inside process_send_audio_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendAudio|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendAudio|caption": {
@@ -1200,23 +1200,23 @@
   "source": "manual-review"
  },
  "sendAudio|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendAudio|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendAudio|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendAudio|thumbnail": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11368, 11381, 11388, 11397, 17580] inside get_input_thumbnail, process_set_sticker_set_thumbnail_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11368, 11381, 11388, 11397, 17580] inside get_input_thumbnail, process_set_sticker_set_thumbnail_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendChatAction|action": {
@@ -1235,13 +1235,13 @@
   "source": "manual-review"
  },
  "sendChecklist|allow_paid_broadcast": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message (Client.cpp:18152); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message (Client.cpp:18152); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendChecklist|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendChecklist|business_connection_id": {
@@ -1250,8 +1250,8 @@
   "source": "manual-review"
  },
  "sendChecklist|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendChecklist|chat_id": {
@@ -1260,78 +1260,78 @@
   "source": "manual-review"
  },
  "sendChecklist|checklist": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [15062, 15571] inside process_edit_message_checklist_query, process_send_checklist_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [15062, 15571] inside process_edit_message_checklist_query, process_send_checklist_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendChecklist|direct_messages_topic_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message (Client.cpp:18154); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message (Client.cpp:18154); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendChecklist|ephemeral_message_parameters": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendChecklist|message_thread_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message (Client.cpp:18128); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message (Client.cpp:18128); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendChecklist|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendChecklist|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendChecklist|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendChecklist|suggested_post_parameters": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_input_suggested_post_info (Client.cpp:11166); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_input_suggested_post_info (Client.cpp:11166); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendContact|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendContact|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendContact|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendContact|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendContact|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendDice|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendDice|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendDice|chat_id": {
@@ -1340,33 +1340,33 @@
   "source": "manual-review"
  },
  "sendDice|ephemeral_message_parameters": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendDice|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendDice|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendDice|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendDocument|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendDocument|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendDocument|caption": {
@@ -1375,38 +1375,38 @@
   "source": "manual-review"
  },
  "sendDocument|document": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [14732] inside process_send_document_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [14732] inside process_send_document_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendDocument|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendDocument|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendDocument|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendDocument|thumbnail": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11368, 11381, 11388, 11397, 17580] inside get_input_thumbnail, process_set_sticker_set_thumbnail_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11368, 11381, 11388, 11397, 17580] inside get_input_thumbnail, process_set_sticker_set_thumbnail_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendGame|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendGame|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendGame|chat_id": {
@@ -1415,33 +1415,33 @@
   "source": "manual-review"
  },
  "sendGame|direct_messages_topic_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message (Client.cpp:18154); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message (Client.cpp:18154); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendGame|ephemeral_message_parameters": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendGame|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendGame|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendGame|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendGame|suggested_post_parameters": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_input_suggested_post_info (Client.cpp:11166); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_input_suggested_post_info (Client.cpp:11166); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendGift|gift_id": {
@@ -1460,18 +1460,18 @@
   "source": "manual-review"
  },
  "sendInvoice|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendInvoice|business_connection_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message (Client.cpp:18129); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message (Client.cpp:18129); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendInvoice|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendInvoice|chat_id": {
@@ -1480,138 +1480,138 @@
   "source": "manual-review"
  },
  "sendInvoice|currency": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11149, 11500, 13709] inside get_input_message_content, get_input_message_invoice, get_suggested_post_price; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11149, 11500, 13709] inside get_input_message_content, get_input_message_invoice, get_suggested_post_price beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendInvoice|description": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11494, 11693, 11732, 11820, 11858] inside get_bot_command, get_inline_query_result, get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11494, 11693, 11732, 11820, 11858] inside get_bot_command, get_inline_query_result, get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendInvoice|ephemeral_message_parameters": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendInvoice|is_flexible": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11516, 13753] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11516, 13753] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendInvoice|max_tip_amount": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11504, 13722] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11504, 13722] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendInvoice|need_email": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11512, 13749] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11512, 13749] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendInvoice|need_name": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11510, 13747] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11510, 13747] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendInvoice|need_phone_number": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11511, 13748] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11511, 13748] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendInvoice|need_shipping_address": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11513, 13750] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11513, 13750] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendInvoice|payload": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11495, 13702, 14851] inside get_input_message_content, get_input_message_invoice, process_send_paid_media_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11495, 13702, 14851] inside get_input_message_content, get_input_message_invoice, process_send_paid_media_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendInvoice|photo_height": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11509, 11823, 13745] inside get_inline_query_result, get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11509, 11823, 13745] inside get_inline_query_result, get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendInvoice|photo_size": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11507, 13743] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11507, 13743] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendInvoice|photo_url": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11506, 11821, 13742] inside get_inline_query_result, get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11506, 11821, 13742] inside get_inline_query_result, get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendInvoice|photo_width": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11508, 11822, 13744] inside get_inline_query_result, get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11508, 11822, 13744] inside get_inline_query_result, get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendInvoice|prices": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13711] inside get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13711] inside get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendInvoice|provider_data": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11503, 13707] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11503, 13707] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendInvoice|provider_token": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11499, 13706] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11499, 13706] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendInvoice|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendInvoice|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendInvoice|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendInvoice|send_email_to_provider": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11515, 13752] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11515, 13752] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendInvoice|send_phone_number_to_provider": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11514, 13751] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11514, 13751] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendInvoice|start_parameter": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11552, 13708] inside get_inline_query_results_button, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11552, 13708] inside get_inline_query_results_button, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendInvoice|suggested_tip_amounts": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11505, 13731] inside get_input_message_content, get_input_message_invoice; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11505, 13731] inside get_input_message_content, get_input_message_invoice beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendInvoice|title": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11251, 11493, 11692, 11703, 11704] inside get_inline_query_result, get_input_audio, get_input_checklist, get_input_message_content; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11251, 11493, 11692, 11703, 11704] inside get_inline_query_result, get_input_audio, get_input_checklist, get_input_message_content beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendLivePhoto|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendLivePhoto|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendLivePhoto|caption": {
@@ -1620,38 +1620,38 @@
   "source": "manual-review"
  },
  "sendLivePhoto|live_photo": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13431, 13525, 14763] inside get_input_media, get_input_poll_media, process_send_live_photo_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13431, 13525, 14763] inside get_input_media, get_input_poll_media, process_send_live_photo_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendLivePhoto|photo": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13306, 13641, 13643, 13944, 13964] inside get_input_chat_photo, get_input_paid_media, get_input_photo, get_input_story_content; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13306, 13641, 13643, 13944, 13964] inside get_input_chat_photo, get_input_paid_media, get_input_photo, get_input_story_content beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendLivePhoto|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendLivePhoto|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendLivePhoto|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendLocation|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendLocation|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendLocation|latitude": {
@@ -1665,23 +1665,23 @@
   "source": "manual-review"
  },
  "sendLocation|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendLocation|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendLocation|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendMediaGroup|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendMediaGroup|chat_id": {
@@ -1690,48 +1690,48 @@
   "source": "manual-review"
  },
  "sendMediaGroup|media": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13079, 13083, 13422, 13517, 13623] inside get_input_media, get_input_paid_media, get_input_poll_media, get_input_poll_options; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13079, 13083, 13422, 13517, 13623] inside get_input_media, get_input_paid_media, get_input_poll_media, get_input_poll_options beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendMediaGroup|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendMediaGroup|suggested_post_parameters": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_input_suggested_post_info (Client.cpp:11166); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_suggested_post_info (Client.cpp:11166); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendMessage|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendMessage|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendMessage|disable_web_page_preview": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_input_message_text->get_link_preview_options (Client.cpp:12607); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_message_text->get_link_preview_options (Client.cpp:12607); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendMessage|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendMessage|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendMessage|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendMessageDraft|chat_id": {
@@ -1750,13 +1750,13 @@
   "source": "manual-review"
  },
  "sendPaidMedia|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPaidMedia|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPaidMedia|caption": {
@@ -1770,33 +1770,33 @@
   "source": "manual-review"
  },
  "sendPaidMedia|ephemeral_message_parameters": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPaidMedia|media": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13079, 13083, 13422, 13517, 13623] inside get_input_media, get_input_paid_media, get_input_poll_media, get_input_poll_options; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13079, 13083, 13422, 13517, 13623] inside get_input_media, get_input_paid_media, get_input_poll_media, get_input_poll_options beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendPaidMedia|message_effect_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message (Client.cpp:18153); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message (Client.cpp:18153); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPaidMedia|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPaidMedia|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPaidMedia|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPaidMedia|star_count": {
@@ -1805,13 +1805,13 @@
   "source": "manual-review"
  },
  "sendPhoto|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPhoto|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPhoto|caption": {
@@ -1820,33 +1820,33 @@
   "source": "manual-review"
  },
  "sendPhoto|photo": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13306, 13641, 13643, 13944, 13964] inside get_input_chat_photo, get_input_paid_media, get_input_photo, get_input_story_content; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13306, 13641, 13643, 13944, 13964] inside get_input_chat_photo, get_input_paid_media, get_input_photo, get_input_story_content beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendPhoto|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPhoto|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPhoto|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPoll|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPoll|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPoll|chat_id": {
@@ -1870,13 +1870,13 @@
   "source": "manual-review"
  },
  "sendPoll|direct_messages_topic_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message (Client.cpp:18154); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message (Client.cpp:18154); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPoll|ephemeral_message_parameters": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPoll|explanation": {
@@ -1885,68 +1885,68 @@
   "source": "manual-review"
  },
  "sendPoll|explanation_media": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [14947] inside process_send_poll_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [14947] inside process_send_poll_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendPoll|media": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13079, 13083, 13422, 13517, 13623] inside get_input_media, get_input_paid_media, get_input_poll_media, get_input_poll_options; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13079, 13083, 13422, 13517, 13623] inside get_input_media, get_input_paid_media, get_input_poll_media, get_input_poll_options beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendPoll|options": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13778] inside get_input_poll_options; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13778] inside get_input_poll_options beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendPoll|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPoll|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPoll|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPoll|suggested_post_parameters": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_input_suggested_post_info (Client.cpp:11166); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_input_suggested_post_info (Client.cpp:11166); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendRichMessage|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendRichMessage|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendRichMessage|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendRichMessage|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendRichMessage|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendRichMessage|rich_message": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13050, 15355, 15684] inside get_input_rich_message, process_edit_ephemeral_message_text_query, process_edit_message_text_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13050, 15355, 15684] inside get_input_rich_message, process_edit_ephemeral_message_text_query, process_edit_message_text_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendRichMessageDraft|chat_id": {
@@ -1960,23 +1960,23 @@
   "source": "manual-review"
  },
  "sendRichMessageDraft|rich_message": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13050, 15355, 15684] inside get_input_rich_message, process_edit_ephemeral_message_text_query, process_edit_message_text_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13050, 15355, 15684] inside get_input_rich_message, process_edit_ephemeral_message_text_query, process_edit_message_text_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendSharedWidget|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendSharedWidget|business_connection_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message (Client.cpp:18129); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message (Client.cpp:18129); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendSharedWidget|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendSharedWidget|caption": {
@@ -1990,33 +1990,33 @@
   "source": "manual-review"
  },
  "sendSharedWidget|direct_messages_topic_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message (Client.cpp:18154); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message (Client.cpp:18154); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendSharedWidget|ephemeral_message_parameters": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendSharedWidget|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendSharedWidget|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendSharedWidget|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendSharedWidget|suggested_post_parameters": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_input_suggested_post_info (Client.cpp:11166); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_input_suggested_post_info (Client.cpp:11166); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendSharedWidget|widget_id": {
@@ -2025,33 +2025,33 @@
   "source": "manual-review"
  },
  "sendSticker|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendSticker|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendSticker|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendSticker|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendSticker|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendSticker|sticker": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [12233, 12266, 12267, 14783, 17499] inside get_new_sticker, process_send_sticker_query, process_upload_sticker_file_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [12233, 12266, 12267, 14783, 17499] inside get_new_sticker, process_send_sticker_query, process_upload_sticker_file_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendVenue|address": {
@@ -2060,18 +2060,18 @@
   "source": "manual-review"
  },
  "sendVenue|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVenue|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVenue|horizontal_accuracy": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_location (Client.cpp:13100); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_location (Client.cpp:13100); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVenue|latitude": {
@@ -2085,18 +2085,18 @@
   "source": "manual-review"
  },
  "sendVenue|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVenue|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVenue|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVenue|title": {
@@ -2105,13 +2105,13 @@
   "source": "manual-review"
  },
  "sendVideo|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVideo|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVideo|caption": {
@@ -2120,78 +2120,78 @@
   "source": "manual-review"
  },
  "sendVideo|cover": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13323, 13650, 13652, 14803] inside get_input_paid_media, get_input_video, process_send_video_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13323, 13650, 13652, 14803] inside get_input_paid_media, get_input_video, process_send_video_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendVideo|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVideo|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVideo|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVideo|thumbnail": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11368, 11381, 11388, 11397, 17580] inside get_input_thumbnail, process_set_sticker_set_thumbnail_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11368, 11381, 11388, 11397, 17580] inside get_input_thumbnail, process_set_sticker_set_thumbnail_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendVideo|video": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13996, 14795] inside get_input_story_content, process_send_video_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13996, 14795] inside get_input_story_content, process_send_video_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendVideoNote|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVideoNote|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVideoNote|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVideoNote|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVideoNote|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVideoNote|thumbnail": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11368, 11381, 11388, 11397, 17580] inside get_input_thumbnail, process_set_sticker_set_thumbnail_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11368, 11381, 11388, 11397, 17580] inside get_input_thumbnail, process_set_sticker_set_thumbnail_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendVideoNote|video_note": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [14819] inside process_send_video_note_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [14819] inside process_send_video_note_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendVoice|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVoice|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVoice|caption": {
@@ -2200,38 +2200,38 @@
   "source": "manual-review"
  },
  "sendVoice|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVoice|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVoice|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendVoice|voice": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [14834] inside process_send_voice_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [14834] inside process_send_voice_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "sendWidget|allow_sending_without_reply": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10680); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendWidget|business_connection_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message (Client.cpp:18129); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message (Client.cpp:18129); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendWidget|callback_query_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendWidget|caption": {
@@ -2245,33 +2245,33 @@
   "source": "manual-review"
  },
  "sendWidget|direct_messages_topic_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message (Client.cpp:18154); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message (Client.cpp:18154); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendWidget|ephemeral_message_parameters": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendWidget|receiver_user_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:None); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendWidget|replace_callback_query_message": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10751); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendWidget|reply_to_message_id": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_reply_parameters (Client.cpp:10679); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendWidget|suggested_post_parameters": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain do_send_message->get_input_suggested_post_info (Client.cpp:11166); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_input_suggested_post_info (Client.cpp:11166); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "setBusinessAccountBio|business_connection_id": {
@@ -2305,8 +2305,8 @@
   "source": "manual-review"
  },
  "setBusinessAccountProfilePhoto|photo": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13306, 13641, 13643, 13944, 13964] inside get_input_chat_photo, get_input_paid_media, get_input_photo, get_input_story_content; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13306, 13641, 13643, 13944, 13964] inside get_input_chat_photo, get_input_paid_media, get_input_photo, get_input_story_content beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "setBusinessAccountUsername|business_connection_id": {
@@ -2340,23 +2340,23 @@
   "source": "manual-review"
  },
  "setChatPermissions|can_add_web_page_previews": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_chat_permissions (Client.cpp:13242); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_chat_permissions (Client.cpp:13242); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "setChatPermissions|can_send_media_messages": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_chat_permissions (Client.cpp:13240); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_chat_permissions (Client.cpp:13240); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "setChatPermissions|can_send_messages": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_chat_permissions (Client.cpp:13239); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_chat_permissions (Client.cpp:13239); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "setChatPermissions|can_send_other_messages": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_chat_permissions (Client.cpp:13241); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_chat_permissions (Client.cpp:13241); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "setChatPermissions|chat_id": {
@@ -2445,8 +2445,8 @@
   "source": "manual-review"
  },
  "setMyProfilePhoto|photo": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [13306, 13641, 13643, 13944, 13964] inside get_input_chat_photo, get_input_paid_media, get_input_photo, get_input_story_content; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13306, 13641, 13643, 13944, 13964] inside get_input_chat_photo, get_input_paid_media, get_input_photo, get_input_story_content beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "setPassportDataErrors|errors": {
@@ -2475,8 +2475,8 @@
   "source": "manual-review"
  },
  "setStickerSetThumbnail|thumbnail": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [11368, 11381, 11388, 11397, 17580] inside get_input_thumbnail, process_set_sticker_set_thumbnail_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [11368, 11381, 11388, 11397, 17580] inside get_input_thumbnail, process_set_sticker_set_thumbnail_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "setStickerSetTitle|name": {
@@ -2490,13 +2490,13 @@
   "source": "manual-review"
  },
  "setWebhook|allowed_updates": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [19154] inside update_allowed_update_types; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [19154] inside update_allowed_update_types beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "setWebhook|max_connections": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [17999] inside get_webhook_max_connections; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [17999] inside get_webhook_max_connections beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "setWebhook|url": {
@@ -2510,8 +2510,8 @@
   "source": "manual-review"
  },
  "stopMessageLiveLocation|horizontal_accuracy": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_location (Client.cpp:13100); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_location (Client.cpp:13100); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "stopMessageLiveLocation|inline_message_id": {
@@ -2520,8 +2520,8 @@
   "source": "manual-review"
  },
  "stopMessageLiveLocation|latitude": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_location (Client.cpp:13092); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_location (Client.cpp:13092); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "stopMessageLiveLocation|live_period": {
@@ -2530,8 +2530,8 @@
   "source": "manual-review"
  },
  "stopMessageLiveLocation|longitude": {
-  "classification": "insufficient-evidence-shared-delegate",
-  "evidence": "read only via shared downstream delegate chain get_location (Client.cpp:13096); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_location (Client.cpp:13096); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "stopMessageLiveLocation|proximity_alert_radius": {
@@ -2630,8 +2630,8 @@
   "source": "manual-review"
  },
  "uploadStickerFile|sticker": {
-  "classification": "downstream-read-beyond-depth2",
-  "evidence": "field read via arg/get_* patterns in Client.cpp at lines [12233, 12266, 12267, 14783, 17499] inside get_new_sticker, process_send_sticker_query, process_upload_sticker_file_query; read outside handler body (deeper delegation or JSON-object parsing beyond extractor depth 2)",
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [12233, 12266, 12267, 14783, 17499] inside get_new_sticker, process_send_sticker_query, process_upload_sticker_file_query beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
   "source": "manual-review"
  },
  "verifyChat|chat_id": {
