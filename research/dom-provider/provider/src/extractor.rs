@@ -41,12 +41,12 @@ impl Extractor {
         while let Some(elem) = select_any.next() {
             let new_state = match state {
                 State::SearchRecentChanges
-                    if h3.matches(&elem) && elem.plain_text() == "Recent changes" =>
+                    if h3.matches(&elem) && elem.heading_text() == "Recent changes" =>
                 {
                     State::GetRecentChange
                 }
                 State::GetRecentChange if h4.matches(&elem) => {
-                    recent_changes = Some(elem.plain_text());
+                    recent_changes = Some(elem.heading_text());
                     State::GetVersion
                 }
                 State::GetVersion if p.matches(&elem) => {
@@ -54,14 +54,14 @@ impl Extractor {
                     State::SearchGettingUpdates
                 }
                 State::SearchGettingUpdates
-                    if h3.matches(&elem) && elem.plain_text() == "Getting updates" =>
+                    if h3.matches(&elem) && elem.heading_text() == "Getting updates" =>
                 {
                     State::GetName
                 }
                 State::GetName if h4.matches(&elem) => {
-                    let name = elem.plain_text();
+                    let name = elem.heading_text();
                     // get rid of elements like `Formatting options`, `Sending files` that are not objects or methods
-                    if name.chars().any(char::is_whitespace) {
+                    if name.is_empty() || name.chars().any(char::is_whitespace) {
                         State::GetName
                     } else if select_any.peek().matches(&table) {
                         State::GetObjectFields {
@@ -82,7 +82,7 @@ impl Extractor {
                     description.push(elem);
 
                     let has_p = select_any.peek().matches(&p);
-                    let is_method = name.plain_text().is_first_letter_lowercase();
+                    let is_method = name.heading_text().as_str().is_first_letter_lowercase();
                     let has_table = select_any.peek().matches(&table);
                     let has_ul = select_any.peek().matches(&ul);
 

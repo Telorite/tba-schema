@@ -28,7 +28,11 @@ extractor/parser/semantics layers above it.
     (added by this branch; previously only in the 2026-12-06 local handoff);
   - `tba-typed-permissive.patch` SHA-256
     `ed4f504e7ec773fc5148af679eaf99c11a035513a4294c1a4dae550de6b81fcd`
-    (added by this branch; same note).
+    (added by this branch; same note);
+  - `tba-heading-whitespace.patch` SHA-256
+    `a999ed802a074c93f4abdfb4d781c176f0a7b05b71ac6e22fbec1fa001dd495b`: trim outer heading whitespace consistently in recognition,
+    classification and emitted names, including the release-date heading.
+    Internal whitespace is not erased.
 - Reconstruction command (`scripts/prepare_tba_parser_provider.sh`, added by
   this branch): verifies all hashes above plus the plain Bot API 10.5 HTML
   SHA-256 `2d8be93c21e827d3c9fba747a31f50ed83587a452ede07172f6a25321552bcb1`,
@@ -36,11 +40,15 @@ extractor/parser/semantics layers above it.
   ignored pinned-docs test against that HTML.
 - Final `Cargo.lock` SHA-256
   `4e4164bca030d74b1abfd25866050732069d72e0bbeeb43e4e2421593f49c6eb`.
-- Snapshot tree hash (SHA-256 over sorted `path \0 bytes \0` for
-  `Cargo.toml`, `Cargo.lock`, `LICENSE-*`, `README.md`, `src/**`, `tests/**`
-  under `provider/`):
-  `71d08e98dbf81f25301e1c9434d6a255cbb1342c6cd0a2141b0aef2564a32d29`.
-- Toolchain used for the verified reconstruction: `cargo +stable`
+- Fixed snapshot `provider/` Git tree: `c00fdc897a71f17b769b719e337acc9bbab6902e`.
+  The predecessor at `be70b7b` had Git tree `ef051e06e1c7dd7af696c61de8702cbfa4c69b71`.
+  Its historical archive digest was `71d08e98dbf81f25301e1c9434d6a255cbb1342c6cd0a2141b0aef2564a32d29`.
+- The fourth patch was replayed from the pinned upstream tarball and
+  the archived intermediate lock (`5da2ab70…`, recovered from the pinned lock delta).
+  Its final sources and lock match this snapshot byte for byte. The heading
+  regression and pinned-doc test pass on nightly-2025-06-12; the frozen
+  summary SHA-256 below stays unchanged.
+- Toolchain used for the original verified reconstruction: `cargo +stable`
   (rustc 1.100.1, 20ddd0171 2026-11-25). The snapshot also builds and runs
   unchanged with nightly rustc 1.102.0 (c82ce1563 2026-11-27). The crate
   still declares edition 2018 and has no `rust-toolchain.toml`; do not read

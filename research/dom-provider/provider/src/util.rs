@@ -14,6 +14,10 @@ impl StrExt for &str {
 
 pub trait ElementRefExt {
     fn plain_text(&self) -> String;
+
+    fn heading_text(&self) -> String {
+        self.plain_text().trim().to_owned()
+    }
 }
 
 impl ElementRefExt for ElementRef<'_> {

@@ -96,7 +96,7 @@ fn parse_version(version: ElementRef) -> Result<Version> {
 }
 
 fn parse_object(raw_object: RawObject) -> Result<Object> {
-    let name = raw_object.name.plain_text();
+    let name = raw_object.name.heading_text();
     let description = raw_object.description.plain_text();
     let data = match raw_object.data {
         RawObjectData::Fields(fields) if !fields.is_empty() => {
@@ -137,7 +137,7 @@ fn parse_field(raw_field: RawField) -> Result<Field> {
 }
 
 fn parse_method(raw_method: RawMethod) -> Result<Method> {
-    let name = raw_method.name.plain_text();
+    let name = raw_method.name.heading_text();
     let docs_link = raw_method.name.a_href().map(make_url_from_fragment)?;
     let return_type =
         Type::extract_from_text(TypeParsingUnit::Description(&raw_method.description))?;
