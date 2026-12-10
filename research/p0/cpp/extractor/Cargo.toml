@@ -1,0 +1,12 @@
+[package]
+name = "tba-cpp-extractor"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Independent extractor of semantic facts from the official Telegram Bot API C++ server (pinned sources, Clang AST dumps). Research pipeline; see ../README.md."
+
+[dependencies]
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+
+[workspace]
