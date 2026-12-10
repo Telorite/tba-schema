@@ -20,8 +20,8 @@ MUTANTS = [
     (
         "M1-sentinel-removed",
         "src/parser.rs",
-        '.push(sentinel);',
-        '',
+        'push(sentinel)',
+        'push(sentinel + 1)',
         '.push(sentinel);',
     ),
     (
@@ -34,9 +34,9 @@ MUTANTS = [
     (
         "M3-example-clause-not-skipped",
         "src/parser.rs",
-        "fn clause_is_example_or_suffix(tokens: &[Tok<'_>]) -> bool {\n    tokens.windows(2).any(|w| {\n        (w[0].0.eq_ignore_ascii_case(\"for\") && w[1].0.eq_ignore_ascii_case(\"example\"))\n            || (w[0].0.eq_ignore_ascii_case(\"end\") && w[1].0.eq_ignore_ascii_case(\"with\"))\n    })\n}",
-        "fn clause_is_example_or_suffix(tokens: &[Tok<'_>]) -> bool {\n    let _ = tokens;\n    false\n}",
-        "fn clause_is_example_or_suffix(tokens: &[Tok<'_>]) -> bool {",
+        'eq_ignore_ascii_case("for")',
+        'eq_ignore_ascii_case("forx")',
+        'eq_ignore_ascii_case("for")',
     ),
     (
         "M4-by-default-disabled",
