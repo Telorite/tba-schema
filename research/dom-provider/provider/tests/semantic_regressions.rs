@@ -148,11 +148,11 @@ fn cached_and_uncached_type_consts_both_survive() {
 <h4><a href="#a">InlineQueryResultCachedPhoto</a></h4>
 <p>A cached photo.</p>
 <table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-<tbody><tr><td>type</td><td>String</td><td>Type of the result, always “photo”</td></tr></tbody></table>
+<tbody><tr><td>type</td><td>String</td><td>Type of the result, must be photo</td></tr></tbody></table>
 <h4><a href="#b">InlineQueryResultPhoto</a></h4>
 <p>A photo.</p>
 <table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-<tbody><tr><td>type</td><td>String</td><td>Type of the result, always “photo”</td></tr></tbody></table>"##;
+<tbody><tr><td>type</td><td>String</td><td>Type of the result, must be photo</td></tr></tbody></table>"##;
     let parsed = get(html).unwrap();
     assert_eq!(parsed.objects.len(), 2, "both cached and uncached objects must remain");
     for object in &parsed.objects {
@@ -216,7 +216,10 @@ fn metamorphic_strictly_increasing_wordings_match() {
         let desc = format!(
             "A JSON-serialized list of identifiers. The identifiers must be specified in a {wording} order."
         );
-        let rules = field_rules(&Type::Integer { default: None, min: None, max: None, one_of: vec![] }, &desc);
+        let rules = field_rules(
+            &Type::Array(Box::new(Type::Integer { default: None, min: None, max: None, one_of: vec![] })),
+            &desc,
+        );
         assert!(
             rules.contains(&FieldRule::StrictlyIncreasing),
             "{wording}: {rules:?}"
@@ -240,4 +243,93 @@ fn metamorphic_same_token_different_meaning() {
         assert_eq!(default.as_deref(), expected_default, "{desc}");
         assert_eq!(one_of, &expected_one_of.iter().map(|s| s.to_string()).collect::<Vec<_>>(), "{desc}");
     }
+}
+
+
+#[test]
+fn const_enum_overflow_is_invalid_not_fallback() {
+    let html = doc_with_method_arg(
+        "Period; must be one of 9223372036854775807 * 2, or 7.",
+        "Integer",
+    );
+    assert!(
+        get(&html).is_err(),
+        "overflowing const arithmetic must be diagnosed, not reinterpreted"
+    );
+}
+
+#[test]
+fn enum_before_example_clause_survives() {
+    let html = doc_with_object_field(
+        "Must be one of “a”, “b”, or “c”; for example, “a” is used for text.",
+        "String",
+    );
+    let parsed = get(&html).unwrap();
+    let (_, fields) = field_of(&parsed);
+    let Type::String { one_of, .. } = &fields[0].kind else { panic!("expected string") };
+    assert_eq!(one_of, &vec!["a".to_string(), "b".to_string(), "c".to_string()]);
+}
+
+#[test]
+fn strictly_increased_requires_array_and_requirement_modality() {
+    let array_ty =
+        Type::Array(Box::new(Type::Integer { default: None, min: None, max: None, one_of: vec![] }));
+    for desc in [
+        "Values need not be strictly increased.",
+        "Values were previously strictly increased.",
+        "The counter is strictly increased after each call.",
+    ] {
+        let rules = field_rules(&array_ty, desc);
+        assert!(
+            !rules.contains(&FieldRule::StrictlyIncreasing),
+            "{desc}: {rules:?}"
+        );
+    }
+    let scalar_rules = field_rules(
+        &Type::Integer { default: None, min: None, max: None, one_of: vec![] },
+        "The identifiers must be specified in a strictly increasing order.",
+    );
+    assert!(!scalar_rules.contains(&FieldRule::StrictlyIncreasing));
+}
+
+#[test]
+fn enum_window_at_sentence_start_does_not_panic() {
+    // Regression: offset -4 with match at position 0 underflowed usize.
+    let html = doc_with_object_field("“regular” or “quiz”", "String");
+    let parsed = get(&html).expect("must not panic");
+    let (_, fields) = field_of(&parsed);
+    let _ = &fields[0].kind;
+}
+
+#[test]
+fn keyboard_button_string_alternative_reaches_summary_export() {
+    let html = r##"<h3>Recent changes</h3>
+<h4>November 22, 2026</h4>
+<p><strong>Bot API 10.5</strong></p>
+<h3>Getting updates</h3>
+<h4><a href="#keyboardbutton">KeyboardButton</a></h4>
+<p>This object represents one button. For simple text buttons, String can be used instead of this object to specify the button text.</p>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+<tbody><tr><td>text</td><td>String</td><td>Text of the button.</td></tr></tbody></table>"##;
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("target/test-tmp");
+    std::fs::create_dir_all(&dir).unwrap();
+    let html_path = dir.join("kb.html");
+    let out_path = dir.join("kb-summary.json");
+    std::fs::write(&html_path, html).unwrap();
+    let bin = env!("CARGO_BIN_EXE_tba-parser");
+    let status = std::process::Command::new(bin)
+        .arg(&html_path)
+        .arg(&out_path)
+        .status()
+        .unwrap();
+    assert!(status.success());
+    let summary: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&out_path).unwrap()).unwrap();
+    let kb = summary["objects"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|o| o["name"] == "KeyboardButton")
+        .expect("KeyboardButton in summary");
+    assert_eq!(kb["string_alternative"], serde_json::Value::Bool(true));
 }

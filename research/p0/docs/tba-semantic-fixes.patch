@@ -1,5 +1,5 @@
 diff --git a/src/custom2.rs b/src/custom2.rs
-index 51aa48b..ead3553 100644
+index 51aa48b..98ee672 100644
 --- a/src/custom2.rs
 +++ b/src/custom2.rs
 @@ -65,6 +65,8 @@ enum Kind {
@@ -25,8 +25,29 @@ index 51aa48b..ead3553 100644
              },
              Type::Bool { default } => Kind::Bool { default },
              Type::Float => Kind::Float,
+@@ -182,6 +186,12 @@ struct Object {
+     #[serde(flatten)]
+     data: ObjectData,
+     documentation_link: String,
++    #[serde(skip_serializing_if = "is_false")]
++    string_alternative: bool,
++}
++
++fn is_false(b: &bool) -> bool {
++    !*b
+ }
+ 
+ impl From<crate::Object> for Object {
+@@ -191,6 +201,7 @@ impl From<crate::Object> for Object {
+             description: object.description,
+             data: ObjectData::from(object.data),
+             documentation_link: object.docs_link,
++            string_alternative: crate::semantics::string_alternative(&object),
+         }
+     }
+ }
 diff --git a/src/main.rs b/src/main.rs
-index 1c52d81..fc53cff 100644
+index 1c52d81..83b5784 100644
 --- a/src/main.rs
 +++ b/src/main.rs
 @@ -15,8 +15,13 @@ fn type_summary(ty: &Type) -> serde_json::Value {
@@ -44,8 +65,17 @@ index 1c52d81..fc53cff 100644
          }
          Type::Bool { default } => json!({"kind":"bool", "default":default}),
          Type::Float => json!({"kind":"float"}),
+@@ -48,7 +53,7 @@ fn parsed_summary(parsed: &Parsed) -> serde_json::Value {
+             ObjectData::Elements(items) => json!({"kind":"elements", "items":items.iter().map(type_summary).collect::<Vec<_>>() }),
+             ObjectData::Unknown => json!({"kind":"unknown"}),
+         };
+-        json!({"name":object.name, "docs_link":object.docs_link, "description":object.description, "data":data})
++        json!({"name":object.name, "docs_link":object.docs_link, "description":object.description, "string_alternative":tba_parser::semantics::string_alternative(object), "data":data})
+     }).collect::<Vec<_>>();
+     json!({"version":parsed.version.to_string(), "recent_changes":parsed.recent_changes.to_string(), "methods":methods, "objects":objects})
+ }
 diff --git a/src/parser.rs b/src/parser.rs
-index 216d255..56ab770 100644
+index 216d255..665c9fc 100644
 --- a/src/parser.rs
 +++ b/src/parser.rs
 @@ -103,13 +103,26 @@ fn parse_object(raw_object: RawObject) -> Result<Object> {
@@ -82,7 +112,23 @@ index 216d255..56ab770 100644
      };
      let docs_link = raw_object.name.a_href().map(make_url_from_fragment)?;
      Ok(Object {
-@@ -206,6 +219,10 @@ pub enum Type {
+@@ -128,6 +141,7 @@ fn parse_field(raw_field: RawField) -> Result<Field> {
+     let kind = Type::new_with_description(
+         &raw_field.kind,
+         TypeParsingUnit::Element(&raw_field.description),
++        &raw_field.name,
+     )?;
+ 
+     Ok(Field {
+@@ -165,6 +179,7 @@ fn parse_argument(raw_arg: RawArgument) -> Result<Argument> {
+     let kind = Type::new_with_description(
+         &raw_arg.kind,
+         TypeParsingUnit::Element(&raw_arg.description),
++        &raw_arg.name,
+     )?;
+     let required = parse_required(raw_arg.required)?;
+     Ok(Argument {
+@@ -206,6 +221,10 @@ pub enum Type {
          min_len: Option<u64>,
          max_len: Option<u64>,
          one_of: Vec<String>,
@@ -93,7 +139,7 @@ index 216d255..56ab770 100644
      },
      Bool {
          default: Option<bool>,
-@@ -216,6 +233,60 @@ pub enum Type {
+@@ -216,8 +235,112 @@ pub enum Type {
      Object(String),
  }
  
@@ -101,43 +147,80 @@ index 216d255..56ab770 100644
 +/// "must be one of 6 * 3600, 12 * 3600, 86400, or 2 * 86400".
 +/// Bounded arithmetic only: each item is an integer literal or a
 +/// product of literals, evaluated with checked multiplication.
-+/// A trailing "Pass 0 to ..." clause adds 0 as a sentinel value
-+/// (never as a default). Returns None on any unparsable item so the
-+/// caller falls back to the generic extraction.
-+fn const_enum_values(text: &str) -> Option<Vec<i64>> {
++/// Parenthetical annotations ("7322096 (0x6FB9F0)") are stripped.
++/// A "Pass 0 to ..." clause adds 0 as a sentinel value (never a
++/// default). When the segment contains '*', any unparsable or
++/// overflowing item is Invalid: falling back to generic extraction
++/// would reinterpret operands as enum values.
++enum ConstEnum {
++    NotApplicable,
++    Parsed(Vec<i64>),
++    Invalid(String),
++}
++
++fn const_enum(text: &str) -> ConstEnum {
 +    let lower = text.to_ascii_lowercase();
-+    let start = lower.find("must be one of")? + "must be one of".len();
-+    let segment = text[start..].split('.').next()?;
++    let Some(mark) = lower.find("must be one of") else {
++        return ConstEnum::NotApplicable;
++    };
++    let segment = &text[mark + "must be one of".len()..];
++    let segment = segment.split('.').next().unwrap_or(segment);
++    let strict = segment.contains('*');
 +    let mut values: Vec<i64> = Vec::new();
-+    for item in segment.split(',') {
-+        let item = item.trim();
++    for raw_item in segment.split(',') {
++        let item = raw_item.trim();
 +        let item = item.strip_prefix("or ").unwrap_or(item).trim();
++        let item = item.split('(').next().unwrap_or(item).trim();
 +        if item.is_empty() {
 +            continue;
 +        }
 +        let mut acc: Option<i64> = None;
++        let mut ok = true;
 +        for factor in item.split('*') {
-+            let v: i64 = factor.trim().parse().ok()?;
-+            acc = Some(match acc {
-+                None => v,
-+                Some(a) => a.checked_mul(v)?,
-+            });
++            match factor.trim().parse::<i64>() {
++                Ok(v) => {
++                    acc = Some(match acc {
++                        None => v,
++                        Some(a) => match a.checked_mul(v) {
++                            Some(p) => p,
++                            None => {
++                                ok = false;
++                                break;
++                            }
++                        },
++                    });
++                }
++                Err(_) => {
++                    ok = false;
++                    break;
++                }
++            }
 +        }
-+        values.push(acc?);
++        match (ok, acc) {
++            (true, Some(v)) => values.push(v),
++            _ if strict => return ConstEnum::Invalid(item.to_string()),
++            _ => return ConstEnum::NotApplicable,
++        }
 +    }
 +    if values.is_empty() {
-+        return None;
++        return if strict {
++            ConstEnum::Invalid(segment.trim().to_string())
++        } else {
++            ConstEnum::NotApplicable
++        };
 +    }
 +    values.dedup();
 +    if text.contains("Pass 0 to") && !values.contains(&0) {
 +        values.push(0);
 +    }
-+    Some(values)
++    ConstEnum::Parsed(values)
 +}
 +
-+/// Value of an `always “x”` clause, if present: a literal constant,
-+/// as opposed to a default that only fills absence.
-+fn always_quoted_value(description: TypeParsingUnit) -> Result<Option<String>> {
++/// Literal discriminator value of a String field: `always “x”` or
++/// `must be x` / `must be “x”` at sentence end. Distinct from a
++/// default, which only fills absence. `must be one of ...` is an
++/// enumeration, not a constant, and is excluded.
++fn discriminator_const_value(description: TypeParsingUnit, field_name: &str) -> Result<Option<String>> {
 +    for sentence in description.sentences()? {
 +        let sentence_ref: &SentenceRef = sentence.as_ref();
 +        let parts = sentence_ref.parts();
@@ -146,15 +229,31 @@ index 216d255..56ab770 100644
 +                return Ok(Some(w[1].as_inner().clone()));
 +            }
 +        }
++        for (i, w) in parts.windows(3).enumerate() {
++            let pairs = (w[0].as_inner().as_str(), w[1].as_inner().as_str());
++            if pairs == ("must", "be") {
++                let x = &w[2];
++                let is_last = i + 3 == parts.len();
++                // Plain (unquoted) values only count for known
++                // discriminator field names; otherwise prose like
++                // "background must be used" would become a constant.
++                let plain_word = matches!(field_name, "type" | "source" | "status" | "currency")
++                    && !matches!(x.as_inner().as_str(), "one" | "a" | "an");
++                if x.has_quotes() || x.is_italic() || (is_last && plain_word) {
++                    return Ok(Some(x.as_inner().clone()));
++                }
++            }
++        }
 +    }
 +    Ok(None)
 +}
 +
-+
  impl Type {
-     // this function parses types from `Type` column in docs
+-    // this function parses types from `Type` column in docs
      fn new(s: &str) -> Self {
-@@ -243,6 +314,7 @@ impl Type {
+         const ARRAY_OF: &[&str] = &["Array", "of"];
+ 
+@@ -243,6 +366,7 @@ impl Type {
                  min_len: None,
                  max_len: None,
                  one_of: vec![],
@@ -162,27 +261,43 @@ index 216d255..56ab770 100644
              },
              "Boolean" => Self::Bool { default: None },
              "True" => Self::Bool {
-@@ -277,6 +349,7 @@ impl Type {
+@@ -277,7 +401,7 @@ impl Type {
          }
      }
  
-+
-     fn new_with_description(s: &str, description: TypeParsingUnit) -> Result<Self> {
+-    fn new_with_description(s: &str, description: TypeParsingUnit) -> Result<Self> {
++    fn new_with_description(s: &str, description: TypeParsingUnit, field_name: &str) -> Result<Self> {
          let default = sentence::parse_type_custom(Pattern::Default, description, |sentence| {
              sentence.parts().first().map(|part| part.as_inner().clone())
-@@ -289,7 +362,10 @@ impl Type {
+         })?;
+@@ -289,31 +413,43 @@ impl Type {
              Some((min, max))
          })?;
          let one_of = sentence::parse_type_custom(Pattern::OneOf, description, |sentence| {
 -            let mut one_of = sentence
+-                .parts()
++            // Scope: enumeration ends where an example or suffix
++            // clause begins. Truncating (not excluding) the whole
++            // sentence keeps a real enum that precedes the clause.
++            let all_parts = sentence.parts();
++            let mut cut = all_parts.len();
++            for i in 0..all_parts.len().saturating_sub(1) {
++                let pair = (&all_parts[i], &all_parts[i + 1]);
++                if (pair.0.as_inner() == "for" && pair.1.as_inner() == "example")
++                    || (pair.0.as_inner() == "end" && pair.1.as_inner() == "with")
++                {
++                    cut = i;
++                    break;
++                }
++            }
++            let sentence_parts = &all_parts[..cut];
 +            // Quoted parts are kept even when numeric (“1” is a real
 +            // list-label enum value); only unquoted numerics are
 +            // dropped when mixed with string values.
-+            let mut parts: Vec<(String, bool)> = sentence
-                 .parts()
++            let mut parts: Vec<(String, bool)> = sentence_parts
                  .iter()
                  .filter(|part| {
-@@ -297,23 +373,18 @@ impl Type {
+                     part.has_quotes()
                          || part.is_italic()
                          || part.as_inner().chars().all(|c| c.is_ascii_digit())
                  })
@@ -212,22 +327,28 @@ index 216d255..56ab770 100644
          })?;
  
          let (min, max) = if let Some((min, max)) = min_max {
-@@ -322,6 +393,10 @@ impl Type {
+@@ -322,6 +458,9 @@ impl Type {
              (None, None)
          };
  
 +        let plain_description = description.plain_text();
-+        let const_enum = const_enum_values(&plain_description);
-+        let always_const = always_quoted_value(description)?;
++        let always_const = discriminator_const_value(description, field_name)?;
 +
          let ty = match Type::new(s) {
              Type::Integer {
                  default: type_default,
-@@ -329,9 +404,14 @@ impl Type {
+@@ -329,9 +468,21 @@ impl Type {
                  max: type_max,
                  one_of: type_one_of,
              } => {
 -                let one_of = if let Some(one_of) = one_of {
++                let const_enum = match const_enum(&plain_description) {
++                    ConstEnum::Parsed(values) => Some(values),
++                    ConstEnum::NotApplicable => None,
++                    ConstEnum::Invalid(item) => {
++                        return Err(ParseError::TypeExtractionFailed(item));
++                    }
++                };
 +                let one_of = if let Some(values) = const_enum {
 +                    values
 +                } else if let Some(one_of) = one_of {
@@ -239,7 +360,7 @@ index 216d255..56ab770 100644
                          .map(|x| x.parse::<i64>())
                          .collect::<Result<_, ParseIntError>>()?
                  } else {
-@@ -339,11 +419,10 @@ impl Type {
+@@ -339,11 +490,10 @@ impl Type {
                  };
  
                  Type::Integer {
@@ -255,7 +376,7 @@ index 216d255..56ab770 100644
                      min: min.as_deref().map(str::parse).transpose()?.or(type_min),
                      max: max.as_deref().map(str::parse).transpose()?.or(type_max),
                      one_of,
-@@ -354,10 +433,7 @@ impl Type {
+@@ -354,10 +504,7 @@ impl Type {
              } => Type::Bool {
                  default: default
                      .as_deref()
@@ -267,7 +388,7 @@ index 216d255..56ab770 100644
                      .or(type_default),
              },
              Type::String {
-@@ -365,12 +441,31 @@ impl Type {
+@@ -365,12 +512,31 @@ impl Type {
                  min_len: type_min_len,
                  max_len: type_max_len,
                  one_of: type_one_if,
@@ -305,7 +426,7 @@ index 216d255..56ab770 100644
                  }
              }
              x => x,
-@@ -695,7 +790,8 @@ mod tests {
+@@ -695,7 +861,8 @@ mod tests {
                      default: None,
                      min_len: None,
                      max_len: None,
@@ -316,7 +437,7 @@ index 216d255..56ab770 100644
              ])
          )
 diff --git a/src/parser/sentence.rs b/src/parser/sentence.rs
-index 93dc764..233b740 100644
+index 93dc764..ec102e5 100644
 --- a/src/parser/sentence.rs
 +++ b/src/parser/sentence.rs
 @@ -24,6 +24,7 @@ impl Pattern {
@@ -327,19 +448,7 @@ index 93dc764..233b740 100644
                  SearcherPattern::default().by_word("Defaults").by_word("to"),
                  SearcherPattern::default()
                      .by_word("defaults")
-@@ -55,6 +56,11 @@ impl Pattern {
-             ],
-             Pattern::OneOf => {
-                 vec![
-+                    // Examples and suffix rules are not closed enums:
-+                    // "for example, “h264”" and "must end with “bot”"
-+                    // must never be harvested as whole-string values.
-+                    SearcherPattern::default().by_word("for").by_word("example").exclude(),
-+                    SearcherPattern::default().by_word("end").by_word("with").exclude(),
-                     SearcherPattern::default()
-                         .by_word("Can")
-                         .by_word("be")
-@@ -73,7 +79,7 @@ impl Pattern {
+@@ -73,7 +74,7 @@ impl Pattern {
                          .by_quotes()
                          .by_word("or")
                          .by_quotes()
@@ -348,18 +457,79 @@ index 93dc764..233b740 100644
                      SearcherPattern::default().by_word("Choose").by_word("one"),
                  ]
              }
+@@ -522,17 +523,51 @@ where
+     }
+ 
+     'sentences: for sentence in &sentences {
++        // OneOf extraction scope ends where an example or suffix
++        // clause begins ("for example, …", "must end with …"):
++        // enumerations before the clause survive, clause contents
++        // are never harvested. Computed on the full sentence before
++        // any pattern offset is applied.
++        let one_of_cut = if pattern == Pattern::OneOf {
++            let parts = &sentence.parts;
++            let mut cut = parts.len();
++            for i in 0..parts.len().saturating_sub(1) {
++                if (parts[i].as_inner() == "for" && parts[i + 1].as_inner() == "example")
++                    || (parts[i].as_inner() == "end" && parts[i + 1].as_inner() == "with")
++                {
++                    cut = i;
++                    break;
++                }
++            }
++            cut
++        } else {
++            sentence.parts.len()
++        };
+         for pattern in &patterns {
+             for (word_idx, words) in sentence.parts.windows(pattern.parts.len()).enumerate() {
++                if word_idx >= one_of_cut {
++                    continue;
++                }
+                 if *pattern == words {
+                     if pattern.exclude {
+                         continue 'sentences;
+                     }
+ 
+-                    let offset = (word_idx as isize + pattern.parts.len() as isize + pattern.offset)
+-                        as usize;
++                    // Negative offsets are not clamped: a match whose
++                    // extraction window would start before the sentence
++                    // is not a valid extraction site for this pattern.
++                    let offset_signed = word_idx as isize
++                        + pattern.parts.len() as isize
++                        + pattern.offset;
++                    if offset_signed < 0 || offset_signed as usize > sentence.parts.len() {
++                        continue;
++                    }
++                    let offset = offset_signed as usize;
++                    if offset > one_of_cut {
++                        continue;
++                    }
+ 
+-                    let sentence = &sentence[offset..];
++                    let sentence = &sentence[offset..one_of_cut];
+                     result = Some(sentence);
+                     break 'sentences;
+                 }
 diff --git a/src/semantics.rs b/src/semantics.rs
-index d55c335..3805dc3 100644
+index d55c335..f47d77a 100644
 --- a/src/semantics.rs
 +++ b/src/semantics.rs
-@@ -89,17 +89,20 @@ pub fn field_rules(ty: &Type, description: &str) -> Vec<FieldRule> {
+@@ -89,17 +89,26 @@ pub fn field_rules(ty: &Type, description: &str) -> Vec<FieldRule> {
              condition: Condition::PaymentInTelegramStars,
          });
      }
 -    if clauses.contains("must be specified in a strictly increasing order") {
-+    if clauses.contains("must be specified in a strictly increasing order")
-+        || clauses.contains("strictly increased")
-+    {
++    // Ordering requirement, not a historical observation: applies
++    // only to collections, only in a must/required modality, and
++    // never under negation ("need not", "not required").
++    let ordering_required = !clauses.contains("need not")
++        && !clauses.contains("not required")
++        && (clauses.contains("must be specified in a strictly increasing order")
++            || (clauses.contains("strictly increased")
++                && (clauses.contains("must") || clauses.contains("required"))));
++    if ordering_required && matches!(ty, Type::Array(_)) {
          rules.push(FieldRule::StrictlyIncreasing);
      }
      rules
@@ -375,7 +545,7 @@ index d55c335..3805dc3 100644
  }
  
  pub fn literal(object: &str, field: &crate::Field) -> Option<Literal> {
-@@ -116,6 +119,17 @@ pub fn literal(object: &str, field: &crate::Field) -> Option<Literal> {
+@@ -116,6 +125,17 @@ pub fn literal(object: &str, field: &crate::Field) -> Option<Literal> {
              Type::Integer { .. },
              "Always 0. The field can be used to differentiate regular and inaccessible messages.",
          ) => Some(Literal::Integer(0)),

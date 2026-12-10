@@ -186,6 +186,12 @@ struct Object {
     #[serde(flatten)]
     data: ObjectData,
     documentation_link: String,
+    #[serde(skip_serializing_if = "is_false")]
+    string_alternative: bool,
+}
+
+fn is_false(b: &bool) -> bool {
+    !*b
 }
 
 impl From<crate::Object> for Object {
@@ -195,6 +201,7 @@ impl From<crate::Object> for Object {
             description: object.description,
             data: ObjectData::from(object.data),
             documentation_link: object.docs_link,
+            string_alternative: crate::semantics::string_alternative(&object),
         }
     }
 }

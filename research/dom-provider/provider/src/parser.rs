@@ -141,6 +141,7 @@ fn parse_field(raw_field: RawField) -> Result<Field> {
     let kind = Type::new_with_description(
         &raw_field.kind,
         TypeParsingUnit::Element(&raw_field.description),
+        &raw_field.name,
     )?;
 
     Ok(Field {
@@ -178,6 +179,7 @@ fn parse_argument(raw_arg: RawArgument) -> Result<Argument> {
     let kind = Type::new_with_description(
         &raw_arg.kind,
         TypeParsingUnit::Element(&raw_arg.description),
+        &raw_arg.name,
     )?;
     let required = parse_required(raw_arg.required)?;
     Ok(Argument {
@@ -237,43 +239,80 @@ pub enum Type {
 /// "must be one of 6 * 3600, 12 * 3600, 86400, or 2 * 86400".
 /// Bounded arithmetic only: each item is an integer literal or a
 /// product of literals, evaluated with checked multiplication.
-/// A trailing "Pass 0 to ..." clause adds 0 as a sentinel value
-/// (never as a default). Returns None on any unparsable item so the
-/// caller falls back to the generic extraction.
-fn const_enum_values(text: &str) -> Option<Vec<i64>> {
+/// Parenthetical annotations ("7322096 (0x6FB9F0)") are stripped.
+/// A "Pass 0 to ..." clause adds 0 as a sentinel value (never a
+/// default). When the segment contains '*', any unparsable or
+/// overflowing item is Invalid: falling back to generic extraction
+/// would reinterpret operands as enum values.
+enum ConstEnum {
+    NotApplicable,
+    Parsed(Vec<i64>),
+    Invalid(String),
+}
+
+fn const_enum(text: &str) -> ConstEnum {
     let lower = text.to_ascii_lowercase();
-    let start = lower.find("must be one of")? + "must be one of".len();
-    let segment = text[start..].split('.').next()?;
+    let Some(mark) = lower.find("must be one of") else {
+        return ConstEnum::NotApplicable;
+    };
+    let segment = &text[mark + "must be one of".len()..];
+    let segment = segment.split('.').next().unwrap_or(segment);
+    let strict = segment.contains('*');
     let mut values: Vec<i64> = Vec::new();
-    for item in segment.split(',') {
-        let item = item.trim();
+    for raw_item in segment.split(',') {
+        let item = raw_item.trim();
         let item = item.strip_prefix("or ").unwrap_or(item).trim();
+        let item = item.split('(').next().unwrap_or(item).trim();
         if item.is_empty() {
             continue;
         }
         let mut acc: Option<i64> = None;
+        let mut ok = true;
         for factor in item.split('*') {
-            let v: i64 = factor.trim().parse().ok()?;
-            acc = Some(match acc {
-                None => v,
-                Some(a) => a.checked_mul(v)?,
-            });
+            match factor.trim().parse::<i64>() {
+                Ok(v) => {
+                    acc = Some(match acc {
+                        None => v,
+                        Some(a) => match a.checked_mul(v) {
+                            Some(p) => p,
+                            None => {
+                                ok = false;
+                                break;
+                            }
+                        },
+                    });
+                }
+                Err(_) => {
+                    ok = false;
+                    break;
+                }
+            }
         }
-        values.push(acc?);
+        match (ok, acc) {
+            (true, Some(v)) => values.push(v),
+            _ if strict => return ConstEnum::Invalid(item.to_string()),
+            _ => return ConstEnum::NotApplicable,
+        }
     }
     if values.is_empty() {
-        return None;
+        return if strict {
+            ConstEnum::Invalid(segment.trim().to_string())
+        } else {
+            ConstEnum::NotApplicable
+        };
     }
     values.dedup();
     if text.contains("Pass 0 to") && !values.contains(&0) {
         values.push(0);
     }
-    Some(values)
+    ConstEnum::Parsed(values)
 }
 
-/// Value of an `always “x”` clause, if present: a literal constant,
-/// as opposed to a default that only fills absence.
-fn always_quoted_value(description: TypeParsingUnit) -> Result<Option<String>> {
+/// Literal discriminator value of a String field: `always “x”` or
+/// `must be x` / `must be “x”` at sentence end. Distinct from a
+/// default, which only fills absence. `must be one of ...` is an
+/// enumeration, not a constant, and is excluded.
+fn discriminator_const_value(description: TypeParsingUnit, field_name: &str) -> Result<Option<String>> {
     for sentence in description.sentences()? {
         let sentence_ref: &SentenceRef = sentence.as_ref();
         let parts = sentence_ref.parts();
@@ -282,13 +321,26 @@ fn always_quoted_value(description: TypeParsingUnit) -> Result<Option<String>> {
                 return Ok(Some(w[1].as_inner().clone()));
             }
         }
+        for (i, w) in parts.windows(3).enumerate() {
+            let pairs = (w[0].as_inner().as_str(), w[1].as_inner().as_str());
+            if pairs == ("must", "be") {
+                let x = &w[2];
+                let is_last = i + 3 == parts.len();
+                // Plain (unquoted) values only count for known
+                // discriminator field names; otherwise prose like
+                // "background must be used" would become a constant.
+                let plain_word = matches!(field_name, "type" | "source" | "status" | "currency")
+                    && !matches!(x.as_inner().as_str(), "one" | "a" | "an");
+                if x.has_quotes() || x.is_italic() || (is_last && plain_word) {
+                    return Ok(Some(x.as_inner().clone()));
+                }
+            }
+        }
     }
     Ok(None)
 }
 
-
 impl Type {
-    // this function parses types from `Type` column in docs
     fn new(s: &str) -> Self {
         const ARRAY_OF: &[&str] = &["Array", "of"];
 
@@ -349,8 +401,7 @@ impl Type {
         }
     }
 
-
-    fn new_with_description(s: &str, description: TypeParsingUnit) -> Result<Self> {
+    fn new_with_description(s: &str, description: TypeParsingUnit, field_name: &str) -> Result<Self> {
         let default = sentence::parse_type_custom(Pattern::Default, description, |sentence| {
             sentence.parts().first().map(|part| part.as_inner().clone())
         })?;
@@ -362,11 +413,25 @@ impl Type {
             Some((min, max))
         })?;
         let one_of = sentence::parse_type_custom(Pattern::OneOf, description, |sentence| {
+            // Scope: enumeration ends where an example or suffix
+            // clause begins. Truncating (not excluding) the whole
+            // sentence keeps a real enum that precedes the clause.
+            let all_parts = sentence.parts();
+            let mut cut = all_parts.len();
+            for i in 0..all_parts.len().saturating_sub(1) {
+                let pair = (&all_parts[i], &all_parts[i + 1]);
+                if (pair.0.as_inner() == "for" && pair.1.as_inner() == "example")
+                    || (pair.0.as_inner() == "end" && pair.1.as_inner() == "with")
+                {
+                    cut = i;
+                    break;
+                }
+            }
+            let sentence_parts = &all_parts[..cut];
             // Quoted parts are kept even when numeric (“1” is a real
             // list-label enum value); only unquoted numerics are
             // dropped when mixed with string values.
-            let mut parts: Vec<(String, bool)> = sentence
-                .parts()
+            let mut parts: Vec<(String, bool)> = sentence_parts
                 .iter()
                 .filter(|part| {
                     part.has_quotes()
@@ -394,8 +459,7 @@ impl Type {
         };
 
         let plain_description = description.plain_text();
-        let const_enum = const_enum_values(&plain_description);
-        let always_const = always_quoted_value(description)?;
+        let always_const = discriminator_const_value(description, field_name)?;
 
         let ty = match Type::new(s) {
             Type::Integer {
@@ -404,6 +468,13 @@ impl Type {
                 max: type_max,
                 one_of: type_one_of,
             } => {
+                let const_enum = match const_enum(&plain_description) {
+                    ConstEnum::Parsed(values) => Some(values),
+                    ConstEnum::NotApplicable => None,
+                    ConstEnum::Invalid(item) => {
+                        return Err(ParseError::TypeExtractionFailed(item));
+                    }
+                };
                 let one_of = if let Some(values) = const_enum {
                     values
                 } else if let Some(one_of) = one_of {

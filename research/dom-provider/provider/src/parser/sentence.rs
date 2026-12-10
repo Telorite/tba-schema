@@ -56,11 +56,6 @@ impl Pattern {
             ],
             Pattern::OneOf => {
                 vec![
-                    // Examples and suffix rules are not closed enums:
-                    // "for example, “h264”" and "must end with “bot”"
-                    // must never be harvested as whole-string values.
-                    SearcherPattern::default().by_word("for").by_word("example").exclude(),
-                    SearcherPattern::default().by_word("end").by_word("with").exclude(),
                     SearcherPattern::default()
                         .by_word("Can")
                         .by_word("be")
@@ -528,17 +523,51 @@ where
     }
 
     'sentences: for sentence in &sentences {
+        // OneOf extraction scope ends where an example or suffix
+        // clause begins ("for example, …", "must end with …"):
+        // enumerations before the clause survive, clause contents
+        // are never harvested. Computed on the full sentence before
+        // any pattern offset is applied.
+        let one_of_cut = if pattern == Pattern::OneOf {
+            let parts = &sentence.parts;
+            let mut cut = parts.len();
+            for i in 0..parts.len().saturating_sub(1) {
+                if (parts[i].as_inner() == "for" && parts[i + 1].as_inner() == "example")
+                    || (parts[i].as_inner() == "end" && parts[i + 1].as_inner() == "with")
+                {
+                    cut = i;
+                    break;
+                }
+            }
+            cut
+        } else {
+            sentence.parts.len()
+        };
         for pattern in &patterns {
             for (word_idx, words) in sentence.parts.windows(pattern.parts.len()).enumerate() {
+                if word_idx >= one_of_cut {
+                    continue;
+                }
                 if *pattern == words {
                     if pattern.exclude {
                         continue 'sentences;
                     }
 
-                    let offset = (word_idx as isize + pattern.parts.len() as isize + pattern.offset)
-                        as usize;
+                    // Negative offsets are not clamped: a match whose
+                    // extraction window would start before the sentence
+                    // is not a valid extraction site for this pattern.
+                    let offset_signed = word_idx as isize
+                        + pattern.parts.len() as isize
+                        + pattern.offset;
+                    if offset_signed < 0 || offset_signed as usize > sentence.parts.len() {
+                        continue;
+                    }
+                    let offset = offset_signed as usize;
+                    if offset > one_of_cut {
+                        continue;
+                    }
 
-                    let sentence = &sentence[offset..];
+                    let sentence = &sentence[offset..one_of_cut];
                     result = Some(sentence);
                     break 'sentences;
                 }

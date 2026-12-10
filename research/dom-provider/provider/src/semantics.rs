@@ -89,9 +89,15 @@ pub fn field_rules(ty: &Type, description: &str) -> Vec<FieldRule> {
             condition: Condition::PaymentInTelegramStars,
         });
     }
-    if clauses.contains("must be specified in a strictly increasing order")
-        || clauses.contains("strictly increased")
-    {
+    // Ordering requirement, not a historical observation: applies
+    // only to collections, only in a must/required modality, and
+    // never under negation ("need not", "not required").
+    let ordering_required = !clauses.contains("need not")
+        && !clauses.contains("not required")
+        && (clauses.contains("must be specified in a strictly increasing order")
+            || (clauses.contains("strictly increased")
+                && (clauses.contains("must") || clauses.contains("required"))));
+    if ordering_required && matches!(ty, Type::Array(_)) {
         rules.push(FieldRule::StrictlyIncreasing);
     }
     rules

@@ -53,7 +53,7 @@ fn parsed_summary(parsed: &Parsed) -> serde_json::Value {
             ObjectData::Elements(items) => json!({"kind":"elements", "items":items.iter().map(type_summary).collect::<Vec<_>>() }),
             ObjectData::Unknown => json!({"kind":"unknown"}),
         };
-        json!({"name":object.name, "docs_link":object.docs_link, "description":object.description, "data":data})
+        json!({"name":object.name, "docs_link":object.docs_link, "description":object.description, "string_alternative":tba_parser::semantics::string_alternative(object), "data":data})
     }).collect::<Vec<_>>();
     json!({"version":parsed.version.to_string(), "recent_changes":parsed.recent_changes.to_string(), "methods":methods, "objects":objects})
 }
