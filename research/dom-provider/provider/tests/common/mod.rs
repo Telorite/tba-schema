@@ -1,7 +1,8 @@
 //! Independent semantic AST + renderer + oracle projection.
 //! Expected facts come from `normalize(ast)` only — never from the
-//! parser under test. Nothing here imports parser internals beyond
-//! the public `get()` entry point and public IR types.
+//! parser under test. The actual side (`project`) uses only public
+//! API: `get()` entry point, public IR types, and the public
+//! `semantics::field_rules` as part of the system under test.
 
 use tba_parser::{get, ObjectData, Type};
 

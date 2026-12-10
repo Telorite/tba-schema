@@ -27,9 +27,12 @@ fn generative_ast_roundtrip_100k_unique() {
     let mut accepted = 0usize;
     // Acceptance: a case counts toward the 100k distinct
     // normalized ASTs when its normalized form is new; kinds
-    // whose normalized space is tiny (direction-only diagnostics,
-    // boolean modality) are additionally accepted up to a
-    // per-kind quota so their render/value diversity is covered.
+    // whose normalized space is tiny (direction-only diagnostics:
+    // ConditionalDefault/UnlessDefault; boolean modality:
+    // StrictlyIncreasingModality/RequiredUnlessEphemeral; few
+    // spellings: IntOverflow/EnumWithSentinel) are additionally
+    // accepted up to a per-kind quota so their render/value
+    // diversity is covered.
     while unique_normalized.len() < 100_000
         || coverage.len() < 24
         || coverage.values().any(|c| *c < 200)
