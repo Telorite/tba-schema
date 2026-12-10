@@ -3802,7 +3802,7 @@
             "ref:query",
             "str:cache_time",
             "int:0",
-            "int:1",
+            "int:-1",
             "int:3601"
           ],
           "line": 15631,
@@ -10606,7 +10606,7 @@
           "args": [
             "ref:query",
             "str:correct_option_id",
-            "int:1",
+            "int:-1",
             "unbounded-min",
             "unbounded-max"
           ],
@@ -14371,7 +14371,7 @@
           "args": [
             "ref:query",
             "str:position",
-            "int:1",
+            "int:-1",
             "unbounded-min",
             "unbounded-max"
           ],
@@ -22385,10 +22385,10 @@
     "helper get_update_type_name: classification undetermined (patterns=[])",
     "helper get_upgraded_gift_sticker_set_ids: classification undetermined (patterns=[])",
     "helper get_widget_query_sticker_set_ids: classification undetermined (patterns=[])",
-    "serializer JsonValue: definition record not found in dump",
-    "serializer JsonValueScope: definition record not found in dump",
     "serializer JsonBool: definition record not found in dump",
     "serializer JsonBuilder: definition record not found in dump",
+    "serializer JsonValue: definition record not found in dump",
+    "serializer JsonValueScope: definition record not found in dump",
     "serializer JsonObject: definition record not found in dump",
     "serializer JsonObjectScope: definition record not found in dump",
     "serializer JsonRaw: definition record not found in dump",

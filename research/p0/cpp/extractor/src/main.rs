@@ -88,6 +88,21 @@ fn callee_name(call: &Value) -> Option<String> {
 
 /// Compact positional-arg representation for a call argument node.
 fn arg_repr(a: &Value) -> String {
+    // Unary minus on a literal: "-1" is UnaryOperator(-) over
+    // IntegerLiteral(1); without this the sign is lost.
+    if kind(a) == "UnaryOperator"
+        && a.get("opcode").and_then(|o| o.as_str()) == Some("-")
+    {
+        let mut sub = Vec::new();
+        walk(a, &mut sub);
+        if let Some(lit) = sub
+            .iter()
+            .find(|x| kind(x) == "IntegerLiteral")
+            .and_then(|x| x.get("value").and_then(|v| v.as_str()))
+        {
+            return format!("int:-{lit}");
+        }
+    }
     let mut nodes = Vec::new();
     walk(a, &mut nodes);
     let mut parts: Vec<String> = Vec::new();

@@ -219,6 +219,7 @@ fn main() {
                         "status": "doc-field-not-in-serializer",
                         "classification": "insufficient-evidence",
                         "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
+                        "manual_classification": manual_class(&format!("{oname}|{f}")),
                     }));
                     bump(&mut counts, "object-doc-field-missing-in-serializer");
                 }
