@@ -159,7 +159,11 @@ target/debug/compare \
   (Function/Object/object_ptr) are filtered. The list is a
   downstream construction closure (all td_api objects
   constructed by the handler and its delegates), not a single
-  primary request type.
+  primary request type. Response serializers are also expanded
+  through TdOn*Callback continuation classes (graph BFS):
+  return_type Equal 27 / Different 11 / Unknown 156. TL schema
+  property: Equal 80 / Unknown 114 (presence subset); per-field
+  TL type compatibility Equal 96 / Different 46 / Unknown 52.
 - Specimen tests: synthetic Clang-JSON fixtures exercise the
   inventory/handler/classifier/serializer walkers directly,
   plus seeded mutation fuzzing (256 mutated fixtures: cores
