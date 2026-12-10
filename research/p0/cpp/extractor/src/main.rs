@@ -470,6 +470,53 @@ struct SerializerFact {
     fields: Vec<SerializerField>,
 }
 
+#[derive(Serialize, Clone, Debug)]
+struct TlField {
+    name: String,
+    ty: String,
+}
+
+#[derive(Serialize, Clone, Debug)]
+struct TlConstructor {
+    name: String,
+    result: String,
+    fields: Vec<TlField>,
+    line: u64,
+}
+
+/// Parse td_api.tl constructors: `name[#id] field:type ... = Result;`
+/// (flags:# and ?-optional markers preserved in raw type strings).
+fn tl_constructors(path: &Path) -> Vec<TlConstructor> {
+    let Ok(text) = std::fs::read_to_string(path) else { return vec![] };
+    let mut out = Vec::new();
+    for (idx, line) in text.lines().enumerate() {
+        let line = line.trim();
+        if line.is_empty() || line.starts_with("//") || line.starts_with("-") {
+            continue;
+        }
+        let Some(eq) = line.find(" = ") else { continue };
+        let (lhs, rhs) = line.split_at(eq);
+        let result = rhs[3..].trim().trim_end_matches(';').to_string();
+        let mut toks = lhs.split_whitespace();
+        let Some(first) = toks.next() else { continue };
+        if !first.chars().next().is_some_and(|c| c.is_ascii_alphabetic()) {
+            continue;
+        }
+        let name = first.split('#').next().unwrap_or(first).to_string();
+        let mut fields = Vec::new();
+        for tok in toks {
+            if tok == "flags:#" {
+                continue;
+            }
+            if let Some((fname, fty)) = tok.split_once(':') {
+                fields.push(TlField { name: fname.to_string(), ty: fty.to_string() });
+            }
+        }
+        out.push(TlConstructor { name, result, fields, line: idx as u64 + 1 });
+    }
+    out
+}
+
 #[derive(Serialize)]
 struct ObservedIr {
     source: BTreeMap<String, String>,
@@ -477,6 +524,7 @@ struct ObservedIr {
     helpers: Vec<HelperFact>,
     methods: Vec<MethodFact>,
     serializers: Vec<SerializerFact>,
+    tl_constructors: Vec<TlConstructor>,
     diagnostics: Vec<String>,
 }
 
@@ -1606,12 +1654,16 @@ fn main() {
     source.insert("extractor".into(), "tba-cpp-extractor (Rust, Clang AST JSON dumps)".into());
     source.insert("client_cpp".into(), "telegram-bot-api/Client.cpp".into());
 
+    let tl_path = server.join("td/td/generate/scheme/td_api.tl");
+    let tl_constructors = tl_constructors(&tl_path);
+    println!("tl constructors: {}", tl_constructors.len());
     let ir = ObservedIr {
         source,
         consts: consts.clone(),
         helpers: helpers_list,
         methods,
         serializers,
+        tl_constructors,
         diagnostics,
     };
     if let Some(parent) = out_path.parent() {
@@ -1891,6 +1943,27 @@ mod tests {
         ]})];
         let f3 = handler_facts_from_objs(&renamed, &helpers, &consts, &|_| None);
         assert!(f3.reads.is_empty(), "non-query first arg must be dropped");
+    }
+
+    #[test]
+    fn tl_parser_extracts_constructors() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join(format!("target/test-tmp/tba-tl-test-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("td_api.tl");
+        std::fs::write(&path, "sendMessage chat_id:int53 topic_id:MessageTopic = Message;\ngetMe = User;\nuser#b1b8cc83 flags:# first_name:string is_bot:flags.0?Bool = User;\n// comment skip\n---functions---\n").unwrap();
+        let ctors = tl_constructors(&path);
+        assert_eq!(ctors.len(), 3, "{ctors:?}");
+        assert_eq!(ctors[0].name, "sendMessage");
+        assert_eq!(ctors[0].result, "Message");
+        assert_eq!(ctors[0].fields.len(), 2);
+        assert_eq!(ctors[0].fields[0].name, "chat_id");
+        assert_eq!(ctors[0].fields[0].ty, "int53");
+        assert_eq!(ctors[1].name, "getMe");
+        assert!(ctors[1].fields.is_empty());
+        assert_eq!(ctors[2].name, "user");
+        assert_eq!(ctors[2].fields.len(), 2, "{ctors:?}");
+        assert!(ctors[2].fields.iter().any(|f| f.name == "is_bot" && f.ty == "flags.0?Bool"));
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

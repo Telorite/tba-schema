@@ -86,6 +86,12 @@ fn main() {
     for m in arr(&documented, "methods") {
         doc_by_name.insert(norm_name(&s(m, "name")), m);
     }
+    // TL constructors by normalized name (TDLib delegation layer).
+    let mut tl_by_name: BTreeMap<String, &Value> = BTreeMap::new();
+    for c in arr(&observed, "tl_constructors") {
+        tl_by_name.insert(norm_name(&s(c, "name")), c);
+    }
+
     // Helper kinds from observed IR.
     let mut helper_kind: BTreeMap<String, String> = BTreeMap::new();
     for h in arr(&observed, "helpers") {
@@ -242,11 +248,51 @@ fn main() {
                     } else {
                         "Unknown"
                     };
+                    // TL schema evidence: documented args vs the
+                    // matched td_api constructor's field list.
+                    let tl_verdict = {
+                        let mut ctor: Option<&Value> = None;
+                        let by_method = tl_by_name.get(&norm_name(&doc_name));
+                        if by_method.is_some() {
+                            ctor = by_method.copied();
+                        } else {
+                            for rt in arr(o, "request_types") {
+                                if let Some(rt_name) = rt.as_str() {
+                                    if let Some(c) = tl_by_name.get(&norm_name(rt_name)) {
+                                        ctor = Some(c);
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        drop(by_method);
+                        match ctor {
+                            Some(c) => {
+                                let tl_fields: BTreeSet<String> = arr(c, "fields")
+                                    .iter()
+                                    .map(|f| norm_name(&s(f, "name")))
+                                    .collect();
+                                let missing: Vec<String> = arr(d, "args")
+                                    .iter()
+                                    .map(|a| s(a, "name"))
+                                    .filter(|n| !tl_fields.contains(&norm_name(n)))
+                                    .collect();
+                                if missing.is_empty() {
+                                    ("Equal", format!("all documented args present in TL constructor {}", s(c, "name")))
+                                } else {
+                                    ("Unknown", format!("documented args not in TL constructor {}: {:?} (Bot-layer transformation or optional-folding unevidenced)", s(c, "name"), missing))
+                                }
+                            }
+                            None => ("Unknown", "no TL constructor matched by method name or request types".to_string()),
+                        }
+                    };
+                    bump(&mut counts_v2, &format!("prop:tl_schema={}", tl_verdict.0));
                     method_assessments.push(json!({
                         "method": doc_name,
                         "properties": {
                             "multipart": {"verdict": mp_verdict, "detail": format!("documented hasMultipart={doc_mp}; C++ file-arg evidence={file_evidence}")},
-                            "return_type": {"verdict": ret_verdict, "detail": format!("documented return kind={ret_kind} name={ret_ref}; observed response_serializers={sers:?}")}
+                            "return_type": {"verdict": ret_verdict, "detail": format!("documented return kind={ret_kind} name={ret_ref}; observed response_serializers={sers:?}")},
+                            "tl_schema": {"verdict": tl_verdict.0, "detail": tl_verdict.1}
                         }
                     }));
                     bump(&mut counts_v2, &format!("prop:multipart={mp_verdict}"));
