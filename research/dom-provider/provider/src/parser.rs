@@ -64,22 +64,26 @@ pub enum ParseError {
 pub fn parse(raw: Extracted) -> Result<Parsed> {
     let recent_changes = NaiveDate::parse_from_str(&raw.recent_changes, "%B %e, %Y")?;
     let version = parse_version(raw.version)?;
-    let objects = raw
-        .objects
-        .into_iter()
-        .map(parse_object)
-        .collect::<Result<_>>()?;
-    let methods = raw
-        .methods
-        .into_iter()
-        .map(parse_method)
-        .collect::<Result<_>>()?;
+    let mut diagnostics = Vec::new();
+    let mut objects = Vec::new();
+    for raw_object in raw.objects {
+        let (object, mut diags) = parse_object(raw_object)?;
+        diagnostics.append(&mut diags);
+        objects.push(object);
+    }
+    let mut methods = Vec::new();
+    for raw_method in raw.methods {
+        let (method, mut diags) = parse_method(raw_method)?;
+        diagnostics.append(&mut diags);
+        methods.push(method);
+    }
 
     Ok(Parsed {
         recent_changes,
         version,
         methods,
         objects,
+        diagnostics,
     })
 }
 
@@ -95,12 +99,21 @@ fn parse_version(version: ElementRef) -> Result<Version> {
     Ok(Version::parse(&version)?)
 }
 
-fn parse_object(raw_object: RawObject) -> Result<Object> {
+fn parse_object(raw_object: RawObject) -> Result<(Object, Vec<SemanticDiagnostic>)> {
     let name = raw_object.name.heading_text();
     let description = raw_object.description.plain_text();
+    let mut diags_for_object: Vec<SemanticDiagnostic> = Vec::new();
     let data = match raw_object.data {
         RawObjectData::Fields(fields) if !fields.is_empty() => {
-            ObjectData::Fields(fields.into_iter().map(parse_field).collect::<Result<_>>()?)
+            let mut field_diags = Vec::new();
+            let mut out_fields = Vec::new();
+            for f in fields {
+                let (field, mut diags) = parse_field(f)?;
+                field_diags.append(&mut diags);
+                out_fields.push(field);
+            }
+            diags_for_object = field_diags;
+            ObjectData::Fields(out_fields)
         }
         RawObjectData::Fields(_) => ObjectData::Unknown,
         RawObjectData::Elements(elements) => {
@@ -125,46 +138,51 @@ fn parse_object(raw_object: RawObject) -> Result<Object> {
         }
     };
     let docs_link = raw_object.name.a_href().map(make_url_from_fragment)?;
-    Ok(Object {
+    Ok((Object {
         name,
         description_md: markdown_of_description(&raw_object.description),
         description_links: links_of_description(&raw_object.description),
         description,
         data,
         docs_link,
-    })
+    }, diags_for_object))
 }
 
-fn parse_field(raw_field: RawField) -> Result<Field> {
+fn parse_field(raw_field: RawField) -> Result<(Field, Vec<SemanticDiagnostic>)> {
     let plain_description = raw_field.description.plain_text();
     let required = !plain_description.starts_with("Optional.");
-    let kind = Type::new_with_description(
+    let (kind, mut diags) = Type::new_with_description(
         &raw_field.kind,
         TypeParsingUnit::Element(&raw_field.description),
         &raw_field.name,
     )?;
+    for d in &mut diags {
+        d.field = raw_field.name.clone();
+    }
 
-    Ok(Field {
+    Ok((Field {
         description_md: markdown_of_element(&raw_field.description),
         links: links_of_element(&raw_field.description),
         name: raw_field.name,
         kind,
         required,
         description: raw_field.description.plain_text(),
-    })
+    }, diags))
 }
 
-fn parse_method(raw_method: RawMethod) -> Result<Method> {
+fn parse_method(raw_method: RawMethod) -> Result<(Method, Vec<SemanticDiagnostic>)> {
     let name = raw_method.name.heading_text();
     let docs_link = raw_method.name.a_href().map(make_url_from_fragment)?;
     let return_type =
         Type::extract_from_text(TypeParsingUnit::Description(&raw_method.description))?;
-    let args = raw_method
-        .args
-        .into_iter()
-        .map(parse_argument)
-        .collect::<Result<_>>()?;
-    Ok(Method {
+    let mut arg_diags = Vec::new();
+    let mut args = Vec::new();
+    for a in raw_method.args {
+        let (arg, mut diags) = parse_argument(a)?;
+        arg_diags.append(&mut diags);
+        args.push(arg);
+    }
+    Ok((Method {
         description_md: markdown_of_description(&raw_method.description),
         description_links: links_of_description(&raw_method.description),
         name,
@@ -172,24 +190,27 @@ fn parse_method(raw_method: RawMethod) -> Result<Method> {
         args: MethodArgs::new(args),
         return_type,
         docs_link,
-    })
+    }, arg_diags))
 }
 
-fn parse_argument(raw_arg: RawArgument) -> Result<Argument> {
-    let kind = Type::new_with_description(
+fn parse_argument(raw_arg: RawArgument) -> Result<(Argument, Vec<SemanticDiagnostic>)> {
+    let (kind, mut diags) = Type::new_with_description(
         &raw_arg.kind,
         TypeParsingUnit::Element(&raw_arg.description),
         &raw_arg.name,
     )?;
+    for d in &mut diags {
+        d.field = raw_arg.name.clone();
+    }
     let required = parse_required(raw_arg.required)?;
-    Ok(Argument {
+    Ok((Argument {
         description_md: markdown_of_element(&raw_arg.description),
         links: links_of_element(&raw_arg.description),
         name: raw_arg.name,
         kind,
         required,
         description: raw_arg.description.plain_text(),
-    })
+    }, diags))
 }
 
 fn parse_required(s: String) -> Result<bool> {
@@ -206,6 +227,7 @@ pub struct Parsed {
     pub version: Version,
     pub methods: Vec<Method>,
     pub objects: Vec<Object>,
+    pub diagnostics: Vec<SemanticDiagnostic>,
 }
 
 #[derive(Debug, Clone, Eq, PartialEq)]
@@ -262,7 +284,11 @@ fn const_enum(text: &str) -> ConstEnum {
     for raw_item in segment.split(',') {
         let item = raw_item.trim();
         let item = item.strip_prefix("or ").unwrap_or(item).trim();
-        let item = item.split('(').next().unwrap_or(item).trim();
+        let item = if item.starts_with('(') && item.ends_with(')') {
+            item[1..item.len() - 1].trim()
+        } else {
+            item.split('(').next().unwrap_or(item).trim()
+        };
         if item.is_empty() {
             continue;
         }
@@ -311,57 +337,190 @@ fn const_enum(text: &str) -> ConstEnum {
     ConstEnum::Parsed(values)
 }
 
-/// Literal discriminator value of a String field: `always “x”` or
-/// `must be x` / `must be “x”` at sentence end. Distinct from a
-/// default, which only fills absence. `must be one of ...` is an
-/// enumeration, not a constant, and is excluded.
-enum Discriminator {
-    Const(String),
-    /// `must be “a” or “b”` / `always “a” or “b”`: an enumeration,
-    /// not a constant — no const value and no default from the
-    /// must-be Default pattern.
-    Enumeration,
-    None,
+/// Structured diagnostic for a semantic fact that could not be
+/// represented faithfully (conflict or unsupported conditional).
+/// `field` is filled in by the caller that knows the field name.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SemanticDiagnostic {
+    pub kind: &'static str,
+    pub field: String,
+    pub message: String,
 }
 
-fn discriminator_const_value(
-    description: TypeParsingUnit,
-    field_name: &str,
-) -> Result<Discriminator> {
+struct ClauseFacts {
+    const_value: Option<String>,
+    enumeration: bool,
+    enum_strings: Vec<String>,
+    default: Option<String>,
+    diagnostics: Vec<SemanticDiagnostic>,
+}
+
+type Tok<'a> = (String, bool, bool); // (text, quoted, italic)
+
+fn clause_is_example_or_suffix(tokens: &[Tok<'_>]) -> bool {
+    tokens.windows(2).any(|w| {
+        (w[0].0 == "for" && w[1].0 == "example") || (w[0].0 == "end" && w[1].0 == "with")
+    })
+}
+
+fn segment_clauses(description: TypeParsingUnit) -> Result<Vec<Vec<Tok<'static>>>> {
+    let mut clauses = Vec::new();
     for sentence in description.sentences()? {
         let sentence_ref: &SentenceRef = sentence.as_ref();
-        let parts = sentence_ref.parts();
-        for (i, w) in parts.windows(2).enumerate() {
-            if w[0].as_inner().eq_ignore_ascii_case("always") && w[1].has_quotes() {
-                if parts.get(i + 2).is_some_and(|n| n.as_inner() == "or") {
-                    return Ok(Discriminator::Enumeration);
-                }
-                return Ok(Discriminator::Const(w[1].as_inner().clone()));
+        let mut current: Vec<Tok<'static>> = Vec::new();
+        for part in sentence_ref.parts() {
+            let raw = part.as_inner();
+            let text = raw.strip_suffix(';').unwrap_or(raw).to_string();
+            let boundary = raw.ends_with(';');
+            current.push((text, part.has_quotes(), part.is_italic()));
+            if boundary {
+                clauses.push(std::mem::take(&mut current));
             }
         }
-        for (i, w) in parts.windows(3).enumerate() {
-            let pairs = (w[0].as_inner().as_str(), w[1].as_inner().as_str());
-            if pairs == ("must", "be") {
-                let x = &w[2];
-                let is_last = i + 3 == parts.len();
-                // Plain (unquoted) values only count for known
-                // discriminator field names; otherwise prose like
-                // "background must be used" would become a constant.
-                let plain_word = matches!(field_name, "type" | "source" | "status" | "currency")
-                    && !matches!(x.as_inner().as_str(), "one" | "a" | "an");
-                // `must be “a” or “b”` is an enumeration, not a constant.
-                let follows_or = parts.get(i + 3).is_some_and(|n| n.as_inner() == "or");
-                if follows_or {
-                    return Ok(Discriminator::Enumeration);
+        clauses.push(current);
+    }
+    Ok(clauses)
+}
+
+fn extract_clause_facts(
+    description: TypeParsingUnit,
+    field_name: &str,
+) -> Result<ClauseFacts> {
+    let clauses = segment_clauses(description)?;
+    let mut facts = ClauseFacts {
+        const_value: None,
+        enumeration: false,
+        enum_strings: Vec::new(),
+        default: None,
+        diagnostics: Vec::new(),
+    };
+
+    for clause in &clauses {
+        if clause_is_example_or_suffix(clause) {
+            continue;
+        }
+        let lowered: Vec<String> = clause.iter().map(|t| t.0.to_ascii_lowercase()).collect();
+        let has_window = |a: &str, b: &str| lowered.windows(2).any(|w| w[0] == a && w[1] == b);
+
+        // --- Const / enumeration marker (discriminator forms) ---
+        let mut clause_enumeration = false;
+        'const_scan: for (i, w) in clause.windows(2).enumerate() {
+            if w[0].0.eq_ignore_ascii_case("always") && w[1].1 {
+                if clause.get(i + 2).is_some_and(|n: &Tok<'_>| n.0 == "or") {
+                    clause_enumeration = true;
+                    break 'const_scan;
                 }
-                if x.has_quotes() || x.is_italic() || (is_last && plain_word) {
-                    return Ok(Discriminator::Const(x.as_inner().clone()));
+                facts.const_value.get_or_insert_with(|| w[1].0.clone());
+                break 'const_scan;
+            }
+        }
+        if facts.const_value.is_none() && !clause_enumeration {
+            for (i, w) in clause.windows(3).enumerate() {
+                if w[0].0 == "must" && w[1].0 == "be" {
+                    let x = &w[2];
+                    if clause.get(i + 3).is_some_and(|n: &Tok<'_>| n.0 == "or") {
+                        clause_enumeration = true;
+                        break;
+                    }
+                    let is_last = i + 3 == clause.len();
+                    let plain_word = matches!(field_name, "type" | "source" | "status" | "currency")
+                        && !matches!(x.0.as_str(), "one" | "a" | "an");
+                    if x.1 || x.2 || (is_last && plain_word) {
+                        facts.const_value.get_or_insert_with(|| x.0.clone());
+                        break;
+                    }
                 }
+            }
+        }
+
+        // --- Enumeration items ---
+        let quoted_or_adjacent = clause.windows(3).any(|w| w[0].1 && w[1].0 == "or" && w[2].1);
+        // NOTE: no ("can","be") trigger: "can be ignored/available"
+        // prose is not an enumeration (thumbnail/invoice_payload
+        // false positives in the snapshot diff).
+        let trigger = clause_enumeration
+            || quoted_or_adjacent
+            || has_window("one", "of")
+            || has_window("choose", "one")
+            || lowered.iter().any(|t| t == "either");
+        if trigger {
+            facts.enumeration = true;
+            for tok in clause.iter().filter(|t| t.1 || t.2) {
+                if !facts.enum_strings.contains(&tok.0) {
+                    facts.enum_strings.push(tok.0.clone());
+                }
+            }
+        }
+
+        // --- Default (conditional defaults stay unresolved) ---
+        if facts.default.is_none() {
+            let mut conditional = false;
+            let mut value: Option<String> = None;
+            for (i, w) in clause.windows(2).enumerate() {
+                let is_defaults_to = w[0].0.eq_ignore_ascii_case("defaults")
+                    && w[1].0.eq_ignore_ascii_case("to");
+                let is_by_default =
+                    w[0].0.eq_ignore_ascii_case("by") && w[1].0.eq_ignore_ascii_case("default");
+                if is_defaults_to || is_by_default {
+                    let cond = clause[..i]
+                        .iter()
+                        .any(|t| t.0.eq_ignore_ascii_case("if")
+                            || t.0.eq_ignore_ascii_case("unless")
+                            || t.0.eq_ignore_ascii_case("when"));
+                    if cond {
+                        conditional = true;
+                        break;
+                    }
+                    let mut j = i + 2;
+                    if is_by_default {
+                        while j < clause.len() && matches!(clause[j].0.as_str(), "a" | "an" | "the") {
+                            j += 1;
+                        }
+                    }
+                    value = clause.get(j).map(|t| t.0.clone());
+                    break;
+                }
+            }
+            if conditional {
+                facts.diagnostics.push(SemanticDiagnostic {
+                    kind: "unresolved-conditional",
+                    field: String::new(),
+                    message: "conditional default kept as prose, not a structured default"
+                        .to_string(),
+                });
+            } else if let Some(v) = value {
+                facts.default = Some(v);
             }
         }
     }
-    Ok(Discriminator::None)
+
+    // --- Cross-clause validation (I3) ---
+    if let Some(c) = &facts.const_value {
+        if facts.enum_strings.len() > 1 {
+            facts.diagnostics.push(SemanticDiagnostic {
+                kind: "const-enum-conflict",
+                field: String::new(),
+                message: format!(
+                    "const {c:?} conflicts with multi-value enumeration {:?}; keeping enumeration",
+                    facts.enum_strings
+                ),
+            });
+            facts.const_value = None;
+        } else if let Some(d) = &facts.default {
+            if d != c {
+                facts.diagnostics.push(SemanticDiagnostic {
+                    kind: "const-enum-conflict",
+                    field: String::new(),
+                    message: format!("const {c:?} conflicts with default {d:?}; keeping const"),
+                });
+            }
+            facts.default = None;
+        }
+    }
+
+    Ok(facts)
 }
+
 
 impl Type {
     fn new(s: &str) -> Self {
@@ -424,55 +583,17 @@ impl Type {
         }
     }
 
-fn new_with_description(s: &str, description: TypeParsingUnit, field_name: &str) -> Result<Self> {
-        let default = sentence::parse_type_custom(Pattern::Default, description, |sentence| {
-            sentence.parts().first().map(|part| part.as_inner().clone())
-        })?;
+    fn new_with_description(
+        s: &str,
+        description: TypeParsingUnit,
+        field_name: &str,
+    ) -> Result<(Self, Vec<SemanticDiagnostic>)> {
         let min_max = sentence::parse_type_custom(Pattern::MinMax, description, |sentence| {
             let values = sentence.parts().first()?.as_inner();
             let mut split = values.split('-');
             let min = split.next()?.to_string();
             let max = split.next()?.to_string();
             Some((min, max))
-        })?;
-        let one_of = sentence::parse_type_custom(Pattern::OneOf, description, |sentence| {
-            // Scope: enumeration ends where an example or suffix
-            // clause begins. Truncating (not excluding) the whole
-            // sentence keeps a real enum that precedes the clause.
-            let all_parts = sentence.parts();
-            let mut cut = all_parts.len();
-            for i in 0..all_parts.len().saturating_sub(1) {
-                let pair = (&all_parts[i], &all_parts[i + 1]);
-                if (pair.0.as_inner() == "for" && pair.1.as_inner() == "example")
-                    || (pair.0.as_inner() == "end" && pair.1.as_inner() == "with")
-                {
-                    cut = i;
-                    break;
-                }
-            }
-            let sentence_parts = &all_parts[..cut];
-            // Quoted parts are kept even when numeric (“1” is a real
-            // list-label enum value); only unquoted numerics are
-            // dropped when mixed with string values.
-            let mut parts: Vec<(String, bool)> = sentence_parts
-                .iter()
-                .filter(|part| {
-                    part.has_quotes()
-                        || part.is_italic()
-                        || part.as_inner().chars().all(|c| c.is_ascii_digit())
-                })
-                .map(|part| (part.as_inner().clone(), part.has_quotes()))
-                .collect();
-            parts.dedup_by(|a, b| a.0 == b.0);
-
-            let is_everything_numeric =
-                parts.iter().all(|(w, _)| w.chars().all(|c| c.is_ascii_digit()));
-
-            if !is_everything_numeric {
-                parts.retain(|(w, quoted)| *quoted || !w.chars().all(|c| c.is_ascii_digit()));
-            }
-
-            Some(parts.into_iter().map(|(w, _)| w).collect::<Vec<_>>())
         })?;
 
         let (min, max) = if let Some((min, max)) = min_max {
@@ -482,7 +603,13 @@ fn new_with_description(s: &str, description: TypeParsingUnit, field_name: &str)
         };
 
         let plain_description = description.plain_text();
-        let always_const = discriminator_const_value(description, field_name)?;
+        let facts = extract_clause_facts(description, field_name)?;
+        let diagnostics = facts.diagnostics;
+
+        let resolve_default = |default: &Option<String>| -> Option<String> {
+            default.clone()
+        };
+        let _ = resolve_default;
 
         let ty = match Type::new(s) {
             Type::Integer {
@@ -498,25 +625,32 @@ fn new_with_description(s: &str, description: TypeParsingUnit, field_name: &str)
                         return Err(ParseError::TypeExtractionFailed(item));
                     }
                 };
-                let one_of = if let Some(values) = const_enum {
+                let mut one_of = if let Some(values) = const_enum {
                     values
-                } else if let Some(one_of) = one_of {
-                    // Integer enums keep only digit parts; quoted
-                    // non-numeric words in the same sentence are prose.
-                    one_of
-                        .into_iter()
-                        .filter(|x| x.chars().all(|c| c.is_ascii_digit()))
-                        .map(|x| x.parse::<i64>())
-                        .collect::<Result<_, ParseIntError>>()?
+                } else if !facts.enum_strings.is_empty() {
+                    // Integer enums keep only digit-parseable items;
+                    // quoted words in the same clause are prose.
+                    facts
+                        .enum_strings
+                        .iter()
+                        .filter_map(|x| x.parse::<i64>().ok())
+                        .collect()
                 } else {
                     type_one_of
                 };
+                if plain_description.contains("Pass 0 to") && !one_of.contains(&0) && !one_of.is_empty() {
+                    one_of.push(0);
+                }
 
                 Type::Integer {
                     // A prose "By default, ..." clause on an integer
                     // field (e.g. "By default, all photos...") is not a
                     // numeric default; ignore unparsable values.
-                    default: default.as_deref().and_then(|d| d.parse().ok()).or(type_default),
+                    default: facts
+                        .default
+                        .as_deref()
+                        .and_then(|d| d.parse().ok())
+                        .or(type_default),
                     min: min.as_deref().map(str::parse).transpose()?.or(type_min),
                     max: max.as_deref().map(str::parse).transpose()?.or(type_max),
                     one_of,
@@ -525,7 +659,8 @@ fn new_with_description(s: &str, description: TypeParsingUnit, field_name: &str)
             Type::Bool {
                 default: type_default,
             } => Type::Bool {
-                default: default
+                default: facts
+                    .default
                     .as_deref()
                     .and_then(|d| d.to_lowercase().parse().ok())
                     .or(type_default),
@@ -536,43 +671,65 @@ fn new_with_description(s: &str, description: TypeParsingUnit, field_name: &str)
                 max_len: type_max_len,
                 one_of: type_one_if,
                 const_value: type_const,
-            } if default.is_some()
-                || min.is_some()
-                || max.is_some()
-                || one_of.is_some()
-                || !matches!(always_const, Discriminator::None) =>
-            {
-                match always_const {
-                    Discriminator::Const(c) => {
-                        let cv = c.clone();
+            } => {
+                let has_enrichment = facts.const_value.is_some()
+                    || facts.default.is_some()
+                    || min.is_some()
+                    || max.is_some()
+                    || !facts.enum_strings.is_empty()
+                    || facts.enumeration;
+                if !has_enrichment {
+                    Type::String {
+                        default: type_default,
+                        min_len: type_min_len,
+                        max_len: type_max_len,
+                        one_of: type_one_if,
+                        const_value: type_const,
+                    }
+                } else {
+                    let min_len =
+                        min.as_deref().map(str::parse).transpose()?.or(type_min_len);
+                    let max_len =
+                        max.as_deref().map(str::parse).transpose()?.or(type_max_len);
+                    if let Some(c) = &facts.const_value {
                         Type::String {
                             default: None,
-                            min_len: min.as_deref().map(str::parse).transpose()?.or(type_min_len),
-                            max_len: max.as_deref().map(str::parse).transpose()?.or(type_max_len),
-                            one_of: vec![c],
-                            const_value: Some(cv),
+                            min_len,
+                            max_len,
+                            one_of: vec![c.clone()],
+                            const_value: Some(c.clone()),
+                        }
+                    } else if facts.enumeration {
+                        Type::String {
+                            default: facts.default.or(type_default),
+                            min_len,
+                            max_len,
+                            one_of: if facts.enum_strings.is_empty() {
+                                type_one_if
+                            } else {
+                                facts.enum_strings.clone()
+                            },
+                            const_value: type_const,
+                        }
+                    } else {
+                        Type::String {
+                            default: facts.default.or(type_default),
+                            min_len,
+                            max_len,
+                            one_of: if facts.enum_strings.is_empty() {
+                                type_one_if
+                            } else {
+                                facts.enum_strings.clone()
+                            },
+                            const_value: type_const,
                         }
                     }
-                    Discriminator::Enumeration => Type::String {
-                        default: None,
-                        min_len: min.as_deref().map(str::parse).transpose()?.or(type_min_len),
-                        max_len: max.as_deref().map(str::parse).transpose()?.or(type_max_len),
-                        one_of: one_of.unwrap_or(type_one_if),
-                        const_value: type_const,
-                    },
-                    Discriminator::None => Type::String {
-                        default: default.or(type_default),
-                        min_len: min.as_deref().map(str::parse).transpose()?.or(type_min_len),
-                        max_len: max.as_deref().map(str::parse).transpose()?.or(type_max_len),
-                        one_of: one_of.unwrap_or(type_one_if),
-                        const_value: type_const,
-                    },
                 }
             }
             x => x,
         };
 
-        Ok(ty)
+        Ok((ty, diagnostics))
     }
 
     pub fn extract_from_text(text: TypeParsingUnit) -> Result<Self> {

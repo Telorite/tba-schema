@@ -74,7 +74,7 @@ fn denominator_zero_is_sentinel_not_default() {
         panic!("expected integer");
     };
     assert_eq!(default, None, "0 is a sentinel value, never a default");
-    assert!(one_of.contains(&0), "sentinel 0 must be accepted: {one_of:?}");
+    assert!(one_of.contains(&0), "sentinel 0 must be accepted: {:?}", one_of);
     assert_eq!([one_of[0], one_of[1], one_of[2], one_of[3]], [1, 10, 100, 1000]);
 }
 
@@ -101,7 +101,7 @@ fn codec_examples_do_not_form_closed_enum() {
     let parsed = get(&html).unwrap();
     let (_, fields) = field_of(&parsed);
     let Type::String { one_of, .. } = &fields[0].kind else { panic!("expected string") };
-    assert!(one_of.is_empty(), "examples must not become a closed enum: {one_of:?}");
+    assert!(one_of.is_empty(), "examples must not become a closed enum: {:?}", one_of);
 }
 
 #[test]
@@ -125,7 +125,7 @@ fn username_suffix_is_not_a_string_enum() {
     let parsed = get(&html).unwrap();
     let (_, fields) = field_of(&parsed);
     let Type::String { one_of, .. } = &fields[0].kind else { panic!("expected string") };
-    assert!(one_of.is_empty(), "suffixes are not whole-string enum values: {one_of:?}");
+    assert!(one_of.is_empty(), "suffixes are not whole-string enum values: {:?}", one_of);
 }
 
 #[test]

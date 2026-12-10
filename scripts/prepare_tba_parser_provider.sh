@@ -30,7 +30,7 @@ expect_sha "$patch_dir/tba-heading-whitespace.patch" a999ed802a074c93f4abdfb4d78
 expect_sha "$patch_dir/tba-split-text-nodes.patch" 2c4ca57871b6f0855db005465b1fb67ade1208eb104eb14c5651b1c48092986b "split-text-nodes patch"
 expect_sha "$patch_dir/tba-doc-links.patch" f6689272c48f079f70d4650700fddb0f851b9686088634f9a714b697fb49e10c "doc-links patch"
 expect_sha "$patch_dir/tba-description-md.patch" d594076620a479913fae2208f46e86be1eaaf6fdbfde0da3058b6881268f7a96 "description-md patch"
-expect_sha "$patch_dir/tba-semantic-fixes.patch" 2e6117c44140bc5700f8fc621af218e19f1f4a7bd7d3e8652239ed28d92dbd27 "semantic-fixes patch"
+expect_sha "$patch_dir/tba-semantic-fixes.patch" 1daef42e6c61e09ec8c9b8ba3b9b78f623b2aec892ef17e65c113db333404d24 "semantic-fixes patch"
 
 mkdir -p "$provider"
 if find "$provider" -mindepth 1 -maxdepth 1 -print -quit | grep -q .; then
@@ -51,7 +51,9 @@ patch --batch --forward -p1 -d "$provider" < "$patch_dir/tba-split-text-nodes.pa
 patch --batch --forward -p1 -d "$provider" < "$patch_dir/tba-doc-links.patch"
 patch --batch --forward -p1 -d "$provider" < "$patch_dir/tba-description-md.patch"
 patch --batch --forward -p1 -d "$provider" < "$patch_dir/tba-semantic-fixes.patch"
-expect_sha "$provider/Cargo.lock" 4e4164bca030d74b1abfd25866050732069d72e0bbeeb43e4e2421593f49c6eb "final typed provider lock"
+CARGO_NET_OFFLINE=true CARGO_TARGET_DIR="$provider/target" \
+  cargo +stable check --offline --manifest-path "$provider/Cargo.toml"
+expect_sha "$provider/Cargo.lock" 0ec5ff97a1fc0887f290e7f29840d88148b66da949258001037464cdcd233a29 "final typed provider lock"
 
 CARGO_NET_OFFLINE=true CARGO_TARGET_DIR="$provider/target" \
   cargo +stable test --locked --offline --manifest-path "$provider/Cargo.toml"

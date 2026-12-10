@@ -9,7 +9,6 @@ use std::{mem, ops::Index, ptr, slice::SliceIndex};
 #[derive(Debug, PartialEq, Eq, Copy, Clone)]
 pub enum Pattern {
     ReturnType,
-    Default,
     MinMax,
     OneOf,
 }
@@ -22,29 +21,6 @@ impl Pattern {
                 SearcherPattern::default().by_word("returns").by_word("a"),
                 SearcherPattern::default().by_word("Returns").by_word("an"),
                 SearcherPattern::default().by_word("Returns"),
-            ],
-            Pattern::Default => vec![
-                SearcherPattern::default().by_word("By").by_word("default").with_offset(1),
-                SearcherPattern::default().by_word("Defaults").by_word("to"),
-                SearcherPattern::default()
-                    .by_word("defaults")
-                    .by_word("to")
-                    .exclude(),
-                SearcherPattern::default().by_word("defaults").by_word("to"),
-                SearcherPattern::default()
-                    .by_word("must")
-                    .by_word("be")
-                    .by_kind(PartKind::Italic)
-                    .with_offset(-1),
-                SearcherPattern::default()
-                    .by_word("must")
-                    .by_word("be")
-                    .by_quotes()
-                    .with_offset(-1),
-                SearcherPattern::default()
-                    .by_word("always")
-                    .by_quotes()
-                    .with_offset(-1),
             ],
             Pattern::MinMax => vec![
                 SearcherPattern::default()
