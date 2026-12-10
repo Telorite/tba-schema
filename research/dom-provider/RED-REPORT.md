@@ -58,3 +58,12 @@ in two paths; mutant updated to remove both sites.)
   (StrictlyIncreasing covered by oracle/mutation suites only).
 - No fuzzing of the HTML tokenizer itself (only prose semantics).
 - Minimizer is greedy token deletion, not full ddmin.
+
+## Stage 2 outcome (head 21c4ecc)
+
+- Generative oracle: 100,000 unique seeded cases pass (0 mismatches).
+- Implementation mutants: 6/6 detected with baseline control and
+  compile-vs-test classification (see mutation_run.py output in PR).
+- Snapshot diff vs predecessor: 195 facts changed, all classified
+  in SEMANTIC-DIFF.md; conditional defaults unresolved (9 fields);
+  positive controls intact (209 Bool-default-true, 426/194).
