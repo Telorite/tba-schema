@@ -69,9 +69,9 @@ MUTANTS = [
     (
         "M9-type-gate-removed",
         "src/semantics.rs",
-        'if ordering_required && matches!(ty, Type::Array(_)) {',
+        'if ordering_required && contains_array_branch(ty) {',
         'if ordering_required {',
-        'if ordering_required && matches!(ty, Type::Array(_)) {',
+        'if ordering_required && contains_array_branch(ty) {',
     ),
     (
         "M10-conflict-diagnostic-kind-changed",

@@ -23,16 +23,27 @@ pub enum Condition {
 }
 
 fn contains_unnegated(lower: &str, phrase: &str) -> bool {
-    // Sentence-local with a negation guard: "not required unless
-    // ..." / "not required if ..." must not fire the positive rule.
+    // Sentence-local with a negation guard over the preceding
+    // token window: "not required unless ...", "not necessarily
+    // required if ...", "no longer required unless ...", "it is
+    // false that it is required if ..." must not fire.
     lower.split('.').any(|sentence| {
         let mut from = 0;
         while let Some(pos) = sentence[from..].find(phrase) {
             let pos = from + pos;
             let before = sentence[..pos].trim_end();
-            let negated = before.ends_with("not")
-                || before.ends_with("never")
-                || before.ends_with("n't");
+            let toks: Vec<&str> = before
+                .split_whitespace()
+                .map(|t| t.trim_matches(|c| matches!(c, ',' | ';' | ':' | '(' | ')')))
+                .collect();
+            let window = &toks[toks.len().saturating_sub(6)..];
+            let negated = window.iter().enumerate().any(|(k, t)| {
+                *t == "not"
+                    || *t == "never"
+                    || t.ends_with("n't")
+                    || *t == "false"
+                    || (*t == "no" && window.get(k + 1).is_some_and(|n| *n == "longer"))
+            });
             if !negated {
                 return true;
             }
@@ -40,6 +51,14 @@ fn contains_unnegated(lower: &str, phrase: &str) -> bool {
         }
         false
     })
+}
+
+fn contains_array_branch(ty: &Type) -> bool {
+    match ty {
+        Type::Array(_) => true,
+        Type::Or(types) => types.iter().any(contains_array_branch),
+        _ => false,
+    }
 }
 
 fn contains_string_branch(ty: &Type) -> bool {
@@ -66,13 +85,25 @@ pub fn field_rules(ty: &Type, description: &str) -> Vec<FieldRule> {
         if !(sentence.contains("attach://") && sentence.contains("multipart/form-data")) {
             return false;
         }
-        let first = ["attach://", "multipart/form-data"]
+        let mut found: Vec<(usize, usize)> = ["attach://", "multipart/form-data"]
             .iter()
-            .filter_map(|p| sentence.find(p))
-            .min()
-            .unwrap_or(0);
-        let before = &sentence[..first];
-        !before.contains("not ") && !before.contains("never") && !before.contains("n't")
+            .filter_map(|p| sentence.find(p).map(|i| (i, i + p.len())))
+            .collect();
+        if found.len() < 2 {
+            return false;
+        }
+        found.sort();
+        let (first_start, first_end) = found[0];
+        let (second_start, _) = found[1];
+        let before = sentence[..first_start].replace("not only", "");
+        let between = &sentence[first_end..second_start];
+        let negated = before.contains("not ")
+            || before.contains("never")
+            || before.contains("n't")
+            || between.contains(" not ")
+            || between.contains(" never")
+            || between.contains("n't");
+        !negated
     });
     if multipart && contains_string_branch(ty) {
         rules.push(FieldRule::MultipartReference);
@@ -113,10 +144,24 @@ pub fn field_rules(ty: &Type, description: &str) -> Vec<FieldRule> {
             }));
         }
     }
-    // Both halves must co-occur in the same sentence.
+    // Both halves must co-occur in the same sentence, unnegated:
+    // "Never required if ... to a direct messages chat" and
+    // "...is not sent to a direct messages chat" must not fire.
     let dm_chat = clauses.split('.').any(|sentence| {
-        sentence.contains("required if the message")
-            && sentence.contains("to a direct messages chat")
+        if !(sentence.contains("required if the message")
+            && sentence.contains("to a direct messages chat"))
+        {
+            return false;
+        }
+        if !contains_unnegated(sentence, "required if the message") {
+            return false;
+        }
+        let dest = sentence.find("to a direct messages chat").unwrap_or(0);
+        let before_dest = sentence[..dest].trim_end();
+        !(before_dest.ends_with("not sent")
+            || before_dest.ends_with("not be sent")
+            || before_dest.ends_with("n't sent")
+            || before_dest.ends_with("never sent"))
     });
     if dm_chat {
         rules.push(FieldRule::RequiredWhen(
@@ -129,7 +174,7 @@ pub fn field_rules(ty: &Type, description: &str) -> Vec<FieldRule> {
     ) {
         rules.push(FieldRule::RequiredWhen(Condition::HtmlInlineVideoResult));
     }
-    if matches!(ty, Type::Array(_))
+    if contains_array_branch(ty)
         && contains_unnegated(
             &clauses,
             "must contain exactly one item for payments in telegram stars",
@@ -144,15 +189,17 @@ pub fn field_rules(ty: &Type, description: &str) -> Vec<FieldRule> {
     // and negation bind within the same sentence, and the rule
     // applies only to collections.
     let ordering_required = clauses.split('.').any(|sentence| {
-        let negated = sentence.contains("need not")
-            || sentence.contains("not required")
-            || sentence.contains("never");
-        !negated
-            && (sentence.contains("must be specified in a strictly increasing order")
-                || (sentence.contains("strictly increased")
-                    && (sentence.contains("must") || sentence.contains("required"))))
+        sentence.split(',').any(|segment| {
+            let negated = segment.contains("need not")
+                || segment.contains("not required")
+                || segment.contains("never");
+            !negated
+                && (segment.contains("must be specified in a strictly increasing order")
+                    || (segment.contains("strictly increased")
+                        && (segment.contains("must") || segment.contains("required"))))
+        })
     });
-    if ordering_required && matches!(ty, Type::Array(_)) {
+    if ordering_required && contains_array_branch(ty) {
         rules.push(FieldRule::StrictlyIncreasing);
     }
     rules

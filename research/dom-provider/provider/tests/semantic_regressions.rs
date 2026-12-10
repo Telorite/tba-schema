@@ -616,7 +616,7 @@ fn unquoted_enums_are_harvested() {
 }
 
 #[test]
-fn absolute_href_heading_is_error_not_panic() {
+fn absolute_href_heading_is_diagnostic_not_panic() {
     let html = r##"<h3>Recent changes</h3>
 <h4>November 22, 2026</h4>
 <p><strong>Bot API 10.5</strong></p>
@@ -625,7 +625,12 @@ fn absolute_href_heading_is_error_not_panic() {
 <p>A thing.</p>
 <table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody><tr><td>target</td><td>String</td><td>Level.</td></tr></tbody></table>"##;
-    assert!(get(html).is_err(), "absolute href must be a fallible error, not a panic");
+    let parsed = get(html).expect("absolute href must diagnose, not abort the parse");
+    assert!(
+        parsed.diagnostics.iter().any(|d| d.kind == "invalid-docs-link"),
+        "{:?}",
+        parsed.diagnostics
+    );
 }
 
 #[test]
@@ -706,4 +711,244 @@ fn richtext_sniff_requires_following_types_marker() {
     let parsed = get(html).unwrap();
     let ObjectData::Elements(items) = &parsed.objects[0].data else { panic!("elements") };
     assert_eq!(items.len(), 2, "unrelated prose must not be sniffed: {items:?}");
+}
+
+// ---- Invariant re-review round 2 ----
+
+#[test]
+fn invalid_const_enum_keeps_minmax_and_diagnoses_mixed_items() {
+    let k = field_kind(
+        "Values between 1 and 100. Must be one of 9223372036854775807 + 1, or 7.",
+        "Integer",
+    );
+    let Type::Integer { min, max, one_of, .. } = k else { panic!("integer") };
+    assert_eq!((min, max), (Some(1), Some(100)));
+    assert!(one_of.is_empty());
+
+    let html = doc_with_object_field("Must be one of x, or 7.", "Integer");
+    let parsed = get(&html).unwrap();
+    assert!(
+        parsed.diagnostics.iter().any(|d| d.kind == "invalid-numeric-enum"),
+        "{:?}",
+        parsed.diagnostics
+    );
+
+    let html = doc_with_object_field("Must be one of 9223372036854775807 + 1, or 7.", "Integer or Integer");
+    let parsed = get(&html).unwrap();
+    assert_eq!(
+        parsed.diagnostics.iter().filter(|d| d.kind == "invalid-numeric-enum").count(),
+        1,
+        "deduped across Or branches: {:?}",
+        parsed.diagnostics
+    );
+}
+
+#[test]
+fn minmax_type_aware_bounds_and_reversed_diag() {
+    let html = doc_with_object_field("Values between -5 and 5.", "String");
+    let parsed = get(&html).unwrap();
+    assert!(parsed.diagnostics.iter().any(|d| d.kind == "invalid-minmax"), "{:?}", parsed.diagnostics);
+
+    let html = doc_with_object_field("Values between 100 and 1.", "Integer");
+    let parsed = get(&html).unwrap();
+    assert!(parsed.diagnostics.iter().any(|d| d.kind == "invalid-minmax"), "{:?}", parsed.diagnostics);
+}
+
+#[test]
+fn must_be_predicates_case_insensitive_and_always_plain_forms() {
+    for desc in ["Type must be Unique.", "Type must be Valid.", "Type must be provided.", "Type must be greater.", "Type must be the as before."] {
+        let k = field_kind(desc, "String");
+        let Type::String { const_value, .. } = k else { panic!("string") };
+        assert_eq!(const_value, None, "{desc}");
+    }
+    let k = field_kind("Type must always be auto.", "String");
+    let Type::String { const_value, .. } = k else { panic!("string") };
+    assert_eq!(const_value.as_deref(), Some("auto"));
+    let k = field_kind("Type is always auto.", "String");
+    let Type::String { const_value, .. } = k else { panic!("string") };
+    assert_eq!(const_value.as_deref(), Some("auto"));
+    let k = field_kind("It must be auto.", "String");
+    let Type::String { const_value, .. } = k else { panic!("string") };
+    assert_eq!(const_value.as_deref(), Some("auto"));
+}
+
+#[test]
+fn negation_with_adverbs_and_contrast_boundary() {
+    let k = field_kind("Must be one of “a” or “b”, but need not be one of “c” or “d”.", "String");
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["a", "b"]);
+
+    for desc in [
+        "It need not ever be one of “a” or “b”.",
+        "It is not explicitly one of “a” or “b”.",
+        "It isn't one of “a” or “b”.",
+    ] {
+        let k = field_kind(desc, "String");
+        let Type::String { one_of, .. } = k else { panic!("string") };
+        assert!(one_of.is_empty(), "{desc}: {one_of:?}");
+    }
+}
+
+#[test]
+fn default_copula_variants() {
+    let k = field_kind("By default, the current mode is auto.", "String");
+    let Type::String { default, .. } = k else { panic!("string") };
+    assert_eq!(default.as_deref(), Some("auto"));
+
+    let k = field_kind("By default, the mode is set to auto.", "String");
+    let Type::String { default, .. } = k else { panic!("string") };
+    assert_eq!(default.as_deref(), Some("auto"));
+
+    let k = field_kind("By default, the mode is not auto.", "String");
+    let Type::String { default, .. } = k else { panic!("string") };
+    assert_eq!(default, None);
+
+    let k = field_kind("By default, the mode is a regular one.", "String");
+    let Type::String { default, .. } = k else { panic!("string") };
+    assert_eq!(default.as_deref(), Some("regular"));
+
+    let k = field_kind("By default, all photos are shown.", "String");
+    let Type::String { default, .. } = k else { panic!("string") };
+    assert_eq!(default, None);
+
+    let k = field_kind("Defaults to 1,000 items.", "Integer");
+    let Type::Integer { default, .. } = k else { panic!("integer") };
+    assert_eq!(default, Some(1000));
+}
+
+#[test]
+fn enum_tail_boundaries_and_prose_windows() {
+    let k = field_kind("Must be one of “a” or “b”, namely “x” or “y” are examples here today.", "String");
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["a", "b"]);
+
+    let k = field_kind("Must be one of “a” or “b” for “premium” or “free” users.", "String");
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["a", "b"]);
+
+    let k = field_kind("Either way, “a” or “b” are examples.", "String");
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert!(one_of.is_empty(), "{one_of:?}");
+
+    let k = field_kind("The mode is “x” “a” or “b”.", "String");
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["a", "b"]);
+}
+
+#[test]
+fn or_numeric_enum_does_not_leak_to_string_branch() {
+    let k = field_kind("Must be one of 1, 2, or 3.", "Integer or String");
+    let Type::Or(branches) = &k else { panic!("or") };
+    for b in branches {
+        match b {
+            Type::Integer { one_of, .. } => assert_eq!(one_of, &vec![1, 2, 3]),
+            Type::String { one_of, .. } => assert!(one_of.is_empty(), "leaked: {one_of:?}"),
+            other => panic!("unexpected {other:?}"),
+        }
+    }
+
+    let html = doc_with_object_field("Values between 1 and 10.", "Boolean");
+    let parsed = get(&html).unwrap();
+    assert!(
+        parsed.diagnostics.iter().any(|d| d.kind == "facts-on-unsupported-type"),
+        "{:?}",
+        parsed.diagnostics
+    );
+}
+
+#[test]
+fn field_rules_round2_negation_and_segments() {
+    let ty_str = Type::String { default: None, min_len: None, max_len: None, one_of: vec![], const_value: None };
+    for desc in [
+        "Never required if the message is sent to a direct messages chat.",
+        "Required if the message is not sent to a direct messages chat.",
+        "It is no longer required unless the message is sent as an ephemeral reply to a callback query.",
+        "It is not necessarily required if message_id is not specified.",
+        "It is false that it is required if message_id is not specified.",
+    ] {
+        let rules = field_rules(&ty_str, desc);
+        assert!(rules.is_empty(), "{desc} -> {rules:?}");
+    }
+
+    let rules = field_rules(&ty_str, "attach:// URLs are not supported in multipart/form-data requests.");
+    assert!(!rules.contains(&FieldRule::MultipartReference), "{rules:?}");
+    let rules = field_rules(&ty_str, "Not only attach:// but also multipart/form-data can be used here today.");
+    assert!(rules.contains(&FieldRule::MultipartReference), "{rules:?}");
+
+    let array_ty = Type::Array(Box::new(Type::Integer { default: None, min: None, max: None, one_of: vec![] }));
+    let rules = field_rules(&array_ty, "Items must be strictly increased, and need not be sorted by time.");
+    assert!(rules.contains(&FieldRule::StrictlyIncreasing), "{rules:?}");
+
+    let or_array = Type::Or(vec![array_ty.clone(), Type::String { default: None, min_len: None, max_len: None, one_of: vec![], const_value: None }]);
+    let rules = field_rules(&or_array, "Items must be specified in a strictly increasing order.");
+    assert!(rules.contains(&FieldRule::StrictlyIncreasing), "{rules:?}");
+}
+
+#[test]
+fn example_prefix_keeps_const_context_and_end_with_continues() {
+    let k = field_kind("For example “z”, the type must be photo.", "String");
+    let Type::String { const_value, .. } = k else { panic!("string") };
+    assert_eq!(const_value.as_deref(), Some("photo"));
+
+    let k = field_kind("Name must end with “bot” and must be one of “a” or “b”.", "String");
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["a", "b"]);
+}
+
+#[test]
+fn and_lists_and_plain_either_forms() {
+    let k = field_kind("Must be one of a, b, and c.", "String");
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["a", "b", "c"]);
+
+    let k = field_kind("Must be one of 1, 2, and 3.", "Integer");
+    let Type::Integer { one_of, .. } = k else { panic!("integer") };
+    assert_eq!(one_of, vec![1, 2, 3]);
+
+    let k = field_kind("Can be 1, 2 and 3.", "Integer");
+    let Type::Integer { one_of, .. } = k else { panic!("integer") };
+    assert_eq!(one_of, vec![1, 2, 3]);
+
+    let k = field_kind("Choose one of a, b, or c.", "String");
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["a", "b", "c"]);
+
+    let k = field_kind("Mode can be either auto or manual.", "String");
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["auto", "manual"]);
+}
+
+#[test]
+fn li_kinds_and_containers_preserved() {
+    let k = field_kind("Must be one of <ul><li><code>a</code></li><li><code>b</code></li></ul> or “c”.", "String");
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["a", "b", "c"]);
+
+    let k = field_kind("Must be one of <div><ul><li>“a”</li><li>“b”</li></ul></div> or “c”.", "String");
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["a", "b", "c"]);
+
+    let k = field_kind("Must be one of <span>“a”</span> or <span>“b”</span>.", "String");
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["a", "b"]);
+
+    let k = field_kind("Must be one of “high<br>quality” or “low”.", "String");
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["high quality", "low"]);
+}
+
+#[test]
+fn richtext_marker_exact_and_either_required() {
+    let html = r##"<h3>Recent changes</h3>
+<h4>November 22, 2026</h4>
+<p><strong>Bot API 10.5</strong></p>
+<h3>Getting updates</h3>
+<h4><a href="#thing">Thing</a></h4>
+<p>A String of letters is mentioned first, or any of the following typesetting rules:</p>
+<ul><li>Foo</li><li>Bar</li></ul>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+<tbody><tr><td>target</td><td>String</td><td>Level.</td></tr></tbody></table>"##;
+    let parsed = get(html).unwrap();
+    let ObjectData::Elements(items) = &parsed.objects[0].data else { panic!("elements") };
+    assert_eq!(items.len(), 2, "{items:?}");
 }

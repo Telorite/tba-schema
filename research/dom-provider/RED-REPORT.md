@@ -1,5 +1,8 @@
 # Stage 1 red baseline (test infrastructure only, parser untouched)
 
+> Superseded as a description of current state by "Final re-review
+> round outcome" below; kept as the historical Stage-1 record.
+
 Base parser: PR #5 head `672d28d` (pre-stabilization-round-3 fixes are
 stashed separately and NOT part of this baseline except where the
 committed code already contains them).
@@ -61,6 +64,9 @@ in two paths; mutant updated to remove both sites.)
 
 ## Stage 2 outcome (head 21c4ecc)
 
+> Superseded by the final re-review round below (mutants now 10/10,
+> snapshot 196 classified facts).
+
 - Generative oracle: 100,000 unique seeded cases pass (0 mismatches).
 - Implementation mutants: 6/6 detected with baseline control and
   compile-vs-test classification (see mutation_run.py output in PR).
@@ -71,7 +77,7 @@ in two paths; mutant updated to remove both sites.)
 ## Final re-review round outcome
 
 - Generative oracle: 100,000 distinct HTML inputs, 63,655 distinct
-  normalized ASTs, 36 distinct AST shapes; 0 mismatches. Diagnostic
+  generated ASTs (Debug form, filler-independent), 36 distinct AST shapes; 0 mismatches. Diagnostic
   messages (incl. condition direction) are part of the projection.
 - Implementation mutants: 10/10 detected (sentinel, always-const,
   example-clause, by-default, quoted-numerics, conditional-default,
@@ -86,3 +92,18 @@ in two paths; mutant updated to remove both sites.)
   prose + diagnostic; facts on Float/Object/Array carriers stay
   prose + diagnostic; RichText sniffing requires the
   "any of the following types" marker.
+
+## Invariant re-review round 2 outcome
+
+All 17 executed counterexample classes re-fixed at the root
+(per-window negation incl. adverbs/contractions, harvest tail
+boundaries, and-lists, copula defaults, MinMax type-aware bounds,
+field_rules segment locality, RichText exact marker + either gate,
+li/ul/div/span inline-kind walks, per-node link fallbacks,
+summary arg md/links). Snapshot type facts and diagnostics are
+unchanged vs the previous candidate; only summary arg
+description_md/links were added. Mutants: 10/10 with updated
+markers. Documented remaining limits: multiword unquoted enum
+values (commas are not retained by the sentence lexer), DOM
+subtree truncation beyond depth 256, element enum/default facts
+on Array carriers (diagnosed, kept as prose).

@@ -40,7 +40,8 @@ fn parsed_summary(parsed: &Parsed) -> serde_json::Value {
         let args: Vec<_> = match &method.args {
             MethodArgs::No => vec![],
             MethodArgs::Yes(args) | MethodArgs::WithMultipart(args) => args.iter().map(|arg| json!({
-                "name":arg.name, "type":type_summary(&arg.kind), "required":arg.required, "description":arg.description
+                "name":arg.name, "type":type_summary(&arg.kind), "required":arg.required, "description":arg.description, "description_md":arg.description_md,
+                "links":arg.links.iter().map(|(text, href)| json!({"text":text, "href":href})).collect::<Vec<_>>()
             })).collect(),
         };
         json!({"name":method.name, "docs_link":method.docs_link, "return_type":type_summary(&method.return_type), "description":method.description, "description_md":method.description_md,

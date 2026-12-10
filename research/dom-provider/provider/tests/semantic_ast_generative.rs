@@ -85,7 +85,7 @@ fn generative_ast_roundtrip_100k_unique() {
     assert_eq!(unique.len(), 100_000, "all generative inputs distinct");
     assert!(
         unique_asts.len() >= 60_000,
-        "distinct normalized ASTs (values matter): {}",
+        "distinct generated ASTs (values matter): {}",
         unique_asts.len()
     );
     eprintln!(

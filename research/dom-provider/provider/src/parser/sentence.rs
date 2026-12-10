@@ -364,18 +364,24 @@ impl QuoteState {
 
 fn descendant_text(node: NodeRef<Node>) -> String {
     let mut out = String::new();
+    // Document-order iterative DFS (children pushed reversed so
+    // popping yields source order).
     let mut stack: Vec<NodeRef<Node>> = vec![node];
-    // Iterative DFS in document order.
-    let mut order: Vec<NodeRef<Node>> = Vec::new();
     while let Some(n) = stack.pop() {
-        order.push(n);
-        for child in n.children() {
-            stack.push(child);
-        }
-    }
-    for n in order.into_iter().rev() {
         if let Node::Text(t) = n.value() {
+            // Separate words split by markup (<br>, <span>) with a
+            // space instead of merging them ("highquality").
+            let need_space = out.chars().last().is_some_and(|c| c.is_alphanumeric())
+                && t.text.chars().next().is_some_and(|c| c.is_alphanumeric());
+            if need_space {
+                out.push(' ');
+            }
             out.push_str(&t.text);
+            continue;
+        }
+        let children: Vec<NodeRef<Node>> = n.children().collect();
+        for child in children.into_iter().rev() {
+            stack.push(child);
         }
     }
     out
@@ -395,145 +401,145 @@ fn parse_node_depth(
     let mut quote_part_start = 0;
     let mut paren = false;
 
+    macro_rules! lex_text_into {
+        ($owned:expr) => {{
+            let text_owned: String = $owned;
+            let text_str: &str = &text_owned;
+            let lexer = SentenceLexer::lexer(text_str);
+            for (token, span) in lexer.spanned() {
+                let lexeme = &text_str[span.start..span.end];
+                let token = match token {
+                    Ok(token) => token,
+                    Err(()) => {
+                        return Err(ParseError::Lexer {
+                            lexeme: lexeme.to_string(),
+                            input: text_str.to_string(),
+                            span,
+                        });
+                    }
+                };
+                match token {
+                    SentenceLexer::FileExt => {
+                        parts.push(Part::new(lexeme.to_string()));
+                    }
+                    SentenceLexer::Word if !paren => {
+                        parts.push(Part::new(lexeme.to_string()));
+                    }
+                    SentenceLexer::Dot if !paren && quote != QuoteState::Left => {
+                        sentences.push(Sentence {
+                            parts: mem::take(&mut parts),
+                        });
+                    }
+                    SentenceLexer::Quote if !paren => {
+                        quote = quote.next_state();
+                        match quote {
+                            QuoteState::Left => {
+                                quote_part_start = parts.len();
+                            }
+                            QuoteState::Right => {
+                                let part = parts
+                                    .drain(quote_part_start..)
+                                    .map(|part| part.inner)
+                                    .join(" ");
+                                parts.push(Part::new(part).with_quotes(true));
+                                quote_part_start = 0;
+                                quote = QuoteState::None;
+                            }
+                            QuoteState::None => unreachable!(),
+                        }
+                    }
+                    SentenceLexer::LParen => paren = true,
+                    SentenceLexer::RParen => paren = false,
+                    _ => continue,
+                }
+            }
+        }};
+    }
+    macro_rules! walk_into {
+        ($root:expr) => {{
+            let mut stack: Vec<NodeRef<Node>> = $root
+                .children()
+                .collect::<Vec<_>>()
+                .into_iter()
+                .rev()
+                .collect();
+            while let Some(n) = stack.pop() {
+                match n.value() {
+                    Node::Text(t) => {
+                        let owned = t.text.clone();
+                        lex_text_into!(owned);
+                    }
+                    Node::Element(e) => match e.name() {
+                        "code" => parts.push(Part::code(descendant_text(n))),
+                        "em" => parts.push(Part::italic(descendant_text(n))),
+                        "strong" => parts.push(Part::bold(descendant_text(n))),
+                        "a" => {
+                            let text = descendant_text(n);
+                            match e.a_href() {
+                                Ok(link) => parts.push(Part::link(text, link.to_string())),
+                                Err(_) => parts.push(Part::new(text)),
+                            }
+                        }
+                        "img" => {
+                            parts.push(Part::new(e.attr("alt").unwrap_or("").to_string()))
+                        }
+                        "br" => {}
+                        _ => {
+                            let ch: Vec<NodeRef<Node>> = n.children().collect();
+                            for c in ch.into_iter().rev() {
+                                stack.push(c);
+                            }
+                        }
+                    },
+                    _ => {}
+                }
+            }
+        }};
+    }
+
+
     for node in elem.children() {
         match node.value() {
             Node::Text(text) => {
-                let lexer = SentenceLexer::lexer(text);
-                for (token, span) in lexer.spanned() {
-                    let lexeme = &text[span.start..span.end];
-
-                    let token = match token {
-                        Ok(token) => token,
-                        Err(()) => {
-                            return Err(ParseError::Lexer {
-                                lexeme: lexeme.to_string(),
-                                input: text.to_string(),
-                                span,
-                            });
-                        }
-                    };
-
-                    match token {
-                        SentenceLexer::FileExt => {
-                            let part = Part::new(lexeme.to_string());
-                            parts.push(part);
-                        }
-                        SentenceLexer::Word if !paren => {
-                            let part = Part::new(lexeme.to_string());
-                            parts.push(part);
-                        }
-                        SentenceLexer::Dot if !paren && quote != QuoteState::Left => {
-                            sentences.push(Sentence {
-                                parts: mem::take(&mut parts),
-                            });
-                        }
-                        SentenceLexer::Quote if !paren => {
-                            quote = quote.next_state();
-
-                            match quote {
-                                QuoteState::Left => {
-                                    quote_part_start = parts.len();
-                                }
-                                QuoteState::Right => {
-                                    let part = parts
-                                        .drain(quote_part_start..)
-                                        .map(|part| part.inner)
-                                        .join(" ");
-                                    let part = Part::new(part).with_quotes(true);
-                                    parts.push(part);
-
-                                    quote_part_start = 0;
-                                    quote = QuoteState::None;
-                                }
-                                QuoteState::None => unreachable!(),
-                            }
-                        }
-                        SentenceLexer::LParen => paren = true,
-                        SentenceLexer::RParen => paren = false,
-                        _ => continue,
-                    }
-                }
+                lex_text_into!(text.text.clone());
             }
             Node::Element(elem) if matches!(elem.name(), "li" | "ul" | "ol") => {
-                // List content is lexed inline with the current
-                // quote/paren state: a quoted value spanning an
-                // <li> ("\u{201c}a <li>b\u{201d}") stays one quoted part,
-                // and a <ul> enumeration joins the surrounding
-                // clause instead of becoming invisible.
-                let owned = descendant_text(node);
-                let text = owned.as_str();
-                let lexer = SentenceLexer::lexer(text);
-                for (token, span) in lexer.spanned() {
-                    let lexeme = &text[span.start..span.end];
-                    let token = match token {
-                        Ok(token) => token,
-                        Err(()) => {
-                            return Err(ParseError::Lexer {
-                                lexeme: lexeme.to_string(),
-                                input: text.to_string(),
-                                span,
-                            });
-                        }
-                    };
-                    match token {
-                        SentenceLexer::FileExt => {
-                            parts.push(Part::new(lexeme.to_string()));
-                        }
-                        SentenceLexer::Word if !paren => {
-                            parts.push(Part::new(lexeme.to_string()));
-                        }
-                        SentenceLexer::Dot if !paren && quote != QuoteState::Left => {
-                            sentences.push(Sentence {
-                                parts: mem::take(&mut parts),
-                            });
-                        }
-                        SentenceLexer::Quote if !paren => {
-                            quote = quote.next_state();
-                            match quote {
-                                QuoteState::Left => {
-                                    quote_part_start = parts.len();
-                                }
-                                QuoteState::Right => {
-                                    let part = parts
-                                        .drain(quote_part_start..)
-                                        .map(|part| part.inner)
-                                        .join(" ");
-                                    parts.push(Part::new(part).with_quotes(true));
-                                    quote_part_start = 0;
-                                    quote = QuoteState::None;
-                                }
-                                QuoteState::None => unreachable!(),
-                            }
-                        }
-                        SentenceLexer::LParen => paren = true,
-                        SentenceLexer::RParen => paren = false,
-                        _ => continue,
-                    }
-                }
+                // List content is walked inline with the current
+                // quote/paren state and inline-element kinds
+                // preserved: a quoted value spanning an <li> stays
+                // one quoted part, <code>/<a> items in a <ul> stay
+                // value tokens, and words split by <br>/<span> are
+                // not merged.
+                walk_into!(node);
             }
             Node::Element(elem) if !paren => {
                 let text = (!descendant_text(node).is_empty())
                     .then(|| descendant_text(node));
 
                 let part = match (elem.name(), text) {
-                    ("a", Some(text)) => {
-                        let link = elem.a_href()?;
-                        Some(Part::link(text, link.to_string()))
-                    }
-                    ("a", None) => {
-                        let link = elem.a_href()?;
-                        Some(Part::new(link.to_string()))
-                    }
+                    ("a", Some(text)) => match elem.a_href() {
+                        Ok(link) => Some(Part::link(text, link.to_string())),
+                        // A link without href degrades to its text
+                        // instead of aborting the whole parse.
+                        Err(_) => Some(Part::new(text)),
+                    },
+                    ("a", None) => match elem.a_href() {
+                        Ok(link) => Some(Part::new(link.to_string())),
+                        Err(_) => None,
+                    },
                     ("em", Some(text)) => Some(Part::italic(text)),
                     ("code", Some(text)) => Some(Part::code(text)),
                     ("strong", Some(text)) => Some(Part::bold(text)),
                     ("img", _) => {
-                        let alt = elem.attr("alt").ok_or(ParseError::MissingAlt)?;
+                        let alt = elem.attr("alt").unwrap_or("");
                         Some(Part::new(alt.to_string()).with_quotes(quote == QuoteState::Left))
                     }
                     ("br", _) => None,
+                    // Container tags (div/span/section/...): walk
+                    // children inline instead of dropping the
+                    // subtree ("<div><ul>...</ul></div>").
                     _ => {
-                        log::warn!("Tag {} skipped", elem.name());
+                        walk_into!(node);
                         None
                     }
                 };

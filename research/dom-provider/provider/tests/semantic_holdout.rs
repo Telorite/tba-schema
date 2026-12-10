@@ -43,8 +43,10 @@ fn holdout_const_with_unrelated_negation() {
         "Type of the media, must be photo. The preview need not be shown.",
         "String",
     ));
-    let Type::String { const_value, .. } = &kind else { panic!("string") };
+    let Type::String { const_value, default, one_of, .. } = &kind else { panic!("string") };
     assert_eq!(*const_value, Some("photo".to_string()));
+    assert_eq!(*default, None, "no default may be invented");
+    assert_eq!(one_of, &vec!["photo".to_string()], "const representation is a single-element one_of, nothing more");
 }
 
 #[test]
@@ -61,6 +63,8 @@ fn holdout_example_before_enum_does_not_block_enum() {
         "Level, for example “trivial”. Must be one of “low”, “high”, or “auto”.",
         "String",
     ));
-    let Type::String { one_of, .. } = &kind else { panic!("string") };
+    let Type::String { const_value, default, one_of, .. } = &kind else { panic!("string") };
     assert_eq!(one_of, &vec!["low".to_string(), "high".to_string(), "auto".to_string()]);
+    assert_eq!(*const_value, None, "enum must not collapse to a const");
+    assert_eq!(*default, None, "no default may be invented");
 }

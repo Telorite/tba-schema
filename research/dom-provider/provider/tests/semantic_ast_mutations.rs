@@ -38,7 +38,7 @@ fn mutant_const_default_swap_detected() {
     let as_default = Ast::Default("photo".into());
     assert_eq!(project_ast(&as_const), normalize(&as_const));
     assert_eq!(project_ast(&as_default), normalize(&as_default));
-    assert_ne!(normalize(&as_const), normalize(&as_default));
+    assert_ne!(project_ast(&as_default), normalize(&as_const), "const/default swap must be visible in parser output");
 }
 
 #[test]
@@ -57,24 +57,21 @@ fn mutant_condition_direction_if_vs_unless() {
         condition: "x is specified".into(),
         trailing: false,
     };
-    let unless_form = Ast::ConditionalDefault {
+    let unless_form = Ast::UnlessDefault {
         value: "a".into(),
-        condition: "x is not specified".into(),
-        trailing: false,
+        condition: "x is specified".into(),
     };
-    let _ = &unless_form;
     // Diagnostics must record the direction, so the two facts differ.
     let html_if = {
         let mut rng = common::Rng::new(9);
         let (d, t) = common::render(&if_form, &mut rng);
         doc_for(&d, t, "target")
     };
-    let _ = &unless_form;
-    let html_unless = doc_for(
-        "Unless x is specified, defaults to “a”.",
-        "String",
-        "target",
-    );
+    let html_unless = {
+        let mut rng = common::Rng::new(10);
+        let (d, t) = common::render(&unless_form, &mut rng);
+        doc_for(&d, t, "target")
+    };
     let p_if = tba_parser::get(&html_if).unwrap();
     let p_unless = tba_parser::get(&html_unless).unwrap();
     let msg_if = p_if.diagnostics.iter().map(|d| d.message.clone()).collect::<Vec<_>>().join(";");
@@ -136,6 +133,24 @@ fn mutant_partial_arithmetic_is_diagnostic_not_operands() {
         parsed.diagnostics.iter().any(|d| d.kind == "invalid-numeric-enum"
             && d.message.contains("9223372036854775807 * 2")),
         "diagnostic names the item: {:?}",
+        parsed.diagnostics
+    );
+}
+
+#[test]
+fn mutant_trailing_for_direction_is_pinned() {
+    let html = doc_for(
+        "Defaults to “true” for promotions of channel administrators.",
+        "String",
+        "target",
+    );
+    let parsed = tba_parser::get(&html).unwrap();
+    assert!(
+        parsed
+            .diagnostics
+            .iter()
+            .any(|d| d.kind == "unresolved-conditional" && d.message.contains("(for)")),
+        "{:?}",
         parsed.diagnostics
     );
 }
