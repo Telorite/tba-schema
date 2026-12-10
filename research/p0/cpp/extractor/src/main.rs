@@ -1762,12 +1762,18 @@ mod tests {
 
     #[test]
     fn walker_cores_never_panic_on_mutated_fixtures() {
+        // Non-vacuity: count iterations where cores actually found
+        // scoped bodies / emitted fields, and require a healthy
+        // fraction - an always-empty walker must fail here.
         let helpers: HashMap<String, String> = HashMap::from([
             ("get_integer_arg".into(), "clamp".into()),
             ("get_required_string_arg".into(), "reject-if-empty".into()),
         ]);
         let consts: BTreeMap<String, i64> = BTreeMap::new();
         let mut rng: u64 = 0x1234_5678_9ABC_DEF0;
+        let mut reads_seen = 0usize;
+        let mut scoped_classified = 0usize;
+        let mut serializer_fields_seen = 0usize;
         for _ in 0..256 {
             let mut fixture = handler_fixture(true);
             for obj in fixture.iter_mut() {
@@ -1776,6 +1782,9 @@ mod tests {
             // Must not panic; facts, if any, only reference helpers
             // from the registry or direct-query-arg.
             let facts = handler_facts_from_objs(&fixture, &helpers, &consts, &|_| None);
+            if !facts.reads.is_empty() {
+                reads_seen += 1;
+            }
             for f in &facts.reads {
                 assert!(
                     helpers.contains_key(&f.helper) || f.helper == "direct-query-arg",
@@ -1783,14 +1792,40 @@ mod tests {
                     f.helper
                 );
             }
-            let c = classify_from_objs(&fixture, "get_integer_arg");
+            // Also classify against a get_integer_arg definition
+            // fixture so the scoped-classifier arm is exercised.
+            let clamp_fixture = vec![json!({"kind": "CXXMethodDecl", "name": "get_integer_arg", "inner": [
+                {"kind": "CompoundStmt", "inner": [call("clamp", vec![declref("value")])]}
+            ]})];
+            let c = classify_from_objs(&clamp_fixture, "get_integer_arg");
+            if c.kind != "no-definition" {
+                scoped_classified += 1;
+            }
             assert!(
                 ["clamp", "reject-if-empty", "reject", "default-if-empty", "coerce-bool", "delegate-parser", "delegate-or-unknown", "no-definition"].contains(&c.kind.as_str()),
                 "unexpected classifier kind {}",
                 c.kind
             );
-            let (fields, _found, _) = serializer_fields_from_objs(&fixture, "JsonFake", &|_| None);
-            let fixture_text = serde_json::to_string(&fixture).unwrap();
+            // Serializer arm: use the dedicated JsonFake fixture so
+            // the target record exists before mutation.
+            let ser_fixture = vec![json!({"kind": "CXXRecordDecl", "name": "JsonFake", "inner": [
+                {"kind": "CXXMethodDecl", "name": "store", "inner": [
+                    {"kind": "CompoundStmt", "inner": [
+                        {"kind": "CXXOperatorCallExpr", "inner": [
+                            {"kind": "ImplicitCastExpr", "inner": [
+                                {"kind": "DeclRefExpr", "referencedDecl": {"name": "operator()"},
+                                 "type": {"qualType": "JsonObjectScope &(Slice, const long &)"}}
+                            ]},
+                            strlit("type"), strlit("photo")
+                        ]}
+                    ]}
+                ]}
+            ]})];
+            let (fields, _found, _) = serializer_fields_from_objs(&ser_fixture, "JsonFake", &|_| None);
+            if !fields.is_empty() {
+                serializer_fields_seen += 1;
+            }
+            let fixture_text = serde_json::to_string(&ser_fixture).unwrap();
             for f in &fields {
                 if let Some(cv) = &f.const_value {
                     for part in cv.split('|') {
@@ -1803,6 +1838,9 @@ mod tests {
             }
             let _ = inventory_from_objs(&fixture, &|_| None);
         }
+        assert!(reads_seen >= 100, "fuzz must exercise real reads, got {reads_seen}/256");
+        assert!(scoped_classified >= 100, "classifier scoping must be exercised, got {scoped_classified}/256");
+        assert!(serializer_fields_seen >= 100, "serializer walk must be exercised, got {serializer_fields_seen}/256");
     }
 
     #[test]
@@ -1822,6 +1860,7 @@ mod tests {
         let set1: std::collections::BTreeSet<&str> = f1.reads.iter().map(|f| f.field.as_str()).collect();
         let set2: std::collections::BTreeSet<&str> = f2.reads.iter().map(|f| f.field.as_str()).collect();
         assert_eq!(set1, set2, "statement reorder must preserve read set");
+        assert_eq!(set1.len(), 2, "reorder fixture must actually produce both reads: {set1:?}");
         // Unrelated extra function must not change classification
         // (classifier scopes to the named definition body only).
         let mut with_extra = vec![json!({"kind": "CXXMethodDecl", "name": "get_integer_arg", "inner": [
@@ -1831,6 +1870,20 @@ mod tests {
             {"kind": "CompoundStmt", "inner": [call("Error", vec![intlit("400")])]}
         ]}));
         assert_eq!(classify_from_objs(&with_extra, "get_integer_arg").kind, "clamp");
+        // Discriminating scoping case: target body has NO patterns;
+        // the unrelated Error function must not leak into its kind.
+        let bare_target = vec![json!({"kind": "CXXMethodDecl", "name": "get_integer_arg", "inner": [
+            {"kind": "CompoundStmt", "inner": [declref("value")]}
+        ]})];
+        let mut discriminating = bare_target.clone();
+        discriminating.push(json!({"kind": "CXXMethodDecl", "name": "unrelated", "inner": [
+            {"kind": "CompoundStmt", "inner": [call("Error", vec![intlit("400")])]}
+        ]}));
+        assert_eq!(
+            classify_from_objs(&discriminating, "get_integer_arg").kind,
+            "delegate-or-unknown",
+            "unrelated Error body must not leak into scoped classification"
+        );
         // Renaming the query parameter drops reads (pinned
         // first_is_query semantics of the real extractor).
         let renamed = vec![json!({"kind": "CompoundStmt", "inner": [
