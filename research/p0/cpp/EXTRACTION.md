@@ -170,6 +170,38 @@ target/debug/compare \
   insufficient-evidence / cpp-extractor-error (depth-2 and
   shared-delegate attribution limits, 260 entries).
 
+## Deepening cycle results (comparator v2 + extractor fixpoint + objects)
+
+- Comparator v2: per-property Equal/Different/Unknown/NotApplicable
+  over ALL reads (no list[0]); overall Equal 117 / Different 278 /
+  Unknown 792 arg entries. No Equal without evidence: downstream-only
+  presence, weak-reject required, doc-null bounds and string/bool
+  defaults are Unknown by construction. Method assessments:
+  multipart, return_type (190 Unknown - serializer coverage direct
+  for only 5 methods).
+- Extractor: call-graph fixpoint downstream expansion (45 delegate
+  functions, closure reached, budget not exhausted); td_api request
+  types from make_object return types (191 methods, junk-free);
+  inter-field has_arg dependencies (30, 4 cross-field);
+  discriminator const writes (216 fields, root-literal only,
+  ternary joined with `|`).
+- Objects: 159/426 matched a serializer (after alias map);
+  88 input-only decoders; 92 union subtypes via base serializer;
+  39 union bases without field lists; residual no-serializer 48
+  (insufficient-evidence generic serialization). Zero-field
+  serializers are emitted and classified by store kind; WebhookActor
+  JsonUpdate scanned; json_store_* delegates expanded.
+- Specimen round-trip: synthetic fake-Client TU through real
+  Clang -> extractor -> hand-written oracle (9 cases incl. macro
+  line resolution, lambda reads, delegate chains).
+- Mutation campaign: 14/14 compiled mutants detected
+  (extractor + comparator), baseline PASS.
+- DOM provider fixes from independent HTML audit: fallback range
+  extraction (bare/between/from-to/at-least/up-to-characters/
+  arithmetic forms; byte units, ISO suffixes, conditional hex
+  ranges excluded), integer always-consts, `is N by default`.
+  Snapshot vs predecessor: 242 classified facts, 0 unclassified.
+
 ## Limitations
 
 - Static extraction only: downstream validation inside TDLib is

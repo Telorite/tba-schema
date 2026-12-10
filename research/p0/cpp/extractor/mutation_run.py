@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Implementation mutation runner for the C++ extractor crate.
+
+Usage: python3 mutation_run.py <extractor-dir> <work-root>
+Exit 0 iff baseline passes and every mutant is DETECTED by tests.
+A mutant counts as detected only if it compiles and at least one
+test fails; compile errors are reported separately (runner bug).
+
+Mutants target walker/classifier/comparator logic verified by the
+in-crate unit tests, the comparator binary test, and the real-Clang
+specimen round-trip test.
+"""
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+PROVIDER = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent
+WORK = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("/tmp/opencode/cpp-mutants")
+WORK.mkdir(parents=True, exist_ok=True)
+
+# (id, relpath, old, new, expected_replacements)
+MUTANTS = [
+    ("M1-clamp-classification-removed", "src/main.rs",
+     'if patterns.contains(&"clamp".to_string()) {',
+     'if false && patterns.contains(&"clamp".to_string()) {', 1),
+    ("M2-reject-conjunct-dropped", "src/main.rs",
+     'patterns.contains(&"status-error".to_string()) && patterns.contains(&"empty-check".to_string())',
+     'patterns.contains(&"status-error".to_string())', 1),
+    ("M3-ternary-const-removed", "src/main.rs",
+     'if kind(cur) == "ConditionalOperator" {',
+     'if false && kind(cur) == "ConditionalOperator" {', 1),
+    ("M4-condition-stack-leak", "src/main.rs",
+     'conds.pop();',
+     'let _ = &conds;', 1),
+    ("M5-line-offset-fallback-removed", "src/main.rs",
+     'Some(offset_line(&self.line_starts, off))',
+     'None', 1),
+    ("M6-expansionloc-preference-removed", "src/main.rs",
+     'deep_loc(range, true)',
+     'deep_loc(range, false)', 1),
+    ("M7-inventory-dedup-removed", "src/main.rs",
+     'if seen.insert(m.clone()) {',
+     'if seen.insert(m.clone()) || true {', 1),
+    ("M8-downstream-fixpoint-disabled", "src/main.rs",
+     'while !frontier.is_empty() && wave < 32 && fn_cache.len() < 800 {',
+     'while false && !frontier.is_empty() && wave < 32 && fn_cache.len() < 800 {', 1),
+    ("M9-negative-literal-sign-dropped", "src/main.rs",
+     'if kind(a) == "UnaryOperator"',
+     'if false && kind(a) == "UnaryOperator"', 1),
+    ("M10-downstream-presence-equal", "src/bin/compare.rs",
+     'put(&mut props, "presence", "Unknown", "documented; observed only via downstream delegates (shared-parser attribution)".into());',
+     'put(&mut props, "presence", "Equal", "documented; observed only via downstream delegates (shared-parser attribution)".into());', 1),
+    ("M11-first-read-wins-inverted", "src/bin/compare.rs",
+     'let o = list[0];',
+     'let o = list[list.len() - 1];', 1),
+    ("M12-reject-if-empty-not-required", "src/bin/compare.rs",
+     'hkind == "reject-if-empty" || hkind == "reject"',
+     'hkind == "reject"', 1),
+    ("M13-downstream-fallback-removed", "src/bin/compare.rs",
+     'let oa_list = obs_args.get(fname).or_else(|| downstream_args.get(fname));',
+     'let oa_list = obs_args.get(fname);', 1),
+    ("M14-nonquery-first-arg-accepted", "src/main.rs",
+     'if helpers.contains_key(&callee) && first_is_query {',
+     'if helpers.contains_key(&callee) {', 1),
+]
+
+
+def run_tests(dst: Path, target_dir: Path) -> subprocess.CompletedProcess:
+    env = dict(os.environ)
+    env["CARGO_TARGET_DIR"] = str(target_dir)
+    return subprocess.run(
+        ["cargo", "+stable", "test", "--offline", "--locked"],
+        cwd=dst, env=env, capture_output=True, text=True, timeout=1200,
+    )
+
+
+def classify(proc: subprocess.CompletedProcess) -> str:
+    out = proc.stdout + proc.stderr
+    if proc.returncode == 0:
+        return "MISSED"
+    if "could not compile" in out or "error[E" in out:
+        return "COMPILE-ERROR"
+    if "FAILED" in out or "failures:" in out:
+        return "DETECTED"
+    return "COMPILE-ERROR"
+
+
+def main() -> int:
+    base_target = WORK / "baseline-target"
+    base = WORK / "baseline"
+    if base.exists():
+        shutil.rmtree(base)
+    shutil.copytree(PROVIDER, base, ignore=shutil.ignore_patterns("target"))
+    proc0 = run_tests(base, base_target)
+    print(f"baseline: {'PASS' if proc0.returncode == 0 else 'FAIL'}")
+    shutil.rmtree(base_target, ignore_errors=True)
+    shutil.rmtree(base, ignore_errors=True)
+    if proc0.returncode != 0:
+        print("baseline broken; mutant results meaningless")
+        print((proc0.stdout + proc0.stderr)[-2000:])
+        return 1
+
+    results = []
+    for name, rel, old, new, expected in MUTANTS:
+        dst = WORK / name
+        if dst.exists():
+            shutil.rmtree(dst)
+        shutil.copytree(PROVIDER, dst, ignore=shutil.ignore_patterns("target"))
+        p = dst / rel
+        s = p.read_text()
+        if old not in s:
+            print(f"{name}: MARKER MISSING in {rel}: {old[:70]}")
+            results.append((name, "SETUP-FAILED"))
+            shutil.rmtree(dst, ignore_errors=True)
+            continue
+        count = s.count(old)
+        s2 = s.replace(old, new)
+        if s2 == s or count != expected:
+            print(f"{name}: REPLACEMENT COUNT {count} != expected {expected}")
+            results.append((name, "SETUP-FAILED"))
+            shutil.rmtree(dst, ignore_errors=True)
+            continue
+        p.write_text(s2)
+        proc = run_tests(dst, WORK / f"{name}-target")
+        verdict = classify(proc)
+        print(f"{name}: {verdict}")
+        results.append((name, verdict))
+        shutil.rmtree(WORK / f"{name}-target", ignore_errors=True)
+        shutil.rmtree(dst, ignore_errors=True)
+
+    detected = sum(1 for _, v in results if v == "DETECTED")
+    print(f"summary: {detected}/{len(results)} detected")
+    return 0 if detected == len(results) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

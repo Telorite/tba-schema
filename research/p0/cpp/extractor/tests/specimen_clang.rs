@@ -130,9 +130,16 @@ fn specimen_all() {
         timeout["args"].as_array().unwrap().iter().any(|a| a == "32/*LONG_POLL_MAX_TIMEOUT*/"),
         "{timeout}"
     );
-    // Direct chat_id read inside macro invocation has call-site line.
-    let chat = read("chat_id");
-    assert_eq!(chat["line"], source_line_of("TRY_RESULT_ASSIGN(uid, get_user_id"));
+    // Direct chat_id read (in .empty() check) and macro read resolve
+    // to their own call-site lines.
+    let chat_direct = fake["arg_reads"].as_array().unwrap().iter()
+        .find(|a| a["field"] == "chat_id" && a["helper"] == "direct-query-arg")
+        .expect("direct chat_id read");
+    assert_eq!(chat_direct["line"], source_line_of("query->arg(\"chat_id\").empty()"));
+    let chat_macro = fake["arg_reads"].as_array().unwrap().iter()
+        .find(|a| a["field"] == "chat_id" && a["helper"] == "get_user_id")
+        .expect("macro chat_id read");
+    assert_eq!(chat_macro["line"], source_line_of("TRY_RESULT_ASSIGN(uid, get_user_id"));
     // Dependency: has_arg("text") guards caption read.
     let deps = fake["dependencies"].as_array().unwrap();
     assert!(

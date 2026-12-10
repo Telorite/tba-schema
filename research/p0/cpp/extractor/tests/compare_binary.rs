@@ -1,0 +1,50 @@
+//! Binary-level comparator test: downstream-only reads must not be
+//! reported as missing, and must not claim full-strength agree.
+
+use serde_json::json;
+use std::path::Path;
+use std::process::Command;
+
+#[test]
+fn downstream_only_read_is_not_reported_missing() {
+    let manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let dir = manifest.join(format!("target/test-tmp/compare-bin-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let documented = json!({
+        "methods": [{"name": "fakeMethod", "hasMultipart": false,
+            "return_type": {"kind": "bool", "default": null},
+            "args": [{"name": "limit", "required": false,
+                      "type": {"kind": "integer", "default": 100, "min": 1, "max": 100}}]}],
+        "objects": []
+    });
+    let observed = json!({
+        "helpers": [{"name": "get_integer_arg", "kind": "clamp", "patterns": ["clamp"]}],
+        "methods": [{"registered_name": "fakemethod", "handler": "process_fake_method_query",
+            "arg_reads": [],
+            "downstream_arg_reads": [{"field": "limit", "helper": "get_integer_arg",
+                "args": ["ref:query", "str:limit", "int:100", "int:1", "int:100"],
+                "line": 42, "via": "do_fake"}],
+            "rejects": [], "delegates": ["do_fake"],
+            "request_types": [], "response_serializers": [], "dependencies": []}],
+        "serializers": [], "diagnostics": [], "consts": {}, "source": {}
+    });
+    let doc_path = dir.join("documented.json");
+    let obs_path = dir.join("observed.json");
+    let out_path = dir.join("diff.json");
+    std::fs::write(&doc_path, serde_json::to_string(&documented).unwrap()).unwrap();
+    std::fs::write(&obs_path, serde_json::to_string(&observed).unwrap()).unwrap();
+    let status = Command::new(env!("CARGO_BIN_EXE_compare"))
+        .args(["--documented", &doc_path.to_string_lossy(), "--observed", &obs_path.to_string_lossy(),
+               "--out", &out_path.to_string_lossy(), "--out-md", &dir.join("diff.md").to_string_lossy()])
+        .status()
+        .expect("run compare binary");
+    assert!(status.success());
+    let diff: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&out_path).unwrap()).unwrap();
+    let entry = diff["method_arg_diffs"].as_array().unwrap()
+        .iter().find(|e| e["field"] == "limit")
+        .expect("limit entry");
+    assert_eq!(entry["status"], "agree-downstream", "{entry}");
+    assert_eq!(entry["via_downstream"], true, "{entry}");
+    let _ = std::fs::remove_dir_all(&dir);
+}

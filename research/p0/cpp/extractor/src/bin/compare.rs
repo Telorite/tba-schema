@@ -95,6 +95,7 @@ fn main() {
     let mut diffs: Vec<Value> = Vec::new();
     let mut method_assessments: Vec<Value> = Vec::new();
     let mut counts: BTreeMap<String, usize> = BTreeMap::new();
+    let mut counts_v2: BTreeMap<String, usize> = BTreeMap::new();
     let mut bump = |counts: &mut BTreeMap<String, usize>, k: &str| {
         *counts.entry(k.to_string()).or_insert(0) += 1;
     };
@@ -282,36 +283,174 @@ fn main() {
         }
     }
 
-    // Objects: documented objects vs Json* serializers.
-    let mut serializers: BTreeMap<String, &Value> = BTreeMap::new();
+    // Objects: documented objects vs Json* serializers, with
+    // alias mapping, Input* decoder rule, and union subtypes.
+    const ALIASES: &[(&str, &str)] = &[
+        ("MessageEntity", "Entity"),
+        ("Voice", "VoiceNote"),
+        ("BotDescription", "BotInfoDescription"),
+        ("BotShortDescription", "BotInfoShortDescription"),
+        ("ForumTopic", "ForumTopicInfo"),
+        ("ShippingAddress", "Address"),
+        ("MenuButton", "BotMenuButton"),
+        ("InlineKeyboardMarkup", "ReplyMarkup"),
+        ("UserProfilePhotos", "ChatPhotos"),
+        ("UserChatBoosts", "ChatBoosts"),
+        ("ChatPhoto", "ChatPhotoInfo"),
+        ("PassportFile", "DatedFile"),
+        ("MaybeInaccessibleMessage", "InaccessibleMessage"),
+        ("PreparedInlineMessage", "PreparedInlineMessageId"),
+        ("SuccessfulPayment", "SuccessfulPaymentBot"),
+        ("CallbackGame", "EmptyObject"),
+        ("ChatFullInfo", "Chat"),
+    ];
+    const DECODER_ONLY: &[&str] = &["ReplyParameters", "KeyboardButton", "LabeledPrice"];
+    let mut serializers_by_stripped: BTreeMap<String, &Value> = BTreeMap::new();
     for ser in arr(&observed, "serializers") {
         let class = s(ser, "class");
         let obj_name = class.strip_prefix("Json").unwrap_or(&class).to_string();
-        serializers.insert(norm_name(&obj_name), ser);
+        serializers_by_stripped.insert(norm_name(&obj_name), ser);
     }
+    let lookup_serializer = |oname: &str| -> Option<&Value> {
+        if let Some(ser) = serializers_by_stripped.get(&norm_name(oname)) {
+            return Some(ser);
+        }
+        for (doc, alias) in ALIASES {
+            if *doc == oname {
+                if let Some(ser) = serializers_by_stripped.get(&norm_name(alias)) {
+                    return Some(ser);
+                }
+            }
+        }
+        None
+    };
+    // Union bases: documented objects with kind=elements.
+    let mut union_bases: Vec<String> = Vec::new();
+    for o in arr(&documented, "objects") {
+        let d = get(o, "data").cloned().unwrap_or(json!({}));
+        if d.get("kind").and_then(|k| k.as_str()) == Some("elements") {
+            union_bases.push(s(o, "name"));
+        }
+    }
+    let find_decoder = |oname: &str| -> Option<String> {
+        let core = oname.strip_prefix("Input").unwrap_or(oname);
+        let core_norm = norm_name(core);
+        for h in arr(&observed, "helpers") {
+            let hn = s(h, "name");
+            if norm_name(&hn).contains(&core_norm) {
+                return Some(hn);
+            }
+        }
+        None
+    };
     let mut object_diffs: Vec<Value> = Vec::new();
     for o in arr(&documented, "objects") {
         let oname = s(o, "name");
-        let key = norm_name(&oname);
-        let ser = serializers.get(&key);
         let data = get(o, "data").cloned().unwrap_or(json!({}));
-        let doc_fields: Vec<String> = if data.get("kind").and_then(|k| k.as_str()) == Some("fields") {
-            arr(&data, "fields").iter().map(|f| s(f, "name")).collect()
-        } else {
-            vec![]
-        };
+        let dkind = data.get("kind").and_then(|k| k.as_str()).unwrap_or("").to_string();
+        if dkind != "fields" {
+            bump(&mut counts, "object-doc-object-no-field-list");
+            object_diffs.push(json!({
+                "object": oname,
+                "status": "doc-object-no-field-list",
+                "classification": "not-applicable",
+                "detail": "documented object has no field list (elements/unknown union base); per-field comparison not applicable",
+                "properties": {
+                    "presence": {"verdict": "NotApplicable", "detail": "no documented field list"},
+                    "serialization_condition": {"verdict": "NotApplicable", "detail": "no documented field list"},
+                },
+                "manual_classification": manual_class(&oname),
+            }));
+            continue;
+        }
+        // Documented field details: name -> (required, const, one_of strings)
+        let mut doc_field_map: BTreeMap<String, (bool, Option<String>, Vec<String>)> = BTreeMap::new();
+        for f in arr(&data, "fields") {
+            let ft = f.get("type").cloned().unwrap_or(json!({}));
+            let cval = ft.get("const").and_then(|v| v.as_str()).map(|x| x.to_string());
+            let one_of: Vec<String> = arr(&ft, "one_of").iter().filter_map(|v| v.as_str().map(|x| x.to_string())).collect();
+            doc_field_map.insert(s(f, "name"), (f.get("required").and_then(|v| v.as_bool()).unwrap_or(false), cval, one_of));
+        }
+        let ser = lookup_serializer(&oname);
+        let is_input_side = oname.starts_with("Input")
+            || DECODER_ONLY.contains(&oname.as_str())
+            || oname.starts_with("BotCommandScope")
+            || oname.starts_with("InlineQueryResult");
+        if ser.is_none() && is_input_side {
+            let decoder = find_decoder(&oname);
+            bump(&mut counts, "object-input-only-decoder");
+            object_diffs.push(json!({
+                "object": oname,
+                "status": "input-only-decoder",
+                "classification": "input-only",
+                "detail": format!("request-side object; decoded by C++ helper {} (no serializer by design)", decoder.as_deref().unwrap_or("(none matched)")),
+                "decoder_helper": decoder,
+                "properties": {
+                    "presence": {"verdict": "Unknown", "detail": "decoder-side object; serializer presence not applicable"},
+                    "serialization_condition": {"verdict": "NotApplicable", "detail": "input-side object"},
+                },
+                "manual_classification": manual_class(&oname),
+            }));
+            continue;
+        }
         match ser {
             Some(ser) => {
                 bump(&mut counts, "object-serializer-found");
-                let ser_keys: BTreeSet<String> =
-                    arr(ser, "fields").iter().map(|f| s(f, "key")).collect();
-                let doc_set: BTreeSet<String> = doc_fields.iter().cloned().collect();
+                let mut ser_field_map: BTreeMap<String, &Value> = BTreeMap::new();
+                for f in arr(ser, "fields") {
+                    ser_field_map.entry(s(f, "key")).or_insert(f);
+                }
+                let ser_keys: BTreeSet<String> = ser_field_map.keys().cloned().collect();
+                let doc_set: BTreeSet<String> = doc_field_map.keys().cloned().collect();
+                // Const sub-check on fields present on both sides.
+                for fname in doc_set.intersection(&ser_keys) {
+                    let (_, doc_const, doc_one_of) = doc_field_map.get(fname).unwrap();
+                    let obs_const = ser_field_map[fname].get("const_value").and_then(|v| v.as_str()).map(|x| x.to_string());
+                    let const_verdict = match (&doc_const, &obs_const) {
+                        (Some(dc), Some(oc)) => {
+                            let oc_parts: Vec<&str> = oc.split('|').collect();
+                            if oc_parts.iter().all(|p| p == dc) { "Equal" } else { "Different" }
+                        }
+                        (Some(_), None) => "Unknown",
+                        (None, Some(oc)) => {
+                            if doc_one_of.is_empty() {
+                                "Unknown"
+                            } else if oc.split('|').all(|p| doc_one_of.iter().any(|d| d == p)) {
+                                "Equal"
+                            } else {
+                                "Different"
+                            }
+                        }
+                        (None, None) => "NotApplicable",
+                    };
+                    if const_verdict == "Different" {
+                        object_diffs.push(json!({
+                            "object": oname, "field": fname,
+                            "status": "const-mismatch",
+                            "classification": "value-mismatch",
+                            "detail": format!("documented const/one_of {:?} vs serializer const {:?}", doc_const.as_deref().map(|x| x.to_string()).or_else(|| if doc_one_of.is_empty() { None } else { Some(doc_one_of.join("|")) }), obs_const),
+                            "properties": {
+                                "presence": {"verdict": "Equal", "detail": "field present on both sides"},
+                                "serialization_condition": {"verdict": "Unknown", "detail": "see serializer conditions"},
+                                "const_value": {"verdict": "Different", "detail": "documented and observed constants disagree"},
+                            },
+                            "manual_classification": manual_class(&format!("{oname}|{fname}")),
+                        }));
+                        bump(&mut counts, "object-const-mismatch");
+                    }
+                }
                 for f in doc_set.difference(&ser_keys) {
+                    let (doc_req, doc_const, _) = doc_field_map.get(f).unwrap();
                     object_diffs.push(json!({
                         "object": oname, "field": f,
                         "status": "doc-field-not-in-serializer",
                         "classification": "insufficient-evidence",
                         "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
+                        "properties": {
+                            "presence": {"verdict": "Unknown", "detail": "serializer walk found no write (nested/delegated writes may exist)"},
+                            "serialization_condition": {"verdict": "Unknown", "detail": format!("documented required={doc_req}")},
+                            "const_value": {"verdict": if doc_const.is_some() { "Unknown" } else { "NotApplicable" }, "detail": "documented const present but field not observed in serializer"},
+                        },
                         "manual_classification": manual_class(&format!("{oname}|{f}")),
                     }));
                     bump(&mut counts, "object-doc-field-missing-in-serializer");
@@ -322,42 +461,52 @@ fn main() {
                         "status": "serializer-field-not-documented",
                         "classification": "undocumented-behavior-or-doc-gap",
                         "detail": "serializer writes a field absent from documented object fields",
+                        "properties": {
+                            "presence": {"verdict": "Different", "detail": "serializer writes undocumented field"},
+                            "serialization_condition": {"verdict": "Unknown", "detail": "see serializer conditions"},
+                            "const_value": {"verdict": "Unknown", "detail": "undocumented field"},
+                        },
                         "manual_classification": manual_class(&format!("{oname}|{f}")),
                     }));
                     bump(&mut counts, "object-serializer-field-undocumented");
                 }
             }
             None => {
-                bump(&mut counts, "object-no-serializer");
-                object_diffs.push(json!({
-                    "object": oname,
-                    "status": "no-cpp-serializer-found",
-                    "classification": "insufficient-evidence",
-                    "detail": "no Json* serializer class matched this documented object; serialization may be generic/delegated to TDLib JSON",
-                    "manual_classification": manual_class(&oname),
-                }));
+                // Union subtype of a matched base?
+                let base = union_bases.iter().find(|b| {
+                    oname.starts_with(b.as_str()) && **b != oname && lookup_serializer(b).is_some()
+                });
+                if let Some(base_name) = base {
+                    let base_ser = lookup_serializer(base_name).unwrap();
+                    bump(&mut counts, "object-union-subtype-via-base");
+                    object_diffs.push(json!({
+                        "object": oname,
+                        "status": "union-subtype-via-base-serializer",
+                        "classification": "insufficient-evidence",
+                        "detail": format!("union subtype of {base_name}; base serializer {} writes discriminator cases (per-variant field mapping not yet extracted)", s(base_ser, "class")),
+                        "base_object": base_name,
+                        "properties": {
+                            "presence": {"verdict": "Unknown", "detail": "variant fields are a subset of base serializer writes"},
+                            "serialization_condition": {"verdict": "Unknown", "detail": "discriminator case conditions not extracted per variant"},
+                        },
+                        "manual_classification": manual_class(&oname),
+                    }));
+                } else {
+                    bump(&mut counts, "object-no-serializer");
+                    object_diffs.push(json!({
+                        "object": oname,
+                        "status": "no-cpp-serializer-found",
+                        "classification": "insufficient-evidence",
+                        "detail": "no Json* serializer class matched this documented object; serialization may be generic/delegated to TDLib JSON",
+                        "manual_classification": manual_class(&oname),
+                        "properties": {
+                            "presence": {"verdict": "Unknown", "detail": "no matching serializer observed"},
+                            "serialization_condition": {"verdict": "Unknown", "detail": "no matching serializer observed"},
+                        },
+                    }));
+                }
             }
         }
-    }
-
-    // Object per-property verdicts (presence / serialization condition).
-    for e in &mut object_diffs {
-        let oname = e["object"].as_str().unwrap_or("").to_string();
-        let fld = e.get("field").and_then(|v| v.as_str()).unwrap_or("").to_string();
-        let ser_opt = serializers.get(&norm_name(&oname));
-        let entry_status = e["status"].as_str().unwrap_or("").to_string();
-        let (presence, ser_cond) = match entry_status.as_str() {
-            "doc-field-not-in-serializer" => ("Unknown", "Unknown"),
-            "serializer-field-not-documented" => ("Different", "Unknown"),
-            "no-cpp-serializer-found" => ("Unknown", "Unknown"),
-            _ => ("Unknown", "Unknown"),
-        };
-        let _ = ser_opt;
-        e["properties"] = json!({
-            "presence": {"verdict": presence, "detail": entry_status},
-            "serialization_condition": {"verdict": ser_cond, "detail": "serializer condition lines recorded in observed IR; documented required flags alone do not prove emission conditions"},
-        });
-        let _ = &fld;
     }
 
     let report = json!({
@@ -911,6 +1060,16 @@ mod tests {
         let (props, overall) = arg_properties(Some(&darg), &[&oarg], &hk, &[]);
         assert_eq!(props["required"]["verdict"], "Equal");
         assert_eq!(overall, "Equal");
+    }
+
+    #[test]
+    fn downstream_only_read_is_unknown_presence_not_equal() {
+        let hk: BTreeMap<String, String> = BTreeMap::from([("get_integer_arg".to_string(), "clamp".to_string())]);
+        let darg = json!({"name":"limit","required":false,"type":{"kind":"integer","default":100,"min":1,"max":100}});
+        let oarg = json!({"field":"limit","helper":"get_integer_arg","args":["ref:query","str:limit","int:100","int:1","int:100"],"via":"do_x","line":42});
+        let (props, overall) = arg_properties(Some(&darg), &[&oarg], &hk, &[]);
+        assert_eq!(props["presence"]["verdict"], "Unknown", "{props}");
+        assert_eq!(overall, "Unknown", "{props}");
     }
 
     #[test]

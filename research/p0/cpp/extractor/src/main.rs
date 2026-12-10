@@ -101,21 +101,6 @@ fn arg_repr(a: &Value) -> String {
             return format!("int:-{lit}");
         }
     }
-    // Unary minus on a literal: "-1" is UnaryOperator(-) over
-    // IntegerLiteral(1); without this the sign is lost.
-    if kind(a) == "UnaryOperator"
-        && a.get("opcode").and_then(|o| o.as_str()) == Some("-")
-    {
-        let mut sub = Vec::new();
-        walk(a, &mut sub);
-        if let Some(lit) = sub
-            .iter()
-            .find(|x| kind(x) == "IntegerLiteral")
-            .and_then(|x| x.get("value").and_then(|v| v.as_str()))
-        {
-            return format!("int:-{lit}");
-        }
-    }
     let mut nodes = Vec::new();
     walk(a, &mut nodes);
     let mut parts: Vec<String> = Vec::new();
@@ -474,11 +459,13 @@ struct SerializerField {
     line: Option<u64>,
     conditions: Vec<u64>,
     const_value: Option<String>,
+    via: String,
 }
 
 #[derive(Serialize, Clone)]
 struct SerializerFact {
     class: String,
+    store_kind: String,
     fields: Vec<SerializerField>,
 }
 
@@ -1024,31 +1011,56 @@ fn const_value_of(v: &Value) -> Option<String> {
     }
 }
 
-fn serializer_fields_from_objs(
-    objs: &[Value],
-    class: &str,
-    line_of: &dyn Fn(&Value) -> Option<u64>,
-) -> (Vec<SerializerField>, bool) {
-    fn walk_if(
-        v: &Value,
-        conds: &mut Vec<u64>,
-        out: &mut Vec<SerializerField>,
-        line_of: &dyn Fn(&Value) -> Option<u64>,
-    ) {
-        match v {
-            Value::Object(_) => {
-                let k = kind(v);
-                if k == "IfStmt" {
-                    let inner: Vec<&Value> = v.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
-                    if let Some(cond) = inner.first() {
-                        conds.push(line_of(cond).unwrap_or(0));
-                        for child in inner.iter().skip(1) {
-                            walk_if(child, conds, out, line_of);
-                        }
-                        conds.pop();
-                        return;
-                    }
+fn arg_root_is_string_literal(a: &Value) -> bool {
+    let mut cur = a;
+    loop {
+        match kind(cur) {
+            "ImplicitCastExpr" | "MaterializeTemporaryExpr" | "CXXBindTemporaryExpr"
+            | "ParenExpr" => {
+                let inner = match cur.get("inner").and_then(|i| i.as_array()) {
+                    Some(i) => i,
+                    None => return false,
+                };
+                match inner.first() {
+                    Some(n) => cur = n,
+                    None => return false,
                 }
+            }
+            "CXXConstructExpr" | "CXXTemporaryObjectExpr" => {
+                let inner: Vec<&Value> = cur
+                    .get("inner")
+                    .and_then(|i| i.as_array())
+                    .map(|a| a.iter().collect())
+                    .unwrap_or_default();
+                return inner.iter().skip(1).any(|x| arg_root_is_string_literal(x));
+            }
+            "StringLiteral" => return true,
+            _ => return false,
+        }
+    }
+}
+
+fn collect_object_writes(
+v: &Value,
+conds: &mut Vec<u64>,
+out: &mut Vec<SerializerField>,
+line_of: &dyn Fn(&Value) -> Option<u64>,
+via: &str,
+) {
+    match v {
+        Value::Object(_) => {
+            let k = kind(v);
+            if k == "IfStmt" {
+                let inner: Vec<&Value> = v.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
+                if let Some(cond) = inner.first() {
+                    conds.push(line_of(cond).unwrap_or(0));
+                    for child in inner.iter().skip(1) {
+                        collect_object_writes(child, conds, out, line_of, via);
+                    }
+                    conds.pop();
+                    return;
+                }
+            }
                 let is_object_write = matches!(k, "CallExpr" | "CXXMemberCallExpr" | "CXXOperatorCallExpr") && {
                     let inner0 = v.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first());
                     match inner0 {
@@ -1059,40 +1071,50 @@ fn serializer_fields_from_objs(
                                 kind(x) == "DeclRefExpr"
                                     && (decl_ref_name(x).as_deref() == Some("object")
                                         || (decl_ref_name(x).as_deref() == Some("operator()")
-                                            && x.get("type")
+                                            && (x.get("type")
                                                 .and_then(|t| t.get("qualType"))
                                                 .and_then(|q| q.as_str())
-                                                .is_some_and(|q| q.contains("JsonObjectScope"))))
+                                                .is_some_and(|q| q.contains("JsonObjectScope"))
+                                                || [1usize, 2].iter().any(|idx| {
+                                                    v.get("inner").and_then(|i| i.as_array()).and_then(|a| a.get(*idx)).is_some_and(arg_root_is_string_literal)
+                                                }))))
                             })
                         }
                         None => false,
                     }
                 };
-                if is_object_write {
-                    let inner: Vec<&Value> = v.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
-                    if let Some(field) = inner.iter().skip(1).find_map(|a| {
-                        let mut sub = Vec::new();
-                        walk(a, &mut sub);
-                        sub.iter().find(|x| kind(x) == "StringLiteral").and_then(|s| str_lit(s))
-                    }) {
-                        let const_value = inner.last().copied().and_then(const_value_of);
-                        out.push(SerializerField { key: field, line: line_of(v), conditions: conds.clone(), const_value });
-                    }
-                }
-                if let Value::Object(m) = v {
-                    for x in m.values() {
-                        walk_if(x, conds, out, line_of);
-                    }
+            if is_object_write {
+                let inner: Vec<&Value> = v.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
+                if let Some(field) = inner.iter().skip(1).find_map(|a| {
+                    let mut sub = Vec::new();
+                    walk(a, &mut sub);
+                    sub.iter().find(|x| kind(x) == "StringLiteral").and_then(|s| str_lit(s))
+                }) {
+                    let const_value = inner.last().copied().and_then(const_value_of);
+                    out.push(SerializerField { key: field, line: line_of(v), conditions: conds.clone(), const_value, via: via.to_string() });
                 }
             }
-            Value::Array(a) => {
-                for x in a {
-                    walk_if(x, conds, out, line_of);
+            if let Value::Object(m) = v {
+                for x in m.values() {
+                    collect_object_writes(x, conds, out, line_of, via);
                 }
             }
-            _ => {}
         }
+        Value::Array(a) => {
+            for x in a {
+                collect_object_writes(x, conds, out, line_of, via);
+            }
+        }
+        _ => {}
     }
+}
+
+fn serializer_fields_from_objs(
+    objs: &[Value],
+    class: &str,
+    line_of: &dyn Fn(&Value) -> Option<u64>,
+) -> (Vec<SerializerField>, bool, String) {
+
     let mut all_nodes: Vec<&Value> = Vec::new();
     for o in objs {
         walk(o, &mut all_nodes);
@@ -1107,36 +1129,90 @@ fn serializer_fields_from_objs(
                     .is_some_and(|a| !a.is_empty())
         })
         .map(|n| (*n).clone());
+    let store_kind = {
+        let mut knd = "other";
+        for n in &all_nodes {
+            if matches!(kind(n), "CallExpr" | "CXXMemberCallExpr" | "CXXOperatorCallExpr") {
+                if let Some(c) = callee_name(n) {
+                    if c == "enter_object" {
+                        knd = "object";
+                    } else if c == "enter_array" && knd == "other" {
+                        knd = "array";
+                    } else if c.starts_with("json_store_") && knd == "other" {
+                        knd = "delegating";
+                    }
+                }
+            }
+        }
+        knd.to_string()
+    };
     let mut out = Vec::new();
     match target {
         Some(record) => {
-            walk_if(&record, &mut Vec::new(), &mut out, line_of);
-            (out, true)
+            collect_object_writes(&record, &mut Vec::new(), &mut out, line_of, "");
+            (out, true, store_kind)
         }
-        None => (out, false),
+        None => (out, false, store_kind),
     }
 }
 
-fn serializer_fields(ctx: &Ctx, class: &str) -> (Vec<SerializerField>, Vec<String>) {
-    let filter = format!("Client::{class}");
-    let objs = match ctx.dump(&filter) {
-        Ok(o) => o,
-        Err(e) => {
-            return (vec![], vec![format!("serializer {class}: dump failed: {e}")]);
+fn serializer_fields(ctx: &Ctx, class: &str) -> (Vec<SerializerField>, bool, String, Vec<String>) {
+    let mut diags: Vec<String> = Vec::new();
+    let mut found_any = false;
+    let mut store_kind = "other".to_string();
+    let mut out: Vec<SerializerField> = Vec::new();
+    let mut delegate_names: Vec<String> = Vec::new();
+    for filter in [format!("Client::{class}"), class.to_string()] {
+        let objs = match ctx.dump(&filter) {
+            Ok(o) => o,
+            Err(e) => {
+                diags.push(format!("serializer {class} filter {filter}: dump failed: {e}"));
+                continue;
+            }
+        };
+        let (fields, found, k) = serializer_fields_from_objs(&objs, class, &|v| ctx.line_at(v));
+        if found {
+            found_any = true;
+            store_kind = k;
+            out = fields;
+            let arr = Value::Array(objs);
+            let mut nodes = Vec::new();
+            walk(&arr, &mut nodes);
+            for n in nodes {
+                if matches!(kind(n), "CallExpr" | "CXXMemberCallExpr" | "CXXOperatorCallExpr") {
+                    if let Some(c) = callee_name(n) {
+                        if c.starts_with("json_store_") && !delegate_names.contains(&c) {
+                            delegate_names.push(c);
+                        }
+                    }
+                }
+            }
+            break;
         }
-    };
-    let (fields, found) = serializer_fields_from_objs(&objs, class, &|v| ctx.line_at(v));
-    let diags = if found {
-        Vec::new()
-    } else {
-        vec![format!("serializer {class}: definition record not found in dump")]
-    };
-    (fields, diags)
+    }
+    if !found_any {
+        diags.push(format!("serializer {class}: definition record not found in dump"));
+        return (out, false, store_kind, diags);
+    }
+    for dname in delegate_names {
+        if let Ok(objs) = ctx.dump(&format!("Client::{dname}")) {
+            let arr = Value::Array(objs);
+            collect_object_writes(&arr, &mut Vec::new(), &mut out, &|v| ctx.line_at(v), &dname);
+        }
+    }
+    (out, true, store_kind, diags)
 }
 
 fn serializer_classes(client_h: &Path, client_cpp: &Path) -> Vec<String> {
     let mut set = BTreeSet::new();
-    for path in [client_h, client_cpp] {
+    let extra: Vec<PathBuf> = [
+        client_h.parent().map(|d| d.join("WebhookActor.h")),
+        client_h.parent().map(|d| d.join("Query.h")),
+    ]
+    .into_iter()
+    .flatten()
+    .collect();
+    for path in std::iter::once(client_h).chain(std::iter::once(client_cpp)).chain(extra.iter().map(|p| p.as_path())) {
         let Ok(text) = std::fs::read_to_string(path) else { continue };
         for tok in text.split(|c: char| !c.is_ascii_alphanumeric() && c != '_') {
             if tok.starts_with("Json") && tok.len() > 4 && tok.chars().nth(4).is_some_and(|c| c.is_ascii_uppercase()) {
@@ -1421,13 +1497,13 @@ fn main() {
         let classes = serializer_classes(&client_h, &client_cpp);
         println!("serializer classes: {}", classes.len());
         let results = parallel_map(classes, 8, |class| {
-            let (fields, diags) = serializer_fields(&ctx, class);
-            (class.clone(), fields, diags)
+            let (fields, found, kind, diags) = serializer_fields(&ctx, class);
+            (class.clone(), fields, found, kind, diags)
         });
-        for (class, fields, diags) in results {
+        for (class, fields, found, kind, diags) in results {
             diagnostics.extend(diags);
-            if !fields.is_empty() {
-                serializers.push(SerializerFact { class, fields });
+            if found {
+                serializers.push(SerializerFact { class, store_kind: kind, fields });
             }
         }
         serializers.sort_by(|a, b| a.class.cmp(&b.class));
@@ -1552,6 +1628,25 @@ mod tests {
     }
 
     #[test]
+    fn line_at_prefers_expansion_loc() {
+        let ctx = Ctx {
+            root: PathBuf::new(),
+            dump_dir: PathBuf::new(),
+            entry_dir: String::new(),
+            entry_args: vec![],
+            refresh: false,
+            line_starts: vec![0, 100, 200, 300],
+        };
+        let node = json!({"kind": "CallExpr", "range": {
+            "begin": {"col": 5, "line": 15, "offset": 100},
+            "expansionLoc": {"begin": {"line": 93, "offset": 250}}
+        }});
+        assert_eq!(ctx.line_at(&node), Some(93));
+        let node2 = json!({"kind": "CallExpr", "range": {"begin": {"offset": 250}}});
+        assert_eq!(ctx.line_at(&node2), Some(3));
+    }
+
+    #[test]
     fn classify_error_only_body_is_reject_not_reject_if_empty() {
         let body = vec![json!({"kind": "CXXMethodDecl", "name": "get_something", "inner": [
             {"kind": "CompoundStmt", "inner": [call("Error", vec![intlit("400")])]}
@@ -1595,7 +1690,7 @@ mod tests {
                 ]}
             ]}
         ]})];
-        let (fields, found) = serializer_fields_from_objs(&objs, "JsonFake", &|_| None);
+        let (fields, found, _kind) = serializer_fields_from_objs(&objs, "JsonFake", &|_| None);
         assert!(found);
         assert_eq!(fields.len(), 2);
         assert_eq!(fields[0].key, "type");

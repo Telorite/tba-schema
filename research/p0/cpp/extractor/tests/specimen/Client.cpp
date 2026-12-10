@@ -10,8 +10,6 @@ Status Status::Error(int, const char *) { return {}; }
 Status Status::OK() { return {}; }
 bool Status::is_error() const { return false; }
 Status::operator bool() const { return true; }
-template <class T> Result<T>::Result() {}
-template <class T> Result<T>::Result(Status) {}
 }  // namespace td
 
 #define TRY_RESULT_ASSIGN(dst, expr)      \

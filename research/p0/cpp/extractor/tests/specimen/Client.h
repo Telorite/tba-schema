@@ -10,6 +10,7 @@ struct Slice {
   Slice();
   Slice(const char *s);
   bool empty() const;
+  bool operator==(const char *other) const;
   std::string str() const;
   operator bool() const;
 };
@@ -22,8 +23,9 @@ struct Status {
   explicit operator bool() const;
 };
 template <class T> struct Result {
-  Result();
-  Result(Status s);
+  Result() {}
+  Result(Status) {}
+  Result(T) {}
   bool ok() const;
   T &operator*();
   explicit operator bool() const;
