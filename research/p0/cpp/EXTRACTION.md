@@ -142,7 +142,7 @@ target/debug/compare \
   field lists. Residual no-serializer: 0. Serializer coverage
   includes zero-field classes, WebhookActor JsonUpdate, and
   json_store_* delegate expansion (1338 fields over 220 classes).
-- All 1,958 non-agree entries carry a manual classification with
+- All 2,564 non-agree entries (legacy status and v2 overall definitions) carry a manual classification with
   source evidence; comparator reproducibility and manual samples
   were re-verified by independent subagent review (6/6 PASS).
 - Stage-2 fact coverage (extractor v3): td_api request types for
@@ -212,7 +212,8 @@ target/debug/compare \
 - `method_assessments` (multipart/return_type per method) are
   coverage metrics, not diff entries; they carry no
   manual_classification by design. Manual coverage applies to
-  all 1,181 diff entries (540 method/arg + 641 object).
+  all diff entries under both legacy-status and v2-overall
+  definitions (2,564 manual keys).
 
 - Static extraction only: downstream validation inside TDLib is
   marked insufficient-evidence, never assumed.

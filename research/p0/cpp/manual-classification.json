@@ -9788,5 +9788,3035 @@
   "classification": "insufficient-evidence",
   "evidence": "documented union/unknown object without field list; per-field comparison not applicable (subtypes mapped via base serializer where present)",
   "source": "manual-review"
+ },
+ "addStickerToSet|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 17541)]",
+  "source": "manual-review"
+ },
+ "answerCallbackQuery|cache_time": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_integer_arg', 'direct', 16306)]",
+  "source": "manual-review"
+ },
+ "answerCallbackQuery|text": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16303)]",
+  "source": "manual-review"
+ },
+ "answerCallbackQuery|url": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16305)]",
+  "source": "manual-review"
+ },
+ "answerInlineQuery|cache_time": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_integer_arg', 'direct', 16209)]",
+  "source": "manual-review"
+ },
+ "answerInlineQuery|next_offset": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16210)]",
+  "source": "manual-review"
+ },
+ "answerWidgetQuery|data": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16315)]",
+  "source": "manual-review"
+ },
+ "approveChatJoinRequest|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 17416)]",
+  "source": "manual-review"
+ },
+ "approveSuggestedPost|send_date": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16889)]",
+  "source": "manual-review"
+ },
+ "banChatMember|until_date": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 17284)]",
+  "source": "manual-review"
+ },
+ "banChatMember|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 17283)]",
+  "source": "manual-review"
+ },
+ "copyMessage|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "copyMessage|caption_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_entities', 'downstream', 12464)]",
+  "source": "manual-review"
+ },
+ "copyMessage|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18154)]",
+  "source": "manual-review"
+ },
+ "copyMessage|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "copyMessage|from_chat_id": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'type': 'Different'}; reads: [('get_required_string_arg', 'direct', 15068)]",
+  "source": "manual-review"
+ },
+ "copyMessage|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "copyMessage|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "copyMessage|parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12463)]",
+  "source": "manual-review"
+ },
+ "copyMessage|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "copyMessage|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "copyMessage|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "copyMessage|suggested_post_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11166)]",
+  "source": "manual-review"
+ },
+ "copyMessage|video_start_timestamp": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 15076)]",
+  "source": "manual-review"
+ },
+ "copyMessages|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15103)]",
+  "source": "manual-review"
+ },
+ "copyMessages|from_chat_id": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'type': 'Different'}; reads: [('get_required_string_arg', 'direct', 15095)]",
+  "source": "manual-review"
+ },
+ "copyMessages|message_ids": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Different'}; reads: [('get_message_ids', 'direct', 15096)]",
+  "source": "manual-review"
+ },
+ "copyMessages|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_forum_topic_id', 'direct', 15094)]",
+  "source": "manual-review"
+ },
+ "createChatInviteLink|expire_date": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 16364)]",
+  "source": "manual-review"
+ },
+ "createChatInviteLink|name": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16363)]",
+  "source": "manual-review"
+ },
+ "createChatSubscriptionInviteLink|name": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16380)]",
+  "source": "manual-review"
+ },
+ "createForumTopic|icon_color": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 16961)]",
+  "source": "manual-review"
+ },
+ "createForumTopic|icon_custom_emoji_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16962)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15900)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|currency": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('get_required_string_arg', 'downstream', 13709)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|description": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'string_bounds': 'Unknown'}; reads: [('get_required_string_arg', 'downstream', 13701)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|is_flexible": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 13753)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|max_tip_amount": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 13722)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|need_email": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 13749)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|need_name": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 13747)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|need_phone_number": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 13748)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|need_shipping_address": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 13750)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|payload": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('get_required_string_arg', 'downstream', 13702)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|photo_height": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown', 'presence': 'Unknown'}; reads: [('get_integer_arg', 'downstream', 13745)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|photo_size": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown', 'presence': 'Unknown'}; reads: [('get_integer_arg', 'downstream', 13743)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|photo_url": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 13742)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|photo_width": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown', 'presence': 'Unknown'}; reads: [('get_integer_arg', 'downstream', 13744)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|prices": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Different'}; reads: [('get_required_string_arg', 'downstream', 13711)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|provider_data": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 13707)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|provider_token": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 13706)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|send_email_to_provider": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 13752)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|send_phone_number_to_provider": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 13751)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|subscription_period": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown', 'presence': 'Unknown'}; reads: [('get_integer_arg', 'downstream', 13764)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|suggested_tip_amounts": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 13731)]",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|title": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'string_bounds': 'Unknown'}; reads: [('get_required_string_arg', 'downstream', 13700)]",
+  "source": "manual-review"
+ },
+ "createNewStickerSet|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 17518)]",
+  "source": "manual-review"
+ },
+ "declineChatJoinRequest|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 17429)]",
+  "source": "manual-review"
+ },
+ "declineSuggestedPost|comment": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16902)]",
+  "source": "manual-review"
+ },
+ "deleteAllMessageReactions|actor_chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15801)]",
+  "source": "manual-review"
+ },
+ "deleteAllMessageReactions|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'operational': 'Unknown', 'required': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15798), ('get_user_id', 'direct', 15799)]",
+  "source": "manual-review"
+ },
+ "deleteBusinessMessages|message_ids": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Different'}; reads: [('get_message_ids', 'direct', 16461)]",
+  "source": "manual-review"
+ },
+ "deleteEphemeralMessage|receiver_user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 15751)]",
+  "source": "manual-review"
+ },
+ "deleteMessageReaction|actor_chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15770)]",
+  "source": "manual-review"
+ },
+ "deleteMessageReaction|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'operational': 'Unknown', 'required': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15767), ('get_user_id', 'direct', 15768)]",
+  "source": "manual-review"
+ },
+ "deleteMessages|message_ids": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Different'}; reads: [('get_message_ids', 'direct', 15740)]",
+  "source": "manual-review"
+ },
+ "deleteMyCommands|language_code": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14447)]",
+  "source": "manual-review"
+ },
+ "deleteMyCommands|scope": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11940)]",
+  "source": "manual-review"
+ },
+ "deleteStickerFromSet|sticker": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_sticker_input_file', 'direct', 17624)]",
+  "source": "manual-review"
+ },
+ "editChatInviteLink|expire_date": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 16398)]",
+  "source": "manual-review"
+ },
+ "editChatInviteLink|name": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16397)]",
+  "source": "manual-review"
+ },
+ "editChatSubscriptionInviteLink|name": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16415)]",
+  "source": "manual-review"
+ },
+ "editEphemeralMessageCaption|caption_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_entities', 'downstream', 12464)]",
+  "source": "manual-review"
+ },
+ "editEphemeralMessageCaption|parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12463)]",
+  "source": "manual-review"
+ },
+ "editEphemeralMessageCaption|receiver_user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 15702)]",
+  "source": "manual-review"
+ },
+ "editEphemeralMessageCaption|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "editEphemeralMessageMedia|media": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_media', 'direct', 15694)]",
+  "source": "manual-review"
+ },
+ "editEphemeralMessageMedia|receiver_user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'downstream', 18279)]",
+  "source": "manual-review"
+ },
+ "editEphemeralMessageMedia|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "editEphemeralMessageReplyMarkup|receiver_user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'downstream', 18279)]",
+  "source": "manual-review"
+ },
+ "editEphemeralMessageReplyMarkup|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "editEphemeralMessageText|entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_entities', 'downstream', 12637)]",
+  "source": "manual-review"
+ },
+ "editEphemeralMessageText|link_preview_options": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12605)]",
+  "source": "manual-review"
+ },
+ "editEphemeralMessageText|parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12637)]",
+  "source": "manual-review"
+ },
+ "editEphemeralMessageText|receiver_user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'downstream', 18279)]",
+  "source": "manual-review"
+ },
+ "editEphemeralMessageText|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "editEphemeralMessageText|rich_message": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 13050)]",
+  "source": "manual-review"
+ },
+ "editForumTopic|icon_custom_emoji_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16979)]",
+  "source": "manual-review"
+ },
+ "editForumTopic|name": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16977)]",
+  "source": "manual-review"
+ },
+ "editMessageCaption|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15516)]",
+  "source": "manual-review"
+ },
+ "editMessageCaption|caption_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_entities', 'downstream', 12464)]",
+  "source": "manual-review"
+ },
+ "editMessageCaption|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15517)]",
+  "source": "manual-review"
+ },
+ "editMessageCaption|message_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_message_id', 'direct', 15518)]",
+  "source": "manual-review"
+ },
+ "editMessageCaption|parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12463)]",
+  "source": "manual-review"
+ },
+ "editMessageCaption|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "editMessageChecklist|checklist": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_checklist', 'direct', 15571)]",
+  "source": "manual-review"
+ },
+ "editMessageChecklist|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "editMessageLiveLocation|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15417)]",
+  "source": "manual-review"
+ },
+ "editMessageLiveLocation|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15418)]",
+  "source": "manual-review"
+ },
+ "editMessageLiveLocation|horizontal_accuracy": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 13100)]",
+  "source": "manual-review"
+ },
+ "editMessageLiveLocation|live_period": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 15411)]",
+  "source": "manual-review"
+ },
+ "editMessageLiveLocation|message_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_message_id', 'direct', 15419)]",
+  "source": "manual-review"
+ },
+ "editMessageLiveLocation|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "editMessageMedia|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15466)]",
+  "source": "manual-review"
+ },
+ "editMessageMedia|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15467)]",
+  "source": "manual-review"
+ },
+ "editMessageMedia|media": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_media', 'direct', 15470)]",
+  "source": "manual-review"
+ },
+ "editMessageMedia|message_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_message_id', 'direct', 15468)]",
+  "source": "manual-review"
+ },
+ "editMessageMedia|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "editMessageReplyMarkup|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15639)]",
+  "source": "manual-review"
+ },
+ "editMessageReplyMarkup|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15640)]",
+  "source": "manual-review"
+ },
+ "editMessageReplyMarkup|message_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_message_id', 'direct', 15641)]",
+  "source": "manual-review"
+ },
+ "editMessageReplyMarkup|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "editMessageText|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15361)]",
+  "source": "manual-review"
+ },
+ "editMessageText|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15362)]",
+  "source": "manual-review"
+ },
+ "editMessageText|entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_entities', 'downstream', 12637)]",
+  "source": "manual-review"
+ },
+ "editMessageText|link_preview_options": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12605)]",
+  "source": "manual-review"
+ },
+ "editMessageText|message_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_message_id', 'direct', 15363)]",
+  "source": "manual-review"
+ },
+ "editMessageText|parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12637)]",
+  "source": "manual-review"
+ },
+ "editMessageText|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "editMessageText|rich_message": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 13050)]",
+  "source": "manual-review"
+ },
+ "editMessageWidgetData|chat_data": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15608)]",
+  "source": "manual-review"
+ },
+ "editMessageWidgetData|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15603)]",
+  "source": "manual-review"
+ },
+ "editMessageWidgetData|message_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_message_id', 'direct', 15604)]",
+  "source": "manual-review"
+ },
+ "editMessageWidgetData|public_data": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15606)]",
+  "source": "manual-review"
+ },
+ "editStory|areas": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 13920)]",
+  "source": "manual-review"
+ },
+ "editStory|caption_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_entities', 'downstream', 12464)]",
+  "source": "manual-review"
+ },
+ "editStory|parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12463)]",
+  "source": "manual-review"
+ },
+ "editUserStarSubscription|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 15945)]",
+  "source": "manual-review"
+ },
+ "forwardMessage|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18154)]",
+  "source": "manual-review"
+ },
+ "forwardMessage|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "forwardMessage|from_chat_id": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'type': 'Different'}; reads: [('get_required_string_arg', 'direct', 15143)]",
+  "source": "manual-review"
+ },
+ "forwardMessage|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "forwardMessage|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "forwardMessage|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "forwardMessage|suggested_post_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11166)]",
+  "source": "manual-review"
+ },
+ "forwardMessage|video_start_timestamp": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 15146)]",
+  "source": "manual-review"
+ },
+ "forwardMessages|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15170)]",
+  "source": "manual-review"
+ },
+ "forwardMessages|from_chat_id": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'type': 'Different'}; reads: [('get_required_string_arg', 'direct', 15162)]",
+  "source": "manual-review"
+ },
+ "forwardMessages|message_ids": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Different'}; reads: [('get_message_ids', 'direct', 15163)]",
+  "source": "manual-review"
+ },
+ "forwardMessages|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_forum_topic_id', 'direct', 15161)]",
+  "source": "manual-review"
+ },
+ "getBusinessAccountGifts|offset": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16587)]",
+  "source": "manual-review"
+ },
+ "getChatGifts|offset": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16633)]",
+  "source": "manual-review"
+ },
+ "getChatMember|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 17103)]",
+  "source": "manual-review"
+ },
+ "getCustomEmojiStickers|custom_emoji_ids": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'type': 'Different'}; reads: [('get_required_string_arg', 'direct', 17466)]",
+  "source": "manual-review"
+ },
+ "getGameHighScores|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16148)]",
+  "source": "manual-review"
+ },
+ "getGameHighScores|message_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_message_id', 'direct', 16149)]",
+  "source": "manual-review"
+ },
+ "getGameHighScores|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 16150)]",
+  "source": "manual-review"
+ },
+ "getManagedBotAccessSettings|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 16035)]",
+  "source": "manual-review"
+ },
+ "getManagedBotToken|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 16017)]",
+  "source": "manual-review"
+ },
+ "getMyCommands|language_code": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14420)]",
+  "source": "manual-review"
+ },
+ "getMyCommands|scope": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11940)]",
+  "source": "manual-review"
+ },
+ "getMyDescription|language_code": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14503)]",
+  "source": "manual-review"
+ },
+ "getMyName|language_code": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14476)]",
+  "source": "manual-review"
+ },
+ "getMyShortDescription|language_code": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14518)]",
+  "source": "manual-review"
+ },
+ "getStarTransactions|offset": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 15924)]",
+  "source": "manual-review"
+ },
+ "getUpdates|offset": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 17711)]",
+  "source": "manual-review"
+ },
+ "getUpdates|timeout": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_integer_arg', 'direct', 17713)]",
+  "source": "manual-review"
+ },
+ "getUserChatBoosts|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 17442)]",
+  "source": "manual-review"
+ },
+ "getUserGifts|offset": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16611)]",
+  "source": "manual-review"
+ },
+ "getUserGifts|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 16603)]",
+  "source": "manual-review"
+ },
+ "getUserPersonalChatMessages|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 16743)]",
+  "source": "manual-review"
+ },
+ "getUserProfileAudios|offset": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 14645)]",
+  "source": "manual-review"
+ },
+ "getUserProfileAudios|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 14644)]",
+  "source": "manual-review"
+ },
+ "getUserProfilePhotos|offset": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 14633)]",
+  "source": "manual-review"
+ },
+ "getUserProfilePhotos|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 14632)]",
+  "source": "manual-review"
+ },
+ "giftPremiumSubscription|text_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_entities', 'direct', 16005)]",
+  "source": "manual-review"
+ },
+ "giftPremiumSubscription|text_parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16005)]",
+  "source": "manual-review"
+ },
+ "giftPremiumSubscription|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 16002)]",
+  "source": "manual-review"
+ },
+ "pinChatMessage|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16822)]",
+  "source": "manual-review"
+ },
+ "postStory|areas": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 13920)]",
+  "source": "manual-review"
+ },
+ "postStory|caption_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_entities', 'downstream', 12464)]",
+  "source": "manual-review"
+ },
+ "postStory|parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12463)]",
+  "source": "manual-review"
+ },
+ "promoteChatMember|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 17177)]",
+  "source": "manual-review"
+ },
+ "refundStarPayment|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 15933)]",
+  "source": "manual-review"
+ },
+ "removeUserVerification|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 16091)]",
+  "source": "manual-review"
+ },
+ "replaceManagedBotToken|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 16026)]",
+  "source": "manual-review"
+ },
+ "replaceStickerInSet|old_sticker": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_sticker_input_file', 'direct', 17556)]",
+  "source": "manual-review"
+ },
+ "replaceStickerInSet|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 17554)]",
+  "source": "manual-review"
+ },
+ "restrictChatMember|until_date": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 17303)]",
+  "source": "manual-review"
+ },
+ "restrictChatMember|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 17302)]",
+  "source": "manual-review"
+ },
+ "savePreparedInlineMessage|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 16261)]",
+  "source": "manual-review"
+ },
+ "savePreparedKeyboardButton|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 16285)]",
+  "source": "manual-review"
+ },
+ "sendAnimation|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendAnimation|animation": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14688)]",
+  "source": "manual-review"
+ },
+ "sendAnimation|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18129), ('direct-query-arg', 'downstream', 18220)]",
+  "source": "manual-review"
+ },
+ "sendAnimation|caption_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_entities', 'downstream', 12464)]",
+  "source": "manual-review"
+ },
+ "sendAnimation|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18127)]",
+  "source": "manual-review"
+ },
+ "sendAnimation|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18154)]",
+  "source": "manual-review"
+ },
+ "sendAnimation|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendAnimation|duration": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 14693)]",
+  "source": "manual-review"
+ },
+ "sendAnimation|ephemeral_message_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10755)]",
+  "source": "manual-review"
+ },
+ "sendAnimation|height": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 14695)]",
+  "source": "manual-review"
+ },
+ "sendAnimation|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendAnimation|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendAnimation|parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12463)]",
+  "source": "manual-review"
+ },
+ "sendAnimation|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendAnimation|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendAnimation|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendAnimation|suggested_post_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11166)]",
+  "source": "manual-review"
+ },
+ "sendAnimation|thumbnail": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file', 'downstream', 11368)]",
+  "source": "manual-review"
+ },
+ "sendAnimation|width": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 14694)]",
+  "source": "manual-review"
+ },
+ "sendAudio|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendAudio|audio": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14708)]",
+  "source": "manual-review"
+ },
+ "sendAudio|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18129), ('direct-query-arg', 'downstream', 18220)]",
+  "source": "manual-review"
+ },
+ "sendAudio|caption_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_entities', 'downstream', 12464)]",
+  "source": "manual-review"
+ },
+ "sendAudio|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18127)]",
+  "source": "manual-review"
+ },
+ "sendAudio|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18154)]",
+  "source": "manual-review"
+ },
+ "sendAudio|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendAudio|duration": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 14713)]",
+  "source": "manual-review"
+ },
+ "sendAudio|ephemeral_message_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10755)]",
+  "source": "manual-review"
+ },
+ "sendAudio|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendAudio|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendAudio|parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12463)]",
+  "source": "manual-review"
+ },
+ "sendAudio|performer": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14715)]",
+  "source": "manual-review"
+ },
+ "sendAudio|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendAudio|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendAudio|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendAudio|suggested_post_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11166)]",
+  "source": "manual-review"
+ },
+ "sendAudio|thumbnail": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file', 'downstream', 11368)]",
+  "source": "manual-review"
+ },
+ "sendAudio|title": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14714)]",
+  "source": "manual-review"
+ },
+ "sendChatAction|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15272)]",
+  "source": "manual-review"
+ },
+ "sendChatAction|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_forum_topic_id', 'direct', 15271)]",
+  "source": "manual-review"
+ },
+ "sendChecklist|checklist": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_checklist', 'direct', 15062)]",
+  "source": "manual-review"
+ },
+ "sendChecklist|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendChecklist|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendChecklist|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendChecklist|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendChecklist|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendContact|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendContact|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18129), ('direct-query-arg', 'downstream', 18220)]",
+  "source": "manual-review"
+ },
+ "sendContact|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18127)]",
+  "source": "manual-review"
+ },
+ "sendContact|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18154)]",
+  "source": "manual-review"
+ },
+ "sendContact|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendContact|ephemeral_message_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10755)]",
+  "source": "manual-review"
+ },
+ "sendContact|last_name": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14920)]",
+  "source": "manual-review"
+ },
+ "sendContact|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendContact|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendContact|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendContact|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendContact|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendContact|suggested_post_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11166)]",
+  "source": "manual-review"
+ },
+ "sendContact|vcard": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14921)]",
+  "source": "manual-review"
+ },
+ "sendDice|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendDice|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18129), ('direct-query-arg', 'downstream', 18220)]",
+  "source": "manual-review"
+ },
+ "sendDice|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18154)]",
+  "source": "manual-review"
+ },
+ "sendDice|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendDice|emoji": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'default': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14726)]",
+  "source": "manual-review"
+ },
+ "sendDice|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendDice|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendDice|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendDice|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendDice|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendDice|suggested_post_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11166)]",
+  "source": "manual-review"
+ },
+ "sendDocument|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendDocument|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18129), ('direct-query-arg', 'downstream', 18220)]",
+  "source": "manual-review"
+ },
+ "sendDocument|caption_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_entities', 'downstream', 12464)]",
+  "source": "manual-review"
+ },
+ "sendDocument|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18127)]",
+  "source": "manual-review"
+ },
+ "sendDocument|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18154)]",
+  "source": "manual-review"
+ },
+ "sendDocument|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendDocument|document": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14732)]",
+  "source": "manual-review"
+ },
+ "sendDocument|ephemeral_message_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10755)]",
+  "source": "manual-review"
+ },
+ "sendDocument|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendDocument|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendDocument|parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12463)]",
+  "source": "manual-review"
+ },
+ "sendDocument|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendDocument|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendDocument|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendDocument|suggested_post_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11166)]",
+  "source": "manual-review"
+ },
+ "sendDocument|thumbnail": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file', 'downstream', 11368)]",
+  "source": "manual-review"
+ },
+ "sendGame|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendGame|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18129), ('direct-query-arg', 'downstream', 18220)]",
+  "source": "manual-review"
+ },
+ "sendGame|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendGame|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendGame|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendGame|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendGame|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendGame|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendGift|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15981)]",
+  "source": "manual-review"
+ },
+ "sendGift|text_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_entities', 'direct', 15979)]",
+  "source": "manual-review"
+ },
+ "sendGift|text_parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15979)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|currency": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('get_required_string_arg', 'downstream', 13709)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|description": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'string_bounds': 'Unknown'}; reads: [('get_required_string_arg', 'downstream', 13701)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18154)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|is_flexible": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 13753)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|max_tip_amount": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 13722)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|need_email": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 13749)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|need_name": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 13747)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|need_phone_number": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 13748)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|need_shipping_address": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 13750)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|payload": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('get_required_string_arg', 'downstream', 13702)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|photo_height": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown', 'presence': 'Unknown'}; reads: [('get_integer_arg', 'downstream', 13745)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|photo_size": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown', 'presence': 'Unknown'}; reads: [('get_integer_arg', 'downstream', 13743)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|photo_url": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 13742)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|photo_width": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown', 'presence': 'Unknown'}; reads: [('get_integer_arg', 'downstream', 13744)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|prices": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Different'}; reads: [('get_required_string_arg', 'downstream', 13711)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|provider_data": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 13707)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|provider_token": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 13706)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|send_email_to_provider": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 13752)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|send_phone_number_to_provider": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 13751)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|start_parameter": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 13708)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|suggested_post_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11166)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|suggested_tip_amounts": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 13731)]",
+  "source": "manual-review"
+ },
+ "sendInvoice|title": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'string_bounds': 'Unknown'}; reads: [('get_required_string_arg', 'downstream', 13700)]",
+  "source": "manual-review"
+ },
+ "sendLivePhoto|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendLivePhoto|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18129), ('direct-query-arg', 'downstream', 18220)]",
+  "source": "manual-review"
+ },
+ "sendLivePhoto|caption_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_entities', 'downstream', 12464)]",
+  "source": "manual-review"
+ },
+ "sendLivePhoto|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18127)]",
+  "source": "manual-review"
+ },
+ "sendLivePhoto|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18154)]",
+  "source": "manual-review"
+ },
+ "sendLivePhoto|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendLivePhoto|ephemeral_message_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10755)]",
+  "source": "manual-review"
+ },
+ "sendLivePhoto|live_photo": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14763)]",
+  "source": "manual-review"
+ },
+ "sendLivePhoto|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendLivePhoto|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendLivePhoto|parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12463)]",
+  "source": "manual-review"
+ },
+ "sendLivePhoto|photo": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14767)]",
+  "source": "manual-review"
+ },
+ "sendLivePhoto|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendLivePhoto|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendLivePhoto|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendLivePhoto|suggested_post_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11166)]",
+  "source": "manual-review"
+ },
+ "sendLocation|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendLocation|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18129), ('direct-query-arg', 'downstream', 18220)]",
+  "source": "manual-review"
+ },
+ "sendLocation|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18127)]",
+  "source": "manual-review"
+ },
+ "sendLocation|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18154)]",
+  "source": "manual-review"
+ },
+ "sendLocation|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendLocation|ephemeral_message_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10755)]",
+  "source": "manual-review"
+ },
+ "sendLocation|horizontal_accuracy": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 13100)]",
+  "source": "manual-review"
+ },
+ "sendLocation|live_period": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 14873)]",
+  "source": "manual-review"
+ },
+ "sendLocation|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendLocation|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendLocation|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendLocation|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendLocation|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendLocation|suggested_post_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11166)]",
+  "source": "manual-review"
+ },
+ "sendMediaGroup|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15211)]",
+  "source": "manual-review"
+ },
+ "sendMediaGroup|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15216)]",
+  "source": "manual-review"
+ },
+ "sendMediaGroup|media": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_message_contents', 'direct', 15220)]",
+  "source": "manual-review"
+ },
+ "sendMediaGroup|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15215)]",
+  "source": "manual-review"
+ },
+ "sendMediaGroup|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_forum_topic_id', 'direct', 15209)]",
+  "source": "manual-review"
+ },
+ "sendMediaGroup|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendMessage|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendMessage|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18129), ('direct-query-arg', 'downstream', 18220)]",
+  "source": "manual-review"
+ },
+ "sendMessage|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14656), ('direct-query-arg', 'downstream', 18127)]",
+  "source": "manual-review"
+ },
+ "sendMessage|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18154)]",
+  "source": "manual-review"
+ },
+ "sendMessage|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendMessage|entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_entities', 'downstream', 12637)]",
+  "source": "manual-review"
+ },
+ "sendMessage|ephemeral_message_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10755)]",
+  "source": "manual-review"
+ },
+ "sendMessage|link_preview_options": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12605)]",
+  "source": "manual-review"
+ },
+ "sendMessage|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendMessage|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendMessage|parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12637)]",
+  "source": "manual-review"
+ },
+ "sendMessage|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendMessage|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendMessage|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendMessage|suggested_post_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11166)]",
+  "source": "manual-review"
+ },
+ "sendMessage|text": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'required': 'Unknown', 'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_message_text', 'downstream', 12636)]",
+  "source": "manual-review"
+ },
+ "sendMessageDraft|entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_entities', 'direct', 15306)]",
+  "source": "manual-review"
+ },
+ "sendMessageDraft|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_forum_topic_id', 'direct', 15302)]",
+  "source": "manual-review"
+ },
+ "sendMessageDraft|parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15306)]",
+  "source": "manual-review"
+ },
+ "sendPaidMedia|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendPaidMedia|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18129), ('direct-query-arg', 'downstream', 18220)]",
+  "source": "manual-review"
+ },
+ "sendPaidMedia|caption_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_entities', 'downstream', 12464)]",
+  "source": "manual-review"
+ },
+ "sendPaidMedia|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18154)]",
+  "source": "manual-review"
+ },
+ "sendPaidMedia|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendPaidMedia|media": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_paid_media', 'direct', 14849)]",
+  "source": "manual-review"
+ },
+ "sendPaidMedia|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendPaidMedia|parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12463)]",
+  "source": "manual-review"
+ },
+ "sendPaidMedia|payload": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14851)]",
+  "source": "manual-review"
+ },
+ "sendPaidMedia|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendPaidMedia|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendPaidMedia|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendPaidMedia|suggested_post_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11166)]",
+  "source": "manual-review"
+ },
+ "sendPhoto|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendPhoto|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18129), ('direct-query-arg', 'downstream', 18220)]",
+  "source": "manual-review"
+ },
+ "sendPhoto|caption_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_entities', 'downstream', 12464)]",
+  "source": "manual-review"
+ },
+ "sendPhoto|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18127)]",
+  "source": "manual-review"
+ },
+ "sendPhoto|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18154)]",
+  "source": "manual-review"
+ },
+ "sendPhoto|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendPhoto|ephemeral_message_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10755)]",
+  "source": "manual-review"
+ },
+ "sendPhoto|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendPhoto|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendPhoto|parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12463)]",
+  "source": "manual-review"
+ },
+ "sendPhoto|photo": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14748)]",
+  "source": "manual-review"
+ },
+ "sendPhoto|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendPhoto|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendPhoto|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendPhoto|suggested_post_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11166)]",
+  "source": "manual-review"
+ },
+ "sendPoll|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendPoll|allows_revoting": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown'}; reads: [('to_bool', 'direct', 14982), ('direct-query-arg', 'direct', 14982)]",
+  "source": "manual-review"
+ },
+ "sendPoll|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18129), ('direct-query-arg', 'downstream', 18220)]",
+  "source": "manual-review"
+ },
+ "sendPoll|correct_option_ids": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14950)]",
+  "source": "manual-review"
+ },
+ "sendPoll|description_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_entities', 'direct', 14932)]",
+  "source": "manual-review"
+ },
+ "sendPoll|description_parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14932)]",
+  "source": "manual-review"
+ },
+ "sendPoll|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendPoll|explanation_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_entities', 'direct', 14944)]",
+  "source": "manual-review"
+ },
+ "sendPoll|explanation_media": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_poll_media', 'direct', 14947)]",
+  "source": "manual-review"
+ },
+ "sendPoll|explanation_parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14944)]",
+  "source": "manual-review"
+ },
+ "sendPoll|is_anonymous": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'default': 'Different', 'dependencies': 'Unknown'}; reads: [('to_bool', 'direct', 14937), ('direct-query-arg', 'direct', 14937)]",
+  "source": "manual-review"
+ },
+ "sendPoll|media": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_poll_media', 'direct', 14991), ('get_input_poll_media', 'downstream', 13796)]",
+  "source": "manual-review"
+ },
+ "sendPoll|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendPoll|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendPoll|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendPoll|question": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'required': 'Unknown', 'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_formatted_text', 'direct', 14929), ('direct-query-arg', 'direct', 14929)]",
+  "source": "manual-review"
+ },
+ "sendPoll|question_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_entities', 'direct', 14929)]",
+  "source": "manual-review"
+ },
+ "sendPoll|question_parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14929)]",
+  "source": "manual-review"
+ },
+ "sendPoll|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendPoll|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendPoll|type": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'default': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14942)]",
+  "source": "manual-review"
+ },
+ "sendRichMessage|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendRichMessage|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18129), ('direct-query-arg', 'downstream', 18220)]",
+  "source": "manual-review"
+ },
+ "sendRichMessage|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14672), ('direct-query-arg', 'downstream', 18127)]",
+  "source": "manual-review"
+ },
+ "sendRichMessage|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18154)]",
+  "source": "manual-review"
+ },
+ "sendRichMessage|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendRichMessage|ephemeral_message_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10755)]",
+  "source": "manual-review"
+ },
+ "sendRichMessage|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendRichMessage|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendRichMessage|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendRichMessage|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendRichMessage|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendRichMessage|suggested_post_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11166)]",
+  "source": "manual-review"
+ },
+ "sendRichMessageDraft|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_forum_topic_id', 'direct', 15321)]",
+  "source": "manual-review"
+ },
+ "sendSharedWidget|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendSharedWidget|caption_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_entities', 'downstream', 12464)]",
+  "source": "manual-review"
+ },
+ "sendSharedWidget|chat_data": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15052)]",
+  "source": "manual-review"
+ },
+ "sendSharedWidget|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendSharedWidget|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendSharedWidget|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendSharedWidget|parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12463)]",
+  "source": "manual-review"
+ },
+ "sendSharedWidget|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendSharedWidget|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendSharedWidget|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendSticker|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendSticker|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18129), ('direct-query-arg', 'downstream', 18220)]",
+  "source": "manual-review"
+ },
+ "sendSticker|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18127)]",
+  "source": "manual-review"
+ },
+ "sendSticker|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18154)]",
+  "source": "manual-review"
+ },
+ "sendSticker|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendSticker|emoji": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14787)]",
+  "source": "manual-review"
+ },
+ "sendSticker|ephemeral_message_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10755)]",
+  "source": "manual-review"
+ },
+ "sendSticker|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendSticker|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendSticker|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendSticker|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendSticker|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendSticker|sticker": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14783)]",
+  "source": "manual-review"
+ },
+ "sendSticker|suggested_post_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11166)]",
+  "source": "manual-review"
+ },
+ "sendVenue|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendVenue|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18129), ('direct-query-arg', 'downstream', 18220)]",
+  "source": "manual-review"
+ },
+ "sendVenue|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18127)]",
+  "source": "manual-review"
+ },
+ "sendVenue|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18154)]",
+  "source": "manual-review"
+ },
+ "sendVenue|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendVenue|ephemeral_message_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10755)]",
+  "source": "manual-review"
+ },
+ "sendVenue|foursquare_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14903)]",
+  "source": "manual-review"
+ },
+ "sendVenue|foursquare_type": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14904)]",
+  "source": "manual-review"
+ },
+ "sendVenue|google_place_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14896)]",
+  "source": "manual-review"
+ },
+ "sendVenue|google_place_type": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14897)]",
+  "source": "manual-review"
+ },
+ "sendVenue|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendVenue|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendVenue|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendVenue|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendVenue|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendVenue|suggested_post_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11166)]",
+  "source": "manual-review"
+ },
+ "sendVideo|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendVideo|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18129), ('direct-query-arg', 'downstream', 18220)]",
+  "source": "manual-review"
+ },
+ "sendVideo|caption_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_entities', 'downstream', 12464)]",
+  "source": "manual-review"
+ },
+ "sendVideo|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18127)]",
+  "source": "manual-review"
+ },
+ "sendVideo|cover": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14803)]",
+  "source": "manual-review"
+ },
+ "sendVideo|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18154)]",
+  "source": "manual-review"
+ },
+ "sendVideo|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendVideo|duration": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 14800)]",
+  "source": "manual-review"
+ },
+ "sendVideo|ephemeral_message_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10755)]",
+  "source": "manual-review"
+ },
+ "sendVideo|height": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 14802)]",
+  "source": "manual-review"
+ },
+ "sendVideo|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendVideo|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendVideo|parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12463)]",
+  "source": "manual-review"
+ },
+ "sendVideo|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendVideo|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendVideo|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendVideo|start_timestamp": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 14804)]",
+  "source": "manual-review"
+ },
+ "sendVideo|suggested_post_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11166)]",
+  "source": "manual-review"
+ },
+ "sendVideo|thumbnail": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file', 'downstream', 11368)]",
+  "source": "manual-review"
+ },
+ "sendVideo|video": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14795)]",
+  "source": "manual-review"
+ },
+ "sendVideo|width": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 14801)]",
+  "source": "manual-review"
+ },
+ "sendVideoNote|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendVideoNote|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18129), ('direct-query-arg', 'downstream', 18220)]",
+  "source": "manual-review"
+ },
+ "sendVideoNote|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18127)]",
+  "source": "manual-review"
+ },
+ "sendVideoNote|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18154)]",
+  "source": "manual-review"
+ },
+ "sendVideoNote|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendVideoNote|duration": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 14824)]",
+  "source": "manual-review"
+ },
+ "sendVideoNote|ephemeral_message_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10755)]",
+  "source": "manual-review"
+ },
+ "sendVideoNote|length": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 14825)]",
+  "source": "manual-review"
+ },
+ "sendVideoNote|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendVideoNote|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendVideoNote|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendVideoNote|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendVideoNote|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendVideoNote|suggested_post_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11166)]",
+  "source": "manual-review"
+ },
+ "sendVideoNote|thumbnail": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file', 'downstream', 11368)]",
+  "source": "manual-review"
+ },
+ "sendVideoNote|video_note": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14819)]",
+  "source": "manual-review"
+ },
+ "sendVoice|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendVoice|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18129), ('direct-query-arg', 'downstream', 18220)]",
+  "source": "manual-review"
+ },
+ "sendVoice|caption_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_entities', 'downstream', 12464)]",
+  "source": "manual-review"
+ },
+ "sendVoice|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18127)]",
+  "source": "manual-review"
+ },
+ "sendVoice|direct_messages_topic_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18154)]",
+  "source": "manual-review"
+ },
+ "sendVoice|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendVoice|duration": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 14838)]",
+  "source": "manual-review"
+ },
+ "sendVoice|ephemeral_message_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10755)]",
+  "source": "manual-review"
+ },
+ "sendVoice|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendVoice|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendVoice|parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12463)]",
+  "source": "manual-review"
+ },
+ "sendVoice|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendVoice|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendVoice|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendVoice|suggested_post_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11166)]",
+  "source": "manual-review"
+ },
+ "sendVoice|voice": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14834)]",
+  "source": "manual-review"
+ },
+ "sendWidget|allow_paid_broadcast": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18152)]",
+  "source": "manual-review"
+ },
+ "sendWidget|caption_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_entities', 'downstream', 12464)]",
+  "source": "manual-review"
+ },
+ "sendWidget|chat_data": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15038)]",
+  "source": "manual-review"
+ },
+ "sendWidget|disable_notification": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
+  "source": "manual-review"
+ },
+ "sendWidget|message_effect_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
+  "source": "manual-review"
+ },
+ "sendWidget|message_thread_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "source": "manual-review"
+ },
+ "sendWidget|parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12463)]",
+  "source": "manual-review"
+ },
+ "sendWidget|protect_content": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
+  "source": "manual-review"
+ },
+ "sendWidget|public_data": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15037)]",
+  "source": "manual-review"
+ },
+ "sendWidget|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "sendWidget|reply_parameters": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 10684)]",
+  "source": "manual-review"
+ },
+ "sendWidget|width": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 15035)]",
+  "source": "manual-review"
+ },
+ "setBusinessAccountBio|bio": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16500)]",
+  "source": "manual-review"
+ },
+ "setBusinessAccountName|first_name": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'string_bounds': 'Unknown'}; reads: [('get_required_string_arg', 'direct', 16474)]",
+  "source": "manual-review"
+ },
+ "setBusinessAccountName|last_name": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16475)]",
+  "source": "manual-review"
+ },
+ "setBusinessAccountUsername|username": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16488)]",
+  "source": "manual-review"
+ },
+ "setChatAdministratorCustomTitle|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 17231)]",
+  "source": "manual-review"
+ },
+ "setChatDescription|description": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16811)]",
+  "source": "manual-review"
+ },
+ "setChatMemberTag|tag": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 17273)]",
+  "source": "manual-review"
+ },
+ "setChatMemberTag|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 17264)]",
+  "source": "manual-review"
+ },
+ "setChatMenuButton|menu_button": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12014)]",
+  "source": "manual-review"
+ },
+ "setChatPhoto|photo": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 16755), ('direct-query-arg', 'direct', 16757)]",
+  "source": "manual-review"
+ },
+ "setCustomEmojiStickerSetThumbnail|custom_emoji_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 17601)]",
+  "source": "manual-review"
+ },
+ "setGameScore|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16111)]",
+  "source": "manual-review"
+ },
+ "setGameScore|disable_edit_message": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown'}; reads: [('to_bool', 'direct', 16118), ('direct-query-arg', 'direct', 16118)]",
+  "source": "manual-review"
+ },
+ "setGameScore|message_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_message_id', 'direct', 16112)]",
+  "source": "manual-review"
+ },
+ "setGameScore|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 16113)]",
+  "source": "manual-review"
+ },
+ "setManagedBotAccessSettings|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 16044)]",
+  "source": "manual-review"
+ },
+ "setMessageReaction|reaction": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 13831)]",
+  "source": "manual-review"
+ },
+ "setMyCommands|language_code": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14435)]",
+  "source": "manual-review"
+ },
+ "setMyCommands|scope": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11940)]",
+  "source": "manual-review"
+ },
+ "setMyDefaultAdministratorRights|rights": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 12067)]",
+  "source": "manual-review"
+ },
+ "setMyDescription|description": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14511)]",
+  "source": "manual-review"
+ },
+ "setMyDescription|language_code": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14510)]",
+  "source": "manual-review"
+ },
+ "setMyName|language_code": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14483)]",
+  "source": "manual-review"
+ },
+ "setMyName|name": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14484)]",
+  "source": "manual-review"
+ },
+ "setMySettings|allows_users_to_create_topics": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown'}; reads: [('to_bool', 'direct', 14574), ('direct-query-arg', 'direct', 14574)]",
+  "source": "manual-review"
+ },
+ "setMySettings|callback_query_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14584)]",
+  "source": "manual-review"
+ },
+ "setMySettings|can_communicate_with_bots": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown'}; reads: [('to_bool', 'direct', 14581), ('direct-query-arg', 'direct', 14581)]",
+  "source": "manual-review"
+ },
+ "setMySettings|can_connect_to_business": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown'}; reads: [('to_bool', 'direct', 14557), ('direct-query-arg', 'direct', 14557)]",
+  "source": "manual-review"
+ },
+ "setMySettings|can_join_groups": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown'}; reads: [('to_bool', 'direct', 14549), ('direct-query-arg', 'direct', 14549)]",
+  "source": "manual-review"
+ },
+ "setMySettings|can_manage_bots": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown'}; reads: [('to_bool', 'direct', 14560), ('direct-query-arg', 'direct', 14560)]",
+  "source": "manual-review"
+ },
+ "setMySettings|can_read_all_group_messages": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown'}; reads: [('to_bool', 'direct', 14553), ('direct-query-arg', 'direct', 14553)]",
+  "source": "manual-review"
+ },
+ "setMySettings|has_topic_sidebar": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown'}; reads: [('to_bool', 'direct', 14577), ('direct-query-arg', 'direct', 14577)]",
+  "source": "manual-review"
+ },
+ "setMySettings|has_topics_enabled": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown'}; reads: [('to_bool', 'direct', 14570), ('direct-query-arg', 'direct', 14570)]",
+  "source": "manual-review"
+ },
+ "setMySettings|inline_feedback_share_denominator": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'dependencies': 'Unknown', 'sentinel': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14546)]",
+  "source": "manual-review"
+ },
+ "setMySettings|inline_query_placeholder": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14539)]",
+  "source": "manual-review"
+ },
+ "setMySettings|needs_inline_query_location": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown'}; reads: [('to_bool', 'direct', 14542), ('direct-query-arg', 'direct', 14542)]",
+  "source": "manual-review"
+ },
+ "setMySettings|supports_guest_queries": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown'}; reads: [('to_bool', 'direct', 14564), ('direct-query-arg', 'direct', 14564)]",
+  "source": "manual-review"
+ },
+ "setMySettings|supports_inline_queries": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown'}; reads: [('to_bool', 'direct', 14535), ('direct-query-arg', 'direct', 14535)]",
+  "source": "manual-review"
+ },
+ "setMySettings|supports_join_request_queries": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown'}; reads: [('to_bool', 'direct', 14567), ('direct-query-arg', 'direct', 14567)]",
+  "source": "manual-review"
+ },
+ "setMyShortDescription|language_code": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14525)]",
+  "source": "manual-review"
+ },
+ "setMyShortDescription|short_description": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14526)]",
+  "source": "manual-review"
+ },
+ "setPassportDataErrors|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 17677)]",
+  "source": "manual-review"
+ },
+ "setStickerEmojiList|emoji_list": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_sticker_emojis', 'direct', 17633), ('direct-query-arg', 'direct', 17633)]",
+  "source": "manual-review"
+ },
+ "setStickerEmojiList|sticker": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_sticker_input_file', 'direct', 17632)]",
+  "source": "manual-review"
+ },
+ "setStickerKeywords|keywords": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 17644)]",
+  "source": "manual-review"
+ },
+ "setStickerKeywords|sticker": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_sticker_input_file', 'direct', 17641)]",
+  "source": "manual-review"
+ },
+ "setStickerMaskPosition|sticker": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_sticker_input_file', 'direct', 17668)]",
+  "source": "manual-review"
+ },
+ "setStickerPositionInSet|sticker": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_sticker_input_file', 'direct', 17615)]",
+  "source": "manual-review"
+ },
+ "setStickerSetThumbnail|thumbnail": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_file', 'direct', 17580)]",
+  "source": "manual-review"
+ },
+ "setStickerSetThumbnail|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 17578)]",
+  "source": "manual-review"
+ },
+ "setUserEmojiStatus|emoji_status_custom_emoji_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16702)]",
+  "source": "manual-review"
+ },
+ "setUserEmojiStatus|emoji_status_expiration_date": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16703)]",
+  "source": "manual-review"
+ },
+ "setUserEmojiStatus|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 16701)]",
+  "source": "manual-review"
+ },
+ "setWebhook|certificate": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 17750), ('direct-query-arg', 'downstream', 17987), ('direct-query-arg', 'downstream', 18041)]",
+  "source": "manual-review"
+ },
+ "setWebhook|ip_address": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 17752), ('direct-query-arg', 'downstream', 18006)]",
+  "source": "manual-review"
+ },
+ "setWebhook|secret_token": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 17754), ('direct-query-arg', 'downstream', 18026)]",
+  "source": "manual-review"
+ },
+ "stopMessageLiveLocation|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15417)]",
+  "source": "manual-review"
+ },
+ "stopMessageLiveLocation|chat_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15418)]",
+  "source": "manual-review"
+ },
+ "stopMessageLiveLocation|message_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_message_id', 'direct', 15419)]",
+  "source": "manual-review"
+ },
+ "stopMessageLiveLocation|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "stopPoll|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15001)]",
+  "source": "manual-review"
+ },
+ "stopPoll|reply_markup": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 11069)]",
+  "source": "manual-review"
+ },
+ "transferGift|star_count": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 16688)]",
+  "source": "manual-review"
+ },
+ "unbanChatMember|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 17342)]",
+  "source": "manual-review"
+ },
+ "unpinChatMessage|business_connection_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16846)]",
+  "source": "manual-review"
+ },
+ "unpinChatMessage|message_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_message_id', 'direct', 16848)]",
+  "source": "manual-review"
+ },
+ "upgradeGift|star_count": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 16672)]",
+  "source": "manual-review"
+ },
+ "uploadStickerFile|sticker": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'dependencies': 'Unknown', 'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 17501)]",
+  "source": "manual-review"
+ },
+ "uploadStickerFile|sticker_format": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_sticker_format', 'direct', 17500), ('direct-query-arg', 'direct', 17500)]",
+  "source": "manual-review"
+ },
+ "uploadStickerFile|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 17496)]",
+  "source": "manual-review"
+ },
+ "verifyChat|custom_description_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_entities', 'direct', 16078)]",
+  "source": "manual-review"
+ },
+ "verifyChat|custom_description_parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16078)]",
+  "source": "manual-review"
+ },
+ "verifyUser|custom_description_entities": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_entities', 'direct', 16064)]",
+  "source": "manual-review"
+ },
+ "verifyUser|custom_description_parse_mode": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 16064)]",
+  "source": "manual-review"
+ },
+ "verifyUser|user_id": {
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 16063)]",
+  "source": "manual-review"
  }
 }
