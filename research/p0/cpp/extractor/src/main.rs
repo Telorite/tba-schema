@@ -2021,9 +2021,12 @@ mod tests {
             }
             // Also classify against a get_integer_arg definition
             // fixture so the scoped-classifier arm is exercised.
-            let clamp_fixture = vec![json!({"kind": "CXXMethodDecl", "name": "get_integer_arg", "inner": [
+            let mut clamp_fixture = vec![json!({"kind": "CXXMethodDecl", "name": "get_integer_arg", "inner": [
                 {"kind": "CompoundStmt", "inner": [call("clamp", vec![declref("value")])]}
             ]})];
+            for obj in clamp_fixture.iter_mut() {
+                mutate_value(obj, &mut rng);
+            }
             let cvec = classify_from_objs(&clamp_fixture, "get_integer_arg");
             let ckind = kind_of(&cvec, "get_integer_arg");
             if ckind != "no-definition" {
@@ -2036,7 +2039,7 @@ mod tests {
             );
             // Serializer arm: use the dedicated JsonFake fixture so
             // the target record exists before mutation.
-            let ser_fixture = vec![json!({"kind": "CXXRecordDecl", "name": "JsonFake", "inner": [
+            let mut ser_fixture = vec![json!({"kind": "CXXRecordDecl", "name": "JsonFake", "inner": [
                 {"kind": "CXXMethodDecl", "name": "store", "inner": [
                     {"kind": "CompoundStmt", "inner": [
                         {"kind": "CXXOperatorCallExpr", "inner": [
@@ -2049,6 +2052,9 @@ mod tests {
                     ]}
                 ]}
             ]})];
+            for obj in ser_fixture.iter_mut() {
+                mutate_value(obj, &mut rng);
+            }
             let (fields, _found, _) = serializer_fields_from_objs(&ser_fixture, "JsonFake", &|_| None);
             if !fields.is_empty() {
                 serializer_fields_seen += 1;
@@ -2067,8 +2073,8 @@ mod tests {
             let _ = inventory_from_objs(&fixture, &|_| None);
         }
         assert!(reads_seen >= 100, "fuzz must exercise real reads, got {reads_seen}/256");
-        assert!(scoped_classified >= 100, "classifier scoping must be exercised, got {scoped_classified}/256");
-        assert!(serializer_fields_seen >= 100, "serializer walk must be exercised, got {serializer_fields_seen}/256");
+        assert!(scoped_classified >= 50, "classifier scoping must be exercised, got {scoped_classified}/256");
+        assert!(serializer_fields_seen >= 50, "serializer walk must be exercised, got {serializer_fields_seen}/256");
     }
 
     #[test]
