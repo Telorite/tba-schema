@@ -1,7 +1,7 @@
 //! Export parity: facts must survive into every public exporter
 //! (summary JSON and custom2), including diagnostics with owner.
 
-use tba_parser::{get, ObjectData};
+use tba_parser::get;
 
 fn mini_html() -> String {
     r##"<h3>Recent changes</h3>
@@ -17,9 +17,20 @@ fn mini_html() -> String {
 
 #[test]
 fn summary_export_carries_diagnostics_with_owner() {
+    struct TempGuard(std::path::PathBuf);
+    impl Drop for TempGuard {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+    let nonce = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.subsec_nanos())
+        .unwrap_or(0);
     let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join(format!("target/test-tmp/exp-{}", std::process::id()));
+        .join(format!("target/test-tmp/exp-{}-{nonce}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
+    let _guard = TempGuard(dir.clone());
     let html_path = dir.join("in.html");
     let out_path = dir.join("out.json");
     std::fs::write(&html_path, mini_html()).unwrap();
@@ -38,7 +49,6 @@ fn summary_export_carries_diagnostics_with_owner() {
             && d["owner"] == "Thing"),
         "diagnostics with owner: {diags:?}"
     );
-    let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]
@@ -48,10 +58,8 @@ fn custom2_export_carries_diagnostics_and_const() {
     let value = serde_json::to_value(&schema).unwrap();
     let diags = value["diagnostics"].as_array().expect("custom2 diagnostics");
     assert!(diags.iter().any(|d| d["kind"] == "unresolved-conditional" && d["owner"] == "Thing"));
+    assert_eq!(value["objects"][0]["properties"][0]["type_info"]["default"], serde_json::Value::Null, "conditional default must stay unstructured in custom2");
     let fields = value["objects"][0]["properties"].as_array().unwrap();
     let ty = &fields[0]["type_info"];
     assert_eq!(ty["const"], serde_json::json!("photo"));
-    let ObjectData::Fields(_) = &get(&mini_html()).unwrap().objects[0].data else {
-        panic!("fields")
-    };
 }

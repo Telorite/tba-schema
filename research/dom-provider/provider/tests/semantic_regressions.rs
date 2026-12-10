@@ -76,6 +76,7 @@ fn denominator_zero_is_sentinel_not_default() {
     assert_eq!(default, None, "0 is a sentinel value, never a default");
     assert!(one_of.contains(&0), "sentinel 0 must be accepted: {:?}", one_of);
     assert_eq!([one_of[0], one_of[1], one_of[2], one_of[3]], [1, 10, 100, 1000]);
+    assert_eq!(one_of.len(), 5, "exactly the four enum values plus sentinel 0: {one_of:?}");
 }
 
 #[test]
@@ -252,10 +253,8 @@ fn const_enum_overflow_is_invalid_not_fallback() {
         "Period; must be one of 9223372036854775807 * 2, or 7.",
         "Integer",
     );
-    assert!(
-        get(&html).is_err(),
-        "overflowing const arithmetic must be diagnosed, not reinterpreted"
-    );
+    let err = get(&html).unwrap_err().to_string();
+    assert!(err.contains("9223372036854775807 * 2"), "diagnostic names the item: {err}");
 }
 
 #[test]
@@ -349,9 +348,20 @@ fn keyboard_button_string_alternative_reaches_summary_export() {
 <p>This object represents one button. For simple text buttons, String can be used instead of this object to specify the button text.</p>
 <table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
 <tbody><tr><td>text</td><td>String</td><td>Text of the button.</td></tr></tbody></table>"##;
+    struct TempGuard(std::path::PathBuf);
+    impl Drop for TempGuard {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+    let nonce = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.subsec_nanos())
+        .unwrap_or(0);
     let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join(format!("target/test-tmp/kb-{}", std::process::id()));
+        .join(format!("target/test-tmp/kb-{}-{nonce}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
+    let _guard = TempGuard(dir.clone());
     let html_path = dir.join("kb.html");
     let out_path = dir.join("kb-summary.json");
     std::fs::write(&html_path, html).unwrap();
@@ -371,5 +381,4 @@ fn keyboard_button_string_alternative_reaches_summary_export() {
         .find(|o| o["name"] == "KeyboardButton")
         .expect("KeyboardButton in summary");
     assert_eq!(kb["string_alternative"], serde_json::Value::Bool(true));
-    let _ = std::fs::remove_dir_all(&dir);
 }

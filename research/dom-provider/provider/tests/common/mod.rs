@@ -25,6 +25,10 @@ pub struct Expected {
     pub default: Option<String>,
     pub enum_strings: Vec<String>,
     pub enum_ints: Vec<i64>,
+    pub min: Option<i64>,
+    pub max: Option<i64>,
+    pub min_len: Option<u64>,
+    pub max_len: Option<u64>,
     pub diagnostics: Vec<&'static str>,
 }
 
@@ -101,7 +105,7 @@ fn quote(rng: &mut Rng, v: &str) -> String {
     }
 }
 
-fn join_values(rng: &mut Rng, items: &[String]) -> String {
+fn join_values(_rng: &mut Rng, items: &[String]) -> String {
     match items.len() {
         0 => String::new(),
         1 => items[0].clone(),
@@ -132,7 +136,7 @@ pub fn render(ast: &Ast, rng: &mut Rng) -> (String, &'static str) {
             let q = quote(rng, v);
             let desc = match rng.below(3) {
                 0 => format!("Optional. Mode. Defaults to {q}."),
-                1 => format!("Optional. Mode. By default, a {} mode is used.", q.trim_matches(|c| c == '“' || c == '”' || c == '"')),
+                1 => format!("Optional. Mode. By default, a {} mode is used.", v),
                 _ => format!("Optional. Mode. Defaults to {}.", q),
             };
             (desc, "String")
@@ -224,7 +228,12 @@ pub fn doc_for(description: &str, field_type: &str, field_name: &str) -> String 
 /// Project the parser's public output onto comparable facts (I8:
 /// only exported IR counts).
 pub fn project(html: &str) -> Expected {
-    let parsed = get(html).unwrap();
+    let parsed = match get(html) {
+        Ok(p) => p,
+        Err(_) => {
+            return Expected { diagnostics: vec!["parse-error"], ..Default::default() };
+        }
+    };
     let ObjectData::Fields(fields) = &parsed.objects[0].data else {
         panic!("expected fields object");
     };
@@ -233,27 +242,43 @@ pub fn project(html: &str) -> Expected {
         ..Default::default()
     };
     match &fields[0].kind {
-        Type::String { default, one_of, const_value, .. } => {
+        Type::String { default, one_of, const_value, min_len, max_len, .. } => {
             out.default = default.clone();
             out.const_value = const_value.clone();
             out.enum_strings = one_of.clone();
+            out.min_len = *min_len;
+            out.max_len = *max_len;
         }
-        Type::Integer { default, one_of, .. } => {
+        Type::Integer { default, one_of, min, max, .. } => {
             out.default = default.map(|d| d.to_string());
             out.enum_ints = one_of.clone();
+            out.min = *min;
+            out.max = *max;
         }
         other => panic!("unexpected kind {other:?}"),
     }
     out
 }
 
-const WORDS: &[&str] = &[
-    "alpha", "beta", "gamma", "delta", "omega", "simple", "photo", "video", "link", "default",
-    "custom", "managed", "premium", "gifted",
-];
+pub fn random_word_public(rng: &mut Rng) -> String {
+    random_word(rng)
+}
+
+fn random_word(rng: &mut Rng) -> String {
+    const SYLLABLES: &[&str] = &[
+        "al", "be", "cor", "da", "el", "fi", "gar", "he", "in", "jor", "ka", "lu", "men", "nor",
+        "or", "pa", "quor", "ra", "sel", "tu", "um", "ve", "wo", "xa", "yo", "za",
+    ];
+    let n = 1 + (rng.next() as usize) % 3;
+    let mut w = String::new();
+    for _ in 0..n {
+        w.push_str(SYLLABLES[(rng.next() as usize) % SYLLABLES.len()]);
+    }
+    w
+}
 
 pub fn generate_ast(rng: &mut Rng) -> Ast {
-    let pick_word = |rng: &mut Rng| WORDS[rng.below(WORDS.len())].to_string();
+    let pick_word = |rng: &mut Rng| random_word(rng);
     let pick_values = |rng: &mut Rng, n: usize| -> Vec<String> {
         let mut v = Vec::new();
         while v.len() < n {
@@ -269,28 +294,67 @@ pub fn generate_ast(rng: &mut Rng) -> Ast {
         1 => Ast::Default(pick_word(rng)),
         2 => Ast::ConditionalDefault {
             value: pick_word(rng),
-            condition: "the user is premium".to_string(),
+            condition: rng
+                .pick(&["the user is premium", "x is specified", "in private chats", "for channel admins"])
+                .to_string(),
             trailing: rng.coin(),
         },
-        3 => { let n = 2 + rng.below(3); Ast::Enumeration(pick_values(rng, n)) }
+        3 => { let n = 2 + rng.below(4); Ast::Enumeration(pick_values(rng, n)) }
         4 => {
-            let n = 2 + rng.below(2);
+            let n = 2 + rng.below(3);
             let values = pick_values(rng, n);
-            let d = values[0].clone();
+            let d = values[rng.below(values.len())].clone();
             Ast::EnumWithDefault(values, d)
         }
-        5 => { let n = 2 + rng.below(2); let v = pick_values(rng, n); let e = pick_word(rng); Ast::EnumWithExample(v, e) }
-        6 => Ast::EnumWithSentinel { values: vec![1, 10, 100], sentinel: 0 },
-        7 => Ast::IntArithmetic(vec![
-            ("6 * 3600".to_string(), 21600),
-            ("86400".to_string(), 86400),
-            ("2 * 86400".to_string(), 172800),
-        ]),
-        8 => Ast::ConstWithExample(pick_word(rng), pick_word(rng)),
-        _ => Ast::EnumWithConditionalDefault(
-            pick_values(rng, 2),
-            pick_word(rng),
-            "the bot is a premium user".to_string(),
-        ),
+        5 => {
+            let n = 2 + rng.below(3);
+            let values = pick_values(rng, n);
+            let mut e = pick_word(rng);
+            while values.contains(&e) {
+                e = pick_word(rng);
+            }
+            Ast::EnumWithExample(values, e)
+        }
+        6 => {
+            let base = [1i64, 2, 5, 10, 100, 1000];
+            let start = rng.below(3);
+            let count = 2 + rng.below(2);
+            let values: Vec<i64> = base[start..start + count].to_vec();
+            Ast::EnumWithSentinel { values, sentinel: rng.pick(&["0", "-1"]).parse::<i64>().unwrap() }
+        }
+        7 => {
+            let factors = [60i64, 3600, 86400, 1000, 100];
+            let mults = [1i64, 2, 6, 12, 24];
+            let n = 2 + rng.below(3);
+            let mut items = Vec::new();
+            let mut seen = std::collections::BTreeSet::new();
+            while items.len() < n {
+                let (m, b) = (mults[rng.below(mults.len())], factors[rng.below(factors.len())]);
+                let v = m * b;
+                if seen.insert(v) {
+                    let expr = match rng.below(3) {
+                        0 => format!("{m} * {b}"),
+                        1 => format!("({m} * {b})"),
+                        _ => format!("{v} (0x{:X})", v),
+                    };
+                    items.push((expr, v));
+                }
+            }
+            Ast::IntArithmetic(items)
+        }
+        8 => {
+            let v = pick_word(rng);
+            let mut e = pick_word(rng);
+            while e == v {
+                e = pick_word(rng);
+            }
+            Ast::ConstWithExample(v, e)
+        }
+        _ => {
+            let n = 2 + rng.below(3);
+            let values = pick_values(rng, n);
+            let d = values[rng.below(values.len())].clone();
+            Ast::EnumWithConditionalDefault(values, d, "the bot is a premium user".to_string())
+        }
     }
 }

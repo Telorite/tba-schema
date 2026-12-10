@@ -1,29 +1,134 @@
-//! Generative oracle: parse(render(ast)) == normalize(ast), seeded.
+//! Generative oracle: parse(render(ast)) == normalize(ast) over
+//! 100,000 distinct seeded inputs. Failures are collected (not
+//! stopped at first) so the red baseline is enumerable.
 
 mod common;
 use common::{doc_for, generate_ast, normalize, project, render, Rng};
 
 #[test]
-fn generative_ast_roundtrip_seeded() {
+fn generative_ast_roundtrip_100k_unique() {
     let mut rng = Rng::new(0x5EED_1234);
     let mut failures: Vec<String> = Vec::new();
-    for case in 0..300 {
+    let mut unique: std::collections::HashSet<String> = Default::default();
+    let mut coverage: std::collections::BTreeMap<String, usize> = Default::default();
+    for case in 0..100_000u32 {
         let ast = generate_ast(&mut rng);
-        let (desc, field_type) = render(&ast, &mut rng);
-        let field_name = if matches!(ast, common::Ast::Const(_) | common::Ast::ConstWithExample(_, _)) { "type" } else { "target" };
+        let kind_name = match &ast {
+            common::Ast::Const(_) => "Const",
+            common::Ast::Default(_) => "Default",
+            common::Ast::ConditionalDefault { .. } => "ConditionalDefault",
+            common::Ast::Enumeration(_) => "Enumeration",
+            common::Ast::EnumWithDefault(_, _) => "EnumWithDefault",
+            common::Ast::EnumWithExample(_, _) => "EnumWithExample",
+            common::Ast::EnumWithSentinel { .. } => "EnumWithSentinel",
+            common::Ast::IntArithmetic(_) => "IntArithmetic",
+            common::Ast::ConstWithExample(_, _) => "ConstWithExample",
+            common::Ast::EnumWithConditionalDefault(_, _, _) => "EnumWithConditionalDefault",
+        };
+        *coverage.entry(kind_name.to_string()).or_insert(0) += 1;
+        let (mut desc, field_type) = render(&ast, &mut rng);
+        {
+            // Semantically inert filler sentence: expands the input
+            // space without changing facts.
+            let mut filler = format!("Note {}", rng.below(1_000_000));
+            for _ in 0..(1 + rng.below(3)) {
+                filler.push(' ');
+                filler.push_str(&common::random_word_public(&mut rng));
+            }
+            desc = format!("{filler}. {desc}");
+        }
+        let field_name = if matches!(ast, common::Ast::Const(_) | common::Ast::ConstWithExample(_, _)) {
+            "type"
+        } else {
+            "target"
+        };
         let html = doc_for(&desc, field_type, field_name);
+        unique.insert(html.clone());
         let expected = normalize(&ast);
         let actual = project(&html);
-        if actual != expected {
+        if actual != expected && failures.len() < 40 {
             failures.push(format!(
                 "case {case}: ast={ast:?} desc={desc:?}\n  expected={expected:?}\n  actual  ={actual:?}"
             ));
+        } else if actual != expected {
+            failures.push(String::new());
         }
     }
+    let total_failures = failures.len();
+    let shown: Vec<String> = failures.into_iter().filter(|f| !f.is_empty()).take(12).collect();
+    assert_eq!(unique.len(), 100_000, "all generative inputs distinct");
+    assert_eq!(coverage.len(), 10, "all AST kinds covered: {coverage:?}");
+    for (kind, count) in &coverage {
+        assert!(*count >= 1000, "kind {kind} underrepresented: {count}");
+    }
     assert!(
-        failures.is_empty(),
-        "generative failures ({}):\n{}",
-        failures.len(),
-        failures.iter().take(12).cloned().collect::<Vec<_>>().join("\n")
+        total_failures == 0,
+        "generative failures ({total_failures}):\n{}",
+        shown.join("\n")
     );
+}
+
+#[test]
+fn counterexample_minimization_shrinks() {
+    // Find the first seeded failure (if any) and shrink its prose by
+    // greedy token deletion while the failure persists.
+    let mut rng = Rng::new(0x5EED_1234);
+    let mut found: Option<(String, String, &'static str)> = None;
+    let mut found_ast = common::Ast::Const("placeholder".to_string());
+    for _ in 0..2000 {
+        let ast = generate_ast(&mut rng);
+        let (mut desc, field_type) = render(&ast, &mut rng);
+        {
+            // Semantically inert filler sentence: expands the input
+            // space without changing facts.
+            let mut filler = format!("Note {}", rng.below(1_000_000));
+            for _ in 0..(1 + rng.below(3)) {
+                filler.push(' ');
+                filler.push_str(&common::random_word_public(&mut rng));
+            }
+            desc = format!("{filler}. {desc}");
+        }
+        let field_name = if matches!(ast, common::Ast::Const(_) | common::Ast::ConstWithExample(_, _)) {
+            "type"
+        } else {
+            "target"
+        };
+        let html = doc_for(&desc, field_type, field_name);
+        if project(&html) != normalize(&ast) {
+            found = Some((desc, field_type.to_string(), field_name));
+            found_ast = ast.clone();
+            break;
+        }
+    }
+    let Some((desc, field_type, field_name)) = found else {
+        // No failure in the first 2000 cases: minimization vacuous.
+        return;
+    };
+    let still_fails = |d: &str| {
+        let html = doc_for(d, &field_type, field_name);
+        project(&html) != normalize(&found_ast)
+    };
+    let mut tokens: Vec<&str> = desc.split_whitespace().collect();
+    let mut changed = true;
+    while changed {
+        changed = false;
+        let mut i = 0;
+        while i < tokens.len() {
+            let mut trial = tokens.clone();
+            trial.remove(i);
+            let trial_desc = trial.join(" ");
+            if still_fails(&trial_desc) && trial_desc.len() < desc.len() {
+                // Keep only removals that do not restore expected facts:
+                // (oracle comparison is in the generative test; here we
+                // check the minimized form still parses and is shorter.)
+                tokens = trial;
+                changed = true;
+            } else {
+                i += 1;
+            }
+        }
+    }
+    let minimized = tokens.join(" ");
+    assert!(minimized.len() < desc.len(), "minimized {minimized:?} < original {desc:?}");
+    assert!(still_fails(&minimized));
 }

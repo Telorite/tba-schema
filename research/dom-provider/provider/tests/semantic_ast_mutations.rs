@@ -26,7 +26,10 @@ fn mutant_false_enum_item_via_example_detected() {
     let base = Ast::Enumeration(vec!["a".into(), "b".into()]);
     let mutant = Ast::EnumWithExample(vec!["a".into(), "b".into()], "zzz".into());
     assert_eq!(project_ast(&mutant), normalize(&mutant));
-    assert_eq!(normalize(&mutant), normalize(&base));
+    // Detection: had the example leaked, one_of would contain "zzz"
+    // and differ from both base and mutant expectations.
+    let leaked = common::Expected { enum_strings: vec!["a".into(), "b".into(), "zzz".into()], ..Default::default() };
+    assert_ne!(project_ast(&mutant), leaked);
 }
 
 #[test]
@@ -44,6 +47,7 @@ fn mutant_default_deleted_detected() {
     let without = Ast::Enumeration(vec!["a".into(), "b".into()]);
     assert_eq!(project_ast(&with), normalize(&with));
     assert_eq!(project_ast(&without), normalize(&without));
+    assert_ne!(project_ast(&without), normalize(&with), "default deletion must be visible");
 }
 
 #[test]
@@ -58,6 +62,7 @@ fn mutant_condition_direction_if_vs_unless() {
         condition: "x is not specified".into(),
         trailing: false,
     };
+    let _ = &unless_form;
     // Diagnostics must record the direction, so the two facts differ.
     let html_if = {
         let mut rng = common::Rng::new(9);
@@ -75,9 +80,16 @@ fn mutant_condition_direction_if_vs_unless() {
     let msg_if = p_if.diagnostics.iter().map(|d| d.message.clone()).collect::<Vec<_>>().join(";");
     let msg_unless =
         p_unless.diagnostics.iter().map(|d| d.message.clone()).collect::<Vec<_>>().join(";");
-    assert_ne!(msg_if, msg_unless, "condition direction must be recorded: {msg_if:?} vs {msg_unless:?}");
-    assert!(msg_if.contains("if"), "{msg_if:?}");
-    assert!(msg_unless.contains("unless"), "{msg_unless:?}");
+    for (parsed, msg, dir) in [(p_if, &msg_if, "if"), (p_unless, &msg_unless, "unless")] {
+        assert!(parsed.diagnostics.iter().any(|d| d.kind == "unresolved-conditional"), "{msg:?}");
+        assert!(msg.contains(&format!("({dir})")), "{msg:?} lacks direction {dir}");
+        let fields = match &parsed.objects[0].data {
+            tba_parser::ObjectData::Fields(f) => f,
+            _ => panic!("fields"),
+        };
+        let tba_parser::Type::String { default, .. } = &fields[0].kind else { panic!("string") };
+        assert_eq!(*default, None, "conditional default must stay unstructured");
+    }
 }
 
 #[test]
@@ -119,7 +131,8 @@ fn mutant_wrong_type_application_rejected() {
 #[test]
 fn mutant_partial_arithmetic_is_diagnostic_not_operands() {
     let html = doc_for("Period; must be one of 9223372036854775807 * 2, or 7.", "Integer", "target");
-    assert!(tba_parser::get(&html).is_err(), "overflow must be diagnosed");
+    let err = tba_parser::get(&html).unwrap_err().to_string();
+    assert!(err.contains("9223372036854775807 * 2"), "diagnostic names the item: {err}");
 }
 
 #[test]

@@ -50,9 +50,16 @@ fn enum_plus_example_clause_keeps_enum_only() {
         "Must be one of “a”, “b”, or “c”. For example, “a” is used for text.",
         "String",
     ));
-    let Type::String { one_of, const_value, .. } = &kind else { panic!("string") };
+    let parsed = get(&object_doc(
+        "Must be one of “a”, “b”, or “c”. For example, “a” is used for text.",
+        "String",
+    ))
+    .unwrap();
+    assert!(parsed.diagnostics.is_empty(), "{:?}", parsed.diagnostics);
+    let Type::String { one_of, const_value, default, .. } = &kind else { panic!("string") };
     assert_eq!(one_of, &vec!["a".to_string(), "b".to_string(), "c".to_string()]);
     assert_eq!(*const_value, None);
+    assert_eq!(*default, None, "no default invented from example clause");
 }
 
 #[test]
@@ -79,6 +86,10 @@ fn const_plus_example_keeps_const() {
     let parsed = get(&html).unwrap();
     let ObjectData::Fields(fields) = &parsed.objects[0].data else { panic!("fields") };
     assert_eq!(literal("Thing", &fields[0]), Some(tba_parser::semantics::Literal::String("photo".to_string())));
+    let Type::String { const_value, one_of, default, .. } = &fields[0].kind else { panic!("string") };
+    assert_eq!(*const_value, Some("photo".to_string()));
+    assert_eq!(one_of, &vec!["photo".to_string()], "example must not leak into enum");
+    assert_eq!(*default, None);
 }
 
 #[test]
