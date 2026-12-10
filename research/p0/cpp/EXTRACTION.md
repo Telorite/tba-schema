@@ -146,9 +146,14 @@ target/debug/compare \
   191 methods, response Json* serializers for 5 methods directly
   (rest serialize td_api objects downstream), 30 inter-field
   has_arg/empty-check dependencies over 9 methods, 184 serializer
-  discriminator/constant fields (e.g. JsonBackgroundFill.type in
-  {solid, gradient, freeform_gradient}), and delegate-parser
-  classification for JSON-parsing get_input_* helpers.
+  discriminator/constant fields (215 measured, e.g.
+  JsonBackgroundFill.type in {solid, gradient, freeform_gradient};
+  root-literal only - nested literals are not constants), and
+  delegate-parser classification for JSON-parsing get_input_*
+  helpers. Request types are extracted from make_object call
+  return types (`object_ptr<td::td_api::X>`) including downstream
+  constructions; junk type names (Function/Object/object_ptr)
+  are filtered.
 - Specimen tests: synthetic Clang-JSON fixtures exercise the
   inventory/handler/classifier/serializer walkers directly
   (4 unit tests incl. mutation controls: removing the clamp call

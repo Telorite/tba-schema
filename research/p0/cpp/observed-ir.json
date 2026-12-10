@@ -757,7 +757,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function",
+        "addStickerToSet",
         "newSticker"
       ],
       "response_serializers": [],
@@ -831,7 +831,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "answerCallbackQuery"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -873,7 +873,10 @@
       "delegates": [],
       "request_types": [
         "ChatJoinRequestResult",
-        "Function"
+        "answerChatJoinRequestQuery",
+        "chatJoinRequestResultApproved",
+        "chatJoinRequestResultDeclined",
+        "chatJoinRequestResultQueued"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -906,7 +909,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "answerCustomQuery"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -932,8 +935,8 @@
         "process_check_error"
       ],
       "request_types": [
-        "Function",
-        "InputInlineQueryResult"
+        "InputInlineQueryResult",
+        "answerGuestQuery"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -1033,9 +1036,10 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function",
         "InputInlineQueryResult",
-        "inlineQueryResultsButton"
+        "answerInlineQuery",
+        "inlineQueryResultsButton",
+        "inlineQueryResultsButtonTypeStartBot"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -1087,7 +1091,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "answerPreCheckoutQuery"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -1152,27 +1156,17 @@
         "get_shipping_options"
       ],
       "request_types": [
-        "Function",
+        "answerShippingQuery",
         "shippingOption",
-        "object_ptr",
         "InputInlineQueryResult",
         "InputMessageContent",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
-        "newSticker",
-        "pageBlockTableCell"
+        "newSticker"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -1198,8 +1192,8 @@
         "process_check_error"
       ],
       "request_types": [
-        "Function",
-        "InputInlineQueryResult"
+        "InputInlineQueryResult",
+        "answerWebAppQuery"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -1232,7 +1226,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "answerWidgetQuery"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -1266,7 +1260,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "processChatJoinRequest"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -1309,7 +1303,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "approveSuggestedPost"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -1374,7 +1368,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "banChatMember",
+        "messageSenderUser"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -1420,7 +1415,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "banChatMember",
+        "messageSenderChat"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -1466,7 +1462,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "toggleForumTopicIsClosed"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -1490,7 +1486,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "toggleForumTopicIsClosed"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -1523,7 +1519,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "sellGift"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -1790,33 +1786,93 @@
       "request_types": [
         "InputMessageContent",
         "formattedText",
+        "inputMessageForwarded",
         "messageCopyOptions",
-        "Function",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "object_ptr",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -1964,11 +2020,12 @@
         "get_message_send_options"
       ],
       "request_types": [
-        "Function",
-        "MessageTopic",
+        "forwardMessages",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
         "SuggestedPostPrice",
-        "object_ptr"
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -2045,7 +2102,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "createChatInviteLink"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -2104,7 +2161,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "createChatSubscriptionInviteLink",
+        "starSubscriptionPricing"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -2159,7 +2217,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "createForumTopic",
+        "forumTopicIcon"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -2183,7 +2242,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function",
+        "createInvoiceLink",
         "inputMessageInvoice"
       ],
       "response_serializers": [],
@@ -2281,9 +2340,10 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function",
         "StickerType",
-        "newSticker"
+        "createNewStickerSet",
+        "newSticker",
+        "stickerTypeMask"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -2317,7 +2377,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "processChatJoinRequest"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -2360,7 +2420,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "declineSuggestedPost"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -2412,7 +2472,9 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "deleteAllRecentMessageReactionsFromSender",
+        "messageSenderChat",
+        "messageSenderUser"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -2445,7 +2507,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "deleteGift"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -2480,7 +2542,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "deleteBusinessMessages"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -2504,7 +2566,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "setChatPhoto"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -2530,7 +2592,7 @@
         "process_check_error"
       ],
       "request_types": [
-        "Function"
+        "setSupergroupStickerSet"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -2577,7 +2639,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "deleteEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -2611,7 +2673,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "deleteForumTopic"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -2645,7 +2707,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "deleteMessages"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -2707,7 +2769,9 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "deleteMessageReactionsFromSender",
+        "messageSenderChat",
+        "messageSenderUser"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -2742,7 +2806,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "deleteMessages"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -2778,8 +2842,15 @@
         "get_bot_command_scope"
       ],
       "request_types": [
-        "Function",
-        "BotCommandScope"
+        "deleteCommands",
+        "BotCommandScope",
+        "botCommandScopeAllChatAdministrators",
+        "botCommandScopeAllGroupChats",
+        "botCommandScopeAllPrivateChats",
+        "botCommandScopeChat",
+        "botCommandScopeChatAdministrators",
+        "botCommandScopeChatMember",
+        "botCommandScopeDefault"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -2804,7 +2875,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "InputFile",
+        "removeStickerFromSet"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -2828,7 +2900,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "deleteStickerSet"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -2865,7 +2937,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "deleteBusinessStory"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -3068,7 +3140,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "editChatInviteLink"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -3110,7 +3182,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "editChatSubscriptionInviteLink"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -3218,12 +3290,34 @@
         "get_reply_markup"
       ],
       "request_types": [
-        "Function",
         "ReplyMarkup",
+        "editEphemeralMessageCaption",
         "formattedText",
         "inlineKeyboardButton",
         "keyboardButton",
-        "object_ptr",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
         "InputInlineQueryResult",
         "InputMessageContent",
         "InputPageBlock",
@@ -3231,16 +3325,7 @@
         "inputPaidMedia",
         "inputPollOption",
         "inputRichMessageMedia",
-        "newSticker",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
-        "inputChecklistTask",
-        "inputPassportElementError",
-        "inputStoryArea",
-        "labeledPricePart",
-        "pageBlockTableCell",
-        "shippingOption"
+        "newSticker"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -3299,27 +3384,40 @@
       ],
       "request_types": [
         "InputMessageContent",
-        "Function",
         "ReplyMarkup",
+        "editEphemeralMessage",
         "inlineKeyboardButton",
         "keyboardButton",
-        "object_ptr",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
         "InputInlineQueryResult",
         "InputPageBlock",
         "inputPageBlockListItem",
         "inputPaidMedia",
         "inputPollOption",
         "inputRichMessageMedia",
-        "newSticker",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
-        "inputChecklistTask",
-        "inputPassportElementError",
-        "inputStoryArea",
-        "labeledPricePart",
-        "pageBlockTableCell",
-        "shippingOption"
+        "newSticker"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -3378,27 +3476,40 @@
       ],
       "request_types": [
         "InputMessageContent",
-        "Function",
         "ReplyMarkup",
+        "editEphemeralMessage",
         "inlineKeyboardButton",
         "keyboardButton",
-        "object_ptr",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
         "InputInlineQueryResult",
         "InputPageBlock",
         "inputPageBlockListItem",
         "inputPaidMedia",
         "inputPollOption",
         "inputRichMessageMedia",
-        "newSticker",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
-        "inputChecklistTask",
-        "inputPassportElementError",
-        "inputStoryArea",
-        "labeledPricePart",
-        "pageBlockTableCell",
-        "shippingOption"
+        "newSticker"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -3507,30 +3618,51 @@
       ],
       "request_types": [
         "InputMessageContent",
+        "inputMessageRichMessage",
+        "inputMessageText",
+        "inputRichMessage",
+        "formattedText",
         "linkPreviewOptions",
-        "object_ptr",
-        "Function",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
+        "textParseModeHTML",
+        "textParseModeMarkdown",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
-        "ReplyMarkup"
+        "ReplyMarkup",
+        "editEphemeralMessage",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -3582,7 +3714,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "editForumTopic"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -3615,7 +3747,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "editForumTopic"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -3729,12 +3861,36 @@
         "get_reply_markup"
       ],
       "request_types": [
-        "Function",
         "ReplyMarkup",
+        "editBusinessMessageCaption",
+        "editInlineMessageCaption",
+        "editMessageCaption",
         "formattedText",
         "inlineKeyboardButton",
         "keyboardButton",
-        "object_ptr",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
         "InputInlineQueryResult",
         "InputMessageContent",
         "InputPageBlock",
@@ -3742,16 +3898,7 @@
         "inputPaidMedia",
         "inputPollOption",
         "inputRichMessageMedia",
-        "newSticker",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
-        "inputChecklistTask",
-        "inputPassportElementError",
-        "inputStoryArea",
-        "labeledPricePart",
-        "pageBlockTableCell",
-        "shippingOption"
+        "newSticker"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -3806,12 +3953,35 @@
         "get_reply_markup"
       ],
       "request_types": [
-        "Function",
         "ReplyMarkup",
+        "editBusinessMessageChecklist",
+        "editMessageChecklist",
         "inputChecklist",
         "inlineKeyboardButton",
         "keyboardButton",
-        "object_ptr",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
         "InputInlineQueryResult",
         "InputMessageContent",
         "InputPageBlock",
@@ -3819,16 +3989,7 @@
         "inputPaidMedia",
         "inputPollOption",
         "inputRichMessageMedia",
-        "newSticker",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
-        "inputChecklistTask",
-        "inputPassportElementError",
-        "inputStoryArea",
-        "labeledPricePart",
-        "pageBlockTableCell",
-        "shippingOption"
+        "newSticker"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -3960,13 +4121,37 @@
         "get_reply_markup"
       ],
       "request_types": [
-        "Function",
         "ReplyMarkup",
+        "editBusinessMessageLiveLocation",
+        "editInlineMessageLiveLocation",
+        "editMessageLiveLocation",
         "liveLocation",
         "location",
         "inlineKeyboardButton",
         "keyboardButton",
-        "object_ptr",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
         "InputInlineQueryResult",
         "InputMessageContent",
         "InputPageBlock",
@@ -3974,16 +4159,7 @@
         "inputPaidMedia",
         "inputPollOption",
         "inputRichMessageMedia",
-        "newSticker",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
-        "inputChecklistTask",
-        "inputPassportElementError",
-        "inputStoryArea",
-        "labeledPricePart",
-        "pageBlockTableCell",
-        "shippingOption"
+        "newSticker"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -4048,28 +4224,43 @@
         "get_reply_markup"
       ],
       "request_types": [
-        "Function",
         "InputMessageContent",
         "ReplyMarkup",
+        "editBusinessMessageMedia",
+        "editInlineMessageMedia",
+        "editMessageMedia",
         "inlineKeyboardButton",
         "keyboardButton",
-        "object_ptr",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
         "InputInlineQueryResult",
         "InputPageBlock",
         "inputPageBlockListItem",
         "inputPaidMedia",
         "inputPollOption",
         "inputRichMessageMedia",
-        "newSticker",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
-        "inputChecklistTask",
-        "inputPassportElementError",
-        "inputStoryArea",
-        "labeledPricePart",
-        "pageBlockTableCell",
-        "shippingOption"
+        "newSticker"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -4134,11 +4325,35 @@
         "get_reply_markup"
       ],
       "request_types": [
-        "Function",
         "ReplyMarkup",
+        "editBusinessMessageReplyMarkup",
+        "editInlineMessageReplyMarkup",
+        "editMessageReplyMarkup",
         "inlineKeyboardButton",
         "keyboardButton",
-        "object_ptr",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
         "InputInlineQueryResult",
         "InputMessageContent",
         "InputPageBlock",
@@ -4146,16 +4361,7 @@
         "inputPaidMedia",
         "inputPollOption",
         "inputRichMessageMedia",
-        "newSticker",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
-        "inputChecklistTask",
-        "inputPassportElementError",
-        "inputStoryArea",
-        "labeledPricePart",
-        "pageBlockTableCell",
-        "shippingOption"
+        "newSticker"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -4270,12 +4476,39 @@
         "get_reply_markup"
       ],
       "request_types": [
-        "Function",
         "InputMessageContent",
         "ReplyMarkup",
+        "editBusinessMessageText",
+        "editInlineMessageText",
+        "editMessageText",
+        "inputMessageRichMessage",
+        "inputMessageText",
+        "inputRichMessage",
         "inlineKeyboardButton",
         "keyboardButton",
-        "object_ptr",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
         "InputInlineQueryResult",
         "InputPageBlock",
         "inputPageBlockListItem",
@@ -4283,18 +4516,14 @@
         "inputPollOption",
         "inputRichMessageMedia",
         "newSticker",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
-        "inputChecklistTask",
-        "inputPassportElementError",
-        "inputStoryArea",
-        "labeledPricePart",
-        "pageBlockTableCell",
-        "shippingOption",
+        "formattedText",
         "linkPreviewOptions",
         "TextParseMode",
-        "textEntity"
+        "error",
+        "parseTextEntities",
+        "textEntity",
+        "textParseModeHTML",
+        "textParseModeMarkdown"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -4356,7 +4585,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "editInlineMessageWidgetData",
+        "editMessageWidgetData"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -4402,7 +4632,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "editWidgetData"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -4482,30 +4712,20 @@
         "get_input_story_areas"
       ],
       "request_types": [
-        "Function",
         "InputStoryContent",
+        "editBusinessStory",
         "formattedText",
         "inputStoryAreas",
-        "object_ptr",
+        "storyPrivacySettingsEveryone",
         "InputInlineQueryResult",
         "InputMessageContent",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
-        "newSticker",
-        "pageBlockTableCell",
-        "shippingOption"
+        "newSticker"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -4557,7 +4777,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "editUserStarSubscription"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -4581,7 +4801,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "replacePrimaryChatInviteLink"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -4798,32 +5018,93 @@
       ],
       "request_types": [
         "InputMessageContent",
-        "Function",
+        "inputMessageForwarded",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "object_ptr",
+        "formattedText",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -4953,11 +5234,12 @@
         "get_message_send_options"
       ],
       "request_types": [
-        "Function",
-        "MessageTopic",
+        "forwardMessages",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
         "SuggestedPostPrice",
-        "object_ptr"
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -4971,7 +5253,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getAvailableGifts"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -5179,7 +5461,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getReceivedGifts",
+        "messageSenderUser"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -5203,7 +5486,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getBusinessAccountStarAmount"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -5253,7 +5536,9 @@
         "process_check_error"
       ],
       "request_types": [
-        "Function"
+        "getBasicGroupFullInfo",
+        "getSupergroupFullInfo",
+        "getUserFullInfo"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -5279,7 +5564,9 @@
         "process_check_error"
       ],
       "request_types": [
-        "Function"
+        "getBasicGroupFullInfo",
+        "getSupergroupMembers",
+        "supergroupMembersFilterAdministrators"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -5469,7 +5756,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getReceivedGifts",
+        "messageSenderChat"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -5529,7 +5817,7 @@
         "process_check_error"
       ],
       "request_types": [
-        "Function"
+        "getSupergroupFullInfo"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -5555,7 +5843,7 @@
         "process_check_error"
       ],
       "request_types": [
-        "Function"
+        "getSupergroupFullInfo"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -5580,7 +5868,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getMenuButton"
       ],
       "response_serializers": [],
       "dependencies": [
@@ -5603,7 +5891,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getProfileShareThemeBackdrops"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -5659,27 +5947,16 @@
         "get_array"
       ],
       "request_types": [
-        "Function",
+        "getCustomEmojiStickers",
         "InputInlineQueryResult",
         "InputMessageContent",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
-        "newSticker",
-        "object_ptr",
-        "pageBlockTableCell",
-        "shippingOption"
+        "newSticker"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -5706,7 +5983,7 @@
       ],
       "request_types": [
         "file",
-        "Function"
+        "downloadFile"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -5720,7 +5997,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getForumTopicDefaultIcons"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -5774,7 +6051,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getGameHighScores",
+        "getInlineGameHighScores"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -5799,7 +6077,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getManagedBotAccessSettings"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -5824,7 +6102,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getManagedBotToken"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -5882,8 +6160,15 @@
         "get_bot_command_scope"
       ],
       "request_types": [
-        "Function",
-        "BotCommandScope"
+        "getCommands",
+        "BotCommandScope",
+        "botCommandScopeAllChatAdministrators",
+        "botCommandScopeAllGroupChats",
+        "botCommandScopeAllPrivateChats",
+        "botCommandScopeChat",
+        "botCommandScopeChatAdministrators",
+        "botCommandScopeChatMember",
+        "botCommandScopeDefault"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -5916,7 +6201,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getUserFullInfo"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -5940,7 +6225,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getBotInfoDescription"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -5964,7 +6249,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getBotName"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -5988,7 +6273,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getBotInfoShortDescription"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -6002,7 +6287,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getStarTransactions",
+        "messageSenderUser"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -6043,7 +6329,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getStarTransactions",
+        "messageSenderUser"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -6067,7 +6354,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getStickerSet",
+        "searchStickerSet"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -6091,7 +6379,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getUpgradedGift"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -6147,7 +6435,7 @@
         "do_get_updates"
       ],
       "request_types": [
-        "Function"
+        "setBotUpdatesStatus"
       ],
       "response_serializers": [
         "JsonUpdates"
@@ -6183,7 +6471,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getUserChatBoosts"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -6338,7 +6626,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getReceivedGifts",
+        "messageSenderUser"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -6376,7 +6665,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getPersonalChatHistory"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -6427,7 +6716,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getUserProfileAudios"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -6478,7 +6767,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getUserProfilePhotos"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -6578,8 +6867,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function",
-        "formattedText"
+        "formattedText",
+        "giftPremiumWithStars"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -6603,7 +6892,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "toggleGeneralForumTopicIsHidden"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -6668,7 +6957,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "banChatMember",
+        "messageSenderUser"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -6692,7 +6982,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "leaveChat"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -6765,7 +7055,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "pinChatMessage",
+        "setBusinessMessageIsPinned"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -6881,30 +7172,20 @@
         "get_input_story_areas"
       ],
       "request_types": [
-        "Function",
         "InputStoryContent",
         "formattedText",
         "inputStoryAreas",
-        "object_ptr",
+        "postStory",
+        "storyPrivacySettingsEveryone",
         "InputInlineQueryResult",
         "InputMessageContent",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
-        "newSticker",
-        "pageBlockTableCell",
-        "shippingOption"
+        "newSticker"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -7282,8 +7563,10 @@
         "process_check_error"
       ],
       "request_types": [
-        "Function",
-        "chatMemberStatusAdministrator"
+        "chatAdministratorRights",
+        "chatMemberStatusAdministrator",
+        "messageSenderUser",
+        "setChatMemberStatus"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -7326,7 +7609,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "readBusinessMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -7361,7 +7644,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "refundStarPayment"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -7403,7 +7686,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "setBusinessAccountProfilePhoto"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -7427,7 +7710,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "messageSenderChat",
+        "removeMessageSenderBotVerification"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -7441,7 +7725,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "deleteProfilePhoto"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -7466,7 +7750,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "messageSenderUser",
+        "removeMessageSenderBotVerification"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -7500,7 +7785,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "toggleForumTopicIsClosed"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -7524,7 +7809,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "toggleForumTopicIsClosed"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -7549,7 +7834,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getManagedBotToken"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -7593,9 +7878,9 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function",
         "InputFile",
-        "newSticker"
+        "newSticker",
+        "replaceStickerInSet"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -7691,7 +7976,9 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "postStory",
+        "storyFullId",
+        "storyPrivacySettingsEveryone"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -7804,9 +8091,10 @@
         "get_chat_permissions"
       ],
       "request_types": [
-        "Function",
+        "chatMemberStatusRestricted",
         "chatPermissions",
-        "object_ptr"
+        "messageSenderUser",
+        "setChatMemberStatus"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -7839,7 +8127,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "revokeChatInviteLink"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -7938,8 +8226,8 @@
         "process_check_error"
       ],
       "request_types": [
-        "Function",
         "InputInlineQueryResult",
+        "savePreparedInlineMessage",
         "targetChatTypes"
       ],
       "response_serializers": [],
@@ -8001,9 +8289,23 @@
         "get_keyboard_button"
       ],
       "request_types": [
-        "Function",
+        "keyboardButton",
+        "savePreparedKeyboardButton",
+        "ButtonStyle",
+        "KeyboardButtonType",
         "chatAdministratorRights",
-        "object_ptr"
+        "keyboardButtonTypeRequestChat",
+        "keyboardButtonTypeRequestLocation",
+        "keyboardButtonTypeRequestManagedBot",
+        "keyboardButtonTypeRequestPhoneNumber",
+        "keyboardButtonTypeRequestPoll",
+        "keyboardButtonTypeRequestUsers",
+        "keyboardButtonTypeWebApp",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -8300,33 +8602,97 @@
         "get_caption"
       ],
       "request_types": [
+        "InputFile",
         "InputMessageContent",
-        "Function",
+        "formattedText",
+        "inputAnimation",
+        "inputMessageAnimation",
+        "inputThumbnail",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "object_ptr",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -8579,33 +8945,97 @@
         "get_caption"
       ],
       "request_types": [
+        "InputFile",
         "InputMessageContent",
-        "Function",
+        "formattedText",
+        "inputAudio",
+        "inputMessageAudio",
+        "inputThumbnail",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "object_ptr",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -8669,9 +9099,20 @@
       ],
       "request_types": [
         "ChatAction",
-        "Function",
         "messageTopicForum",
-        "object_ptr"
+        "sendChatAction",
+        "chatActionCancel",
+        "chatActionChoosingLocation",
+        "chatActionChoosingSticker",
+        "chatActionRecordingVideo",
+        "chatActionRecordingVideoNote",
+        "chatActionRecordingVoiceNote",
+        "chatActionTyping",
+        "chatActionUploadingDocument",
+        "chatActionUploadingPhoto",
+        "chatActionUploadingVideo",
+        "chatActionUploadingVideoNote",
+        "chatActionUploadingVoiceNote"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -8705,7 +9146,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "answerChatJoinRequestQuery"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -8888,32 +9329,94 @@
       ],
       "request_types": [
         "InputMessageContent",
-        "Function",
+        "inputChecklist",
+        "inputMessageChecklist",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "object_ptr",
+        "formattedText",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -9135,32 +9638,94 @@
       ],
       "request_types": [
         "InputMessageContent",
-        "Function",
+        "contact",
+        "inputMessageContact",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "object_ptr",
+        "formattedText",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -9194,7 +9759,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "sendCustomRequest"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -9387,32 +9952,93 @@
       ],
       "request_types": [
         "InputMessageContent",
-        "Function",
+        "inputMessageDice",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "object_ptr",
+        "formattedText",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -9652,33 +10278,97 @@
         "get_caption"
       ],
       "request_types": [
+        "InputFile",
         "InputMessageContent",
-        "Function",
+        "formattedText",
+        "inputDocument",
+        "inputMessageDocument",
+        "inputThumbnail",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "object_ptr",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -9872,32 +10562,93 @@
       ],
       "request_types": [
         "InputMessageContent",
-        "Function",
+        "inputMessageGame",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "object_ptr",
+        "formattedText",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -9997,8 +10748,10 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function",
-        "formattedText"
+        "formattedText",
+        "messageSenderChat",
+        "messageSenderUser",
+        "sendGift"
       ],
       "response_serializers": [],
       "dependencies": [
@@ -10198,32 +10951,93 @@
       ],
       "request_types": [
         "InputMessageContent",
-        "Function",
+        "inputMessageInvoice",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "object_ptr",
+        "formattedText",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -10488,33 +11302,96 @@
         "get_caption"
       ],
       "request_types": [
+        "InputFile",
         "InputMessageContent",
-        "Function",
+        "formattedText",
+        "inputMessagePhoto",
+        "inputPhoto",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "object_ptr",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -10765,32 +11642,96 @@
       ],
       "request_types": [
         "InputMessageContent",
-        "object_ptr",
-        "Function",
+        "inputMessageLiveLocation",
+        "inputMessageLocation",
+        "liveLocation",
+        "location",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
+        "formattedText",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -10949,33 +11890,67 @@
         "get_reply_parameters"
       ],
       "request_types": [
-        "Function",
         "InputMessageContent",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessageAlbum",
+        "sendMessageAlbum",
         "RichText",
-        "object_ptr",
+        "formattedText",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -11218,33 +12193,94 @@
       ],
       "request_types": [
         "InputMessageContent",
+        "inputMessageText",
+        "formattedText",
         "linkPreviewOptions",
-        "object_ptr",
-        "Function",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
+        "textParseModeHTML",
+        "textParseModeMarkdown",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "SuggestedPostPrice"
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -11362,8 +12398,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function",
-        "formattedText"
+        "formattedText",
+        "sendTextMessageDraft"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -11618,32 +12654,93 @@
       ],
       "request_types": [
         "InputMessageContent",
-        "Function",
+        "formattedText",
+        "inputMessagePaidMedia",
+        "inputPaidMedia",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "object_ptr",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
-        "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -11901,33 +12998,96 @@
         "get_caption"
       ],
       "request_types": [
+        "InputFile",
         "InputMessageContent",
-        "Function",
+        "formattedText",
+        "inputMessagePhoto",
+        "inputPhoto",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "object_ptr",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -12477,33 +13637,97 @@
       ],
       "request_types": [
         "InputMessageContent",
+        "InputPollMedia",
         "InputPollType",
+        "formattedText",
+        "inputMessagePoll",
+        "inputPollOption",
+        "inputPollTypeQuiz",
+        "inputPollTypeRegular",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
-        "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "object_ptr",
-        "pageBlockTableCell",
-        "shippingOption",
-        "Function",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": [
@@ -12737,32 +13961,94 @@
       ],
       "request_types": [
         "InputMessageContent",
-        "Function",
+        "inputMessageRichMessage",
+        "inputRichMessage",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "object_ptr",
+        "formattedText",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -12841,8 +14127,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function",
-        "inputRichMessage"
+        "inputRichMessage",
+        "sendRichMessageDraft"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -13093,32 +14379,93 @@
       ],
       "request_types": [
         "InputMessageContent",
-        "Function",
+        "formattedText",
+        "inputMessageSharedWidget",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "object_ptr",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -13318,33 +14665,96 @@
         "do_send_message"
       ],
       "request_types": [
+        "InputFile",
         "InputMessageContent",
-        "Function",
+        "inputMessageSticker",
+        "inputSticker",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "object_ptr",
+        "formattedText",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -13610,32 +15020,95 @@
       ],
       "request_types": [
         "InputMessageContent",
-        "object_ptr",
-        "Function",
+        "inputMessageVenue",
+        "location",
+        "venue",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
+        "formattedText",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -13963,33 +15436,97 @@
         "get_caption"
       ],
       "request_types": [
+        "InputFile",
         "InputMessageContent",
-        "Function",
+        "formattedText",
+        "inputMessageVideo",
+        "inputThumbnail",
+        "inputVideo",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "object_ptr",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -14206,33 +15743,97 @@
         "do_send_message"
       ],
       "request_types": [
+        "InputFile",
         "InputMessageContent",
-        "Function",
+        "inputMessageVideoNote",
+        "inputThumbnail",
+        "inputVideoNote",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "object_ptr",
+        "formattedText",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -14467,33 +16068,96 @@
         "get_caption"
       ],
       "request_types": [
+        "InputFile",
         "InputMessageContent",
-        "Function",
+        "formattedText",
+        "inputMessageVoiceNote",
+        "inputVoiceNote",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "object_ptr",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -14816,32 +16480,93 @@
       ],
       "request_types": [
         "InputMessageContent",
-        "Function",
+        "formattedText",
+        "inputMessageWidget",
+        "InputMessageReplyTo",
         "ReplyMarkup",
+        "inputSuggestedPostInfo",
         "messageSendOptions",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
         "RichText",
-        "object_ptr",
+        "inputTextQuote",
+        "DateTimeFormattingType",
+        "inlineButton",
+        "richTextAnchor",
+        "richTextAnchorLink",
+        "richTextBankCardNumber",
+        "richTextBold",
+        "richTextBotCommand",
+        "richTextButton",
+        "richTextCashtag",
+        "richTextCustomEmoji",
+        "richTextDateTime",
+        "richTextEmailAddress",
+        "richTextFixed",
+        "richTextHashtag",
+        "richTextItalic",
+        "richTextMarked",
+        "richTextMathematicalExpression",
+        "richTextMention",
+        "richTextMentionName",
+        "richTextPhoneNumber",
+        "richTextPlain",
+        "richTextReference",
+        "richTextReferenceLink",
+        "richTextSpoiler",
+        "richTextStrikethrough",
+        "richTextSubscript",
+        "richTextSuperscript",
+        "richTextTonAddress",
+        "richTextUnderline",
+        "richTextUrl",
+        "richTexts",
         "InputInlineQueryResult",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
         "TextParseMode",
+        "error",
+        "parseTextEntities",
         "textEntity",
-        "SuggestedPostPrice"
+        "textParseModeHTML",
+        "textParseModeMarkdown",
+        "keyboardButton",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
+        "SuggestedPostPrice",
+        "suggestedPostPriceGram",
+        "suggestedPostPriceStar",
+        "inputMessageReplyToMessage",
+        "inputMessageReplyToEphemeralMessage",
+        "inputMessageReplyToExternalMessage",
+        "replyToCallbackQueryWithEphemeralMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -14874,7 +16599,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "setBusinessAccountBio"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -14928,9 +16653,9 @@
         "get_accepted_gift_types"
       ],
       "request_types": [
-        "Function",
+        "acceptedGiftTypes",
         "giftSettings",
-        "object_ptr"
+        "setBusinessAccountGiftSettings"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -14973,7 +16698,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "setBusinessAccountName"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -15015,8 +16740,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function",
-        "InputChatPhoto"
+        "InputChatPhoto",
+        "setBusinessAccountProfilePhoto"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -15049,7 +16774,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "setBusinessAccountUsername"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -15092,7 +16817,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "chatMemberStatusAdministrator",
+        "setChatMemberTag"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -15125,7 +16851,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "setChatDescription"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -15168,7 +16894,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "setChatMemberTag"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -15205,9 +16931,8 @@
         "get_bot_menu_button"
       ],
       "request_types": [
-        "Function",
         "botMenuButton",
-        "object_ptr"
+        "setMenuButton"
       ],
       "response_serializers": [],
       "dependencies": [
@@ -15307,9 +17032,8 @@
         "process_check_error"
       ],
       "request_types": [
-        "Function",
         "chatPermissions",
-        "object_ptr"
+        "setChatPermissions"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -15357,8 +17081,9 @@
       ],
       "delegates": [],
       "request_types": [
-        "Function",
-        "InputFile"
+        "InputFile",
+        "inputChatPhotoStatic",
+        "setChatPhoto"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -15393,7 +17118,7 @@
         "process_check_error"
       ],
       "request_types": [
-        "Function"
+        "setSupergroupStickerSet"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -15426,7 +17151,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "setChatTitle"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -15459,7 +17184,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "setCustomEmojiStickerSetThumbnail"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -15576,7 +17301,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "setGameScore",
+        "setInlineGameScore"
       ],
       "response_serializers": [],
       "dependencies": [
@@ -15655,8 +17381,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function",
-        "botAccessSettings"
+        "botAccessSettings",
+        "setManagedBotAccessSettings"
       ],
       "response_serializers": [],
       "dependencies": [
@@ -15729,27 +17455,17 @@
         "get_reaction_types"
       ],
       "request_types": [
-        "Function",
         "ReactionType",
-        "object_ptr",
+        "setMessageReactions",
         "InputInlineQueryResult",
         "InputMessageContent",
         "InputPageBlock",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
-        "newSticker",
-        "pageBlockTableCell",
-        "shippingOption"
+        "newSticker"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -15795,28 +17511,25 @@
         "get_bot_commands"
       ],
       "request_types": [
-        "Function",
         "botCommand",
-        "object_ptr",
+        "setCommands",
         "InputInlineQueryResult",
         "InputMessageContent",
         "InputPageBlock",
-        "ReactionType",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
         "newSticker",
-        "pageBlockTableCell",
-        "shippingOption",
-        "BotCommandScope"
+        "BotCommandScope",
+        "botCommandScopeAllChatAdministrators",
+        "botCommandScopeAllGroupChats",
+        "botCommandScopeAllPrivateChats",
+        "botCommandScopeChat",
+        "botCommandScopeChatAdministrators",
+        "botCommandScopeChatMember",
+        "botCommandScopeDefault"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -15861,8 +17574,9 @@
         "get_chat_administrator_rights"
       ],
       "request_types": [
-        "Function",
-        "object_ptr"
+        "chatAdministratorRights",
+        "setDefaultChannelAdministratorRights",
+        "setDefaultGroupAdministratorRights"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -15895,7 +17609,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "setBotInfoDescription"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -15928,7 +17642,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "setBotName"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -15942,7 +17656,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "InputChatPhoto",
+        "setProfilePhoto"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -16210,7 +17925,25 @@
       "request_types": [
         "BotCallbackQueryMode",
         "BotSetting",
-        "Function"
+        "botCallbackQueryModeAuto",
+        "botCallbackQueryModeDefault",
+        "botCallbackQueryModeInline",
+        "botSettingAllowsUsersToCreateTopics",
+        "botSettingCallbackQueryMode",
+        "botSettingCanCommunicateWithBots",
+        "botSettingCanConnectToBusiness",
+        "botSettingCanJoinGroups",
+        "botSettingCanManageBots",
+        "botSettingCanReadAllGroupMessages",
+        "botSettingHasTopicSidebar",
+        "botSettingHasTopics",
+        "botSettingInlineFeedback",
+        "botSettingInlineQueryPlaceholder",
+        "botSettingIsGuard",
+        "botSettingIsInline",
+        "botSettingNeedLocation",
+        "botSettingSupportsGuestQueries",
+        "setBotSettings"
       ],
       "response_serializers": [],
       "dependencies": [
@@ -16364,7 +18097,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "setBotInfoShortDescription"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -16401,27 +18134,17 @@
         "get_passport_element_errors"
       ],
       "request_types": [
-        "Function",
         "inputPassportElementError",
-        "object_ptr",
+        "setPassportElementErrors",
         "InputInlineQueryResult",
         "InputMessageContent",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
-        "newSticker",
-        "pageBlockTableCell",
-        "shippingOption"
+        "newSticker"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -16464,7 +18187,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "InputFile",
+        "setStickerEmojis"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -16522,27 +18246,17 @@
         "get_array"
       ],
       "request_types": [
-        "Function",
+        "InputFile",
+        "setStickerKeywords",
         "InputInlineQueryResult",
         "InputMessageContent",
         "InputPageBlock",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
         "inlineKeyboardButton",
-        "inputChecklistTask",
         "inputPageBlockListItem",
         "inputPaidMedia",
-        "inputPassportElementError",
         "inputPollOption",
         "inputRichMessageMedia",
-        "inputStoryArea",
-        "keyboardButton",
-        "labeledPricePart",
-        "newSticker",
-        "object_ptr",
-        "pageBlockTableCell",
-        "shippingOption"
+        "newSticker"
       ],
       "response_serializers": [],
       "dependencies": [
@@ -16586,7 +18300,9 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "InputFile",
+        "maskPosition",
+        "setStickerMaskPosition"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -16624,7 +18340,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "InputFile",
+        "setStickerPositionInSet"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -16669,10 +18386,12 @@
         "get_sticker_format"
       ],
       "request_types": [
-        "Function",
         "InputFile",
         "StickerFormat",
-        "object_ptr"
+        "setStickerSetThumbnail",
+        "stickerFormatTgs",
+        "stickerFormatWebm",
+        "stickerFormatWebp"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -16717,10 +18436,12 @@
         "get_sticker_format"
       ],
       "request_types": [
-        "Function",
         "InputFile",
         "StickerFormat",
-        "object_ptr"
+        "setStickerSetThumbnail",
+        "stickerFormatTgs",
+        "stickerFormatWebm",
+        "stickerFormatWebp"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -16753,7 +18474,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "setStickerSetTitle"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -16796,8 +18517,9 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function",
-        "emojiStatus"
+        "emojiStatus",
+        "emojiStatusTypeCustomEmoji",
+        "setUserEmojiStatus"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -17046,13 +18768,37 @@
         "get_reply_markup"
       ],
       "request_types": [
-        "Function",
         "ReplyMarkup",
+        "editBusinessMessageLiveLocation",
+        "editInlineMessageLiveLocation",
+        "editMessageLiveLocation",
         "liveLocation",
         "location",
         "inlineKeyboardButton",
         "keyboardButton",
-        "object_ptr",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
         "InputInlineQueryResult",
         "InputMessageContent",
         "InputPageBlock",
@@ -17060,16 +18806,7 @@
         "inputPaidMedia",
         "inputPollOption",
         "inputRichMessageMedia",
-        "newSticker",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
-        "inputChecklistTask",
-        "inputPassportElementError",
-        "inputStoryArea",
-        "labeledPricePart",
-        "pageBlockTableCell",
-        "shippingOption"
+        "newSticker"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -17124,11 +18861,34 @@
         "get_reply_markup"
       ],
       "request_types": [
-        "Function",
         "ReplyMarkup",
+        "stopBusinessPoll",
+        "stopPoll",
         "inlineKeyboardButton",
         "keyboardButton",
-        "object_ptr",
+        "replyMarkupForceReply",
+        "replyMarkupInlineKeyboard",
+        "replyMarkupRemoveKeyboard",
+        "replyMarkupShowKeyboard",
+        "ButtonStyle",
+        "InlineKeyboardButtonType",
+        "inlineKeyboardButtonTypeBuy",
+        "inlineKeyboardButtonTypeCallback",
+        "inlineKeyboardButtonTypeCallbackGame",
+        "inlineKeyboardButtonTypeCopyText",
+        "inlineKeyboardButtonTypeDisabled",
+        "inlineKeyboardButtonTypeLoginUrl",
+        "inlineKeyboardButtonTypeSwitchInline",
+        "inlineKeyboardButtonTypeUrl",
+        "inlineKeyboardButtonTypeWebApp",
+        "targetChatChosen",
+        "targetChatCurrent",
+        "targetChatTypes",
+        "buttonStyleDanger",
+        "buttonStyleDefault",
+        "buttonStyleLink",
+        "buttonStylePrimary",
+        "buttonStyleSuccess",
         "InputInlineQueryResult",
         "InputMessageContent",
         "InputPageBlock",
@@ -17136,16 +18896,7 @@
         "inputPaidMedia",
         "inputPollOption",
         "inputRichMessageMedia",
-        "newSticker",
-        "ReactionType",
-        "botCommand",
-        "inlineButton",
-        "inputChecklistTask",
-        "inputPassportElementError",
-        "inputStoryArea",
-        "labeledPricePart",
-        "pageBlockTableCell",
-        "shippingOption"
+        "newSticker"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -17182,7 +18933,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "transferBusinessAccountStars"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -17237,7 +18988,8 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "messageSenderChat",
+        "transferGift"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -17291,7 +19043,9 @@
         "process_check_error"
       ],
       "request_types": [
-        "Function"
+        "chatMemberStatusLeft",
+        "messageSenderUser",
+        "setChatMemberStatus"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -17324,7 +19078,9 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "chatMemberStatusLeft",
+        "messageSenderChat",
+        "setChatMemberStatus"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -17348,7 +19104,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "toggleGeneralForumTopicIsHidden"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -17372,7 +19128,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "unpinAllChatMessages"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -17406,7 +19162,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "unpinAllForumTopicMessages"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -17430,7 +19186,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "unpinAllForumTopicMessages"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -17473,7 +19229,9 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "getChatPinnedMessage",
+        "setBusinessMessageIsPinned",
+        "unpinChatMessage"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -17537,7 +19295,7 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function"
+        "upgradeGift"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -17580,9 +19338,10 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function",
         "InputFile",
-        "StickerFormat"
+        "StickerFormat",
+        "stickerFormatWebp",
+        "uploadStickerFile"
       ],
       "response_serializers": [],
       "dependencies": [
@@ -17654,8 +19413,9 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function",
-        "formattedText"
+        "formattedText",
+        "messageSenderChat",
+        "setMessageSenderBotVerification"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -17719,8 +19479,9 @@
       "rejects": [],
       "delegates": [],
       "request_types": [
-        "Function",
-        "formattedText"
+        "formattedText",
+        "messageSenderUser",
+        "setMessageSenderBotVerification"
       ],
       "response_serializers": [],
       "dependencies": []
@@ -17820,7 +19581,7 @@
           "conditions": [
             6842
           ],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "commission_per_mille",
@@ -18070,7 +19831,7 @@
           "conditions": [
             3455
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "is_moving",
@@ -18078,7 +19839,7 @@
           "conditions": [
             3458
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "type",
@@ -18110,7 +19871,7 @@
           "conditions": [
             3470
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "is_moving",
@@ -18118,7 +19879,7 @@
           "conditions": [
             3473
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "type",
@@ -18217,7 +19978,7 @@
           "conditions": [
             6160
           ],
-          "const_value": null
+          "const_value": "true"
         }
       ]
     },
@@ -18263,7 +20024,7 @@
           "conditions": [
             6175
           ],
-          "const_value": "commands"
+          "const_value": null
         },
         {
           "key": "type",
@@ -18355,7 +20116,7 @@
           "conditions": [
             6614
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "can_read_messages",
@@ -18363,7 +20124,7 @@
           "conditions": [
             6617
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "can_delete_sent_messages",
@@ -18371,7 +20132,7 @@
           "conditions": [
             6620
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "can_delete_all_messages",
@@ -18379,7 +20140,7 @@
           "conditions": [
             6623
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "can_edit_name",
@@ -18387,7 +20148,7 @@
           "conditions": [
             6626
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "can_edit_bio",
@@ -18395,7 +20156,7 @@
           "conditions": [
             6629
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "can_edit_profile_photo",
@@ -18403,7 +20164,7 @@
           "conditions": [
             6632
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "can_edit_username",
@@ -18411,7 +20172,7 @@
           "conditions": [
             6635
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "can_view_gifts_and_stars",
@@ -18419,7 +20180,7 @@
           "conditions": [
             6638
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "can_convert_gifts_to_stars",
@@ -18427,7 +20188,7 @@
           "conditions": [
             6641
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "can_change_gift_settings",
@@ -18435,7 +20196,7 @@
           "conditions": [
             6644
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "can_transfer_and_upgrade_gifts",
@@ -18443,7 +20204,7 @@
           "conditions": [
             6647
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "can_transfer_stars",
@@ -18451,7 +20212,7 @@
           "conditions": [
             6650
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "can_manage_stories",
@@ -18459,7 +20220,7 @@
           "conditions": [
             6653
           ],
-          "const_value": null
+          "const_value": "true"
         }
       ]
     },
@@ -18554,7 +20315,7 @@
           "key": "chat",
           "line": 6695,
           "conditions": [],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "message_ids",
@@ -18648,7 +20409,7 @@
           "conditions": [
             5895
           ],
-          "const_value": "callback query"
+          "const_value": null
         },
         {
           "key": "message",
@@ -18695,7 +20456,7 @@
           "conditions": [
             1724
           ],
-          "const_value": "0"
+          "const_value": null
         },
         {
           "key": "type",
@@ -18710,7 +20471,7 @@
             1728,
             1729
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "active_usernames",
@@ -18737,7 +20498,7 @@
             1728,
             1739
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "has_restricted_voice_and_video_messages",
@@ -18746,7 +20507,7 @@
             1728,
             1742
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "business_intro",
@@ -18802,7 +20563,7 @@
             1728,
             1766
           ],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "community",
@@ -18922,7 +20683,7 @@
           "conditions": [
             1823
           ],
-          "const_value": "0"
+          "const_value": null
         },
         {
           "key": "is_forum",
@@ -18931,7 +20692,7 @@
             1826,
             1827
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "is_direct_messages",
@@ -18940,7 +20701,7 @@
             1826,
             1830
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "type",
@@ -19012,7 +20773,7 @@
             1840,
             1863
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "can_set_sticker_set",
@@ -19021,7 +20782,7 @@
             1840,
             1866
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "has_visible_history",
@@ -19030,7 +20791,7 @@
             1840,
             1869
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "permissions",
@@ -19048,7 +20809,7 @@
             1840,
             1875
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "join_by_request",
@@ -19057,7 +20818,7 @@
             1840,
             1878
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "has_hidden_members",
@@ -19066,7 +20827,7 @@
             1840,
             1881
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "has_aggressive_anti_spam_enabled",
@@ -19075,7 +20836,7 @@
             1840,
             1884
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "slow_mode_delay",
@@ -19111,7 +20872,7 @@
             1840,
             1896
           ],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "guard_bot",
@@ -19156,7 +20917,7 @@
             1840,
             1911
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "accepted_gift_types",
@@ -19192,7 +20953,7 @@
             1959,
             1961
           ],
-          "const_value": "pin in JsonChat"
+          "const_value": null
         },
         {
           "key": "message_auto_delete_time",
@@ -19290,7 +21051,7 @@
             1929,
             1996
           ],
-          "const_value": null
+          "const_value": "true"
         }
       ]
     },
@@ -19352,7 +21113,7 @@
           "key": "chat",
           "line": 6523,
           "conditions": [],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "boost_id",
@@ -19436,7 +21197,7 @@
             6468,
             6470
           ],
-          "const_value": null
+          "const_value": "true"
         }
       ]
     },
@@ -19447,7 +21208,7 @@
           "key": "chat",
           "line": 6508,
           "conditions": [],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "boost",
@@ -19558,7 +21319,7 @@
           "key": "chat",
           "line": 6420,
           "conditions": [],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "from",
@@ -19725,7 +21486,7 @@
           "key": "chat",
           "line": 6391,
           "conditions": [],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "from",
@@ -19765,7 +21526,7 @@
           "conditions": [
             6400
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "via_chat_folder_invite_link",
@@ -19773,7 +21534,7 @@
           "conditions": [
             6403
           ],
-          "const_value": null
+          "const_value": "true"
         }
       ]
     },
@@ -19962,7 +21723,7 @@
           "conditions": [
             3185
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "others_can_mark_tasks_as_done",
@@ -19970,7 +21731,7 @@
           "conditions": [
             3188
           ],
-          "const_value": null
+          "const_value": "true"
         }
       ]
     },
@@ -20016,7 +21777,7 @@
           "conditions": [
             3237
           ],
-          "const_value": "checklist tasks added"
+          "const_value": null
         },
         {
           "key": "tasks",
@@ -20035,7 +21796,7 @@
           "conditions": [
             3208
           ],
-          "const_value": "checklist tasks done"
+          "const_value": null
         },
         {
           "key": "marked_as_done_task_ids",
@@ -20607,7 +22368,7 @@
           "conditions": [
             4619
           ],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "message_id",
@@ -20763,7 +22524,7 @@
           "conditions": [
             4625
           ],
-          "const_value": "\\360\\237\\216\\262"
+          "const_value": null
         },
         {
           "key": "venue",
@@ -20827,7 +22588,7 @@
           "conditions": [
             4771
           ],
-          "const_value": null
+          "const_value": "true"
         }
       ]
     },
@@ -20860,7 +22621,7 @@
           "conditions": [
             3565
           ],
-          "const_value": null
+          "const_value": "true"
         }
       ]
     },
@@ -20881,7 +22642,7 @@
           "conditions": [
             3584
           ],
-          "const_value": "0"
+          "const_value": null
         }
       ]
     },
@@ -21053,7 +22814,7 @@
           "conditions": [
             2044
           ],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "is_premium",
@@ -21061,7 +22822,7 @@
           "conditions": [
             2047
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "has_colors",
@@ -21069,7 +22830,7 @@
           "conditions": [
             2050
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "unique_gift_variant_count",
@@ -21151,7 +22912,7 @@
           "conditions": [
             3724
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "text",
@@ -21176,7 +22937,7 @@
           "conditions": [
             3733
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "is_upgrade_separate",
@@ -21184,7 +22945,7 @@
           "conditions": [
             3736
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "unique_gift_number",
@@ -21214,7 +22975,7 @@
           "key": "chats",
           "line": 4353,
           "conditions": [],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "winners_selection_date",
@@ -21234,7 +22995,7 @@
           "conditions": [
             4356
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "has_public_winners",
@@ -21242,7 +23003,7 @@
           "conditions": [
             4359
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "country_codes",
@@ -21301,7 +23062,7 @@
           "conditions": [
             4458
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "giveaway_message",
@@ -21309,7 +23070,7 @@
           "conditions": [
             4463
           ],
-          "const_value": "giveaway completed"
+          "const_value": null
         }
       ]
     },
@@ -21333,7 +23094,7 @@
           "key": "chat",
           "line": 4401,
           "conditions": [],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "giveaway_message_id",
@@ -21361,7 +23122,7 @@
           "conditions": [
             4407
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "was_refunded",
@@ -21369,7 +23130,7 @@
           "conditions": [
             4410
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "premium_subscription_month_count",
@@ -21430,7 +23191,7 @@
           "key": "chat",
           "line": 2317,
           "conditions": [],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "date",
@@ -21664,7 +23425,7 @@
           "conditions": [
             2430
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "url",
@@ -21680,7 +23441,7 @@
           "conditions": [
             2436
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "prefer_large_media",
@@ -21688,7 +23449,7 @@
           "conditions": [
             2439
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "show_above_text",
@@ -21696,7 +23457,7 @@
           "conditions": [
             2442
           ],
-          "const_value": null
+          "const_value": "true"
         }
       ]
     },
@@ -21897,7 +23658,7 @@
             1685,
             1692
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "has_media_spoiler",
@@ -21905,7 +23666,7 @@
           "conditions": [
             1699
           ],
-          "const_value": null
+          "const_value": "true"
         }
       ]
     },
@@ -21916,7 +23677,7 @@
           "key": "chat",
           "line": 4219,
           "conditions": [],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "message_thread_id",
@@ -21970,7 +23731,7 @@
           "key": "sender_chat",
           "line": 2372,
           "conditions": [],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "author_signature",
@@ -22004,7 +23765,7 @@
           "key": "chat",
           "line": 2389,
           "conditions": [],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "message_id",
@@ -22035,7 +23796,7 @@
           "key": "chat",
           "line": 6596,
           "conditions": [],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "message_id",
@@ -22064,7 +23825,7 @@
           "key": "chat",
           "line": 6574,
           "conditions": [],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "message_id",
@@ -22394,7 +24155,7 @@
           "conditions": [
             3034
           ],
-          "const_value": "0"
+          "const_value": null
         },
         {
           "key": "correct_option_ids",
@@ -22609,7 +24370,7 @@
           "conditions": [
             3104
           ],
-          "const_value": "poll option added"
+          "const_value": null
         },
         {
           "key": "poll_message",
@@ -22651,7 +24412,7 @@
           "conditions": [
             3132
           ],
-          "const_value": "poll option deleted"
+          "const_value": null
         },
         {
           "key": "poll_message",
@@ -22895,7 +24656,7 @@
           "conditions": [
             6740
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "is_saved",
@@ -22903,7 +24664,7 @@
           "conditions": [
             6743
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "can_be_upgraded",
@@ -22911,7 +24672,7 @@
           "conditions": [
             6746
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "can_be_transferred",
@@ -22919,7 +24680,7 @@
           "conditions": [
             6749
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "was_refunded",
@@ -22927,7 +24688,7 @@
           "conditions": [
             6752
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "convert_star_count",
@@ -22967,7 +24728,7 @@
           "conditions": [
             6767
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "unique_gift_number",
@@ -23061,7 +24822,7 @@
           "conditions": [
             4587
           ],
-          "const_value": null
+          "const_value": "true"
         }
       ]
     },
@@ -23140,7 +24901,7 @@
           "conditions": [
             1039
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "is_checked",
@@ -23149,7 +24910,7 @@
             1039,
             1041
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "type",
@@ -23184,7 +24945,7 @@
           "conditions": [
             1064
           ],
-          "const_value": null
+          "const_value": "true"
         }
       ]
     },
@@ -23205,7 +24966,7 @@
           "conditions": [
             966
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "colspan",
@@ -23998,7 +25759,7 @@
           "key": "chat",
           "line": 6946,
           "conditions": [],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "gift",
@@ -24068,7 +25829,7 @@
           "conditions": [
             6975
           ],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "commission_per_mille",
@@ -24225,7 +25986,7 @@
           "key": "contains_masks",
           "line": 7115,
           "conditions": [],
-          "const_value": "mask"
+          "const_value": null
         },
         {
           "key": "stickers",
@@ -24242,7 +26003,7 @@
           "key": "chat",
           "line": 3389,
           "conditions": [],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "id",
@@ -24301,7 +26062,7 @@
           "conditions": [
             3673
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "is_first_recurring",
@@ -24309,7 +26070,7 @@
           "conditions": [
             3676
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "subscription_expiration_date",
@@ -24330,7 +26091,7 @@
           "conditions": [
             3260
           ],
-          "const_value": "suggested post approval failed"
+          "const_value": null
         },
         {
           "key": "price",
@@ -24349,7 +26110,7 @@
           "conditions": [
             3283
           ],
-          "const_value": "suggested post approved"
+          "const_value": null
         },
         {
           "key": "price",
@@ -24376,7 +26137,7 @@
           "conditions": [
             3308
           ],
-          "const_value": "suggested post declined"
+          "const_value": null
         },
         {
           "key": "comment",
@@ -24436,7 +26197,7 @@
           "conditions": [
             3332
           ],
-          "const_value": "suggested post paid"
+          "const_value": null
         },
         {
           "key": "currency",
@@ -24497,7 +26258,7 @@
           "key": "amount",
           "line": 2263,
           "conditions": [],
-          "const_value": "10000000"
+          "const_value": null
         }
       ]
     },
@@ -24510,7 +26271,7 @@
           "conditions": [
             3361
           ],
-          "const_value": "suggested post refunded"
+          "const_value": null
         },
         {
           "key": "reason",
@@ -24563,7 +26324,7 @@
           "conditions": [
             4793
           ],
-          "const_value": null
+          "const_value": "true"
         }
       ]
     },
@@ -24731,7 +26492,7 @@
           "conditions": [
             2186
           ],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "is_premium",
@@ -24739,7 +26500,7 @@
           "conditions": [
             2189
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "colors",
@@ -24755,7 +26516,7 @@
           "conditions": [
             2195
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "is_burned",
@@ -24763,7 +26524,7 @@
           "conditions": [
             2198
           ],
-          "const_value": null
+          "const_value": "true"
         }
       ]
     },
@@ -24936,7 +26697,7 @@
           "key": "last_resale_amount",
           "line": 3801,
           "conditions": [],
-          "const_value": "10000000"
+          "const_value": null
         },
         {
           "key": "origin",
@@ -25009,7 +26770,7 @@
           "conditions": [
             3842
           ],
-          "const_value": null
+          "const_value": "true"
         }
       ]
     },
@@ -25066,7 +26827,7 @@
           "key": "first_name",
           "line": 510,
           "conditions": [],
-          "const_value": ""
+          "const_value": null
         },
         {
           "key": "last_name",
@@ -25082,7 +26843,7 @@
           "conditions": [
             514
           ],
-          "const_value": "0"
+          "const_value": null
         },
         {
           "key": "language_code",
@@ -25098,7 +26859,7 @@
           "conditions": [
             520
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "added_to_attachment_menu",
@@ -25106,7 +26867,7 @@
           "conditions": [
             523
           ],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "active_usernames",
@@ -25262,7 +27023,7 @@
           "key": "user_id",
           "line": 4077,
           "conditions": [],
-          "const_value": "0"
+          "const_value": null
         },
         {
           "key": "request_id",
@@ -25539,7 +27300,7 @@
           "key": "pending_update_count",
           "line": 7072,
           "conditions": [],
-          "const_value": "/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp"
+          "const_value": null
         },
         {
           "key": "last_error_date",
@@ -25563,7 +27324,7 @@
           "conditions": [
             7081
           ],
-          "const_value": "<unknown>"
+          "const_value": null
         },
         {
           "key": "allowed_updates",
@@ -25638,7 +27399,7 @@
           "conditions": [
             4302
           ],
-          "const_value": null
+          "const_value": "true"
         }
       ]
     },
@@ -25661,7 +27422,7 @@
           "key": "chat",
           "line": 6015,
           "conditions": [],
-          "const_value": "1"
+          "const_value": null
         },
         {
           "key": "message_id",
@@ -25792,13 +27553,13 @@
           "key": "from_request",
           "line": 4057,
           "conditions": [],
-          "const_value": null
+          "const_value": "true"
         },
         {
           "key": "from_attachment_menu",
           "line": 4060,
           "conditions": [],
-          "const_value": null
+          "const_value": "true"
         }
       ]
     }
@@ -25831,17 +27592,17 @@
     "helper get_update_type_name: classification undetermined (patterns=[])",
     "helper get_upgraded_gift_sticker_set_ids: classification undetermined (patterns=[])",
     "helper get_widget_query_sticker_set_ids: classification undetermined (patterns=[])",
-    "serializer JsonValue: definition record not found in dump",
-    "serializer JsonValueScope: definition record not found in dump",
     "serializer JsonBool: definition record not found in dump",
     "serializer JsonBuilder: definition record not found in dump",
+    "serializer JsonTrue: definition record not found in dump",
+    "serializer JsonUpdate: definition record not found in dump",
+    "serializer JsonValue: definition record not found in dump",
+    "serializer JsonValueScope: definition record not found in dump",
     "serializer JsonObject: definition record not found in dump",
     "serializer JsonObjectScope: definition record not found in dump",
     "serializer JsonRaw: definition record not found in dump",
     "serializer JsonRawString: definition record not found in dump",
     "serializer JsonString: definition record not found in dump",
-    "serializer JsonTrue: definition record not found in dump",
-    "serializer JsonUpdate: definition record not found in dump",
     "serializer JsonLong: definition record not found in dump"
   ]
 }

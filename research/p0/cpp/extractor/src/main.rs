@@ -762,8 +762,9 @@ fn handler_facts_from_objs(
     let mut delegates: BTreeSet<String> = BTreeSet::new();
     let mut seen = std::collections::HashSet::new();
 
-    // td_api request types + Json* response serializers from
-    // CXXConstructExpr type strings.
+    // td_api request types: return types of make_object calls
+    // (`object_ptr<td_api::X>`) and direct td_api constructions.
+    // Variable declarations are excluded (call/construct exprs only).
     let mut request_types: BTreeSet<String> = BTreeSet::new();
     let mut response_serializers: BTreeSet<String> = BTreeSet::new();
     const TD_INFRA_JSON: &[&str] = &[
@@ -771,7 +772,7 @@ fn handler_facts_from_objs(
         "JsonNumber", "JsonNull", "Jsonable", "JsonValueScope", "JsonObjectScope",
     ];
     for n in &nodes {
-        if !matches!(kind(n), "CXXConstructExpr" | "CXXTemporaryObjectExpr") {
+        if !matches!(kind(n), "CXXConstructExpr" | "CXXTemporaryObjectExpr" | "CallExpr" | "CXXMemberCallExpr" | "CXXOperatorCallExpr") {
             continue;
         }
         let qt = n
@@ -779,29 +780,43 @@ fn handler_facts_from_objs(
             .and_then(|t| t.get("qualType"))
             .and_then(|q| q.as_str())
             .unwrap_or("");
-        if let Some(pos) = qt.find("td_api::") {
-            let rest = &qt[pos + "td_api::".len()..];
-            let name: String = rest.chars().take_while(|c| c.is_ascii_alphanumeric() || *c == '_').collect();
-            if !name.is_empty() {
-                request_types.insert(name);
+        // make_object<td_api::X> return types look like
+        // `object_ptr<td::td_api::X>`; extract X from call-like
+        // nodes only (construction expressions included).
+        if qt.contains("object_ptr<") {
+            let mut search_from = 0;
+            while let Some(pos) = qt[search_from..].find("td_api::") {
+                let abs = search_from + pos;
+                let rest = &qt[abs + "td_api::".len()..];
+                let name: String = rest
+                    .chars()
+                    .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
+                    .collect();
+                if !name.is_empty() && name != "Function" && name != "Object" && name != "object_ptr" {
+                    request_types.insert(name);
+                }
+                search_from = abs + "td_api::".len();
             }
         }
-        let mut idx = 0;
-        let bytes = qt.as_bytes();
-        while idx + 4 <= bytes.len() {
-            if &qt[idx..idx + 4] == "Json" {
-                let rest = &qt[idx + 4..];
-                let name: String = rest.chars().take_while(|c| c.is_ascii_alphanumeric() || *c == '_').collect();
-                let full = format!("Json{name}");
-                if !name.is_empty()
-                    && name.chars().next().is_some_and(|c| c.is_ascii_uppercase())
-                    && !TD_INFRA_JSON.contains(&full.as_str())
-                {
-                    response_serializers.insert(full);
+        if matches!(kind(n), "CXXConstructExpr" | "CXXTemporaryObjectExpr") {
+            // Json* response serializer constructions.
+            let mut idx = 0;
+            let bytes = qt.as_bytes();
+            while idx + 4 <= bytes.len() {
+                if &qt[idx..idx + 4] == "Json" {
+                    let rest = &qt[idx + 4..];
+                    let name: String = rest.chars().take_while(|c| c.is_ascii_alphanumeric() || *c == '_').collect();
+                    let full = format!("Json{name}");
+                    if !name.is_empty()
+                        && name.chars().next().is_some_and(|c| c.is_ascii_uppercase())
+                        && !TD_INFRA_JSON.contains(&full.as_str())
+                    {
+                        response_serializers.insert(full);
+                    }
+                    idx += 4 + name.len();
+                } else {
+                    idx += 1;
                 }
-                idx += 4 + name.len();
-            } else {
-                idx += 1;
             }
         }
     }
@@ -898,35 +913,52 @@ fn handler_facts(
 }
 
 fn const_value_of(v: &Value) -> Option<String> {
-    let mut sub = Vec::new();
-    walk(v, &mut sub);
-    // JsonTrue()/JsonBool(true) constructions.
-    for n in &sub {
-        if kind(n) == "CXXBoolLiteralExpr" {
-            if let Some(val) = n.get("value").and_then(|x| x.as_str()) {
-                return Some(val.to_string());
+    // Peel casts/materializations/bind temporaries to the root
+    // expression; only a literal root (or JsonTrue/JsonBool of a
+    // literal) is a constant discriminator value. Literals nested
+    // inside larger expressions (indexes, nested constructions,
+    // __FILE__ expansions) are NOT constants of this field.
+    let mut cur = v;
+    loop {
+        match kind(cur) {
+            "ImplicitCastExpr" | "MaterializeTemporaryExpr" | "CXXBindTemporaryExpr"
+            | "ParenExpr" => {
+                let inner = cur.get("inner").and_then(|i| i.as_array())?;
+                cur = inner.first()?;
             }
+            _ => break,
         }
     }
-    if sub.iter().any(|n| {
-        matches!(kind(n), "CallExpr" | "CXXMemberCallExpr" | "CXXConstructExpr")
-            && callee_name(n).is_some_and(|c| c == "JsonTrue")
-    }) {
-        return Some("true".to_string());
-    }
-    for n in &sub {
-        match kind(n) {
-            "StringLiteral" => return str_lit(n),
-            "IntegerLiteral" => {
-                return n.get("value").and_then(|x| x.as_str()).map(|s| s.to_string())
-            }
-            "FloatingLiteral" => {
-                return n.get("value").and_then(|x| x.as_str()).map(|s| s.to_string())
-            }
-            _ => {}
+    match kind(cur) {
+        "StringLiteral" => str_lit(cur),
+        "IntegerLiteral" | "FloatingLiteral" | "CXXBoolLiteralExpr" => {
+            cur.get("value").and_then(|x| x.as_str()).map(|s| s.to_string())
         }
+        "CallExpr" | "CXXMemberCallExpr" | "CXXConstructExpr" | "CXXTemporaryObjectExpr" => {
+            let qt = cur
+                .get("type")
+                .and_then(|t| t.get("qualType"))
+                .and_then(|q| q.as_str())
+                .unwrap_or("");
+            if qt.contains("JsonTrue") {
+                return Some("true".to_string());
+            }
+            if qt.contains("JsonBool") {
+                let inner: Vec<&Value> = cur
+                    .get("inner")
+                    .and_then(|i| i.as_array())
+                    .map(|a| a.iter().collect())
+                    .unwrap_or_default();
+                return inner.iter().skip(1).find_map(|a| const_value_of(a));
+            }
+            let callee = callee_name(cur).unwrap_or_default();
+            if callee == "JsonTrue" {
+                return Some("true".to_string());
+            }
+            None
+        }
+        _ => None,
     }
-    None
 }
 
 fn serializer_fields_from_objs(
