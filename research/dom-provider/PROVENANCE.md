@@ -38,7 +38,13 @@ extractor/parser/semantics layers above it.
     merge text runs separated only by comments/PIs in the DOM adapter
     (pilot `split-text-nodes` variant; regression in
     `provider/tests/split_text_nodes.rs`, snapshot-only like the heading
-    test).
+    test);
+  - `tba-doc-links.patch` SHA-256
+    `f6689272c48f079f70d4650700fddb0f851b9686088634f9a714b697fb49e10c`:
+    carry description link targets (`DocLink` lists on fields,
+    arguments, methods, objects) so doc generation does not lose
+    them; regression in `provider/tests/doc_links.rs` (snapshot-only).
+    Summary output is unchanged.
 - Reconstruction command (`scripts/prepare_tba_parser_provider.sh`, added by
   this branch): verifies all hashes above plus the plain Bot API 10.5 HTML
   SHA-256 `2d8be93c21e827d3c9fba747a31f50ed83587a452ede07172f6a25321552bcb1`,
@@ -46,8 +52,9 @@ extractor/parser/semantics layers above it.
   ignored pinned-docs test against that HTML.
 - Final `Cargo.lock` SHA-256
   `4e4164bca030d74b1abfd25866050732069d72e0bbeeb43e4e2421593f49c6eb`.
-- Fixed snapshot `provider/` Git tree: `4ff3c58490e49d8cf7fbf4bdfaab5c8685f6a612`.
-  The predecessor at `312ab8f8` had Git tree `c00fdc897a71f17b769b719e337acc9bbab6902e`;
+- Fixed snapshot `provider/` Git tree: `TREEHASH_TODO`.
+  The predecessor at `f31b8eab` had Git tree `4ff3c58490e49d8cf7fbf4bdfaab5c8685f6a612`;
+  the predecessor at `312ab8f8` had Git tree `c00fdc897a71f17b769b719e337acc9bbab6902e`;
   the predecessor at `be70b7b` had Git tree `ef051e06e1c7dd7af696c61de8702cbfa4c69b71`.
   Its historical archive digest was `71d08e98dbf81f25301e1c9434d6a255cbb1342c6cd0a2141b0aef2564a32d29`.
 - The fourth patch was replayed from the pinned upstream tarball and
