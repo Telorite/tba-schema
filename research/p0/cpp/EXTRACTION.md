@@ -109,3 +109,49 @@ target/debug/compare \
   --manual research/p0/cpp/manual-classification.json \
   --out research/p0/cpp/semantic-diff.json --out-md research/p0/cpp/SEMANTIC-DIFF-CPP.md
 ```
+
+## Results (head `ff54f47`)
+
+- Methods: 194/194 documented methods matched in C++ (192 via
+  the registration table + `close`/`logout` on_cmd special cases);
+  5 C++-only registrations: 3 legacy aliases
+  (`getchatmemberscount`, `kickchatmember`, `setstickersetthumb`)
+  and 2 undocumented local methods (`sendcustomrequest`,
+  `answercustomquery` delegating to `td_api::sendCustomRequest`).
+- Args: 352 agree + 310 agree-downstream; 201 required-mismatch
+  (164 raw reads with unevidenced downstream validation, 37
+  lenient server defaults/coercions vs documented-required);
+  44 conditional-call either-or; 89 downstream reads beyond
+  depth 2; 18 direct cpp-only args; 172 shared-delegate reads.
+- Genuine documented divergences found (manual layer):
+  - `repostStory`: server reads `"story_id"`; docs say
+    `from_story_id` (literal absent from Client.cpp).
+  - `repostStory.from_chat_id`: docs say Integer; server reads a
+    required string and parses numeric-or-@username downstream.
+  - Legacy parameters still accepted server-side but absent from
+    Bot API 10.5 HTML: `switch_pm_text/parameter`,
+    `contains_masks`, `exclude_limited`, singular
+    `correct_option_id`, `edit_message`, `can_manage_voice_chats`
+    (alias of `can_manage_video_chats`).
+  - Undocumented accepted args: `message_effect_id` on
+    copy/forwardMessages, `until_date` on banChatSenderChat.
+- Objects: 150/426 documented objects matched a Json* serializer
+  (1038 serializer fields over 182 classes); 276 with no matching
+  serializer (generic/TDLib serialization - insufficient
+  evidence, not absence).
+- All 1,150 non-agree entries carry a manual classification with
+  source evidence; comparator reproducibility and manual samples
+  were re-verified by independent subagent review (6/6 PASS).
+
+## Limitations
+
+- Static extraction only: downstream validation inside TDLib is
+  marked insufficient-evidence, never assumed.
+- Downstream expansion is depth 2 over Client methods; deeper
+  chains are classified downstream-read with occurrence evidence.
+- JSON-object field reads inside get_input_* parsers are counted
+  as downstream reads of the handler, not attributed per-field
+  to the top-level method beyond depth 2.
+- Object correspondence uses serializer class-name matching;
+  nested/generic serialization paths appear as
+  insufficient-evidence.
