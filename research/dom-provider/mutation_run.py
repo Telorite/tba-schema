@@ -48,9 +48,37 @@ MUTANTS = [
     (
         "M5-quoted-numerics-dropped",
         "src/parser.rs",
-        'filter(|t| t.1 || t.2)',
-        'filter(|t| (t.1 || t.2) && !t.0.chars().all(|c| c.is_ascii_digit()))',
-        'filter(|t| t.1 || t.2)',
+        "if !is_val(tok) || tok.0.is_empty() || (tok.3 && tok.0.starts_with('.')) {",
+        "if !is_val(tok) || tok.0.is_empty() || (tok.3 && tok.0.starts_with('.')) || ((tok.1 || tok.2) && tok.0.chars().all(|c| c.is_ascii_digit())) {",
+        "if !is_val(tok) || tok.0.is_empty() || (tok.3 && tok.0.starts_with('.')) {",
+    ),
+    (
+        "M7-export-diagnostics-removed",
+        "src/main.rs",
+        '"diagnostics":parsed.diagnostics.iter().map(|d| json!({"kind":d.kind, "field":d.field, "owner":d.owner, "message":d.message})).collect::<Vec<_>>()',
+        '"diagnostics":Vec::<serde_json::Value>::new()',
+        '"diagnostics":parsed.diagnostics',
+    ),
+    (
+        "M8-condition-direction-collapsed",
+        "src/parser.rs",
+        'conditional default ({direction})',
+        'conditional default (same)',
+        'conditional default ({direction})',
+    ),
+    (
+        "M9-type-gate-removed",
+        "src/semantics.rs",
+        'if ordering_required && matches!(ty, Type::Array(_)) {',
+        'if ordering_required {',
+        'if ordering_required && matches!(ty, Type::Array(_)) {',
+    ),
+    (
+        "M10-conflict-diagnostic-kind-changed",
+        "src/parser.rs",
+        'kind: "conflicting-const",',
+        'kind: "conflicting-const-disabled",',
+        'kind: "conflicting-const",',
     ),
     (
         "M6-conditional-accepted-as-default",
@@ -84,7 +112,8 @@ def main() -> int:
     proc0 = subprocess.run(
         ["cargo", "+stable", "test", "--offline", "--locked",
          "--test", "semantic_regressions", "--test", "semantic_oracle",
-         "--test", "semantic_ast_mutations", "--test", "semantic_holdout"],
+         "--test", "semantic_ast_mutations", "--test", "semantic_holdout",
+         "--test", "semantic_exports"],
         cwd=base, env=env0, capture_output=True, text=True, timeout=1200,
     )
     baseline_ok = proc0.returncode == 0
@@ -111,6 +140,7 @@ def main() -> int:
                 "--test", "semantic_oracle",
                 "--test", "semantic_ast_mutations",
                 "--test", "semantic_holdout",
+                "--test", "semantic_exports",
             ],
             cwd=dst, env=env, capture_output=True, text=True, timeout=1200,
         )

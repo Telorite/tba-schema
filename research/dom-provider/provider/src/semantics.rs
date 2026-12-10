@@ -22,22 +22,63 @@ pub enum Condition {
     PaymentInTelegramStars,
 }
 
+fn contains_unnegated(lower: &str, phrase: &str) -> bool {
+    // Sentence-local with a negation guard: "not required unless
+    // ..." / "not required if ..." must not fire the positive rule.
+    lower.split('.').any(|sentence| {
+        let mut from = 0;
+        while let Some(pos) = sentence[from..].find(phrase) {
+            let pos = from + pos;
+            let before = sentence[..pos].trim_end();
+            let negated = before.ends_with("not")
+                || before.ends_with("never")
+                || before.ends_with("n't");
+            if !negated {
+                return true;
+            }
+            from = pos + phrase.len();
+        }
+        false
+    })
+}
+
+fn contains_string_branch(ty: &Type) -> bool {
+    match ty {
+        Type::String { .. } => true,
+        Type::Or(types) => types.iter().any(contains_string_branch),
+        Type::Array(inner) => contains_string_branch(inner),
+        _ => false,
+    }
+}
+
 pub fn field_rules(ty: &Type, description: &str) -> Vec<FieldRule> {
     let mut rules = Vec::new();
-    if description
-        .contains("required unless the message is sent as an ephemeral reply to a callback query")
-    {
+    let clauses = description.to_ascii_lowercase();
+    if contains_unnegated(
+        &clauses,
+        "required unless the message is sent as an ephemeral reply to a callback query",
+    ) {
         rules.push(FieldRule::RequiredUnlessEphemeralReply);
     }
-    if matches!(ty, Type::String { .. })
-        && description.contains("attach://")
-        && description.contains("multipart/form-data")
-    {
+    // MultipartReference: sentence-local, unnegated, and only for
+    // types with a String branch (incl. Or[String, ...]).
+    let multipart = clauses.split('.').any(|sentence| {
+        if !(sentence.contains("attach://") && sentence.contains("multipart/form-data")) {
+            return false;
+        }
+        let first = ["attach://", "multipart/form-data"]
+            .iter()
+            .filter_map(|p| sentence.find(p))
+            .min()
+            .unwrap_or(0);
+        let before = &sentence[..first];
+        !before.contains("not ") && !before.contains("never") && !before.contains("n't")
+    });
+    if multipart && contains_string_branch(ty) {
         rules.push(FieldRule::MultipartReference);
     }
     // Match reviewed conditional clauses, not a generic "optional" hint.
     // These describe wire requirements; no Rust type or policy is chosen here.
-    let clauses = description.to_ascii_lowercase();
     for field in [
         "ephemeral_message_id",
         "message_id",
@@ -47,43 +88,53 @@ pub fn field_rules(ty: &Type, description: &str) -> Vec<FieldRule> {
         "rich_message",
         "text",
     ] {
-        if clauses.contains(&format!("required if {field} is not specified"))
-            || clauses.contains(&format!("required if {field} isn't specified"))
+        if contains_unnegated(&clauses, &format!("required if {field} is not specified"))
+            || contains_unnegated(&clauses, &format!("required if {field} isn't specified"))
         {
             rules.push(FieldRule::RequiredWhen(Condition::MissingField(field)));
         }
     }
-    if clauses.contains("required if chat_id and message_id are not specified") {
+    if contains_unnegated(&clauses, "required if chat_id and message_id are not specified") {
         rules.push(FieldRule::RequiredWhen(Condition::MissingAll(&[
             "chat_id",
             "message_id",
         ])));
     }
-    if clauses.contains("required if business_connection_id is specified") {
+    if contains_unnegated(&clauses, "required if business_connection_id is specified") {
         rules.push(FieldRule::RequiredWhen(Condition::PresentField(
             "business_connection_id",
         )));
     }
     for (spelling, value) in [("true", true), ("false", false)] {
-        if clauses.contains(&format!("required if ok is {spelling}")) {
+        if contains_unnegated(&clauses, &format!("required if ok is {spelling}")) {
             rules.push(FieldRule::RequiredWhen(Condition::BooleanField {
                 name: "ok",
                 value,
             }));
         }
     }
-    if clauses.contains("required if the message") && clauses.contains("to a direct messages chat")
-    {
+    // Both halves must co-occur in the same sentence.
+    let dm_chat = clauses.split('.').any(|sentence| {
+        sentence.contains("required if the message")
+            && sentence.contains("to a direct messages chat")
+    });
+    if dm_chat {
         rules.push(FieldRule::RequiredWhen(
             Condition::DestinationIsDirectMessagesChat,
         ));
     }
-    if clauses
-        .contains("required if inlinequeryresultvideo is used to send an html page as a result")
-    {
+    if contains_unnegated(
+        &clauses,
+        "required if inlinequeryresultvideo is used to send an html page as a result",
+    ) {
         rules.push(FieldRule::RequiredWhen(Condition::HtmlInlineVideoResult));
     }
-    if clauses.contains("must contain exactly one item for payments in telegram stars") {
+    if matches!(ty, Type::Array(_))
+        && contains_unnegated(
+            &clauses,
+            "must contain exactly one item for payments in telegram stars",
+        )
+    {
         rules.push(FieldRule::ArrayLengthWhen {
             len: 1,
             condition: Condition::PaymentInTelegramStars,

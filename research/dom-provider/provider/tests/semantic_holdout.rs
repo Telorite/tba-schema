@@ -58,7 +58,7 @@ fn holdout_historical_observation_vs_requirement() {
 #[test]
 fn holdout_example_before_enum_does_not_block_enum() {
     let kind = kind_of(&object_doc(
-        "Level, for example “low”. Must be one of “low”, “high”, or “auto”.",
+        "Level, for example “trivial”. Must be one of “low”, “high”, or “auto”.",
         "String",
     ));
     let Type::String { one_of, .. } = &kind else { panic!("string") };

@@ -67,3 +67,22 @@ in two paths; mutant updated to remove both sites.)
 - Snapshot diff vs predecessor: 195 facts changed, all classified
   in SEMANTIC-DIFF.md; conditional defaults unresolved (9 fields);
   positive controls intact (209 Bool-default-true, 426/194).
+
+## Final re-review round outcome
+
+- Generative oracle: 100,000 distinct HTML inputs, 63,655 distinct
+  normalized ASTs, 36 distinct AST shapes; 0 mismatches. Diagnostic
+  messages (incl. condition direction) are part of the projection.
+- Implementation mutants: 10/10 detected (sentinel, always-const,
+  example-clause, by-default, quoted-numerics, conditional-default,
+  export-diagnostics, condition-direction, type-gate, conflict-kind),
+  baseline control PASS, compile-vs-test classification.
+- Snapshot vs predecessor: 196 changed facts, all classified in
+  SEMANTIC-DIFF.json (0 unclassified); 16 diagnostics added where
+  facts were previously dropped silently; positive controls:
+  objects 426, methods 194, Bool-default-true 209 -> 210
+  (sendPoll.is_anonymous, classified default-captured).
+- Remaining documented limits: conditional consts/defaults stay
+  prose + diagnostic; facts on Float/Object/Array carriers stay
+  prose + diagnostic; RichText sniffing requires the
+  "any of the following types" marker.

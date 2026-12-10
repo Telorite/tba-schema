@@ -147,6 +147,8 @@ impl From<crate::Type> for KindWrapper {
 struct Method {
     name: String,
     description: String,
+    description_md: String,
+    links: Vec<(String, String)>,
     arguments: Vec<Argument>,
     maybe_multipart: bool,
     return_type: KindWrapper,
@@ -163,6 +165,8 @@ impl From<crate::Method> for Method {
         Self {
             name: method.name,
             description: method.description,
+            description_md: method.description_md,
+            links: method.description_links,
             arguments: args.into_iter().map(Argument::from).collect(),
             maybe_multipart,
             return_type: KindWrapper::from(method.return_type),
@@ -175,6 +179,8 @@ impl From<crate::Method> for Method {
 struct Argument {
     name: String,
     description: String,
+    description_md: String,
+    links: Vec<(String, String)>,
     required: bool,
     #[serde(rename = "type_info")]
     kind: KindWrapper,
@@ -185,6 +191,8 @@ impl From<crate::Argument> for Argument {
         Self {
             name: arg.name,
             description: arg.description,
+            description_md: arg.description_md,
+            links: arg.links,
             required: arg.required,
             kind: KindWrapper::from(arg.kind),
         }
@@ -195,6 +203,8 @@ impl From<crate::Argument> for Argument {
 struct Object {
     name: String,
     description: String,
+    description_md: String,
+    links: Vec<(String, String)>,
     #[serde(flatten)]
     data: ObjectData,
     documentation_link: String,
@@ -212,6 +222,8 @@ impl From<crate::Object> for Object {
         Self {
             name: object.name,
             description: object.description,
+            description_md: object.description_md,
+            links: object.description_links,
             data: ObjectData::from(object.data),
             documentation_link: object.docs_link,
             string_alternative,
@@ -246,6 +258,8 @@ impl From<crate::ObjectData> for ObjectData {
 struct Property {
     name: String,
     description: String,
+    description_md: String,
+    links: Vec<(String, String)>,
     required: bool,
     #[serde(rename = "type_info")]
     kind: KindWrapper,
@@ -256,6 +270,8 @@ impl From<crate::Field> for Property {
         Self {
             name: field.name,
             description: field.description,
+            description_md: field.description_md,
+            links: field.links,
             required: field.required,
             kind: KindWrapper::from(field.kind),
         }

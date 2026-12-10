@@ -10,6 +10,8 @@ fn generative_ast_roundtrip_100k_unique() {
     let mut rng = Rng::new(0x5EED_1234);
     let mut failures: Vec<String> = Vec::new();
     let mut unique: std::collections::HashSet<String> = Default::default();
+    let mut unique_asts: std::collections::HashSet<String> = Default::default();
+    let mut unique_shapes: std::collections::HashSet<String> = Default::default();
     let mut coverage: std::collections::BTreeMap<String, usize> = Default::default();
     let mut sub_trailing = 0usize;
     let mut sub_sentinel_neg = 0usize;
@@ -64,6 +66,8 @@ fn generative_ast_roundtrip_100k_unique() {
             };
         let html = doc_for(&desc, field_type, field_name);
         unique.insert(html.clone());
+        unique_asts.insert(format!("{ast:?}"));
+        unique_shapes.insert(shape_of(&ast));
         let expected = normalize(&ast);
         let actual = project(&html);
         if actual != expected {
@@ -79,6 +83,22 @@ fn generative_ast_roundtrip_100k_unique() {
     let total_failures = failures.len();
     let shown: Vec<String> = failures.into_iter().filter(|f| !f.is_empty()).take(12).collect();
     assert_eq!(unique.len(), 100_000, "all generative inputs distinct");
+    assert!(
+        unique_asts.len() >= 60_000,
+        "distinct normalized ASTs (values matter): {}",
+        unique_asts.len()
+    );
+    eprintln!(
+        "generative uniqueness: html={} distinct_asts={} distinct_shapes={}",
+        unique.len(),
+        unique_asts.len(),
+        unique_shapes.len()
+    );
+    assert!(
+        unique_shapes.len() >= 30,
+        "distinct AST shapes (values abstracted): {}",
+        unique_shapes.len()
+    );
     assert_eq!(coverage.len(), 12, "all AST kinds covered: {coverage:?}");
     for (kind, count) in &coverage {
         assert!(*count >= 1000, "kind {kind} underrepresented: {count}");
@@ -138,4 +158,32 @@ fn counterexample_minimization_shrinks() {
     });
     assert!(minimized.len() < desc.len(), "minimized {minimized:?} < original {desc:?}");
     assert!(project(&doc_for(&minimized, &field_type, field_name)) != expected);
+}
+
+
+fn shape_of(ast: &common::Ast) -> String {
+    match ast {
+        common::Ast::Const(_) => "Const".into(),
+        common::Ast::Default(_) => "Default".into(),
+        common::Ast::ConditionalDefault { trailing, .. } => {
+            format!("ConditionalDefault(trailing={trailing})")
+        }
+        common::Ast::Enumeration(v) => format!("Enumeration(n={})", v.len()),
+        common::Ast::EnumWithDefault(v, _) => format!("EnumWithDefault(n={})", v.len()),
+        common::Ast::EnumWithExample(v, _) => format!("EnumWithExample(n={})", v.len()),
+        common::Ast::EnumWithSentinel { values, sentinel } => {
+            format!("EnumWithSentinel(n={},sentinel={})", values.len(), sentinel)
+        }
+        common::Ast::IntArithmetic(items) => {
+            let paren = items.iter().any(|(e, _)| e.starts_with('('));
+            let annotated = items.iter().any(|(e, _)| e.contains("0x"));
+            format!("IntArithmetic(n={},paren={paren},annotated={annotated})", items.len())
+        }
+        common::Ast::ConstWithExample(_, _) => "ConstWithExample".into(),
+        common::Ast::EnumWithConditionalDefault(v, _, _) => {
+            format!("EnumWithConditionalDefault(n={})", v.len())
+        }
+        common::Ast::UnlessDefault { .. } => "UnlessDefault".into(),
+        common::Ast::IntOverflow(_) => "IntOverflow".into(),
+    }
 }

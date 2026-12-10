@@ -11,7 +11,7 @@ fn mini_html() -> String {
 <h4><a href="#thing">Thing</a></h4>
 <p>A thing.</p>
 <table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-<tbody><tr><td>type</td><td>String</td><td>Type of the media, must be photo. If X is specified, defaults to “photo”.</td></tr></tbody></table>"##
+<tbody><tr><td>type</td><td>String</td><td>Type of the <a href="#media">media</a>, must be one of “photo” or “video”. See <strong>docs</strong>. If X is specified, defaults to “photo”.</td></tr></tbody></table>"##
         .to_string()
 }
 
@@ -49,6 +49,19 @@ fn summary_export_carries_diagnostics_with_owner() {
             && d["owner"] == "Thing"),
         "diagnostics with owner: {diags:?}"
     );
+    // md/links and enum facts survive the summary exporter (I8).
+    let field = &summary["objects"][0]["data"]["fields"][0];
+    assert_eq!(field["type"]["one_of"], serde_json::json!(["photo", "video"]));
+    assert!(
+        field["description_md"].as_str().is_some_and(|md| md.contains("[media]") && md.contains("**docs**")),
+        "description_md in summary: {field}"
+    );
+    assert!(
+        field["links"].as_array().is_some_and(|links| links
+            .iter()
+            .any(|l| l["text"] == "media" && l["href"].as_str().is_some_and(|h| h.ends_with("#media")))),
+        "links in summary: {field}"
+    );
 }
 
 #[test]
@@ -61,5 +74,16 @@ fn custom2_export_carries_diagnostics_and_const() {
     assert_eq!(value["objects"][0]["properties"][0]["type_info"]["default"], serde_json::Value::Null, "conditional default must stay unstructured in custom2");
     let fields = value["objects"][0]["properties"].as_array().unwrap();
     let ty = &fields[0]["type_info"];
-    assert_eq!(ty["const"], serde_json::json!("photo"));
+    assert_eq!(ty["enumeration"], serde_json::json!(["photo", "video"]));
+    let fields = value["objects"][0]["properties"].as_array().unwrap();
+    assert!(
+        fields[0]["description_md"].as_str().is_some_and(|md| md.contains("[media]")),
+        "description_md in custom2: {fields:?}"
+    );
+    assert!(
+        fields[0]["links"].as_array().is_some_and(|links| links
+            .iter()
+            .any(|l| l[0] == "media" && l[1].as_str().is_some_and(|h| h.ends_with("#media")))),
+        "links in custom2: {fields:?}"
+    );
 }

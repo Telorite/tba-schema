@@ -32,6 +32,7 @@ pub struct Expected {
     pub min_len: Option<u64>,
     pub max_len: Option<u64>,
     pub diagnostics: Vec<&'static str>,
+    pub diagnostic_messages: Vec<String>,
 }
 
 pub fn normalize(ast: &Ast) -> Expected {
@@ -42,8 +43,12 @@ pub fn normalize(ast: &Ast) -> Expected {
             ..Default::default()
         },
         Ast::Default(v) => Expected { default: Some(v.clone()), ..Default::default() },
-        Ast::ConditionalDefault { .. } => Expected {
+        Ast::ConditionalDefault { trailing, .. } => Expected {
             diagnostics: vec!["unresolved-conditional"],
+            diagnostic_messages: vec![format!(
+                "conditional default ({}) kept as prose, not a structured default",
+                if *trailing { "when" } else { "if" }
+            )],
             ..Default::default()
         },
         Ast::Enumeration(values) => {
@@ -74,14 +79,25 @@ pub fn normalize(ast: &Ast) -> Expected {
         Ast::EnumWithConditionalDefault(values, _, _) => Expected {
             enum_strings: values.clone(),
             diagnostics: vec!["unresolved-conditional"],
+            diagnostic_messages: vec![
+                "conditional default (if) kept as prose, not a structured default".to_string(),
+            ],
             ..Default::default()
         },
         Ast::UnlessDefault { .. } => Expected {
             diagnostics: vec!["unresolved-conditional"],
+            diagnostic_messages: vec![
+                "conditional default (unless) kept as prose, not a structured default"
+                    .to_string(),
+            ],
             ..Default::default()
         },
-        Ast::IntOverflow(_) => Expected {
-            diagnostics: vec!["parse-error"],
+        Ast::IntOverflow(expr) => Expected {
+            diagnostics: vec!["invalid-numeric-enum"],
+            diagnostic_messages: vec![format!(
+                "unparsable numeric enum item {:?}; kept unresolved",
+                expr
+            )],
             ..Default::default()
         },
     }
@@ -256,6 +272,11 @@ pub fn project(html: &str) -> Expected {
     };
     let mut out = Expected {
         diagnostics: parsed.diagnostics.iter().map(|d| d.kind).collect(),
+        diagnostic_messages: parsed
+            .diagnostics
+            .iter()
+            .map(|d| d.message.clone())
+            .collect(),
         ..Default::default()
     };
     match &fields[0].kind {

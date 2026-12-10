@@ -131,8 +131,13 @@ fn mutant_wrong_type_application_rejected() {
 #[test]
 fn mutant_partial_arithmetic_is_diagnostic_not_operands() {
     let html = doc_for("Period; must be one of 9223372036854775807 * 2, or 7.", "Integer", "target");
-    let err = tba_parser::get(&html).unwrap_err().to_string();
-    assert!(err.contains("9223372036854775807 * 2"), "diagnostic names the item: {err}");
+    let parsed = tba_parser::get(&html).expect("invalid item must diagnose, not abort");
+    assert!(
+        parsed.diagnostics.iter().any(|d| d.kind == "invalid-numeric-enum"
+            && d.message.contains("9223372036854775807 * 2")),
+        "diagnostic names the item: {:?}",
+        parsed.diagnostics
+    );
 }
 
 #[test]

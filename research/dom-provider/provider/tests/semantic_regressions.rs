@@ -253,8 +253,13 @@ fn const_enum_overflow_is_invalid_not_fallback() {
         "Period; must be one of 9223372036854775807 * 2, or 7.",
         "Integer",
     );
-    let err = get(&html).unwrap_err().to_string();
-    assert!(err.contains("9223372036854775807 * 2"), "diagnostic names the item: {err}");
+    let parsed = get(&html).expect("invalid item must diagnose, not abort the parse");
+    assert!(
+        parsed.diagnostics.iter().any(|d| d.kind == "invalid-numeric-enum"
+            && d.message.contains("9223372036854775807 * 2")),
+        "diagnostic names the item: {:?}",
+        parsed.diagnostics
+    );
 }
 
 #[test]
@@ -321,8 +326,16 @@ fn must_be_or_is_enumeration_not_constant() {
 
 #[test]
 fn plus_arithmetic_overflow_is_invalid_not_fallback() {
-    let html = doc_with_method_arg("Period; must be one of 1 + 2, or 7.", "Integer");
-    assert!(get(&html).is_err(), "unsupported arithmetic must be diagnosed");
+    let html = doc_with_method_arg(
+        "Period; must be one of 9223372036854775807 + 1, or 7.",
+        "Integer",
+    );
+    let parsed = get(&html).expect("overflowing sum must diagnose, not abort the parse");
+    assert!(
+        parsed.diagnostics.iter().any(|d| d.kind == "invalid-numeric-enum"),
+        "diagnostics: {:?}",
+        parsed.diagnostics
+    );
 }
 
 #[test]
@@ -381,4 +394,316 @@ fn keyboard_button_string_alternative_reaches_summary_export() {
         .find(|o| o["name"] == "KeyboardButton")
         .expect("KeyboardButton in summary");
     assert_eq!(kb["string_alternative"], serde_json::Value::Bool(true));
+}
+
+#[test]
+fn conflicting_must_be_consts_are_diagnosed() {
+    let html = r##"<h3>Recent changes</h3>
+<h4>November 22, 2026</h4>
+<p><strong>Bot API 10.5</strong></p>
+<h3>Getting updates</h3>
+<h4><a href="#thing">Thing</a></h4>
+<p>A thing.</p>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+<tbody><tr><td>type</td><td>String</td><td>The type must be “a”.
+The type must be “b”.</td></tr></tbody></table>"##;
+    let parsed = get(html).unwrap();
+    let ObjectData::Fields(fields) = &parsed.objects[0].data else { panic!("fields") };
+    let Type::String { const_value, .. } = &fields[0].kind else { panic!("string") };
+    assert_eq!(*const_value, None, "conflicting consts must not silently pick first");
+    assert!(
+        parsed.diagnostics.iter().any(|d| d.kind == "conflicting-const"),
+        "{:?}",
+        parsed.diagnostics
+    );
+}
+
+// ---- Invariant re-review round (counterexamples executed live) ----
+
+fn field_kind(desc: &str, ty: &str) -> Type {
+    let html = doc_with_object_field(desc, ty);
+    let parsed = get(&html).unwrap();
+    let (_, fields) = field_of(&parsed);
+    fields[0].kind.clone()
+}
+
+#[test]
+fn minmax_between_form_and_negative_and_invalid() {
+    let k = field_kind("Values between 1 and 100.", "Integer");
+    let Type::Integer { min, max, .. } = k else { panic!("integer") };
+    assert_eq!((min, max), (Some(1), Some(100)));
+
+    let k = field_kind("Values between -5 and 5.", "Integer");
+    let Type::Integer { min, max, .. } = k else { panic!("integer") };
+    assert_eq!((min, max), (Some(-5), Some(5)));
+
+    // Unparsable bounds diagnose instead of aborting the parse.
+    let html = doc_with_object_field("Values between x-y characters.", "String");
+    let parsed = get(&html).expect("x-y must not abort parse");
+    assert!(
+        parsed.diagnostics.iter().any(|d| d.kind == "invalid-minmax"),
+        "{:?}",
+        parsed.diagnostics
+    );
+}
+
+#[test]
+fn code_strong_link_enum_items_are_harvested() {
+    let k = field_kind(
+        "Must be one of <code>a</code>, <code>b</code>, or <code>c</code>.",
+        "String",
+    );
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["a", "b", "c"]);
+
+    let k = field_kind("Can be <code>a</code> or <code>b</code>.", "String");
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["a", "b"]);
+
+    let k = field_kind("Must be one of “a”, <code>b</code>, or “c”.", "String");
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["a", "b", "c"]);
+}
+
+#[test]
+fn must_be_plain_word_predicates_and_scope_forms() {
+    let k = field_kind("Type must be unique.", "String");
+    let Type::String { const_value, .. } = k else { panic!("string") };
+    assert_eq!(const_value, None, "predicate must not become const");
+
+    let k = field_kind("Source must be valid.", "String");
+    let Type::String { const_value, .. } = k else { panic!("string") };
+    assert_eq!(const_value, None);
+
+    let k = field_kind("Type of the result, must be photo for all media.", "String");
+    let Type::String { const_value, .. } = k else { panic!("string") };
+    assert_eq!(const_value.as_deref(), Some("photo"));
+
+    let k = field_kind("Mode, must be <code>auto</code>.", "String");
+    let Type::String { const_value, .. } = k else { panic!("string") };
+    assert_eq!(const_value.as_deref(), Some("auto"));
+}
+
+#[test]
+fn negation_scopes_per_fact_window() {
+    let k = field_kind(
+        "It need not be one of “a”, “b”, but must be one of “c” or “d”.",
+        "String",
+    );
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["c", "d"]);
+
+    let k = field_kind("Type is not always “a”, but always “b”.", "String");
+    let Type::String { const_value, .. } = k else { panic!("string") };
+    assert_eq!(const_value.as_deref(), Some("b"));
+
+    let k = field_kind("Defaults to “a” and never changes.", "String");
+    let Type::String { default, .. } = k else { panic!("string") };
+    assert_eq!(default.as_deref(), Some("a"));
+
+    let k = field_kind(
+        "Must be one of “a” or “b” and need not be specified.",
+        "String",
+    );
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["a", "b"]);
+}
+
+#[test]
+fn default_copula_and_multiword_forms() {
+    let k = field_kind("By default, the mode is auto.", "String");
+    let Type::String { default, .. } = k else { panic!("string") };
+    assert_eq!(default.as_deref(), Some("auto"));
+
+    let k = field_kind("Defaults to high quality.", "String");
+    let Type::String { default, .. } = k else { panic!("string") };
+    assert_eq!(default.as_deref(), Some("high quality"));
+}
+
+#[test]
+fn enum_prose_triggers_do_not_harvest() {
+    let k = field_kind("Either way, the “core” mode uses “x”.", "String");
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert!(one_of.is_empty(), "either-way prose: {one_of:?}");
+
+    let k = field_kind("This is one of the “core” values, namely “x”.", "String");
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert!(one_of.is_empty(), "one-of-the prose: {one_of:?}");
+
+    let k = field_kind("Uses “dashboard” “a” or “b”.", "String");
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["a", "b"]);
+}
+
+#[test]
+fn facts_reach_or_array_branches_and_float_diagnoses() {
+    let k = field_kind("Defaults to “x”.", "String or Integer");
+    let Type::Or(branches) = &k else { panic!("or: {k:?}") };
+    assert!(
+        branches.iter().any(|b| matches!(b, Type::String { default: Some(d), .. } if d == "x")),
+        "string branch carries default: {branches:?}"
+    );
+
+    let k = field_kind("Values between 1-100.", "Array of Integer");
+    let Type::Array(inner) = &k else { panic!("array: {k:?}") };
+    let Type::Integer { min, max, .. } = **inner else { panic!("inner integer") };
+    assert_eq!((min, max), (Some(1), Some(100)));
+
+    let html = doc_with_object_field("Defaults to 1.5.", "Float");
+    let parsed = get(&html).expect("float facts must not abort");
+    assert!(
+        parsed.diagnostics.iter().any(|d| d.kind == "facts-on-unsupported-type"),
+        "{:?}",
+        parsed.diagnostics
+    );
+}
+
+#[test]
+fn field_rules_locality_and_type_gates() {
+    let ty_str = Type::String { default: None, min_len: None, max_len: None, one_of: vec![], const_value: None };
+    let rules = field_rules(&ty_str, "It is not required unless the message is sent as an ephemeral reply to a callback query.");
+    assert!(!rules.contains(&FieldRule::RequiredUnlessEphemeralReply), "{rules:?}");
+
+    let rules = field_rules(&ty_str, "It is not required if message_id is not specified.");
+    assert!(rules.is_empty(), "{rules:?}");
+
+    let rules = field_rules(&ty_str, "Required if the message goes elsewhere. Sent to a direct messages chat sometimes.");
+    assert!(rules.is_empty(), "cross-sentence must not combine: {rules:?}");
+
+    let rules = field_rules(&ty_str, "Do not use multipart/form-data with attach:// here.");
+    assert!(!rules.contains(&FieldRule::MultipartReference), "{rules:?}");
+
+    let or_ty = Type::Or(vec![ty_str.clone(), Type::Integer { default: None, min: None, max: None, one_of: vec![] }]);
+    let rules = field_rules(&or_ty, "Use attach:// only in multipart/form-data requests.");
+    assert!(rules.contains(&FieldRule::MultipartReference), "{rules:?}");
+}
+
+#[test]
+fn example_before_enum_in_same_clause_keeps_enum() {
+    let k = field_kind("For example “z”, must be one of “a” or “b”.", "String");
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["a", "b"]);
+}
+
+#[test]
+fn same_clause_conflicts_are_diagnosed() {
+    let html = doc_with_object_field("Type, always “a”, always “b”.", "String");
+    let parsed = get(&html).unwrap();
+    assert!(
+        parsed.diagnostics.iter().any(|d| d.kind == "conflicting-const"),
+        "{:?}",
+        parsed.diagnostics
+    );
+
+    let html = doc_with_object_field("Defaults to “a”, defaults to “b”.", "String");
+    let parsed = get(&html).unwrap();
+    assert!(
+        parsed.diagnostics.iter().any(|d| d.kind == "conflicting-default"),
+        "{:?}",
+        parsed.diagnostics
+    );
+}
+
+#[test]
+fn unquoted_enums_are_harvested() {
+    let k = field_kind("Must be one of a, b, or c.", "String");
+    let Type::String { one_of, .. } = k else { panic!("string") };
+    assert_eq!(one_of, vec!["a", "b", "c"]);
+
+    let k = field_kind("Can be 1, 2, or 3.", "Integer");
+    let Type::Integer { one_of, .. } = k else { panic!("integer") };
+    assert_eq!(one_of, vec![1, 2, 3]);
+}
+
+#[test]
+fn absolute_href_heading_is_error_not_panic() {
+    let html = r##"<h3>Recent changes</h3>
+<h4>November 22, 2026</h4>
+<p><strong>Bot API 10.5</strong></p>
+<h3>Getting updates</h3>
+<h4><a href="https://example.com/thing">Thing</a></h4>
+<p>A thing.</p>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+<tbody><tr><td>target</td><td>String</td><td>Level.</td></tr></tbody></table>"##;
+    assert!(get(html).is_err(), "absolute href must be a fallible error, not a panic");
+}
+
+#[test]
+fn deep_nesting_does_not_overflow_stack() {
+    let deep = "<div>".repeat(2000) + "x" + &"</div>".repeat(2000);
+    let html = format!(
+        r##"<h3>Recent changes</h3>
+<h4>November 22, 2026</h4>
+<p><strong>Bot API 10.5</strong></p>{deep}<h3>Getting updates</h3>
+<h4><a href="#thing">Thing</a></h4>
+<p>A thing.</p>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+<tbody><tr><td>target</td><td>String</td><td>Level.</td></tr></tbody></table>"##
+    );
+    let _ = get(&html); // must return (Ok or Err), never abort the process
+}
+
+#[test]
+fn li_inside_quoted_enum_value_does_not_split_quote() {
+    let html = doc_with_object_field("Must be one of “a <li>b” or “c”.</li>", "String");
+    let parsed = get(&html).unwrap();
+    let (_, fields) = field_of(&parsed);
+    let Type::String { one_of, .. } = &fields[0].kind else { panic!("string") };
+    assert_eq!(one_of, &vec!["a b".to_string(), "c".to_string()]);
+}
+
+#[test]
+fn ul_list_items_are_visible_to_enum_harvest() {
+    let html = doc_with_object_field(
+        "Must be one of <ul><li>“a”</li><li>“b”</li></ul> or “c”.",
+        "String",
+    );
+    let parsed = get(&html).unwrap();
+    let (_, fields) = field_of(&parsed);
+    let Type::String { one_of, .. } = &fields[0].kind else { panic!("string") };
+    assert_eq!(one_of, &vec!["a".to_string(), "b".to_string(), "c".to_string()]);
+}
+
+#[test]
+fn richtext_alternatives_position_based_case_insensitive() {
+    let html = r##"<h3>Recent changes</h3>
+<h4>November 22, 2026</h4>
+<p><strong>Bot API 10.5</strong></p>
+<h3>Getting updates</h3>
+<h4><a href="#richtext">RichText</a></h4>
+<p>either String for plain text, an Array of RichText, or any of the following types:</p>
+<ul><li>Foo</li><li>Bar</li></ul>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+<tbody><tr><td>target</td><td>String</td><td>Level.</td></tr></tbody></table>"##;
+    let parsed = get(html).unwrap();
+    let ObjectData::Elements(items) = &parsed.objects[0].data else { panic!("elements") };
+    assert_eq!(items.len(), 4, "{items:?}");
+    assert!(matches!(items[0], Type::String { .. }), "{items:?}");
+    assert!(matches!(items[1], Type::Array(_)), "{items:?}");
+
+    // Reversed prose order is preserved (Array first).
+    let html2 = html.replace(
+        "either String for plain text, an Array of RichText, or any of the following types:",
+        "an Array of RichText, or either a String, or any of the following types:",
+    );
+    let parsed = get(&html2).unwrap();
+    let ObjectData::Elements(items) = &parsed.objects[0].data else { panic!("elements") };
+    assert!(matches!(items[0], Type::Array(_)), "prose order kept: {items:?}");
+    assert!(matches!(items[1], Type::String { .. }), "{items:?}");
+}
+
+#[test]
+fn richtext_sniff_requires_following_types_marker() {
+    let html = r##"<h3>Recent changes</h3>
+<h4>November 22, 2026</h4>
+<p><strong>Bot API 10.5</strong></p>
+<h3>Getting updates</h3>
+<h4><a href="#thing">Thing</a></h4>
+<p>either a String may be used elsewhere, an Array of Thing too.</p>
+<ul><li>Foo</li><li>Bar</li></ul>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+<tbody><tr><td>target</td><td>String</td><td>Level.</td></tr></tbody></table>"##;
+    let parsed = get(html).unwrap();
+    let ObjectData::Elements(items) = &parsed.objects[0].data else { panic!("elements") };
+    assert_eq!(items.len(), 2, "unrelated prose must not be sniffed: {items:?}");
 }
