@@ -27,6 +27,7 @@ expect_sha "$patch_dir/tba-parser-projection.patch" a8e42e98f33ae3b09d4730c9268d
 expect_sha "$patch_dir/tba-no-markdown.patch" 4feeba79ac047ceb84dfa94343986c85e1738a78c80862b247964079bfc418cc "no-markdown patch"
 expect_sha "$patch_dir/tba-typed-permissive.patch" ed4f504e7ec773fc5148af679eaf99c11a035513a4294c1a4dae550de6b81fcd "typed-permissive patch"
 expect_sha "$patch_dir/tba-heading-whitespace.patch" a999ed802a074c93f4abdfb4d781c176f0a7b05b71ac6e22fbec1fa001dd495b "heading-whitespace patch"
+expect_sha "$patch_dir/tba-split-text-nodes.patch" 2c4ca57871b6f0855db005465b1fb67ade1208eb104eb14c5651b1c48092986b "split-text-nodes patch"
 
 mkdir -p "$provider"
 if find "$provider" -mindepth 1 -maxdepth 1 -print -quit | grep -q .; then
@@ -43,6 +44,7 @@ expect_sha "$provider/Cargo.lock" 5da2ab704722f8ff63a916d0825a3e61333d7fb968e49f
 patch --batch --forward -p1 -d "$provider" < "$patch_dir/tba-no-markdown.patch"
 patch --batch --forward -p1 -d "$provider" < "$patch_dir/tba-typed-permissive.patch"
 patch --batch --forward -p1 -d "$provider" < "$patch_dir/tba-heading-whitespace.patch"
+patch --batch --forward -p1 -d "$provider" < "$patch_dir/tba-split-text-nodes.patch"
 expect_sha "$provider/Cargo.lock" 4e4164bca030d74b1abfd25866050732069d72e0bbeeb43e4e2421593f49c6eb "final typed provider lock"
 
 CARGO_NET_OFFLINE=true CARGO_TARGET_DIR="$provider/target" \
