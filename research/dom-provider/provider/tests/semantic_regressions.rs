@@ -952,3 +952,47 @@ fn richtext_marker_exact_and_either_required() {
     let ObjectData::Elements(items) = &parsed.objects[0].data else { panic!("elements") };
     assert_eq!(items.len(), 2, "{items:?}");
 }
+
+// ---- Invariant re-review round 3 (near variants) ----
+
+#[test]
+fn negation_cannot_and_need_to_forms() {
+    for desc in [
+        "It cannot be one of “a” or “b”.",
+        "It does not need to be one of “a” or “b”.",
+        "It never needs to be one of “a” or “b”.",
+    ] {
+        let k = field_kind(desc, "String");
+        let Type::String { one_of, .. } = k else { panic!("string") };
+        assert!(one_of.is_empty(), "{desc}: {one_of:?}");
+    }
+}
+
+#[test]
+fn negative_thousands_and_copula_adverb() {
+    let k = field_kind("Defaults to -1,000.", "Integer");
+    let Type::Integer { default, .. } = k else { panic!("integer") };
+    assert_eq!(default, Some(-1000));
+
+    let k = field_kind("By default, the mode is currently auto.", "String");
+    let Type::String { default, .. } = k else { panic!("string") };
+    assert_eq!(default.as_deref(), Some("auto"));
+}
+
+#[test]
+fn field_rules_round3_variants() {
+    let array_ty =
+        Type::Array(Box::new(Type::Integer { default: None, min: None, max: None, one_of: vec![] }));
+    let rules = field_rules(&array_ty, "Items must not be strictly increased.");
+    assert!(!rules.contains(&FieldRule::StrictlyIncreasing), "{rules:?}");
+    let rules = field_rules(&array_ty, "Items must be strictly increased and need not be sorted by time.");
+    assert!(rules.contains(&FieldRule::StrictlyIncreasing), "{rules:?}");
+
+    let ty_str = Type::String { default: None, min_len: None, max_len: None, one_of: vec![], const_value: None };
+    let rules = field_rules(&ty_str, "Required if the message is not ever sent to a direct messages chat.");
+    assert!(rules.is_empty(), "{rules:?}");
+    let rules = field_rules(&ty_str, "Multipart/form-data requests cannot contain attach:// here.");
+    assert!(!rules.contains(&FieldRule::MultipartReference), "{rules:?}");
+    let rules = field_rules(&ty_str, "No attach:// references in multipart/form-data requests please.");
+    assert!(!rules.contains(&FieldRule::MultipartReference), "{rules:?}");
+}

@@ -97,13 +97,18 @@ pub fn field_rules(ty: &Type, description: &str) -> Vec<FieldRule> {
         let (second_start, _) = found[1];
         let before = sentence[..first_start].replace("not only", "");
         let between = &sentence[first_end..second_start];
-        let negated = before.contains("not ")
-            || before.contains("never")
-            || before.contains("n't")
-            || between.contains(" not ")
-            || between.contains(" never")
-            || between.contains("n't");
-        !negated
+        let has_neg = |text: &str| {
+            text.split_whitespace().any(|t| {
+                let t = t.trim_matches(|c| matches!(c, ',' | ';' | ':' | '(' | ')'));
+                matches!(t, "not" | "never" | "cannot" | "no") || t.ends_with("n't")
+            })
+        };
+        // "No attach:// ..." (leading No) and "cannot contain"
+        // between the markers negate; the "not only" idiom above
+        // is affirmative.
+        let before_neg = has_neg(&before);
+        let between_neg = has_neg(between);
+        !(before_neg || between_neg)
     });
     if multipart && contains_string_branch(ty) {
         rules.push(FieldRule::MultipartReference);
@@ -158,10 +163,15 @@ pub fn field_rules(ty: &Type, description: &str) -> Vec<FieldRule> {
         }
         let dest = sentence.find("to a direct messages chat").unwrap_or(0);
         let before_dest = sentence[..dest].trim_end();
-        !(before_dest.ends_with("not sent")
-            || before_dest.ends_with("not be sent")
-            || before_dest.ends_with("n't sent")
-            || before_dest.ends_with("never sent"))
+        let toks: Vec<&str> = before_dest.split_whitespace().collect();
+        let dest_negated = toks.last().is_some_and(|last| *last == "sent")
+            && toks
+                .iter()
+                .rev()
+                .skip(1)
+                .take(4)
+                .any(|t| matches!(*t, "not" | "never" | "cannot") || t.ends_with("n't"));
+        !dest_negated
     });
     if dm_chat {
         rules.push(FieldRule::RequiredWhen(
@@ -189,15 +199,26 @@ pub fn field_rules(ty: &Type, description: &str) -> Vec<FieldRule> {
     // and negation bind within the same sentence, and the rule
     // applies only to collections.
     let ordering_required = clauses.split('.').any(|sentence| {
-        sentence.split(',').any(|segment| {
-            let negated = segment.contains("need not")
-                || segment.contains("not required")
-                || segment.contains("never");
-            !negated
-                && (segment.contains("must be specified in a strictly increasing order")
-                    || (segment.contains("strictly increased")
-                        && (segment.contains("must") || segment.contains("required"))))
-        })
+        ["strictly increased", "strictly increasing"]
+            .iter()
+            .filter_map(|phrase| sentence.find(phrase).map(|pos| (pos, *phrase)))
+            .any(|(pos, phrase)| {
+                // Modality and negation bind in the comma segment
+                // preceding the phrase: "must not be strictly
+                // increased" is negated; a later unrelated
+                // "need not be sorted" clause is not.
+                let seg_start = sentence[..pos].rfind(',').map(|c| c + 1).unwrap_or(0);
+                let before = &sentence[seg_start..pos];
+                let toks: Vec<&str> = before.split_whitespace().collect();
+                let negated = toks
+                    .iter()
+                    .any(|t| matches!(*t, "not" | "never" | "cannot") || t.ends_with("n't"));
+                let modal = before.contains("must") || before.contains("required");
+                !negated
+                    && (modal
+                        || (phrase == "strictly increasing"
+                            && sentence.contains("must be specified in a strictly increasing order")))
+            })
     });
     if ordering_required && contains_array_branch(ty) {
         rules.push(FieldRule::StrictlyIncreasing);

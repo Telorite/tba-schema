@@ -30,7 +30,7 @@ expect_sha "$patch_dir/tba-heading-whitespace.patch" a999ed802a074c93f4abdfb4d78
 expect_sha "$patch_dir/tba-split-text-nodes.patch" 2c4ca57871b6f0855db005465b1fb67ade1208eb104eb14c5651b1c48092986b "split-text-nodes patch"
 expect_sha "$patch_dir/tba-doc-links.patch" f6689272c48f079f70d4650700fddb0f851b9686088634f9a714b697fb49e10c "doc-links patch"
 expect_sha "$patch_dir/tba-description-md.patch" d594076620a479913fae2208f46e86be1eaaf6fdbfde0da3058b6881268f7a96 "description-md patch"
-expect_sha "$patch_dir/tba-semantic-fixes.patch" 7a427fb8b810260c3b8484e0343c019dc19dfee3622c7e4a28999fa8bc850ffa "semantic-fixes patch"
+expect_sha "$patch_dir/tba-semantic-fixes.patch" b84f12c7bac2c32cbd0a5783b1a2bf6a1da0de281f1e26de6dd0361350544af3 "semantic-fixes patch"
 
 mkdir -p "$provider"
 if find "$provider" -mindepth 1 -maxdepth 1 -print -quit | grep -q .; then

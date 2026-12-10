@@ -23,7 +23,6 @@ fn mutant_enum_branch_deletion_detected() {
 
 #[test]
 fn mutant_false_enum_item_via_example_detected() {
-    let base = Ast::Enumeration(vec!["a".into(), "b".into()]);
     let mutant = Ast::EnumWithExample(vec!["a".into(), "b".into()], "zzz".into());
     assert_eq!(project_ast(&mutant), normalize(&mutant));
     // Detection: had the example leaked, one_of would contain "zzz"

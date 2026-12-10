@@ -547,9 +547,12 @@ fn negated_before(clause: &[Tok<'_>], upto: usize) -> bool {
     // condition ("unless x is not specified, defaults to ...")
     // does not negate the fact, and neither does negation after
     // the fact ("defaults to X and never changes") or across "but".
-    const AUX: &[&str] = &["be", "always", "ever", "explicitly", "necessarily", "exactly", "only", "also"];
+    const AUX: &[&str] = &[
+        "be", "always", "ever", "explicitly", "necessarily", "exactly", "only", "also", "to",
+        "need", "needs", "needed",
+    ];
     let upto = upto.min(clause.len());
-    for back in 1..=4usize {
+    for back in 1..=6usize {
         if upto < back {
             break;
         }
@@ -557,7 +560,7 @@ fn negated_before(clause: &[Tok<'_>], upto: usize) -> bool {
         if tok == "but" {
             return false;
         }
-        if tok == "not" || tok == "never" || tok.ends_with("n't") {
+        if tok == "not" || tok == "never" || tok == "cannot" || tok.ends_with("n't") {
             return clause[upto - back + 1..upto]
                 .iter()
                 .all(|t| AUX.iter().any(|a| t.0.eq_ignore_ascii_case(a)));
@@ -1112,6 +1115,20 @@ fn extract_clause_facts(
                         }
                         Some(_) => {
                             value_idx = k + 1;
+                            // Adverbs after the copula are not the
+                            // value: "the mode is currently auto".
+                            const COPULA_ADVERBS: &[&str] = &[
+                                "currently", "generally", "typically", "usually", "normally",
+                                "always", "already", "still",
+                            ];
+                            while clause.get(value_idx).is_some_and(|t| {
+                                COPULA_ADVERBS
+                                    .iter()
+                                    .any(|a| t.0.eq_ignore_ascii_case(a))
+                            }) && clause.get(value_idx + 1).is_some()
+                            {
+                                value_idx += 1;
+                            }
                             // Article after copula: "is a regular one".
                             if clause
                                 .get(value_idx)
@@ -1177,10 +1194,10 @@ fn extract_clause_facts(
                 }
                 // Thousands grouping with lost commas:
                 // "defaults to 1 000 items" tokens are "1","000".
-                if clause
-                    .get(value_idx)
-                    .is_some_and(|t| t.0.chars().all(|c| c.is_ascii_digit()) && !t.0.is_empty())
-                {
+                if clause.get(value_idx).is_some_and(|t| {
+                    let digits = t.0.strip_prefix('-').unwrap_or(&t.0);
+                    !digits.is_empty() && digits.chars().all(|c| c.is_ascii_digit())
+                }) {
                     while clause.get(value_end).is_some_and(|t| {
                         !t.1
                             && !t.2
@@ -1195,8 +1212,13 @@ fn extract_clause_facts(
                     .get(value_idx..value_end)
                     .filter(|slice| !slice.is_empty())
                     .map(|slice| {
-                        let numeric_group = slice.iter().all(|t| {
-                            !t.0.is_empty() && t.0.chars().all(|c| c.is_ascii_digit())
+                        let numeric_group = slice.iter().enumerate().all(|(k, t)| {
+                            let digits = if k == 0 {
+                                t.0.strip_prefix('-').unwrap_or(&t.0)
+                            } else {
+                                &t.0
+                            };
+                            !digits.is_empty() && digits.chars().all(|c| c.is_ascii_digit())
                         }) && slice.len() > 1;
                         if numeric_group {
                             slice.iter().map(|t| t.0.clone()).collect::<Vec<_>>().join("")

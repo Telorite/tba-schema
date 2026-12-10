@@ -265,7 +265,7 @@ index 1c52d81..9e26209 100644
  
  fn main() -> anyhow::Result<()> {
 diff --git a/src/parser.rs b/src/parser.rs
-index 216d255..13f0eca 100644
+index 216d255..71e2b0a 100644
 --- a/src/parser.rs
 +++ b/src/parser.rs
 @@ -33,6 +33,8 @@ pub enum ParseError {
@@ -549,7 +549,7 @@ index 216d255..13f0eca 100644
      },
      Bool {
          default: Option<bool>,
-@@ -216,18 +327,1225 @@ pub enum Type {
+@@ -216,18 +327,1247 @@ pub enum Type {
      Object(String),
  }
  
@@ -773,9 +773,12 @@ index 216d255..13f0eca 100644
 +    // condition ("unless x is not specified, defaults to ...")
 +    // does not negate the fact, and neither does negation after
 +    // the fact ("defaults to X and never changes") or across "but".
-+    const AUX: &[&str] = &["be", "always", "ever", "explicitly", "necessarily", "exactly", "only", "also"];
++    const AUX: &[&str] = &[
++        "be", "always", "ever", "explicitly", "necessarily", "exactly", "only", "also", "to",
++        "need", "needs", "needed",
++    ];
 +    let upto = upto.min(clause.len());
-+    for back in 1..=4usize {
++    for back in 1..=6usize {
 +        if upto < back {
 +            break;
 +        }
@@ -783,7 +786,7 @@ index 216d255..13f0eca 100644
 +        if tok == "but" {
 +            return false;
 +        }
-+        if tok == "not" || tok == "never" || tok.ends_with("n't") {
++        if tok == "not" || tok == "never" || tok == "cannot" || tok.ends_with("n't") {
 +            return clause[upto - back + 1..upto]
 +                .iter()
 +                .all(|t| AUX.iter().any(|a| t.0.eq_ignore_ascii_case(a)));
@@ -1338,6 +1341,20 @@ index 216d255..13f0eca 100644
 +                        }
 +                        Some(_) => {
 +                            value_idx = k + 1;
++                            // Adverbs after the copula are not the
++                            // value: "the mode is currently auto".
++                            const COPULA_ADVERBS: &[&str] = &[
++                                "currently", "generally", "typically", "usually", "normally",
++                                "always", "already", "still",
++                            ];
++                            while clause.get(value_idx).is_some_and(|t| {
++                                COPULA_ADVERBS
++                                    .iter()
++                                    .any(|a| t.0.eq_ignore_ascii_case(a))
++                            }) && clause.get(value_idx + 1).is_some()
++                            {
++                                value_idx += 1;
++                            }
 +                            // Article after copula: "is a regular one".
 +                            if clause
 +                                .get(value_idx)
@@ -1403,10 +1420,10 @@ index 216d255..13f0eca 100644
 +                }
 +                // Thousands grouping with lost commas:
 +                // "defaults to 1 000 items" tokens are "1","000".
-+                if clause
-+                    .get(value_idx)
-+                    .is_some_and(|t| t.0.chars().all(|c| c.is_ascii_digit()) && !t.0.is_empty())
-+                {
++                if clause.get(value_idx).is_some_and(|t| {
++                    let digits = t.0.strip_prefix('-').unwrap_or(&t.0);
++                    !digits.is_empty() && digits.chars().all(|c| c.is_ascii_digit())
++                }) {
 +                    while clause.get(value_end).is_some_and(|t| {
 +                        !t.1
 +                            && !t.2
@@ -1421,8 +1438,13 @@ index 216d255..13f0eca 100644
 +                    .get(value_idx..value_end)
 +                    .filter(|slice| !slice.is_empty())
 +                    .map(|slice| {
-+                        let numeric_group = slice.iter().all(|t| {
-+                            !t.0.is_empty() && t.0.chars().all(|c| c.is_ascii_digit())
++                        let numeric_group = slice.iter().enumerate().all(|(k, t)| {
++                            let digits = if k == 0 {
++                                t.0.strip_prefix('-').unwrap_or(&t.0)
++                            } else {
++                                &t.0
++                            };
++                            !digits.is_empty() && digits.chars().all(|c| c.is_ascii_digit())
 +                        }) && slice.len() > 1;
 +                        if numeric_group {
 +                            slice.iter().map(|t| t.0.clone()).collect::<Vec<_>>().join("")
@@ -1778,7 +1800,7 @@ index 216d255..13f0eca 100644
                  .collect()
          }
  
-@@ -243,6 +1561,7 @@ impl Type {
+@@ -243,6 +1583,7 @@ impl Type {
                  min_len: None,
                  max_len: None,
                  one_of: vec![],
@@ -1786,7 +1808,7 @@ index 216d255..13f0eca 100644
              },
              "Boolean" => Self::Bool { default: None },
              "True" => Self::Bool {
-@@ -252,22 +1571,23 @@ impl Type {
+@@ -252,22 +1593,23 @@ impl Type {
              _ => {
                  let parser = Sentences::parse(s);
                  if let Some(sentence) = parser.find(&["or"]) {
@@ -1814,7 +1836,7 @@ index 216d255..13f0eca 100644
                      };
                      Self::Array(Box::new(ty))
                  } else {
-@@ -277,43 +1597,39 @@ impl Type {
+@@ -277,43 +1619,39 @@ impl Type {
          }
      }
  
@@ -1888,7 +1910,7 @@ index 216d255..13f0eca 100644
          })?;
  
          let (min, max) = if let Some((min, max)) = min_max {
-@@ -322,6 +1638,47 @@ impl Type {
+@@ -322,6 +1660,47 @@ impl Type {
              (None, None)
          };
  
@@ -1936,7 +1958,7 @@ index 216d255..13f0eca 100644
          let ty = match Type::new(s) {
              Type::Integer {
                  default: type_default,
-@@ -329,54 +1686,184 @@ impl Type {
+@@ -329,54 +1708,184 @@ impl Type {
                  max: type_max,
                  one_of: type_one_of,
              } => {
@@ -2148,7 +2170,7 @@ index 216d255..13f0eca 100644
      }
  
      pub fn extract_from_text(text: TypeParsingUnit) -> Result<Self> {
-@@ -388,7 +1875,10 @@ impl Type {
+@@ -388,7 +1897,10 @@ impl Type {
              s
          }
  
@@ -2160,7 +2182,7 @@ index 216d255..13f0eca 100644
              const ARRAY: &str = "Array";
              const AN_ARRAY_OF: &[&str] = &["an", "array", "of"];
              const OTHERWISE: &[&str] = &["otherwise"];
-@@ -399,7 +1889,7 @@ impl Type {
+@@ -399,7 +1911,7 @@ impl Type {
                      .iter()
                      .filter(|part| !part.as_inner().is_first_letter_lowercase())
                      .map(SentenceRef::from_part)
@@ -2169,7 +2191,7 @@ index 216d255..13f0eca 100644
                      .collect::<Option<_>>()?;
                  Some(Type::Or(types))
              } else {
-@@ -412,12 +1902,12 @@ impl Type {
+@@ -412,12 +1924,12 @@ impl Type {
  
                  if ty == ARRAY {
                      let sentence = &sentence[pos + 1..];
@@ -2184,7 +2206,7 @@ index 216d255..13f0eca 100644
                      Some(Type::Array(Box::new(ty)))
                  } else {
                      Some(Type::new(ty))
-@@ -425,7 +1915,7 @@ impl Type {
+@@ -425,7 +1937,7 @@ impl Type {
              }
          }
  
@@ -2193,7 +2215,7 @@ index 216d255..13f0eca 100644
              .transpose()
              .ok_or_else(|| ParseError::TypeExtractionFailed(text.plain_text()))?
      }
-@@ -544,9 +2034,11 @@ impl Argument {
+@@ -544,9 +2056,11 @@ impl Argument {
      }
  }
  
@@ -2208,7 +2230,7 @@ index 216d255..13f0eca 100644
  }
  
  /// A hyperlink inside a documented description: (link text, href as
-@@ -576,10 +2068,29 @@ fn links_of_element(elem: &ElementRef) -> Vec<DocLink> {
+@@ -576,10 +2090,29 @@ fn links_of_element(elem: &ElementRef) -> Vec<DocLink> {
  /// `` `x` ``, `<a>` -> `[x]`), text otherwise verbatim. This is the
  /// form doc generation consumes; `plain_text` remains for semantics.
  fn markdown_of(node: ego_tree::NodeRef<'_, Node>) -> String {
@@ -2239,7 +2261,7 @@ index 216d255..13f0eca 100644
              match elem.name() {
                  "a" => format!("[{inner}]"),
                  "em" | "i" => format!("_{inner}_"),
-@@ -695,7 +2206,8 @@ mod tests {
+@@ -695,7 +2228,8 @@ mod tests {
                      default: None,
                      min_len: None,
                      max_len: None,
@@ -2672,10 +2694,10 @@ index 93dc764..db615ca 100644
                      break 'sentences;
                  }
 diff --git a/src/semantics.rs b/src/semantics.rs
-index d55c335..86d808f 100644
+index d55c335..809a8f6 100644
 --- a/src/semantics.rs
 +++ b/src/semantics.rs
-@@ -22,22 +22,94 @@ pub enum Condition {
+@@ -22,22 +22,99 @@ pub enum Condition {
      PaymentInTelegramStars,
  }
  
@@ -2761,13 +2783,18 @@ index d55c335..86d808f 100644
 +        let (second_start, _) = found[1];
 +        let before = sentence[..first_start].replace("not only", "");
 +        let between = &sentence[first_end..second_start];
-+        let negated = before.contains("not ")
-+            || before.contains("never")
-+            || before.contains("n't")
-+            || between.contains(" not ")
-+            || between.contains(" never")
-+            || between.contains("n't");
-+        !negated
++        let has_neg = |text: &str| {
++            text.split_whitespace().any(|t| {
++                let t = t.trim_matches(|c| matches!(c, ',' | ';' | ':' | '(' | ')'));
++                matches!(t, "not" | "never" | "cannot" | "no") || t.ends_with("n't")
++            })
++        };
++        // "No attach:// ..." (leading No) and "cannot contain"
++        // between the markers negate; the "not only" idiom above
++        // is affirmative.
++        let before_neg = has_neg(&before);
++        let between_neg = has_neg(between);
++        !(before_neg || between_neg)
 +    });
 +    if multipart && contains_string_branch(ty) {
          rules.push(FieldRule::MultipartReference);
@@ -2778,7 +2805,7 @@ index d55c335..86d808f 100644
      for field in [
          "ephemeral_message_id",
          "message_id",
-@@ -47,59 +119,98 @@ pub fn field_rules(ty: &Type, description: &str) -> Vec<FieldRule> {
+@@ -47,59 +124,114 @@ pub fn field_rules(ty: &Type, description: &str) -> Vec<FieldRule> {
          "rich_message",
          "text",
      ] {
@@ -2828,10 +2855,15 @@ index d55c335..86d808f 100644
 +        }
 +        let dest = sentence.find("to a direct messages chat").unwrap_or(0);
 +        let before_dest = sentence[..dest].trim_end();
-+        !(before_dest.ends_with("not sent")
-+            || before_dest.ends_with("not be sent")
-+            || before_dest.ends_with("n't sent")
-+            || before_dest.ends_with("never sent"))
++        let toks: Vec<&str> = before_dest.split_whitespace().collect();
++        let dest_negated = toks.last().is_some_and(|last| *last == "sent")
++            && toks
++                .iter()
++                .rev()
++                .skip(1)
++                .take(4)
++                .any(|t| matches!(*t, "not" | "never" | "cannot") || t.ends_with("n't"));
++        !dest_negated
 +    });
 +    if dm_chat {
          rules.push(FieldRule::RequiredWhen(
@@ -2864,15 +2896,26 @@ index d55c335..86d808f 100644
 +    // and negation bind within the same sentence, and the rule
 +    // applies only to collections.
 +    let ordering_required = clauses.split('.').any(|sentence| {
-+        sentence.split(',').any(|segment| {
-+            let negated = segment.contains("need not")
-+                || segment.contains("not required")
-+                || segment.contains("never");
-+            !negated
-+                && (segment.contains("must be specified in a strictly increasing order")
-+                    || (segment.contains("strictly increased")
-+                        && (segment.contains("must") || segment.contains("required"))))
-+        })
++        ["strictly increased", "strictly increasing"]
++            .iter()
++            .filter_map(|phrase| sentence.find(phrase).map(|pos| (pos, *phrase)))
++            .any(|(pos, phrase)| {
++                // Modality and negation bind in the comma segment
++                // preceding the phrase: "must not be strictly
++                // increased" is negated; a later unrelated
++                // "need not be sorted" clause is not.
++                let seg_start = sentence[..pos].rfind(',').map(|c| c + 1).unwrap_or(0);
++                let before = &sentence[seg_start..pos];
++                let toks: Vec<&str> = before.split_whitespace().collect();
++                let negated = toks
++                    .iter()
++                    .any(|t| matches!(*t, "not" | "never" | "cannot") || t.ends_with("n't"));
++                let modal = before.contains("must") || before.contains("required");
++                !negated
++                    && (modal
++                        || (phrase == "strictly increasing"
++                            && sentence.contains("must be specified in a strictly increasing order")))
++            })
 +    });
 +    if ordering_required && contains_array_branch(ty) {
          rules.push(FieldRule::StrictlyIncreasing);
@@ -2890,7 +2933,7 @@ index d55c335..86d808f 100644
  }
  
  pub fn literal(object: &str, field: &crate::Field) -> Option<Literal> {
-@@ -116,6 +227,17 @@ pub fn literal(object: &str, field: &crate::Field) -> Option<Literal> {
+@@ -116,6 +248,17 @@ pub fn literal(object: &str, field: &crate::Field) -> Option<Literal> {
              Type::Integer { .. },
              "Always 0. The field can be used to differentiate regular and inaccessible messages.",
          ) => Some(Literal::Integer(0)),
