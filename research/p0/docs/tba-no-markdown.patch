@@ -1,0 +1,105 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -18,7 +18,6 @@
+ thiserror = "2.0.18"
+ itertools = "0.14.0"
+ chrono = "0.4.19"
+-html2md = "0.2.10"
+ semver = "1.0.22"
+ percent-encoding = "2.1.0"
+ logos = "0.16.1"
+--- a/src/parser.rs
++++ b/src/parser.rs
+@@ -1,5 +1,4 @@
+ mod sentence;
+-mod tags;
+
+ use crate::{
+     extractor::{
+@@ -17,7 +16,6 @@
+ use semver::Version;
+ use sentence::{Pattern, SentenceRef, Sentences};
+ use std::{num::ParseIntError, ops::Deref, str::ParseBoolError};
+-use tags::TagsHandlerFactory;
+
+ type Result<T, E = ParseError> = std::result::Result<T, E>;
+
+@@ -99,7 +97,7 @@
+
+ fn parse_object(raw_object: RawObject) -> Result<Object> {
+     let name = raw_object.name.plain_text();
+-    let description = raw_object.description.markdown();
++    let description = raw_object.description.plain_text();
+     let data = match raw_object.data {
+         RawObjectData::Fields(fields) if !fields.is_empty() => {
+             ObjectData::Fields(fields.into_iter().map(parse_field).collect::<Result<_>>()?)
+@@ -134,7 +132,7 @@
+         name: raw_field.name,
+         kind,
+         required,
+-        description: raw_field.description.markdown(),
++        description: raw_field.description.plain_text(),
+     })
+ }
+
+@@ -150,7 +148,7 @@
+         .collect::<Result<_>>()?;
+     Ok(Method {
+         name,
+-        description: raw_method.description.markdown(),
++        description: raw_method.description.plain_text(),
+         args: MethodArgs::new(args),
+         return_type,
+         docs_link,
+@@ -167,7 +165,7 @@
+         name: raw_arg.name,
+         kind,
+         required,
+-        description: raw_arg.description.markdown(),
++        description: raw_arg.description.plain_text(),
+     })
+ }
+
+@@ -538,8 +536,6 @@
+ trait RawDescriptionExt {
+     fn sentences(&self) -> Result<Vec<Sentence>>;
+
+-    fn markdown(&self) -> String;
+-
+     fn plain_text(&self) -> String;
+ }
+
+@@ -554,13 +550,6 @@
+             })
+     }
+
+-    fn markdown(&self) -> String {
+-        html2md::parse_html_custom(
+-            &self.0.iter().map(ElementRef::html).join("\n"),
+-            &TagsHandlerFactory::new_in_map(),
+-        )
+-    }
+-
+     fn plain_text(&self) -> String {
+         self.0.iter().map(ElementRef::plain_text).join("\n")
+     }
+@@ -569,8 +558,6 @@
+ trait ElementRefParserExt {
+     fn sentences(&self) -> Result<Vec<Sentence>>;
+
+-    fn markdown(&self) -> String;
+-
+     fn a_href(&self) -> Result<String>;
+ }
+
+@@ -579,10 +566,6 @@
+         sentence::parse_node(*self.deref())
+     }
+
+-    fn markdown(&self) -> String {
+-        html2md::parse_html_custom(&self.html(), &TagsHandlerFactory::new_in_map())
+-    }
+-
+     fn a_href(&self) -> Result<String> {
+         for edge in self.traverse() {
+             if let Edge::Open(node) = edge {
