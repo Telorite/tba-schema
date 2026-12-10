@@ -55,9 +55,9 @@
     "prop:required=Equal": 665,
     "prop:required=NotApplicable": 1042,
     "prop:required=Unknown": 300,
-    "prop:return_type=Different": 11,
-    "prop:return_type=Equal": 177,
-    "prop:return_type=Unknown": 6,
+    "prop:return_type=Different": 2,
+    "prop:return_type=Equal": 190,
+    "prop:return_type=Unknown": 2,
     "prop:sentinel=NotApplicable": 2038,
     "prop:sentinel=Unknown": 1,
     "prop:serialization_condition=NotApplicable": 2039,
@@ -164109,7 +164109,7 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=SentGuestMessage; observed response_serializers=[\"InlineMessageId\"]",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -164193,7 +164193,7 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=SentWebAppMessage; observed response_serializers=[\"InlineMessageId\"]",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165347,8 +165347,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=Gifts; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=Gifts; observed response_serializers=[\"Gifts\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165368,8 +165368,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=OwnedGifts; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=OwnedGifts; observed response_serializers=[\"ReceivedGifts\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165431,7 +165431,7 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=ChatFullInfo; observed response_serializers=[]",
+          "detail": "documented return kind=reference name=ChatFullInfo; observed response_serializers=[\"Chat\"]",
           "verdict": "Unknown"
         },
         "tl_field_types": {
@@ -165473,8 +165473,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=OwnedGifts; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=OwnedGifts; observed response_serializers=[\"ReceivedGifts\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165578,7 +165578,7 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=array name=Sticker; observed response_serializers=[]",
+          "detail": "documented return kind=array name=Sticker; observed response_serializers=[\"Stickers\"]",
           "verdict": "Equal"
         },
         "tl_field_types": {
@@ -165620,7 +165620,7 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=array name=Sticker; observed response_serializers=[]",
+          "detail": "documented return kind=array name=Sticker; observed response_serializers=[\"Stickers\"]",
           "verdict": "Equal"
         },
         "tl_field_types": {
@@ -165705,7 +165705,7 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=BotFullInfo; observed response_serializers=[\"User\"]",
-          "verdict": "Different"
+          "verdict": "Unknown"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165768,7 +165768,7 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=BotDescription; observed response_serializers=[\"BotInfoDescription\"]",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165810,7 +165810,7 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=BotShortDescription; observed response_serializers=[\"BotInfoShortDescription\"]",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165851,7 +165851,7 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=StarTransactions; observed response_serializers=[]",
+          "detail": "documented return kind=reference name=StarTransactions; observed response_serializers=[\"StarTransactions\"]",
           "verdict": "Equal"
         },
         "tl_field_types": {
@@ -165893,8 +165893,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=UniqueGift; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=UniqueGift; observed response_serializers=[\"UniqueGift\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165936,7 +165936,7 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=UserChatBoosts; observed response_serializers=[\"ChatBoosts\"]",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165956,8 +165956,8 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=reference name=OwnedGifts; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=reference name=OwnedGifts; observed response_serializers=[\"ReceivedGifts\"]",
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165999,7 +165999,7 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=UserProfileAudios; observed response_serializers=[\"Audios\"]",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166020,7 +166020,7 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=UserProfilePhotos; observed response_serializers=[\"ChatPhotos\"]",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166482,7 +166482,7 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=PreparedInlineMessage; observed response_serializers=[\"PreparedInlineMessageId\"]",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",

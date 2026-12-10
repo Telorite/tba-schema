@@ -74,6 +74,9 @@ MUTANTS = [
     ("M17-dispatch-method-cmp-removed", "src/main.rs",
      'callee_name(x).as_deref() == Some("method")',
      'callee_name(x).as_deref() == Some("method_never")', 1),
+    ("M18-field-exact-rule-disabled", "src/bin/compare.rs",
+     '} else if field_exact_match {',
+     '} else if false && field_exact_match {', 1),
 ]
 
 

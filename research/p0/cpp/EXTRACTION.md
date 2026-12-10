@@ -168,7 +168,10 @@ target/debug/compare \
   primary request type. Response serializers are also expanded
   through TdOn*Callback continuation classes (graph BFS,
   65 classes, seeded also from delegate-reachable callbacks
-  such as copyMessage -> do_send_message), and scalar answers
+  such as copyMessage -> do_send_message, and expanded one hop
+  into `return_*` answer helpers called from callback bodies -
+  return_gifts, return_received_gifts, return_unique_gift,
+  return_chat_full_info, ...), and scalar answers
   are evidenced by `answer_query` first-argument constructions
   (JsonTrue/VirtuallyJsonableString/VirtuallyJsonableInt,
   124 methods). Method-name-dispatched answers in TDLib update
@@ -177,10 +180,18 @@ target/debug/compare \
   on_message_send_succeeded answers JsonMessageId for
   copymessage and encodes JsonMessageId elements for
   forwardmessages/copymessages - Client.cpp:14261-14282):
-  return_type Equal 177 / Different 11 / Unknown 6. The
-  6 Unknown are genuine Bot<->TL wrapper transformations
-  (Gifts/OwnedGifts/UniqueGift vs
-  AvailableGifts/ReceivedGifts/UpgradedGift, ChatFullInfo).
+  return_type Equal 190 / Different 2 / Unknown 2. Wrapper
+  renames are evidenced at field level: a response serializer
+  whose field-name set exactly equals the documented return
+  object's fields proves the emitted shape (OwnedGifts vs
+  JsonReceivedGifts, Gifts vs JsonGifts, BotDescription vs
+  JsonBotInfoDescription, SentGuestMessage/
+  SentWebAppMessage vs JsonInlineMessageId, ...); a strict
+  superset serializer (JsonChat/JsonUser full-mode unions vs
+  ChatFullInfo/BotFullInfo) blocks Different but stays
+  Unknown - those are the 2 remaining Unknowns. The 2
+  Different (createForumTopic, getChatMenuButton) are
+  name-level signals where field sets genuinely diverge.
   TL schema
   property: Equal 80 / Unknown 114 (presence subset); per-field
   TL type compatibility Equal 100 / Different 2 / Unknown 92
@@ -213,7 +224,7 @@ target/debug/compare \
   evidence: downstream-only presence, weak-reject required,
   doc-null bounds and string/bool defaults are Unknown by
   construction. Method assessments: multipart, return_type
-  (Equal 177 / Different 11 / Unknown 6 of 194; see above).
+  (Equal 190 / Different 2 / Unknown 2 of 194; see above).
 - Extractor: call-graph fixpoint downstream expansion (106 delegate
   functions cached, closure reached, budget not exhausted); td_api request
   types from make_object return types (191 methods, junk-free);
@@ -229,9 +240,9 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 17/17 compiled mutants detected (incl.
-  scalar-answer evidence mutants M15/M16 and dispatch
-  attribution mutant M17)
+- Mutation campaign: 18/18 compiled mutants detected (incl.
+  scalar-answer evidence mutants M15/M16, dispatch
+  attribution mutant M17, field-level rule mutant M18)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/

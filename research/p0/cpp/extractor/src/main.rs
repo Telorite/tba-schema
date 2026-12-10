@@ -2041,6 +2041,44 @@ fn main() {
                         outgoing = f.callbacks;
                         result_types = f.callback_result_types;
                         answer_kinds = f.answer_kinds;
+                        // Expand return_* answer helpers called from
+                        // callback bodies (return_gifts,
+                        // return_received_gifts, return_chat_full_info,
+                        // ...): they construct the final Json* answer
+                        // one hop below the callback.
+                        let mut ret_callees: BTreeSet<String> = BTreeSet::new();
+                        {
+                            let arr = Value::Array(objs.clone());
+                            let mut sub_nodes = Vec::new();
+                            walk(&arr, &mut sub_nodes);
+                            for n in sub_nodes {
+                                if let Some(cn) = callee_name(n) {
+                                    if cn.starts_with("return_") {
+                                        ret_callees.insert(cn);
+                                    }
+                                }
+                            }
+                        }
+                        for rc in ret_callees {
+                            if let Ok(robjs) = ctx.dump(&format!("Client::{rc}")) {
+                                let rf = handler_facts_from_objs(&robjs, &helper_kind, &consts, &|v| ctx.line_at(v));
+                                for x in rf.response_serializers {
+                                    if !sers.contains(&x) {
+                                        sers.push(x);
+                                    }
+                                }
+                                for x in rf.answer_kinds {
+                                    if !answer_kinds.contains(&x) {
+                                        answer_kinds.push(x);
+                                    }
+                                }
+                                for x in rf.callback_result_types {
+                                    if !result_types.contains(&x) {
+                                        result_types.push(x);
+                                    }
+                                }
+                            }
+                        }
                         break;
                     }
                     Err(e) => diagnostics.push(format!("callback {cb} filter {filter}: {e}")),

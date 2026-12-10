@@ -91,6 +91,35 @@ fn main() {
     for c in arr(&observed, "tl_constructors") {
         tl_by_name.insert(norm_name(&s(c, "name")), c);
     }
+    // Field-name sets: documented objects (data.fields[].name) and
+    // observed Json* serializers (fields[].key), for field-level
+    // return-type evidence when names differ by wrapper renaming
+    // (OwnedGifts documented vs JsonReceivedGifts serializer).
+    let mut doc_obj_fields: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    for o in arr(&documented, "objects") {
+        let fields: BTreeSet<String> = arr(&o.get("data").cloned().unwrap_or_else(|| o.clone()), "fields")
+            .iter()
+            .map(|f| s(f, "name"))
+            .filter(|x| !x.is_empty())
+            .collect();
+        if !fields.is_empty() {
+            doc_obj_fields.insert(norm_name(&s(o, "name")), fields);
+        }
+    }
+    let mut ser_fields: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    for ser in arr(&observed, "serializers") {
+        let fields: BTreeSet<String> = arr(ser, "fields")
+            .iter()
+            .map(|f| {
+                let k = s(f, "key");
+                if k.is_empty() { s(f, "name") } else { k }
+            })
+            .filter(|x| !x.is_empty())
+            .collect();
+        let cls = s(ser, "class");
+        let stripped = cls.strip_prefix("Json").unwrap_or(&cls);
+        ser_fields.insert(norm_name(stripped), fields);
+    }
 
     // Helper kinds from observed IR.
     let mut helper_kind: BTreeMap<String, String> = BTreeMap::new();
@@ -259,6 +288,37 @@ fn main() {
                         .iter()
                         .filter_map(|v| v.as_str())
                         .any(|rt| ret_refs.iter().any(|r| norm_name(rt) == norm_name(r)));
+                    // Field-level evidence (reference returns only):
+                    // a response serializer whose field set exactly
+                    // equals the documented return object's fields
+                    // is the same emitted shape under a wrapper
+                    // name (OwnedGifts vs JsonReceivedGifts). A
+                    // superset serializer (JsonChat full-mode union
+                    // vs ChatFullInfo) blocks Different but proves
+                    // nothing either way: Unknown.
+                    let (field_exact_match, field_superset) = if ret_kind == "reference" {
+                        let doc_fields_for = |r: &str| doc_obj_fields.get(&norm_name(r));
+                        let exact = ret_refs.iter().any(|r| {
+                            doc_fields_for(r).is_some_and(|df| {
+                                !df.is_empty()
+                                    && sers.iter().any(|ser| {
+                                        ser_fields.get(&norm_name(ser)).is_some_and(|sf| sf == df)
+                                    })
+                            })
+                        });
+                        let superset = ret_refs.iter().any(|r| {
+                            doc_fields_for(r).is_some_and(|df| {
+                                sers.iter().any(|ser| {
+                                    ser_fields
+                                        .get(&norm_name(ser))
+                                        .is_some_and(|sf| df.is_subset(sf))
+                                })
+                            })
+                        });
+                        (exact, superset)
+                    } else {
+                        (false, false)
+                    };
                     let answer_kinds: Vec<&str> = arr(o, "answer_kinds")
                         .iter()
                         .filter_map(|v| v.as_str())
@@ -281,6 +341,8 @@ fn main() {
                                 || norm_name(ser) == format!("{}s", norm_name(r))
                         })
                     }) {
+                        "Equal"
+                    } else if field_exact_match {
                         "Equal"
                     } else if cb_result_match {
                         // Callback on_result receives exactly the
@@ -317,7 +379,7 @@ fn main() {
                         if tl_result_match {
                             "Equal"
                         } else if !sers.is_empty() {
-                            "Different"
+                            if field_superset { "Unknown" } else { "Different" }
                         } else {
                             "Unknown"
                         }

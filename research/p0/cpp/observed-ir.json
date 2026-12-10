@@ -12679,7 +12679,9 @@
         "availableGifts",
         "error"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonGifts"
+      ],
       "dependencies": []
     },
     {
@@ -12903,7 +12905,9 @@
         "error",
         "receivedGifts"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonReceivedGifts"
+      ],
       "dependencies": []
     },
     {
@@ -13122,7 +13126,9 @@
         "getChatPinnedMessage",
         "message"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonChat"
+      ],
       "dependencies": []
     },
     {
@@ -13571,7 +13577,9 @@
         "chat",
         "receivedGifts"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonReceivedGifts"
+      ],
       "dependencies": []
     },
     {
@@ -14151,7 +14159,9 @@
         "error",
         "stickers"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonStickers"
+      ],
       "dependencies": []
     },
     {
@@ -14212,7 +14222,9 @@
         "error",
         "stickers"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonStickers"
+      ],
       "dependencies": []
     },
     {
@@ -14894,7 +14906,9 @@
         "error",
         "starTransactions"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonStarTransactions"
+      ],
       "dependencies": []
     },
     {
@@ -14965,7 +14979,9 @@
         "error",
         "upgradedGift"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonUniqueGift"
+      ],
       "dependencies": []
     },
     {
@@ -15351,7 +15367,9 @@
         "user",
         "receivedGifts"
       ],
-      "response_serializers": [],
+      "response_serializers": [
+        "JsonReceivedGifts"
+      ],
       "dependencies": []
     },
     {
