@@ -153,7 +153,11 @@ target/debug/compare \
   helpers. Request types are extracted from make_object call
   return types (`object_ptr<td::td_api::X>`) including downstream
   constructions; junk type names (Function/Object/object_ptr)
-  are filtered.
+  are filtered. The list is a downstream construction closure
+  (all td_api objects constructed by the handler and its
+  delegates), not a single primary request type. Ternary
+  discriminator writes record both literal branches joined
+  with `|` (e.g. JsonBotMenuButton.type = "commands|default").
 - Specimen tests: synthetic Clang-JSON fixtures exercise the
   inventory/handler/classifier/serializer walkers directly
   (4 unit tests incl. mutation controls: removing the clamp call

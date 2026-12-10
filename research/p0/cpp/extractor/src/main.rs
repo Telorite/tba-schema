@@ -973,6 +973,24 @@ fn const_value_of(v: &Value) -> Option<String> {
             _ => break,
         }
     }
+    if kind(cur) == "ConditionalOperator" {
+        let inner: Vec<&Value> = cur
+            .get("inner")
+            .and_then(|i| i.as_array())
+            .map(|a| a.iter().collect())
+            .unwrap_or_default();
+        if inner.len() >= 3 {
+            let a = const_value_of(inner[1]);
+            let b = const_value_of(inner[2]);
+            return match (a, b) {
+                (Some(a), Some(b)) => Some(format!("{a}|{b}")),
+                (Some(a), None) => Some(a),
+                (None, Some(b)) => Some(b),
+                (None, None) => None,
+            };
+        }
+        return None;
+    }
     match kind(cur) {
         "StringLiteral" => str_lit(cur),
         "IntegerLiteral" | "FloatingLiteral" | "CXXBoolLiteralExpr" => {
@@ -1491,7 +1509,7 @@ mod tests {
             {"kind": "CompoundStmt", "inner": [
                 limit_call,
                 {"kind": "IfStmt", "inner": [text_cond, caption_call]},
-                {"kind": "CXXConstructExpr", "type": {"qualType": "td::object_ptr<td_api::sendMessage>"}, "inner": []},
+                {"kind": "CallExpr", "type": {"qualType": "object_ptr<td::td_api::sendMessage>"}, "inner": [declref("make_object")]},
                 {"kind": "CXXTemporaryObjectExpr", "type": {"qualType": "telegram_bot_api::Client::JsonPhoto"}, "inner": []}
             ]}
         ]})]
