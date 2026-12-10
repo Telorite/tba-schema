@@ -1572,45 +1572,62 @@ fn main() {
         }
         println!("downstream expansion done ({} delegate functions cached)", fn_cache.len());
     }
-    // Callback-class expansion: TdOn*Callback continuations
-    // construct the Json* response serializers for most get*
-    // methods. Dump each distinct callback class once and merge
-    // its constructed serializers/request types into callers.
+    // Callback-class expansion (graph/BFS): TdOn*Callback
+    // continuations construct Json* responses; callbacks chain
+    // to further callbacks (e.g. getChat -> pinned-message
+    // callback). Expand the reachable callback graph to a
+    // fixpoint with memoization per class name.
     {
-        let mut wanted: BTreeSet<String> = BTreeSet::new();
+        let mut cb_facts: std::collections::HashMap<String, (Vec<String>, Vec<String>, Vec<String>)> =
+            std::collections::HashMap::new();
+        let mut queue: std::collections::VecDeque<String> = std::collections::VecDeque::new();
         for m in &methods {
             for c in &m.callbacks {
-                wanted.insert(c.clone());
+                queue.push_back(c.clone());
             }
         }
-        let wanted_vec: Vec<String> = wanted.into_iter().collect();
-        let cb_results = parallel_map(wanted_vec, 8, |cb| {
+        let mut rounds = 0usize;
+        while let Some(cb) = queue.pop_front() {
+            if cb_facts.contains_key(&cb) || rounds >= 500 {
+                continue;
+            }
+            rounds += 1;
             let mut sers: Vec<String> = Vec::new();
             let mut reqs: Vec<String> = Vec::new();
-            let mut diags: Vec<String> = Vec::new();
+            let mut outgoing: Vec<String> = Vec::new();
             for filter in [format!("Client::{cb}"), cb.clone()] {
                 match ctx.dump(&filter) {
                     Ok(objs) => {
                         let f = handler_facts_from_objs(&objs, &helper_kind, &consts, &|v| ctx.line_at(v));
                         sers = f.response_serializers;
                         reqs = f.request_types;
+                        outgoing = f.callbacks;
                         break;
                     }
-                    Err(e) => diags.push(format!("callback {cb} filter {filter}: {e}")),
+                    Err(e) => diagnostics.push(format!("callback {cb} filter {filter}: {e}")),
                 }
             }
-            (cb.clone(), sers, reqs, diags)
-        });
-        let cb_map: std::collections::HashMap<String, (Vec<String>, Vec<String>)> = cb_results
-            .into_iter()
-            .map(|(cb, sers, reqs, diags)| {
-                diagnostics.extend(diags);
-                (cb, (sers, reqs))
-            })
-            .collect();
+            for o in &outgoing {
+                if !cb_facts.contains_key(o) {
+                    queue.push_back(o.clone());
+                }
+            }
+            cb_facts.insert(cb, (sers, reqs, outgoing));
+        }
+        if !queue.is_empty() {
+            diagnostics.push(format!(
+                "callback expansion budget exhausted: {} classes not expanded",
+                queue.len()
+            ));
+        }
         for m in &mut methods {
-            for cb in &m.callbacks {
-                if let Some((sers, reqs)) = cb_map.get(cb) {
+            let mut visited: BTreeSet<String> = BTreeSet::new();
+            let mut stack: Vec<String> = m.callbacks.clone();
+            while let Some(cb) = stack.pop() {
+                if !visited.insert(cb.clone()) {
+                    continue;
+                }
+                if let Some((sers, reqs, outgoing)) = cb_facts.get(&cb) {
                     for ser in sers {
                         if !m.response_serializers.contains(ser) {
                             m.response_serializers.push(ser.clone());
@@ -1621,10 +1638,13 @@ fn main() {
                             m.request_types.push(r.clone());
                         }
                     }
+                    for o in outgoing {
+                        stack.push(o.clone());
+                    }
                 }
             }
         }
-        println!("callback expansion done ({} callback classes)", cb_map.len());
+        println!("callback expansion done ({} callback classes)", cb_facts.len());
     }
     methods.sort_by(|a, b| a.registered_name.cmp(&b.registered_name));
     let total_args: usize = methods.iter().map(|m| m.arg_reads.len()).sum();

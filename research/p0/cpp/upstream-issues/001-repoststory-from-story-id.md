@@ -42,3 +42,10 @@ curl -X POST https://api.telegram.org/bot<TOKEN>/repostStory \
 
 Read `"from_story_id"` (optionally keeping `"story_id"` as a compatibility
 fallback, like other legacy aliases in this codebase).
+
+## Duplicate check (2026-12-11, read-only search)
+
+No duplicate found: GitHub issue search `repo:tdlib/telegram-bot-api
+"repostStory"` and `"from_story_id"` return 0 results; bugs.telegram.org
+has no repostStory issue. Related but distinct: #452 (stories feature
+request, 2023) and #588 (story publishing request, 2024).

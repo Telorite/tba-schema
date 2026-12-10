@@ -227,27 +227,43 @@ fn main() {
                         (false, false) => "Equal",
                     };
                     let ret = d.get("return_type").cloned().unwrap_or(json!({}));
+                    fn collect_refs(t: &Value, out: &mut Vec<String>) {
+                        match t.get("kind").and_then(|v| v.as_str()).unwrap_or("") {
+                            "reference" => {
+                                if let Some(n) = t.get("name").and_then(|v| v.as_str()) {
+                                    out.push(n.to_string());
+                                }
+                            }
+                            "array" | "or" => {
+                                if let Some(items) = t.get("items") {
+                                    collect_refs(items, out);
+                                }
+                            }
+                            _ => {}
+                        }
+                    }
+                    let mut ret_refs: Vec<String> = Vec::new();
+                    collect_refs(&ret, &mut ret_refs);
                     let ret_kind = ret.get("kind").and_then(|v| v.as_str()).unwrap_or("?").to_string();
-                    let ret_ref = ret.get("name").and_then(|v| v.as_str()).unwrap_or("").to_string();
                     let sers: Vec<String> = arr(o, "response_serializers")
                         .iter()
                         .filter_map(|v| v.as_str().map(|x| x.strip_prefix("Json").unwrap_or(x).to_string()))
                         .collect();
-                    let ret_verdict = if ret_kind == "reference" && !ret_ref.is_empty() {
-                        if sers.iter().any(|x| norm_name(x) == norm_name(&ret_ref)) {
-                            "Equal"
-                        } else if !sers.is_empty() {
-                            "Different"
-                        } else {
-                            "Unknown"
-                        }
-                    } else if sers.is_empty() {
+                    let ret_verdict = if ret_refs.is_empty() {
                         "Unknown"
-                    } else if ret_kind == "reference" {
+                    } else if sers.iter().any(|ser| {
+                        ret_refs.iter().any(|r| {
+                            norm_name(ser) == norm_name(r)
+                                || norm_name(ser) == format!("{}s", norm_name(r))
+                        })
+                    }) {
+                        "Equal"
+                    } else if !sers.is_empty() {
                         "Different"
                     } else {
                         "Unknown"
                     };
+                    let ret_ref = ret_refs.join("|");
                     // TL schema evidence: documented args vs the
                     // matched td_api constructor's field list.
                     let tl_verdict = {
@@ -286,13 +302,80 @@ fn main() {
                             None => ("Unknown", "no TL constructor matched by method name or request types".to_string()),
                         }
                     };
+                    // Per-field TL type compatibility over fields
+                    // present on both sides (presence handled above).
+                    let tl_field_types_verdict = {
+                        fn compat(doc_ty: &Value, tl_ty: &str) -> Option<bool> {
+                            let kind = doc_ty.get("kind").and_then(|v| v.as_str()).unwrap_or("");
+                            let base = tl_ty.trim_start_matches("vector<").trim_end_matches('>');
+                            Some(match kind {
+                                "integer" => base.starts_with("int") || base == "long",
+                                "string" => base == "string",
+                                "bool" => base == "Bool" || base == "bool",
+                                "float" => base == "double",
+                                "array" => tl_ty.starts_with("vector<"),
+                                "reference" => {
+                                    let rn = doc_ty.get("name").and_then(|v| v.as_str()).unwrap_or("");
+                                    !rn.is_empty() && norm_name(base) == norm_name(rn)
+                                }
+                                "or" => {
+                                    let items = arr(doc_ty, "items");
+                                    if items.is_empty() { return None; }
+                                    return items.iter().map(|it| compat(it, tl_ty)).collect::<Vec<_>>().into_iter().find_map(|x| x);
+                                }
+                                _ => return None,
+                            })
+                        }
+                        // Recompute matched constructor (same logic as tl_schema).
+                        let mut ctor2: Option<&Value> = None;
+                        if let Some(c) = tl_by_name.get(&norm_name(&doc_name)) {
+                            ctor2 = Some(c);
+                        } else {
+                            for rt in arr(o, "request_types") {
+                                if let Some(rt_name) = rt.as_str() {
+                                    if let Some(c) = tl_by_name.get(&norm_name(rt_name)) {
+                                        ctor2 = Some(c);
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        match ctor2 {
+                            Some(c) => {
+                                let tl_map: BTreeMap<String, String> = arr(c, "fields").iter()
+                                    .map(|f| (norm_name(&s(f, "name")), s(f, "ty"))).collect();
+                                let mut any_compared = false;
+                                let mut any_diff = false;
+                                for a in arr(d, "args") {
+                                    let aname = s(a, "name");
+                                    if let Some(tl_ty) = tl_map.get(&norm_name(&aname)) {
+                                        any_compared = true;
+                                        if compat(&a["type"], tl_ty) == Some(false) {
+                                            any_diff = true;
+                                        }
+                                    }
+                                }
+                                if any_diff {
+                                    "Different"
+                                } else if any_compared {
+                                    "Equal"
+                                } else {
+                                    "Unknown"
+                                }
+                            }
+                            None => "Unknown",
+                        }
+                    };
+                    let _unused_tl_block_never = ();
                     bump(&mut counts_v2, &format!("prop:tl_schema={}", tl_verdict.0));
+                    bump(&mut counts_v2, &format!("prop:tl_field_types={}", tl_field_types_verdict));
                     method_assessments.push(json!({
                         "method": doc_name,
                         "properties": {
                             "multipart": {"verdict": mp_verdict, "detail": format!("documented hasMultipart={doc_mp}; C++ file-arg evidence={file_evidence}")},
                             "return_type": {"verdict": ret_verdict, "detail": format!("documented return kind={ret_kind} name={ret_ref}; observed response_serializers={sers:?}")},
-                            "tl_schema": {"verdict": tl_verdict.0, "detail": tl_verdict.1}
+                            "tl_schema": {"verdict": tl_verdict.0, "detail": tl_verdict.1},
+                            "tl_field_types": {"verdict": tl_field_types_verdict, "detail": "per-field TL type compatibility over fields present on both sides"}
                         }
                     }));
                     bump(&mut counts_v2, &format!("prop:multipart={mp_verdict}"));

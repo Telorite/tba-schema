@@ -21,3 +21,23 @@ and `sender_chat_id`).
 - Docs: https://core.telegram.org/bots/api#banchatsenderchat
 - History: read since the method was added in `541126e` (2021-12-07); docs
   never gained the row. Framing as docs clarification is safer than a bug report.
+
+## Duplicate check (2026-12-11, read-only search)
+
+Related issue found: tdlib/telegram-bot-api#207 (closed 2021-12-09).
+In its comments the same observation was raised (until_date read in
+Client.cpp but "removed from the docs"), and a maintainer replied that
+the docs entry was accidental and temporary chat bans are impossible.
+
+Code evidence in the pinned tree contradicts the "impossible" part at
+the Bot API layer: `process_ban_chat_sender_chat_query` passes
+`until_date` into `td_api::banChatMember`, and TDLib's
+`DialogParticipantManager::ban_dialog_participant`
+(td/td/telegram/DialogParticipantManager.cpp:2368) applies it via
+`chatMemberStatusBanned(banned_until_date)` for channel dialogs
+(participant_dialog_id may be a chat). So the parameter is wired
+end-to-end in the server stack; the open question is documentation.
+
+Suggested filing framing: reference #207 and ask to either document
+`until_date` for `banChatSenderChat` or stop reading it, citing the
+code path above. No exact duplicate of this framing was found.

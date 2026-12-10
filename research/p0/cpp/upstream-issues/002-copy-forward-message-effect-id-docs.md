@@ -28,3 +28,10 @@ curl -X POST https://api.telegram.org/bot<TOKEN>/copyMessages \
   -d chat_id=<ID> -d from_chat_id=<ID> -d message_ids="[1]" -d message_effect_id=<ID>
 # Effect is applied despite no documented parameter.
 ```
+
+## Duplicate check (2026-12-11, read-only search)
+
+No duplicate found: GitHub issue search `"message_effect_id"` in this
+repo returns 0 results. Related: #714 (copy/forward return schema,
+open) and #741 (copyMessages reply_parameters, closed as inapplicable
+to plural calls) - different parameters.

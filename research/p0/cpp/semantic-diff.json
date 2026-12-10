@@ -56,13 +56,16 @@
     "prop:required=NotApplicable": 1042,
     "prop:required=Unknown": 289,
     "prop:return_type=Different": 11,
-    "prop:return_type=Equal": 21,
-    "prop:return_type=Unknown": 162,
+    "prop:return_type=Equal": 27,
+    "prop:return_type=Unknown": 156,
     "prop:sentinel=NotApplicable": 2038,
     "prop:sentinel=Unknown": 1,
     "prop:serialization_condition=NotApplicable": 2039,
     "prop:string_bounds=NotApplicable": 1985,
     "prop:string_bounds=Unknown": 54,
+    "prop:tl_field_types=Different": 46,
+    "prop:tl_field_types=Equal": 96,
+    "prop:tl_field_types=Unknown": 52,
     "prop:tl_schema=Equal": 80,
     "prop:tl_schema=Unknown": 114,
     "prop:type=Different": 14,
@@ -164045,6 +164048,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor addStickerToSet",
           "verdict": "Equal"
@@ -164061,6 +164068,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor answerCallbackQuery",
@@ -164079,6 +164090,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor answerChatJoinRequestQuery: [\"chat_join_request_query_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -164094,6 +164109,10 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=SentGuestMessage; observed response_serializers=[\"InlineMessageId\"]",
+          "verdict": "Different"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Different"
         },
         "tl_schema": {
@@ -164113,6 +164132,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor answerInlineQuery",
           "verdict": "Equal"
@@ -164129,6 +164152,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor answerPreCheckoutQuery: [\"ok\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164147,6 +164174,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor answerShippingQuery: [\"ok\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -164162,6 +164193,10 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=SentWebAppMessage; observed response_serializers=[\"InlineMessageId\"]",
+          "verdict": "Different"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Different"
         },
         "tl_schema": {
@@ -164181,6 +164216,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor answerWidgetQuery",
           "verdict": "Equal"
@@ -164197,6 +164236,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor processChatJoinRequest",
@@ -164215,6 +164258,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor approveSuggestedPost",
           "verdict": "Equal"
@@ -164231,6 +164278,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor banChatMember: [\"user_id\", \"until_date\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164249,6 +164300,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor banChatMember: [\"sender_chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -164264,6 +164319,10 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -164283,6 +164342,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor toggleForumTopicIsClosed: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -164299,6 +164362,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor toggleForumTopicIsClosed",
@@ -164317,6 +164384,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor sellGift: [\"owned_gift_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -164334,6 +164405,10 @@
           "detail": "documented return kind=reference name=MessageId; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor formattedText: [\"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"from_chat_id\", \"message_id\", \"video_start_timestamp\", \"caption\", \"parse_mode\", \"caption_entities\", \"show_caption_above_media\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -164348,8 +164423,12 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=array name=; observed response_serializers=[]",
+          "detail": "documented return kind=array name=MessageId; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor forwardMessages: [\"message_thread_id\", \"direct_messages_topic_id\", \"disable_notification\", \"protect_content\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164366,6 +164445,10 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=ChatInviteLink; observed response_serializers=[\"ChatInviteLink\"]",
+          "verdict": "Equal"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -164385,6 +164468,10 @@
           "detail": "documented return kind=reference name=ChatInviteLink; observed response_serializers=[\"ChatInviteLink\"]",
           "verdict": "Equal"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor createChatSubscriptionInviteLink: [\"subscription_period\", \"subscription_price\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -164401,6 +164488,10 @@
         "return_type": {
           "detail": "documented return kind=reference name=ForumTopic; observed response_serializers=[\"ForumTopicInfo\"]",
           "verdict": "Different"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor createForumTopic: [\"icon_color\", \"icon_custom_emoji_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164419,6 +164510,10 @@
           "detail": "documented return kind=string name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor createInvoiceLink: [\"title\", \"description\", \"payload\", \"provider_token\", \"currency\", \"prices\", \"subscription_period\", \"max_tip_amount\", \"suggested_tip_amounts\", \"provider_data\", \"photo_url\", \"photo_size\", \"photo_width\", \"photo_height\", \"need_name\", \"need_phone_number\", \"need_email\", \"need_shipping_address\", \"send_phone_number_to_provider\", \"send_email_to_provider\", \"is_flexible\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -164435,6 +164530,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[\"StickerSet\"]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor createNewStickerSet",
@@ -164453,6 +164552,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor processChatJoinRequest",
           "verdict": "Equal"
@@ -164469,6 +164572,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor declineSuggestedPost",
@@ -164487,6 +164594,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor deleteAllRecentMessageReactionsFromSender: [\"user_id\", \"actor_chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -164503,6 +164614,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor deleteGift: [\"owned_gift_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164521,6 +164636,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor deleteBusinessMessages",
           "verdict": "Equal"
@@ -164538,6 +164657,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setChatPhoto",
           "verdict": "Equal"
@@ -164553,6 +164676,10 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -164572,6 +164699,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor deleteEphemeralMessage",
           "verdict": "Equal"
@@ -164588,6 +164719,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor deleteForumTopic: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164606,6 +164741,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor deleteMessages: [\"message_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -164622,6 +164761,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor deleteMessageReactionsFromSender: [\"user_id\", \"actor_chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164640,6 +164783,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor deleteMessages",
           "verdict": "Equal"
@@ -164656,6 +164803,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor deleteCommands",
@@ -164674,6 +164825,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor removeStickerFromSet",
           "verdict": "Equal"
@@ -164690,6 +164845,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor deleteStickerSet",
@@ -164708,6 +164867,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor deleteStory: [\"business_connection_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -164723,6 +164886,10 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -164742,6 +164909,10 @@
           "detail": "documented return kind=reference name=ChatInviteLink; observed response_serializers=[\"ChatInviteLink\"]",
           "verdict": "Equal"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor editChatInviteLink: [\"expire_date\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -164757,6 +164928,10 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=ChatInviteLink; observed response_serializers=[\"ChatInviteLink\"]",
+          "verdict": "Equal"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -164776,6 +164951,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor editEphemeralMessageCaption: [\"parse_mode\", \"caption_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -164792,6 +164971,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editEphemeralMessage: [\"media\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164810,6 +164993,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor editEphemeralMessage",
           "verdict": "Equal"
@@ -164825,6 +165012,10 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -164844,6 +165035,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor editForumTopic: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -164860,6 +165055,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor editForumTopic",
@@ -164878,6 +165077,10 @@
           "detail": "documented return kind=or name=; observed response_serializers=[\"Message\"]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor editMessageCaption: [\"business_connection_id\", \"inline_message_id\", \"parse_mode\", \"caption_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -164894,6 +165097,10 @@
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
           "verdict": "Equal"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editMessageChecklist: [\"business_connection_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164912,6 +165119,10 @@
           "detail": "documented return kind=or name=; observed response_serializers=[\"Message\"]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor editMessageLiveLocation: [\"business_connection_id\", \"inline_message_id\", \"latitude\", \"longitude\", \"live_period\", \"horizontal_accuracy\", \"heading\", \"proximity_alert_radius\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -164928,6 +165139,10 @@
         "return_type": {
           "detail": "documented return kind=or name=; observed response_serializers=[\"Message\"]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editMessageMedia: [\"business_connection_id\", \"inline_message_id\", \"media\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164946,6 +165161,10 @@
           "detail": "documented return kind=or name=; observed response_serializers=[\"Message\"]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor editMessageReplyMarkup: [\"business_connection_id\", \"inline_message_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -164962,6 +165181,10 @@
         "return_type": {
           "detail": "documented return kind=or name=; observed response_serializers=[\"Message\"]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editMessageText: [\"business_connection_id\", \"inline_message_id\", \"text\", \"parse_mode\", \"entities\", \"link_preview_options\", \"rich_message\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164980,6 +165203,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor editMessageWidgetData: [\"inline_message_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -164996,6 +165223,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor editWidgetData",
@@ -165014,6 +165245,10 @@
           "detail": "documented return kind=reference name=Story; observed response_serializers=[\"Story\"]",
           "verdict": "Equal"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor editStory: [\"business_connection_id\", \"parse_mode\", \"caption_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -165030,6 +165265,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor editUserStarSubscription",
@@ -165048,6 +165287,10 @@
           "detail": "documented return kind=string name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor replacePrimaryChatInviteLink",
           "verdict": "Equal"
@@ -165065,6 +165308,10 @@
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputMessageForwarded: [\"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"video_start_timestamp\", \"disable_notification\", \"protect_content\", \"message_effect_id\", \"suggested_post_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -165079,8 +165326,12 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=array name=; observed response_serializers=[]",
+          "detail": "documented return kind=array name=MessageId; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor forwardMessages: [\"message_thread_id\", \"direct_messages_topic_id\", \"disable_notification\", \"protect_content\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165097,6 +165348,10 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=Gifts; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -165116,6 +165371,10 @@
           "detail": "documented return kind=reference name=OwnedGifts; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor getReceivedGifts: [\"exclude_limited_upgradable\", \"exclude_limited_non_upgradable\", \"exclude_unique\", \"exclude_from_blockchain\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -165131,6 +165390,10 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=StarAmount; observed response_serializers=[\"StarAmount\"]",
+          "verdict": "Equal"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165150,6 +165413,10 @@
           "detail": "documented return kind=reference name=BusinessConnection; observed response_serializers=[\"BusinessConnection\"]",
           "verdict": "Equal"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor getBusinessConnection: [\"business_connection_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -165167,6 +165434,10 @@
           "detail": "documented return kind=reference name=ChatFullInfo; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getChat",
           "verdict": "Equal"
@@ -165181,8 +165452,12 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=array name=; observed response_serializers=[\"ChatMembers\"]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=array name=ChatMember; observed response_serializers=[\"ChatMembers\"]",
+          "verdict": "Equal"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor getChatAdministrators: [\"return_bots\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165201,6 +165476,10 @@
           "detail": "documented return kind=reference name=OwnedGifts; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor getReceivedGifts: [\"chat_id\", \"exclude_limited_upgradable\", \"exclude_limited_non_upgradable\", \"exclude_from_blockchain\", \"exclude_unique\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -165216,6 +165495,10 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=ChatMember; observed response_serializers=[\"ChatMember\"]",
+          "verdict": "Equal"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165235,6 +165518,10 @@
           "detail": "documented return kind=integer name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor getSupergroupFullInfo: [\"chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -165251,6 +165538,10 @@
         "return_type": {
           "detail": "documented return kind=reference name=MenuButton; observed response_serializers=[\"BotMenuButton\"]",
           "verdict": "Different"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor getMenuButton: [\"chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165269,6 +165560,10 @@
           "detail": "documented return kind=reference name=ChatShareThemeBackdrops; observed response_serializers=[\"ChatShareThemeBackdrops\"]",
           "verdict": "Equal"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getProfileShareThemeBackdrops",
           "verdict": "Equal"
@@ -165283,8 +165578,12 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=array name=; observed response_serializers=[]",
+          "detail": "documented return kind=array name=Sticker; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getCustomEmojiStickers",
@@ -165303,6 +165602,10 @@
           "detail": "documented return kind=reference name=File; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getFile",
           "verdict": "Equal"
@@ -165317,7 +165620,11 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=array name=; observed response_serializers=[]",
+          "detail": "documented return kind=array name=Sticker; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -165334,8 +165641,12 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=array name=; observed response_serializers=[\"GameHighScore\"]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=array name=GameHighScore; observed response_serializers=[\"GameHighScore\"]",
+          "verdict": "Equal"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor getGameHighScores: [\"inline_message_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165354,6 +165665,10 @@
           "detail": "documented return kind=reference name=BotAccessSettings; observed response_serializers=[\"BotAccessSettings\"]",
           "verdict": "Equal"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor getManagedBotAccessSettings: [\"user_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -165369,6 +165684,10 @@
         },
         "return_type": {
           "detail": "documented return kind=string name=; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -165388,6 +165707,10 @@
           "detail": "documented return kind=reference name=BotFullInfo; observed response_serializers=[\"User\"]",
           "verdict": "Different"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getMe",
           "verdict": "Equal"
@@ -165402,8 +165725,12 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=array name=; observed response_serializers=[\"BotCommand\"]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=array name=BotCommand; observed response_serializers=[\"BotCommand\"]",
+          "verdict": "Equal"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getCommands",
@@ -165422,6 +165749,10 @@
           "detail": "documented return kind=reference name=ChatAdministratorRights; observed response_serializers=[\"ChatAdministratorRights\"]",
           "verdict": "Equal"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor getUserFullInfo: [\"for_channels\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -165439,6 +165770,10 @@
           "detail": "documented return kind=reference name=BotDescription; observed response_serializers=[\"BotInfoDescription\"]",
           "verdict": "Different"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getBotInfoDescription",
           "verdict": "Equal"
@@ -165454,6 +165789,10 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=BotName; observed response_serializers=[\"BotName\"]",
+          "verdict": "Equal"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165473,6 +165812,10 @@
           "detail": "documented return kind=reference name=BotShortDescription; observed response_serializers=[\"BotInfoShortDescription\"]",
           "verdict": "Different"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getBotInfoShortDescription",
           "verdict": "Equal"
@@ -165489,6 +165832,10 @@
         "return_type": {
           "detail": "documented return kind=reference name=StarAmount; observed response_serializers=[\"StarAmount\"]",
           "verdict": "Equal"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getStarTransactions",
@@ -165507,6 +165854,10 @@
           "detail": "documented return kind=reference name=StarTransactions; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getStarTransactions",
           "verdict": "Equal"
@@ -165523,6 +165874,10 @@
         "return_type": {
           "detail": "documented return kind=reference name=StickerSet; observed response_serializers=[\"StickerSet\"]",
           "verdict": "Equal"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor getStickerSet: [\"name\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165541,6 +165896,10 @@
           "detail": "documented return kind=reference name=UniqueGift; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getUpgradedGift",
           "verdict": "Equal"
@@ -165555,7 +165914,11 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=array name=; observed response_serializers=[\"Updates\"]",
+          "detail": "documented return kind=array name=Update; observed response_serializers=[\"Updates\"]",
+          "verdict": "Equal"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -165575,6 +165938,10 @@
           "detail": "documented return kind=reference name=UserChatBoosts; observed response_serializers=[\"ChatBoosts\"]",
           "verdict": "Different"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getUserChatBoosts",
           "verdict": "Equal"
@@ -165592,6 +165959,10 @@
           "detail": "documented return kind=reference name=OwnedGifts; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor getReceivedGifts: [\"user_id\", \"exclude_limited_upgradable\", \"exclude_limited_non_upgradable\", \"exclude_from_blockchain\", \"exclude_unique\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -165606,8 +165977,12 @@
           "verdict": "Equal"
         },
         "return_type": {
-          "detail": "documented return kind=array name=; observed response_serializers=[\"Message\", \"Messages\"]",
-          "verdict": "Unknown"
+          "detail": "documented return kind=array name=Message; observed response_serializers=[\"Message\", \"Messages\"]",
+          "verdict": "Equal"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getPersonalChatHistory",
@@ -165626,6 +166001,10 @@
           "detail": "documented return kind=reference name=UserProfileAudios; observed response_serializers=[\"Audios\"]",
           "verdict": "Different"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getUserProfileAudios",
           "verdict": "Equal"
@@ -165642,6 +166021,10 @@
         "return_type": {
           "detail": "documented return kind=reference name=UserProfilePhotos; observed response_serializers=[\"ChatPhotos\"]",
           "verdict": "Different"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getUserProfilePhotos",
@@ -165660,6 +166043,10 @@
           "detail": "documented return kind=reference name=WebhookInfo; observed response_serializers=[\"WebhookInfo\"]",
           "verdict": "Equal"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
+        },
         "tl_schema": {
           "detail": "no TL constructor matched by method name or request types",
           "verdict": "Unknown"
@@ -165676,6 +166063,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor formattedText: [\"user_id\", \"month_count\", \"star_count\", \"text_parse_mode\", \"text_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165694,6 +166085,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor toggleGeneralForumTopicIsHidden",
           "verdict": "Equal"
@@ -165711,6 +166106,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor leaveChat",
           "verdict": "Equal"
@@ -165726,6 +166125,10 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -165745,6 +166148,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor pinChatMessage: [\"business_connection_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -165761,6 +166168,10 @@
         "return_type": {
           "detail": "documented return kind=reference name=Story; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor postStory: [\"business_connection_id\", \"parse_mode\", \"caption_entities\", \"post_to_chat_page\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165779,6 +166190,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor chatAdministratorRights: [\"chat_id\", \"user_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -165795,6 +166210,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor readBusinessMessage",
@@ -165813,6 +166232,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor refundStarPayment",
           "verdict": "Equal"
@@ -165829,6 +166252,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setBusinessAccountProfilePhoto",
@@ -165847,6 +166274,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor messageSenderChat",
           "verdict": "Equal"
@@ -165862,6 +166293,10 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -165881,6 +166316,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor messageSenderUser",
           "verdict": "Equal"
@@ -165897,6 +166336,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor toggleForumTopicIsClosed: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165915,6 +166358,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor toggleForumTopicIsClosed",
           "verdict": "Equal"
@@ -165930,6 +166377,10 @@
         },
         "return_type": {
           "detail": "documented return kind=string name=; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -165949,6 +166400,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor replaceStickerInSet: [\"sticker\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -165964,6 +166419,10 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=Story; observed response_serializers=[\"Story\"]",
+          "verdict": "Equal"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165983,6 +166442,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor chatMemberStatusRestricted: [\"chat_id\", \"user_id\", \"use_independent_chat_permissions\", \"until_date\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -165998,6 +166461,10 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=ChatInviteLink; observed response_serializers=[\"ChatInviteLink\"]",
+          "verdict": "Equal"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166017,6 +166484,10 @@
           "detail": "documented return kind=reference name=PreparedInlineMessage; observed response_serializers=[\"PreparedInlineMessageId\"]",
           "verdict": "Different"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor savePreparedInlineMessage: [\"allow_user_chats\", \"allow_bot_chats\", \"allow_group_chats\", \"allow_channel_chats\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166032,6 +166503,10 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=PreparedKeyboardButton; observed response_serializers=[\"PreparedKeyboardButton\"]",
+          "verdict": "Equal"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166051,6 +166526,10 @@
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor formattedText: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"animation\", \"duration\", \"width\", \"height\", \"thumbnail\", \"caption\", \"parse_mode\", \"caption_entities\", \"show_caption_above_media\", \"has_spoiler\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166066,6 +166545,10 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -166085,6 +166568,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor sendChatAction: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166100,6 +166587,10 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -166119,6 +166610,10 @@
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputChecklist: [\"business_connection_id\", \"chat_id\", \"checklist\", \"disable_notification\", \"protect_content\", \"message_effect_id\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166135,6 +166630,10 @@
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor contact: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -166153,6 +166652,10 @@
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputMessageDice: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166168,6 +166671,10 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -166187,6 +166694,10 @@
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputMessageGame: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166203,6 +166714,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor sendGift: [\"user_id\", \"chat_id\", \"text_parse_mode\", \"text_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -166221,6 +166736,10 @@
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputMessageInvoice: [\"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"currency\", \"prices\", \"max_tip_amount\", \"suggested_tip_amounts\", \"need_name\", \"need_phone_number\", \"need_email\", \"need_shipping_address\", \"send_phone_number_to_provider\", \"send_email_to_provider\", \"is_flexible\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166236,6 +166755,10 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -166255,6 +166778,10 @@
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputMessageLiveLocation: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"latitude\", \"longitude\", \"horizontal_accuracy\", \"live_period\", \"heading\", \"proximity_alert_radius\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166269,7 +166796,11 @@
           "verdict": "Unknown"
         },
         "return_type": {
-          "detail": "documented return kind=array name=; observed response_serializers=[\"Message\", \"Messages\"]",
+          "detail": "documented return kind=array name=Message; observed response_serializers=[\"Message\", \"Messages\"]",
+          "verdict": "Equal"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -166289,6 +166820,10 @@
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor sendMessage: [\"business_connection_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"text\", \"parse_mode\", \"entities\", \"link_preview_options\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166306,6 +166841,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor formattedText: [\"chat_id\", \"message_thread_id\", \"draft_id\", \"parse_mode\", \"can_stop\", \"keep_on_stop\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166321,6 +166860,10 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -166340,6 +166883,10 @@
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor formattedText: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"photo\", \"caption\", \"parse_mode\", \"caption_entities\", \"show_caption_above_media\", \"has_spoiler\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166355,6 +166902,10 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -166374,6 +166925,10 @@
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputMessageRichMessage: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"rich_message\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166391,6 +166946,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor sendRichMessageDraft: [\"message_thread_id\", \"rich_message\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166406,6 +166965,10 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -166425,6 +166988,10 @@
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputMessageSticker: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166440,6 +167007,10 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -166459,6 +167030,10 @@
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor formattedText: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"video\", \"duration\", \"width\", \"height\", \"thumbnail\", \"cover\", \"start_timestamp\", \"caption\", \"parse_mode\", \"caption_entities\", \"show_caption_above_media\", \"has_spoiler\", \"supports_streaming\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166476,6 +167051,10 @@
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputMessageVideoNote: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"duration\", \"length\", \"thumbnail\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166491,6 +167070,10 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -166510,6 +167093,10 @@
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor formattedText: [\"chat_id\", \"message_thread_id\", \"html\", \"width\", \"height\", \"public_data\", \"chat_data\", \"caption\", \"parse_mode\", \"caption_entities\", \"show_caption_above_media\", \"allow_queries\", \"is_shared\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166526,6 +167113,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setBusinessAccountBio",
@@ -166544,6 +167135,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor setBusinessAccountGiftSettings: [\"show_gift_button\", \"accepted_gift_types\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166560,6 +167155,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setBusinessAccountName",
@@ -166578,6 +167177,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setBusinessAccountProfilePhoto",
           "verdict": "Equal"
@@ -166595,6 +167198,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setBusinessAccountUsername",
           "verdict": "Equal"
@@ -166610,6 +167217,10 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -166629,6 +167240,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setChatDescription",
           "verdict": "Equal"
@@ -166646,6 +167261,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setChatMemberTag",
           "verdict": "Equal"
@@ -166661,6 +167280,10 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -166680,6 +167303,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor setChatPermissions: [\"use_independent_chat_permissions\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166697,6 +167324,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setChatPhoto",
           "verdict": "Equal"
@@ -166712,6 +167343,10 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -166731,6 +167366,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setChatTitle",
           "verdict": "Equal"
@@ -166747,6 +167386,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setCustomEmojiStickerSetThumbnail",
@@ -166765,6 +167408,10 @@
           "detail": "documented return kind=or name=; observed response_serializers=[\"Message\"]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor setGameScore: [\"disable_edit_message\", \"inline_message_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166780,6 +167427,10 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -166799,6 +167450,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor setMessageReactions: [\"reaction\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166814,6 +167469,10 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -166833,6 +167492,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor chatAdministratorRights: [\"rights\", \"for_channels\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166849,6 +167512,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setBotInfoDescription",
@@ -166867,6 +167534,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setBotName",
           "verdict": "Equal"
@@ -166884,6 +167555,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setProfilePhoto",
           "verdict": "Equal"
@@ -166899,6 +167574,10 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -166918,6 +167597,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setBotInfoShortDescription",
           "verdict": "Equal"
@@ -166933,6 +167616,10 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -166952,6 +167639,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor setStickerEmojis: [\"emoji_list\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -166968,6 +167659,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setStickerKeywords",
@@ -166986,6 +167681,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setStickerMaskPosition",
           "verdict": "Equal"
@@ -167002,6 +167701,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setStickerPositionInSet",
@@ -167020,6 +167723,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setStickerSetThumbnail",
           "verdict": "Equal"
@@ -167036,6 +167743,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setStickerSetTitle",
@@ -167054,6 +167765,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor setUserEmojiStatus: [\"emoji_status_custom_emoji_id\", \"emoji_status_expiration_date\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -167069,6 +167784,10 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -167088,6 +167807,10 @@
           "detail": "documented return kind=or name=; observed response_serializers=[\"Message\"]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor editBusinessMessageLiveLocation: [\"inline_message_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -167104,6 +167827,10 @@
         "return_type": {
           "detail": "documented return kind=reference name=Poll; observed response_serializers=[\"Poll\"]",
           "verdict": "Equal"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor stopPoll: [\"business_connection_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -167122,6 +167849,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor transferBusinessAccountStars",
           "verdict": "Equal"
@@ -167139,6 +167870,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor transferGift: [\"owned_gift_id\", \"new_owner_chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -167154,6 +167889,10 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -167173,6 +167912,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor chatMemberStatusLeft: [\"chat_id\", \"sender_chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -167189,6 +167932,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor toggleGeneralForumTopicIsHidden",
@@ -167207,6 +167954,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor unpinAllChatMessages",
           "verdict": "Equal"
@@ -167223,6 +167974,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor unpinAllForumTopicMessages: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -167241,6 +167996,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "all documented args present in TL constructor unpinAllForumTopicMessages",
           "verdict": "Equal"
@@ -167257,6 +168016,10 @@
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor unpinChatMessage: [\"business_connection_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -167275,6 +168038,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Equal"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor upgradeGift: [\"owned_gift_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -167291,6 +168058,10 @@
         "return_type": {
           "detail": "documented return kind=reference name=File; observed response_serializers=[\"File\"]",
           "verdict": "Equal"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Different"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor uploadStickerFile",
@@ -167309,6 +168080,10 @@
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Unknown"
         },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
+          "verdict": "Unknown"
+        },
         "tl_schema": {
           "detail": "documented args not in TL constructor formattedText: [\"chat_id\", \"custom_description\", \"custom_description_parse_mode\", \"custom_description_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
@@ -167324,6 +168099,10 @@
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
+          "verdict": "Unknown"
+        },
+        "tl_field_types": {
+          "detail": "per-field TL type compatibility over fields present on both sides",
           "verdict": "Unknown"
         },
         "tl_schema": {
