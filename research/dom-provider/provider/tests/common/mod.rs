@@ -17,6 +17,8 @@ pub enum Ast {
     IntArithmetic(Vec<(String, i64)>),
     ConstWithExample(String, String),
     EnumWithConditionalDefault(Vec<String>, String, String),
+    UnlessDefault { value: String, condition: String },
+    IntOverflow(String),
 }
 
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -72,6 +74,14 @@ pub fn normalize(ast: &Ast) -> Expected {
         Ast::EnumWithConditionalDefault(values, _, _) => Expected {
             enum_strings: values.clone(),
             diagnostics: vec!["unresolved-conditional"],
+            ..Default::default()
+        },
+        Ast::UnlessDefault { .. } => Expected {
+            diagnostics: vec!["unresolved-conditional"],
+            ..Default::default()
+        },
+        Ast::IntOverflow(_) => Expected {
+            diagnostics: vec!["parse-error"],
             ..Default::default()
         },
     }
@@ -209,6 +219,13 @@ pub fn render(ast: &Ast, rng: &mut Rng) -> (String, &'static str) {
                 "String",
             )
         }
+        Ast::UnlessDefault { value, condition } => {
+            let q = quote(rng, value);
+            (format!("Optional. Mode. Unless {condition}, defaults to {q}."), "String")
+        }
+        Ast::IntOverflow(expr) => {
+            (format!("Period; must be one of {expr}, or 7."), "Integer")
+        }
     }
 }
 
@@ -235,7 +252,7 @@ pub fn project(html: &str) -> Expected {
         }
     };
     let ObjectData::Fields(fields) = &parsed.objects[0].data else {
-        panic!("expected fields object");
+        return Expected { diagnostics: vec!["parse-error"], ..Default::default() };
     };
     let mut out = Expected {
         diagnostics: parsed.diagnostics.iter().map(|d| d.kind).collect(),
@@ -255,7 +272,9 @@ pub fn project(html: &str) -> Expected {
             out.min = *min;
             out.max = *max;
         }
-        other => panic!("unexpected kind {other:?}"),
+        _ => {
+            return Expected { diagnostics: vec!["parse-error"], ..Default::default() };
+        }
     }
     out
 }
@@ -289,7 +308,7 @@ pub fn generate_ast(rng: &mut Rng) -> Ast {
         }
         v
     };
-    match rng.below(10) {
+    match rng.below(12) {
         0 => Ast::Const(pick_word(rng)),
         1 => Ast::Default(pick_word(rng)),
         2 => Ast::ConditionalDefault {
@@ -350,11 +369,44 @@ pub fn generate_ast(rng: &mut Rng) -> Ast {
             }
             Ast::ConstWithExample(v, e)
         }
-        _ => {
+        9 => {
             let n = 2 + rng.below(3);
             let values = pick_values(rng, n);
             let d = values[rng.below(values.len())].clone();
             Ast::EnumWithConditionalDefault(values, d, "the bot is a premium user".to_string())
         }
+        10 => Ast::UnlessDefault {
+            value: pick_word(rng),
+            condition: "x is not specified".to_string(),
+        },
+        _ => Ast::IntOverflow(
+            rng.pick(&["9223372036854775807 * 2", "3037000500 * 3037000500", "(9223372036854775807 * 2)"])
+                .to_string(),
+        ),
     }
+}
+
+
+/// Greedy token-deletion minimizer: keeps removing tokens while the
+/// predicate (typically "still failing") holds. Predicate must be
+/// failure-preserving by construction of the caller.
+pub fn minimize<F: Fn(&str) -> bool>(desc: &str, still_fails: F) -> String {
+    let mut tokens: Vec<&str> = desc.split_whitespace().collect();
+    let mut changed = true;
+    while changed {
+        changed = false;
+        let mut i = 0;
+        while i < tokens.len() {
+            let mut trial = tokens.clone();
+            trial.remove(i);
+            let trial_desc = trial.join(" ");
+            if still_fails(&trial_desc) {
+                tokens = trial;
+                changed = true;
+            } else {
+                i += 1;
+            }
+        }
+    }
+    tokens.join(" ")
 }

@@ -361,20 +361,23 @@ pub struct SemanticDiagnostic {
 }
 
 struct ClauseFacts {
-    const_value: Option<String>,
+    const_values: Vec<String>,
     enumeration: bool,
     enum_strings: Vec<String>,
-    default: Option<String>,
+    defaults: Vec<String>,
     diagnostics: Vec<SemanticDiagnostic>,
+    // resolved in validation below
+    const_value: Option<String>,
+    default: Option<String>,
+}
+
+fn push_distinct(values: &mut Vec<String>, v: String) {
+    if !values.contains(&v) {
+        values.push(v);
+    }
 }
 
 type Tok<'a> = (String, bool, bool, bool); // (text, quoted, italic, code/link value)
-
-fn clause_is_example_or_suffix(tokens: &[Tok<'_>]) -> bool {
-    tokens.windows(2).any(|w| {
-        (w[0].0 == "for" && w[1].0 == "example") || (w[0].0 == "end" && w[1].0 == "with")
-    })
-}
 
 fn segment_clauses(description: TypeParsingUnit) -> Result<Vec<Vec<Tok<'static>>>> {
     let mut clauses = Vec::new();
@@ -401,18 +404,40 @@ fn extract_clause_facts(
 ) -> Result<ClauseFacts> {
     let clauses = segment_clauses(description)?;
     let mut facts = ClauseFacts {
-        const_value: None,
+        const_values: Vec::new(),
         enumeration: false,
         enum_strings: Vec::new(),
-        default: None,
+        defaults: Vec::new(),
         diagnostics: Vec::new(),
+        const_value: None,
+        default: None,
     };
 
     for clause in &clauses {
-        if clause_is_example_or_suffix(clause) {
+        // Scope: enumeration/default/const extraction stops where an
+        // example or suffix clause begins; a real enum before the
+        // marker survives, example contents never leak in.
+        let cut = clause
+            .windows(2)
+            .position(|w| {
+                (w[0].0.eq_ignore_ascii_case("for") && w[1].0.eq_ignore_ascii_case("example"))
+                    || (w[0].0.eq_ignore_ascii_case("end") && w[1].0.eq_ignore_ascii_case("with"))
+            })
+            .unwrap_or(clause.len());
+        let clause = &clause[..cut];
+        if clause.is_empty() {
             continue;
         }
         let lowered: Vec<String> = clause.iter().map(|t| t.0.to_ascii_lowercase()).collect();
+        // Negation scope: "not always", "need not", "never" before a
+        // fact window suppresses that clause's facts entirely.
+        let negated = clause.windows(2).any(|w| {
+            (w[0].0.eq_ignore_ascii_case("need") && w[1].0.eq_ignore_ascii_case("not"))
+                || (w[0].0.eq_ignore_ascii_case("not") && w[1].0.eq_ignore_ascii_case("always"))
+        }) || clause.iter().any(|t| t.0.eq_ignore_ascii_case("never"));
+        if negated {
+            continue;
+        }
         let has_window = |a: &str, b: &str| lowered.windows(2).any(|w| w[0] == a && w[1] == b);
 
         // --- Const / enumeration marker (discriminator forms) ---
@@ -423,13 +448,13 @@ fn extract_clause_facts(
                     clause_enumeration = true;
                     break 'const_scan;
                 }
-                facts.const_value.get_or_insert_with(|| w[1].0.clone());
+                push_distinct(&mut facts.const_values, w[1].0.clone());
                 break 'const_scan;
             }
         }
-        if facts.const_value.is_none() && !clause_enumeration {
+        if facts.const_values.is_empty() && !clause_enumeration {
             for (i, w) in clause.windows(3).enumerate() {
-                if w[0].0 == "must" && w[1].0 == "be" {
+                if w[0].0.eq_ignore_ascii_case("must") && w[1].0.eq_ignore_ascii_case("be") {
                     let x = &w[2];
                     if clause.get(i + 3).is_some_and(|n: &Tok<'_>| n.0 == "or") {
                         clause_enumeration = true;
@@ -437,9 +462,20 @@ fn extract_clause_facts(
                     }
                     let is_last = i + 3 == clause.len();
                     let plain_word = matches!(field_name, "type" | "source" | "status" | "currency")
-                        && !matches!(x.0.as_str(), "one" | "a" | "an");
+                        && !matches!(
+                            x.0.as_str(),
+                            "one" | "a" | "an" | "specified" | "present" | "used" | "sent"
+                                | "shown" | "available" | "included" | "supported" | "created"
+                                | "deleted" | "required" | "allowed" | "enabled" | "disabled"
+                                | "hidden" | "visible" | "related" | "known"
+                        )
+                        && clause[..i].iter().any(|t| {
+                            t.0.eq_ignore_ascii_case(field_name)
+                                || t.0.eq_ignore_ascii_case("type")
+                                || t.0.eq_ignore_ascii_case("source")
+                        });
                     if x.1 || x.2 || (is_last && plain_word) {
-                        facts.const_value.get_or_insert_with(|| x.0.clone());
+                        push_distinct(&mut facts.const_values, x.0.clone());
                         break;
                     }
                 }
@@ -464,15 +500,57 @@ fn extract_clause_facts(
             || lowered.iter().any(|t| t == "either");
         if trigger {
             facts.enumeration = true;
-            for tok in clause.iter().filter(|t| t.1 || t.2) {
-                if !facts.enum_strings.contains(&tok.0) {
-                    facts.enum_strings.push(tok.0.clone());
+            // Harvest scope starts at the trigger: quoted tokens
+            // before it are prose mentions, not enum items.
+            let win_pos = |a: &str, b: &str| {
+                lowered.windows(2).position(|w| w[0] == a && w[1] == b)
+            };
+            let harvest_start = IntoIterator::into_iter([
+                win_pos("one", "of").map(|i| i + 2),
+                win_pos("choose", "one"),
+                lowered.iter().position(|t| t == "either"),
+                win_pos("can", "be").map(|i| i + 2),
+                clause
+                    .windows(3)
+                    .position(|w| (w[0].1 || w[0].2) && w[1].0 == "or" && (w[2].1 || w[2].2)),
+            ])
+            .flatten()
+            .min()
+            .copied()
+            .unwrap_or(0);
+            // Backtrack over immediately preceding value tokens so
+            // the first list item (before a quoted-or window) is kept.
+            let harvest_start = {
+                let mut start = harvest_start;
+                while start > 0 {
+                    let prev = &clause[start - 1];
+                    if prev.1 || prev.2 || prev.3 {
+                        start -= 1;
+                    } else {
+                        break;
+                    }
+                }
+                start
+            };
+            for tok in clause.iter().skip(harvest_start).filter(|t| t.1 || t.2) {
+                push_distinct(&mut facts.enum_strings, tok.0.clone());
+            }
+            // Code/link tokens count only when no quoted/italic items
+            // were harvested (all-code lists); annotations after a
+            // quoted value (.WEBP etc.) stay excluded.
+            if facts.enum_strings.is_empty() {
+                for (idx, tok) in clause.iter().enumerate().skip(harvest_start) {
+                    let prev_is_or =
+                        idx == harvest_start || clause.get(idx - 1).is_some_and(|p| p.0 == "or");
+                    if tok.3 && prev_is_or {
+                        push_distinct(&mut facts.enum_strings, tok.0.clone());
+                    }
                 }
             }
         }
 
         // --- Default (conditional defaults stay unresolved) ---
-        if facts.default.is_none() {
+        {
             let mut conditional = false;
             let mut value: Option<String> = None;
             for (i, w) in clause.windows(2).enumerate() {
@@ -480,39 +558,53 @@ fn extract_clause_facts(
                     && w[1].0.eq_ignore_ascii_case("to");
                 let is_by_default =
                     w[0].0.eq_ignore_ascii_case("by") && w[1].0.eq_ignore_ascii_case("default");
-                if is_defaults_to || is_by_default {
-                    let mut j = i + 2;
-                    if is_by_default {
-                        while j < clause.len() && matches!(clause[j].0.as_str(), "a" | "an" | "the") {
-                            j += 1;
-                        }
-                    }
-                    // Conditionality binds to this clause: a leading
-                    // If/Unless/When, or a trailing when/if/unless/for
-                    // phrase after the value ("defaults to True for
-                    // promotions of channel administrators"). An "if"
-                    // explaining the value mid-clause ("True, if the
-                    // poll needs…, defaults to True") is not a condition.
-                    let starts_conditional = clause.first().is_some_and(|t| {
-                        t.0.eq_ignore_ascii_case("if")
+                if !(is_defaults_to || is_by_default) {
+                    continue;
+                }
+                let mut j = i + 2;
+                while j < clause.len()
+                    && matches!(clause[j].0.as_str(), "a" | "an" | "the")
+                    && !clause[j].1
+                    && !clause[j].2
+                    && !clause[j].3
+                {
+                    j += 1;
+                }
+                // "By default, the mode is “auto”": quoted value after copula.
+                let value_idx = if clause.get(j + 1).is_some_and(|t| t.0.eq_ignore_ascii_case("is"))
+                    && clause.get(j + 2).is_some_and(|t| t.1 || t.2 || t.3)
+                {
+                    j + 2
+                } else {
+                    j
+                };
+                // Conditionality binds to this clause: a leading
+                // If/Unless/When, or a trailing when/if/unless phrase,
+                // or an immediately following "for" phrase after the
+                // value ("defaults to True for promotions of channel
+                // administrators"). An "if" explaining the value
+                // mid-clause ("True, if the poll needs…, defaults to
+                // True") is not a condition.
+                let starts_conditional = clause.first().is_some_and(|t| {
+                    t.0.eq_ignore_ascii_case("if")
+                        || t.0.eq_ignore_ascii_case("unless")
+                        || t.0.eq_ignore_ascii_case("when")
+                });
+                let rest = clause.get(value_idx + 1..).unwrap_or(&[]);
+                let trailing_conditional = rest
+                    .first()
+                    .is_some_and(|t| t.0.eq_ignore_ascii_case("for"))
+                    || rest.iter().any(|t| {
+                        t.0.eq_ignore_ascii_case("when")
+                            || t.0.eq_ignore_ascii_case("if")
                             || t.0.eq_ignore_ascii_case("unless")
-                            || t.0.eq_ignore_ascii_case("when")
                     });
-                    let trailing_conditional = clause.get(j + 1..).is_some_and(|rest| {
-                        rest.iter().any(|t| {
-                            t.0.eq_ignore_ascii_case("when")
-                                || t.0.eq_ignore_ascii_case("if")
-                                || t.0.eq_ignore_ascii_case("unless")
-                                || t.0.eq_ignore_ascii_case("for")
-                        })
-                    });
-                    if starts_conditional || trailing_conditional {
-                        conditional = true;
-                        break;
-                    }
-                    value = clause.get(j).map(|t| t.0.clone());
+                if starts_conditional || trailing_conditional {
+                    conditional = true;
                     break;
                 }
+                value = clause.get(value_idx).map(|t| t.0.clone());
+                break;
             }
             if conditional {
                 let direction = clause
@@ -522,7 +614,12 @@ fn extract_clause_facts(
                     .unwrap_or_else(|| {
                         clause
                             .iter()
-                            .find(|t| matches!(t.0.to_ascii_lowercase().as_str(), "when" | "if" | "unless" | "for"))
+                            .find(|t| {
+                                matches!(
+                                    t.0.to_ascii_lowercase().as_str(),
+                                    "when" | "if" | "unless" | "for"
+                                )
+                            })
                             .map(|t| t.0.to_ascii_lowercase())
                             .unwrap_or_else(|| "conditional".to_string())
                     });
@@ -535,12 +632,44 @@ fn extract_clause_facts(
                     ),
                 });
             } else if let Some(v) = value {
-                facts.default = Some(v);
+                push_distinct(&mut facts.defaults, v);
             }
         }
     }
 
     // --- Cross-clause validation (I3) ---
+    facts.const_value = match facts.const_values.len() {
+        0 => None,
+        1 => Some(facts.const_values[0].clone()),
+        _ => {
+            facts.diagnostics.push(SemanticDiagnostic {
+                kind: "conflicting-const",
+                field: String::new(),
+                owner: String::new(),
+                message: format!(
+                    "conflicting const candidates {:?}; keeping none",
+                    facts.const_values
+                ),
+            });
+            None
+        }
+    };
+    facts.default = match facts.defaults.len() {
+        0 => None,
+        1 => Some(facts.defaults[0].clone()),
+        _ => {
+            facts.diagnostics.push(SemanticDiagnostic {
+                kind: "conflicting-default",
+                field: String::new(),
+                owner: String::new(),
+                message: format!(
+                    "conflicting default candidates {:?}; keeping none",
+                    facts.defaults
+                ),
+            });
+            None
+        }
+    };
     if let Some(c) = &facts.const_value {
         if facts.enum_strings.len() > 1 {
             facts.diagnostics.push(SemanticDiagnostic {
@@ -553,15 +682,43 @@ fn extract_clause_facts(
                 ),
             });
             facts.const_value = None;
-        } else if let Some(d) = &facts.default {
-            if d != c {
-                facts.diagnostics.push(SemanticDiagnostic {
-                    kind: "const-enum-conflict",
-                    field: String::new(),
-                    owner: String::new(),
-                    message: format!("const {c:?} conflicts with default {d:?}; keeping const"),
-                });
-            }
+        } else if facts.enum_strings.len() == 1 && facts.enum_strings[0] != *c {
+            facts.diagnostics.push(SemanticDiagnostic {
+                kind: "const-enum-conflict",
+                field: String::new(),
+                owner: String::new(),
+                message: format!(
+                    "const {c:?} conflicts with single enumeration value {:?}",
+                    facts.enum_strings
+                ),
+            });
+            facts.const_value = None;
+        }
+    }
+    if let Some(d) = &facts.default {
+        if facts.const_value.is_some() && facts.const_value.as_deref() != Some(d.as_str()) {
+            facts.diagnostics.push(SemanticDiagnostic {
+                kind: "const-enum-conflict",
+                field: String::new(),
+                owner: String::new(),
+                message: format!(
+                    "const {:?} conflicts with default {d:?}; keeping const",
+                    facts.const_value
+                ),
+            });
+            facts.default = None;
+        } else if facts.const_value.is_some() {
+            facts.default = None;
+        } else if !facts.enum_strings.is_empty() && !facts.enum_strings.contains(d) {
+            facts.diagnostics.push(SemanticDiagnostic {
+                kind: "default-outside-enum",
+                field: String::new(),
+                owner: String::new(),
+                message: format!(
+                    "default {d:?} is outside enumeration {:?}",
+                    facts.enum_strings
+                ),
+            });
             facts.default = None;
         }
     }

@@ -51,7 +51,7 @@ extractor/parser/semantics layers above it.
     `_x_`, `<strong>` -> `**x**`, `<code>` -> `` `x` ``, `<a>` ->
     `[x]`). Plain descriptions and summary unchanged;
   - `tba-semantic-fixes.patch` SHA-256
-    `9c25e91ccfffac70f5374691cae97b3152095b200a4722c8d69c8ef86c8ae6cc`
+    `cc094902ffef49fb7faf335bb573d2ddad55e5049942d6f37e0ac8c8c204aed4`
 - Reconstruction command (`scripts/prepare_tba_parser_provider.sh`, added by
   this branch): verifies all hashes above plus the plain Bot API 10.5 HTML
   SHA-256 `2d8be93c21e827d3c9fba747a31f50ed83587a452ede07172f6a25321552bcb1`,
@@ -59,7 +59,7 @@ extractor/parser/semantics layers above it.
   ignored pinned-docs test against that HTML.
 - Final `Cargo.lock` SHA-256
   `0ec5ff97a1fc0887f290e7f29840d88148b66da949258001037464cdcd233a29`.
-- Fixed snapshot `provider/` Git tree: `e2a39725645b2efc18caa0dd1f6da9c1ecab2529`.
+- Fixed snapshot `provider/` Git tree: `TREEHASH_TODO`.
   The predecessor at `09f643c` had Git tree `c5f6fe667b46aa4c1598a609ccbbf1e225d17274`;
   the predecessor at `463bffc` had Git tree `018f6eb9756e36be8098644a640dead02d6dfb0e`;
   the predecessor at `f31b8eab` had Git tree `4ff3c58490e49d8cf7fbf4bdfaab5c8685f6a612`;

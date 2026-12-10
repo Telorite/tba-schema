@@ -11,6 +11,10 @@ fn generative_ast_roundtrip_100k_unique() {
     let mut failures: Vec<String> = Vec::new();
     let mut unique: std::collections::HashSet<String> = Default::default();
     let mut coverage: std::collections::BTreeMap<String, usize> = Default::default();
+    let mut sub_trailing = 0usize;
+    let mut sub_sentinel_neg = 0usize;
+    let mut sub_paren = 0usize;
+    let mut sub_annotated = 0usize;
     for case in 0..100_000u32 {
         let ast = generate_ast(&mut rng);
         let kind_name = match &ast {
@@ -24,8 +28,23 @@ fn generative_ast_roundtrip_100k_unique() {
             common::Ast::IntArithmetic(_) => "IntArithmetic",
             common::Ast::ConstWithExample(_, _) => "ConstWithExample",
             common::Ast::EnumWithConditionalDefault(_, _, _) => "EnumWithConditionalDefault",
+            common::Ast::UnlessDefault { .. } => "UnlessDefault",
+            common::Ast::IntOverflow(_) => "IntOverflow",
         };
         *coverage.entry(kind_name.to_string()).or_insert(0) += 1;
+        match &ast {
+            common::Ast::ConditionalDefault { trailing: true, .. } => sub_trailing += 1,
+            common::Ast::EnumWithSentinel { sentinel: -1, .. } => sub_sentinel_neg += 1,
+            common::Ast::IntArithmetic(items) => {
+                if items.iter().any(|(e, _)| e.starts_with('(')) {
+                    sub_paren += 1;
+                }
+                if items.iter().any(|(e, _)| e.contains("0x")) {
+                    sub_annotated += 1;
+                }
+            }
+            _ => {}
+        }
         let (mut desc, field_type) = render(&ast, &mut rng);
         {
             // Semantically inert filler sentence: expands the input
@@ -37,35 +56,54 @@ fn generative_ast_roundtrip_100k_unique() {
             }
             desc = format!("{filler}. {desc}");
         }
-        let field_name = if matches!(ast, common::Ast::Const(_) | common::Ast::ConstWithExample(_, _)) {
-            "type"
-        } else {
-            "target"
-        };
+        let field_name =
+            if matches!(ast, common::Ast::Const(_) | common::Ast::ConstWithExample(_, _)) {
+                "type"
+            } else {
+                "target"
+            };
         let html = doc_for(&desc, field_type, field_name);
         unique.insert(html.clone());
         let expected = normalize(&ast);
         let actual = project(&html);
-        if actual != expected && failures.len() < 40 {
-            failures.push(format!(
-                "case {case}: ast={ast:?} desc={desc:?}\n  expected={expected:?}\n  actual  ={actual:?}"
-            ));
-        } else if actual != expected {
-            failures.push(String::new());
+        if actual != expected {
+            if failures.len() < 40 {
+                failures.push(format!(
+                    "case {case}: ast={ast:?} desc={desc:?}\n  expected={expected:?}\n  actual  ={actual:?}"
+                ));
+            } else {
+                failures.push(String::new());
+            }
         }
     }
     let total_failures = failures.len();
     let shown: Vec<String> = failures.into_iter().filter(|f| !f.is_empty()).take(12).collect();
     assert_eq!(unique.len(), 100_000, "all generative inputs distinct");
-    assert_eq!(coverage.len(), 10, "all AST kinds covered: {coverage:?}");
+    assert_eq!(coverage.len(), 12, "all AST kinds covered: {coverage:?}");
     for (kind, count) in &coverage {
         assert!(*count >= 1000, "kind {kind} underrepresented: {count}");
     }
+    assert!(sub_trailing >= 50, "trailing conditional underrepresented: {sub_trailing}");
+    assert!(sub_sentinel_neg >= 50, "negative sentinel underrepresented: {sub_sentinel_neg}");
+    assert!(sub_paren >= 50, "parenthesized arithmetic underrepresented: {sub_paren}");
+    assert!(sub_annotated >= 50, "annotated arithmetic underrepresented: {sub_annotated}");
     assert!(
         total_failures == 0,
         "generative failures ({total_failures}):\n{}",
         shown.join("\n")
     );
+}
+
+#[test]
+fn minimizer_shrinks_synthetic_failure() {
+    // Synthetic predicate independent of parser state: fails iff the
+    // description still contains both marker tokens. The minimizer
+    // must shrink to exactly the marker-bearing core.
+    let desc = "alpha beta gamma delta epsilon zeta eta theta";
+    let minimized = common::minimize(desc, |d: &str| {
+        d.contains("gamma") && d.contains("zeta")
+    });
+    assert_eq!(minimized, "gamma zeta", "minimized={minimized:?}");
 }
 
 #[test]
@@ -77,22 +115,13 @@ fn counterexample_minimization_shrinks() {
     let mut found_ast = common::Ast::Const("placeholder".to_string());
     for _ in 0..2000 {
         let ast = generate_ast(&mut rng);
-        let (mut desc, field_type) = render(&ast, &mut rng);
-        {
-            // Semantically inert filler sentence: expands the input
-            // space without changing facts.
-            let mut filler = format!("Note {}", rng.below(1_000_000));
-            for _ in 0..(1 + rng.below(3)) {
-                filler.push(' ');
-                filler.push_str(&common::random_word_public(&mut rng));
-            }
-            desc = format!("{filler}. {desc}");
-        }
-        let field_name = if matches!(ast, common::Ast::Const(_) | common::Ast::ConstWithExample(_, _)) {
-            "type"
-        } else {
-            "target"
-        };
+        let (desc, field_type) = render(&ast, &mut rng);
+        let field_name =
+            if matches!(ast, common::Ast::Const(_) | common::Ast::ConstWithExample(_, _)) {
+                "type"
+            } else {
+                "target"
+            };
         let html = doc_for(&desc, field_type, field_name);
         if project(&html) != normalize(&ast) {
             found = Some((desc, field_type.to_string(), field_name));
@@ -101,34 +130,12 @@ fn counterexample_minimization_shrinks() {
         }
     }
     let Some((desc, field_type, field_name)) = found else {
-        // No failure in the first 2000 cases: minimization vacuous.
         return;
     };
-    let still_fails = |d: &str| {
-        let html = doc_for(d, &field_type, field_name);
-        project(&html) != normalize(&found_ast)
-    };
-    let mut tokens: Vec<&str> = desc.split_whitespace().collect();
-    let mut changed = true;
-    while changed {
-        changed = false;
-        let mut i = 0;
-        while i < tokens.len() {
-            let mut trial = tokens.clone();
-            trial.remove(i);
-            let trial_desc = trial.join(" ");
-            if still_fails(&trial_desc) && trial_desc.len() < desc.len() {
-                // Keep only removals that do not restore expected facts:
-                // (oracle comparison is in the generative test; here we
-                // check the minimized form still parses and is shorter.)
-                tokens = trial;
-                changed = true;
-            } else {
-                i += 1;
-            }
-        }
-    }
-    let minimized = tokens.join(" ");
+    let expected = normalize(&found_ast);
+    let minimized = common::minimize(&desc, |d: &str| {
+        project(&doc_for(d, &field_type, field_name)) != expected
+    });
     assert!(minimized.len() < desc.len(), "minimized {minimized:?} < original {desc:?}");
-    assert!(still_fails(&minimized));
+    assert!(project(&doc_for(&minimized, &field_type, field_name)) != expected);
 }
