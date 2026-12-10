@@ -620,8 +620,8 @@
   "source": "manual-review"
  },
  "closeForumTopic|message_thread_id": {
-  "classification": "doc-vs-impl-divergence-lenient",
-  "evidence": "get_forum_topic_id returns 0 (general topic) when absent/negative (Client.cpp:16993); documented required=true",
+  "classification": "insufficient-evidence",
+  "evidence": "helper get_forum_topic_id/2 at Client.cpp:16993 does not reject absent; documented required=true",
   "source": "manual-review"
  },
  "closeForumTopic|permissions": {
@@ -1350,8 +1350,8 @@
   "source": "manual-review"
  },
  "deleteForumTopic|message_thread_id": {
-  "classification": "doc-vs-impl-divergence-lenient",
-  "evidence": "get_forum_topic_id returns 0 (general topic) when absent/negative (Client.cpp:17017); documented required=true",
+  "classification": "insufficient-evidence",
+  "evidence": "helper get_forum_topic_id/2 at Client.cpp:17017 does not reject absent; documented required=true",
   "source": "manual-review"
  },
  "deleteForumTopic|permissions": {
@@ -1871,7 +1871,7 @@
  },
  "editEphemeralMessageText|text": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_input_message_text at Client.cpp:12636; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(link_preview_options, get_link_preview_options(query)); | return get_input_message_text(query->arg(\"text\").str(), std::move(link_preview_o | query->arg(\"parse_mode\").str(), get_input_entities(query, \"entities\"));",
+  "evidence": "documented optional but read via get_input_message_text/4 at Client.cpp:12636; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(link_preview_options, get_link_preview_options(query)); | return get_input_message_text(query->arg(\"text\").str(), std::move(link_preview_o | query->arg(\"parse_mode\").str(), get_input_entities(query, \"entities\"));",
   "source": "manual-review"
  },
  "editEphemeralMessageText|thumb": {
@@ -1915,8 +1915,8 @@
   "source": "manual-review"
  },
  "editForumTopic|message_thread_id": {
-  "classification": "doc-vs-impl-divergence-lenient",
-  "evidence": "get_forum_topic_id returns 0 (general topic) when absent/negative (Client.cpp:16976); documented required=true",
+  "classification": "insufficient-evidence",
+  "evidence": "helper get_forum_topic_id/2 at Client.cpp:16976 does not reject absent; documented required=true",
   "source": "manual-review"
  },
  "editForumTopic|permissions": {
@@ -2271,7 +2271,7 @@
  },
  "editMessageText|text": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_input_message_text at Client.cpp:12636; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(link_preview_options, get_link_preview_options(query)); | return get_input_message_text(query->arg(\"text\").str(), std::move(link_preview_o | query->arg(\"parse_mode\").str(), get_input_entities(query, \"entities\"));",
+  "evidence": "documented optional but read via get_input_message_text/4 at Client.cpp:12636; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(link_preview_options, get_link_preview_options(query)); | return get_input_message_text(query->arg(\"text\").str(), std::move(link_preview_o | query->arg(\"parse_mode\").str(), get_input_entities(query, \"entities\"));",
   "source": "manual-review"
  },
  "editMessageText|thumb": {
@@ -3220,8 +3220,8 @@
   "source": "manual-review"
  },
  "reopenForumTopic|message_thread_id": {
-  "classification": "doc-vs-impl-divergence-lenient",
-  "evidence": "get_forum_topic_id returns 0 (general topic) when absent/negative (Client.cpp:17005); documented required=true",
+  "classification": "insufficient-evidence",
+  "evidence": "helper get_forum_topic_id/2 at Client.cpp:17005 does not reject absent; documented required=true",
   "source": "manual-review"
  },
  "reopenForumTopic|permissions": {
@@ -6061,7 +6061,7 @@
  },
  "setStickerMaskPosition|mask_position": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_mask_position at Client.cpp:17669; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(input_file, get_sticker_input_file(query.get())); | TRY_RESULT(mask_position, get_mask_position(query.get(), \"mask_position\")); | ",
+  "evidence": "documented optional but read via get_mask_position/2 at Client.cpp:17669; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(input_file, get_sticker_input_file(query.get())); | TRY_RESULT(mask_position, get_mask_position(query.get(), \"mask_position\")); | ",
   "source": "manual-review"
  },
  "setStickerPositionInSet|position": {
@@ -6081,7 +6081,7 @@
  },
  "setStickerSetThumbnail|thumb": {
   "classification": "undocumented-behavior",
-  "evidence": "C++ handler reads thumb (helper get_input_file at Client.cpp:17582); absent from documented args and from the method section of frozen HTML",
+  "evidence": "C++ handler reads thumb (helper get_input_file/3 at Client.cpp:17582); absent from documented args and from the method section of frozen HTML",
   "source": "manual-review"
  },
  "setStickerSetTitle|name": {
@@ -6445,8 +6445,8 @@
   "source": "manual-review"
  },
  "unpinAllForumTopicMessages|message_thread_id": {
-  "classification": "doc-vs-impl-divergence-lenient",
-  "evidence": "get_forum_topic_id returns 0 (general topic) when absent/negative (Client.cpp:17029); documented required=true",
+  "classification": "insufficient-evidence",
+  "evidence": "helper get_forum_topic_id/2 at Client.cpp:17029 does not reject absent; documented required=true",
   "source": "manual-review"
  },
  "unpinAllForumTopicMessages|permissions": {
@@ -6551,7 +6551,7 @@
  },
  "uploadStickerFile|png_sticker": {
   "classification": "undocumented-behavior",
-  "evidence": "C++ handler reads png_sticker (helper get_input_file at Client.cpp:17504); absent from documented args and from the method section of frozen HTML",
+  "evidence": "C++ handler reads png_sticker (helper get_input_file/3 at Client.cpp:17504); absent from documented args and from the method section of frozen HTML",
   "source": "manual-review"
  },
  "verifyChat|action": {
@@ -8816,57 +8816,57 @@
  },
  "InputMediaAnimation": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InputMediaAudio": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InputMediaDocument": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InputMediaLink": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InputMediaLivePhoto": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InputMediaLocation": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InputMediaPhoto": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InputMediaSticker": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper get_poll_media_sticker_set_ids; no serializer exists by design (request-side object; decoded by C++ helper get_poll_media_sticker_set_ids (no serializer by design))",
   "source": "manual-review"
  },
  "InputMediaVenue": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InputMediaVideo": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InputMediaVoiceNote": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InputFile": {
@@ -8901,12 +8901,12 @@
  },
  "InputProfilePhotoStatic": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_input_file; no serializer exists by design (request-side object; decoded by C++ helper get_input_file (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InputProfilePhotoAnimated": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_input_file; no serializer exists by design (request-side object; decoded by C++ helper get_input_file (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InputStoryContent": {
@@ -8916,12 +8916,12 @@
  },
  "InputStoryContentPhoto": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_input_story_content; no serializer exists by design (request-side object; decoded by C++ helper get_input_story_content (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InputStoryContentVideo": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_input_story_content; no serializer exists by design (request-side object; decoded by C++ helper get_input_story_content (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "Sticker|file_path": {
@@ -9031,7 +9031,7 @@
  },
  "InputRichMessage": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_input_rich_message; no serializer exists by design (request-side object; decoded by C++ helper get_input_rich_message (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper get_input_rich_message/1; no serializer exists by design (request-side object; decoded by C++ helper get_input_rich_message/1 (no serializer by design))",
   "source": "manual-review"
  },
  "InputRichMessageMedia": {
@@ -9496,102 +9496,102 @@
  },
  "InlineQueryResultArticle": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InlineQueryResultPhoto": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InlineQueryResultGif": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InlineQueryResultMpeg4Gif": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InlineQueryResultVideo": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InlineQueryResultAudio": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InlineQueryResultVoice": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InlineQueryResultDocument": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InlineQueryResultLocation": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InlineQueryResultVenue": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InlineQueryResultContact": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InlineQueryResultGame": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InlineQueryResultCachedPhoto": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InlineQueryResultCachedGif": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InlineQueryResultCachedMpeg4Gif": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InlineQueryResultCachedSticker": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InlineQueryResultCachedDocument": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InlineQueryResultCachedVideo": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InlineQueryResultCachedVoice": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InlineQueryResultCachedAudio": {
   "classification": "input-only-decoder",
-  "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+  "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
   "source": "manual-review"
  },
  "InputMessageContent": {
@@ -9876,7 +9876,7 @@
  },
  "copyMessage|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "copyMessage|parse_mode": {
@@ -9926,7 +9926,7 @@
  },
  "copyMessages|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_forum_topic_id', 'direct', 15094)]",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'direct', 15094)]",
   "source": "manual-review"
  },
  "createChatInviteLink|expire_date": {
@@ -10166,7 +10166,7 @@
  },
  "editEphemeralMessageMedia|media": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_media', 'direct', 15694)]",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_media/2', 'direct', 15694)]",
   "source": "manual-review"
  },
  "editEphemeralMessageMedia|receiver_user_id": {
@@ -10311,7 +10311,7 @@
  },
  "editMessageMedia|media": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_media', 'direct', 15470)]",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_media/2', 'direct', 15470)]",
   "source": "manual-review"
  },
  "editMessageMedia|message_id": {
@@ -10446,7 +10446,7 @@
  },
  "forwardMessage|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "forwardMessage|protect_content": {
@@ -10481,7 +10481,7 @@
  },
  "forwardMessages|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_forum_topic_id', 'direct', 15161)]",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'direct', 15161)]",
   "source": "manual-review"
  },
  "getBusinessAccountGifts|offset": {
@@ -10700,8 +10700,8 @@
   "source": "manual-review"
  },
  "sendAnimation|animation": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14688)]",
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14688)]",
   "source": "manual-review"
  },
  "sendAnimation|business_connection_id": {
@@ -10751,7 +10751,7 @@
  },
  "sendAnimation|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendAnimation|parse_mode": {
@@ -10781,7 +10781,7 @@
  },
  "sendAnimation|thumbnail": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file', 'downstream', 11368)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'downstream', 11368)]",
   "source": "manual-review"
  },
  "sendAnimation|width": {
@@ -10795,8 +10795,8 @@
   "source": "manual-review"
  },
  "sendAudio|audio": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14708)]",
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14708)]",
   "source": "manual-review"
  },
  "sendAudio|business_connection_id": {
@@ -10841,7 +10841,7 @@
  },
  "sendAudio|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendAudio|parse_mode": {
@@ -10876,7 +10876,7 @@
  },
  "sendAudio|thumbnail": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file', 'downstream', 11368)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'downstream', 11368)]",
   "source": "manual-review"
  },
  "sendAudio|title": {
@@ -10891,7 +10891,7 @@
  },
  "sendChatAction|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_forum_topic_id', 'direct', 15271)]",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'direct', 15271)]",
   "source": "manual-review"
  },
  "sendChecklist|checklist": {
@@ -10966,7 +10966,7 @@
  },
  "sendContact|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendContact|protect_content": {
@@ -11026,7 +11026,7 @@
  },
  "sendDice|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendDice|protect_content": {
@@ -11080,8 +11080,8 @@
   "source": "manual-review"
  },
  "sendDocument|document": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14732)]",
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14732)]",
   "source": "manual-review"
  },
  "sendDocument|ephemeral_message_parameters": {
@@ -11096,7 +11096,7 @@
  },
  "sendDocument|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendDocument|parse_mode": {
@@ -11126,7 +11126,7 @@
  },
  "sendDocument|thumbnail": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file', 'downstream', 11368)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'downstream', 11368)]",
   "source": "manual-review"
  },
  "sendGame|allow_paid_broadcast": {
@@ -11151,7 +11151,7 @@
  },
  "sendGame|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendGame|protect_content": {
@@ -11226,7 +11226,7 @@
  },
  "sendInvoice|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendInvoice|need_email": {
@@ -11370,8 +11370,8 @@
   "source": "manual-review"
  },
  "sendLivePhoto|live_photo": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14763)]",
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14763)]",
   "source": "manual-review"
  },
  "sendLivePhoto|message_effect_id": {
@@ -11381,7 +11381,7 @@
  },
  "sendLivePhoto|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendLivePhoto|parse_mode": {
@@ -11390,8 +11390,8 @@
   "source": "manual-review"
  },
  "sendLivePhoto|photo": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14767)]",
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14767)]",
   "source": "manual-review"
  },
  "sendLivePhoto|protect_content": {
@@ -11461,7 +11461,7 @@
  },
  "sendLocation|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendLocation|protect_content": {
@@ -11506,7 +11506,7 @@
  },
  "sendMediaGroup|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_forum_topic_id', 'direct', 15209)]",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'direct', 15209)]",
   "source": "manual-review"
  },
  "sendMediaGroup|reply_parameters": {
@@ -11561,7 +11561,7 @@
  },
  "sendMessage|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendMessage|parse_mode": {
@@ -11591,7 +11591,7 @@
  },
  "sendMessage|text": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'required': 'Unknown', 'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_message_text', 'downstream', 12636)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'required': 'Unknown', 'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_message_text/4', 'downstream', 12636)]",
   "source": "manual-review"
  },
  "sendMessageDraft|entities": {
@@ -11601,7 +11601,7 @@
  },
  "sendMessageDraft|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_forum_topic_id', 'direct', 15302)]",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'direct', 15302)]",
   "source": "manual-review"
  },
  "sendMessageDraft|parse_mode": {
@@ -11641,7 +11641,7 @@
  },
  "sendPaidMedia|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendPaidMedia|parse_mode": {
@@ -11716,7 +11716,7 @@
  },
  "sendPhoto|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendPhoto|parse_mode": {
@@ -11725,8 +11725,8 @@
   "source": "manual-review"
  },
  "sendPhoto|photo": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14748)]",
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14748)]",
   "source": "manual-review"
  },
  "sendPhoto|protect_content": {
@@ -11791,7 +11791,7 @@
  },
  "sendPoll|explanation_media": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_poll_media', 'direct', 14947)]",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_poll_media/2', 'direct', 14947)]",
   "source": "manual-review"
  },
  "sendPoll|explanation_parse_mode": {
@@ -11806,7 +11806,7 @@
  },
  "sendPoll|media": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_poll_media', 'direct', 14991), ('get_input_poll_media', 'downstream', 13796)]",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_poll_media/2', 'direct', 14991), ('get_input_poll_media/3', 'downstream', 13796)]",
   "source": "manual-review"
  },
  "sendPoll|message_effect_id": {
@@ -11816,7 +11816,7 @@
  },
  "sendPoll|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendPoll|protect_content": {
@@ -11891,7 +11891,7 @@
  },
  "sendRichMessage|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendRichMessage|protect_content": {
@@ -11916,7 +11916,7 @@
  },
  "sendRichMessageDraft|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_forum_topic_id', 'direct', 15321)]",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'direct', 15321)]",
   "source": "manual-review"
  },
  "sendSharedWidget|allow_paid_broadcast": {
@@ -11946,7 +11946,7 @@
  },
  "sendSharedWidget|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendSharedWidget|parse_mode": {
@@ -12011,7 +12011,7 @@
  },
  "sendSticker|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendSticker|protect_content": {
@@ -12030,8 +12030,8 @@
   "source": "manual-review"
  },
  "sendSticker|sticker": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14783)]",
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14783)]",
   "source": "manual-review"
  },
  "sendSticker|suggested_post_parameters": {
@@ -12096,7 +12096,7 @@
  },
  "sendVenue|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendVenue|protect_content": {
@@ -12141,7 +12141,7 @@
  },
  "sendVideo|cover": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14803)]",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14803)]",
   "source": "manual-review"
  },
  "sendVideo|direct_messages_topic_id": {
@@ -12176,7 +12176,7 @@
  },
  "sendVideo|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendVideo|parse_mode": {
@@ -12211,12 +12211,12 @@
  },
  "sendVideo|thumbnail": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file', 'downstream', 11368)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'downstream', 11368)]",
   "source": "manual-review"
  },
  "sendVideo|video": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14795)]",
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14795)]",
   "source": "manual-review"
  },
  "sendVideo|width": {
@@ -12271,7 +12271,7 @@
  },
  "sendVideoNote|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendVideoNote|protect_content": {
@@ -12296,12 +12296,12 @@
  },
  "sendVideoNote|thumbnail": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file', 'downstream', 11368)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'downstream', 11368)]",
   "source": "manual-review"
  },
  "sendVideoNote|video_note": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14819)]",
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14819)]",
   "source": "manual-review"
  },
  "sendVoice|allow_paid_broadcast": {
@@ -12351,7 +12351,7 @@
  },
  "sendVoice|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendVoice|parse_mode": {
@@ -12380,8 +12380,8 @@
   "source": "manual-review"
  },
  "sendVoice|voice": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14834)]",
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14834)]",
   "source": "manual-review"
  },
  "sendWidget|allow_paid_broadcast": {
@@ -12411,7 +12411,7 @@
  },
  "sendWidget|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+  "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
   "source": "manual-review"
  },
  "sendWidget|parse_mode": {
@@ -12491,7 +12491,7 @@
  },
  "setChatPhoto|photo": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 16755), ('direct-query-arg', 'direct', 16757)]",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 16755), ('direct-query-arg', 'direct', 16757)]",
   "source": "manual-review"
  },
  "setCustomEmojiStickerSetThumbnail|custom_emoji_id": {
@@ -12686,7 +12686,7 @@
  },
  "setStickerSetThumbnail|thumbnail": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_file', 'direct', 17580)]",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 17580)]",
   "source": "manual-review"
  },
  "setStickerSetThumbnail|user_id": {
@@ -12780,8 +12780,8 @@
   "source": "manual-review"
  },
  "uploadStickerFile|sticker": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'dependencies': 'Unknown', 'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 17501)]",
+  "classification": "insufficient-evidence",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown', 'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 17501)]",
   "source": "manual-review"
  },
  "uploadStickerFile|sticker_format": {

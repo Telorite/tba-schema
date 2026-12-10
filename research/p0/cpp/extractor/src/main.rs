@@ -566,15 +566,15 @@ fn inventory(ctx: &Ctx) -> Result<Vec<(String, String, Option<u64>)>, String> {
     Ok(inventory_from_objs(&objs, &|v| ctx.line_at(v)))
 }
 
-fn classify_from_objs(objs: &[Value], name: &str) -> HelperFact {
+fn classify_from_objs(objs: &[Value], name: &str) -> Vec<HelperFact> {
     let arr = Value::Array(objs.to_vec());
     let mut all_nodes = Vec::new();
     walk(&arr, &mut all_nodes);
-    // Scope to the definition body of this helper only: filtered
-    // dumps also contain neighbouring declarations/definitions
-    // whose patterns must not leak into the classification.
-    let mut nodes = Vec::new();
-    let mut scoped = false;
+    // Scope to definition bodies of this helper name, grouped by
+    // signature arity (ParmVarDecl count): overloads with the
+    // same spelling classify independently (name-only keying
+    // would merge distinct contracts).
+    let mut by_arity: BTreeMap<usize, Vec<&Value>> = BTreeMap::new();
     for n in &all_nodes {
         if kind(n) == "CXXMethodDecl"
             && n.get("name").and_then(|v| v.as_str()) == Some(name)
@@ -582,71 +582,82 @@ fn classify_from_objs(objs: &[Value], name: &str) -> HelperFact {
                 a.iter().any(|c| kind(c) == "CompoundStmt")
             })
         {
-            walk(n, &mut nodes);
-            scoped = true;
+            let arity = n
+                .get("inner")
+                .and_then(|i| i.as_array())
+                .map(|a| a.iter().filter(|c| kind(c) == "ParmVarDecl").count())
+                .unwrap_or(0);
+            by_arity.entry(arity).or_default().push(n);
         }
     }
-    if !scoped {
-        return HelperFact { name: name.into(), kind: "no-definition".into(), patterns: vec![] };
+    if by_arity.is_empty() {
+        return vec![HelperFact { name: name.into(), kind: "no-definition".into(), patterns: vec![] }];
     }
-    let mut patterns: Vec<String> = Vec::new();
-    let mut has = |label: &str, cond: bool, patterns: &mut Vec<String>| {
-        if cond {
-            patterns.push(label.to_string());
+    let multi = by_arity.len() > 1;
+    let mut out = Vec::new();
+    for (arity, decls) in &by_arity {
+        let mut nodes = Vec::new();
+        for d in decls {
+            walk(d, &mut nodes);
         }
-    };
-    let any_callee = |pred: &dyn Fn(&str) -> bool| {
-        nodes.iter().any(|n| {
-            matches!(kind(n), "CallExpr" | "CXXMemberCallExpr" | "CXXConstructExpr")
-                && callee_name(n).is_some_and(|c| pred(&c))
-        })
-    };
-    let any_kind_substr = |needle: &str| {
-        let text = nodes.iter().map(|n| kind(n)).collect::<Vec<_>>().join(" ");
-        text.contains(needle)
-    };
-    has("clamp", any_callee(&|c| c == "clamp"), &mut patterns);
-    has("status-error", any_callee(&|c| c.contains("Error")), &mut patterns);
-    has("empty-check", nodes.iter().any(|n| kind(n) == "MemberExpr" && n.get("name").and_then(|s| s.as_str()) == Some("empty")), &mut patterns);
-    has("to-integer", any_callee(&|c| c.contains("to_integer")), &mut patterns);
-    has("to-double", any_callee(&|c| c.contains("to_double")), &mut patterns);
-    has("json-decode", any_callee(&|c| c.contains("json") || c.contains("Json") || c.starts_with("get_optional") || c.starts_with("get_required")), &mut patterns);
-    has("bool-literals", nodes.iter().any(|n| kind(n) == "StringLiteral" && str_lit(n).as_deref() == Some("true")), &mut patterns);
-    let _ = any_kind_substr;
-    let kind = if patterns.contains(&"clamp".to_string()) {
-        "clamp"
-    } else if name.starts_with("get_input_") && patterns.contains(&"json-decode".to_string()) {
-        "delegate-parser"
-    } else if patterns.contains(&"status-error".to_string()) && patterns.contains(&"empty-check".to_string()) {
-        "reject-if-empty"
-    } else if patterns.contains(&"status-error".to_string()) {
-        "reject"
-    } else if patterns.contains(&"empty-check".to_string()) {
-        "default-if-empty"
-    } else if patterns.contains(&"bool-literals".to_string()) {
-        "coerce-bool"
-    } else {
-        "delegate-or-unknown"
-    };
-    HelperFact { name: name.into(), kind: kind.into(), patterns }
+        let mut patterns: Vec<String> = Vec::new();
+        let mut has = |label: &str, cond: bool, patterns: &mut Vec<String>| {
+            if cond {
+                patterns.push(label.to_string());
+            }
+        };
+        let any_callee = |pred: &dyn Fn(&str) -> bool| {
+            nodes.iter().any(|n| {
+                matches!(kind(n), "CallExpr" | "CXXMemberCallExpr" | "CXXConstructExpr")
+                    && callee_name(n).is_some_and(|c| pred(&c))
+            })
+        };
+        has("clamp", any_callee(&|c| c == "clamp"), &mut patterns);
+        has("status-error", any_callee(&|c| c.contains("Error")), &mut patterns);
+        has("empty-check", nodes.iter().any(|n| kind(n) == "MemberExpr" && n.get("name").and_then(|s| s.as_str()) == Some("empty")), &mut patterns);
+        has("to-integer", any_callee(&|c| c.contains("to_integer")), &mut patterns);
+        has("to-double", any_callee(&|c| c.contains("to_double")), &mut patterns);
+        has("json-decode", any_callee(&|c| c.contains("json") || c.contains("Json") || c.starts_with("get_optional") || c.starts_with("get_required")), &mut patterns);
+        has("bool-literals", nodes.iter().any(|n| kind(n) == "StringLiteral" && str_lit(n).as_deref() == Some("true")), &mut patterns);
+        let kind = if patterns.contains(&"clamp".to_string()) {
+            "clamp"
+        } else if name.starts_with("get_input_") && patterns.contains(&"json-decode".to_string()) {
+            "delegate-parser"
+        } else if patterns.contains(&"status-error".to_string()) && patterns.contains(&"empty-check".to_string()) {
+            "reject-if-empty"
+        } else if patterns.contains(&"status-error".to_string()) {
+            "reject"
+        } else if patterns.contains(&"empty-check".to_string()) {
+            "default-if-empty"
+        } else if patterns.contains(&"bool-literals".to_string()) {
+            "coerce-bool"
+        } else {
+            "delegate-or-unknown"
+        };
+        let key = if multi { format!("{name}/{arity}") } else { name.to_string() };
+        out.push(HelperFact { name: key, kind: kind.into(), patterns });
+    }
+    out
 }
 
-fn classify_helper(ctx: &Ctx, name: &str, diagnostics: &mut Vec<String>) -> HelperFact {
+fn classify_helper(ctx: &Ctx, name: &str, diagnostics: &mut Vec<String>) -> Vec<HelperFact> {
     let filter = format!("Client::{name}");
     let objs = match ctx.dump(&filter) {
         Ok(o) => o,
         Err(e) => {
             diagnostics.push(format!("helper {name}: dump failed: {e}"));
-            return HelperFact { name: name.into(), kind: "dump-failed".into(), patterns: vec![] };
+            return vec![HelperFact { name: name.into(), kind: "dump-failed".into(), patterns: vec![] }];
         }
     };
-    let fact = classify_from_objs(&objs, name);
-    if fact.kind == "no-definition" {
-        diagnostics.push(format!("helper {name}: definition body not found in dump"));
-    } else if fact.kind == "delegate-or-unknown" {
-        diagnostics.push(format!("helper {name}: classification undetermined (patterns={:?})", fact.patterns));
+    let facts = classify_from_objs(&objs, name);
+    for f in &facts {
+        if f.kind == "no-definition" {
+            diagnostics.push(format!("helper {name}: definition body not found in dump"));
+        } else if f.kind == "delegate-or-unknown" {
+            diagnostics.push(format!("helper {}: classification undetermined (patterns={:?})", f.name, f.patterns));
+        }
     }
-    fact
+    facts
 }
 
 fn discover_helpers(client_h: &Path) -> Vec<String> {
@@ -906,11 +917,20 @@ fn handler_facts_from_objs(
         let args = call_args(n, consts);
         let line = line_of(n);
         let first_is_query = args.first().is_some_and(|a| a.contains("query"));
-        if helpers.contains_key(&callee) && first_is_query {
+        let resolved_helper = {
+            let arity = args.len();
+            let suffixed = format!("{callee}/{arity}");
+            if helpers.contains_key(&suffixed) {
+                suffixed
+            } else {
+                callee.clone()
+            }
+        };
+        if helpers.contains_key(&resolved_helper) && first_is_query {
             if let Some(field) = call_field_literal(n) {
-                let key = format!("{callee}:{field}:{:?}", args);
+                let key = format!("{resolved_helper}:{field}:{:?}", args);
                 if seen.insert(key) {
-                    arg_reads.push(Fact { field, helper: callee.clone(), args, line, via: String::new() });
+                    arg_reads.push(Fact { field, helper: resolved_helper.clone(), args, line, via: String::new() });
                 }
                 continue;
             }
@@ -928,7 +948,7 @@ fn handler_facts_from_objs(
             delegates.insert(callee.clone());
             continue;
         }
-        if helpers.contains_key(&callee) {
+        if helpers.contains_key(&resolved_helper) {
             delegates.insert(callee.clone());
             continue;
         }
@@ -1438,12 +1458,13 @@ fn main() {
     let mut helpers_list: Vec<HelperFact> = Vec::new();
     let mut helper_kind: HashMap<String, String> = HashMap::new();
     for h in &helper_names {
-        let f = classify_helper(&ctx, h, &mut diagnostics);
-        if f.kind == "dump-failed" || f.kind == "no-definition" {
-            continue;
+        for f in classify_helper(&ctx, h, &mut diagnostics) {
+            if f.kind == "dump-failed" || f.kind == "no-definition" {
+                continue;
+            }
+            helper_kind.insert(f.name.clone(), f.kind.clone());
+            helpers_list.push(f);
         }
-        helper_kind.insert(f.name.clone(), f.kind.clone());
-        helpers_list.push(f);
     }
     println!("helpers: {} classified {:?}", helpers_list.len(), helpers_list.iter().map(|h| h.kind.clone()).collect::<BTreeSet<_>>());
     if stage == "helpers" {
@@ -1718,6 +1739,10 @@ mod tests {
         json!({"kind": "CXXMemberCallExpr", "inner": inner})
     }
 
+    fn kind_of<'a>(facts: &'a [HelperFact], name: &str) -> &'a str {
+        facts.iter().find(|f| f.name == name).map(|f| f.kind.as_str()).unwrap_or("missing")
+    }
+
     #[test]
     fn inventory_from_synthetic_dump() {
         let emplace = |name: &str, handler: &str| {
@@ -1777,16 +1802,16 @@ mod tests {
         let clamp_body = vec![json!({"kind": "CXXMethodDecl", "name": "get_integer_arg", "inner": [
             {"kind": "CompoundStmt", "inner": [call("clamp", vec![declref("value")])]}
         ]})];
-        assert_eq!(classify_from_objs(&clamp_body, "get_integer_arg").kind, "clamp");
+        assert_eq!(kind_of(&classify_from_objs(&clamp_body, "get_integer_arg"), "get_integer_arg"), "clamp");
         let reject_body = vec![json!({"kind": "CXXMethodDecl", "name": "get_required_string_arg", "inner": [
             {"kind": "CompoundStmt", "inner": [
                 json!({"kind": "MemberExpr", "name": "empty", "inner": []}),
                 call("Error", vec![intlit("400")])
             ]}
         ]})];
-        assert_eq!(classify_from_objs(&reject_body, "get_required_string_arg").kind, "reject-if-empty");
+        assert_eq!(kind_of(&classify_from_objs(&reject_body, "get_required_string_arg"), "get_required_string_arg"), "reject-if-empty");
         let decl_only = vec![json!({"kind": "CXXMethodDecl", "name": "get_integer_arg", "inner": []})];
-        assert_eq!(classify_from_objs(&decl_only, "get_integer_arg").kind, "no-definition");
+        assert_eq!(kind_of(&classify_from_objs(&decl_only, "get_integer_arg"), "get_integer_arg"), "no-definition");
     }
 
     fn mutate_value(v: &mut Value, rng: &mut u64) {
@@ -1869,14 +1894,15 @@ mod tests {
             let clamp_fixture = vec![json!({"kind": "CXXMethodDecl", "name": "get_integer_arg", "inner": [
                 {"kind": "CompoundStmt", "inner": [call("clamp", vec![declref("value")])]}
             ]})];
-            let c = classify_from_objs(&clamp_fixture, "get_integer_arg");
-            if c.kind != "no-definition" {
+            let cvec = classify_from_objs(&clamp_fixture, "get_integer_arg");
+            let ckind = kind_of(&cvec, "get_integer_arg");
+            if ckind != "no-definition" {
                 scoped_classified += 1;
             }
             assert!(
-                ["clamp", "reject-if-empty", "reject", "default-if-empty", "coerce-bool", "delegate-parser", "delegate-or-unknown", "no-definition"].contains(&c.kind.as_str()),
+                ["clamp", "reject-if-empty", "reject", "default-if-empty", "coerce-bool", "delegate-parser", "delegate-or-unknown", "no-definition"].contains(&ckind),
                 "unexpected classifier kind {}",
-                c.kind
+                ckind
             );
             // Serializer arm: use the dedicated JsonFake fixture so
             // the target record exists before mutation.
@@ -1941,7 +1967,7 @@ mod tests {
         with_extra.push(json!({"kind": "CXXMethodDecl", "name": "unrelated", "inner": [
             {"kind": "CompoundStmt", "inner": [call("Error", vec![intlit("400")])]}
         ]}));
-        assert_eq!(classify_from_objs(&with_extra, "get_integer_arg").kind, "clamp");
+        assert_eq!(kind_of(&classify_from_objs(&with_extra, "get_integer_arg"), "get_integer_arg"), "clamp");
         // Discriminating scoping case: target body has NO patterns;
         // the unrelated Error function must not leak into its kind.
         let bare_target = vec![json!({"kind": "CXXMethodDecl", "name": "get_integer_arg", "inner": [
@@ -1952,7 +1978,7 @@ mod tests {
             {"kind": "CompoundStmt", "inner": [call("Error", vec![intlit("400")])]}
         ]}));
         assert_eq!(
-            classify_from_objs(&discriminating, "get_integer_arg").kind,
+            kind_of(&classify_from_objs(&discriminating, "get_integer_arg"), "get_integer_arg"),
             "delegate-or-unknown",
             "unrelated Error body must not leak into scoped classification"
         );
@@ -1987,6 +2013,168 @@ mod tests {
     }
 
     #[test]
+    fn overloads_classify_by_signature_arity() {
+        // Two overloads of the same spelling with different bodies:
+        // arity 2 (query,name) rejects; arity 5 clamp-with-defaults.
+        let parm = |n: &str| json!({"kind": "ParmVarDecl", "name": n});
+        let decl2 = json!({"kind": "CXXMethodDecl", "name": "get_thing", "inner": [
+            parm("q"), parm("name"),
+            {"kind": "CompoundStmt", "inner": [
+                json!({"kind": "MemberExpr", "name": "empty", "inner": []}),
+                call("Error", vec![intlit("400")])
+            ]}
+        ]});
+        let decl5 = json!({"kind": "CXXMethodDecl", "name": "get_thing", "inner": [
+            parm("q"), parm("name"), parm("d"), parm("lo"), parm("hi"),
+            {"kind": "CompoundStmt", "inner": [call("clamp", vec![declref("value")])]}
+        ]});
+        let facts = classify_from_objs(&[decl2, decl5], "get_thing");
+        assert_eq!(facts.len(), 2);
+        assert_eq!(kind_of(&facts, "get_thing/2"), "reject-if-empty");
+        assert_eq!(kind_of(&facts, "get_thing/5"), "clamp");
+        // Handler resolution by call arity.
+        let helpers: HashMap<String, String> = facts.iter().map(|f| (f.name.clone(), f.kind.clone())).collect();
+        let consts: BTreeMap<String, i64> = BTreeMap::new();
+        let handler = vec![json!({"kind": "CXXMethodDecl", "name": "process_x", "inner": [
+            {"kind": "CompoundStmt", "inner": [
+                call("get_thing", vec![declref("query"), strlit("a")]),
+                call("get_thing", vec![declref("query"), strlit("b"), intlit("1"), intlit("0"), intlit("9")])
+            ]}
+        ]})];
+        let hf = handler_facts_from_objs(&handler, &helpers, &consts, &|_| None);
+        let ra = hf.reads.iter().find(|f| f.field == "a").expect("arity2 read");
+        let rb = hf.reads.iter().find(|f| f.field == "b").expect("arity5 read");
+        assert_eq!(ra.helper, "get_thing/2");
+        assert_eq!(rb.helper, "get_thing/5");
+    }
+
+    fn count_nodes(v: &Value) -> usize {
+        match v {
+            Value::Object(m) => 1 + m.values().map(count_nodes).sum::<usize>(),
+            Value::Array(a) => 1 + a.iter().map(count_nodes).sum::<usize>(),
+            _ => 1,
+        }
+    }
+
+    /// Greedy deletion minimizer over JSON trees: repeatedly
+    /// try removing each array element / object key (deepest
+    /// first); keep a removal only while `pred` still holds on
+    /// the whole candidate. Operates on clones to avoid borrow
+    /// conflicts with the whole-fixture predicate.
+    fn minimize_value<F: Fn(&Value) -> bool>(root: &mut Value, pred: &F) {
+        fn paths(v: &Value, cur: &mut Vec<PathSeg>, out: &mut Vec<Vec<PathSeg>>) {
+            match v {
+                Value::Object(m) => {
+                    for (k, child) in m {
+                        cur.push(PathSeg::Key(k.clone()));
+                        out.push(cur.clone());
+                        paths(child, cur, out);
+                        cur.pop();
+                    }
+                }
+                Value::Array(a) => {
+                    for (i, child) in a.iter().enumerate() {
+                        cur.push(PathSeg::Idx(i));
+                        out.push(cur.clone());
+                        paths(child, cur, out);
+                        cur.pop();
+                    }
+                }
+                _ => {}
+            }
+        }
+        #[derive(Clone)]
+        enum PathSeg {
+            Key(String),
+            Idx(usize),
+        }
+        fn remove_at(root: &mut Value, path: &[PathSeg]) -> bool {
+            if path.is_empty() {
+                return false;
+            }
+            match &path[0] {
+                PathSeg::Key(k) => {
+                    if path.len() == 1 {
+                        if let Value::Object(m) = root {
+                            return m.remove(k).is_some();
+                        }
+                        false
+                    } else if let Value::Object(m) = root {
+                        match m.get_mut(k) {
+                            Some(child) => remove_at(child, &path[1..]),
+                            None => false,
+                        }
+                    } else {
+                        false
+                    }
+                }
+                PathSeg::Idx(i) => {
+                    if path.len() == 1 {
+                        if let Value::Array(a) = root {
+                            if *i < a.len() {
+                                a.remove(*i);
+                                return true;
+                            }
+                        }
+                        false
+                    } else if let Value::Array(a) = root {
+                        match a.get_mut(*i) {
+                            Some(child) => remove_at(child, &path[1..]),
+                            None => false,
+                        }
+                    } else {
+                        false
+                    }
+                }
+            }
+        }
+        for _pass in 0..1000 {
+            let mut all_paths: Vec<Vec<PathSeg>> = Vec::new();
+            paths(root, &mut Vec::new(), &mut all_paths);
+            all_paths.sort_by_key(|p| std::cmp::Reverse(p.len()));
+            let mut changed = false;
+            for path in &all_paths {
+                let mut candidate = root.clone();
+                if remove_at(&mut candidate, path) && pred(&candidate) {
+                    *root = candidate;
+                    changed = true;
+                    break;
+                }
+            }
+            if !changed {
+                break;
+            }
+        }
+    }
+
+    #[test]
+    fn minimizer_shrinks_failing_fixture() {
+        let helpers: HashMap<String, String> =
+            HashMap::from([("get_integer_arg".into(), "clamp".into())]);
+        let consts: BTreeMap<String, i64> = BTreeMap::new();
+        let pred = |v: &Value| {
+            let arr = vec![v.clone()];
+            let facts = handler_facts_from_objs(&arr, &helpers, &consts, &|_| None);
+            facts.reads.iter().any(|f| f.field == "limit")
+        };
+        // Padded fixture: real clamp call buried in filler statements.
+        let mut padding: Vec<Value> = (0..24)
+            .map(|i| json!({"kind": "DeclRefExpr", "referencedDecl": {"name": format!("pad{i}")}}))
+            .collect();
+        let limit_call = call("get_integer_arg", vec![declref("query"), strlit("limit"), intlit("100"), intlit("1"), intlit("50")]);
+        padding.push(limit_call);
+        let mut fixture = json!({"kind": "CXXMethodDecl", "name": "process_padded", "inner": [
+            {"kind": "CompoundStmt", "inner": padding}
+        ]});
+        assert!(pred(&fixture));
+        let before = count_nodes(&fixture);
+        minimize_value(&mut fixture, &pred);
+        assert!(pred(&fixture), "minimized fixture must still exhibit the read");
+        let after = count_nodes(&fixture);
+        assert!(after * 2 < before, "minimizer must shrink substantially: {before} -> {after}");
+    }
+
+    #[test]
     fn line_at_prefers_expansion_loc() {
         let ctx = Ctx {
             root: PathBuf::new(),
@@ -2010,7 +2198,7 @@ mod tests {
         let body = vec![json!({"kind": "CXXMethodDecl", "name": "get_something", "inner": [
             {"kind": "CompoundStmt", "inner": [call("Error", vec![intlit("400")])]}
         ]})];
-        assert_eq!(classify_from_objs(&body, "get_something").kind, "reject");
+        assert_eq!(kind_of(&classify_from_objs(&body, "get_something"), "get_something"), "reject");
     }
 
     #[test]

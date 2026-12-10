@@ -63,8 +63,8 @@ MUTANTS = [
      'let oa_list = obs_args.get(fname).or_else(|| downstream_args.get(fname));',
      'let oa_list = obs_args.get(fname);', 1),
     ("M14-nonquery-first-arg-accepted", "src/main.rs",
-     'if helpers.contains_key(&callee) && first_is_query {',
-     'if helpers.contains_key(&callee) {', 1),
+     'if helpers.contains_key(&resolved_helper) && first_is_query {',
+     'if helpers.contains_key(&resolved_helper) {', 1),
 ]
 
 

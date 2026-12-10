@@ -152,7 +152,7 @@ target/debug/compare \
   discriminator/constant fields (root-literal only - nested
   literals are not constants; ternary joins with `|`), and
   delegate-parser classification for JSON-parsing get_input_*
-  helpers (167 helpers classified, 62 delegate-or-unknown with
+  helpers (180 helpers classified by signature, 66 delegate-or-unknown with
   diagnostics). Request types are extracted from make_object
   call return types (`object_ptr<td::td_api::X>`) including
   downstream constructions; junk type names

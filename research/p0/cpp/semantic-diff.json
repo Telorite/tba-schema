@@ -20,9 +20,9 @@
     "type-family-mismatch": 1
   },
   "counts_v2": {
-    "overall:Different": 1144,
+    "overall:Different": 1133,
     "overall:Equal": 117,
-    "overall:Unknown": 778,
+    "overall:Unknown": 789,
     "prop:bounds.max=Different": 13,
     "prop:bounds.max=Equal": 9,
     "prop:bounds.max=NotApplicable": 20,
@@ -39,22 +39,22 @@
     "prop:default=Equal": 12,
     "prop:default=NotApplicable": 1960,
     "prop:default=Unknown": 64,
-    "prop:dependencies=NotApplicable": 2009,
-    "prop:dependencies=Unknown": 30,
+    "prop:dependencies=NotApplicable": 2010,
+    "prop:dependencies=Unknown": 29,
     "prop:multipart=Different": 9,
     "prop:multipart=Equal": 173,
     "prop:multipart=Unknown": 12,
-    "prop:operational=Different": 78,
+    "prop:operational=Different": 67,
     "prop:operational=Equal": 719,
     "prop:operational=NotApplicable": 1042,
-    "prop:operational=Unknown": 200,
+    "prop:operational=Unknown": 211,
     "prop:presence=Different": 1042,
     "prop:presence=Equal": 572,
     "prop:presence=Unknown": 425,
-    "prop:required=Different": 43,
+    "prop:required=Different": 32,
     "prop:required=Equal": 665,
     "prop:required=NotApplicable": 1042,
-    "prop:required=Unknown": 289,
+    "prop:required=Unknown": 300,
     "prop:return_type=Different": 11,
     "prop:return_type=Equal": 31,
     "prop:return_type=Unknown": 152,
@@ -69,15 +69,15 @@
     "prop:tl_schema=Equal": 80,
     "prop:tl_schema=Unknown": 114,
     "prop:type=Different": 14,
-    "prop:type=Equal": 405,
+    "prop:type=Equal": 371,
     "prop:type=NotApplicable": 1042,
-    "prop:type=Unknown": 578
+    "prop:type=Unknown": 612
   },
   "documented_source": "/tmp/opencode/cpp-work/documented-ir.json",
   "method_arg_diffs": [
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_new_sticker)",
+      "detail": "C++ reads arg not in documented args (helpers: get_new_sticker/3)",
       "field": "auto",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -87,7 +87,7 @@
       },
       "method": "addStickerToSet",
       "observed_helpers": [
-        "get_new_sticker"
+        "get_new_sticker/3"
       ],
       "overall": "Different",
       "properties": {
@@ -139,7 +139,7 @@
             "ref:r_value",
             "str:auto"
           ],
-          "helper": "get_new_sticker",
+          "helper": "get_new_sticker/3",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12275,
@@ -223,7 +223,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_mask_position)",
+      "detail": "C++ reads arg not in documented args (helpers: get_mask_position/2)",
       "field": "mask_position",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -233,7 +233,7 @@
       },
       "method": "addStickerToSet",
       "observed_helpers": [
-        "get_mask_position"
+        "get_mask_position/2"
       ],
       "overall": "Different",
       "properties": {
@@ -284,7 +284,7 @@
             "ref:query",
             "str:mask_position"
           ],
-          "helper": "get_mask_position",
+          "helper": "get_mask_position/2",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12292,
@@ -379,7 +379,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "png_sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -389,7 +389,7 @@
       },
       "method": "addStickerToSet",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -441,8 +441,8 @@
             "str:png_sticker",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12287,
           "via": "get_new_sticker->get_legacy_new_sticker"
@@ -681,7 +681,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "tgs_sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -691,7 +691,7 @@
       },
       "method": "addStickerToSet",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -743,8 +743,8 @@
             "str:tgs_sticker",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12294,
           "via": "get_new_sticker->get_legacy_new_sticker"
@@ -849,7 +849,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "webm_sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -859,7 +859,7 @@
       },
       "method": "addStickerToSet",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -911,8 +911,8 @@
             "str:webm_sticker",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12298,
           "via": "get_new_sticker->get_legacy_new_sticker"
@@ -2647,7 +2647,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_message_text)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_message_text/4)",
       "field": "text",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -2657,7 +2657,7 @@
       },
       "method": "answerGuestQuery",
       "observed_helpers": [
-        "get_input_message_text"
+        "get_input_message_text/4"
       ],
       "overall": "Different",
       "properties": {
@@ -2710,7 +2710,7 @@
             "ref:query+str:parse_mode",
             "ref:get_input_entities+ref:query+str:entities"
           ],
-          "helper": "get_input_message_text",
+          "helper": "get_input_message_text/4",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12636,
@@ -2722,7 +2722,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -2732,7 +2732,7 @@
       },
       "method": "answerGuestQuery",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -2784,8 +2784,8 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
           "via": "get_inline_query_result->get_input_message_content->get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail"
@@ -2796,7 +2796,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumbnail",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -2806,7 +2806,7 @@
       },
       "method": "answerGuestQuery",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -2858,8 +2858,8 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
           "via": "get_inline_query_result->get_input_message_content->get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail"
@@ -4495,7 +4495,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_message_text)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_message_text/4)",
       "field": "text",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -4505,7 +4505,7 @@
       },
       "method": "answerInlineQuery",
       "observed_helpers": [
-        "get_input_message_text"
+        "get_input_message_text/4"
       ],
       "overall": "Different",
       "properties": {
@@ -4558,7 +4558,7 @@
             "ref:query+str:parse_mode",
             "ref:get_input_entities+ref:query+str:entities"
           ],
-          "helper": "get_input_message_text",
+          "helper": "get_input_message_text/4",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12636,
@@ -4570,7 +4570,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -4580,7 +4580,7 @@
       },
       "method": "answerInlineQuery",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -4632,8 +4632,8 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
           "via": "get_inline_query_results->get_inline_query_result->get_input_message_content->get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail"
@@ -4644,7 +4644,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumbnail",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -4654,7 +4654,7 @@
       },
       "method": "answerInlineQuery",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -4706,8 +4706,8 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
           "via": "get_inline_query_results->get_inline_query_result->get_input_message_content->get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail"
@@ -6352,7 +6352,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_message_text)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_message_text/4)",
       "field": "text",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -6362,7 +6362,7 @@
       },
       "method": "answerWebAppQuery",
       "observed_helpers": [
-        "get_input_message_text"
+        "get_input_message_text/4"
       ],
       "overall": "Different",
       "properties": {
@@ -6415,7 +6415,7 @@
             "ref:query+str:parse_mode",
             "ref:get_input_entities+ref:query+str:entities"
           ],
-          "helper": "get_input_message_text",
+          "helper": "get_input_message_text/4",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12636,
@@ -6427,7 +6427,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -6437,7 +6437,7 @@
       },
       "method": "answerWebAppQuery",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -6489,8 +6489,8 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
           "via": "get_inline_query_result->get_input_message_content->get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail"
@@ -6501,7 +6501,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumbnail",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -6511,7 +6511,7 @@
       },
       "method": "answerWebAppQuery",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -6563,8 +6563,8 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
           "via": "get_inline_query_result->get_input_message_content->get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail"
@@ -10397,7 +10397,7 @@
     },
     {
       "classification": "doc-required-vs-cpp-optional-or-unobserved",
-      "detail": "documented required=true but C++ helper get_forum_topic_id (default-if-empty) does not reject absent",
+      "detail": "documented required=true but C++ helper get_forum_topic_id/2 (default-if-empty) does not reject absent",
       "documented": {
         "default": null,
         "kind": "integer",
@@ -10408,8 +10408,8 @@
       "field": "message_thread_id",
       "legacy_status": "required-mismatch",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence-lenient",
-        "evidence": "get_forum_topic_id returns 0 (general topic) when absent/negative (Client.cpp:16993); documented required=true",
+        "classification": "insufficient-evidence",
+        "evidence": "helper get_forum_topic_id/2 at Client.cpp:16993 does not reject absent; documented required=true",
         "source": "manual-review"
       },
       "method": "closeForumTopic",
@@ -10418,7 +10418,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -10454,7 +10454,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_forum_topic_id\"]; absent arg is defaulted/coerced server-side",
+          "detail": "only lenient reads [\"get_forum_topic_id/2\"]; absent arg is defaulted/coerced server-side",
           "verdict": "Different"
         },
         "sentinel": {
@@ -10470,8 +10470,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -10480,7 +10480,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 16993,
@@ -12863,7 +12863,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "copyMessage",
@@ -12872,7 +12872,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -12924,8 +12924,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -12934,7 +12934,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -14805,7 +14805,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_forum_topic_id', 'direct', 15094)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'direct', 15094)]",
         "source": "manual-review"
       },
       "method": "copyMessages",
@@ -14814,7 +14814,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -14866,8 +14866,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -14876,7 +14876,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 15094,
@@ -20373,7 +20373,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_new_sticker)",
+      "detail": "C++ reads arg not in documented args (helpers: get_new_sticker/3)",
       "field": "auto",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -20383,7 +20383,7 @@
       },
       "method": "createNewStickerSet",
       "observed_helpers": [
-        "get_new_sticker"
+        "get_new_sticker/3"
       ],
       "overall": "Different",
       "properties": {
@@ -20435,7 +20435,7 @@
             "ref:r_value",
             "str:auto"
           ],
-          "helper": "get_new_sticker",
+          "helper": "get_new_sticker/3",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12275,
@@ -20601,7 +20601,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_mask_position)",
+      "detail": "C++ reads arg not in documented args (helpers: get_mask_position/2)",
       "field": "mask_position",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -20611,7 +20611,7 @@
       },
       "method": "createNewStickerSet",
       "observed_helpers": [
-        "get_mask_position"
+        "get_mask_position/2"
       ],
       "overall": "Different",
       "properties": {
@@ -20662,7 +20662,7 @@
             "ref:query",
             "str:mask_position"
           ],
-          "helper": "get_mask_position",
+          "helper": "get_mask_position/2",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12292,
@@ -20845,7 +20845,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "png_sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -20855,7 +20855,7 @@
       },
       "method": "createNewStickerSet",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -20907,8 +20907,8 @@
             "str:png_sticker",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12287,
           "via": "get_new_stickers->get_new_sticker->get_legacy_new_sticker"
@@ -21261,7 +21261,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "tgs_sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -21271,7 +21271,7 @@
       },
       "method": "createNewStickerSet",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -21323,8 +21323,8 @@
             "str:tgs_sticker",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12294,
           "via": "get_new_stickers->get_new_sticker->get_legacy_new_sticker"
@@ -21512,7 +21512,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "webm_sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -21522,7 +21522,7 @@
       },
       "method": "createNewStickerSet",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -21574,8 +21574,8 @@
             "str:webm_sticker",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12298,
           "via": "get_new_stickers->get_new_sticker->get_legacy_new_sticker"
@@ -26622,7 +26622,7 @@
     },
     {
       "classification": "doc-required-vs-cpp-optional-or-unobserved",
-      "detail": "documented required=true but C++ helper get_forum_topic_id (default-if-empty) does not reject absent",
+      "detail": "documented required=true but C++ helper get_forum_topic_id/2 (default-if-empty) does not reject absent",
       "documented": {
         "default": null,
         "kind": "integer",
@@ -26633,8 +26633,8 @@
       "field": "message_thread_id",
       "legacy_status": "required-mismatch",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence-lenient",
-        "evidence": "get_forum_topic_id returns 0 (general topic) when absent/negative (Client.cpp:17017); documented required=true",
+        "classification": "insufficient-evidence",
+        "evidence": "helper get_forum_topic_id/2 at Client.cpp:17017 does not reject absent; documented required=true",
         "source": "manual-review"
       },
       "method": "deleteForumTopic",
@@ -26643,7 +26643,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -26679,7 +26679,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_forum_topic_id\"]; absent arg is defaulted/coerced server-side",
+          "detail": "only lenient reads [\"get_forum_topic_id/2\"]; absent arg is defaulted/coerced server-side",
           "verdict": "Different"
         },
         "sentinel": {
@@ -26695,8 +26695,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -26705,7 +26705,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 17017,
@@ -34271,7 +34271,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_media', 'direct', 15694)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_media/2', 'direct', 15694)]",
         "source": "manual-review"
       },
       "method": "editEphemeralMessageMedia",
@@ -34280,7 +34280,7 @@
           "ref:query",
           "str:media"
         ],
-        "helper": "get_input_media",
+        "helper": "get_input_media/2",
         "helper_kind": "delegate-parser",
         "reads": 1
       },
@@ -34307,7 +34307,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"get_input_media\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"get_input_media/2\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -34333,7 +34333,7 @@
             "ref:query",
             "str:media"
           ],
-          "helper": "get_input_media",
+          "helper": "get_input_media/2",
           "helper_kind": "delegate-parser",
           "layer": "direct",
           "line": 15694,
@@ -37067,7 +37067,7 @@
     },
     {
       "classification": "insufficient-evidence",
-      "detail": "documented required=false but C++ helper get_input_message_text (reject-if-empty) rejects absent; may be conditional call",
+      "detail": "documented required=false but C++ helper get_input_message_text/4 (reject-if-empty) rejects absent; may be conditional call",
       "documented": {
         "default": null,
         "kind": "string",
@@ -37079,7 +37079,7 @@
       "legacy_status": "optional-vs-reject-helper",
       "manual_classification": {
         "classification": "conditional-call-either-or",
-        "evidence": "documented optional but read via get_input_message_text at Client.cpp:12636; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(link_preview_options, get_link_preview_options(query)); | return get_input_message_text(query->arg(\"text\").str(), std::move(link_preview_o | query->arg(\"parse_mode\").str(), get_input_entities(query, \"entities\"));",
+        "evidence": "documented optional but read via get_input_message_text/4 at Client.cpp:12636; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(link_preview_options, get_link_preview_options(query)); | return get_input_message_text(query->arg(\"text\").str(), std::move(link_preview_o | query->arg(\"parse_mode\").str(), get_input_entities(query, \"entities\"));",
         "source": "manual-review"
       },
       "method": "editEphemeralMessageText",
@@ -37090,7 +37090,7 @@
           "ref:query+str:parse_mode",
           "ref:get_input_entities+ref:query+str:entities"
         ],
-        "helper": "get_input_message_text",
+        "helper": "get_input_message_text/4",
         "helper_kind": "reject-if-empty",
         "reads": 1
       },
@@ -37117,7 +37117,7 @@
           "verdict": "Unknown"
         },
         "required": {
-          "detail": "mixed reads [\"get_input_message_text\"]; rejecting reads may be conditional",
+          "detail": "mixed reads [\"get_input_message_text/4\"]; rejecting reads may be conditional",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -37145,7 +37145,7 @@
             "ref:query+str:parse_mode",
             "ref:get_input_entities+ref:query+str:entities"
           ],
-          "helper": "get_input_message_text",
+          "helper": "get_input_message_text/4",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12636,
@@ -37157,7 +37157,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -37167,7 +37167,7 @@
       },
       "method": "editEphemeralMessageText",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -37219,8 +37219,8 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
           "via": "get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail"
@@ -37231,7 +37231,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumbnail",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -37241,7 +37241,7 @@
       },
       "method": "editEphemeralMessageText",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -37293,8 +37293,8 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
           "via": "get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail"
@@ -37831,7 +37831,7 @@
     },
     {
       "classification": "doc-required-vs-cpp-optional-or-unobserved",
-      "detail": "documented required=true but C++ helper get_forum_topic_id (default-if-empty) does not reject absent",
+      "detail": "documented required=true but C++ helper get_forum_topic_id/2 (default-if-empty) does not reject absent",
       "documented": {
         "default": null,
         "kind": "integer",
@@ -37842,8 +37842,8 @@
       "field": "message_thread_id",
       "legacy_status": "required-mismatch",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence-lenient",
-        "evidence": "get_forum_topic_id returns 0 (general topic) when absent/negative (Client.cpp:16976); documented required=true",
+        "classification": "insufficient-evidence",
+        "evidence": "helper get_forum_topic_id/2 at Client.cpp:16976 does not reject absent; documented required=true",
         "source": "manual-review"
       },
       "method": "editForumTopic",
@@ -37852,7 +37852,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -37888,7 +37888,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_forum_topic_id\"]; absent arg is defaulted/coerced server-side",
+          "detail": "only lenient reads [\"get_forum_topic_id/2\"]; absent arg is defaulted/coerced server-side",
           "verdict": "Different"
         },
         "sentinel": {
@@ -37904,8 +37904,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -37914,7 +37914,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 16976,
@@ -43197,7 +43197,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_media', 'direct', 15470)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_media/2', 'direct', 15470)]",
         "source": "manual-review"
       },
       "method": "editMessageMedia",
@@ -43206,7 +43206,7 @@
           "ref:query",
           "str:media"
         ],
-        "helper": "get_input_media",
+        "helper": "get_input_media/2",
         "helper_kind": "delegate-parser",
         "reads": 1
       },
@@ -43233,7 +43233,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"get_input_media\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"get_input_media/2\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -43259,7 +43259,7 @@
             "ref:query",
             "str:media"
           ],
-          "helper": "get_input_media",
+          "helper": "get_input_media/2",
           "helper_kind": "delegate-parser",
           "layer": "direct",
           "line": 15470,
@@ -46122,7 +46122,7 @@
     },
     {
       "classification": "insufficient-evidence",
-      "detail": "documented required=false but C++ helper get_input_message_text (reject-if-empty) rejects absent; may be conditional call",
+      "detail": "documented required=false but C++ helper get_input_message_text/4 (reject-if-empty) rejects absent; may be conditional call",
       "documented": {
         "default": null,
         "kind": "string",
@@ -46134,7 +46134,7 @@
       "legacy_status": "optional-vs-reject-helper",
       "manual_classification": {
         "classification": "conditional-call-either-or",
-        "evidence": "documented optional but read via get_input_message_text at Client.cpp:12636; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(link_preview_options, get_link_preview_options(query)); | return get_input_message_text(query->arg(\"text\").str(), std::move(link_preview_o | query->arg(\"parse_mode\").str(), get_input_entities(query, \"entities\"));",
+        "evidence": "documented optional but read via get_input_message_text/4 at Client.cpp:12636; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(link_preview_options, get_link_preview_options(query)); | return get_input_message_text(query->arg(\"text\").str(), std::move(link_preview_o | query->arg(\"parse_mode\").str(), get_input_entities(query, \"entities\"));",
         "source": "manual-review"
       },
       "method": "editMessageText",
@@ -46145,7 +46145,7 @@
           "ref:query+str:parse_mode",
           "ref:get_input_entities+ref:query+str:entities"
         ],
-        "helper": "get_input_message_text",
+        "helper": "get_input_message_text/4",
         "helper_kind": "reject-if-empty",
         "reads": 1
       },
@@ -46172,7 +46172,7 @@
           "verdict": "Unknown"
         },
         "required": {
-          "detail": "mixed reads [\"get_input_message_text\"]; rejecting reads may be conditional",
+          "detail": "mixed reads [\"get_input_message_text/4\"]; rejecting reads may be conditional",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -46200,7 +46200,7 @@
             "ref:query+str:parse_mode",
             "ref:get_input_entities+ref:query+str:entities"
           ],
-          "helper": "get_input_message_text",
+          "helper": "get_input_message_text/4",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12636,
@@ -46212,7 +46212,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -46222,7 +46222,7 @@
       },
       "method": "editMessageText",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -46274,8 +46274,8 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
           "via": "get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail"
@@ -46286,7 +46286,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumbnail",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -46296,7 +46296,7 @@
       },
       "method": "editMessageText",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -46348,8 +46348,8 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
           "via": "get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail"
@@ -50313,7 +50313,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "forwardMessage",
@@ -50322,7 +50322,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -50374,8 +50374,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -50384,7 +50384,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -52059,7 +52059,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_forum_topic_id', 'direct', 15161)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'direct', 15161)]",
         "source": "manual-review"
       },
       "method": "forwardMessages",
@@ -52068,7 +52068,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -52120,8 +52120,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -52130,7 +52130,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 15161,
@@ -70544,7 +70544,7 @@
     },
     {
       "classification": "doc-required-vs-cpp-optional-or-unobserved",
-      "detail": "documented required=true but C++ helper get_forum_topic_id (default-if-empty) does not reject absent",
+      "detail": "documented required=true but C++ helper get_forum_topic_id/2 (default-if-empty) does not reject absent",
       "documented": {
         "default": null,
         "kind": "integer",
@@ -70555,8 +70555,8 @@
       "field": "message_thread_id",
       "legacy_status": "required-mismatch",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence-lenient",
-        "evidence": "get_forum_topic_id returns 0 (general topic) when absent/negative (Client.cpp:17005); documented required=true",
+        "classification": "insufficient-evidence",
+        "evidence": "helper get_forum_topic_id/2 at Client.cpp:17005 does not reject absent; documented required=true",
         "source": "manual-review"
       },
       "method": "reopenForumTopic",
@@ -70565,7 +70565,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -70601,7 +70601,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_forum_topic_id\"]; absent arg is defaulted/coerced server-side",
+          "detail": "only lenient reads [\"get_forum_topic_id/2\"]; absent arg is defaulted/coerced server-side",
           "verdict": "Different"
         },
         "sentinel": {
@@ -70617,8 +70617,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -70627,7 +70627,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 17005,
@@ -71485,7 +71485,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_new_sticker)",
+      "detail": "C++ reads arg not in documented args (helpers: get_new_sticker/3)",
       "field": "auto",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -71495,7 +71495,7 @@
       },
       "method": "replaceStickerInSet",
       "observed_helpers": [
-        "get_new_sticker"
+        "get_new_sticker/3"
       ],
       "overall": "Different",
       "properties": {
@@ -71547,7 +71547,7 @@
             "ref:r_value",
             "str:auto"
           ],
-          "helper": "get_new_sticker",
+          "helper": "get_new_sticker/3",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12275,
@@ -71631,7 +71631,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_mask_position)",
+      "detail": "C++ reads arg not in documented args (helpers: get_mask_position/2)",
       "field": "mask_position",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -71641,7 +71641,7 @@
       },
       "method": "replaceStickerInSet",
       "observed_helpers": [
-        "get_mask_position"
+        "get_mask_position/2"
       ],
       "overall": "Different",
       "properties": {
@@ -71692,7 +71692,7 @@
             "ref:query",
             "str:mask_position"
           ],
-          "helper": "get_mask_position",
+          "helper": "get_mask_position/2",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12292,
@@ -71872,7 +71872,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "png_sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -71882,7 +71882,7 @@
       },
       "method": "replaceStickerInSet",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -71934,8 +71934,8 @@
             "str:png_sticker",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12287,
           "via": "get_new_sticker->get_legacy_new_sticker"
@@ -72174,7 +72174,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "tgs_sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -72184,7 +72184,7 @@
       },
       "method": "replaceStickerInSet",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -72236,8 +72236,8 @@
             "str:tgs_sticker",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12294,
           "via": "get_new_sticker->get_legacy_new_sticker"
@@ -72342,7 +72342,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "webm_sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -72352,7 +72352,7 @@
       },
       "method": "replaceStickerInSet",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -72404,8 +72404,8 @@
             "str:webm_sticker",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 12298,
           "via": "get_new_sticker->get_legacy_new_sticker"
@@ -76530,7 +76530,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_message_text)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_message_text/4)",
       "field": "text",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -76540,7 +76540,7 @@
       },
       "method": "savePreparedInlineMessage",
       "observed_helpers": [
-        "get_input_message_text"
+        "get_input_message_text/4"
       ],
       "overall": "Different",
       "properties": {
@@ -76593,7 +76593,7 @@
             "ref:query+str:parse_mode",
             "ref:get_input_entities+ref:query+str:entities"
           ],
-          "helper": "get_input_message_text",
+          "helper": "get_input_message_text/4",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12636,
@@ -76605,7 +76605,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -76615,7 +76615,7 @@
       },
       "method": "savePreparedInlineMessage",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -76667,8 +76667,8 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
           "via": "get_inline_query_result->get_input_message_content->get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail"
@@ -76679,7 +76679,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumbnail",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -76689,7 +76689,7 @@
       },
       "method": "savePreparedInlineMessage",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -76741,8 +76741,8 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
           "via": "get_inline_query_result->get_input_message_content->get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail"
@@ -77335,8 +77335,8 @@
       "field": "animation",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14688)]",
+        "classification": "insufficient-evidence",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14688)]",
         "source": "manual-review"
       },
       "method": "sendAnimation",
@@ -77346,11 +77346,11 @@
           "str:animation",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file",
-        "helper_kind": "default-if-empty",
+        "helper": "get_input_file/3",
+        "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -77365,16 +77365,16 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"default-if-empty\"]",
-          "verdict": "Different"
+          "detail": "expected_reject=true observed_kinds=[\"delegate-or-unknown\"]",
+          "verdict": "Unknown"
         },
         "presence": {
           "detail": "documented and directly observed",
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_input_file\"]; absent arg is defaulted/coerced server-side",
-          "verdict": "Different"
+          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "verdict": "Unknown"
         },
         "sentinel": {
           "detail": "no documented 0 sentinel",
@@ -77400,8 +77400,8 @@
             "str:animation",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14688,
           "via": ""
@@ -78768,7 +78768,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendAnimation",
@@ -78777,7 +78777,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -78829,8 +78829,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -78839,7 +78839,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -79732,7 +79732,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -79742,7 +79742,7 @@
       },
       "method": "sendAnimation",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -79794,8 +79794,8 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
           "via": "get_input_thumbnail"
@@ -79818,7 +79818,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file', 'downstream', 11368)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'downstream', 11368)]",
         "source": "manual-review"
       },
       "method": "sendAnimation",
@@ -79828,8 +79828,8 @@
           "str:thumbnail",
           "CXXBoolLiteralExpr"
         ],
-        "helper": "get_input_file",
-        "helper_kind": "default-if-empty",
+        "helper": "get_input_file/3",
+        "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
       "overall": "Unknown",
@@ -79847,7 +79847,7 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=false observed_kinds=[\"default-if-empty\"]",
+          "detail": "expected_reject=false observed_kinds=[\"delegate-or-unknown\"]",
           "verdict": "Equal"
         },
         "presence": {
@@ -79882,8 +79882,8 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
           "via": "get_input_thumbnail"
@@ -80233,8 +80233,8 @@
       "field": "audio",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14708)]",
+        "classification": "insufficient-evidence",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14708)]",
         "source": "manual-review"
       },
       "method": "sendAudio",
@@ -80244,11 +80244,11 @@
           "str:audio",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file",
-        "helper_kind": "default-if-empty",
+        "helper": "get_input_file/3",
+        "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -80263,16 +80263,16 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"default-if-empty\"]",
-          "verdict": "Different"
+          "detail": "expected_reject=true observed_kinds=[\"delegate-or-unknown\"]",
+          "verdict": "Unknown"
         },
         "presence": {
           "detail": "documented and directly observed",
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_input_file\"]; absent arg is defaulted/coerced server-side",
-          "verdict": "Different"
+          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "verdict": "Unknown"
         },
         "sentinel": {
           "detail": "no documented 0 sentinel",
@@ -80298,8 +80298,8 @@
             "str:audio",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14708,
           "via": ""
@@ -81478,7 +81478,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendAudio",
@@ -81487,7 +81487,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -81539,8 +81539,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -81549,7 +81549,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -82437,7 +82437,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -82447,7 +82447,7 @@
       },
       "method": "sendAudio",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -82499,8 +82499,8 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
           "via": "get_input_thumbnail"
@@ -82523,7 +82523,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file', 'downstream', 11368)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'downstream', 11368)]",
         "source": "manual-review"
       },
       "method": "sendAudio",
@@ -82533,8 +82533,8 @@
           "str:thumbnail",
           "CXXBoolLiteralExpr"
         ],
-        "helper": "get_input_file",
-        "helper_kind": "default-if-empty",
+        "helper": "get_input_file/3",
+        "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
       "overall": "Unknown",
@@ -82552,7 +82552,7 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=false observed_kinds=[\"default-if-empty\"]",
+          "detail": "expected_reject=false observed_kinds=[\"delegate-or-unknown\"]",
           "verdict": "Equal"
         },
         "presence": {
@@ -82587,8 +82587,8 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
           "via": "get_input_thumbnail"
@@ -83242,7 +83242,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_forum_topic_id', 'direct', 15271)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'direct', 15271)]",
         "source": "manual-review"
       },
       "method": "sendChatAction",
@@ -83251,7 +83251,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -83303,8 +83303,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -83313,7 +83313,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 15271,
@@ -84793,7 +84793,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_forum_topic_id)",
+      "detail": "C++ reads arg not in documented args (helpers: get_forum_topic_id/2)",
       "field": "message_thread_id",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -84803,7 +84803,7 @@
       },
       "method": "sendChecklist",
       "observed_helpers": [
-        "get_forum_topic_id"
+        "get_forum_topic_id/2"
       ],
       "overall": "Different",
       "properties": {
@@ -84854,7 +84854,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -86849,7 +86849,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendContact",
@@ -86858,7 +86858,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -86910,8 +86910,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -86920,7 +86920,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -89010,7 +89010,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendDice",
@@ -89019,7 +89019,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -89071,8 +89071,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -89081,7 +89081,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -91018,8 +91018,8 @@
       "field": "document",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14732)]",
+        "classification": "insufficient-evidence",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14732)]",
         "source": "manual-review"
       },
       "method": "sendDocument",
@@ -91029,11 +91029,11 @@
           "str:document",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file",
-        "helper_kind": "default-if-empty",
+        "helper": "get_input_file/3",
+        "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -91048,16 +91048,16 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"default-if-empty\"]",
-          "verdict": "Different"
+          "detail": "expected_reject=true observed_kinds=[\"delegate-or-unknown\"]",
+          "verdict": "Unknown"
         },
         "presence": {
           "detail": "documented and directly observed",
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_input_file\"]; absent arg is defaulted/coerced server-side",
-          "verdict": "Different"
+          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "verdict": "Unknown"
         },
         "sentinel": {
           "detail": "no documented 0 sentinel",
@@ -91083,8 +91083,8 @@
             "str:document",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14732,
           "via": ""
@@ -91274,7 +91274,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendDocument",
@@ -91283,7 +91283,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -91335,8 +91335,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -91345,7 +91345,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -92150,7 +92150,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -92160,7 +92160,7 @@
       },
       "method": "sendDocument",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -92212,8 +92212,8 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
           "via": "get_input_thumbnail"
@@ -92236,7 +92236,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file', 'downstream', 11368)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'downstream', 11368)]",
         "source": "manual-review"
       },
       "method": "sendDocument",
@@ -92246,8 +92246,8 @@
           "str:thumbnail",
           "CXXBoolLiteralExpr"
         ],
-        "helper": "get_input_file",
-        "helper_kind": "default-if-empty",
+        "helper": "get_input_file/3",
+        "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
       "overall": "Unknown",
@@ -92265,7 +92265,7 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=false observed_kinds=[\"default-if-empty\"]",
+          "detail": "expected_reject=false observed_kinds=[\"delegate-or-unknown\"]",
           "verdict": "Equal"
         },
         "presence": {
@@ -92300,8 +92300,8 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
           "via": "get_input_thumbnail"
@@ -93482,7 +93482,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendGame",
@@ -93491,7 +93491,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -93543,8 +93543,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -93553,7 +93553,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -96911,7 +96911,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendInvoice",
@@ -96920,7 +96920,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -96972,8 +96972,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -96982,7 +96982,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -100855,8 +100855,8 @@
       "field": "live_photo",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14763)]",
+        "classification": "insufficient-evidence",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14763)]",
         "source": "manual-review"
       },
       "method": "sendLivePhoto",
@@ -100866,11 +100866,11 @@
           "str:live_photo",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file",
-        "helper_kind": "default-if-empty",
+        "helper": "get_input_file/3",
+        "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -100885,16 +100885,16 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"default-if-empty\"]",
-          "verdict": "Different"
+          "detail": "expected_reject=true observed_kinds=[\"delegate-or-unknown\"]",
+          "verdict": "Unknown"
         },
         "presence": {
           "detail": "documented and directly observed",
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_input_file\"]; absent arg is defaulted/coerced server-side",
-          "verdict": "Different"
+          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "verdict": "Unknown"
         },
         "sentinel": {
           "detail": "no documented 0 sentinel",
@@ -100920,8 +100920,8 @@
             "str:live_photo",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14763,
           "via": ""
@@ -101027,7 +101027,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendLivePhoto",
@@ -101036,7 +101036,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -101088,8 +101088,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -101098,7 +101098,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -101277,8 +101277,8 @@
       "field": "photo",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14767)]",
+        "classification": "insufficient-evidence",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14767)]",
         "source": "manual-review"
       },
       "method": "sendLivePhoto",
@@ -101288,11 +101288,11 @@
           "str:photo",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file",
-        "helper_kind": "default-if-empty",
+        "helper": "get_input_file/3",
+        "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -101307,16 +101307,16 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"default-if-empty\"]",
-          "verdict": "Different"
+          "detail": "expected_reject=true observed_kinds=[\"delegate-or-unknown\"]",
+          "verdict": "Unknown"
         },
         "presence": {
           "detail": "documented and directly observed",
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_input_file\"]; absent arg is defaulted/coerced server-side",
-          "verdict": "Different"
+          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "verdict": "Unknown"
         },
         "sentinel": {
           "detail": "no documented 0 sentinel",
@@ -101342,8 +101342,8 @@
             "str:photo",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14767,
           "via": ""
@@ -103653,7 +103653,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendLocation",
@@ -103662,7 +103662,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -103714,8 +103714,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -103724,7 +103724,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -105591,7 +105591,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_forum_topic_id', 'direct', 15209)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'direct', 15209)]",
         "source": "manual-review"
       },
       "method": "sendMediaGroup",
@@ -105600,7 +105600,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -105652,8 +105652,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -105662,7 +105662,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 15209,
@@ -107519,7 +107519,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendMessage",
@@ -107528,7 +107528,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -107580,8 +107580,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -107590,7 +107590,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -108407,7 +108407,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'required': 'Unknown', 'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_message_text', 'downstream', 12636)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'required': 'Unknown', 'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_message_text/4', 'downstream', 12636)]",
         "source": "manual-review"
       },
       "method": "sendMessage",
@@ -108418,7 +108418,7 @@
           "ref:query+str:parse_mode",
           "ref:get_input_entities+ref:query+str:entities"
         ],
-        "helper": "get_input_message_text",
+        "helper": "get_input_message_text/4",
         "helper_kind": "reject-if-empty",
         "reads": 1
       },
@@ -108445,7 +108445,7 @@
           "verdict": "Unknown"
         },
         "required": {
-          "detail": "reject-kind reads present but none is the strong get_required_string_arg form: [\"get_input_message_text\"]",
+          "detail": "reject-kind reads present but none is the strong get_required_string_arg form: [\"get_input_message_text/4\"]",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -108473,7 +108473,7 @@
             "ref:query+str:parse_mode",
             "ref:get_input_entities+ref:query+str:entities"
           ],
-          "helper": "get_input_message_text",
+          "helper": "get_input_message_text/4",
           "helper_kind": "reject-if-empty",
           "layer": "downstream",
           "line": 12636,
@@ -109302,7 +109302,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_forum_topic_id', 'direct', 15302)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'direct', 15302)]",
         "source": "manual-review"
       },
       "method": "sendMessageDraft",
@@ -109311,7 +109311,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -109363,8 +109363,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -109373,7 +109373,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 15302,
@@ -111077,7 +111077,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendPaidMedia",
@@ -111086,7 +111086,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -111138,8 +111138,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -111148,7 +111148,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -113609,7 +113609,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendPhoto",
@@ -113618,7 +113618,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -113670,8 +113670,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -113680,7 +113680,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -113859,8 +113859,8 @@
       "field": "photo",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14748)]",
+        "classification": "insufficient-evidence",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14748)]",
         "source": "manual-review"
       },
       "method": "sendPhoto",
@@ -113870,11 +113870,11 @@
           "str:photo",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file",
-        "helper_kind": "default-if-empty",
+        "helper": "get_input_file/3",
+        "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -113889,16 +113889,16 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"default-if-empty\"]",
-          "verdict": "Different"
+          "detail": "expected_reject=true observed_kinds=[\"delegate-or-unknown\"]",
+          "verdict": "Unknown"
         },
         "presence": {
           "detail": "documented and directly observed",
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_input_file\"]; absent arg is defaulted/coerced server-side",
-          "verdict": "Different"
+          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "verdict": "Unknown"
         },
         "sentinel": {
           "detail": "no documented 0 sentinel",
@@ -113924,8 +113924,8 @@
             "str:photo",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14748,
           "via": ""
@@ -116727,7 +116727,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_poll_media', 'direct', 14947)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_poll_media/2', 'direct', 14947)]",
         "source": "manual-review"
       },
       "method": "sendPoll",
@@ -116736,7 +116736,7 @@
           "ref:query",
           "str:explanation_media"
         ],
-        "helper": "get_input_poll_media",
+        "helper": "get_input_poll_media/2",
         "helper_kind": "delegate-parser",
         "reads": 1
       },
@@ -116789,7 +116789,7 @@
             "ref:query",
             "str:explanation_media"
           ],
-          "helper": "get_input_poll_media",
+          "helper": "get_input_poll_media/2",
           "helper_kind": "delegate-parser",
           "layer": "direct",
           "line": 14947,
@@ -117164,7 +117164,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_poll_media', 'direct', 14991), ('get_input_poll_media', 'downstream', 13796)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_poll_media/2', 'direct', 14991), ('get_input_poll_media/3', 'downstream', 13796)]",
         "source": "manual-review"
       },
       "method": "sendPoll",
@@ -117173,7 +117173,7 @@
           "ref:query",
           "str:media"
         ],
-        "helper": "get_input_poll_media",
+        "helper": "get_input_poll_media/2",
         "helper_kind": "delegate-parser",
         "reads": 1
       },
@@ -117226,7 +117226,7 @@
             "ref:query",
             "str:media"
           ],
-          "helper": "get_input_poll_media",
+          "helper": "get_input_poll_media/2",
           "helper_kind": "delegate-parser",
           "layer": "direct",
           "line": 14991,
@@ -117238,7 +117238,7 @@
             "ref:object+str:media",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_poll_media",
+          "helper": "get_input_poll_media/3",
           "helper_kind": "delegate-parser",
           "layer": "downstream",
           "line": 13796,
@@ -117433,7 +117433,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendPoll",
@@ -117442,7 +117442,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -117494,8 +117494,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -117504,7 +117504,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -120186,7 +120186,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendRichMessage",
@@ -120195,7 +120195,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -120247,8 +120247,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -120257,7 +120257,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -121062,7 +121062,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -121072,7 +121072,7 @@
       },
       "method": "sendRichMessage",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -121124,8 +121124,8 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
           "via": "get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail"
@@ -121136,7 +121136,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumbnail",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -121146,7 +121146,7 @@
       },
       "method": "sendRichMessage",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -121198,8 +121198,8 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
           "via": "get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail"
@@ -122163,7 +122163,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown'}; reads: [('get_forum_topic_id', 'direct', 15321)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'direct', 15321)]",
         "source": "manual-review"
       },
       "method": "sendRichMessageDraft",
@@ -122172,7 +122172,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -122224,8 +122224,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -122234,7 +122234,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 15321,
@@ -122484,7 +122484,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -122494,7 +122494,7 @@
       },
       "method": "sendRichMessageDraft",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -122546,8 +122546,8 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
           "via": "get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail"
@@ -122558,7 +122558,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumbnail",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -122568,7 +122568,7 @@
       },
       "method": "sendRichMessageDraft",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -122620,8 +122620,8 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
           "via": "get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail"
@@ -123968,7 +123968,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendSharedWidget",
@@ -123977,7 +123977,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -124029,8 +124029,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -124039,7 +124039,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -126209,7 +126209,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendSticker",
@@ -126218,7 +126218,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -126270,8 +126270,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -126280,7 +126280,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -126928,8 +126928,8 @@
       "field": "sticker",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14783)]",
+        "classification": "insufficient-evidence",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14783)]",
         "source": "manual-review"
       },
       "method": "sendSticker",
@@ -126939,11 +126939,11 @@
           "str:sticker",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file",
-        "helper_kind": "default-if-empty",
+        "helper": "get_input_file/3",
+        "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -126958,16 +126958,16 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"default-if-empty\"]",
-          "verdict": "Different"
+          "detail": "expected_reject=true observed_kinds=[\"delegate-or-unknown\"]",
+          "verdict": "Unknown"
         },
         "presence": {
           "detail": "documented and directly observed",
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_input_file\"]; absent arg is defaulted/coerced server-side",
-          "verdict": "Different"
+          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "verdict": "Unknown"
         },
         "sentinel": {
           "detail": "no documented 0 sentinel",
@@ -126993,8 +126993,8 @@
             "str:sticker",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14783,
           "via": ""
@@ -128866,7 +128866,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendVenue",
@@ -128875,7 +128875,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -128927,8 +128927,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -128937,7 +128937,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -130693,7 +130693,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14803)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14803)]",
         "source": "manual-review"
       },
       "method": "sendVideo",
@@ -130703,8 +130703,8 @@
           "str:cover",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file",
-        "helper_kind": "default-if-empty",
+        "helper": "get_input_file/3",
+        "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
       "overall": "Unknown",
@@ -130722,7 +130722,7 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=false observed_kinds=[\"default-if-empty\"]",
+          "detail": "expected_reject=false observed_kinds=[\"delegate-or-unknown\"]",
           "verdict": "Equal"
         },
         "presence": {
@@ -130757,8 +130757,8 @@
             "str:cover",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14803,
           "via": ""
@@ -131413,7 +131413,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendVideo",
@@ -131422,7 +131422,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -131474,8 +131474,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -131484,7 +131484,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -132565,7 +132565,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -132575,7 +132575,7 @@
       },
       "method": "sendVideo",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -132627,8 +132627,8 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
           "via": "get_input_thumbnail"
@@ -132651,7 +132651,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file', 'downstream', 11368)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'downstream', 11368)]",
         "source": "manual-review"
       },
       "method": "sendVideo",
@@ -132661,8 +132661,8 @@
           "str:thumbnail",
           "CXXBoolLiteralExpr"
         ],
-        "helper": "get_input_file",
-        "helper_kind": "default-if-empty",
+        "helper": "get_input_file/3",
+        "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
       "overall": "Unknown",
@@ -132680,7 +132680,7 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=false observed_kinds=[\"default-if-empty\"]",
+          "detail": "expected_reject=false observed_kinds=[\"delegate-or-unknown\"]",
           "verdict": "Equal"
         },
         "presence": {
@@ -132715,8 +132715,8 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
           "via": "get_input_thumbnail"
@@ -132738,8 +132738,8 @@
       "field": "video",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14795)]",
+        "classification": "insufficient-evidence",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14795)]",
         "source": "manual-review"
       },
       "method": "sendVideo",
@@ -132749,11 +132749,11 @@
           "str:video",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file",
-        "helper_kind": "default-if-empty",
+        "helper": "get_input_file/3",
+        "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -132768,16 +132768,16 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"default-if-empty\"]",
-          "verdict": "Different"
+          "detail": "expected_reject=true observed_kinds=[\"delegate-or-unknown\"]",
+          "verdict": "Unknown"
         },
         "presence": {
           "detail": "documented and directly observed",
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_input_file\"]; absent arg is defaulted/coerced server-side",
-          "verdict": "Different"
+          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "verdict": "Unknown"
         },
         "sentinel": {
           "detail": "no documented 0 sentinel",
@@ -132803,8 +132803,8 @@
             "str:video",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14795,
           "via": ""
@@ -134237,7 +134237,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendVideoNote",
@@ -134246,7 +134246,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -134298,8 +134298,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -134308,7 +134308,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -135029,7 +135029,7 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
@@ -135039,7 +135039,7 @@
       },
       "method": "sendVideoNote",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -135091,8 +135091,8 @@
             "str:thumb",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11370,
           "via": "get_input_thumbnail"
@@ -135115,7 +135115,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file', 'downstream', 11368)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'downstream', 11368)]",
         "source": "manual-review"
       },
       "method": "sendVideoNote",
@@ -135125,8 +135125,8 @@
           "str:thumbnail",
           "CXXBoolLiteralExpr"
         ],
-        "helper": "get_input_file",
-        "helper_kind": "default-if-empty",
+        "helper": "get_input_file/3",
+        "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
       "overall": "Unknown",
@@ -135144,7 +135144,7 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=false observed_kinds=[\"default-if-empty\"]",
+          "detail": "expected_reject=false observed_kinds=[\"delegate-or-unknown\"]",
           "verdict": "Equal"
         },
         "presence": {
@@ -135179,8 +135179,8 @@
             "str:thumbnail",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "downstream",
           "line": 11368,
           "via": "get_input_thumbnail"
@@ -135202,8 +135202,8 @@
       "field": "video_note",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14819)]",
+        "classification": "insufficient-evidence",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14819)]",
         "source": "manual-review"
       },
       "method": "sendVideoNote",
@@ -135213,11 +135213,11 @@
           "str:video_note",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file",
-        "helper_kind": "default-if-empty",
+        "helper": "get_input_file/3",
+        "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -135232,16 +135232,16 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"default-if-empty\"]",
-          "verdict": "Different"
+          "detail": "expected_reject=true observed_kinds=[\"delegate-or-unknown\"]",
+          "verdict": "Unknown"
         },
         "presence": {
           "detail": "documented and directly observed",
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_input_file\"]; absent arg is defaulted/coerced server-side",
-          "verdict": "Different"
+          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "verdict": "Unknown"
         },
         "sentinel": {
           "detail": "no documented 0 sentinel",
@@ -135267,8 +135267,8 @@
             "str:video_note",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14819,
           "via": ""
@@ -136675,7 +136675,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendVoice",
@@ -136684,7 +136684,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -136736,8 +136736,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -136746,7 +136746,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -137562,8 +137562,8 @@
       "field": "voice",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 14834)]",
+        "classification": "insufficient-evidence",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 14834)]",
         "source": "manual-review"
       },
       "method": "sendVoice",
@@ -137573,11 +137573,11 @@
           "str:voice",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file",
-        "helper_kind": "default-if-empty",
+        "helper": "get_input_file/3",
+        "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -137592,16 +137592,16 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"default-if-empty\"]",
-          "verdict": "Different"
+          "detail": "expected_reject=true observed_kinds=[\"delegate-or-unknown\"]",
+          "verdict": "Unknown"
         },
         "presence": {
           "detail": "documented and directly observed",
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_input_file\"]; absent arg is defaulted/coerced server-side",
-          "verdict": "Different"
+          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "verdict": "Unknown"
         },
         "sentinel": {
           "detail": "no documented 0 sentinel",
@@ -137627,8 +137627,8 @@
             "str:voice",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 14834,
           "via": ""
@@ -139330,7 +139330,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown'}; reads: [('get_forum_topic_id', 'downstream', 18128)]",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2', 'downstream', 18128)]",
         "source": "manual-review"
       },
       "method": "sendWidget",
@@ -139339,7 +139339,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -139391,8 +139391,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -139401,7 +139401,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "downstream",
           "line": 18128,
@@ -145251,7 +145251,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 16755), ('direct-query-arg', 'direct', 16757)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 16755), ('direct-query-arg', 'direct', 16757)]",
         "source": "manual-review"
       },
       "method": "setChatPhoto",
@@ -145261,8 +145261,8 @@
           "str:photo",
           "CXXBoolLiteralExpr"
         ],
-        "helper": "get_input_file",
-        "helper_kind": "default-if-empty",
+        "helper": "get_input_file/3",
+        "helper_kind": "delegate-or-unknown",
         "reads": 2
       },
       "overall": "Unknown",
@@ -145280,7 +145280,7 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"default-if-empty\", \"\"]",
+          "detail": "expected_reject=true observed_kinds=[\"delegate-or-unknown\", \"\"]",
           "verdict": "Unknown"
         },
         "presence": {
@@ -145288,7 +145288,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"get_input_file\", \"direct-query-arg\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"get_input_file/3\", \"direct-query-arg\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -145315,8 +145315,8 @@
             "str:photo",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 16755,
           "via": ""
@@ -152738,7 +152738,7 @@
     },
     {
       "classification": "insufficient-evidence",
-      "detail": "documented required=false but C++ helper get_mask_position (reject-if-empty) rejects absent; may be conditional call",
+      "detail": "documented required=false but C++ helper get_mask_position/2 (reject-if-empty) rejects absent; may be conditional call",
       "documented": {
         "default": null,
         "kind": "reference",
@@ -152750,7 +152750,7 @@
       "legacy_status": "optional-vs-reject-helper",
       "manual_classification": {
         "classification": "conditional-call-either-or",
-        "evidence": "documented optional but read via get_mask_position at Client.cpp:17669; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(input_file, get_sticker_input_file(query.get())); | TRY_RESULT(mask_position, get_mask_position(query.get(), \"mask_position\")); | ",
+        "evidence": "documented optional but read via get_mask_position/2 at Client.cpp:17669; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(input_file, get_sticker_input_file(query.get())); | TRY_RESULT(mask_position, get_mask_position(query.get(), \"mask_position\")); | ",
         "source": "manual-review"
       },
       "method": "setStickerMaskPosition",
@@ -152759,7 +152759,7 @@
           "ref:query",
           "str:mask_position"
         ],
-        "helper": "get_mask_position",
+        "helper": "get_mask_position/2",
         "helper_kind": "reject-if-empty",
         "reads": 1
       },
@@ -152786,7 +152786,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "mixed reads [\"get_mask_position\"]; rejecting reads may be conditional",
+          "detail": "mixed reads [\"get_mask_position/2\"]; rejecting reads may be conditional",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -152812,7 +152812,7 @@
             "ref:query",
             "str:mask_position"
           ],
-          "helper": "get_mask_position",
+          "helper": "get_mask_position/2",
           "helper_kind": "reject-if-empty",
           "layer": "direct",
           "line": 17669,
@@ -153271,17 +153271,17 @@
     },
     {
       "classification": "legacy-or-undocumented",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "thumb",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
         "classification": "undocumented-behavior",
-        "evidence": "C++ handler reads thumb (helper get_input_file at Client.cpp:17582); absent from documented args and from the method section of frozen HTML",
+        "evidence": "C++ handler reads thumb (helper get_input_file/3 at Client.cpp:17582); absent from documented args and from the method section of frozen HTML",
         "source": "manual-review"
       },
       "method": "setStickerSetThumbnail",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -153333,8 +153333,8 @@
             "str:thumb",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 17582,
           "via": ""
@@ -153356,7 +153356,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_file', 'direct', 17580)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 17580)]",
         "source": "manual-review"
       },
       "method": "setStickerSetThumbnail",
@@ -153366,8 +153366,8 @@
           "str:thumbnail",
           "CXXDefaultArgExpr"
         ],
-        "helper": "get_input_file",
-        "helper_kind": "default-if-empty",
+        "helper": "get_input_file/3",
+        "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
       "overall": "Unknown",
@@ -153385,7 +153385,7 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=false observed_kinds=[\"default-if-empty\"]",
+          "detail": "expected_reject=false observed_kinds=[\"delegate-or-unknown\"]",
           "verdict": "Equal"
         },
         "presence": {
@@ -153420,8 +153420,8 @@
             "str:thumbnail",
             "CXXDefaultArgExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 17580,
           "via": ""
@@ -160492,7 +160492,7 @@
     },
     {
       "classification": "doc-required-vs-cpp-optional-or-unobserved",
-      "detail": "documented required=true but C++ helper get_forum_topic_id (default-if-empty) does not reject absent",
+      "detail": "documented required=true but C++ helper get_forum_topic_id/2 (default-if-empty) does not reject absent",
       "documented": {
         "default": null,
         "kind": "integer",
@@ -160503,8 +160503,8 @@
       "field": "message_thread_id",
       "legacy_status": "required-mismatch",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence-lenient",
-        "evidence": "get_forum_topic_id returns 0 (general topic) when absent/negative (Client.cpp:17029); documented required=true",
+        "classification": "insufficient-evidence",
+        "evidence": "helper get_forum_topic_id/2 at Client.cpp:17029 does not reject absent; documented required=true",
         "source": "manual-review"
       },
       "method": "unpinAllForumTopicMessages",
@@ -160513,7 +160513,7 @@
           "ref:query",
           "str:message_thread_id"
         ],
-        "helper": "get_forum_topic_id",
+        "helper": "get_forum_topic_id/2",
         "helper_kind": "default-if-empty",
         "reads": 1
       },
@@ -160549,7 +160549,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_forum_topic_id\"]; absent arg is defaulted/coerced server-side",
+          "detail": "only lenient reads [\"get_forum_topic_id/2\"]; absent arg is defaulted/coerced server-side",
           "verdict": "Different"
         },
         "sentinel": {
@@ -160565,8 +160565,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind integer",
-          "verdict": "Equal"
+          "detail": "helper families [None] vs documented kind integer",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -160575,7 +160575,7 @@
             "ref:query",
             "str:message_thread_id"
           ],
-          "helper": "get_forum_topic_id",
+          "helper": "get_forum_topic_id/2",
           "helper_kind": "default-if-empty",
           "layer": "direct",
           "line": 17029,
@@ -162468,17 +162468,17 @@
     },
     {
       "classification": "legacy-or-undocumented",
-      "detail": "C++ reads arg not in documented args (helpers: get_input_file)",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3)",
       "field": "png_sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
         "classification": "undocumented-behavior",
-        "evidence": "C++ handler reads png_sticker (helper get_input_file at Client.cpp:17504); absent from documented args and from the method section of frozen HTML",
+        "evidence": "C++ handler reads png_sticker (helper get_input_file/3 at Client.cpp:17504); absent from documented args and from the method section of frozen HTML",
         "source": "manual-review"
       },
       "method": "uploadStickerFile",
       "observed_helpers": [
-        "get_input_file"
+        "get_input_file/3"
       ],
       "overall": "Different",
       "properties": {
@@ -162491,8 +162491,8 @@
           "verdict": "NotApplicable"
         },
         "dependencies": {
-          "detail": "condition on sticker via has_arg-else guards png_sticker",
-          "verdict": "Unknown"
+          "detail": "",
+          "verdict": "NotApplicable"
         },
         "operational": {
           "detail": "no documented arg",
@@ -162530,8 +162530,8 @@
             "str:png_sticker",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 17504,
           "via": ""
@@ -162552,8 +162552,8 @@
       "field": "sticker",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'dependencies': 'Unknown', 'operational': 'Different', 'required': 'Different', 'type': 'Unknown'}; reads: [('get_input_file', 'direct', 17501)]",
+        "classification": "insufficient-evidence",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown', 'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3', 'direct', 17501)]",
         "source": "manual-review"
       },
       "method": "uploadStickerFile",
@@ -162563,11 +162563,11 @@
           "str:sticker",
           "CXXBoolLiteralExpr"
         ],
-        "helper": "get_input_file",
-        "helper_kind": "default-if-empty",
+        "helper": "get_input_file/3",
+        "helper_kind": "delegate-or-unknown",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -162578,20 +162578,20 @@
           "verdict": "NotApplicable"
         },
         "dependencies": {
-          "detail": "condition on sticker via has_arg guards sticker,sticker_format; condition on sticker via has_arg-else guards png_sticker",
+          "detail": "condition on sticker via has_arg guards sticker_format",
           "verdict": "Unknown"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"default-if-empty\"]",
-          "verdict": "Different"
+          "detail": "expected_reject=true observed_kinds=[\"delegate-or-unknown\"]",
+          "verdict": "Unknown"
         },
         "presence": {
           "detail": "documented and directly observed",
           "verdict": "Equal"
         },
         "required": {
-          "detail": "only lenient reads [\"get_input_file\"]; absent arg is defaulted/coerced server-side",
-          "verdict": "Different"
+          "detail": "no rejecting read among [\"get_input_file/3\"]; validation may occur downstream (unevidenced here)",
+          "verdict": "Unknown"
         },
         "sentinel": {
           "detail": "no documented 0 sentinel",
@@ -162617,8 +162617,8 @@
             "str:sticker",
             "CXXBoolLiteralExpr"
           ],
-          "helper": "get_input_file",
-          "helper_kind": "default-if-empty",
+          "helper": "get_input_file/3",
+          "helper_kind": "delegate-or-unknown",
           "layer": "direct",
           "line": 17501,
           "via": ""
@@ -162663,7 +162663,7 @@
           "verdict": "NotApplicable"
         },
         "dependencies": {
-          "detail": "condition on sticker via has_arg guards sticker,sticker_format",
+          "detail": "condition on sticker via has_arg guards sticker_format",
           "verdict": "Unknown"
         },
         "operational": {
@@ -179203,11 +179203,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_media",
-      "detail": "request-side object; decoded by C++ helper get_input_media (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputMediaAnimation",
@@ -179225,11 +179225,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_media",
-      "detail": "request-side object; decoded by C++ helper get_input_media (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputMediaAudio",
@@ -179247,11 +179247,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_media",
-      "detail": "request-side object; decoded by C++ helper get_input_media (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputMediaDocument",
@@ -179269,11 +179269,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_media",
-      "detail": "request-side object; decoded by C++ helper get_input_media (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputMediaLink",
@@ -179291,11 +179291,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_media",
-      "detail": "request-side object; decoded by C++ helper get_input_media (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputMediaLivePhoto",
@@ -179313,11 +179313,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_media",
-      "detail": "request-side object; decoded by C++ helper get_input_media (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputMediaLocation",
@@ -179335,11 +179335,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_media",
-      "detail": "request-side object; decoded by C++ helper get_input_media (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputMediaPhoto",
@@ -179357,11 +179357,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_media",
-      "detail": "request-side object; decoded by C++ helper get_input_media (no serializer by design)",
+      "decoder_helper": "get_poll_media_sticker_set_ids",
+      "detail": "request-side object; decoded by C++ helper get_poll_media_sticker_set_ids (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper get_poll_media_sticker_set_ids; no serializer exists by design (request-side object; decoded by C++ helper get_poll_media_sticker_set_ids (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputMediaSticker",
@@ -179379,11 +179379,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_media",
-      "detail": "request-side object; decoded by C++ helper get_input_media (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputMediaVenue",
@@ -179401,11 +179401,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_media",
-      "detail": "request-side object; decoded by C++ helper get_input_media (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputMediaVideo",
@@ -179423,11 +179423,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_media",
-      "detail": "request-side object; decoded by C++ helper get_input_media (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_media (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputMediaVoiceNote",
@@ -179574,11 +179574,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_file",
-      "detail": "request-side object; decoded by C++ helper get_input_file (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_file; no serializer exists by design (request-side object; decoded by C++ helper get_input_file (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputProfilePhotoStatic",
@@ -179596,11 +179596,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_file",
-      "detail": "request-side object; decoded by C++ helper get_input_file (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_file; no serializer exists by design (request-side object; decoded by C++ helper get_input_file (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputProfilePhotoAnimated",
@@ -179639,11 +179639,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_story_content",
-      "detail": "request-side object; decoded by C++ helper get_input_story_content (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_story_content; no serializer exists by design (request-side object; decoded by C++ helper get_input_story_content (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputStoryContentPhoto",
@@ -179661,11 +179661,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_story_content",
-      "detail": "request-side object; decoded by C++ helper get_input_story_content (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_story_content; no serializer exists by design (request-side object; decoded by C++ helper get_input_story_content (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputStoryContentVideo",
@@ -180225,11 +180225,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_input_rich_message",
-      "detail": "request-side object; decoded by C++ helper get_input_rich_message (no serializer by design)",
+      "decoder_helper": "get_input_rich_message/1",
+      "detail": "request-side object; decoded by C++ helper get_input_rich_message/1 (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_input_rich_message; no serializer exists by design (request-side object; decoded by C++ helper get_input_rich_message (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper get_input_rich_message/1; no serializer exists by design (request-side object; decoded by C++ helper get_input_rich_message/1 (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InputRichMessage",
@@ -182303,11 +182303,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_result",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_result (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultArticle",
@@ -182325,11 +182325,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_result",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_result (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultPhoto",
@@ -182347,11 +182347,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_result",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_result (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultGif",
@@ -182369,11 +182369,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_result",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_result (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultMpeg4Gif",
@@ -182391,11 +182391,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_result",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_result (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultVideo",
@@ -182413,11 +182413,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_result",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_result (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultAudio",
@@ -182435,11 +182435,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_result",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_result (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultVoice",
@@ -182457,11 +182457,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_result",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_result (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultDocument",
@@ -182479,11 +182479,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_result",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_result (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultLocation",
@@ -182501,11 +182501,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_result",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_result (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultVenue",
@@ -182523,11 +182523,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_result",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_result (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultContact",
@@ -182545,11 +182545,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_result",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_result (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultGame",
@@ -182567,11 +182567,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_result",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_result (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultCachedPhoto",
@@ -182589,11 +182589,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_result",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_result (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultCachedGif",
@@ -182611,11 +182611,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_result",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_result (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultCachedMpeg4Gif",
@@ -182633,11 +182633,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_result",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_result (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultCachedSticker",
@@ -182655,11 +182655,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_result",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_result (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultCachedDocument",
@@ -182677,11 +182677,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_result",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_result (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultCachedVideo",
@@ -182699,11 +182699,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_result",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_result (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultCachedVoice",
@@ -182721,11 +182721,11 @@
     },
     {
       "classification": "input-only",
-      "decoder_helper": "get_inline_query_result",
-      "detail": "request-side object; decoded by C++ helper get_inline_query_result (no serializer by design)",
+      "decoder_helper": null,
+      "detail": "request-side object; decoded by C++ helper (none matched) (no serializer by design)",
       "manual_classification": {
         "classification": "input-only-decoder",
-        "evidence": "request-side object decoded by C++ helper get_inline_query_result; no serializer exists by design (request-side object; decoded by C++ helper get_inline_query_result (no serializer by design))",
+        "evidence": "request-side object decoded by C++ helper (none matched); no serializer exists by design (request-side object; decoded by C++ helper (none matched) (no serializer by design))",
         "source": "manual-review"
       },
       "object": "InlineQueryResultCachedAudio",
