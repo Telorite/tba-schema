@@ -59,7 +59,7 @@ extractor/parser/semantics layers above it.
   ignored pinned-docs test against that HTML.
 - Final `Cargo.lock` SHA-256
   `0ec5ff97a1fc0887f290e7f29840d88148b66da949258001037464cdcd233a29`.
-- Fixed snapshot `provider/` Git tree: `TREEHASH_TODO`.
+- Fixed snapshot `provider/` Git tree: `0bd733b4bd8a229ec3bae514edb5483bc87aa9c8`.
   The predecessor at `09f643c` had Git tree `c5f6fe667b46aa4c1598a609ccbbf1e225d17274`;
   the predecessor at `463bffc` had Git tree `018f6eb9756e36be8098644a640dead02d6dfb0e`;
   the predecessor at `f31b8eab` had Git tree `4ff3c58490e49d8cf7fbf4bdfaab5c8685f6a612`;
