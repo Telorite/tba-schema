@@ -258,7 +258,8 @@ impl Ctx {
             let text = std::fs::read_to_string(&cache).map_err(|e| e.to_string())?;
             return Ok(serde_json::from_str(&text).map_err(|e| e.to_string())?);
         }
-        let mut cmd = Command::new("/usr/bin/clang++");
+        let clang = std::env::var_os("CLANGXX").unwrap_or_else(|| "/usr/bin/clang++".into());
+        let mut cmd = Command::new(clang);
         cmd.args(&self.entry_args)
             .args(["-Xclang", "-ast-dump=json", "-Xclang", &format!("-ast-dump-filter={filter}"), "-fsyntax-only"])
             .current_dir(&self.entry_dir);
@@ -1323,7 +1324,7 @@ fn main() {
             });
         }
     }
-    // Downstream expansion (depth 2): arg reads performed by
+    // Downstream expansion (call-graph fixpoint): arg reads performed by
     // delegated Client methods (do_*, get_input_*, process_* calls)
     // reachable from each handler, attributed via the chain.
     {
@@ -1338,42 +1339,41 @@ fn main() {
             }
             set.into_iter().collect()
         };
-        for depth in 0..2 {
-            let wanted: Vec<String> = {
-                let mut set = BTreeSet::new();
-                let mut srcs: Vec<&MethodFact> = Vec::new();
-                if depth == 0 {
-                    srcs = methods.iter().collect::<Vec<_>>();
-                }
-                for m in &srcs {
-                    for d in &m.delegates {
-                        if !fn_cache.contains_key(d) {
-                            set.insert(d.clone());
-                        }
-                    }
-                }
-                if depth == 1 {
-                    for (_, (_, dels, _, _)) in &fn_cache {
-                        for d in dels {
-                            if !fn_cache.contains_key(d) {
-                                set.insert(d.clone());
-                            }
-                        }
-                    }
-                }
-                set.into_iter().collect()
-            };
-            if wanted.is_empty() {
-                break;
+        // Fixpoint expansion: repeatedly expand delegates of
+        // newly cached functions until closure or budget. Cycles
+        // terminate via the cache key set; the budget boundary is
+        // reported as a diagnostic, never silently dropped.
+        let mut frontier: BTreeSet<String> = BTreeSet::new();
+        for m in &methods {
+            for d in &m.delegates {
+                frontier.insert(d.clone());
             }
+        }
+        let mut wave = 0usize;
+        while !frontier.is_empty() && wave < 32 && fn_cache.len() < 800 {
+            wave += 1;
+            let wanted: Vec<String> = frontier.iter().cloned().collect();
+            frontier.clear();
             let results = parallel_map(wanted, 8, |callee| {
                 let (facts, diags) = handler_facts(&ctx, callee, &helper_kind, &consts);
                 (callee.clone(), facts.reads, facts.delegates, facts.request_types, facts.response_serializers, diags)
             });
             for (callee, reads, dels, reqs, sers, diags) in results {
                 diagnostics.extend(diags);
+                for d in &dels {
+                    if !fn_cache.contains_key(d) {
+                        frontier.insert(d.clone());
+                    }
+                }
                 fn_cache.insert(callee, (reads, dels, reqs, sers));
             }
+        }
+        if !frontier.is_empty() {
+            diagnostics.push(format!(
+                "downstream fixpoint budget exhausted: {} reachable functions not expanded (sample: {:?})",
+                frontier.len(),
+                frontier.iter().take(5).collect::<Vec<_>>()
+            ));
         }
         let _ = collect_delegates(&methods);
         for m in &mut methods {
@@ -1490,9 +1490,10 @@ mod tests {
         let objs = vec![json!({"kind": "CXXMethodDecl", "name": "init_methods",
             "inner": [emplace("getme", "process_get_me_query"),
                       emplace("getchatmembercount", "process_get_chat_member_count_query"),
-                      emplace("getchatmemberscount", "process_get_chat_member_count_query")]})];
+                      emplace("getchatmemberscount", "process_get_chat_member_count_query"),
+                      emplace("getme", "process_other_query")]})];
         let pairs = inventory_from_objs(&objs, &|_| None);
-        assert_eq!(pairs.len(), 3);
+        assert_eq!(pairs.len(), 3, "duplicate name must keep first registration");
         assert_eq!(pairs[0].0, "getchatmembercount");
         assert_eq!(pairs[2].1, "process_get_me_query");
     }
@@ -1548,6 +1549,31 @@ mod tests {
         assert_eq!(classify_from_objs(&reject_body, "get_required_string_arg").kind, "reject-if-empty");
         let decl_only = vec![json!({"kind": "CXXMethodDecl", "name": "get_integer_arg", "inner": []})];
         assert_eq!(classify_from_objs(&decl_only, "get_integer_arg").kind, "no-definition");
+    }
+
+    #[test]
+    fn classify_error_only_body_is_reject_not_reject_if_empty() {
+        let body = vec![json!({"kind": "CXXMethodDecl", "name": "get_something", "inner": [
+            {"kind": "CompoundStmt", "inner": [call("Error", vec![intlit("400")])]}
+        ]})];
+        assert_eq!(classify_from_objs(&body, "get_something").kind, "reject");
+    }
+
+    #[test]
+    fn negative_default_literal_keeps_sign_and_nonquery_first_arg_drops_read() {
+        let neg = json!({"kind": "UnaryOperator", "opcode": "-", "inner": [intlit("1")]});
+        let handler = vec![json!({"kind": "CXXMethodDecl", "name": "process_neg", "inner": [
+            {"kind": "CompoundStmt", "inner": [
+                call("get_integer_arg", vec![declref("query"), strlit("position"), neg.clone(), intlit("0"), intlit("9")]),
+                call("get_integer_arg", vec![declref("x"), strlit("skipped"), intlit("5"), intlit("0"), intlit("9")])
+            ]}
+        ]})];
+        let helpers: HashMap<String, String> = HashMap::from([("get_integer_arg".into(), "clamp".into())]);
+        let consts: BTreeMap<String, i64> = BTreeMap::new();
+        let facts = handler_facts_from_objs(&handler, &helpers, &consts, &|_| None);
+        let pos = facts.reads.iter().find(|f| f.field == "position").expect("position read");
+        assert!(pos.args.iter().any(|a| a == "int:-1"), "{:?}", pos.args);
+        assert!(facts.reads.iter().all(|f| f.field != "skipped"), "non-query first arg must not become a read");
     }
 
     #[test]

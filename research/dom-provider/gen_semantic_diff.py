@@ -81,6 +81,12 @@ def classify(name, before, after):
                 return "sentinel-zero"
             if set(b_one) < set(a_one):
                 return "numeric-enum-arithmetic"
+        # Integer always-const captured as singleton one_of.
+        if bt.get("kind") == "integer" and not b_one and len(a_one) == 1:
+            return "integer-const-captured"
+        # Bounds newly captured from HTML range statements.
+        if any(bt.get(k) is None and at.get(k) is not None for k in ("min", "max", "min_len", "max_len")) and not b_one and not a_one:
+            return "bounds-captured"
         if at.get("default") is not None and bt.get("default") is None and len(a_one) > len(b_one):
             return "enum+default-captured"
         if at.get("default") is not None and bt.get("default") is None:

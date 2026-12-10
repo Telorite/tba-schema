@@ -93,6 +93,7 @@ fn main() {
     }
 
     let mut diffs: Vec<Value> = Vec::new();
+    let mut method_assessments: Vec<Value> = Vec::new();
     let mut counts: BTreeMap<String, usize> = BTreeMap::new();
     let mut bump = |counts: &mut BTreeMap<String, usize>, k: &str| {
         *counts.entry(k.to_string()).or_insert(0) += 1;
@@ -139,6 +140,53 @@ fn main() {
                     let man = manual_class(&key);
                     let mut entry =
                         compare_arg(fname, da.copied(), oa_list.map(|v| v.as_slice()), &helper_kind);
+                    {
+                        let mut all_reads: Vec<&Value> = Vec::new();
+                        if let Some(rs) = obs_args.get(fname) { all_reads.extend(rs.iter()); }
+                        if let Some(rs) = downstream_args.get(fname) { all_reads.extend(rs.iter()); }
+                        let dep_notes: Vec<String> = arr(o, "dependencies")
+                            .iter()
+                            .filter(|dep| {
+                                s(dep, "condition_field") == *fname
+                                    || arr(dep, "conditioned_fields")
+                                        .iter()
+                                        .any(|f| f.as_str() == Some(fname.as_str()))
+                            })
+                            .map(|dep| format!("condition on {} via {} guards {}", s(dep, "condition_field"), s(dep, "condition_kind"), arr(dep, "conditioned_fields").iter().filter_map(|f| f.as_str()).collect::<Vec<_>>().join(",")))
+                            .collect();
+                        let (props, overall) = arg_properties(da.copied(), &all_reads, &helper_kind, &dep_notes);
+                        entry["properties"] = props;
+                        entry["overall"] = json!(overall);
+                        bump(&mut counts_v2, &format!("overall:{overall}"));
+                        entry["legacy_status"] = entry["status"].clone();
+                        if let Some(pobj) = entry["properties"].as_object() {
+                            for (pname, pval) in pobj {
+                                let verdict = pval.get("verdict").and_then(|v| v.as_str()).unwrap_or("?");
+                                bump(&mut counts_v2, &format!("prop:{pname}={verdict}"));
+                                if pname == "bounds" {
+                                    for bname in ["min", "max"] {
+                                        if let Some(bv) = pval.get(bname).and_then(|b| b.get("verdict")).and_then(|v| v.as_str()) {
+                                            bump(&mut counts_v2, &format!("prop:bounds.{bname}={bv}"));
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        {
+                            let mut all: Vec<Value> = Vec::new();
+                            if let Some(rs) = obs_args.get(fname) {
+                                for r in rs.iter() {
+                                    all.push(json!({"helper": s(r, "helper"), "helper_kind": helper_kind.get(&s(r, "helper")).cloned().unwrap_or_default(), "args": r.get("args").cloned().unwrap_or(json!([])), "line": r.get("line").cloned().unwrap_or(Value::Null), "via": s(r, "via"), "layer": "direct"}));
+                                }
+                            }
+                            if let Some(rs) = downstream_args.get(fname) {
+                                for r in rs.iter() {
+                                    all.push(json!({"helper": s(r, "helper"), "helper_kind": helper_kind.get(&s(r, "helper")).cloned().unwrap_or_default(), "args": r.get("args").cloned().unwrap_or(json!([])), "line": r.get("line").cloned().unwrap_or(Value::Null), "via": s(r, "via"), "layer": "downstream"}));
+                                }
+                            }
+                            entry["reads"] = json!(all);
+                        }
+                    }
                     if downstream {
                         entry["via_downstream"] = json!(true);
                         if entry["status"] == "cpp-only-arg" {
@@ -157,6 +205,51 @@ fn main() {
                     entry["method"] = json!(doc_name);
                     bump(&mut counts, entry["status"].as_str().unwrap_or("?"));
                     diffs.push(entry);
+                }
+                // Method-level assessments: multipart + return type.
+                {
+                    let doc_mp = d.get("hasMultipart").and_then(|v| v.as_bool()).unwrap_or(false);
+                    let file_evidence = arr(o, "arg_reads")
+                        .iter()
+                        .chain(arr(o, "downstream_arg_reads").iter())
+                        .any(|r| s(r, "helper").contains("file"));
+                    let mp_verdict = match (doc_mp, file_evidence) {
+                        (true, true) => "Equal",
+                        (true, false) => "Unknown",
+                        (false, true) => "Different",
+                        (false, false) => "Equal",
+                    };
+                    let ret = d.get("return_type").cloned().unwrap_or(json!({}));
+                    let ret_kind = ret.get("kind").and_then(|v| v.as_str()).unwrap_or("?").to_string();
+                    let ret_ref = ret.get("name").and_then(|v| v.as_str()).unwrap_or("").to_string();
+                    let sers: Vec<String> = arr(o, "response_serializers")
+                        .iter()
+                        .filter_map(|v| v.as_str().map(|x| x.strip_prefix("Json").unwrap_or(x).to_string()))
+                        .collect();
+                    let ret_verdict = if ret_kind == "reference" && !ret_ref.is_empty() {
+                        if sers.iter().any(|x| norm_name(x) == norm_name(&ret_ref)) {
+                            "Equal"
+                        } else if !sers.is_empty() {
+                            "Different"
+                        } else {
+                            "Unknown"
+                        }
+                    } else if sers.is_empty() {
+                        "Unknown"
+                    } else if ret_kind == "reference" {
+                        "Different"
+                    } else {
+                        "Unknown"
+                    };
+                    method_assessments.push(json!({
+                        "method": doc_name,
+                        "properties": {
+                            "multipart": {"verdict": mp_verdict, "detail": format!("documented hasMultipart={doc_mp}; C++ file-arg evidence={file_evidence}")},
+                            "return_type": {"verdict": ret_verdict, "detail": format!("documented return kind={ret_kind} name={ret_ref}; observed response_serializers={sers:?}")}
+                        }
+                    }));
+                    bump(&mut counts_v2, &format!("prop:multipart={mp_verdict}"));
+                    bump(&mut counts_v2, &format!("prop:return_type={ret_verdict}"));
                 }
                 // Method-level delegates/rejects are informational.
                 if !arr(o, "delegates").is_empty() {
@@ -247,10 +340,32 @@ fn main() {
         }
     }
 
+    // Object per-property verdicts (presence / serialization condition).
+    for e in &mut object_diffs {
+        let oname = e["object"].as_str().unwrap_or("").to_string();
+        let fld = e.get("field").and_then(|v| v.as_str()).unwrap_or("").to_string();
+        let ser_opt = serializers.get(&norm_name(&oname));
+        let entry_status = e["status"].as_str().unwrap_or("").to_string();
+        let (presence, ser_cond) = match entry_status.as_str() {
+            "doc-field-not-in-serializer" => ("Unknown", "Unknown"),
+            "serializer-field-not-documented" => ("Different", "Unknown"),
+            "no-cpp-serializer-found" => ("Unknown", "Unknown"),
+            _ => ("Unknown", "Unknown"),
+        };
+        let _ = ser_opt;
+        e["properties"] = json!({
+            "presence": {"verdict": presence, "detail": entry_status},
+            "serialization_condition": {"verdict": ser_cond, "detail": "serializer condition lines recorded in observed IR; documented required flags alone do not prove emission conditions"},
+        });
+        let _ = &fld;
+    }
+
     let report = json!({
         "documented_source": documented_path,
         "observed_source": observed_path,
         "counts": counts,
+        "counts_v2": counts_v2,
+        "method_assessments": method_assessments,
         "method_arg_diffs": diffs,
         "object_diffs": object_diffs,
     });
@@ -295,12 +410,308 @@ fn main() {
     }
 }
 
+fn helper_family(helper: &str) -> Option<&'static str> {
+    match helper {
+        "get_integer_arg" | "get_message_id" | "get_message_ids" | "get_user_id"
+        | "get_user_ids" | "get_forum_topic_id" => Some("integer"),
+        "get_required_string_arg" | "get_inline_message_id" => Some("string"),
+        "to_bool" => Some("bool"),
+        "get_strings" => Some("array"),
+        _ => None,
+    }
+}
+
+fn verdict3(has_diff: bool, has_unknown: bool) -> &'static str {
+    if has_diff {
+        "Different"
+    } else if has_unknown {
+        "Unknown"
+    } else {
+        "Equal"
+    }
+}
+
+/// Per-property verdicts for one arg. `reads` = ALL observed reads
+/// (direct + downstream). No property is Equal without evidence.
+fn arg_properties(
+    da: Option<&Value>,
+    reads: &[&Value],
+    helper_kind: &BTreeMap<String, String>,
+    dep_notes: &[String],
+) -> (Value, String) {
+    let mut props = serde_json::Map::new();
+    let mut put = |props: &mut serde_json::Map<String, Value>, name: &str, verdict: &str, detail: String| {
+        props.insert(name.to_string(), json!({"verdict": verdict, "detail": detail}));
+    };
+    let doc_present = da.is_some();
+    // presence: direct reads prove presence; downstream-only reads
+    // are shared-delegate attributions (weaker evidence).
+    let has_direct = reads.iter().any(|r| s(r, "via").is_empty());
+    if doc_present && has_direct {
+        put(&mut props, "presence", "Equal", "documented and directly observed".into());
+    } else if doc_present && !reads.is_empty() {
+        put(&mut props, "presence", "Unknown", "documented; observed only via downstream delegates (shared-parser attribution)".into());
+    } else if doc_present {
+        put(&mut props, "presence", "Unknown", "documented; no observed read (absence of evidence is not evidence of absence)".into());
+    } else {
+        put(&mut props, "presence", "Different", "observed in C++ but not documented".into());
+    }
+    if !doc_present {
+        for extra in ["required", "type", "default", "bounds", "string_bounds", "sentinel", "operational", "serialization_condition"] {
+            put(&mut props, extra, "NotApplicable", "no documented arg".into());
+        }
+        put(&mut props, "dependencies", if dep_notes.is_empty() { "NotApplicable" } else { "Unknown" }, dep_notes.join("; "));
+        return (Value::Object(props), "Different".to_string());
+    }
+    let d = da.unwrap();
+    let doc_required = d.get("required").and_then(|v| v.as_bool()).unwrap_or(false);
+    let dtype = d.get("type").cloned().unwrap_or(json!({}));
+    let dkind = dtype.get("kind").and_then(|k| k.as_str()).unwrap_or("?").to_string();
+    let kinds: Vec<String> = reads
+        .iter()
+        .map(|r| helper_kind.get(&s(r, "helper")).cloned().unwrap_or_default())
+        .collect();
+    let helpers: Vec<String> = reads.iter().map(|r| s(r, "helper")).collect();
+    let any_reject = kinds.iter().any(|k| k == "reject" || k == "reject-if-empty");
+    let all_lenient = !reads.is_empty()
+        && kinds.iter().all(|k| matches!(k.as_str(), "clamp" | "default-if-empty" | "coerce-bool"));
+    // required
+    let any_strong_reject = helpers.iter().any(|h| h == "get_required_string_arg");
+    if doc_required {
+        if any_strong_reject {
+            put(&mut props, "required", "Equal", format!("strong reject-if-absent read present: {:?}", helpers));
+        } else if any_reject {
+            put(&mut props, "required", "Unknown", format!("reject-kind reads present but none is the strong get_required_string_arg form: {:?}", helpers));
+        } else if all_lenient {
+            put(&mut props, "required", "Different", format!("only lenient reads {:?}; absent arg is defaulted/coerced server-side", helpers));
+        } else {
+            put(&mut props, "required", "Unknown", format!("no rejecting read among {:?}; validation may occur downstream (unevidenced here)", helpers));
+        }
+    } else {
+        if any_reject {
+            put(&mut props, "required", "Unknown", format!("mixed reads {:?}; rejecting reads may be conditional", helpers));
+        } else {
+            put(&mut props, "required", "Equal", "no rejecting read observed".into());
+        }
+    }
+    // type
+    {
+        let fams: Vec<Option<&str>> = helpers.iter().map(|h| helper_family(h)).collect();
+        let mut verdict = "Unknown";
+        let mut detail = format!("helper families {:?} vs documented kind {}", fams, dkind);
+        if fams.iter().any(|f| *f == Some(dkind.as_str())) {
+            if fams.iter().any(|f| f.is_some() && *f != Some(dkind.as_str())) {
+                verdict = "Different";
+                detail = format!("conflicting helper families {:?} vs documented {}", fams, dkind);
+            } else {
+                verdict = "Equal";
+            }
+        } else if fams.iter().any(|f| f.is_some()) {
+            verdict = "Different";
+        }
+        put(&mut props, "type", verdict, detail);
+    }
+    // default (integer/bool/string)
+    {
+        let ddefault = dtype.get("default").cloned().unwrap_or(Value::Null);
+        let mut verdict = "NotApplicable";
+        let mut detail = "no documented default property for this kind".to_string();
+        if dkind == "integer" {
+            let mut cpp_defaults: Vec<Option<i64>> = Vec::new();
+            for r in reads {
+                if s(r, "helper") == "get_integer_arg" {
+                    let a = arr(r, "args");
+                    if a.len() > 2 {
+                        cpp_defaults.push(observed_int(&s(&a[2], "" ).to_string()).or_else(|| a[2].as_str().and_then(observed_int)));
+                    }
+                }
+            }
+            // args are strings in observed IR (reprs); re-read raw:
+            let mut strs: Vec<String> = Vec::new();
+            for r in reads {
+                if s(r, "helper") == "get_integer_arg" {
+                    let a = arr(r, "args");
+                    if a.len() > 2 {
+                        if let Some(t) = a[2].as_str() { strs.push(t.to_string()); }
+                    }
+                }
+            }
+            let cpp_defaults: Vec<Option<i64>> = strs.iter().map(|t| observed_int(t)).collect();
+            let doc_d = as_int(&ddefault);
+            if doc_d.is_some() || !cpp_defaults.is_empty() {
+                if doc_d.is_none() && !cpp_defaults.is_empty() {
+                    verdict = "Unknown";
+                    detail = format!("no documented default; C++ operational defaults {:?} (plausibility is not equality)", cpp_defaults);
+                } else if cpp_defaults.iter().all(|c| *c == doc_d) && !cpp_defaults.is_empty() {
+                    verdict = "Equal";
+                    detail = format!("defaults match {:?}", doc_d);
+                } else if cpp_defaults.iter().any(|c| *c != doc_d) {
+                    verdict = "Different";
+                    detail = format!("documented default {:?} vs C++ defaults {:?}", doc_d, cpp_defaults);
+                } else {
+                    verdict = "Unknown";
+                    detail = "no integer-default read observed".into();
+                }
+            }
+        } else if dkind == "bool" {
+            let doc_d = ddefault.as_bool();
+            let has_bool_read = helpers.iter().any(|h| h == "to_bool");
+            if let Some(dd) = doc_d {
+                if has_bool_read {
+                    // to_bool coercion: absent -> false
+                    if dd { verdict = "Different"; detail = "documented default true but to_bool(absent)=false".into(); }
+                    else { verdict = "Equal"; detail = "documented default false matches to_bool(absent)=false".into(); }
+                } else {
+                    verdict = "Unknown";
+                    detail = "no bool read observed".into();
+                }
+            }
+        } else if dkind == "string" && !ddefault.is_null() {
+            verdict = "Unknown";
+            detail = format!("documented string default {:?}; extractor does not record string-literal defaults of downstream parsers", ddefault);
+        }
+        put(&mut props, "default", verdict, detail);
+    }
+    // bounds (integer min/max, per-bound verdicts)
+    {
+        let dmin = as_int(&dtype.get("min").cloned().unwrap_or(Value::Null));
+        let dmax = as_int(&dtype.get("max").cloned().unwrap_or(Value::Null));
+        if dkind == "integer" {
+            let mut pairs: Vec<(Option<i64>, Option<i64>)> = Vec::new();
+            for r in reads {
+                if s(r, "helper") == "get_integer_arg" {
+                    let a = arr(r, "args");
+                    if a.len() > 4 {
+                        pairs.push((a[3].as_str().and_then(observed_int), a[4].as_str().and_then(observed_int)));
+                    }
+                }
+            }
+            let bound_verdict = |doc_b: Option<i64>, cpp_bs: Vec<Option<i64>>| -> (&'static str, String) {
+                if cpp_bs.is_empty() {
+                    return ("Unknown", "no clamp read observed".into());
+                }
+                if doc_b.is_none() && cpp_bs.iter().all(|b| b.is_none()) {
+                    return ("NotApplicable", "neither side asserts a finite bound".into());
+                }
+                if doc_b.is_none() {
+                    return ("Unknown", format!("undocumented finite C++ bound(s) {:?}; documented bound absent (may be stated only in description text)", cpp_bs));
+                }
+                if cpp_bs.iter().all(|b| *b == doc_b) {
+                    return ("Equal", format!("bound matches {:?}", doc_b));
+                }
+                if cpp_bs.iter().any(|b| b.is_none()) && cpp_bs.iter().all(|b| *b == doc_b || b.is_none()) {
+                    return ("Different", format!("documented bound {:?} but some C++ reads are unbounded {:?}", doc_b, cpp_bs));
+                }
+                ("Different", format!("documented bound {:?} vs C++ bounds {:?}", doc_b, cpp_bs))
+            };
+            let mins: Vec<Option<i64>> = pairs.iter().map(|p| p.0).collect();
+            let maxs: Vec<Option<i64>> = pairs.iter().map(|p| p.1).collect();
+            let (vmin, dmin_detail) = bound_verdict(dmin, mins);
+            let (vmax, dmax_detail) = bound_verdict(dmax, maxs);
+            let overall_b = verdict3(vmin == "Different" || vmax == "Different", vmin == "Unknown" || vmax == "Unknown");
+            props.insert("bounds".to_string(), json!({
+                "verdict": overall_b,
+                "min": {"verdict": vmin, "doc": dmin, "detail": dmin_detail},
+                "max": {"verdict": vmax, "doc": dmax, "detail": dmax_detail},
+            }));
+        } else {
+            put(&mut props, "bounds", "NotApplicable", "non-integer kind".into());
+        }
+    }
+    // string_bounds
+    {
+        let dminlen = dtype.get("min_len").and_then(|v| v.as_u64());
+        let dmaxlen = dtype.get("max_len").and_then(|v| v.as_u64());
+        if dkind == "string" && (dminlen.is_some() || dmaxlen.is_some()) {
+            let strong_reject = helpers.iter().any(|h| h == "get_required_string_arg");
+            if dminlen == Some(1) && strong_reject && dmaxlen.is_none() {
+                put(&mut props, "string_bounds", "Equal", "min_len=1 operationally matches reject-if-empty read".into());
+            } else if dminlen == Some(0) && strong_reject {
+                put(&mut props, "string_bounds", "Different", "documented min_len=0 (empty allowed) but strong reject-if-empty read rejects empty".into());
+            } else {
+                put(&mut props, "string_bounds", "Unknown", format!("documented length bounds [{:?},{:?}]; extractor does not yet extract downstream length validation", dminlen, dmaxlen));
+            }
+        } else {
+            put(&mut props, "string_bounds", "NotApplicable", "no documented length bounds".into());
+        }
+    }
+    // sentinel
+    {
+        let one_of = arr(&dtype, "one_of");
+        let ints: Vec<i64> = one_of.iter().filter_map(|v| as_int(v)).collect();
+        if dkind == "integer" && ints.contains(&0) {
+            let mut sentinels: Vec<i64> = Vec::new();
+            for r in reads {
+                if s(r, "helper") == "get_integer_arg" {
+                    let a = arr(r, "args");
+                    if a.len() > 2 {
+                        if let Some(t) = a[2].as_str() {
+                            if let Some(v) = observed_int(t) {
+                                sentinels.push(v);
+                            }
+                        }
+                    }
+                }
+                if helper_kind.get(&s(r, "helper")).map(|k| k.as_str()) == Some("default-if-empty") {
+                    sentinels.push(0);
+                }
+            }
+            if !doc_required && !sentinels.is_empty() && sentinels.iter().all(|v| ints.contains(v)) {
+                put(&mut props, "sentinel", "Equal", format!("absent converts to documented sentinel(s) {:?}", sentinels));
+            } else if !doc_required && !sentinels.is_empty() {
+                put(&mut props, "sentinel", "Different", format!("absent converts to {:?} outside documented one_of {:?}", sentinels, ints));
+            } else {
+                put(&mut props, "sentinel", "Unknown", "documented one_of contains 0; sentinel rejection downstream unevidenced".into());
+            }
+        } else {
+            put(&mut props, "sentinel", "NotApplicable", "no documented 0 sentinel".into());
+        }
+    }
+    // operational semantics
+    {
+        let expected_reject = doc_required;
+        let verdict = if expected_reject {
+            if any_reject { "Equal" } else if all_lenient { "Different" } else { "Unknown" }
+        } else if any_reject && kinds.iter().all(|k| k == "reject" || k == "reject-if-empty") {
+            "Different"
+        } else if any_reject {
+            "Unknown"
+        } else {
+            "Equal"
+        };
+        put(&mut props, "operational", verdict, format!("expected_reject={} observed_kinds={:?}", expected_reject, kinds));
+    }
+    put(&mut props, "serialization_condition", "NotApplicable", "argument-level property (see object entries)".into());
+    // dependencies
+    if dep_notes.is_empty() {
+        put(&mut props, "dependencies", "NotApplicable", "no inter-field dependency observed".into());
+    } else {
+        put(&mut props, "dependencies", "Unknown", dep_notes.join("; "));
+    }
+    let obj = Value::Object(props);
+    let verdicts: Vec<&str> = obj
+        .as_object()
+        .unwrap()
+        .values()
+        .filter_map(|v| v.get("verdict").and_then(|x| x.as_str()))
+        .collect();
+    let overall = verdict3(
+        verdicts.contains(&"Different"),
+        verdicts.contains(&"Unknown"),
+    )
+    .to_string();
+    (obj, overall)
+}
+
+
 fn compare_arg(
     _fname: &str,
     da: Option<&Value>,
     oa_list: Option<&[&Value]>,
     helper_kind: &BTreeMap<String, String>,
 ) -> Value {
+    // Empty read list is no evidence, never a panic (regression).
+    let oa_list = oa_list.filter(|l| !l.is_empty());
     match (da, oa_list) {
         (Some(d), Some(list)) => {
             let doc_required = d.get("required").and_then(|v| v.as_bool()).unwrap_or(false);
@@ -466,6 +877,40 @@ mod tests {
         assert_eq!(legacy["status"], "cpp-only-arg");
         let missing = compare_arg("chat_id", Some(&d["args"][2]), None, &hk);
         assert_eq!(missing["status"], "doc-arg-not-observed-in-handler");
+    }
+
+    #[test]
+    fn empty_read_list_degrades_without_panic() {
+        let (documented, _observed) = fixture();
+        let hk: BTreeMap<String, String> = BTreeMap::new();
+        let e = compare_arg("limit", Some(&documented["methods"][0]["args"][1]), Some(&[]), &hk);
+        assert_eq!(e["status"], "doc-arg-not-observed-in-handler");
+    }
+
+    #[test]
+    fn multi_read_first_wins_legacy_but_properties_catch_inconsistency() {
+        let (documented, observed) = fixture();
+        let hk: BTreeMap<String, String> =
+            arr(&observed, "helpers").iter().map(|h| (s(h, "name"), s(h, "kind"))).collect();
+        let d = &documented["methods"][0];
+        let r1 = json!({"field":"limit","helper":"get_integer_arg","args":["ref:query","str:limit","int:100","int:1","int:100"]});
+        let r2 = json!({"field":"limit","helper":"get_integer_arg","args":["ref:query","str:limit","int:20","int:1","int:100"]});
+        let e = compare_arg("limit", Some(&d["args"][1]), Some(&[&r1, &r2]), &hk);
+        assert_eq!(e["status"], "agree", "legacy scalar compare uses first read: {e}");
+        let (_props, overall) = arg_properties(Some(&d["args"][1]), &[&r1, &r2], &hk, &[]);
+        assert_eq!(overall, "Different", "v2 properties must catch inconsistent defaults");
+    }
+
+    #[test]
+    fn required_string_via_reject_helper_agrees() {
+        let hk: BTreeMap<String, String> = BTreeMap::from([("get_required_string_arg".to_string(), "reject-if-empty".to_string())]);
+        let darg = json!({"name":"caption","required":true,"type":{"kind":"string","default":null}});
+        let oarg = json!({"field":"caption","helper":"get_required_string_arg","args":["ref:query","str:caption"]});
+        let e = compare_arg("caption", Some(&darg), Some(&[&oarg]), &hk);
+        assert_eq!(e["status"], "agree", "{e}");
+        let (props, overall) = arg_properties(Some(&darg), &[&oarg], &hk, &[]);
+        assert_eq!(props["required"]["verdict"], "Equal");
+        assert_eq!(overall, "Equal");
     }
 
     #[test]

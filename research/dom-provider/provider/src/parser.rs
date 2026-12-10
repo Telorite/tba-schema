@@ -1085,6 +1085,20 @@ fn extract_clause_facts(
 
         // --- Default (conditional defaults stay unresolved) ---
         {
+            // "...which is 30 by default" / "is 100 by default".
+            for w in clause.windows(4) {
+                if w[0].0.eq_ignore_ascii_case("is")
+                    && w[2].0.eq_ignore_ascii_case("by")
+                    && w[3].0.eq_ignore_ascii_case("default")
+                    && !w[1].1
+                    && !w[1].2
+                    && !w[1].3
+                {
+                    if w[1].0.parse::<i64>().is_ok() {
+                        push_distinct(&mut facts.defaults, w[1].0.clone());
+                    }
+                }
+            }
             let mut conditional_direction: Option<String> = None;
             for (i, w) in clause.windows(2).enumerate() {
                 let is_defaults_to = w[0].0.eq_ignore_ascii_case("defaults")
@@ -1586,6 +1600,122 @@ fn apply_facts_to_type(
 }
 
 
+
+/// Fallback numeric-range extraction from description prose for
+/// forms the MinMax sentence patterns do not anchor on:
+/// "between A and B", "from A to B", "at least A and no more
+/// than B", standalone "A-B" range tokens, arithmetic range
+/// ends ("0 - 7 * 24 * 60"), and "(up to N characters)".
+/// Returns a range only when exactly one distinct candidate
+/// exists in the whole description (ambiguity -> None).
+fn fallback_range(plain: &str) -> (Option<String>, Option<String>) {
+    fn toks(plain: &str) -> Vec<String> {
+        plain
+            .split_whitespace()
+            .map(|t| t.trim_matches(|c| matches!(c, '.' | ';' | ',' | '(' | ')')).to_string())
+            .filter(|t| !t.is_empty())
+            .collect()
+    }
+    fn as_int_token(t: &str) -> Option<i64> {
+        t.parse::<i64>().ok()
+    }
+    let lower = plain.to_ascii_lowercase();
+    let words = toks(&lower);
+    let mut candidates: Vec<(Option<i64>, Option<i64>)> = Vec::new();
+    let mut push = |c: (Option<i64>, Option<i64>)| {
+        if !candidates.contains(&c) {
+            candidates.push(c);
+        }
+    };
+    // between A and B / from A to B (byte units are not character
+    // lengths; conditional hex alternatives are not single ranges)
+    let conditional_hex = lower.contains(" or 0x");
+    for (wi, w) in words.windows(4).enumerate() {
+        let bytes_after = words.get(wi + 4).is_some_and(|x| x == "bytes");
+        if bytes_after {
+            continue;
+        }
+        if w[0] == "between" && !conditional_hex {
+            if let (Some(a), Some(b)) = (as_int_token(&w[1]), as_int_token(&w[3])) {
+                if w[2] == "and" && a <= b {
+                    push((Some(a), Some(b)));
+                }
+            }
+        }
+        if w[0] == "from" && w[2] == "to" {
+            if let (Some(a), Some(b)) = (as_int_token(&w[1]), as_int_token(&w[3])) {
+                if a <= b {
+                    push((Some(a), Some(b)));
+                }
+            }
+        }
+    }
+    // at least A and no more than B
+    if let Some(pos) = lower.find("at least ") {
+        let rest = &lower[pos + "at least ".len()..];
+        let a_tok: String = rest.chars().take_while(|c| c.is_ascii_digit() || *c == '-').collect();
+        if let Ok(a) = a_tok.parse::<i64>() {
+            if let Some(p2) = rest.find("no more than ") {
+                let rest2 = &rest[p2 + "no more than ".len()..];
+                let b_tok: String = rest2.chars().take_while(|c| c.is_ascii_digit() || *c == '-').collect();
+                if let Ok(b) = b_tok.parse::<i64>() {
+                    push((Some(a), Some(b)));
+                }
+            }
+        }
+    }
+    // standalone range tokens and arithmetic ends
+    for (i, w) in words.iter().enumerate() {
+        if let Some((a_s, b_s)) = w.split_once('-') {
+            if let (Ok(a), Ok(b)) = (a_s.parse::<i64>(), b_s.parse::<i64>()) {
+                let prev_iso = i > 0 && words[i - 1] == "iso";
+                let next_bytes = words.get(i + 1).is_some_and(|x| x == "bytes");
+                if !prev_iso
+                    && !next_bytes
+                    && a <= b
+                    && a_s.chars().next().is_some_and(|c| c.is_ascii_digit() || c == '-')
+                    && b_s.chars().all(|c| c.is_ascii_digit())
+                    && !b_s.is_empty()
+                {
+                    push((Some(a), Some(b)));
+                }
+            }
+        }
+        if w == "-" {
+            if i > 0 {
+                if let Some(a) = as_int_token(&words[i - 1]) {
+                    let rest: Vec<&str> = words[i + 1..].iter().map(|x| x.as_str()).collect();
+                    let joined = rest.join(" ");
+                    let joined = joined.split('.').next().unwrap_or(&joined).trim();
+                    if let Some(b) = parse_int_expr(joined) {
+                        push((Some(a), Some(b)));
+                    }
+                }
+            }
+        }
+    }
+    // up to N characters
+    if let Some(pos) = lower.find("up to ") {
+        let rest = &lower[pos + "up to ".len()..];
+        let n_tok: String = rest.chars().take_while(|c| c.is_ascii_digit()).collect();
+        if !n_tok.is_empty() && rest[n_tok.len()..].trim_start().starts_with("characters") {
+            if let Ok(n) = n_tok.parse::<i64>() {
+                push((None, Some(n)));
+            }
+        }
+    }
+    if candidates.len() == 1 {
+        let (a, b) = candidates[0];
+        (
+            a.map(|v| v.to_string()),
+            b.map(|v| v.to_string()),
+        )
+    } else {
+        (None, None)
+    }
+}
+
+
 impl Type {
     fn new(s: &str) -> Self {
         Self::new_depth(s, 0)
@@ -1690,13 +1820,18 @@ impl Type {
             Some((values[..sep].to_string(), values[sep + 1..].to_string()))
         })?;
 
+        let plain_description = description.plain_text();
         let (min, max) = if let Some((min, max)) = min_max {
             (Some(min), Some(max))
-        } else {
+        } else if s.to_ascii_lowercase().starts_with("array") {
+            // Fallback ranges on Array fields describe element
+            // count, not element values; applying them to the
+            // inner type would invent constraints. The sentence
+            // MinMax patterns above remain available for arrays.
             (None, None)
+        } else {
+            fallback_range(&plain_description)
         };
-
-        let plain_description = description.plain_text();
         let facts = extract_clause_facts(description, field_name)?;
         let facts_snapshot = facts.clone();
         let mut diagnostics = facts.diagnostics;
@@ -1771,8 +1906,39 @@ impl Type {
                         ));
                     }
                 };
+                let always_const: Option<i64> = {
+                    let lower = plain_description.to_ascii_lowercase();
+                    let mut found = None;
+                    if let Some(pos) = lower.find("always be ") {
+                        let rest = &lower[pos + "always be ".len()..];
+                        let tok: String = rest
+                            .chars()
+                            .take_while(|c| c.is_ascii_digit() || *c == '-')
+                            .collect();
+                        if let Ok(v) = tok.parse::<i64>() {
+                            if !tok.is_empty() {
+                                found = Some(v);
+                            }
+                        }
+                    }
+                    if found.is_none() && lower.starts_with("always ") {
+                        let rest = &lower["always ".len()..];
+                        let tok: String = rest
+                            .chars()
+                            .take_while(|c| c.is_ascii_digit() || *c == '-')
+                            .collect();
+                        if let Ok(v) = tok.parse::<i64>() {
+                            if !tok.is_empty() {
+                                found = Some(v);
+                            }
+                        }
+                    }
+                    found
+                };
                 let mut one_of = if let Some(values) = const_enum {
                     values
+                } else if let Some(v) = always_const {
+                    vec![v]
                 } else if !facts.enum_strings.is_empty() {
                     // Integer enums keep only digit-parseable items;
                     // quoted words in the same clause are prose.

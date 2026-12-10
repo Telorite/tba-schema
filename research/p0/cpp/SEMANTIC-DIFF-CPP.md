@@ -6,10 +6,11 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 
 | Status | Count |
 |---|---|
-| agree | 352 |
+| agree | 342 |
 | agree-downstream | 310 |
 | cpp-only-arg | 18 |
 | cpp-only-arg-downstream | 172 |
+| default-mismatch | 1 |
 | doc-arg-not-observed-in-handler | 89 |
 | method-both | 194 |
 | method-cpp-only | 5 |
@@ -18,6 +19,46 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 | object-serializer-field-undocumented | 149 |
 | object-serializer-found | 150 |
 | optional-vs-reject-helper | 44 |
+| overall:Different | 308 |
+| overall:Equal | 187 |
+| overall:Unknown | 692 |
+| prop:bounds=Different | 42 |
+| prop:bounds=Equal | 21 |
+| prop:bounds=NotApplicable | 972 |
+| prop:bounds=Unknown | 152 |
+| prop:default=Different | 54 |
+| prop:default=Equal | 12 |
+| prop:default=NotApplicable | 1115 |
+| prop:default=Unknown | 6 |
+| prop:dependencies=NotApplicable | 1158 |
+| prop:dependencies=Unknown | 29 |
+| prop:multipart=Different | 5 |
+| prop:multipart=Equal | 159 |
+| prop:multipart=Unknown | 30 |
+| prop:operational=Different | 67 |
+| prop:operational=Equal | 708 |
+| prop:operational=NotApplicable | 190 |
+| prop:operational=Unknown | 222 |
+| prop:presence=Different | 190 |
+| prop:presence=Equal | 908 |
+| prop:presence=Unknown | 89 |
+| prop:required=Different | 67 |
+| prop:required=Equal | 708 |
+| prop:required=NotApplicable | 190 |
+| prop:required=Unknown | 222 |
+| prop:return_type=Different | 1 |
+| prop:return_type=Equal | 3 |
+| prop:return_type=Unknown | 190 |
+| prop:sentinel=NotApplicable | 1186 |
+| prop:sentinel=Unknown | 1 |
+| prop:serialization_condition=NotApplicable | 1187 |
+| prop:string_bounds=NotApplicable | 1133 |
+| prop:string_bounds=Unknown | 54 |
+| prop:type=Different | 12 |
+| prop:type=Equal | 375 |
+| prop:type=NotApplicable | 190 |
+| prop:type=Unknown | 610 |
+| range-mismatch | 9 |
 | required-mismatch | 201 |
 | type-family-mismatch | 1 |
 
@@ -83,9 +124,10 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `copyMessages` field `message_effect_id`: "cpp-only-arg" — C++ reads arg not in documented args (helpers: direct-query-arg) (legacy-or-undocumented)
 - `copyMessages` field `suggested_post_parameters`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: direct-query-arg) (insufficient-evidence-shared-delegate)
 - `createChatInviteLink` field `chat_id`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
+- `createChatInviteLink` field `member_limit`: "range-mismatch" — documented range [Some(1),Some(99999)] vs C++ clamp [Some(0),Some(100000)] (value-mismatch)
 - `createChatSubscriptionInviteLink` field `chat_id`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `createChatSubscriptionInviteLink` field `subscription_period`: "required-mismatch" — documented required=true but C++ helper get_integer_arg (clamp) does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
-- `createChatSubscriptionInviteLink` field `subscription_price`: "required-mismatch" — documented required=true but C++ helper get_integer_arg (clamp) does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
+- `createChatSubscriptionInviteLink` field `subscription_price`: "required-mismatch" — documented required=true but C++ helper get_integer_arg (clamp) does not reject absent; documented range [Some(1),Some(10000)] vs C++ clamp [Some(0),Some(1000000)] (doc-required-vs-cpp-optional-or-unobserved)
 - `createForumTopic` field `chat_id`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `createForumTopic` field `name`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `createInvoiceLink` field `currency`: "doc-arg-not-observed-in-handler" — documented arg not read in handler body (may be read downstream via do_*/get_input_* delegation) (insufficient-evidence)
@@ -142,6 +184,7 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `deleteWebhook` field `url`: "cpp-only-arg" — C++ reads arg not in documented args (helpers: direct-query-arg) (legacy-or-undocumented)
 - `editChatInviteLink` field `chat_id`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `editChatInviteLink` field `invite_link`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
+- `editChatInviteLink` field `member_limit`: "range-mismatch" — documented range [Some(1),Some(99999)] vs C++ clamp [Some(0),Some(100000)] (value-mismatch)
 - `editChatSubscriptionInviteLink` field `chat_id`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `editChatSubscriptionInviteLink` field `invite_link`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `editEphemeralMessageCaption` field `caption`: "optional-vs-reject-helper" — documented required=false but C++ helper get_formatted_text (reject-if-empty) rejects absent; may be conditional call (insufficient-evidence)
@@ -183,10 +226,12 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `editMessageChecklist` field `checklist`: "doc-arg-not-observed-in-handler" — documented arg not read in handler body (may be read downstream via do_*/get_input_* delegation) (insufficient-evidence)
 - `editMessageChecklist` field `message_id`: "required-mismatch" — documented required=true but C++ helper get_message_id (default-if-empty) does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `editMessageChecklist` field `reply_markup`: "agree-downstream" —  (agree)
+- `editMessageLiveLocation` field `heading`: "range-mismatch" — documented range [Some(1),Some(360)] vs C++ clamp [None,None] (value-mismatch)
 - `editMessageLiveLocation` field `horizontal_accuracy`: "agree-downstream" —  (agree)
 - `editMessageLiveLocation` field `inline_message_id`: "optional-vs-reject-helper" — documented required=false but C++ helper get_inline_message_id (reject-if-empty) rejects absent; may be conditional call (insufficient-evidence)
 - `editMessageLiveLocation` field `latitude`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `editMessageLiveLocation` field `longitude`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
+- `editMessageLiveLocation` field `proximity_alert_radius`: "range-mismatch" — documented range [Some(1),Some(100000)] vs C++ clamp [None,None] (value-mismatch)
 - `editMessageLiveLocation` field `reply_markup`: "agree-downstream" —  (agree)
 - `editMessageMedia` field `inline_message_id`: "optional-vs-reject-helper" — documented required=false but C++ helper get_inline_message_id (reject-if-empty) rejects absent; may be conditional call (insufficient-evidence)
 - `editMessageMedia` field `media`: "doc-arg-not-observed-in-handler" — documented arg not read in handler body (may be read downstream via do_*/get_input_* delegation) (insufficient-evidence)
@@ -202,6 +247,7 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `editMessageText` field `rich_message`: "doc-arg-not-observed-in-handler" — documented arg not read in handler body (may be read downstream via do_*/get_input_* delegation) (insufficient-evidence)
 - `editMessageText` field `text`: "optional-vs-reject-helper" — documented required=false but C++ helper get_input_message_text (reject-if-empty) rejects absent; may be conditional call (insufficient-evidence)
 - `editMessageWidgetData` field `inline_message_id`: "optional-vs-reject-helper" — documented required=false but C++ helper get_inline_message_id (reject-if-empty) rejects absent; may be conditional call (insufficient-evidence)
+- `editSharedWidgetData` field `cache_time`: "default-mismatch" — documented default 30 vs C++ default 0; documented range [Some(5),Some(3600)] vs C++ clamp [Some(-1),Some(3601)] (value-mismatch)
 - `editSharedWidgetData` field `public_data`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `editSharedWidgetData` field `widget_id`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `editStory` field `areas`: "agree-downstream" —  (agree)
@@ -254,7 +300,7 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `getUniqueGift` field `name`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `getUpdates` field `allowed_updates`: "doc-arg-not-observed-in-handler" — documented arg not read in handler body (may be read downstream via do_*/get_input_* delegation) (insufficient-evidence)
 - `getUserChatBoosts` field `chat_id`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
-- `getUserPersonalChatMessages` field `limit`: "required-mismatch" — documented required=true but C++ helper get_integer_arg (clamp) does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
+- `getUserPersonalChatMessages` field `limit`: "required-mismatch" — documented required=true but C++ helper get_integer_arg (clamp) does not reject absent; documented range [Some(1),Some(20)] vs C++ clamp [Some(0),Some(20)] (doc-required-vs-cpp-optional-or-unobserved)
 - `giftPremiumSubscription` field `month_count`: "required-mismatch" — documented required=true but C++ helper get_integer_arg (clamp) does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `giftPremiumSubscription` field `star_count`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `giftPremiumSubscription` field `text`: "optional-vs-reject-helper" — documented required=false but C++ helper get_formatted_text (reject-if-empty) rejects absent; may be conditional call (insufficient-evidence)
@@ -508,12 +554,14 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `sendLocation` field `direct_messages_topic_id`: "agree-downstream" —  (agree)
 - `sendLocation` field `disable_notification`: "agree-downstream" —  (agree)
 - `sendLocation` field `ephemeral_message_parameters`: "agree-downstream" —  (agree)
+- `sendLocation` field `heading`: "range-mismatch" — documented range [Some(1),Some(360)] vs C++ clamp [None,None] (value-mismatch)
 - `sendLocation` field `horizontal_accuracy`: "agree-downstream" —  (agree)
 - `sendLocation` field `latitude`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `sendLocation` field `longitude`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `sendLocation` field `message_effect_id`: "agree-downstream" —  (agree)
 - `sendLocation` field `message_thread_id`: "agree-downstream" —  (agree)
 - `sendLocation` field `protect_content`: "agree-downstream" —  (agree)
+- `sendLocation` field `proximity_alert_radius`: "range-mismatch" — documented range [Some(1),Some(100000)] vs C++ clamp [None,None] (value-mismatch)
 - `sendLocation` field `receiver_user_id`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: get_user_id) (insufficient-evidence-shared-delegate)
 - `sendLocation` field `replace_callback_query_message`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: to_bool) (insufficient-evidence-shared-delegate)
 - `sendLocation` field `reply_markup`: "agree-downstream" —  (agree)
@@ -570,7 +618,7 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `sendPaidMedia` field `reply_markup`: "agree-downstream" —  (agree)
 - `sendPaidMedia` field `reply_parameters`: "agree-downstream" —  (agree)
 - `sendPaidMedia` field `reply_to_message_id`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: get_message_id) (insufficient-evidence-shared-delegate)
-- `sendPaidMedia` field `star_count`: "required-mismatch" — documented required=true but C++ helper get_integer_arg (clamp) does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
+- `sendPaidMedia` field `star_count`: "required-mismatch" — documented required=true but C++ helper get_integer_arg (clamp) does not reject absent; documented range [Some(1),Some(25000)] vs C++ clamp [Some(0),Some(1000000000)] (doc-required-vs-cpp-optional-or-unobserved)
 - `sendPaidMedia` field `suggested_post_parameters`: "agree-downstream" —  (agree)
 - `sendPhoto` field `allow_paid_broadcast`: "agree-downstream" —  (agree)
 - `sendPhoto` field `allow_sending_without_reply`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: to_bool) (insufficient-evidence-shared-delegate)
@@ -598,6 +646,7 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `sendPoll` field `business_connection_id`: "agree-downstream" —  (agree)
 - `sendPoll` field `callback_query_id`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: direct-query-arg) (insufficient-evidence-shared-delegate)
 - `sendPoll` field `chat_id`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
+- `sendPoll` field `close_date`: "range-mismatch" — documented range [Some(5),Some(2628000)] vs C++ clamp [None,None] (value-mismatch)
 - `sendPoll` field `correct_option_id`: "cpp-only-arg" — C++ reads arg not in documented args (helpers: get_integer_arg) (legacy-or-undocumented)
 - `sendPoll` field `country_codes`: "optional-vs-reject-helper" — documented required=false but C++ helper get_strings (reject-if-empty) rejects absent; may be conditional call (insufficient-evidence)
 - `sendPoll` field `description`: "optional-vs-reject-helper" — documented required=false but C++ helper get_formatted_text (reject-if-empty) rejects absent; may be conditional call (insufficient-evidence)
@@ -609,6 +658,7 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `sendPoll` field `media`: "doc-arg-not-observed-in-handler" — documented arg not read in handler body (may be read downstream via do_*/get_input_* delegation) (insufficient-evidence)
 - `sendPoll` field `message_effect_id`: "agree-downstream" —  (agree)
 - `sendPoll` field `message_thread_id`: "agree-downstream" —  (agree)
+- `sendPoll` field `open_period`: "range-mismatch" — documented range [Some(5),Some(2628000)] vs C++ clamp [Some(0),Some(2628000)] (value-mismatch)
 - `sendPoll` field `options`: "doc-arg-not-observed-in-handler" — documented arg not read in handler body (may be read downstream via do_*/get_input_* delegation) (insufficient-evidence)
 - `sendPoll` field `protect_content`: "agree-downstream" —  (agree)
 - `sendPoll` field `receiver_user_id`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: get_user_id) (insufficient-evidence-shared-delegate)
@@ -771,6 +821,7 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `sendWidget` field `direct_messages_topic_id`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: direct-query-arg) (insufficient-evidence-shared-delegate)
 - `sendWidget` field `disable_notification`: "agree-downstream" —  (agree)
 - `sendWidget` field `ephemeral_message_parameters`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: direct-query-arg) (insufficient-evidence-shared-delegate)
+- `sendWidget` field `height`: "range-mismatch" — documented range [Some(50),Some(600)] vs C++ clamp [Some(0),Some(10000)] (value-mismatch)
 - `sendWidget` field `message_effect_id`: "agree-downstream" —  (agree)
 - `sendWidget` field `message_thread_id`: "agree-downstream" —  (agree)
 - `sendWidget` field `parse_mode`: "agree-downstream" —  (agree)
@@ -844,7 +895,7 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `stopPoll` field `message_id`: "required-mismatch" — documented required=true but C++ helper get_message_id (default-if-empty) does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `stopPoll` field `reply_markup`: "agree-downstream" —  (agree)
 - `transferBusinessAccountStars` field `business_connection_id`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
-- `transferBusinessAccountStars` field `star_count`: "required-mismatch" — documented required=true but C++ helper get_integer_arg (clamp) does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
+- `transferBusinessAccountStars` field `star_count`: "required-mismatch" — documented required=true but C++ helper get_integer_arg (clamp) does not reject absent; documented range [Some(1),Some(10000)] vs C++ clamp [Some(0),Some(1000000000)] (doc-required-vs-cpp-optional-or-unobserved)
 - `transferGift` field `business_connection_id`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `transferGift` field `new_owner_chat_id`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `transferGift` field `owned_gift_id`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)

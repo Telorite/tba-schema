@@ -1006,3 +1006,45 @@ fn multiword_unquoted_enum_values_group_by_commas() {
     let Type::String { one_of, .. } = k else { panic!("string") };
     assert_eq!(one_of, vec!["high quality", "low quality", "standard"]);
 }
+
+#[test]
+fn integer_range_fallback_forms_from_html_audit() {
+    let k = field_kind("The maximum allowed number of simultaneous HTTPS connections to the webhook for update delivery, 1-100. Defaults to 40.", "Integer");
+    let Type::Integer { min, max, default, .. } = k else { panic!("integer") };
+    assert_eq!((min, max, default), (Some(1), Some(100), Some(40)));
+
+    let k = field_kind("For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if specified.", "Integer");
+    let Type::Integer { min, max, .. } = k else { panic!("integer") };
+    assert_eq!((min, max), (Some(1), Some(360)));
+
+    let k = field_kind("Optional. The number of shares; from -100 to 100; can be negative.", "Integer");
+    let Type::Integer { min, max, .. } = k else { panic!("integer") };
+    assert_eq!((min, max), (Some(-100), Some(100)));
+
+    let k = field_kind("Point in time when the poll will be automatically closed. Must be at least 5 and no more than 2628000 seconds in the future.", "Integer");
+    let Type::Integer { min, max, .. } = k else { panic!("integer") };
+    assert_eq!((min, max), (Some(5), Some(2628000)));
+
+    let k = field_kind("The minute's sequence number in a week; 0 - 7 * 24 * 60", "Integer");
+    let Type::Integer { min, max, .. } = k else { panic!("integer") };
+    assert_eq!((min, max), (Some(0), Some(10080)));
+
+    let k = field_kind("Text of the query (up to 256 characters)", "String");
+    let Type::String { min_len, max_len, .. } = k else { panic!("string") };
+    assert_eq!((min_len, max_len), (None, Some(256)));
+}
+
+#[test]
+fn integer_always_const_and_by_default_value() {
+    let k = field_kind("The number of seconds the subscription will be active for before the next payment. Currently, it must always be 2592000 (30 days).", "Integer");
+    let Type::Integer { one_of, .. } = k else { panic!("integer") };
+    assert_eq!(one_of, vec![2592000]);
+
+    let k = field_kind("Always 0. The field can be used to differentiate regular and inaccessible messages.", "Integer");
+    let Type::Integer { one_of, .. } = k else { panic!("integer") };
+    assert_eq!(one_of, vec![0]);
+
+    let k = field_kind("The maximum amount of time in seconds that the public data may be cached client-side; 5-3600. If omitted, then the current value is kept, which is 30 by default.", "Integer");
+    let Type::Integer { min, max, default, .. } = k else { panic!("integer") };
+    assert_eq!((min, max, default), (Some(5), Some(3600), Some(30)));
+}

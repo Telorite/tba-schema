@@ -264,6 +264,11 @@
   "evidence": "raw query->arg read at Client.cpp:16362 (td::Status Client::process_create_chat_invite_link_query(PromisedQueryPtr &query | auto chat_id = query->arg(\"chat_id\"); | auto name = query->arg(\"name\");); recorded downstream callees: none - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
   "source": "manual-review"
  },
+ "createChatInviteLink|member_limit": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "documented bounds {'default': None, 'kind': 'integer', 'max': 99999, 'min': 1, 'required': False} vs C++ clamp reads ['ref:query', 'str:member_limit', 'int:0', 'int:0', 'int:100000'] (Client.cpp:16365); server clamp differs from documented range",
+  "source": "manual-review"
+ },
  "createChatSubscriptionInviteLink|chat_id": {
   "classification": "insufficient-evidence",
   "evidence": "raw query->arg read at Client.cpp:16379 (td::Status Client::process_create_chat_subscription_invite_link_query(PromisedQu | auto chat_id = query->arg(\"chat_id\"); | auto name = query->arg(\"name\");); recorded downstream callees: none - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
@@ -554,6 +559,11 @@
   "evidence": "raw query->arg read at Client.cpp:16396 (auto chat_id = query->arg(\"chat_id\"); | auto invite_link = query->arg(\"invite_link\"); | auto name = query->arg(\"name\");); recorded downstream callees: none - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
   "source": "manual-review"
  },
+ "editChatInviteLink|member_limit": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "documented bounds {'default': None, 'kind': 'integer', 'max': 99999, 'min': 1, 'required': False} vs C++ clamp reads ['ref:query', 'str:member_limit', 'int:0', 'int:0', 'int:100000'] (Client.cpp:16399); server clamp differs from documented range",
+  "source": "manual-review"
+ },
  "editChatSubscriptionInviteLink|chat_id": {
   "classification": "insufficient-evidence",
   "evidence": "raw query->arg read at Client.cpp:16413 (td::Status Client::process_edit_chat_subscription_invite_link_query(PromisedQuer | auto chat_id = query->arg(\"chat_id\"); | auto invite_link = query->arg(\"invite_link\");); recorded downstream callees: none - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
@@ -679,6 +689,11 @@
   "evidence": "get_message_id returns 0 when absent (Client.cpp:15569); downstream delegates get_reply_markup validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message)",
   "source": "manual-review"
  },
+ "editMessageLiveLocation|heading": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "documented bounds {'default': None, 'kind': 'integer', 'max': 360, 'min': 1, 'required': False} vs C++ clamp reads ['ref:query', 'str:heading', 'int:0', 'unbounded-min', 'unbounded-max'] (Client.cpp:15412); server clamp differs from documented range",
+  "source": "manual-review"
+ },
  "editMessageLiveLocation|inline_message_id": {
   "classification": "conditional-call-either-or",
   "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15425; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | resolve_reply_markup_bot_usernames(",
@@ -692,6 +707,11 @@
  "editMessageLiveLocation|longitude": {
   "classification": "insufficient-evidence",
   "evidence": "raw query->arg read at Client.cpp:13096 (} | auto longitude = trim(query->arg(\"longitude\")); | if (longitude.empty()) {); recorded downstream callees: get_location, get_reply_markup - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+  "source": "manual-review"
+ },
+ "editMessageLiveLocation|proximity_alert_radius": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "documented bounds {'default': None, 'kind': 'integer', 'max': 100000, 'min': 1, 'required': False} vs C++ clamp reads ['ref:query', 'str:proximity_alert_radius', 'int:0', 'unbounded-min', 'unbounded-max'] (Client.cpp:15413); server clamp differs from documented range",
   "source": "manual-review"
  },
  "editMessageMedia|inline_message_id": {
@@ -732,6 +752,11 @@
  "editMessageWidgetData|inline_message_id": {
   "classification": "conditional-call-either-or",
   "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15611; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | auto request = make_object<td_api::editInlineMessageWidgetData>(",
+  "source": "manual-review"
+ },
+ "editSharedWidgetData|cache_time": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "documented default {'default': 30, 'kind': 'integer', 'max': 3600, 'min': 5, 'required': False} vs C++ default reads ['ref:query', 'str:cache_time', 'int:0', 'int:-1', 'int:3601'] (Client.cpp:15631)",
   "source": "manual-review"
  },
  "editSharedWidgetData|public_data": {
@@ -1654,6 +1679,11 @@
   "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10750); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
+ "sendLocation|heading": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "documented bounds {'default': None, 'kind': 'integer', 'max': 360, 'min': 1, 'required': False} vs C++ clamp reads ['ref:query', 'str:heading', 'int:0', 'unbounded-min', 'unbounded-max'] (Client.cpp:14874); server clamp differs from documented range",
+  "source": "manual-review"
+ },
  "sendLocation|latitude": {
   "classification": "insufficient-evidence",
   "evidence": "raw query->arg read at Client.cpp:13092 (td::Result<td_api::object_ptr<td_api::location>> Client::get_location(const Quer | auto latitude = trim(query->arg(\"latitude\")); | if (latitude.empty()) {); recorded downstream callees: do_send_message, get_location - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
@@ -1662,6 +1692,11 @@
  "sendLocation|longitude": {
   "classification": "insufficient-evidence",
   "evidence": "raw query->arg read at Client.cpp:13096 (} | auto longitude = trim(query->arg(\"longitude\")); | if (longitude.empty()) {); recorded downstream callees: do_send_message, get_location - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+  "source": "manual-review"
+ },
+ "sendLocation|proximity_alert_radius": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "documented bounds {'default': None, 'kind': 'integer', 'max': 100000, 'min': 1, 'required': False} vs C++ clamp reads ['ref:query', 'str:proximity_alert_radius', 'int:0', 'unbounded-min', 'unbounded-max'] (Client.cpp:14875); server clamp differs from documented range",
   "source": "manual-review"
  },
  "sendLocation|receiver_user_id": {
@@ -1854,6 +1889,11 @@
   "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: do_send_message, get_array - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
   "source": "manual-review"
  },
+ "sendPoll|close_date": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "documented bounds {'default': None, 'kind': 'integer', 'max': 2628000, 'min': 5, 'required': False} vs C++ clamp reads ['ref:query', 'str:close_date', 'int:0', 'unbounded-min', 'unbounded-max'] (Client.cpp:14985); server clamp differs from documented range",
+  "source": "manual-review"
+ },
  "sendPoll|correct_option_id": {
   "classification": "legacy-compat",
   "evidence": "has_arg(\"correct_option_id\") singular fallback at Client.cpp:14970 alongside documented correct_option_ids array - legacy singular parameter retained",
@@ -1892,6 +1932,11 @@
  "sendPoll|media": {
   "classification": "cpp-extractor-error",
   "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [13079, 13083, 13422, 13517, 13623] inside get_input_media, get_input_paid_media, get_input_poll_media, get_input_poll_options beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
+  "source": "manual-review"
+ },
+ "sendPoll|open_period": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "documented bounds {'default': None, 'kind': 'integer', 'max': 2628000, 'min': 5, 'required': False} vs C++ clamp reads ['ref:query', 'str:open_period', 'int:0', 'int:0', 'int:2628000'] (Client.cpp:14984); server clamp differs from documented range",
   "source": "manual-review"
  },
  "sendPoll|options": {
@@ -2252,6 +2297,11 @@
  "sendWidget|ephemeral_message_parameters": {
   "classification": "cpp-extractor-error",
   "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "source": "manual-review"
+ },
+ "sendWidget|height": {
+  "classification": "doc-vs-impl-divergence",
+  "evidence": "documented bounds {'default': None, 'kind': 'integer', 'max': 600, 'min': 50, 'required': False} vs C++ clamp reads ['ref:query', 'str:height', 'int:0', 'int:0', '10000/*MAX_LENGTH*/'] (Client.cpp:15036); server clamp differs from documented range",
   "source": "manual-review"
  },
  "sendWidget|receiver_user_id": {

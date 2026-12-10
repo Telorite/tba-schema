@@ -1,21 +1,22 @@
 {
  "predecessor_sha256": "cee05859ddd9606ceec28549ccaa227123703b6229e006582111cb2bae116153",
- "successor_sha256": "3d7aae0e7050b08e7465dc290502ad6bc877e2fba65cbd6cc6c841391eb78e9e",
+ "successor_sha256": "0c4fb41e7cf8c01a8829870ad76f60fde86b4b13a180db16d156cfec5d67685b",
  "counts": {
   "objects": 426,
   "methods": 194,
-  "changed_facts": 196,
+  "changed_facts": 242,
   "by_category": {
+   "bounds-captured": 43,
    "default-captured": 3,
    "discriminator-const": 184,
    "enum+default-captured": 1,
    "enum-value-captured": 2,
    "false-enum-removed": 2,
-   "numeric-enum-arithmetic": 2,
-   "sentinel-zero": 1,
+   "numeric-enum-arithmetic": 4,
+   "sentinel-zero": 2,
    "union-form-preserved": 1
   },
-  "diagnostics_added": 16,
+  "diagnostics_added": 24,
   "diagnostics_removed": 0
  },
  "positive_controls": {
@@ -27,6 +28,27 @@
   "methods_successor": 194
  },
  "changes": [
+  {
+   "field": "AffiliateInfo.nanostar_amount",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 999999999,
+    "min": -999999999,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. The number of 1/1000000000 shares of Telegram Stars received by the affiliate; from -999999999 to 999999999; can be negative for refunds"
+  },
   {
    "field": "BackgroundFillFreeformGradient.type",
    "category": "discriminator-const",
@@ -50,6 +72,27 @@
    "before_required": true,
    "after_required": true,
    "description": "Type of the background fill, always “freeform_gradient”"
+  },
+  {
+   "field": "BackgroundFillGradient.rotation_angle",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 359,
+    "min": 0,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Clockwise rotation angle of the background fill in degrees; 0-359"
   },
   {
    "field": "BackgroundFillGradient.type",
@@ -124,6 +167,27 @@
    "description": "Type of the background, always “chat_theme”"
   },
   {
+   "field": "BackgroundTypeFill.dark_theme_dimming",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 100,
+    "min": 0,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Dimming of the background in dark themes, as a percentage; 0-100"
+  },
+  {
    "field": "BackgroundTypeFill.type",
    "category": "discriminator-const",
    "before_type": {
@@ -146,6 +210,27 @@
    "before_required": true,
    "after_required": true,
    "description": "Type of the background, always “fill”"
+  },
+  {
+   "field": "BackgroundTypePattern.intensity",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 100,
+    "min": 0,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Intensity of the pattern when it is shown above the filled background; 0-100"
   },
   {
    "field": "BackgroundTypePattern.type",
@@ -172,6 +257,27 @@
    "description": "Type of the background, always “pattern”"
   },
   {
+   "field": "BackgroundTypeWallpaper.dark_theme_dimming",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 100,
+    "min": 0,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Dimming of the background in dark themes, as a percentage; 0-100"
+  },
+  {
    "field": "BackgroundTypeWallpaper.type",
    "category": "discriminator-const",
    "before_type": {
@@ -194,6 +300,48 @@
    "before_required": true,
    "after_required": true,
    "description": "Type of the background, always “wallpaper”"
+  },
+  {
+   "field": "Birthdate.day",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 31,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Day of the user's birth; 1-31"
+  },
+  {
+   "field": "Birthdate.month",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 12,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Month of the user's birth; 1-12"
   },
   {
    "field": "BotCommandScopeAllChatAdministrators.type",
@@ -364,6 +512,48 @@
    "description": "Scope type, must be default"
   },
   {
+   "field": "BusinessOpeningHoursInterval.closing_minute",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 11520,
+    "min": 0,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "The minute's sequence number in a week, starting on Monday, marking the end of the time interval during which the business is open; 0 - 8 * 24 * 60"
+  },
+  {
+   "field": "BusinessOpeningHoursInterval.opening_minute",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 10080,
+    "min": 0,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "The minute's sequence number in a week, starting on Monday, marking the start of the time interval during which the business is open; 0 - 7 * 24 * 60"
+  },
+  {
    "field": "ChatBoostSourceGiftCode.source",
    "category": "discriminator-const",
    "before_type": {
@@ -434,6 +624,27 @@
    "before_required": true,
    "after_required": true,
    "description": "Source of the boost, always “premium”"
+  },
+  {
+   "field": "ChatInviteLink.member_limit",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 99999,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. The maximum number of users that can be members of the chat simultaneously after joining the chat via this invite link; 1-99999"
   },
   {
    "field": "ChatMemberAdministrator.status",
@@ -674,6 +885,50 @@
    "before_required": true,
    "after_required": true,
    "description": "Type of the emoji, always “emoji”"
+  },
+  {
+   "field": "InaccessibleMessage.date",
+   "category": "sentinel-zero",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": [
+     0
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Always 0. The field can be used to differentiate regular and inaccessible messages."
+  },
+  {
+   "field": "InlineQuery.query",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "string",
+    "max_len": 256,
+    "min_len": null,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Text of the query (up to 256 characters)"
   },
   {
    "field": "InlineQueryResultArticle.type",
@@ -1012,6 +1267,48 @@
    "description": "Type of the result, must be gif"
   },
   {
+   "field": "InlineQueryResultLocation.heading",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 360,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if specified."
+  },
+  {
+   "field": "InlineQueryResultLocation.proximity_alert_radius",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 100000,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. For live locations, a maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified."
+  },
+  {
    "field": "InlineQueryResultLocation.type",
    "category": "discriminator-const",
    "before_type": {
@@ -1154,6 +1451,48 @@
    "before_required": true,
    "after_required": true,
    "description": "Type of the result, must be voice"
+  },
+  {
+   "field": "InputLocationMessageContent.heading",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 360,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if specified."
+  },
+  {
+   "field": "InputLocationMessageContent.proximity_alert_radius",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 100000,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. For live locations, a maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified."
   },
   {
    "field": "InputMediaAnimation.type",
@@ -1860,6 +2199,27 @@
    "description": "Optional. For ordered lists, the type of the item label; must be one of “a” for lowercase letters, “A” for uppercase letters, “i” for lowercase Roman numerals, “I” for uppercase Roman numerals, or “1” for decimal numbers"
   },
   {
+   "field": "InputRichBlockMap.height",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 10000,
+    "min": 0,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. Map height; 0-10000"
+  },
+  {
    "field": "InputRichBlockMap.type",
    "category": "discriminator-const",
    "before_type": {
@@ -1882,6 +2242,48 @@
    "before_required": true,
    "after_required": true,
    "description": "Type of the block, always “map”"
+  },
+  {
+   "field": "InputRichBlockMap.width",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 10000,
+    "min": 0,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. Map width; 0-10000"
+  },
+  {
+   "field": "InputRichBlockMap.zoom",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 24,
+    "min": 0,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. Map zoom level; 0-24"
   },
   {
    "field": "InputRichBlockMathematicalExpression.type",
@@ -2002,6 +2404,27 @@
    "before_required": true,
    "after_required": true,
    "description": "Type of the block, always “pullquote”"
+  },
+  {
+   "field": "InputRichBlockSectionHeading.size",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 6,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest"
   },
   {
    "field": "InputRichBlockSectionHeading.type",
@@ -2196,6 +2619,27 @@
    "description": "Type of the content, must be video"
   },
   {
+   "field": "InputWidgetMessageContent.height",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 600,
+    "min": 50,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. Height of the widget in logical pixels; omit if the height of the widget isn't fixed. The height is clamped by the app to the range 50-600."
+  },
+  {
    "field": "KeyboardButtonRequestManagedBot.suggested_username",
    "category": "false-enum-removed",
    "before_type": {
@@ -2219,6 +2663,48 @@
    "before_required": false,
    "after_required": false,
    "description": "Optional. Suggested username for the bot. The username must end with “bot”. If the user creating the bot has a Telegram Premium subscription, then the username can also end with “agent”, “ai”, “app”, “game”, or “gay”; in this case, the username will be assigned to the bot as a secondary username, and a regular username ending with “bot” will be assigned to the bot automatically."
+  },
+  {
+   "field": "KeyboardButtonRequestUsers.max_quantity",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": 1,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": 1,
+    "kind": "integer",
+    "max": 10,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. The maximum number of users to be selected; 1-10. Defaults to 1."
+  },
+  {
+   "field": "Location.heading",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 360,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. The direction in which user is moving, in degrees; 1-360. For active live locations only."
   },
   {
    "field": "MenuButtonCommands.type",
@@ -3381,6 +3867,27 @@
    "description": "Type of the block, always “pullquote”"
   },
   {
+   "field": "RichBlockSectionHeading.size",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 6,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest"
+  },
+  {
    "field": "RichBlockSectionHeading.type",
    "category": "discriminator-const",
    "before_type": {
@@ -4420,6 +4927,48 @@
    "description": "Type of the rich text, always “url”"
   },
   {
+   "field": "StarAmount.nanostar_amount",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 999999999,
+    "min": -999999999,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. The number of 1/1000000000 shares of Telegram Stars; from -999999999 to 999999999; can be negative if and only if amount is non-positive"
+  },
+  {
+   "field": "StarTransaction.nanostar_amount",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 999999999,
+    "min": 0,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. The number of 1/1000000000 shares of Telegram Stars transferred by the transaction; from 0 to 999999999"
+  },
+  {
    "field": "StoryAreaTypeLink.type",
    "category": "discriminator-const",
    "before_type": {
@@ -4804,6 +5353,94 @@
    "description": "Type of the query, always “sign_data”"
   },
   {
+   "field": "createChatInviteLink.member_limit",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 99999,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "The maximum number of users that can be members of the chat simultaneously after joining the chat via this invite link; 1-99999"
+  },
+  {
+   "field": "createChatSubscriptionInviteLink.subscription_period",
+   "category": "numeric-enum-arithmetic",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": [
+     2592000
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "The number of seconds the subscription will be active for before the next payment. Currently, it must always be 2592000 (30 days)."
+  },
+  {
+   "field": "createChatSubscriptionInviteLink.subscription_price",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 10000,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "The amount of Telegram Stars a user must pay initially and after each subsequent subscription period to be a member of the chat; 1-10000"
+  },
+  {
+   "field": "createInvoiceLink.subscription_period",
+   "category": "numeric-enum-arithmetic",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": [
+     2592000
+    ]
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "The number of seconds the subscription will be active for before the next payment. The currency must be set to “XTR” (Telegram Stars) if the parameter is used. Currently, it must always be 2592000 (30 days) if specified. Any number of subscriptions can be active for a given bot at the same time, including multiple concurrent subscriptions from the same user. Subscription price must no exceed 10000 Telegram Stars."
+  },
+  {
    "field": "createNewStickerSet.sticker_type",
    "category": "enum+default-captured",
    "before_type": {
@@ -4830,6 +5467,174 @@
    "before_required": false,
    "after_required": false,
    "description": "Type of stickers in the set, pass “regular”, “mask”, or “custom_emoji”. By default, a regular sticker set is created."
+  },
+  {
+   "field": "editChatInviteLink.member_limit",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 99999,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "The maximum number of users that can be members of the chat simultaneously after joining the chat via this invite link; 1-99999"
+  },
+  {
+   "field": "editMessageLiveLocation.heading",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 360,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Direction in which the user is moving, in degrees. Must be between 1 and 360 if specified."
+  },
+  {
+   "field": "editMessageLiveLocation.proximity_alert_radius",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 100000,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "The maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified."
+  },
+  {
+   "field": "editSharedWidgetData.cache_time",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": 30,
+    "kind": "integer",
+    "max": 3600,
+    "min": 5,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "The maximum amount of time in seconds that the public data of the widget may be cached client-side; 5-3600. If omitted, then the current value is kept, which is 30 by default."
+  },
+  {
+   "field": "getBusinessAccountGifts.limit",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": 100,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": 100,
+    "kind": "integer",
+    "max": 100,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "The maximum number of gifts to be returned; 1-100. Defaults to 100."
+  },
+  {
+   "field": "getChatGifts.limit",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": 100,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": 100,
+    "kind": "integer",
+    "max": 100,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "The maximum number of gifts to be returned; 1-100. Defaults to 100."
+  },
+  {
+   "field": "getUserGifts.limit",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": 100,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": 100,
+    "kind": "integer",
+    "max": 100,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "The maximum number of gifts to be returned; 1-100. Defaults to 100."
+  },
+  {
+   "field": "getUserPersonalChatMessages.limit",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 20,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "The maximum number of messages to return; 1-20"
   },
   {
    "field": "postStory.active_period",
@@ -4888,6 +5693,69 @@
    "description": "Period after which the story is moved to the archive, in seconds; must be one of 6 * 3600, 12 * 3600, 86400, or 2 * 86400"
   },
   {
+   "field": "sendLocation.heading",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 360,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if specified."
+  },
+  {
+   "field": "sendLocation.proximity_alert_radius",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 100000,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "For live locations, a maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified."
+  },
+  {
+   "field": "sendPaidMedia.star_count",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 25000,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "The number of Telegram Stars that must be paid to buy access to the media; 1-25000"
+  },
+  {
    "field": "sendPoll.allows_multiple_answers",
    "category": "default-captured",
    "before_type": {
@@ -4903,6 +5771,27 @@
    "description": "Pass True if the poll allows multiple answers, defaults to False"
   },
   {
+   "field": "sendPoll.close_date",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 2628000,
+    "min": 5,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Point in time (Unix timestamp) when the poll will be automatically closed. Must be at least 5 and no more than 2628000 seconds in the future. Can't be used together with open_period."
+  },
+  {
    "field": "sendPoll.is_anonymous",
    "category": "default-captured",
    "before_type": {
@@ -4916,6 +5805,27 @@
    "before_required": false,
    "after_required": false,
    "description": "True, if the poll needs to be anonymous, defaults to True"
+  },
+  {
+   "field": "sendPoll.open_period",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 2628000,
+    "min": 5,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Amount of time in seconds the poll will be active after creation, 5-2628000. Can't be used together with close_date."
   },
   {
    "field": "sendPoll.type",
@@ -4943,6 +5853,27 @@
    "before_required": false,
    "after_required": false,
    "description": "Poll type, “quiz” or “regular”, defaults to “regular”"
+  },
+  {
+   "field": "sendWidget.height",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 600,
+    "min": 50,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Height of the widget in logical pixels; omit if the height of the widget isn't fixed. The height is clamped by the app to the range 50-600."
   },
   {
    "field": "setMySettings.inline_feedback_share_denominator",
@@ -4975,10 +5906,58 @@
    "before_required": false,
    "after_required": false,
    "description": "Denominator of the share of chosen inline results received by the bot; the bot receives 1 out of inline_feedback_share_denominator chosen results. Must be one of 1, 10, 100, or 1000. Pass 0 to stop receiving chosen inline results."
+  },
+  {
+   "field": "setWebhook.max_connections",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": 40,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": 40,
+    "kind": "integer",
+    "max": 100,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "The maximum allowed number of simultaneous HTTPS connections to the webhook for update delivery, 1-100. Defaults to 40. Use lower values to limit the load on your bot's server, and higher values to increase your bot's throughput."
+  },
+  {
+   "field": "transferBusinessAccountStars.star_count",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 10000,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Number of Telegram Stars to transfer; 1-10000"
   }
  ],
  "diagnostic_changes": {
   "added": [
+   {
+    "field": "rotation_angle",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "AreaPosition"
+   },
    {
     "field": "can_edit_tag",
     "kind": "unresolved-conditional",
@@ -4996,6 +5975,24 @@
     "kind": "unresolved-conditional",
     "message": "conditional default (if) kept as prose, not a structured default",
     "owner": "ChatPermissions"
+   },
+   {
+    "field": "horizontal_accuracy",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "InlineQueryResultLocation"
+   },
+   {
+    "field": "horizontal_accuracy",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "InputLocationMessageContent"
+   },
+   {
+    "field": "horizontal_accuracy",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "InputMediaLocation"
    },
    {
     "field": "main_frame_timestamp",
@@ -5016,6 +6013,18 @@
     "owner": "InputStoryContentVideo"
    },
    {
+    "field": "duration",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "InputStoryContentVideo"
+   },
+   {
+    "field": "horizontal_accuracy",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "Location"
+   },
+   {
     "field": "allow_sending_without_reply",
     "kind": "conflicting-const",
     "message": "conflicting const candidates [\"False\", \"True\"]; keeping none",
@@ -5032,6 +6041,12 @@
     "kind": "facts-on-unsupported-type",
     "message": "semantic facts present but no supported type branch carries them; kept as prose",
     "owner": "deleteMyCommands"
+   },
+   {
+    "field": "horizontal_accuracy",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "editMessageLiveLocation"
    },
    {
     "field": "cache_time",
@@ -5056,6 +6071,12 @@
     "kind": "facts-on-unsupported-type",
     "message": "semantic facts present but no supported type branch carries them; kept as prose",
     "owner": "savePreparedKeyboardButton"
+   },
+   {
+    "field": "horizontal_accuracy",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "sendLocation"
    },
    {
     "field": "allows_revoting",
