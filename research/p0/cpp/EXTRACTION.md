@@ -161,9 +161,12 @@ target/debug/compare \
   constructed by the handler and its delegates), not a single
   primary request type. Response serializers are also expanded
   through TdOn*Callback continuation classes (graph BFS):
-  return_type Equal 27 / Different 11 / Unknown 156. TL schema
+  return_type Equal 31 / Different 11 / Unknown 152. TL schema
   property: Equal 80 / Unknown 114 (presence subset); per-field
-  TL type compatibility Equal 96 / Different 46 / Unknown 52.
+  TL type compatibility Equal 100 / Different 2 / Unknown 92
+  (remaining Different are literal name-level signals, mostly
+  Bot-layer transformations such as numeric-string IDs and
+  enum dispatch, assessed per-method in the diff).
 - Specimen tests: synthetic Clang-JSON fixtures exercise the
   inventory/handler/classifier/serializer walkers directly,
   plus seeded mutation fuzzing (256 mutated fixtures: cores

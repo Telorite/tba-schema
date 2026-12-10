@@ -258,8 +258,37 @@ fn main() {
                         })
                     }) {
                         "Equal"
-                    } else if !sers.is_empty() {
-                        "Different"
+                    } else if !ret_refs.is_empty() {
+                        // TL constructor result as secondary evidence:
+                        // exact result-name match is real evidence;
+                        // absence/mismatch stays Unknown (subclass
+                        // transformations are unevidenced).
+                        let tl_result_match = {
+                            let mut found = false;
+                            let mut m = tl_by_name.get(&norm_name(&doc_name));
+                            if m.is_none() {
+                                for rt in arr(o, "request_types") {
+                                    if let Some(rn) = rt.as_str() {
+                                        if let Some(c) = tl_by_name.get(&norm_name(rn)) {
+                                            m = Some(c);
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            if let Some(c) = m {
+                                let res = s(c, "result");
+                                found = ret_refs.iter().any(|r| norm_name(r) == norm_name(&res));
+                            }
+                            found
+                        };
+                        if tl_result_match {
+                            "Equal"
+                        } else if !sers.is_empty() {
+                            "Different"
+                        } else {
+                            "Unknown"
+                        }
                     } else {
                         "Unknown"
                     };
@@ -326,6 +355,17 @@ fn main() {
                                 _ => return None,
                             })
                         }
+                        // Enum-like TL types (abstract result with
+                        // many constructors, e.g. ChatAction) are
+                        // mapped from documented strings by Bot-layer
+                        // dispatch - not comparable by name.
+                        let enum_like: std::collections::HashSet<String> = {
+                            let mut counts: BTreeMap<String, usize> = BTreeMap::new();
+                            for c in arr(&observed, "tl_constructors") {
+                                *counts.entry(s(c, "result")).or_insert(0) += 1;
+                            }
+                            counts.into_iter().filter(|(_, n)| *n > 1).map(|(k, _)| norm_name(&k)).collect()
+                        };
                         // Recompute matched constructor (same logic as tl_schema).
                         let mut ctor2: Option<&Value> = None;
                         if let Some(c) = tl_by_name.get(&norm_name(&doc_name)) {
@@ -349,6 +389,26 @@ fn main() {
                                 for a in arr(d, "args") {
                                     let aname = s(a, "name");
                                     if let Some(tl_ty) = tl_map.get(&norm_name(&aname)) {
+                                        let tl_base = tl_ty.trim_start_matches("vector<").trim_end_matches('>');
+                                        if enum_like.contains(&norm_name(tl_base)) {
+                                            continue;
+                                        }
+                                        let doc_kind = a["type"].get("kind").and_then(|v| v.as_str()).unwrap_or("");
+                                        // Numeric-string ID conversion is an
+                                        // idiomatic Bot-layer transformation
+                                        // (to_integer parses), not a mismatch.
+                                        let id_conversion = doc_kind == "string"
+                                            && aname.ends_with("_id")
+                                            && (tl_ty.starts_with("int") || tl_ty == "long");
+                                        if id_conversion {
+                                            continue;
+                                        }
+                                        // Polymorphic collapse (doc union/
+                                        // subtype refs vs TL abstract base)
+                                        // is unevidenced here, not Different.
+                                        if matches!(doc_kind, "reference" | "or" | "array") {
+                                            continue;
+                                        }
                                         any_compared = true;
                                         if compat(&a["type"], tl_ty) == Some(false) {
                                             any_diff = true;

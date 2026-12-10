@@ -56,16 +56,16 @@
     "prop:required=NotApplicable": 1042,
     "prop:required=Unknown": 289,
     "prop:return_type=Different": 11,
-    "prop:return_type=Equal": 27,
-    "prop:return_type=Unknown": 156,
+    "prop:return_type=Equal": 31,
+    "prop:return_type=Unknown": 152,
     "prop:sentinel=NotApplicable": 2038,
     "prop:sentinel=Unknown": 1,
     "prop:serialization_condition=NotApplicable": 2039,
     "prop:string_bounds=NotApplicable": 1985,
     "prop:string_bounds=Unknown": 54,
-    "prop:tl_field_types=Different": 46,
-    "prop:tl_field_types=Equal": 96,
-    "prop:tl_field_types=Unknown": 52,
+    "prop:tl_field_types=Different": 2,
+    "prop:tl_field_types=Equal": 100,
+    "prop:tl_field_types=Unknown": 92,
     "prop:tl_schema=Equal": 80,
     "prop:tl_schema=Unknown": 114,
     "prop:type=Different": 14,
@@ -164050,7 +164050,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor addStickerToSet",
@@ -164071,7 +164071,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor answerCallbackQuery",
@@ -164092,7 +164092,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor answerChatJoinRequestQuery: [\"chat_join_request_query_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164113,7 +164113,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor answerGuestQuery",
@@ -164134,7 +164134,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor answerInlineQuery",
@@ -164155,7 +164155,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor answerPreCheckoutQuery: [\"ok\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164176,7 +164176,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor answerShippingQuery: [\"ok\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164197,7 +164197,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor answerWebAppQuery",
@@ -164218,7 +164218,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor answerWidgetQuery",
@@ -164281,7 +164281,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor banChatMember: [\"user_id\", \"until_date\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164302,7 +164302,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor banChatMember: [\"sender_chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164344,7 +164344,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor toggleForumTopicIsClosed: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164365,7 +164365,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor toggleForumTopicIsClosed",
@@ -164428,7 +164428,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor forwardMessages: [\"message_thread_id\", \"direct_messages_topic_id\", \"disable_notification\", \"protect_content\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164533,7 +164533,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor createNewStickerSet",
@@ -164596,7 +164596,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor deleteAllRecentMessageReactionsFromSender: [\"user_id\", \"actor_chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164659,7 +164659,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setChatPhoto",
@@ -164722,7 +164722,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor deleteForumTopic: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164743,7 +164743,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor deleteMessages: [\"message_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164785,7 +164785,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor deleteMessages",
@@ -164827,7 +164827,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor removeStickerFromSet",
@@ -164953,7 +164953,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editEphemeralMessageCaption: [\"parse_mode\", \"caption_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164974,7 +164974,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editEphemeralMessage: [\"media\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164995,7 +164995,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor editEphemeralMessage",
@@ -165037,7 +165037,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editForumTopic: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165079,7 +165079,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editMessageCaption: [\"business_connection_id\", \"inline_message_id\", \"parse_mode\", \"caption_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165100,7 +165100,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editMessageChecklist: [\"business_connection_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165121,7 +165121,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editMessageLiveLocation: [\"business_connection_id\", \"inline_message_id\", \"latitude\", \"longitude\", \"live_period\", \"horizontal_accuracy\", \"heading\", \"proximity_alert_radius\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165142,7 +165142,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editMessageMedia: [\"business_connection_id\", \"inline_message_id\", \"media\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165163,7 +165163,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editMessageReplyMarkup: [\"business_connection_id\", \"inline_message_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165184,7 +165184,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editMessageText: [\"business_connection_id\", \"inline_message_id\", \"text\", \"parse_mode\", \"entities\", \"link_preview_options\", \"rich_message\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165226,7 +165226,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor editWidgetData",
@@ -165247,7 +165247,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editStory: [\"business_connection_id\", \"parse_mode\", \"caption_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165289,7 +165289,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor replacePrimaryChatInviteLink",
@@ -165331,7 +165331,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor forwardMessages: [\"message_thread_id\", \"direct_messages_topic_id\", \"disable_notification\", \"protect_content\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165436,7 +165436,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getChat",
@@ -165457,7 +165457,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor getChatAdministrators: [\"return_bots\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165499,7 +165499,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor getChatMember: [\"user_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165583,7 +165583,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getCustomEmojiStickers",
@@ -165600,11 +165600,11 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=File; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getFile",
@@ -165852,7 +165852,7 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=StarTransactions; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -166087,7 +166087,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor toggleGeneralForumTopicIsHidden",
@@ -166108,7 +166108,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor leaveChat",
@@ -166167,11 +166167,11 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=Story; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor postStory: [\"business_connection_id\", \"parse_mode\", \"caption_entities\", \"post_to_chat_page\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -166192,7 +166192,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor chatAdministratorRights: [\"chat_id\", \"user_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -166276,7 +166276,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor messageSenderChat",
@@ -166339,7 +166339,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor toggleForumTopicIsClosed: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -166360,7 +166360,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor toggleForumTopicIsClosed",
@@ -166402,7 +166402,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor replaceStickerInSet: [\"sticker\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -166444,7 +166444,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor chatMemberStatusRestricted: [\"chat_id\", \"user_id\", \"use_independent_chat_permissions\", \"until_date\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -166486,7 +166486,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor savePreparedInlineMessage: [\"allow_user_chats\", \"allow_bot_chats\", \"allow_group_chats\", \"allow_channel_chats\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -166570,7 +166570,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor sendChatAction: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -166717,7 +166717,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor sendGift: [\"user_id\", \"chat_id\", \"text_parse_mode\", \"text_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -166818,11 +166818,11 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor sendMessage: [\"business_connection_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"text\", \"parse_mode\", \"entities\", \"link_preview_options\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -166990,7 +166990,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputMessageSticker: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -167053,7 +167053,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputMessageVideoNote: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"duration\", \"length\", \"thumbnail\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -167179,7 +167179,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setBusinessAccountProfilePhoto",
@@ -167305,7 +167305,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor setChatPermissions: [\"use_independent_chat_permissions\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -167326,7 +167326,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setChatPhoto",
@@ -167389,7 +167389,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setCustomEmojiStickerSetThumbnail",
@@ -167557,7 +167557,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setProfilePhoto",
@@ -167641,7 +167641,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor setStickerEmojis: [\"emoji_list\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -167662,7 +167662,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setStickerKeywords",
@@ -167683,7 +167683,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setStickerMaskPosition",
@@ -167704,7 +167704,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setStickerPositionInSet",
@@ -167725,7 +167725,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setStickerSetThumbnail",
@@ -167809,7 +167809,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editBusinessMessageLiveLocation: [\"inline_message_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -167830,7 +167830,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor stopPoll: [\"business_connection_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -167935,7 +167935,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor toggleGeneralForumTopicIsHidden",
@@ -167956,7 +167956,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor unpinAllChatMessages",
@@ -167977,7 +167977,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor unpinAllForumTopicMessages: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -167998,7 +167998,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor unpinAllForumTopicMessages",
@@ -168061,7 +168061,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Different"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor uploadStickerFile",
