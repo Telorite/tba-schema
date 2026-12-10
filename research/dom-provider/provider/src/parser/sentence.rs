@@ -71,10 +71,6 @@ impl SearcherPattern {
         self
     }
 
-    fn by_kind(mut self, kind: PartKind) -> Self {
-        self.parts.push(SearchBy::kind(kind));
-        self
-    }
 
     fn by_quotes(mut self) -> Self {
         self.parts.push(SearchBy::quotes());
@@ -246,7 +242,6 @@ enum PartKind {
 #[derive(Debug, Clone, PartialEq)]
 enum SearchBy {
     Word(String),
-    Kind(PartKind),
     Quotes,
 }
 
@@ -255,9 +250,6 @@ impl SearchBy {
         Self::Word(inner.into())
     }
 
-    fn kind(kind: PartKind) -> Self {
-        Self::Kind(kind)
-    }
 
     fn quotes() -> Self {
         Self::Quotes
@@ -268,7 +260,6 @@ impl PartialEq<Part> for SearchBy {
     fn eq(&self, other: &Part) -> bool {
         match self {
             SearchBy::Word(inner) => other.inner == *inner,
-            SearchBy::Kind(kind) => other.kind == *kind,
             SearchBy::Quotes => other.has_quotes,
         }
     }

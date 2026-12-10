@@ -138,6 +138,9 @@ fn parse_object(raw_object: RawObject) -> Result<(Object, Vec<SemanticDiagnostic
         }
     };
     let docs_link = raw_object.name.a_href().map(make_url_from_fragment)?;
+    for d in &mut diags_for_object {
+        d.owner = name.clone();
+    }
     Ok((Object {
         name,
         description_md: markdown_of_description(&raw_object.description),
@@ -181,6 +184,9 @@ fn parse_method(raw_method: RawMethod) -> Result<(Method, Vec<SemanticDiagnostic
         let (arg, mut diags) = parse_argument(a)?;
         arg_diags.append(&mut diags);
         args.push(arg);
+    }
+    for d in &mut arg_diags {
+        d.owner = name.clone();
     }
     Ok((Method {
         description_md: markdown_of_description(&raw_method.description),
@@ -344,6 +350,7 @@ fn const_enum(text: &str) -> ConstEnum {
 pub struct SemanticDiagnostic {
     pub kind: &'static str,
     pub field: String,
+    pub owner: String,
     pub message: String,
 }
 
@@ -405,7 +412,7 @@ fn extract_clause_facts(
         // --- Const / enumeration marker (discriminator forms) ---
         let mut clause_enumeration = false;
         'const_scan: for (i, w) in clause.windows(2).enumerate() {
-            if w[0].0.eq_ignore_ascii_case("always") && w[1].1 {
+            if w[0].0.eq_ignore_ascii_case("always") && (w[1].1 || w[1].2) {
                 if clause.get(i + 2).is_some_and(|n: &Tok<'_>| n.0 == "or") {
                     clause_enumeration = true;
                     break 'const_scan;
@@ -434,12 +441,18 @@ fn extract_clause_facts(
         }
 
         // --- Enumeration items ---
-        let quoted_or_adjacent = clause.windows(3).any(|w| w[0].1 && w[1].0 == "or" && w[2].1);
-        // NOTE: no ("can","be") trigger: "can be ignored/available"
-        // prose is not an enumeration (thumbnail/invoice_payload
-        // false positives in the snapshot diff).
+        let quoted_or_adjacent = clause
+            .windows(3)
+            .any(|w| (w[0].1 || w[0].2) && w[1].0 == "or" && (w[2].1 || w[2].2));
+        // "can be <items>" counts only when the listing starts
+        // immediately after can-be; "can be ignored/available only
+        // for “x”" prose must not become an enumeration.
+        let can_be_items = lowered.windows(2).enumerate().any(|(i, w)| {
+            w[0] == "can" && w[1] == "be" && clause.get(i + 2).is_some_and(|t| t.1 || t.2)
+        });
         let trigger = clause_enumeration
             || quoted_or_adjacent
+            || can_be_items
             || has_window("one", "of")
             || has_window("choose", "one")
             || lowered.iter().any(|t| t == "either");
@@ -462,31 +475,58 @@ fn extract_clause_facts(
                 let is_by_default =
                     w[0].0.eq_ignore_ascii_case("by") && w[1].0.eq_ignore_ascii_case("default");
                 if is_defaults_to || is_by_default {
-                    let cond = clause[..i]
-                        .iter()
-                        .any(|t| t.0.eq_ignore_ascii_case("if")
-                            || t.0.eq_ignore_ascii_case("unless")
-                            || t.0.eq_ignore_ascii_case("when"));
-                    if cond {
-                        conditional = true;
-                        break;
-                    }
                     let mut j = i + 2;
                     if is_by_default {
                         while j < clause.len() && matches!(clause[j].0.as_str(), "a" | "an" | "the") {
                             j += 1;
                         }
                     }
+                    // Conditionality binds to this clause: a leading
+                    // If/Unless/When, or a trailing when/if/unless/for
+                    // phrase after the value ("defaults to True for
+                    // promotions of channel administrators"). An "if"
+                    // explaining the value mid-clause ("True, if the
+                    // poll needs…, defaults to True") is not a condition.
+                    let starts_conditional = clause.first().is_some_and(|t| {
+                        t.0.eq_ignore_ascii_case("if")
+                            || t.0.eq_ignore_ascii_case("unless")
+                            || t.0.eq_ignore_ascii_case("when")
+                    });
+                    let trailing_conditional = clause.get(j + 1..).is_some_and(|rest| {
+                        rest.iter().any(|t| {
+                            t.0.eq_ignore_ascii_case("when")
+                                || t.0.eq_ignore_ascii_case("if")
+                                || t.0.eq_ignore_ascii_case("unless")
+                                || t.0.eq_ignore_ascii_case("for")
+                        })
+                    });
+                    if starts_conditional || trailing_conditional {
+                        conditional = true;
+                        break;
+                    }
                     value = clause.get(j).map(|t| t.0.clone());
                     break;
                 }
             }
             if conditional {
+                let direction = clause
+                    .first()
+                    .map(|t| t.0.to_ascii_lowercase())
+                    .filter(|t| matches!(t.as_str(), "if" | "unless" | "when"))
+                    .unwrap_or_else(|| {
+                        clause
+                            .iter()
+                            .find(|t| matches!(t.0.to_ascii_lowercase().as_str(), "when" | "if" | "unless" | "for"))
+                            .map(|t| t.0.to_ascii_lowercase())
+                            .unwrap_or_else(|| "conditional".to_string())
+                    });
                 facts.diagnostics.push(SemanticDiagnostic {
                     kind: "unresolved-conditional",
                     field: String::new(),
-                    message: "conditional default kept as prose, not a structured default"
-                        .to_string(),
+                    owner: String::new(),
+                    message: format!(
+                        "conditional default ({direction}) kept as prose, not a structured default"
+                    ),
                 });
             } else if let Some(v) = value {
                 facts.default = Some(v);
@@ -500,6 +540,7 @@ fn extract_clause_facts(
             facts.diagnostics.push(SemanticDiagnostic {
                 kind: "const-enum-conflict",
                 field: String::new(),
+                owner: String::new(),
                 message: format!(
                     "const {c:?} conflicts with multi-value enumeration {:?}; keeping enumeration",
                     facts.enum_strings
@@ -511,6 +552,7 @@ fn extract_clause_facts(
                 facts.diagnostics.push(SemanticDiagnostic {
                     kind: "const-enum-conflict",
                     field: String::new(),
+                    owner: String::new(),
                     message: format!("const {c:?} conflicts with default {d:?}; keeping const"),
                 });
             }

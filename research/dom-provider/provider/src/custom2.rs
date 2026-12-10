@@ -3,10 +3,21 @@ use chrono::Datelike;
 use serde::Serialize;
 
 pub fn generate(parsed: Parsed) -> Schema {
+    let diagnostics = parsed
+        .diagnostics
+        .iter()
+        .map(|d| DiagnosticOut {
+            kind: d.kind.to_string(),
+            field: d.field.clone(),
+            owner: d.owner.clone(),
+            message: d.message.clone(),
+        })
+        .collect();
     let methods = parsed.methods.into_iter().map(Method::from).collect();
     let objects = parsed.objects.into_iter().map(Object::from).collect();
 
     Schema {
+        diagnostics,
         version: Version {
             major: parsed.version.major,
             minor: parsed.version.minor,
@@ -24,6 +35,7 @@ pub fn generate(parsed: Parsed) -> Schema {
 
 #[derive(Serialize)]
 pub struct Schema {
+    diagnostics: Vec<DiagnosticOut>,
     version: Version,
     recent_changes: Date,
     methods: Vec<Method>,
@@ -248,4 +260,12 @@ impl From<crate::Field> for Property {
             kind: KindWrapper::from(field.kind),
         }
     }
+}
+
+#[derive(Serialize)]
+pub struct DiagnosticOut {
+    pub kind: String,
+    pub field: String,
+    pub owner: String,
+    pub message: String,
 }

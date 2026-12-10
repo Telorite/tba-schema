@@ -1,0 +1,57 @@
+//! Export parity: facts must survive into every public exporter
+//! (summary JSON and custom2), including diagnostics with owner.
+
+use tba_parser::{get, ObjectData};
+
+fn mini_html() -> String {
+    r##"<h3>Recent changes</h3>
+<h4>November 22, 2026</h4>
+<p><strong>Bot API 10.5</strong></p>
+<h3>Getting updates</h3>
+<h4><a href="#thing">Thing</a></h4>
+<p>A thing.</p>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+<tbody><tr><td>type</td><td>String</td><td>Type of the media, must be photo. If X is specified, defaults to “photo”.</td></tr></tbody></table>"##
+        .to_string()
+}
+
+#[test]
+fn summary_export_carries_diagnostics_with_owner() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join(format!("target/test-tmp/exp-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let html_path = dir.join("in.html");
+    let out_path = dir.join("out.json");
+    std::fs::write(&html_path, mini_html()).unwrap();
+    let status = std::process::Command::new(env!("CARGO_BIN_EXE_tba-parser"))
+        .arg(&html_path)
+        .arg(&out_path)
+        .status()
+        .unwrap();
+    assert!(status.success());
+    let summary: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&out_path).unwrap()).unwrap();
+    let diags = summary["diagnostics"].as_array().expect("diagnostics exported");
+    assert!(
+        diags.iter().any(|d| d["kind"] == "unresolved-conditional"
+            && d["field"] == "type"
+            && d["owner"] == "Thing"),
+        "diagnostics with owner: {diags:?}"
+    );
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn custom2_export_carries_diagnostics_and_const() {
+    let parsed = get(&mini_html()).unwrap();
+    let schema = tba_parser::custom2::generate(parsed);
+    let value = serde_json::to_value(&schema).unwrap();
+    let diags = value["diagnostics"].as_array().expect("custom2 diagnostics");
+    assert!(diags.iter().any(|d| d["kind"] == "unresolved-conditional" && d["owner"] == "Thing"));
+    let fields = value["objects"][0]["properties"].as_array().unwrap();
+    let ty = &fields[0]["type_info"];
+    assert_eq!(ty["const"], serde_json::json!("photo"));
+    let ObjectData::Fields(_) = &get(&mini_html()).unwrap().objects[0].data else {
+        panic!("fields")
+    };
+}
