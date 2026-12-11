@@ -219,7 +219,7 @@ target/debug/compare \
   partition unchanged at 170+116+101+39=426.)
   TL schema
   property: Equal 81 / Unknown 113 (presence subset); per-field
-  TL type compatibility Equal 129 / Different 0 / Unknown 65.
+  TL type compatibility Equal 147 / Different 0 / Unknown 47.
   The matched ctor is chosen by documented-arg overlap with
   tiered preference for td_api types referenced by call/
   construct nodes in the handler's own body
@@ -230,9 +230,13 @@ target/debug/compare \
   alphabetical-tie selection was reverted as unsupported);
   array fields compare by element compatibility, reference
   fields only on exact TL base-name match, or-fields only
-  with field-scoped resolving-gate evidence (check_chat/
-  check_user segments or get_chat_id/get_user_id helpers on
-  reads of that field), and scalar mismatches with get_*
+  with resolving-gate evidence: field-scoped reads of that
+  arg (check_chat/check_user via-segments or get_chat_id/
+  get_user_id helpers), or the handler delegating to
+  check_chat/check_user with a read of the _id arg (the
+  string form is resolved inside those gates; each flipped
+  method was pinned-audited for the chat_id variable flow),
+  and scalar mismatches with get_*
   converter reads (get_caption, get_integer_arg, ...) are
   transformations, not diffs - builtin TL scalars are never
   enum-like (Bool has two constructors). Remaining Unknowns

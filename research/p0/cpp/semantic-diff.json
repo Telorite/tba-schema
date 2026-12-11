@@ -63,8 +63,8 @@
     "prop:serialization_condition=NotApplicable": 2039,
     "prop:string_bounds=NotApplicable": 1985,
     "prop:string_bounds=Unknown": 54,
-    "prop:tl_field_types=Equal": 129,
-    "prop:tl_field_types=Unknown": 65,
+    "prop:tl_field_types=Equal": 147,
+    "prop:tl_field_types=Unknown": 47,
     "prop:tl_schema=Equal": 81,
     "prop:tl_schema=Unknown": 113,
     "prop:type=Different": 14,
@@ -164343,7 +164343,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor toggleForumTopicIsClosed: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164364,7 +164364,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor toggleForumTopicIsClosed",
@@ -164658,7 +164658,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setChatPhoto",
@@ -164721,7 +164721,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor deleteForumTopic: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165288,7 +165288,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor replacePrimaryChatInviteLink",
@@ -165435,7 +165435,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getChat",
@@ -165456,7 +165456,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor getChatAdministrators: [\"return_bots\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165498,7 +165498,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor getChatMember: [\"user_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -166086,7 +166086,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor toggleGeneralForumTopicIsHidden",
@@ -166107,7 +166107,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor leaveChat",
@@ -166275,7 +166275,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor messageSenderChat",
@@ -166338,7 +166338,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor toggleForumTopicIsClosed: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -166359,7 +166359,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor toggleForumTopicIsClosed",
@@ -167325,7 +167325,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setChatPhoto",
@@ -167934,7 +167934,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor toggleGeneralForumTopicIsHidden",
@@ -167955,7 +167955,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor unpinAllChatMessages",
@@ -167976,7 +167976,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor unpinAllForumTopicMessages: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -167997,7 +167997,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor unpinAllForumTopicMessages",
