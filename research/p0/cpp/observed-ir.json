@@ -27270,7 +27270,22 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "toggleForumTopicIsClosed",
+          "td_function": "ForumTopicManager::toggle_forum_topic_is_closed",
+          "source_file": "td/td/telegram/ForumTopicManager.cpp",
+          "requests_line": 5080,
+          "rejects": [
+            {
+              "line": 1049,
+              "code": 400,
+              "message": "Not enough rights to close or open the topic"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -28193,7 +28208,22 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "toggleForumTopicIsClosed",
+          "td_function": "ForumTopicManager::toggle_forum_topic_is_closed",
+          "source_file": "td/td/telegram/ForumTopicManager.cpp",
+          "requests_line": 5080,
+          "rejects": [
+            {
+              "line": 1049,
+              "code": 400,
+              "message": "Not enough rights to close or open the topic"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -38429,7 +38459,32 @@
         "JsonForumTopicInfo"
       ],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "createForumTopic",
+          "td_function": "ForumTopicManager::create_forum_topic",
+          "source_file": "td/td/telegram/ForumTopicManager.cpp",
+          "requests_line": 5030,
+          "rejects": [
+            {
+              "line": 568,
+              "code": 400,
+              "message": "Not enough rights to create a topic"
+            },
+            {
+              "line": 574,
+              "code": 400,
+              "message": "Name must be non-empty"
+            },
+            {
+              "line": 582,
+              "code": 400,
+              "message": "Invalid icon color specified"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -51510,7 +51565,22 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "deleteForumTopic",
+          "td_function": "ForumTopicManager::delete_forum_topic",
+          "source_file": "td/td/telegram/ForumTopicManager.cpp",
+          "requests_line": 5106,
+          "rejects": [
+            {
+              "line": 1108,
+              "code": 400,
+              "message": "Not enough rights to delete the topic"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -74982,7 +75052,27 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "editForumTopic",
+          "td_function": "ForumTopicManager::edit_forum_topic",
+          "source_file": "td/td/telegram/ForumTopicManager.cpp",
+          "requests_line": 5038,
+          "rejects": [
+            {
+              "line": 621,
+              "code": 400,
+              "message": "Not enough rights to edit the topic"
+            },
+            {
+              "line": 629,
+              "code": 400,
+              "message": "Name must be non-empty"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -75918,7 +76008,27 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "editForumTopic",
+          "td_function": "ForumTopicManager::edit_forum_topic",
+          "source_file": "td/td/telegram/ForumTopicManager.cpp",
+          "requests_line": 5038,
+          "rejects": [
+            {
+              "line": 621,
+              "code": 400,
+              "message": "Not enough rights to edit the topic"
+            },
+            {
+              "line": 629,
+              "code": 400,
+              "message": "Name must be non-empty"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -131277,7 +131387,22 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "toggleGeneralForumTopicIsHidden",
+          "td_function": "ForumTopicManager::toggle_forum_topic_is_hidden",
+          "source_file": "td/td/telegram/ForumTopicManager.cpp",
+          "requests_line": 5086,
+          "rejects": [
+            {
+              "line": 1061,
+              "code": 400,
+              "message": "Not enough rights to close or open the topic"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -135875,7 +136000,22 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "pinChatMessage",
+          "td_function": "MessagesManager::pin_dialog_message",
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "requests_line": 6339,
+          "rejects": [
+            {
+              "line": 30684,
+              "code": 400,
+              "message": "Messages can't be pinned only for self in the chat"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -143575,7 +143715,22 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "toggleForumTopicIsClosed",
+          "td_function": "ForumTopicManager::toggle_forum_topic_is_closed",
+          "source_file": "td/td/telegram/ForumTopicManager.cpp",
+          "requests_line": 5080,
+          "rejects": [
+            {
+              "line": 1049,
+              "code": 400,
+              "message": "Not enough rights to close or open the topic"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -144498,7 +144653,22 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "toggleForumTopicIsClosed",
+          "td_function": "ForumTopicManager::toggle_forum_topic_is_closed",
+          "source_file": "td/td/telegram/ForumTopicManager.cpp",
+          "requests_line": 5080,
+          "rejects": [
+            {
+              "line": 1049,
+              "code": 400,
+              "message": "Not enough rights to close or open the topic"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -309264,7 +309434,22 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "toggleGeneralForumTopicIsHidden",
+          "td_function": "ForumTopicManager::toggle_forum_topic_is_hidden",
+          "source_file": "td/td/telegram/ForumTopicManager.cpp",
+          "requests_line": 5086,
+          "rejects": [
+            {
+              "line": 1061,
+              "code": 400,
+              "message": "Not enough rights to close or open the topic"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -310177,7 +310362,16 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "unpinAllChatMessages",
+          "td_function": "MessagesManager::unpin_all_dialog_messages",
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "requests_line": 6352,
+          "rejects": [],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -311128,7 +311322,16 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "unpinAllForumTopicMessages",
+          "td_function": "MessagesManager::unpin_all_dialog_messages",
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "requests_line": 6357,
+          "rejects": [],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -312049,7 +312252,16 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "unpinAllForumTopicMessages",
+          "td_function": "MessagesManager::unpin_all_dialog_messages",
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "requests_line": 6357,
+          "rejects": [],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -313822,7 +314034,22 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "unpinChatMessage",
+          "td_function": "MessagesManager::pin_dialog_message",
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "requests_line": 6346,
+          "rejects": [
+            {
+              "line": 30684,
+              "code": 400,
+              "message": "Messages can't be pinned only for self in the chat"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [

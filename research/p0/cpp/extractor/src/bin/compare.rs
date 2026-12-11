@@ -259,10 +259,20 @@ fn main() {
                         // as permission or content rejects.
                         let dialog_relevant = |m: &str| {
                             let l = m.to_ascii_lowercase();
-                            l.contains("chat") || l.contains("member") || l.contains("dialog")
+                            l.contains("chat") || l.contains("member") || l.contains("dialog") || l.contains("rights")
+                        };
+                        // Pin-class facts are provenance-only:
+                        // pin_dialog_message's sole literal
+                        // reject validates only_for_self mode,
+                        // not dialog existence/type.
+                        let pin_class_fact = |f: &Value| {
+                            matches!(s(f, "tl_ctor").as_str(), "pinChatMessage" | "unpinChatMessage" | "unpinAllChatMessages" | "unpinAllForumTopicMessages")
                         };
                         let mut td_rejects: Vec<String> = Vec::new();
                         for f in arr(o, "tdlib_validation") {
+                            if pin_class_fact(f) {
+                                continue;
+                            }
                             for r in arr(f, "rejects") {
                                 let m = s(r, "message");
                                 if !m.is_empty() && dialog_relevant(&m) {

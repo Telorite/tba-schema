@@ -592,6 +592,8 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
     let requests_text = std::fs::read_to_string(server.join(requests_rel)).unwrap_or_default();
     let mm_rel = "td/td/telegram/MessagesManager.cpp";
     let mm_text = std::fs::read_to_string(server.join(mm_rel)).unwrap_or_default();
+    let ftm_rel = "td/td/telegram/ForumTopicManager.cpp";
+    let ftm_text = std::fs::read_to_string(server.join(ftm_rel)).unwrap_or_default();
     // (tl_ctor, td_function, Requests anchor, source text, is_ban_class)
     // (tl_ctor, td_function, Requests anchor, source file,
     // with_deeper) - deeper hops are traced for the ban class
@@ -601,7 +603,7 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
     // edit paths go through other actors (Requests.cpp
     // EditMessageChecklistRequest, WidgetManager) and are
     // outside this bounded class.
-    let classes: [(&str, &str, &str, &str, bool); 11] = [
+    let classes: [(&str, &str, &str, &str, bool); 20] = [
         ("banChatMember", "DialogParticipantManager::ban_dialog_participant", "const td_api::banChatMember &request", dpm_rel, true),
         ("setChatMemberStatus", "DialogParticipantManager::set_dialog_participant_status", "td_api::setChatMemberStatus &request", dpm_rel, true),
         ("sendMessage", "MessagesManager::send_message", "td_api::sendMessage &request", mm_rel, false),
@@ -613,6 +615,15 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
         ("editMessageReplyMarkup", "MessagesManager::edit_message_reply_markup", "td_api::editMessageReplyMarkup &request", mm_rel, false),
         ("deleteMessages", "MessagesManager::delete_messages", "const td_api::deleteMessages &request", mm_rel, false),
         ("forwardMessages", "MessagesManager::forward_messages", "td_api::forwardMessages &request", mm_rel, false),
+        ("pinChatMessage", "MessagesManager::pin_dialog_message", "const td_api::pinChatMessage &request", mm_rel, false),
+        ("unpinChatMessage", "MessagesManager::pin_dialog_message", "const td_api::unpinChatMessage &request", mm_rel, false),
+        ("unpinAllChatMessages", "MessagesManager::unpin_all_dialog_messages", "const td_api::unpinAllChatMessages &request", mm_rel, false),
+        ("unpinAllForumTopicMessages", "MessagesManager::unpin_all_dialog_messages", "const td_api::unpinAllForumTopicMessages &request", mm_rel, false),
+        ("createForumTopic", "ForumTopicManager::create_forum_topic", "td_api::createForumTopic &request", ftm_rel, false),
+        ("editForumTopic", "ForumTopicManager::edit_forum_topic", "td_api::editForumTopic &request", ftm_rel, false),
+        ("toggleForumTopicIsClosed", "ForumTopicManager::toggle_forum_topic_is_closed", "const td_api::toggleForumTopicIsClosed &request", ftm_rel, false),
+        ("toggleGeneralForumTopicIsHidden", "ForumTopicManager::toggle_forum_topic_is_hidden", "const td_api::toggleGeneralForumTopicIsHidden &request", ftm_rel, false),
+        ("deleteForumTopic", "ForumTopicManager::delete_forum_topic", "const td_api::deleteForumTopic &request", ftm_rel, false),
     ];
     fn scan_rejects(text: &str, func: &str) -> Option<Vec<TdReject>> {
         let fpos = text.find(&format!("{func}("))?;
@@ -717,7 +728,13 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
     }
     let mut out = Vec::new();
     for (ctor, func, req_anchor, file_rel, with_deeper) in classes {
-        let text = if file_rel == mm_rel { &mm_text } else { &dpm_text };
+        let text = if file_rel == mm_rel {
+            &mm_text
+        } else if file_rel == ftm_rel {
+            &ftm_text
+        } else {
+            &dpm_text
+        };
         let Some(rejects) = scan_rejects(text, func) else { continue };
         let requests_line = requests_text.find(req_anchor).map(|pos| line_of(&requests_text, pos));
         out.push(TdValidationFact {
@@ -4408,7 +4425,12 @@ mod tests {
         .unwrap();
         std::fs::write(
             tele.join("MessagesManager.cpp"),
-            "Result<td_api::object_ptr<td_api::message>> MessagesManager::send_message(DialogId dialog_id) {\n  if (content.empty()) {\n    return Status::Error(400, \"Can't send message without content\");\n  }\n  if (!have_dialog) {\n    return Status::Error(400, \"Chat not found\");\n  }\n  return send_closure_result(other_error);\n}\nResult<td_api::object_ptr<td_api::messages>> MessagesManager::send_message_group(DialogId dialog_id) {\n  return Status::Error(400, \"There are no messages to send\");\n}\nvoid MessagesManager::edit_message_text(MessageFullId mid) {\n  if (m == nullptr) {\n    return promise.set_error(400, \"Message not found\");\n  }\n  return promise.set_error(400, \"Message can't be edited\");\n}\nvoid MessagesManager::delete_messages(DialogId dialog_id) {\n  if (!message_id.is_valid()) {\n    return promise.set_error(400, \"Invalid message identifier\");\n  }\n}\nResult<td_api::object_ptr<td_api::messages>> MessagesManager::forward_messages(DialogId to_id) {\n  if (message_ids.empty()) {\n    return Status::Error(400, \"There are no messages to forward\");\n  }\n}\n",
+            "Result<td_api::object_ptr<td_api::message>> MessagesManager::send_message(DialogId dialog_id) {\n  if (content.empty()) {\n    return Status::Error(400, \"Can't send message without content\");\n  }\n  if (!have_dialog) {\n    return Status::Error(400, \"Chat not found\");\n  }\n  return send_closure_result(other_error);\n}\nResult<td_api::object_ptr<td_api::messages>> MessagesManager::send_message_group(DialogId dialog_id) {\n  return Status::Error(400, \"There are no messages to send\");\n}\nvoid MessagesManager::edit_message_text(MessageFullId mid) {\n  if (m == nullptr) {\n    return promise.set_error(400, \"Message not found\");\n  }\n  return promise.set_error(400, \"Message can't be edited\");\n}\nvoid MessagesManager::delete_messages(DialogId dialog_id) {\n  if (!message_id.is_valid()) {\n    return promise.set_error(400, \"Invalid message identifier\");\n  }\n}\nResult<td_api::object_ptr<td_api::messages>> MessagesManager::forward_messages(DialogId to_id) {\n  if (message_ids.empty()) {\n    return Status::Error(400, \"There are no messages to forward\");\n  }\n}\nvoid MessagesManager::pin_dialog_message(DialogId dialog_id) {\n  if (only_for_self) {\n    return promise.set_error(400, \"Messages can't be pinned only for self in the chat\");\n  }\n}\n",
+        )
+        .unwrap();
+        std::fs::write(
+            tele.join("ForumTopicManager.cpp"),
+            "void ForumTopicManager::create_forum_topic(DialogId dialog_id) {\n  if (!can_create_topics) {\n    return promise.set_error(400, \"Not enough rights to create a topic\");\n  }\n}\n",
         )
         .unwrap();
         std::fs::write(
@@ -4417,7 +4439,7 @@ mod tests {
         )
         .unwrap();
         let facts = td_validation_facts(&root);
-        assert_eq!(facts.len(), 7, "{facts:?}");
+        assert_eq!(facts.len(), 10, "{facts:?}");
         let ban = facts.iter().find(|f| f.tl_ctor == "banChatMember").expect("ban class");
         assert_eq!(ban.td_function, "DialogParticipantManager::ban_dialog_participant");
         assert_eq!(ban.requests_line, Some(1));
@@ -4474,6 +4496,13 @@ mod tests {
         assert_eq!(fwd.rejects.len(), 1);
         assert_eq!(fwd.rejects[0].message, "There are no messages to forward");
         assert!(fwd.deeper.is_empty());
+        let pin = facts.iter().find(|f| f.tl_ctor == "pinChatMessage").expect("pin class");
+        assert_eq!(pin.rejects.len(), 1);
+        assert!(pin.rejects[0].message.contains("only for self"));
+        let forum = facts.iter().find(|f| f.tl_ctor == "createForumTopic").expect("forum class");
+        assert_eq!(forum.rejects.len(), 1);
+        assert_eq!(forum.rejects[0].message, "Not enough rights to create a topic");
+        assert_eq!(forum.source_file, "td/td/telegram/ForumTopicManager.cpp");
         let _ = std::fs::remove_dir_all(&root);
     }
 

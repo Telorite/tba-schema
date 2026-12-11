@@ -464,6 +464,14 @@ target/debug/compare \
   evidence), while chat_id validation goes through
   non-literal helpers (check_dialog_access /
   get_message_send_options), so no credit fires. The
+  pin/forum class (`pinChatMessage`/`unpinChatMessage` ->
+  pin_dialog_message, `unpinAll*` ->
+  unpin_all_dialog_messages, forum-topic constructors ->
+  ForumTopicManager) is traced likewise; pin facts are
+  provenance-only by construction (their sole literal
+  reject validates only_for_self mode, excluded from
+  credit by ctor), while forum rights rejects credit
+  chat_id operational for the forum methods. The
   trace extends deeper along the Channel paths:
   set_channel_participant_status, then its impl and
   restrict_channel_participant (recorded under `deeper`,

@@ -45,9 +45,9 @@
     "prop:multipart=Equal": 186,
     "prop:multipart=Unknown": 2,
     "prop:operational=Different": 67,
-    "prop:operational=Equal": 738,
+    "prop:operational=Equal": 748,
     "prop:operational=NotApplicable": 1031,
-    "prop:operational=Unknown": 192,
+    "prop:operational=Unknown": 182,
     "prop:presence=Different": 1031,
     "prop:presence=Equal": 572,
     "prop:presence=Unknown": 425,
@@ -8574,8 +8574,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Not enough rights to close or open the topic\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented and directly observed",
@@ -9255,8 +9255,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Not enough rights to close or open the topic\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented and directly observed",
@@ -15694,8 +15694,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Not enough rights to create a topic\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented and directly observed",
@@ -24810,8 +24810,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Not enough rights to delete the topic\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented and directly observed",
@@ -36169,8 +36169,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Not enough rights to edit the topic\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented and directly observed",
@@ -37016,8 +37016,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Not enough rights to edit the topic\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented and directly observed",
@@ -62505,8 +62505,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Not enough rights to close or open the topic\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented and directly observed",
@@ -68970,8 +68970,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Not enough rights to close or open the topic\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented and directly observed",
@@ -69651,8 +69651,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Not enough rights to close or open the topic\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented and directly observed",
@@ -157751,8 +157751,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Not enough rights to close or open the topic\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented and directly observed",
@@ -163114,7 +163114,22 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 1049,
+              "message": "Not enough rights to close or open the topic"
+            }
+          ],
+          "requests_line": 5080,
+          "source_file": "td/td/telegram/ForumTopicManager.cpp",
+          "td_function": "ForumTopicManager::toggle_forum_topic_is_closed",
+          "tl_ctor": "toggleForumTopicIsClosed"
+        }
+      ]
     },
     {
       "method": "closeGeneralForumTopic",
@@ -163136,7 +163151,22 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 1049,
+              "message": "Not enough rights to close or open the topic"
+            }
+          ],
+          "requests_line": 5080,
+          "source_file": "td/td/telegram/ForumTopicManager.cpp",
+          "td_function": "ForumTopicManager::toggle_forum_topic_is_closed",
+          "tl_ctor": "toggleForumTopicIsClosed"
+        }
+      ]
     },
     {
       "method": "convertGiftToStars",
@@ -163308,7 +163338,32 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 568,
+              "message": "Not enough rights to create a topic"
+            },
+            {
+              "code": 400,
+              "line": 574,
+              "message": "Name must be non-empty"
+            },
+            {
+              "code": 400,
+              "line": 582,
+              "message": "Invalid icon color specified"
+            }
+          ],
+          "requests_line": 5030,
+          "source_file": "td/td/telegram/ForumTopicManager.cpp",
+          "td_function": "ForumTopicManager::create_forum_topic",
+          "tl_ctor": "createForumTopic"
+        }
+      ]
     },
     {
       "method": "createInvoiceLink",
@@ -163550,7 +163605,22 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 1108,
+              "message": "Not enough rights to delete the topic"
+            }
+          ],
+          "requests_line": 5106,
+          "source_file": "td/td/telegram/ForumTopicManager.cpp",
+          "td_function": "ForumTopicManager::delete_forum_topic",
+          "tl_ctor": "deleteForumTopic"
+        }
+      ]
     },
     {
       "method": "deleteMessage",
@@ -163930,7 +164000,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 621,
+              "message": "Not enough rights to edit the topic"
+            },
+            {
+              "code": 400,
+              "line": 629,
+              "message": "Name must be non-empty"
+            }
+          ],
+          "requests_line": 5038,
+          "source_file": "td/td/telegram/ForumTopicManager.cpp",
+          "td_function": "ForumTopicManager::edit_forum_topic",
+          "tl_ctor": "editForumTopic"
+        }
+      ]
     },
     {
       "method": "editGeneralForumTopic",
@@ -163952,7 +164042,27 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 621,
+              "message": "Not enough rights to edit the topic"
+            },
+            {
+              "code": 400,
+              "line": 629,
+              "message": "Name must be non-empty"
+            }
+          ],
+          "requests_line": 5038,
+          "source_file": "td/td/telegram/ForumTopicManager.cpp",
+          "td_function": "ForumTopicManager::edit_forum_topic",
+          "tl_ctor": "editForumTopic"
+        }
+      ]
     },
     {
       "method": "editMessageCaption",
@@ -165220,7 +165330,22 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 1061,
+              "message": "Not enough rights to close or open the topic"
+            }
+          ],
+          "requests_line": 5086,
+          "source_file": "td/td/telegram/ForumTopicManager.cpp",
+          "td_function": "ForumTopicManager::toggle_forum_topic_is_hidden",
+          "tl_ctor": "toggleGeneralForumTopicIsHidden"
+        }
+      ]
     },
     {
       "method": "leaveChat",
@@ -165286,7 +165411,22 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 30684,
+              "message": "Messages can't be pinned only for self in the chat"
+            }
+          ],
+          "requests_line": 6339,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::pin_dialog_message",
+          "tl_ctor": "pinChatMessage"
+        }
+      ]
     },
     {
       "method": "postStory",
@@ -165638,7 +165778,22 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 1049,
+              "message": "Not enough rights to close or open the topic"
+            }
+          ],
+          "requests_line": 5080,
+          "source_file": "td/td/telegram/ForumTopicManager.cpp",
+          "td_function": "ForumTopicManager::toggle_forum_topic_is_closed",
+          "tl_ctor": "toggleForumTopicIsClosed"
+        }
+      ]
     },
     {
       "method": "reopenGeneralForumTopic",
@@ -165660,7 +165815,22 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 1049,
+              "message": "Not enough rights to close or open the topic"
+            }
+          ],
+          "requests_line": 5080,
+          "source_file": "td/td/telegram/ForumTopicManager.cpp",
+          "td_function": "ForumTopicManager::toggle_forum_topic_is_closed",
+          "tl_ctor": "toggleForumTopicIsClosed"
+        }
+      ]
     },
     {
       "method": "replaceManagedBotToken",
@@ -168262,7 +168432,22 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 1061,
+              "message": "Not enough rights to close or open the topic"
+            }
+          ],
+          "requests_line": 5086,
+          "source_file": "td/td/telegram/ForumTopicManager.cpp",
+          "td_function": "ForumTopicManager::toggle_forum_topic_is_hidden",
+          "tl_ctor": "toggleGeneralForumTopicIsHidden"
+        }
+      ]
     },
     {
       "method": "unpinAllChatMessages",
@@ -168284,7 +168469,16 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [],
+          "requests_line": 6352,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::unpin_all_dialog_messages",
+          "tl_ctor": "unpinAllChatMessages"
+        }
+      ]
     },
     {
       "method": "unpinAllForumTopicMessages",
@@ -168306,7 +168500,16 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [],
+          "requests_line": 6357,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::unpin_all_dialog_messages",
+          "tl_ctor": "unpinAllForumTopicMessages"
+        }
+      ]
     },
     {
       "method": "unpinAllGeneralForumTopicMessages",
@@ -168328,7 +168531,16 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [],
+          "requests_line": 6357,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::unpin_all_dialog_messages",
+          "tl_ctor": "unpinAllForumTopicMessages"
+        }
+      ]
     },
     {
       "method": "unpinChatMessage",
@@ -168350,7 +168562,22 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 30684,
+              "message": "Messages can't be pinned only for self in the chat"
+            }
+          ],
+          "requests_line": 6346,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::pin_dialog_message",
+          "tl_ctor": "unpinChatMessage"
+        }
+      ]
     },
     {
       "method": "upgradeGift",
