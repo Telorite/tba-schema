@@ -1868,7 +1868,9 @@ fn handler_facts_from_objs(
         // leave resolved_helper as the plain callee name, which
         // is not a helpers key. The callee still executes as a
         // helper: register it as a delegate (downstream merge
-        // sig-selects the overload) even when the read itself
+        // selects by first-param family; same-family overload
+        // pairs still merge - harmless when the non-executed
+        // overload's facts are empty) even when the read itself
         // cannot be attributed to one variant.
         let has_helper_variant = helpers.keys().any(|k| k.starts_with(&format!("{callee}/")));
         if has_helper_variant && first_is_query {

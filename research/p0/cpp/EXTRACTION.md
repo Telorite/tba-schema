@@ -418,7 +418,12 @@ target/debug/compare \
   bodies merge downstream (including same-arity overload
   variants whose read cannot be attributed to one signature -
   get_input_paid_media's Query*+Slice/JsonValue pair - via
-  variant delegate registration with sig-selected merge);
+  variant delegate registration; merge selection is by
+  first-param family only, so same-family overload pairs
+  (get_input_paid_media's Query*+Slice/JsonValue) still merge
+  facts - inert where the non-executed overload's facts are
+  empty, and provenance lines can cite the sibling overload
+  with identical literals);
   parser lambdas passed to get_array_generic are walked when
   present in dumps, but std::function/lambda-registered
   update-dispatch flows remain outside the traced graph.
