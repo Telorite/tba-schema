@@ -26,7 +26,7 @@ fn downstream_only_read_is_not_reported_missing() {
                 "line": 42, "via": "do_fake"}],
             "rejects": [], "delegates": ["do_fake"],
             "request_types": [], "response_serializers": [], "dependencies": []}],
-        "serializers": [], "diagnostics": [], "consts": {}, "source": {}
+        "serializers": [], "diagnostics": [], "consts": {}, "source": {"analysis_attestation": "{\"downstream_fixpoint\": \"closed\", \"callback_bfs\": \"closed\", \"pins_verified\": true}"}
     });
     let doc_path = dir.join("documented.json");
     let obs_path = dir.join("observed.json");
@@ -72,7 +72,7 @@ fn scalar_bool_return_equal_only_with_answer_evidence() {
     let observed = json!({
         "helpers": [],
         "methods": [om("fakeboolok", json!(["true"])), om("fakeboolunknown", json!([]))],
-        "serializers": [], "diagnostics": [], "consts": {}, "source": {}
+        "serializers": [], "diagnostics": [], "consts": {}, "source": {"analysis_attestation": "{\"downstream_fixpoint\": \"closed\", \"callback_bfs\": \"closed\", \"pins_verified\": true}"}
     });
     let doc_path = dir.join("documented.json");
     let obs_path = dir.join("observed.json");
@@ -145,7 +145,7 @@ fn field_exact_serializer_match_and_superset_guard() {
             ser("JsonOtherFake", &["unrelated"]),
             ser("JsonFullFake", &["id", "name", "extra_full"])
         ],
-        "diagnostics": [], "consts": {}, "source": {}
+        "diagnostics": [], "consts": {}, "source": {"analysis_attestation": "{\"downstream_fixpoint\": \"closed\", \"callback_bfs\": \"closed\", \"pins_verified\": true}"}
     });
     let doc_path = dir.join("documented.json");
     let obs_path = dir.join("observed.json");
@@ -334,7 +334,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             "args": ["ref:query", "str:mode_flag"], "line": 3, "via": ""}]);
         m["primary_request_types"] = json!(["fakeLocalInfo"]);
         m["primary_constructions"] = json!([
-            {"ctor": "fakeLocalInfo", "line": 4, "direct": true, "sig": [], "fields": [null]}]);
+            {"ctor": "fakeLocalInfo", "line": 4, "direct": true, "sig": [], "fields": [""]}]);
         m
     };
     let fake_local_unread = {
@@ -539,9 +539,10 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             {"name": "fakeUnionTl", "result": "FakeA", "fields": [{"name": "id", "ty": "int53"}]},
             {"name": "fakeArraySingular", "result": "FakeThing", "fields": [{"name": "id", "ty": "int53"}]},
             {"name": "fakeArrayPlural", "result": "FakeThings", "fields": [{"name": "id", "ty": "int53"}]},
+            {"name": "FakeThings", "result": "FakeThings", "fields": [{"name": "items", "ty": "vector<FakeThing>"}]},
             ctor("fakeRename4", json!([{"name": "bot_user_id", "ty": "int53"}, {"name": "revoke", "ty": "Bool"}]))
         ],
-        "diagnostics": [], "consts": {}, "source": {}
+        "diagnostics": [], "consts": {}, "source": {"analysis_attestation": "{\"downstream_fixpoint\": \"closed\", \"callback_bfs\": \"closed\", \"pins_verified\": true}"}
     });
     let doc_path = dir.join("documented.json");
     let obs_path = dir.join("observed.json");

@@ -126,14 +126,22 @@ fn main() {
     .expect("parse observed IR");
     // Traversal-completeness model for negative claims:
     // absence of rejecting/file evidence only counts as
-    // evidence of absence when the extractor's fixpoint
-    // walk completed (no budget-exhaustion or pin-mismatch
-    // diagnostic). Helper-classification notices are not
-    // incompleteness.
-    let traversal_complete = !arr(&observed, "diagnostics")
-        .iter()
-        .filter_map(|d| d.as_str())
-        .any(|d| d.contains("budget exhausted") || d.contains("pin mismatch") || d.contains("dump failed"));
+    // evidence of absence under a POSITIVE attestation of
+    // completeness in the observed IR (downstream fixpoint
+    // and callback BFS closed within budget, pins verified).
+    // Missing attestation is incomplete, never complete.
+    let traversal_complete = {
+        let att = observed
+            .get("source")
+            .and_then(|src| src.get("analysis_attestation"))
+            .and_then(|v| v.as_str())
+            .and_then(|t| serde_json::from_str::<Value>(t).ok());
+        att.as_ref().is_some_and(|a| {
+            a.get("downstream_fixpoint").and_then(|v| v.as_str()) == Some("closed")
+                && a.get("callback_bfs").and_then(|v| v.as_str()) == Some("closed")
+                && a.get("pins_verified").and_then(|v| v.as_bool()) == Some(true)
+        })
+    };
     let manual: Value = manual_path
         .as_ref()
         .and_then(|p| std::fs::read_to_string(p).ok())
@@ -173,6 +181,10 @@ fn main() {
         }
     }
     let mut ser_fields: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    // Serializers whose store() writes a JSON array
+    // (store_kind=="array" in observed IR): structural
+    // array evidence, unlike plural-name heuristics.
+    let mut ser_writes_array: BTreeSet<String> = BTreeSet::new();
     for ser in arr(&observed, "serializers") {
         let fields: BTreeSet<String> = arr(ser, "fields")
             .iter()
@@ -184,6 +196,9 @@ fn main() {
             .collect();
         let cls = s(ser, "class");
         let stripped = cls.strip_prefix("Json").unwrap_or(&cls);
+        if s(ser, "store_kind") == "array" {
+            ser_writes_array.insert(norm_name(stripped));
+        }
         ser_fields.insert(norm_name(stripped), fields);
     }
 
@@ -530,10 +545,37 @@ fn main() {
                             .iter()
                             .any(|c| norm_name(r) == norm_name(&s(c, "result")))
                     };
-                    let tl_plural_match = |r: &str| {
-                        tl_candidates
+                    // Structural array evidence (not name
+                    // plurality): a TL result/callback type whose
+                    // definition carries a vector<Elem> field, or
+                    // a serializer whose store() writes an array.
+                    let tl_array_structural = |r: &str| {
+                        let elem = norm_name(r);
+                        let stem = elem.strip_suffix("id").unwrap_or(&elem).to_string();
+                        let mut result_names: Vec<String> = tl_candidates
                             .iter()
-                            .any(|c| norm_name(&s(c, "result")) == format!("{}s", norm_name(r)))
+                            .map(|c| norm_name(&s(c, "result")))
+                            .collect();
+                        result_names.extend(
+                            arr(o, "callback_result_types")
+                                .iter()
+                                .filter_map(|v| v.as_str().map(norm_name)),
+                        );
+                        result_names.iter().any(|rn| {
+                            tl_by_name.get(rn).is_some_and(|t| {
+                                arr(t, "fields").iter().any(|f| {
+                                    let ty = norm_name(&s(f, "ty"));
+                                    ty == format!("vector{elem}") || ty == format!("vector{stem}")
+                                })
+                            })
+                        })
+                    };
+                    let ser_array_match = |r: &str| {
+                        let elem = norm_name(r);
+                        let stem = elem.strip_suffix("id").unwrap_or(&elem).to_string();
+                        ser_writes_array.contains(&elem)
+                            || ser_writes_array.contains(&format!("{elem}s"))
+                            || ser_writes_array.contains(&format!("{stem}s"))
                     };
                     let tl_result_match = ret_refs.iter().any(|r| tl_ref_match(r));
                     // Per-reference evidence predicates. Name or
@@ -608,27 +650,16 @@ fn main() {
                             "Unknown"
                         }
                     } else if ret_kind == "array" {
-                        // Element name/callback matches alone do not
-                        // prove the server returns an array; the TL
-                        // result type (plural element) is the
-                        // structural array evidence. Callback
-                        // result types in plural form (messages for
-                        // MessageId elements extracted from them)
-                        // plus a matching element serializer also
-                        // evidence the array shape.
-                        let elem_name_match = ret_refs.iter().any(|r| ref_name_match(r));
-                        let cb_plural_match = ret_refs.iter().any(|r| {
-                            let base = norm_name(r);
-                            let stem = base.strip_suffix("id").unwrap_or(&base).to_string();
-                            arr(o, "callback_result_types")
-                                .iter()
-                                .filter_map(|v| v.as_str())
-                                .any(|rt| {
-                                    let n = norm_name(rt);
-                                    n == format!("{stem}s") || n == format!("{base}s")
-                                })
-                        });
-                        if ret_refs.iter().any(|r| tl_plural_match(r)) || (elem_name_match && cb_plural_match) {
+                        // Array-ness is structural, not nominal:
+                        // a TL result/callback type carrying a
+                        // vector<Elem> field, or a serializer whose
+                        // store() writes a JSON array. Element
+                        // name/callback-plural matches alone are
+                        // heuristics and stay Unknown.
+                        if ret_refs
+                            .iter()
+                            .any(|r| tl_array_structural(r) || ser_array_match(r))
+                        {
                             "Equal"
                         } else {
                             "Unknown"
@@ -652,7 +683,7 @@ fn main() {
                                     "array" => {
                                         let mut item_refs: Vec<String> = Vec::new();
                                         collect_refs(it, &mut item_refs);
-                                        item_refs.iter().any(|r| tl_plural_match(r))
+                                        item_refs.iter().any(|r| tl_array_structural(r) || ser_array_match(r))
                                     }
                                     _ => false,
                                 }
@@ -844,7 +875,7 @@ fn main() {
                                         continue;
                                     }
                                     for (pos, f) in arr(pc, "fields").iter().enumerate() {
-                                        if let Some(doc_field) = f.as_str() {
+                                        if let Some(doc_field) = f.as_str().filter(|x| !x.is_empty()) {
                                             if let Some(tl_field) = tl_field_names.get(pos) {
                                                 m.insert(norm_name(doc_field), tl_field.clone());
                                             }
@@ -939,7 +970,7 @@ fn main() {
                                     }
                                     for pc in pcs {
                                         for (pos, f) in arr(pc, "fields").iter().enumerate() {
-                                            if let Some(doc_field) = f.as_str() {
+                                            if let Some(doc_field) = f.as_str().filter(|x| !x.is_empty()) {
                                                 if let Some(tl_ty) = inner_fields.get(pos) {
                                                     cand.entry(norm_name(doc_field))
                                                         .or_default()
@@ -1303,13 +1334,20 @@ fn main() {
                                     // A forwarded-but-uncredited arg
                                     // (pos-map miss) must not NA.
                                     let mut has_construction = false;
+                                    // Every traced field must be
+                                    // ProvenIndependent ("" in IR);
+                                    // a documented name means the
+                                    // arg IS forwarded, and null
+                                    // means origin Unknown - both
+                                    // block the NA proof.
                                     let mut no_forwarded_trace = true;
                                     for pc in arr(o, "primary_constructions") {
                                         if norm_name(&s(pc, "ctor")) == ctor_name {
                                             has_construction = true;
                                             for f in arr(pc, "fields") {
-                                                if let Some(fname) = f.as_str() {
-                                                    if doc_names.iter().any(|n| n == fname) {
+                                                match f.as_str() {
+                                                    Some("") => {}
+                                                    _ => {
                                                         no_forwarded_trace = false;
                                                     }
                                                 }

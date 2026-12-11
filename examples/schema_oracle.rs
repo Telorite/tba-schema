@@ -94,17 +94,27 @@ fn bound_violated(schema: &serde_json::Value, inst: &serde_json::Value) -> bool 
             }
         }
     }
-    if let Some(additional) = obj.get("additionalProperties") {
-        if additional.is_object() {
-            if let Some(inst_obj) = inst.as_object() {
-                let known: std::collections::HashSet<&String> = obj
-                    .get("properties")
-                    .and_then(|v| v.as_object())
-                    .map(|p| p.keys().collect())
-                    .unwrap_or_default();
-                for (k, v) in inst_obj {
-                    if !known.contains(k) && bound_violated(additional, v) {
-                        return true;
+    // Draft 7: additionalProperties does not apply to
+    // properties matched by patternProperties. Without a
+    // regex engine here, stay conservative: if any
+    // patternProperties exist, delegate this level.
+    let has_patterns = obj
+        .get("patternProperties")
+        .and_then(|v| v.as_object())
+        .is_some_and(|p| !p.is_empty());
+    if !has_patterns {
+        if let Some(additional) = obj.get("additionalProperties") {
+            if additional.is_object() {
+                if let Some(inst_obj) = inst.as_object() {
+                    let known: std::collections::HashSet<&String> = obj
+                        .get("properties")
+                        .and_then(|v| v.as_object())
+                        .map(|p| p.keys().collect())
+                        .unwrap_or_default();
+                    for (k, v) in inst_obj {
+                        if !known.contains(k) && bound_violated(additional, v) {
+                            return true;
+                        }
                     }
                 }
             }

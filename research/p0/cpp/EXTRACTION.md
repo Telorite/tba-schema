@@ -640,9 +640,15 @@ target/debug/compare \
   primary construction of the matched ctor traces a
   documented arg (forwarded traces block the NA). Negative
   claims (required/operational/multipart absence) require
-  reads-present AND traversal-complete (no
-  budget-exhaustion/pin-mismatch diagnostic in the
-  observed IR). Query-first Client-method callees now
+  reads-present AND a positive completeness attestation in
+  the observed IR (`analysis_attestation`: downstream
+  fixpoint and callback BFS closed, pins verified;
+  missing attestation is incomplete, never complete).
+  Numeric oracle scope: exact i128/Fraction guards cover
+  conjunctive positions (properties/items/
+  additionalProperties incl. patternProperties exemption/
+  allOf); anyOf/oneOf/not positions and out-of-i128
+  magnitudes delegate to f64 lanes (documented residual). Query-first Client-method callees now
   register as delegates (client-method set from
   Client.cpp), closing the update_allowed_update_types
   expansion gap. The Query-first test is type-precise:

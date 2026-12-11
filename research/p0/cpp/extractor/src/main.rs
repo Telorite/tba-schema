@@ -1899,6 +1899,15 @@ fn handler_facts_from_objs_cm(
             }
         }
         let root = unwrap(arg);
+        // ValueOrigin encoding in the returned Option<String>:
+        //   Some(doc_arg)  - traced to a documented argument
+        //   Some("")       - ProvenIndependent (literal or
+        //                    member-field value, no doc arg)
+        //   None           - Unknown (unresolved provenance)
+        // Unknown must never be read as ProvenIndependent.
+        if matches!(kind(root), "IntegerLiteral" | "StringLiteral" | "CharacterLiteral" | "FloatingLiteral" | "CXXBoolLiteralExpr") {
+            return Some(String::new());
+        }
         // Gate-resolved chat object member: chat_info->supergroup_id
         // where the handler bound chat_id from arg("chat_id") and
         // resolved it through check_chat before get_chat(chat_id).
@@ -1926,6 +1935,17 @@ fn handler_facts_from_objs_cm(
                     return Some("business_connection_id".to_string());
                 }
             }
+            // Member access on `this` (fields such as my_id_)
+            // is independent of documented arguments.
+            {
+                let mut osub = Vec::new();
+                if let Some(obj) = root.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()) {
+                    walk(obj, &mut osub);
+                }
+                if osub.iter().any(|x| kind(x) == "CXXThisExpr") {
+                    return Some(String::new());
+                }
+            }
             return None;
         }
         if kind(root) == "DeclRefExpr" {
@@ -1944,6 +1964,16 @@ fn handler_facts_from_objs_cm(
                     == Some("ParmVarDecl");
                 if is_param && rname.ends_with("_id") {
                     return Some(rname);
+                }
+                // Field DeclRef (this->my_id_ and similar member
+                // fields): proven independent of doc args.
+                let is_field = root
+                    .get("referencedDecl")
+                    .and_then(|r| r.get("kind"))
+                    .and_then(|k| k.as_str())
+                    == Some("FieldDecl");
+                if is_field {
+                    return Some(String::new());
                 }
             }
             return None;
@@ -4357,7 +4387,23 @@ fn main() {
         println!("td validation classes traced: {}", facts.len());
     }
 
+    // Positive completeness attestation: downstream fixpoint
+    // and callback BFS both closed within budget, pins verified.
+    // Absence of this block in a consumed IR means assertions
+    // based on absence of evidence must not be made.
+    let downstream_closed = !diagnostics.iter().any(|d| d.contains("downstream fixpoint budget exhausted"));
+    let callback_closed = !diagnostics.iter().any(|d| d.contains("callback expansion budget exhausted"));
+    let pins_verified = server_head == SERVER_COMMIT && td_head == TD_COMMIT;
     let mut source = BTreeMap::new();
+    source.insert(
+        "analysis_attestation".into(),
+        serde_json::json!({
+            "downstream_fixpoint": if downstream_closed { "closed" } else { "budget_exhausted" },
+            "callback_bfs": if callback_closed { "closed" } else { "budget_exhausted" },
+            "pins_verified": pins_verified,
+        })
+        .to_string(),
+    );
     source.insert("server_commit".into(), server_head);
     source.insert("td_commit".into(), td_head);
     source.insert("extractor".into(), "tba-cpp-extractor (Rust, Clang AST JSON dumps)".into());
