@@ -439,6 +439,11 @@ target/debug/compare \
 
 ## Limitations
 
+Pinned documented IR: `research/p0/cpp/documented-ir.json`
+(SHA-256 `0c4fb41e7cf8c01a8829870ad76f60fde86b4b13a180db16d156cfec5d67685b`,
+provider output over frozen Bot API 10.5 HTML
+`2d8be93c...bcb1` from teloxide-fork `docs/bot-api-10.5`).
+
 - Typed evidence (Stage 1.2, partial): every argument-property
   verdict in the diff carries an evidence object
   `{rule, class: proven|heuristic|unknown, refs}`; the
@@ -446,7 +451,8 @@ target/debug/compare \
   class=proven, and the independent `check_evidence` binary
   re-validates class invariants, rule allowlist and ref
   resolution against the diff's own reads and the observed
-  attestation (20,280 corpus properties pass). The checker
+  attestation (20,280 corpus properties pass; checker semantic
+  predicates + documented-IR inventory). The checker
   also cross-resolves read refs against the observed IR,
   tdlib refs against observed rejects and dep refs against
   details, requires properties on field-bearing entries, a

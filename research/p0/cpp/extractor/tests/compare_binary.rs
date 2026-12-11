@@ -927,18 +927,38 @@ fn evidence_checker_validates_and_rejects_mutations() {
     let dir = manifest.join(format!("target/test-tmp/compare-evidence-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let documented = json!({
-        "methods": [{"name": "fakeEv", "hasMultipart": false, "return_type": {"kind": "bool"},
-            "args": [{"name": "caption", "required": true, "type": {"kind": "string"}}]}],
+        "methods": [
+            {"name": "fakeEv", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [{"name": "caption", "required": true, "type": {"kind": "string"}}]},
+            {"name": "fakeSentinel", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [{"name": "code", "required": false, "type": {"kind": "integer", "one_of": [0, 1, 2]}}]},
+            {"name": "fakeStrBounds", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [{"name": "text", "required": true, "type": {"kind": "string", "min_len": 1}}]}
+        ],
         "objects": []
     });
     let observed = json!({
         "helpers": [{"name": "process_fake_ev_query", "kind": "reject-if-empty"}],
-        "methods": [{"registered_name": "fakeev", "handler": "process_fake_ev_query",
-            "arg_reads": [{"field": "caption", "helper": "get_required_string_arg",
-                "args": ["ref:query", "str:caption"], "line": 7, "via": ""}],
-            "downstream_arg_reads": [], "rejects": [], "delegates": [],
-            "request_types": [], "response_serializers": [], "dependencies": [],
-            "answer_kinds": [], "callbacks": [], "callback_result_types": []}],
+        "methods": [
+            {"registered_name": "fakeev", "handler": "process_fake_ev_query",
+             "arg_reads": [{"field": "caption", "helper": "get_required_string_arg",
+                 "args": ["ref:query", "str:caption"], "line": 7, "via": ""}],
+             "downstream_arg_reads": [], "rejects": [], "delegates": [],
+             "request_types": [], "response_serializers": [], "dependencies": [],
+             "answer_kinds": [], "callbacks": [], "callback_result_types": []},
+            {"registered_name": "fakesentinel", "handler": "process_fake_sentinel_query",
+             "arg_reads": [{"field": "code", "helper": "get_integer_arg",
+                 "args": ["ref:query", "str:code", "int:0"], "line": 9, "via": ""}],
+             "downstream_arg_reads": [], "rejects": [], "delegates": [],
+             "request_types": [], "response_serializers": [], "dependencies": [],
+             "answer_kinds": [], "callbacks": [], "callback_result_types": []},
+            {"registered_name": "fakestrbounds", "handler": "process_fake_str_bounds_query",
+             "arg_reads": [{"field": "text", "helper": "get_required_string_arg",
+                 "args": ["ref:query", "str:text"], "line": 11, "via": ""}],
+             "downstream_arg_reads": [], "rejects": [], "delegates": [],
+             "request_types": [], "response_serializers": [], "dependencies": [],
+             "answer_kinds": [], "callbacks": [], "callback_result_types": []}
+        ],
         "serializers": [], "diagnostics": [], "consts": {},
         "source": {"analysis_attestation": "{\"downstream_fixpoint\": \"closed\", \"callback_bfs\": \"closed\", \"pins_verified\": true}"}
     });
@@ -954,7 +974,7 @@ fn evidence_checker_validates_and_rejects_mutations() {
     assert!(st.success());
     let run_checker = |diff: &std::path::Path| {
         Command::new(env!("CARGO_BIN_EXE_check_evidence"))
-            .args(["--observed", &obs_path.to_string_lossy(), "--diff", &diff.to_string_lossy()])
+            .args(["--documented", &doc_path.to_string_lossy(), "--observed", &obs_path.to_string_lossy(), "--diff", &diff.to_string_lossy()])
             .status().expect("run check_evidence")
     };
     // Valid diff passes (required=Equal on proven strong-reject evidence).
@@ -1023,6 +1043,22 @@ fn evidence_checker_validates_and_rejects_mutations() {
     let p6 = dir.join("diff-m6.json");
     std::fs::write(&p6, serde_json::to_string(&m6).unwrap()).unwrap();
     assert!(!run_checker(&p6).success(), "unparseable @line must fail checker");
+    // Mutation 7: sentinel verdict swapped under convert-to-documented rule.
+    let mut m7 = diff.clone();
+    for e in m7["method_arg_diffs"].as_array_mut().unwrap() {
+        if e["properties"]["sentinel"]["verdict"] == "Equal" {
+            e["properties"]["sentinel"]["verdict"] = json!("Different");
+        }
+    }
+    let p7 = dir.join("diff-m7.json");
+    std::fs::write(&p7, serde_json::to_string(&m7).unwrap()).unwrap();
+    assert!(!run_checker(&p7).success(), "matrix verdict swap on sentinel must fail checker");
+    // Mutation 8: delete the whole sentinel arg entry (inventory omission).
+    let mut m8 = diff.clone();
+    m8["method_arg_diffs"].as_array_mut().unwrap().retain(|e| e["field"] != "code");
+    let p8 = dir.join("diff-m8.json");
+    std::fs::write(&p8, serde_json::to_string(&m8).unwrap()).unwrap();
+    assert!(!run_checker(&p8).success(), "deleted arg entry must fail inventory");
     let _ = first_arg(&diff);
     let _ = std::fs::remove_dir_all(&dir);
 }

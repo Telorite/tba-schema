@@ -153,12 +153,20 @@ fn main() {
     // Observed registrations by normalized name.
     let mut obs_by_name: BTreeMap<String, &Value> = BTreeMap::new();
     for m in arr(&observed, "methods") {
-        obs_by_name.insert(norm_name(&s(m, "registered_name")), m);
+        let key = norm_name(&s(m, "registered_name"));
+        assert!(
+            obs_by_name.insert(key.clone(), m).is_none(),
+            "normalized-name collision in observed methods: {key}"
+        );
     }
     // Documented methods by normalized name.
     let mut doc_by_name: BTreeMap<String, &Value> = BTreeMap::new();
     for m in arr(&documented, "methods") {
-        doc_by_name.insert(norm_name(&s(m, "name")), m);
+        let key = norm_name(&s(m, "name"));
+        assert!(
+            doc_by_name.insert(key.clone(), m).is_none(),
+            "normalized-name collision in documented methods: {key}"
+        );
     }
     // TL constructors by normalized name (TDLib delegation layer).
     let mut tl_by_name: BTreeMap<String, &Value> = BTreeMap::new();
@@ -246,7 +254,11 @@ fn main() {
                 }
                 let mut doc_args: BTreeMap<String, &Value> = BTreeMap::new();
                 for a in arr(d, "args") {
-                    doc_args.insert(s(a, "name"), a);
+                    let fname = s(a, "name");
+                    assert!(
+                        doc_args.insert(fname.clone(), a).is_none(),
+                        "duplicate documented arg name {fname} in {doc_name}"
+                    );
                 }
                 let arg_names: BTreeSet<String> = doc_args
                     .keys()
