@@ -1436,6 +1436,26 @@
       "primary_request_types": [
         "addStickerToSet"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "addStickerToSet",
+          "line": 17547,
+          "fields": [
+            "user_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "addStickerToSet",
+          "line": 17547,
+          "fields": [
+            "user_id",
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "addStickerToSet",
@@ -1600,6 +1620,19 @@
       "primary_request_types": [
         "answerCallbackQuery"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "answerCallbackQuery",
+          "line": 16308,
+          "fields": [
+            "callback_query_id",
+            "text",
+            "show_alert",
+            "url",
+            "cache_time"
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "answerCallbackQuery"
@@ -1688,6 +1721,17 @@
       "primary_request_types": [
         "answerChatJoinRequestQuery"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "answerChatJoinRequestQuery",
+          "line": 16247,
+          "fields": [
+            "chat_join_request_query_id",
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "ChatJoinRequestResult",
@@ -1752,6 +1796,16 @@
       "primary_request_types": [
         "answerCustomQuery"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "answerCustomQuery",
+          "line": 17699,
+          "fields": [
+            "custom_query_id",
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "answerCustomQuery"
@@ -1799,6 +1853,24 @@
       "answer_kinds": [],
       "primary_request_types": [
         "answerGuestQuery"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "answerGuestQuery",
+          "line": 16200,
+          "fields": [
+            "guest_query_id",
+            null
+          ]
+        },
+        {
+          "ctor": "answerGuestQuery",
+          "line": 16200,
+          "fields": [
+            "guest_query_id",
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -2124,6 +2196,32 @@
       ],
       "primary_request_types": [
         "answerInlineQuery"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "answerInlineQuery",
+          "line": 16226,
+          "fields": [
+            "inline_query_id",
+            "is_personal",
+            null,
+            null,
+            "cache_time",
+            "next_offset"
+          ]
+        },
+        {
+          "ctor": "answerInlineQuery",
+          "line": 16226,
+          "fields": [
+            "inline_query_id",
+            "is_personal",
+            null,
+            null,
+            "cache_time",
+            "next_offset"
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -2533,6 +2631,16 @@
       "primary_request_types": [
         "answerPreCheckoutQuery"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "answerPreCheckoutQuery",
+          "line": 16346,
+          "fields": [
+            "pre_checkout_query_id",
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "answerPreCheckoutQuery"
@@ -2599,6 +2707,17 @@
       ],
       "primary_request_types": [
         "answerShippingQuery"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "answerShippingQuery",
+          "line": 16333,
+          "fields": [
+            "shipping_query_id",
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -2690,6 +2809,24 @@
       "answer_kinds": [],
       "primary_request_types": [
         "answerWebAppQuery"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "answerWebAppQuery",
+          "line": 16184,
+          "fields": [
+            "web_app_query_id",
+            null
+          ]
+        },
+        {
+          "ctor": "answerWebAppQuery",
+          "line": 16184,
+          "fields": [
+            "web_app_query_id",
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -3016,6 +3153,16 @@
       "primary_request_types": [
         "answerWidgetQuery"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "answerWidgetQuery",
+          "line": 16317,
+          "fields": [
+            "widget_query_id",
+            "data"
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "answerWidgetQuery"
@@ -3070,6 +3217,44 @@
       ],
       "primary_request_types": [
         "processChatJoinRequest"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "processChatJoinRequest",
+          "line": 17420,
+          "fields": [
+            "chat_id",
+            "user_id",
+            null
+          ]
+        },
+        {
+          "ctor": "processChatJoinRequest",
+          "line": 17420,
+          "fields": [
+            "chat_id",
+            "user_id",
+            null
+          ]
+        },
+        {
+          "ctor": "processChatJoinRequest",
+          "line": 17420,
+          "fields": [
+            "chat_id",
+            "user_id",
+            null
+          ]
+        },
+        {
+          "ctor": "processChatJoinRequest",
+          "line": 17420,
+          "fields": [
+            "chat_id",
+            "user_id",
+            null
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -3232,6 +3417,26 @@
       ],
       "primary_request_types": [
         "approveSuggestedPost"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "approveSuggestedPost",
+          "line": 16893,
+          "fields": [
+            "chat_id",
+            null,
+            "send_date"
+          ]
+        },
+        {
+          "ctor": "approveSuggestedPost",
+          "line": 16893,
+          "fields": [
+            "chat_id",
+            null,
+            "send_date"
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -3404,6 +3609,48 @@
       ],
       "primary_request_types": [
         "banChatMember"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "banChatMember",
+          "line": 17292,
+          "fields": [
+            "chat_id",
+            null,
+            "until_date",
+            "revoke_messages"
+          ]
+        },
+        {
+          "ctor": "banChatMember",
+          "line": 17292,
+          "fields": [
+            "chat_id",
+            null,
+            "until_date",
+            "revoke_messages"
+          ]
+        },
+        {
+          "ctor": "banChatMember",
+          "line": 17292,
+          "fields": [
+            "chat_id",
+            null,
+            "until_date",
+            "revoke_messages"
+          ]
+        },
+        {
+          "ctor": "banChatMember",
+          "line": 17292,
+          "fields": [
+            "chat_id",
+            null,
+            "until_date",
+            "revoke_messages"
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -3593,6 +3840,48 @@
       "primary_request_types": [
         "banChatMember"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "banChatMember",
+          "line": 17388,
+          "fields": [
+            "chat_id",
+            null,
+            "until_date",
+            null
+          ]
+        },
+        {
+          "ctor": "banChatMember",
+          "line": 17388,
+          "fields": [
+            "chat_id",
+            null,
+            "until_date",
+            null
+          ]
+        },
+        {
+          "ctor": "banChatMember",
+          "line": 17388,
+          "fields": [
+            "chat_id",
+            null,
+            "until_date",
+            null
+          ]
+        },
+        {
+          "ctor": "banChatMember",
+          "line": 17388,
+          "fields": [
+            "chat_id",
+            null,
+            "until_date",
+            null
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id",
         "sender_chat_id"
@@ -3758,6 +4047,18 @@
         "close",
         "logOut"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "close",
+          "line": 14347,
+          "fields": []
+        },
+        {
+          "ctor": "logOut",
+          "line": 14351,
+          "fields": []
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "close",
@@ -3798,6 +4099,26 @@
       ],
       "primary_request_types": [
         "toggleForumTopicIsClosed"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "toggleForumTopicIsClosed",
+          "line": 16997,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "toggleForumTopicIsClosed",
+          "line": 16997,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -3954,6 +4275,26 @@
       "primary_request_types": [
         "toggleForumTopicIsClosed"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "toggleForumTopicIsClosed",
+          "line": 17055,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "toggleForumTopicIsClosed",
+          "line": 17055,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -4095,6 +4436,24 @@
       "primary_request_types": [
         "sellGift"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "sellGift",
+          "line": 16650,
+          "fields": [
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "sellGift",
+          "line": 16650,
+          "fields": [
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "sellGift"
@@ -4163,7 +4522,35 @@
       "primary_request_types": [
         "inputMessageForwarded"
       ],
-      "gate_fields": [],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessageForwarded",
+          "line": 15084,
+          "fields": [
+            "from_chat_id",
+            null,
+            null,
+            null,
+            "video_start_timestamp",
+            null
+          ]
+        },
+        {
+          "ctor": "inputMessageForwarded",
+          "line": 15084,
+          "fields": [
+            "from_chat_id",
+            null,
+            null,
+            null,
+            "video_start_timestamp",
+            null
+          ]
+        }
+      ],
+      "gate_fields": [
+        "from_chat_id"
+      ],
       "direct_request_types": [
         "InputMessageContent",
         "formattedText",
@@ -4672,7 +5059,63 @@
       "primary_request_types": [
         "forwardMessages"
       ],
-      "gate_fields": [],
+      "primary_constructions": [
+        {
+          "ctor": "forwardMessages",
+          "line": 15131,
+          "fields": [
+            "chat_id",
+            null,
+            "from_chat_id",
+            null,
+            null,
+            null,
+            "remove_caption"
+          ]
+        },
+        {
+          "ctor": "forwardMessages",
+          "line": 15131,
+          "fields": [
+            "chat_id",
+            null,
+            "from_chat_id",
+            null,
+            null,
+            null,
+            "remove_caption"
+          ]
+        },
+        {
+          "ctor": "forwardMessages",
+          "line": 15131,
+          "fields": [
+            "chat_id",
+            null,
+            "from_chat_id",
+            null,
+            null,
+            null,
+            "remove_caption"
+          ]
+        },
+        {
+          "ctor": "forwardMessages",
+          "line": 15131,
+          "fields": [
+            "chat_id",
+            null,
+            "from_chat_id",
+            null,
+            null,
+            null,
+            "remove_caption"
+          ]
+        }
+      ],
+      "gate_fields": [
+        "from_chat_id"
+      ],
       "direct_request_types": [
         "forwardMessages",
         "inputSuggestedPostInfo",
@@ -4964,6 +5407,30 @@
       "primary_request_types": [
         "createChatInviteLink"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "createChatInviteLink",
+          "line": 16371,
+          "fields": [
+            "chat_id",
+            "name",
+            "expire_date",
+            "member_limit",
+            "creates_join_request"
+          ]
+        },
+        {
+          "ctor": "createChatInviteLink",
+          "line": 16371,
+          "fields": [
+            "chat_id",
+            "name",
+            "expire_date",
+            "member_limit",
+            "creates_join_request"
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -5166,6 +5633,26 @@
       "primary_request_types": [
         "createChatSubscriptionInviteLink"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "createChatSubscriptionInviteLink",
+          "line": 16386,
+          "fields": [
+            "chat_id",
+            "name",
+            null
+          ]
+        },
+        {
+          "ctor": "createChatSubscriptionInviteLink",
+          "line": 16386,
+          "fields": [
+            "chat_id",
+            "name",
+            null
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -5351,6 +5838,28 @@
       "primary_request_types": [
         "createForumTopic"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "createForumTopic",
+          "line": 16967,
+          "fields": [
+            "chat_id",
+            "name",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "createForumTopic",
+          "line": 16967,
+          "fields": [
+            "chat_id",
+            "name",
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -5528,6 +6037,32 @@
       ],
       "primary_request_types": [
         "createInvoiceLink"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "createInvoiceLink",
+          "line": 15905,
+          "fields": [
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "createInvoiceLink",
+          "line": 15905,
+          "fields": [
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "createInvoiceLink",
+          "line": 15911,
+          "fields": [
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -5862,6 +6397,34 @@
       "primary_request_types": [
         "createNewStickerSet"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "createNewStickerSet",
+          "line": 17532,
+          "fields": [
+            "user_id",
+            null,
+            null,
+            null,
+            "needs_repainting",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "createNewStickerSet",
+          "line": 17532,
+          "fields": [
+            "user_id",
+            null,
+            null,
+            null,
+            "needs_repainting",
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "StickerType",
@@ -6121,6 +6684,44 @@
       "primary_request_types": [
         "processChatJoinRequest"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "processChatJoinRequest",
+          "line": 17433,
+          "fields": [
+            "chat_id",
+            "user_id",
+            null
+          ]
+        },
+        {
+          "ctor": "processChatJoinRequest",
+          "line": 17433,
+          "fields": [
+            "chat_id",
+            "user_id",
+            null
+          ]
+        },
+        {
+          "ctor": "processChatJoinRequest",
+          "line": 17433,
+          "fields": [
+            "chat_id",
+            "user_id",
+            null
+          ]
+        },
+        {
+          "ctor": "processChatJoinRequest",
+          "line": 17433,
+          "fields": [
+            "chat_id",
+            "user_id",
+            null
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -6282,6 +6883,26 @@
       ],
       "primary_request_types": [
         "declineSuggestedPost"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "declineSuggestedPost",
+          "line": 16906,
+          "fields": [
+            "chat_id",
+            null,
+            "comment"
+          ]
+        },
+        {
+          "ctor": "declineSuggestedPost",
+          "line": 16906,
+          "fields": [
+            "chat_id",
+            null,
+            "comment"
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -6454,6 +7075,72 @@
       ],
       "primary_request_types": [
         "deleteAllRecentMessageReactionsFromSender"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "deleteAllRecentMessageReactionsFromSender",
+          "line": 15807,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        },
+        {
+          "ctor": "deleteAllRecentMessageReactionsFromSender",
+          "line": 15807,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        },
+        {
+          "ctor": "deleteAllRecentMessageReactionsFromSender",
+          "line": 15814,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        },
+        {
+          "ctor": "deleteAllRecentMessageReactionsFromSender",
+          "line": 15814,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        },
+        {
+          "ctor": "deleteAllRecentMessageReactionsFromSender",
+          "line": 15807,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        },
+        {
+          "ctor": "deleteAllRecentMessageReactionsFromSender",
+          "line": 15807,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        },
+        {
+          "ctor": "deleteAllRecentMessageReactionsFromSender",
+          "line": 15814,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        },
+        {
+          "ctor": "deleteAllRecentMessageReactionsFromSender",
+          "line": 15814,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        }
       ],
       "gate_fields": [
         "actor_chat_id",
@@ -6630,6 +7317,24 @@
       "primary_request_types": [
         "deleteGift"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "deleteGift",
+          "line": 16662,
+          "fields": [
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "deleteGift",
+          "line": 16662,
+          "fields": [
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "deleteGift"
@@ -6684,6 +7389,24 @@
       ],
       "primary_request_types": [
         "deleteBusinessMessages"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "deleteBusinessMessages",
+          "line": 16466,
+          "fields": [
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "deleteBusinessMessages",
+          "line": 16466,
+          "fields": [
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -6745,6 +7468,24 @@
       ],
       "primary_request_types": [
         "setChatPhoto"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setChatPhoto",
+          "line": 16776,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        },
+        {
+          "ctor": "setChatPhoto",
+          "line": 16776,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -6890,6 +7631,24 @@
       ],
       "primary_request_types": [
         "setSupergroupStickerSet"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setSupergroupStickerSet",
+          "line": 16946,
+          "fields": [
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setSupergroupStickerSet",
+          "line": 16946,
+          "fields": [
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -7038,6 +7797,26 @@
       ],
       "primary_request_types": [
         "deleteEphemeralMessage"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "deleteEphemeralMessage",
+          "line": 15756,
+          "fields": [
+            "chat_id",
+            "user_id",
+            "ephemeral_message_id"
+          ]
+        },
+        {
+          "ctor": "deleteEphemeralMessage",
+          "line": 15756,
+          "fields": [
+            "chat_id",
+            "user_id",
+            "ephemeral_message_id"
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -7207,6 +7986,24 @@
       "primary_request_types": [
         "deleteForumTopic"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "deleteForumTopic",
+          "line": 17021,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        },
+        {
+          "ctor": "deleteForumTopic",
+          "line": 17021,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -7367,6 +8164,26 @@
       ],
       "primary_request_types": [
         "deleteMessages"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "deleteMessages",
+          "line": 15732,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "deleteMessages",
+          "line": 15732,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -7536,6 +8353,80 @@
       ],
       "primary_request_types": [
         "deleteMessageReactionsFromSender"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "deleteMessageReactionsFromSender",
+          "line": 15777,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "deleteMessageReactionsFromSender",
+          "line": 15777,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "deleteMessageReactionsFromSender",
+          "line": 15785,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "deleteMessageReactionsFromSender",
+          "line": 15785,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "deleteMessageReactionsFromSender",
+          "line": 15777,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "deleteMessageReactionsFromSender",
+          "line": 15777,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "deleteMessageReactionsFromSender",
+          "line": 15785,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "deleteMessageReactionsFromSender",
+          "line": 15785,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [
         "actor_chat_id",
@@ -7736,6 +8627,26 @@
       "primary_request_types": [
         "deleteMessages"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "deleteMessages",
+          "line": 15743,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "deleteMessages",
+          "line": 15743,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -7894,6 +8805,24 @@
       "primary_request_types": [
         "deleteCommands"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "deleteCommands",
+          "line": 14448,
+          "fields": [
+            null,
+            "language_code"
+          ]
+        },
+        {
+          "ctor": "deleteCommands",
+          "line": 14448,
+          "fields": [
+            null,
+            "language_code"
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "deleteCommands"
@@ -8048,6 +8977,15 @@
       "primary_request_types": [
         "removeStickerFromSet"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "removeStickerFromSet",
+          "line": 17626,
+          "fields": [
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "InputFile",
@@ -8090,6 +9028,15 @@
       "primary_request_types": [
         "deleteStickerSet"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "deleteStickerSet",
+          "line": 17609,
+          "fields": [
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "deleteStickerSet"
@@ -8131,6 +9078,24 @@
       ],
       "primary_request_types": [
         "deleteBusinessStory"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "deleteBusinessStory",
+          "line": 15892,
+          "fields": [
+            null,
+            "story_id"
+          ]
+        },
+        {
+          "ctor": "deleteBusinessStory",
+          "line": 15892,
+          "fields": [
+            null,
+            "story_id"
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -8184,6 +9149,7 @@
         "true"
       ],
       "primary_request_types": [],
+      "primary_constructions": [],
       "gate_fields": [],
       "direct_request_types": [],
       "registered_name": "deletewebhook",
@@ -8343,6 +9309,32 @@
       "answer_kinds": [],
       "primary_request_types": [
         "editChatInviteLink"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "editChatInviteLink",
+          "line": 16405,
+          "fields": [
+            "chat_id",
+            "invite_link",
+            "name",
+            "expire_date",
+            "member_limit",
+            "creates_join_request"
+          ]
+        },
+        {
+          "ctor": "editChatInviteLink",
+          "line": 16405,
+          "fields": [
+            "chat_id",
+            "invite_link",
+            "name",
+            "expire_date",
+            "member_limit",
+            "creates_join_request"
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -8555,6 +9547,26 @@
       "primary_request_types": [
         "editChatSubscriptionInviteLink"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "editChatSubscriptionInviteLink",
+          "line": 16419,
+          "fields": [
+            "chat_id",
+            "invite_link",
+            "name"
+          ]
+        },
+        {
+          "ctor": "editChatSubscriptionInviteLink",
+          "line": 16419,
+          "fields": [
+            "chat_id",
+            "invite_link",
+            "name"
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -8721,6 +9733,56 @@
       ],
       "primary_request_types": [
         "editEphemeralMessageCaption"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "editEphemeralMessageCaption",
+          "line": 15714,
+          "fields": [
+            "chat_id",
+            "user_id",
+            "ephemeral_message_id",
+            null,
+            null,
+            "show_caption_above_media"
+          ]
+        },
+        {
+          "ctor": "editEphemeralMessageCaption",
+          "line": 15714,
+          "fields": [
+            "chat_id",
+            "user_id",
+            "ephemeral_message_id",
+            null,
+            null,
+            "show_caption_above_media"
+          ]
+        },
+        {
+          "ctor": "editEphemeralMessageCaption",
+          "line": 15714,
+          "fields": [
+            "chat_id",
+            "user_id",
+            "ephemeral_message_id",
+            null,
+            null,
+            "show_caption_above_media"
+          ]
+        },
+        {
+          "ctor": "editEphemeralMessageCaption",
+          "line": 15714,
+          "fields": [
+            "chat_id",
+            "user_id",
+            "ephemeral_message_id",
+            null,
+            null,
+            "show_caption_above_media"
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -8982,6 +10044,7 @@
         "true"
       ],
       "primary_request_types": [],
+      "primary_constructions": [],
       "gate_fields": [],
       "direct_request_types": [
         "InputMessageContent"
@@ -9199,6 +10262,7 @@
         "true"
       ],
       "primary_request_types": [],
+      "primary_constructions": [],
       "gate_fields": [],
       "direct_request_types": [
         "InputMessageContent"
@@ -9405,6 +10469,7 @@
         "true"
       ],
       "primary_request_types": [],
+      "primary_constructions": [],
       "gate_fields": [],
       "direct_request_types": [
         "InputMessageContent",
@@ -9779,6 +10844,30 @@
       "primary_request_types": [
         "editForumTopic"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "editForumTopic",
+          "line": 16984,
+          "fields": [
+            "chat_id",
+            null,
+            "name",
+            null,
+            "icon_custom_emoji_id"
+          ]
+        },
+        {
+          "ctor": "editForumTopic",
+          "line": 16984,
+          "fields": [
+            "chat_id",
+            null,
+            "name",
+            null,
+            "icon_custom_emoji_id"
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -9952,6 +11041,30 @@
       "primary_request_types": [
         "editForumTopic"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "editForumTopic",
+          "line": 17045,
+          "fields": [
+            "chat_id",
+            null,
+            "name",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editForumTopic",
+          "line": 17045,
+          "fields": [
+            "chat_id",
+            null,
+            "name",
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -10118,6 +11231,120 @@
         "editBusinessMessageCaption",
         "editInlineMessageCaption",
         "editMessageCaption"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "editInlineMessageCaption",
+          "line": 15529,
+          "fields": [
+            null,
+            null,
+            null,
+            "show_caption_above_media"
+          ]
+        },
+        {
+          "ctor": "editInlineMessageCaption",
+          "line": 15529,
+          "fields": [
+            null,
+            null,
+            null,
+            "show_caption_above_media"
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageCaption",
+          "line": 15545,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null,
+            "show_caption_above_media"
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageCaption",
+          "line": 15545,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null,
+            "show_caption_above_media"
+          ]
+        },
+        {
+          "ctor": "editMessageCaption",
+          "line": 15557,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null,
+            "show_caption_above_media"
+          ]
+        },
+        {
+          "ctor": "editMessageCaption",
+          "line": 15557,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null,
+            "show_caption_above_media"
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageCaption",
+          "line": 15545,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null,
+            "show_caption_above_media"
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageCaption",
+          "line": 15545,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null,
+            "show_caption_above_media"
+          ]
+        },
+        {
+          "ctor": "editMessageCaption",
+          "line": 15557,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null,
+            "show_caption_above_media"
+          ]
+        },
+        {
+          "ctor": "editMessageCaption",
+          "line": 15557,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null,
+            "show_caption_above_media"
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -10414,6 +11641,92 @@
         "editBusinessMessageChecklist",
         "editMessageChecklist"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "editBusinessMessageChecklist",
+          "line": 15583,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageChecklist",
+          "line": 15583,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageChecklist",
+          "line": 15594,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageChecklist",
+          "line": 15594,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageChecklist",
+          "line": 15583,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageChecklist",
+          "line": 15583,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageChecklist",
+          "line": 15594,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageChecklist",
+          "line": 15594,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "ReplyMarkup",
@@ -10661,6 +11974,110 @@
         "editBusinessMessageLiveLocation",
         "editInlineMessageLiveLocation",
         "editMessageLiveLocation"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "editInlineMessageLiveLocation",
+          "line": 15430,
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editInlineMessageLiveLocation",
+          "line": 15430,
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageLiveLocation",
+          "line": 15445,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageLiveLocation",
+          "line": 15445,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageLiveLocation",
+          "line": 15456,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageLiveLocation",
+          "line": 15456,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageLiveLocation",
+          "line": 15445,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageLiveLocation",
+          "line": 15445,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageLiveLocation",
+          "line": 15456,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageLiveLocation",
+          "line": 15456,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -10981,6 +12398,110 @@
         "editInlineMessageMedia",
         "editMessageMedia"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "editInlineMessageMedia",
+          "line": 15478,
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editInlineMessageMedia",
+          "line": 15478,
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageMedia",
+          "line": 15494,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageMedia",
+          "line": 15494,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageMedia",
+          "line": 15506,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageMedia",
+          "line": 15506,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageMedia",
+          "line": 15494,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageMedia",
+          "line": 15494,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageMedia",
+          "line": 15506,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageMedia",
+          "line": 15506,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "InputMessageContent",
@@ -11240,6 +12761,100 @@
         "editInlineMessageReplyMarkup",
         "editMessageReplyMarkup"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "editInlineMessageReplyMarkup",
+          "line": 15650,
+          "fields": [
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editInlineMessageReplyMarkup",
+          "line": 15650,
+          "fields": [
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageReplyMarkup",
+          "line": 15663,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageReplyMarkup",
+          "line": 15663,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageReplyMarkup",
+          "line": 15674,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageReplyMarkup",
+          "line": 15674,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageReplyMarkup",
+          "line": 15663,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageReplyMarkup",
+          "line": 15663,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageReplyMarkup",
+          "line": 15674,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageReplyMarkup",
+          "line": 15674,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "ReplyMarkup",
@@ -11487,6 +13102,110 @@
         "editBusinessMessageText",
         "editInlineMessageText",
         "editMessageText"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "editInlineMessageText",
+          "line": 15372,
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editInlineMessageText",
+          "line": 15372,
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageText",
+          "line": 15388,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageText",
+          "line": 15388,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageText",
+          "line": 15400,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageText",
+          "line": 15400,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageText",
+          "line": 15388,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageText",
+          "line": 15388,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageText",
+          "line": 15400,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageText",
+          "line": 15400,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -11896,6 +13615,32 @@
       "primary_request_types": [
         "editMessageWidgetData"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "editMessageWidgetData",
+          "line": 15621,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            "public_data",
+            null,
+            "chat_data"
+          ]
+        },
+        {
+          "ctor": "editMessageWidgetData",
+          "line": 15621,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            "public_data",
+            null,
+            "chat_data"
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -12082,6 +13827,17 @@
       "primary_request_types": [
         "editWidgetData"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "editWidgetData",
+          "line": 15633,
+          "fields": [
+            "widget_id",
+            "public_data",
+            "cache_time"
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "editWidgetData"
@@ -12144,6 +13900,32 @@
       "answer_kinds": [],
       "primary_request_types": [
         "editBusinessStory"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "editBusinessStory",
+          "line": 15879,
+          "fields": [
+            null,
+            "story_id",
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessStory",
+          "line": 15879,
+          "fields": [
+            null,
+            "story_id",
+            null,
+            null,
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -12278,6 +14060,26 @@
       "primary_request_types": [
         "editUserStarSubscription"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "editUserStarSubscription",
+          "line": 15952,
+          "fields": [
+            "user_id",
+            "telegram_payment_charge_id",
+            "is_canceled"
+          ]
+        },
+        {
+          "ctor": "editUserStarSubscription",
+          "line": 15952,
+          "fields": [
+            "user_id",
+            "telegram_payment_charge_id",
+            "is_canceled"
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "editUserStarSubscription"
@@ -12355,6 +14157,22 @@
       ],
       "primary_request_types": [
         "replacePrimaryChatInviteLink"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "replacePrimaryChatInviteLink",
+          "line": 16355,
+          "fields": [
+            "chat_id"
+          ]
+        },
+        {
+          "ctor": "replacePrimaryChatInviteLink",
+          "line": 16355,
+          "fields": [
+            "chat_id"
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -12511,7 +14329,35 @@
       "primary_request_types": [
         "inputMessageForwarded"
       ],
-      "gate_fields": [],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessageForwarded",
+          "line": 15151,
+          "fields": [
+            "from_chat_id",
+            null,
+            null,
+            null,
+            "video_start_timestamp",
+            null
+          ]
+        },
+        {
+          "ctor": "inputMessageForwarded",
+          "line": 15151,
+          "fields": [
+            "from_chat_id",
+            null,
+            null,
+            null,
+            "video_start_timestamp",
+            null
+          ]
+        }
+      ],
+      "gate_fields": [
+        "from_chat_id"
+      ],
       "direct_request_types": [
         "InputMessageContent",
         "inputMessageForwarded"
@@ -12967,7 +14813,63 @@
       "primary_request_types": [
         "forwardMessages"
       ],
-      "gate_fields": [],
+      "primary_constructions": [
+        {
+          "ctor": "forwardMessages",
+          "line": 15196,
+          "fields": [
+            "chat_id",
+            null,
+            "from_chat_id",
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "forwardMessages",
+          "line": 15196,
+          "fields": [
+            "chat_id",
+            null,
+            "from_chat_id",
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "forwardMessages",
+          "line": 15196,
+          "fields": [
+            "chat_id",
+            null,
+            "from_chat_id",
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "forwardMessages",
+          "line": 15196,
+          "fields": [
+            "chat_id",
+            null,
+            "from_chat_id",
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "gate_fields": [
+        "from_chat_id"
+      ],
       "direct_request_types": [
         "forwardMessages",
         "inputSuggestedPostInfo",
@@ -13235,6 +15137,13 @@
       "primary_request_types": [
         "getAvailableGifts"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "getAvailableGifts",
+          "line": 15959,
+          "fields": []
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "getAvailableGifts"
@@ -13268,6 +15177,48 @@
       "answer_kinds": [],
       "primary_request_types": [
         "getReceivedGifts"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "getReceivedGifts",
+          "line": 16593,
+          "fields": [
+            null,
+            null,
+            null,
+            "exclude_unsaved",
+            "exclude_saved",
+            "exclude_unlimited",
+            "exclude_limited_upgradable",
+            "exclude_limited_non_upgradable",
+            "exclude_unique",
+            null,
+            "exclude_from_blockchain",
+            "sort_by_price",
+            null,
+            "limit"
+          ]
+        },
+        {
+          "ctor": "getReceivedGifts",
+          "line": 16593,
+          "fields": [
+            null,
+            null,
+            null,
+            "exclude_unsaved",
+            "exclude_saved",
+            "exclude_unlimited",
+            "exclude_limited_upgradable",
+            "exclude_limited_non_upgradable",
+            "exclude_unique",
+            null,
+            "exclude_from_blockchain",
+            "sort_by_price",
+            null,
+            "limit"
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -13503,6 +15454,22 @@
       "primary_request_types": [
         "getBusinessAccountStarAmount"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "getBusinessAccountStarAmount",
+          "line": 16555,
+          "fields": [
+            null
+          ]
+        },
+        {
+          "ctor": "getBusinessAccountStarAmount",
+          "line": 16555,
+          "fields": [
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "getBusinessAccountStarAmount"
@@ -13547,6 +15514,7 @@
       ],
       "answer_kinds": [],
       "primary_request_types": [],
+      "primary_constructions": [],
       "gate_fields": [],
       "direct_request_types": [],
       "registered_name": "getbusinessconnection",
@@ -13596,6 +15564,50 @@
         "getBasicGroupFullInfo",
         "getSupergroupFullInfo",
         "getUserFullInfo"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "getUserFullInfo",
+          "line": 16726,
+          "fields": [
+            null
+          ]
+        },
+        {
+          "ctor": "getBasicGroupFullInfo",
+          "line": 16729,
+          "fields": [
+            null
+          ]
+        },
+        {
+          "ctor": "getSupergroupFullInfo",
+          "line": 16732,
+          "fields": [
+            null
+          ]
+        },
+        {
+          "ctor": "getUserFullInfo",
+          "line": 16726,
+          "fields": [
+            null
+          ]
+        },
+        {
+          "ctor": "getBasicGroupFullInfo",
+          "line": 16729,
+          "fields": [
+            null
+          ]
+        },
+        {
+          "ctor": "getSupergroupFullInfo",
+          "line": 16732,
+          "fields": [
+            null
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -13754,6 +15766,42 @@
         "getBasicGroupFullInfo",
         "getSupergroupMembers"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "getBasicGroupFullInfo",
+          "line": 17126,
+          "fields": [
+            null
+          ]
+        },
+        {
+          "ctor": "getSupergroupMembers",
+          "line": 17130,
+          "fields": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "getBasicGroupFullInfo",
+          "line": 17126,
+          "fields": [
+            null
+          ]
+        },
+        {
+          "ctor": "getSupergroupMembers",
+          "line": 17130,
+          "fields": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -13908,6 +15956,48 @@
       "answer_kinds": [],
       "primary_request_types": [
         "getReceivedGifts"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "getReceivedGifts",
+          "line": 16635,
+          "fields": [
+            null,
+            null,
+            null,
+            "exclude_unsaved",
+            "exclude_saved",
+            "exclude_unlimited",
+            "exclude_limited_upgradable",
+            "exclude_limited_non_upgradable",
+            "exclude_unique",
+            null,
+            "exclude_from_blockchain",
+            "sort_by_price",
+            null,
+            "limit"
+          ]
+        },
+        {
+          "ctor": "getReceivedGifts",
+          "line": 16635,
+          "fields": [
+            null,
+            null,
+            null,
+            "exclude_unsaved",
+            "exclude_saved",
+            "exclude_unlimited",
+            "exclude_limited_upgradable",
+            "exclude_limited_non_upgradable",
+            "exclude_unique",
+            null,
+            "exclude_from_blockchain",
+            "sort_by_price",
+            null,
+            "limit"
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -14220,6 +16310,7 @@
       ],
       "answer_kinds": [],
       "primary_request_types": [],
+      "primary_constructions": [],
       "gate_fields": [
         "chat_id"
       ],
@@ -14377,6 +16468,22 @@
       "primary_request_types": [
         "getSupergroupFullInfo"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "getSupergroupFullInfo",
+          "line": 17156,
+          "fields": [
+            null
+          ]
+        },
+        {
+          "ctor": "getSupergroupFullInfo",
+          "line": 17156,
+          "fields": [
+            null
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -14527,6 +16634,22 @@
       "primary_request_types": [
         "getSupergroupFullInfo"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "getSupergroupFullInfo",
+          "line": 17156,
+          "fields": [
+            null
+          ]
+        },
+        {
+          "ctor": "getSupergroupFullInfo",
+          "line": 17156,
+          "fields": [
+            null
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -14673,6 +16796,29 @@
       "primary_request_types": [
         "getMenuButton"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "getMenuButton",
+          "line": 14606,
+          "fields": [
+            "user_id"
+          ]
+        },
+        {
+          "ctor": "getMenuButton",
+          "line": 14606,
+          "fields": [
+            "user_id"
+          ]
+        },
+        {
+          "ctor": "getMenuButton",
+          "line": 14610,
+          "fields": [
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "getMenuButton"
@@ -14729,6 +16875,13 @@
       "primary_request_types": [
         "getProfileShareThemeBackdrops"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "getProfileShareThemeBackdrops",
+          "line": 15971,
+          "fields": []
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "getProfileShareThemeBackdrops"
@@ -14760,6 +16913,15 @@
       "answer_kinds": [],
       "primary_request_types": [
         "getCustomEmojiStickers"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "getCustomEmojiStickers",
+          "line": 17490,
+          "fields": [
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -14843,6 +17005,7 @@
       ],
       "answer_kinds": [],
       "primary_request_types": [],
+      "primary_constructions": [],
       "gate_fields": [],
       "direct_request_types": [
         "file"
@@ -14886,6 +17049,13 @@
       "answer_kinds": [],
       "primary_request_types": [
         "getForumTopicDefaultIcons"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "getForumTopicDefaultIcons",
+          "line": 16953,
+          "fields": []
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -14932,6 +17102,60 @@
       "primary_request_types": [
         "getGameHighScores",
         "getInlineGameHighScores"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "getInlineGameHighScores",
+          "line": 16156,
+          "fields": [
+            null,
+            "user_id"
+          ]
+        },
+        {
+          "ctor": "getInlineGameHighScores",
+          "line": 16156,
+          "fields": [
+            null,
+            "user_id"
+          ]
+        },
+        {
+          "ctor": "getGameHighScores",
+          "line": 16164,
+          "fields": [
+            "chat_id",
+            null,
+            "user_id"
+          ]
+        },
+        {
+          "ctor": "getGameHighScores",
+          "line": 16164,
+          "fields": [
+            "chat_id",
+            null,
+            "user_id"
+          ]
+        },
+        {
+          "ctor": "getGameHighScores",
+          "line": 16164,
+          "fields": [
+            "chat_id",
+            null,
+            "user_id"
+          ]
+        },
+        {
+          "ctor": "getGameHighScores",
+          "line": 16164,
+          "fields": [
+            "chat_id",
+            null,
+            "user_id"
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -15119,6 +17343,22 @@
       "primary_request_types": [
         "getManagedBotAccessSettings"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "getManagedBotAccessSettings",
+          "line": 16037,
+          "fields": [
+            "user_id"
+          ]
+        },
+        {
+          "ctor": "getManagedBotAccessSettings",
+          "line": 16037,
+          "fields": [
+            "user_id"
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "getManagedBotAccessSettings"
@@ -15172,6 +17412,24 @@
       "primary_request_types": [
         "getManagedBotToken"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "getManagedBotToken",
+          "line": 16019,
+          "fields": [
+            "user_id",
+            null
+          ]
+        },
+        {
+          "ctor": "getManagedBotToken",
+          "line": 16019,
+          "fields": [
+            "user_id",
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "getManagedBotToken"
@@ -15211,6 +17469,7 @@
       "callback_result_types": [],
       "answer_kinds": [],
       "primary_request_types": [],
+      "primary_constructions": [],
       "gate_fields": [],
       "direct_request_types": [],
       "registered_name": "getme",
@@ -15251,6 +17510,24 @@
       "answer_kinds": [],
       "primary_request_types": [
         "getCommands"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "getCommands",
+          "line": 14421,
+          "fields": [
+            null,
+            "language_code"
+          ]
+        },
+        {
+          "ctor": "getCommands",
+          "line": 14421,
+          "fields": [
+            null,
+            "language_code"
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -15409,6 +17686,15 @@
       "primary_request_types": [
         "getUserFullInfo"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "getUserFullInfo",
+          "line": 14456,
+          "fields": [
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "getUserFullInfo"
@@ -15460,6 +17746,16 @@
       "primary_request_types": [
         "getBotInfoDescription"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "getBotInfoDescription",
+          "line": 14504,
+          "fields": [
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "getBotInfoDescription"
@@ -15501,6 +17797,16 @@
       "answer_kinds": [],
       "primary_request_types": [
         "getBotName"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "getBotName",
+          "line": 14477,
+          "fields": [
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -15544,6 +17850,16 @@
       "primary_request_types": [
         "getBotInfoShortDescription"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "getBotInfoShortDescription",
+          "line": 14519,
+          "fields": [
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "getBotInfoShortDescription"
@@ -15586,6 +17902,19 @@
       "primary_request_types": [
         "getStarTransactions"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "getStarTransactions",
+          "line": 15917,
+          "fields": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "getStarTransactions",
@@ -15620,6 +17949,19 @@
       "answer_kinds": [],
       "primary_request_types": [
         "getStarTransactions"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "getStarTransactions",
+          "line": 15926,
+          "fields": [
+            null,
+            null,
+            null,
+            null,
+            "limit"
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -15685,6 +18027,23 @@
         "getStickerSet",
         "searchStickerSet"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "getStickerSet",
+          "line": 17456,
+          "fields": [
+            null
+          ]
+        },
+        {
+          "ctor": "searchStickerSet",
+          "line": 17459,
+          "fields": [
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "getStickerSet",
@@ -15729,6 +18088,15 @@
       "primary_request_types": [
         "getUpgradedGift"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "getUpgradedGift",
+          "line": 15965,
+          "fields": [
+            "name"
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "getUpgradedGift"
@@ -15767,6 +18135,7 @@
       "callback_result_types": [],
       "answer_kinds": [],
       "primary_request_types": [],
+      "primary_constructions": [],
       "gate_fields": [],
       "direct_request_types": [],
       "registered_name": "getupdates",
@@ -15843,6 +18212,40 @@
       "answer_kinds": [],
       "primary_request_types": [
         "getUserChatBoosts"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "getUserChatBoosts",
+          "line": 17446,
+          "fields": [
+            "chat_id",
+            "user_id"
+          ]
+        },
+        {
+          "ctor": "getUserChatBoosts",
+          "line": 17446,
+          "fields": [
+            "chat_id",
+            "user_id"
+          ]
+        },
+        {
+          "ctor": "getUserChatBoosts",
+          "line": 17446,
+          "fields": [
+            "chat_id",
+            "user_id"
+          ]
+        },
+        {
+          "ctor": "getUserChatBoosts",
+          "line": 17446,
+          "fields": [
+            "chat_id",
+            "user_id"
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -15999,6 +18402,48 @@
       "answer_kinds": [],
       "primary_request_types": [
         "getReceivedGifts"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "getReceivedGifts",
+          "line": 16613,
+          "fields": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            "exclude_unlimited",
+            "exclude_limited_upgradable",
+            "exclude_limited_non_upgradable",
+            "exclude_unique",
+            null,
+            "exclude_from_blockchain",
+            "sort_by_price",
+            null,
+            "limit"
+          ]
+        },
+        {
+          "ctor": "getReceivedGifts",
+          "line": 16613,
+          "fields": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            "exclude_unlimited",
+            "exclude_limited_upgradable",
+            "exclude_limited_non_upgradable",
+            "exclude_unique",
+            null,
+            "exclude_from_blockchain",
+            "sort_by_price",
+            null,
+            "limit"
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -16183,6 +18628,24 @@
       "primary_request_types": [
         "getPersonalChatHistory"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "getPersonalChatHistory",
+          "line": 16747,
+          "fields": [
+            "user_id",
+            "limit"
+          ]
+        },
+        {
+          "ctor": "getPersonalChatHistory",
+          "line": 16747,
+          "fields": [
+            "user_id",
+            "limit"
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "getPersonalChatHistory"
@@ -16248,6 +18711,26 @@
       "answer_kinds": [],
       "primary_request_types": [
         "getUserProfileAudios"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "getUserProfileAudios",
+          "line": 14649,
+          "fields": [
+            "user_id",
+            "offset",
+            "limit"
+          ]
+        },
+        {
+          "ctor": "getUserProfileAudios",
+          "line": 14649,
+          "fields": [
+            "user_id",
+            "offset",
+            "limit"
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -16326,6 +18809,26 @@
       "primary_request_types": [
         "getUserProfilePhotos"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "getUserProfilePhotos",
+          "line": 14637,
+          "fields": [
+            "user_id",
+            "offset",
+            "limit"
+          ]
+        },
+        {
+          "ctor": "getUserProfilePhotos",
+          "line": 14637,
+          "fields": [
+            "user_id",
+            "offset",
+            "limit"
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "getUserProfilePhotos"
@@ -16393,6 +18896,7 @@
       "callback_result_types": [],
       "answer_kinds": [],
       "primary_request_types": [],
+      "primary_constructions": [],
       "gate_fields": [],
       "direct_request_types": [],
       "registered_name": "getwebhookinfo",
@@ -16423,6 +18927,28 @@
       ],
       "primary_request_types": [
         "giftPremiumWithStars"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "giftPremiumWithStars",
+          "line": 16010,
+          "fields": [
+            "user_id",
+            "star_count",
+            "month_count",
+            null
+          ]
+        },
+        {
+          "ctor": "giftPremiumWithStars",
+          "line": 16010,
+          "fields": [
+            "user_id",
+            "star_count",
+            "month_count",
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -16537,6 +19063,24 @@
       ],
       "primary_request_types": [
         "toggleGeneralForumTopicIsHidden"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "toggleGeneralForumTopicIsHidden",
+          "line": 17075,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        },
+        {
+          "ctor": "toggleGeneralForumTopicIsHidden",
+          "line": 17075,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -16682,6 +19226,48 @@
       ],
       "primary_request_types": [
         "banChatMember"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "banChatMember",
+          "line": 17292,
+          "fields": [
+            "chat_id",
+            null,
+            "until_date",
+            "revoke_messages"
+          ]
+        },
+        {
+          "ctor": "banChatMember",
+          "line": 17292,
+          "fields": [
+            "chat_id",
+            null,
+            "until_date",
+            "revoke_messages"
+          ]
+        },
+        {
+          "ctor": "banChatMember",
+          "line": 17292,
+          "fields": [
+            "chat_id",
+            null,
+            "until_date",
+            "revoke_messages"
+          ]
+        },
+        {
+          "ctor": "banChatMember",
+          "line": 17292,
+          "fields": [
+            "chat_id",
+            null,
+            "until_date",
+            "revoke_messages"
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -16871,6 +19457,22 @@
       "primary_request_types": [
         "leaveChat"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "leaveChat",
+          "line": 17170,
+          "fields": [
+            "chat_id"
+          ]
+        },
+        {
+          "ctor": "leaveChat",
+          "line": 17170,
+          "fields": [
+            "chat_id"
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -17010,6 +19612,18 @@
         "close",
         "logOut"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "close",
+          "line": 14347,
+          "fields": []
+        },
+        {
+          "ctor": "logOut",
+          "line": 14351,
+          "fields": []
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "close",
@@ -17059,6 +19673,48 @@
       "primary_request_types": [
         "pinChatMessage",
         "setBusinessMessageIsPinned"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setBusinessMessageIsPinned",
+          "line": 16832,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setBusinessMessageIsPinned",
+          "line": 16832,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "pinChatMessage",
+          "line": 16839,
+          "fields": [
+            "chat_id",
+            null,
+            "disable_notification",
+            null
+          ]
+        },
+        {
+          "ctor": "pinChatMessage",
+          "line": 16839,
+          "fields": [
+            "chat_id",
+            null,
+            "disable_notification",
+            null
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -17250,6 +19906,42 @@
       "primary_request_types": [
         "postStory"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "postStory",
+          "line": 15835,
+          "fields": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "active_period",
+            null,
+            "post_to_chat_page",
+            "protect_content"
+          ]
+        },
+        {
+          "ctor": "postStory",
+          "line": 15835,
+          "fields": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "active_period",
+            null,
+            "post_to_chat_page",
+            "protect_content"
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "InputStoryContent",
@@ -17423,6 +20115,26 @@
       ],
       "primary_request_types": [
         "setChatMemberStatus"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setChatMemberStatus",
+          "line": 17222,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setChatMemberStatus",
+          "line": 17222,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -17924,6 +20636,26 @@
       "primary_request_types": [
         "readBusinessMessage"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "readBusinessMessage",
+          "line": 16453,
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "readBusinessMessage",
+          "line": 16453,
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "readBusinessMessage"
@@ -17987,6 +20719,24 @@
       "primary_request_types": [
         "refundStarPayment"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "refundStarPayment",
+          "line": 15938,
+          "fields": [
+            "user_id",
+            "telegram_payment_charge_id"
+          ]
+        },
+        {
+          "ctor": "refundStarPayment",
+          "line": 15938,
+          "fields": [
+            "user_id",
+            "telegram_payment_charge_id"
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "refundStarPayment"
@@ -18042,6 +20792,26 @@
       ],
       "primary_request_types": [
         "setBusinessAccountProfilePhoto"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setBusinessAccountProfilePhoto",
+          "line": 16530,
+          "fields": [
+            null,
+            null,
+            "is_public"
+          ]
+        },
+        {
+          "ctor": "setBusinessAccountProfilePhoto",
+          "line": 16530,
+          "fields": [
+            null,
+            null,
+            "is_public"
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -18108,6 +20878,24 @@
       ],
       "primary_request_types": [
         "removeMessageSenderBotVerification"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "removeMessageSenderBotVerification",
+          "line": 16104,
+          "fields": [
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "removeMessageSenderBotVerification",
+          "line": 16104,
+          "fields": [
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -18247,6 +21035,15 @@
       "primary_request_types": [
         "deleteProfilePhoto"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "deleteProfilePhoto",
+          "line": 14498,
+          "fields": [
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "deleteProfilePhoto"
@@ -18276,6 +21073,24 @@
       ],
       "primary_request_types": [
         "removeMessageSenderBotVerification"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "removeMessageSenderBotVerification",
+          "line": 16094,
+          "fields": [
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "removeMessageSenderBotVerification",
+          "line": 16094,
+          "fields": [
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -18328,6 +21143,26 @@
       ],
       "primary_request_types": [
         "toggleForumTopicIsClosed"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "toggleForumTopicIsClosed",
+          "line": 17009,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "toggleForumTopicIsClosed",
+          "line": 17009,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -18484,6 +21319,26 @@
       "primary_request_types": [
         "toggleForumTopicIsClosed"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "toggleForumTopicIsClosed",
+          "line": 17065,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "toggleForumTopicIsClosed",
+          "line": 17065,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -18628,6 +21483,24 @@
       "primary_request_types": [
         "getManagedBotToken"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "getManagedBotToken",
+          "line": 16028,
+          "fields": [
+            "user_id",
+            null
+          ]
+        },
+        {
+          "ctor": "getManagedBotToken",
+          "line": 16028,
+          "fields": [
+            "user_id",
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "getManagedBotToken"
@@ -18677,6 +21550,28 @@
       ],
       "primary_request_types": [
         "replaceStickerInSet"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "replaceStickerInSet",
+          "line": 17562,
+          "fields": [
+            "user_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "replaceStickerInSet",
+          "line": 17562,
+          "fields": [
+            "user_id",
+            null,
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -18861,7 +21756,79 @@
       "primary_request_types": [
         "postStory"
       ],
-      "gate_fields": [],
+      "primary_constructions": [
+        {
+          "ctor": "postStory",
+          "line": 15858,
+          "fields": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "active_period",
+            null,
+            "post_to_chat_page",
+            "protect_content"
+          ]
+        },
+        {
+          "ctor": "postStory",
+          "line": 15858,
+          "fields": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "active_period",
+            null,
+            "post_to_chat_page",
+            "protect_content"
+          ]
+        },
+        {
+          "ctor": "postStory",
+          "line": 15858,
+          "fields": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "active_period",
+            null,
+            "post_to_chat_page",
+            "protect_content"
+          ]
+        },
+        {
+          "ctor": "postStory",
+          "line": 15858,
+          "fields": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "active_period",
+            null,
+            "post_to_chat_page",
+            "protect_content"
+          ]
+        }
+      ],
+      "gate_fields": [
+        "from_chat_id"
+      ],
       "direct_request_types": [
         "postStory",
         "storyFullId",
@@ -19085,6 +22052,44 @@
       ],
       "primary_request_types": [
         "setChatMemberStatus"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setChatMemberStatus",
+          "line": 17330,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setChatMemberStatus",
+          "line": 17330,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setChatMemberStatus",
+          "line": 17330,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setChatMemberStatus",
+          "line": 17330,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -19324,6 +22329,24 @@
       "primary_request_types": [
         "revokeChatInviteLink"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "revokeChatInviteLink",
+          "line": 16431,
+          "fields": [
+            "chat_id",
+            "invite_link"
+          ]
+        },
+        {
+          "ctor": "revokeChatInviteLink",
+          "line": 16431,
+          "fields": [
+            "chat_id",
+            "invite_link"
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -19474,6 +22497,26 @@
       "answer_kinds": [],
       "primary_request_types": [
         "savePreparedInlineMessage"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "savePreparedInlineMessage",
+          "line": 16278,
+          "fields": [
+            "user_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "savePreparedInlineMessage",
+          "line": 16278,
+          "fields": [
+            "user_id",
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -19874,6 +22917,16 @@
       "primary_request_types": [
         "savePreparedKeyboardButton"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "savePreparedKeyboardButton",
+          "line": 16296,
+          "fields": [
+            "user_id",
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "keyboardButton",
@@ -19983,6 +23036,18 @@
       "answer_kinds": [],
       "primary_request_types": [
         "inputMessageAnimation"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessageAnimation",
+          "line": 14699,
+          "fields": [
+            null,
+            null,
+            "show_caption_above_media",
+            "has_spoiler"
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -20564,6 +23629,16 @@
       "primary_request_types": [
         "inputMessageAudio"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessageAudio",
+          "line": 14718,
+          "fields": [
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "InputFile",
@@ -21095,6 +24170,48 @@
       "primary_request_types": [
         "sendChatAction"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "sendChatAction",
+          "line": 15283,
+          "fields": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "sendChatAction",
+          "line": 15283,
+          "fields": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "sendChatAction",
+          "line": 15292,
+          "fields": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "sendChatAction",
+          "line": 15292,
+          "fields": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -21276,6 +24393,17 @@
       "primary_request_types": [
         "answerChatJoinRequestQuery"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "answerChatJoinRequestQuery",
+          "line": 16255,
+          "fields": [
+            "chat_join_request_query_id",
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "answerChatJoinRequestQuery"
@@ -21338,6 +24466,15 @@
       "answer_kinds": [],
       "primary_request_types": [
         "inputMessageChecklist"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessageChecklist",
+          "line": 15063,
+          "fields": [
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -21773,6 +24910,15 @@
       "answer_kinds": [],
       "primary_request_types": [
         "inputMessageContact"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessageContact",
+          "line": 14922,
+          "fields": [
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -22223,6 +25369,16 @@
       "primary_request_types": [
         "sendCustomRequest"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "sendCustomRequest",
+          "line": 17691,
+          "fields": [
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "sendCustomRequest"
@@ -22288,6 +25444,16 @@
       "answer_kinds": [],
       "primary_request_types": [
         "inputMessageDice"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessageDice",
+          "line": 14727,
+          "fields": [
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -22720,6 +25886,16 @@
       "answer_kinds": [],
       "primary_request_types": [
         "inputMessageDocument"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessageDocument",
+          "line": 14740,
+          "fields": [
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -23244,6 +26420,16 @@
       "primary_request_types": [
         "inputMessageGame"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessageGame",
+          "line": 14861,
+          "fields": [
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "InputMessageContent",
@@ -23673,6 +26859,52 @@
       "primary_request_types": [
         "sendGift"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "sendGift",
+          "line": 15985,
+          "fields": [
+            "gift_id",
+            null,
+            null,
+            null,
+            "pay_for_upgrade"
+          ]
+        },
+        {
+          "ctor": "sendGift",
+          "line": 15985,
+          "fields": [
+            "gift_id",
+            null,
+            null,
+            null,
+            "pay_for_upgrade"
+          ]
+        },
+        {
+          "ctor": "sendGift",
+          "line": 15993,
+          "fields": [
+            "gift_id",
+            null,
+            null,
+            null,
+            "pay_for_upgrade"
+          ]
+        },
+        {
+          "ctor": "sendGift",
+          "line": 15993,
+          "fields": [
+            "gift_id",
+            null,
+            null,
+            null,
+            "pay_for_upgrade"
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -23923,6 +27155,7 @@
       ],
       "answer_kinds": [],
       "primary_request_types": [],
+      "primary_constructions": [],
       "gate_fields": [],
       "direct_request_types": [
         "InputMessageContent",
@@ -24615,6 +27848,19 @@
       "primary_request_types": [
         "inputMessagePhoto"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessagePhoto",
+          "line": 14775,
+          "fields": [
+            null,
+            null,
+            "show_caption_above_media",
+            null,
+            "has_spoiler"
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "InputFile",
@@ -25148,6 +28394,22 @@
         "inputMessageLiveLocation",
         "inputMessageLocation"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessageLiveLocation",
+          "line": 14878,
+          "fields": [
+            null
+          ]
+        },
+        {
+          "ctor": "inputMessageLocation",
+          "line": 14882,
+          "fields": [
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "InputMessageContent",
@@ -25645,6 +28907,104 @@
         "sendBusinessMessageAlbum",
         "sendMessageAlbum"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "sendBusinessMessageAlbum",
+          "line": 15237,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            "disable_notification",
+            "protect_content",
+            "message_effect_id",
+            null
+          ]
+        },
+        {
+          "ctor": "sendBusinessMessageAlbum",
+          "line": 15237,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            "disable_notification",
+            "protect_content",
+            "message_effect_id",
+            null
+          ]
+        },
+        {
+          "ctor": "sendMessageAlbum",
+          "line": 15258,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "sendMessageAlbum",
+          "line": 15258,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "sendBusinessMessageAlbum",
+          "line": 15237,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            "disable_notification",
+            "protect_content",
+            "message_effect_id",
+            null
+          ]
+        },
+        {
+          "ctor": "sendBusinessMessageAlbum",
+          "line": 15237,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            "disable_notification",
+            "protect_content",
+            "message_effect_id",
+            null
+          ]
+        },
+        {
+          "ctor": "sendMessageAlbum",
+          "line": 15258,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "sendMessageAlbum",
+          "line": 15258,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "InputMessageContent",
@@ -26053,6 +29413,7 @@
       ],
       "answer_kinds": [],
       "primary_request_types": [],
+      "primary_constructions": [],
       "gate_fields": [],
       "direct_request_types": [
         "InputMessageContent",
@@ -26529,6 +29890,32 @@
       "primary_request_types": [
         "sendTextMessageDraft"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "sendTextMessageDraft",
+          "line": 15312,
+          "fields": [
+            null,
+            null,
+            "draft_id",
+            "can_stop",
+            "keep_on_stop",
+            null
+          ]
+        },
+        {
+          "ctor": "sendTextMessageDraft",
+          "line": 15312,
+          "fields": [
+            null,
+            null,
+            "draft_id",
+            "can_stop",
+            "keep_on_stop",
+            null
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -26776,6 +30163,19 @@
       "answer_kinds": [],
       "primary_request_types": [
         "inputMessagePaidMedia"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessagePaidMedia",
+          "line": 14853,
+          "fields": [
+            "star_count",
+            null,
+            null,
+            "show_caption_above_media",
+            "payload"
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -27282,6 +30682,19 @@
       "answer_kinds": [],
       "primary_request_types": [
         "inputMessagePhoto"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessagePhoto",
+          "line": 14755,
+          "fields": [
+            null,
+            null,
+            "show_caption_above_media",
+            null,
+            "has_spoiler"
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -27796,6 +31209,29 @@
       "answer_kinds": [],
       "primary_request_types": [
         "inputMessagePoll"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessagePoll",
+          "line": 14992,
+          "fields": [
+            null,
+            null,
+            null,
+            null,
+            "is_anonymous",
+            "allows_multiple_answers",
+            "allows_revoting",
+            "members_only",
+            null,
+            "shuffle_options",
+            "hide_results_until_closes",
+            null,
+            "open_period",
+            "close_date",
+            "is_closed"
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -28678,6 +32114,16 @@
       "primary_request_types": [
         "inputMessageRichMessage"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessageRichMessage",
+          "line": 14683,
+          "fields": [
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "InputMessageContent",
@@ -29188,6 +32634,32 @@
       "primary_request_types": [
         "sendRichMessageDraft"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "sendRichMessageDraft",
+          "line": 15330,
+          "fields": [
+            null,
+            null,
+            "draft_id",
+            "can_stop",
+            "keep_on_stop",
+            null
+          ]
+        },
+        {
+          "ctor": "sendRichMessageDraft",
+          "line": 15330,
+          "fields": [
+            null,
+            null,
+            "draft_id",
+            "can_stop",
+            "keep_on_stop",
+            null
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -29514,6 +32986,18 @@
       "answer_kinds": [],
       "primary_request_types": [
         "inputMessageSharedWidget"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessageSharedWidget",
+          "line": 15055,
+          "fields": [
+            "widget_id",
+            null,
+            null,
+            "show_caption_above_media"
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -30006,6 +33490,16 @@
       "primary_request_types": [
         "inputMessageSticker"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessageSticker",
+          "line": 14788,
+          "fields": [
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "InputFile",
@@ -30460,6 +33954,15 @@
       "answer_kinds": [],
       "primary_request_types": [
         "inputMessageVenue"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessageVenue",
+          "line": 14911,
+          "fields": [
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -30969,6 +34472,19 @@
       "answer_kinds": [],
       "primary_request_types": [
         "inputMessageVideo"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessageVideo",
+          "line": 14810,
+          "fields": [
+            null,
+            null,
+            "show_caption_above_media",
+            null,
+            "has_spoiler"
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -31592,6 +35108,16 @@
       "primary_request_types": [
         "inputMessageVideoNote"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessageVideoNote",
+          "line": 14827,
+          "fields": [
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "InputFile",
@@ -32091,6 +35617,17 @@
       "primary_request_types": [
         "inputMessageVoiceNote"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessageVoiceNote",
+          "line": 14841,
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "InputFile",
@@ -32581,6 +36118,23 @@
       "answer_kinds": [],
       "primary_request_types": [
         "inputMessageWidget"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "inputMessageWidget",
+          "line": 15044,
+          "fields": [
+            "width",
+            "height",
+            null,
+            null,
+            null,
+            null,
+            "show_caption_above_media",
+            "allow_queries",
+            "is_shared"
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -33134,6 +36688,24 @@
       "primary_request_types": [
         "setBusinessAccountBio"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "setBusinessAccountBio",
+          "line": 16504,
+          "fields": [
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setBusinessAccountBio",
+          "line": 16504,
+          "fields": [
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "setBusinessAccountBio"
@@ -33188,6 +36760,24 @@
       ],
       "primary_request_types": [
         "setBusinessAccountGiftSettings"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setBusinessAccountGiftSettings",
+          "line": 16545,
+          "fields": [
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setBusinessAccountGiftSettings",
+          "line": 16545,
+          "fields": [
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -33268,6 +36858,26 @@
       "primary_request_types": [
         "setBusinessAccountName"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "setBusinessAccountName",
+          "line": 16480,
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setBusinessAccountName",
+          "line": 16480,
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "setBusinessAccountName"
@@ -33332,6 +36942,26 @@
       ],
       "primary_request_types": [
         "setBusinessAccountProfilePhoto"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setBusinessAccountProfilePhoto",
+          "line": 16517,
+          "fields": [
+            null,
+            null,
+            "is_public"
+          ]
+        },
+        {
+          "ctor": "setBusinessAccountProfilePhoto",
+          "line": 16517,
+          "fields": [
+            null,
+            null,
+            "is_public"
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -33415,6 +37045,24 @@
       "primary_request_types": [
         "setBusinessAccountUsername"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "setBusinessAccountUsername",
+          "line": 16492,
+          "fields": [
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setBusinessAccountUsername",
+          "line": 16492,
+          "fields": [
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "setBusinessAccountUsername"
@@ -33473,6 +37121,44 @@
       ],
       "primary_request_types": [
         "setChatMemberTag"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setChatMemberTag",
+          "line": 17255,
+          "fields": [
+            "chat_id",
+            "user_id",
+            "custom_title"
+          ]
+        },
+        {
+          "ctor": "setChatMemberTag",
+          "line": 17255,
+          "fields": [
+            "chat_id",
+            "user_id",
+            "custom_title"
+          ]
+        },
+        {
+          "ctor": "setChatMemberTag",
+          "line": 17255,
+          "fields": [
+            "chat_id",
+            "user_id",
+            "custom_title"
+          ]
+        },
+        {
+          "ctor": "setChatMemberTag",
+          "line": 17255,
+          "fields": [
+            "chat_id",
+            "user_id",
+            "custom_title"
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -33642,6 +37328,24 @@
       "primary_request_types": [
         "setChatDescription"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "setChatDescription",
+          "line": 16815,
+          "fields": [
+            "chat_id",
+            "description"
+          ]
+        },
+        {
+          "ctor": "setChatDescription",
+          "line": 16815,
+          "fields": [
+            "chat_id",
+            "description"
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -33795,6 +37499,44 @@
       ],
       "primary_request_types": [
         "setChatMemberTag"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setChatMemberTag",
+          "line": 17274,
+          "fields": [
+            "chat_id",
+            "user_id",
+            "tag"
+          ]
+        },
+        {
+          "ctor": "setChatMemberTag",
+          "line": 17274,
+          "fields": [
+            "chat_id",
+            "user_id",
+            "tag"
+          ]
+        },
+        {
+          "ctor": "setChatMemberTag",
+          "line": 17274,
+          "fields": [
+            "chat_id",
+            "user_id",
+            "tag"
+          ]
+        },
+        {
+          "ctor": "setChatMemberTag",
+          "line": 17274,
+          "fields": [
+            "chat_id",
+            "user_id",
+            "tag"
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -33960,6 +37702,32 @@
       "primary_request_types": [
         "setMenuButton"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "setMenuButton",
+          "line": 14621,
+          "fields": [
+            "user_id",
+            null
+          ]
+        },
+        {
+          "ctor": "setMenuButton",
+          "line": 14621,
+          "fields": [
+            "user_id",
+            null
+          ]
+        },
+        {
+          "ctor": "setMenuButton",
+          "line": 14625,
+          "fields": [
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "botMenuButton",
@@ -34032,6 +37800,24 @@
       ],
       "primary_request_types": [
         "setChatPermissions"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setChatPermissions",
+          "line": 16803,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        },
+        {
+          "ctor": "setChatPermissions",
+          "line": 16803,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -34244,6 +38030,24 @@
       "primary_request_types": [
         "setChatPhoto"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "setChatPhoto",
+          "line": 16765,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        },
+        {
+          "ctor": "setChatPhoto",
+          "line": 16765,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -34428,6 +38232,40 @@
       "primary_request_types": [
         "setSupergroupStickerSet"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "setSupergroupStickerSet",
+          "line": 16928,
+          "fields": [
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setSupergroupStickerSet",
+          "line": 16928,
+          "fields": [
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setSupergroupStickerSet",
+          "line": 16928,
+          "fields": [
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setSupergroupStickerSet",
+          "line": 16928,
+          "fields": [
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -34585,6 +38423,24 @@
       "primary_request_types": [
         "setChatTitle"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "setChatTitle",
+          "line": 16788,
+          "fields": [
+            "chat_id",
+            "title"
+          ]
+        },
+        {
+          "ctor": "setChatTitle",
+          "line": 16788,
+          "fields": [
+            "chat_id",
+            "title"
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -34732,6 +38588,16 @@
       "primary_request_types": [
         "setCustomEmojiStickerSetThumbnail"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "setCustomEmojiStickerSetThumbnail",
+          "line": 17602,
+          "fields": [
+            null,
+            "custom_emoji_id"
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "setCustomEmojiStickerSetThumbnail"
@@ -34794,6 +38660,78 @@
       "primary_request_types": [
         "setGameScore",
         "setInlineGameScore"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setInlineGameScore",
+          "line": 16129,
+          "fields": [
+            null,
+            "edit_message",
+            "user_id",
+            "score",
+            "force"
+          ]
+        },
+        {
+          "ctor": "setInlineGameScore",
+          "line": 16129,
+          "fields": [
+            null,
+            "edit_message",
+            "user_id",
+            "score",
+            "force"
+          ]
+        },
+        {
+          "ctor": "setGameScore",
+          "line": 16138,
+          "fields": [
+            "chat_id",
+            null,
+            "edit_message",
+            "user_id",
+            "score",
+            "force"
+          ]
+        },
+        {
+          "ctor": "setGameScore",
+          "line": 16138,
+          "fields": [
+            "chat_id",
+            null,
+            "edit_message",
+            "user_id",
+            "score",
+            "force"
+          ]
+        },
+        {
+          "ctor": "setGameScore",
+          "line": 16138,
+          "fields": [
+            "chat_id",
+            null,
+            "edit_message",
+            "user_id",
+            "score",
+            "force"
+          ]
+        },
+        {
+          "ctor": "setGameScore",
+          "line": 16138,
+          "fields": [
+            "chat_id",
+            null,
+            "edit_message",
+            "user_id",
+            "score",
+            "force"
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -35065,6 +39003,24 @@
       "primary_request_types": [
         "setManagedBotAccessSettings"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "setManagedBotAccessSettings",
+          "line": 16056,
+          "fields": [
+            "user_id",
+            null
+          ]
+        },
+        {
+          "ctor": "setManagedBotAccessSettings",
+          "line": 16056,
+          "fields": [
+            "user_id",
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "botAccessSettings",
@@ -35160,6 +39116,28 @@
       ],
       "primary_request_types": [
         "setMessageReactions"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setMessageReactions",
+          "line": 15347,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            "is_big"
+          ]
+        },
+        {
+          "ctor": "setMessageReactions",
+          "line": 15347,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            "is_big"
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -35363,6 +39341,26 @@
       "primary_request_types": [
         "setCommands"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "setCommands",
+          "line": 14436,
+          "fields": [
+            null,
+            "language_code",
+            null
+          ]
+        },
+        {
+          "ctor": "setCommands",
+          "line": 14436,
+          "fields": [
+            null,
+            "language_code",
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "botCommand",
@@ -35539,6 +39537,22 @@
         "setDefaultChannelAdministratorRights",
         "setDefaultGroupAdministratorRights"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "setDefaultChannelAdministratorRights",
+          "line": 14466,
+          "fields": [
+            null
+          ]
+        },
+        {
+          "ctor": "setDefaultGroupAdministratorRights",
+          "line": 14469,
+          "fields": [
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "chatAdministratorRights",
@@ -35603,6 +39617,17 @@
       "primary_request_types": [
         "setBotInfoDescription"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "setBotInfoDescription",
+          "line": 14512,
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "setBotInfoDescription"
@@ -35650,6 +39675,17 @@
       ],
       "primary_request_types": [
         "setBotName"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setBotName",
+          "line": 14485,
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -35699,6 +39735,16 @@
       "primary_request_types": [
         "setProfilePhoto"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "setProfilePhoto",
+          "line": 14492,
+          "fields": [
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "InputChatPhoto",
@@ -35746,6 +39792,16 @@
       ],
       "primary_request_types": [
         "setBotSettings"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setBotSettings",
+          "line": 14597,
+          "fields": [
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -36189,6 +40245,17 @@
       "primary_request_types": [
         "setBotInfoShortDescription"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "setBotInfoShortDescription",
+          "line": 14527,
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "setBotInfoShortDescription"
@@ -36241,6 +40308,24 @@
       ],
       "primary_request_types": [
         "setPassportElementErrors"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setPassportElementErrors",
+          "line": 17682,
+          "fields": [
+            "user_id",
+            null
+          ]
+        },
+        {
+          "ctor": "setPassportElementErrors",
+          "line": 17682,
+          "fields": [
+            "user_id",
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -36308,6 +40393,16 @@
       "primary_request_types": [
         "setStickerEmojis"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "setStickerEmojis",
+          "line": 17635,
+          "fields": [
+            null,
+            "emoji_list"
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "InputFile",
@@ -36367,6 +40462,16 @@
       ],
       "primary_request_types": [
         "setStickerKeywords"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setStickerKeywords",
+          "line": 17662,
+          "fields": [
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -36461,6 +40566,16 @@
       "primary_request_types": [
         "setStickerMaskPosition"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "setStickerMaskPosition",
+          "line": 17671,
+          "fields": [
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "InputFile",
@@ -36514,6 +40629,16 @@
       ],
       "primary_request_types": [
         "setStickerPositionInSet"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setStickerPositionInSet",
+          "line": 17618,
+          "fields": [
+            null,
+            "position"
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -36574,6 +40699,28 @@
       ],
       "primary_request_types": [
         "setStickerSetThumbnail"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setStickerSetThumbnail",
+          "line": 17592,
+          "fields": [
+            "user_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setStickerSetThumbnail",
+          "line": 17592,
+          "fields": [
+            "user_id",
+            null,
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -36672,6 +40819,28 @@
       "primary_request_types": [
         "setStickerSetThumbnail"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "setStickerSetThumbnail",
+          "line": 17592,
+          "fields": [
+            "user_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setStickerSetThumbnail",
+          "line": 17592,
+          "fields": [
+            "user_id",
+            null,
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "InputFile",
@@ -36764,6 +40933,16 @@
       "primary_request_types": [
         "setStickerSetTitle"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "setStickerSetTitle",
+          "line": 17572,
+          "fields": [
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "setStickerSetTitle"
@@ -36816,6 +40995,24 @@
       ],
       "primary_request_types": [
         "setUserEmojiStatus"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setUserEmojiStatus",
+          "line": 16707,
+          "fields": [
+            "user_id",
+            null
+          ]
+        },
+        {
+          "ctor": "setUserEmojiStatus",
+          "line": 16707,
+          "fields": [
+            "user_id",
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -36879,6 +41076,7 @@
         "true"
       ],
       "primary_request_types": [],
+      "primary_constructions": [],
       "gate_fields": [],
       "direct_request_types": [],
       "registered_name": "setwebhook",
@@ -37051,6 +41249,110 @@
         "editBusinessMessageLiveLocation",
         "editInlineMessageLiveLocation",
         "editMessageLiveLocation"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "editInlineMessageLiveLocation",
+          "line": 15430,
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editInlineMessageLiveLocation",
+          "line": 15430,
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageLiveLocation",
+          "line": 15445,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageLiveLocation",
+          "line": 15445,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageLiveLocation",
+          "line": 15456,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageLiveLocation",
+          "line": 15456,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageLiveLocation",
+          "line": 15445,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editBusinessMessageLiveLocation",
+          "line": 15445,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageLiveLocation",
+          "line": 15456,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "editMessageLiveLocation",
+          "line": 15456,
+          "fields": [
+            "chat_id",
+            null,
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -37368,6 +41670,84 @@
         "stopBusinessPoll",
         "stopPoll"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "stopBusinessPoll",
+          "line": 15016,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "stopBusinessPoll",
+          "line": 15016,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "stopPoll",
+          "line": 15026,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "stopPoll",
+          "line": 15026,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "stopBusinessPoll",
+          "line": 15016,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "stopBusinessPoll",
+          "line": 15016,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "stopPoll",
+          "line": 15026,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "stopPoll",
+          "line": 15026,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "ReplyMarkup",
@@ -37587,6 +41967,24 @@
       "primary_request_types": [
         "transferBusinessAccountStars"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "transferBusinessAccountStars",
+          "line": 16567,
+          "fields": [
+            null,
+            "star_count"
+          ]
+        },
+        {
+          "ctor": "transferBusinessAccountStars",
+          "line": 16567,
+          "fields": [
+            null,
+            "star_count"
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "transferBusinessAccountStars"
@@ -37645,6 +42043,28 @@
       ],
       "primary_request_types": [
         "transferGift"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "transferGift",
+          "line": 16693,
+          "fields": [
+            null,
+            null,
+            null,
+            "star_count"
+          ]
+        },
+        {
+          "ctor": "transferGift",
+          "line": 16693,
+          "fields": [
+            null,
+            null,
+            null,
+            "star_count"
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -37728,6 +42148,80 @@
       ],
       "primary_request_types": [
         "setChatMemberStatus"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setChatMemberStatus",
+          "line": 17362,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setChatMemberStatus",
+          "line": 17362,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setChatMemberStatus",
+          "line": 17369,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setChatMemberStatus",
+          "line": 17369,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setChatMemberStatus",
+          "line": 17362,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setChatMemberStatus",
+          "line": 17362,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setChatMemberStatus",
+          "line": 17369,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setChatMemberStatus",
+          "line": 17369,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -37909,6 +42403,44 @@
       "primary_request_types": [
         "setChatMemberStatus"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "setChatMemberStatus",
+          "line": 17405,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setChatMemberStatus",
+          "line": 17405,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setChatMemberStatus",
+          "line": 17405,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setChatMemberStatus",
+          "line": 17405,
+          "fields": [
+            "chat_id",
+            null,
+            null
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id",
         "sender_chat_id"
@@ -38069,6 +42601,24 @@
       "primary_request_types": [
         "toggleGeneralForumTopicIsHidden"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "toggleGeneralForumTopicIsHidden",
+          "line": 17085,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        },
+        {
+          "ctor": "toggleGeneralForumTopicIsHidden",
+          "line": 17085,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -38214,6 +42764,22 @@
       "primary_request_types": [
         "unpinAllChatMessages"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "unpinAllChatMessages",
+          "line": 16880,
+          "fields": [
+            "chat_id"
+          ]
+        },
+        {
+          "ctor": "unpinAllChatMessages",
+          "line": 16880,
+          "fields": [
+            "chat_id"
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -38358,6 +42924,24 @@
       ],
       "primary_request_types": [
         "unpinAllForumTopicMessages"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "unpinAllForumTopicMessages",
+          "line": 17033,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        },
+        {
+          "ctor": "unpinAllForumTopicMessages",
+          "line": 17033,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -38514,6 +43098,24 @@
       "primary_request_types": [
         "unpinAllForumTopicMessages"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "unpinAllForumTopicMessages",
+          "line": 17095,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        },
+        {
+          "ctor": "unpinAllForumTopicMessages",
+          "line": 17095,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        }
+      ],
       "gate_fields": [
         "chat_id"
       ],
@@ -38669,6 +43271,58 @@
         "getChatPinnedMessage",
         "setBusinessMessageIsPinned",
         "unpinChatMessage"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setBusinessMessageIsPinned",
+          "line": 16855,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setBusinessMessageIsPinned",
+          "line": 16855,
+          "fields": [
+            null,
+            "chat_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "getChatPinnedMessage",
+          "line": 16863,
+          "fields": [
+            "chat_id"
+          ]
+        },
+        {
+          "ctor": "getChatPinnedMessage",
+          "line": 16863,
+          "fields": [
+            "chat_id"
+          ]
+        },
+        {
+          "ctor": "unpinChatMessage",
+          "line": 16869,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        },
+        {
+          "ctor": "unpinChatMessage",
+          "line": 16869,
+          "fields": [
+            "chat_id",
+            null
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -38846,6 +43500,28 @@
       "primary_request_types": [
         "upgradeGift"
       ],
+      "primary_constructions": [
+        {
+          "ctor": "upgradeGift",
+          "line": 16677,
+          "fields": [
+            null,
+            null,
+            "keep_original_details",
+            "star_count"
+          ]
+        },
+        {
+          "ctor": "upgradeGift",
+          "line": 16677,
+          "fields": [
+            null,
+            null,
+            "keep_original_details",
+            "star_count"
+          ]
+        }
+      ],
       "gate_fields": [],
       "direct_request_types": [
         "upgradeGift"
@@ -38932,6 +43608,26 @@
       "answer_kinds": [],
       "primary_request_types": [
         "uploadStickerFile"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "uploadStickerFile",
+          "line": 17511,
+          "fields": [
+            "user_id",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "uploadStickerFile",
+          "line": 17511,
+          "fields": [
+            "user_id",
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [
@@ -39041,6 +43737,26 @@
       ],
       "primary_request_types": [
         "setMessageSenderBotVerification"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setMessageSenderBotVerification",
+          "line": 16083,
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setMessageSenderBotVerification",
+          "line": 16083,
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [
         "chat_id"
@@ -39227,6 +43943,26 @@
       ],
       "primary_request_types": [
         "setMessageSenderBotVerification"
+      ],
+      "primary_constructions": [
+        {
+          "ctor": "setMessageSenderBotVerification",
+          "line": 16069,
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "setMessageSenderBotVerification",
+          "line": 16069,
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        }
       ],
       "gate_fields": [],
       "direct_request_types": [

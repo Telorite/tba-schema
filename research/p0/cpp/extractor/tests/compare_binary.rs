@@ -180,9 +180,11 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             {"name": "fakeOrDelegateGate", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("chat_id", json!({"kind": "or", "items": [{"kind": "integer"}, {"kind": "string"}]}))]},
             {"name": "fakeFold", "hasMultipart": false, "return_type": {"kind": "bool"},
-             "args": [arg("from_chat_id", int_ty.clone()), arg("message_id", int_ty)]},
+             "args": [arg("from_chat_id", int_ty.clone()), arg("message_id", int_ty.clone())]},
             {"name": "fakePrimary", "hasMultipart": false, "return_type": {"kind": "bool"},
-             "args": [arg("chat_id", json!({"kind": "or", "items": [{"kind": "integer"}, {"kind": "string"}]}))]}
+             "args": [arg("chat_id", json!({"kind": "or", "items": [{"kind": "integer"}, {"kind": "string"}]}))]},
+            {"name": "fakeRename", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("user_id", int_ty.clone())]}
         ],
         "objects": []
     });
@@ -206,6 +208,12 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
         let mut m = om(reg, json!([]), json!([]));
         m["downstream_arg_reads"] = json!([{"field": "chat_id", "helper": "direct-query-arg",
             "args": [], "line": 7, "via": "do_send_message->check_chat"}]);
+        m
+    };
+    let fake_rename = {
+        let mut m = om("fakerename", json!([]), json!([]));
+        m["primary_request_types"] = json!(["fakeRename"]);
+        m["primary_constructions"] = json!([{"ctor": "fakeRename", "line": 5, "fields": ["user_id", null]}]);
         m
     };
     let ctor = |name: &str, fields: serde_json::Value| {
@@ -234,7 +242,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             // resolution to the gate) -> Equal via delegate path.
             om_with_read("fakeordelegategate", json!(["check_chat"])),
             om("fakefold", json!([]), json!(["formattedText", "inputMessageForwarded"])),
-            fake_primary
+            fake_primary,
+            fake_rename
         ],
         "serializers": [],
         "tl_constructors": [
@@ -247,7 +256,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
                 {"name": "from_chat_id", "ty": "int53"},
                 {"name": "message_id", "ty": "int53"}])),
             ctor("getChat", json!([{"name": "chat_id", "ty": "int53"}])),
-            ctor("banFake", json!([{"name": "chat_id", "ty": "int53"}, {"name": "until_date", "ty": "int32"}]))
+            ctor("banFake", json!([{"name": "chat_id", "ty": "int53"}, {"name": "until_date", "ty": "int32"}])),
+            ctor("fakeRename", json!([{"name": "bot_user_id", "ty": "int53"}, {"name": "revoke", "ty": "Bool"}]))
         ],
         "diagnostics": [], "consts": {}, "source": {}
     });
@@ -278,5 +288,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeFold", "tl_schema"), "Equal", "max-overlap ctor selection (schema)");
     assert_eq!(verdict("fakePrimary", "tl_field_types"), "Equal", "primary tier breaks direct overlap tie");
     assert_eq!(verdict("fakePrimary", "tl_schema"), "Equal", "primary tier breaks direct overlap tie (schema)");
+    assert_eq!(verdict("fakeRename", "tl_field_types"), "Equal", "positional rename user_id->bot_user_id");
+    assert_eq!(verdict("fakeRename", "tl_schema"), "Equal", "positional rename counts as present (schema)");
     let _ = std::fs::remove_dir_all(&dir);
 }

@@ -481,6 +481,33 @@ fn main() {
                             }
                         }
                     };
+                    // Positional construction mapping (renamed TL
+                    // fields): documented field -> TL field name via
+                    // primary make_object argument positions traced
+                    // by the extractor (user_id -> bot_user_id,
+                    // chat_id -> supergroup_id).
+                    let pos_map: BTreeMap<String, String> = {
+                        let mut m: BTreeMap<String, String> = BTreeMap::new();
+                        if let Some(c) = matched_ctor {
+                            let ctor_name = norm_name(&s(c, "name"));
+                            let tl_field_names: Vec<String> = arr(c, "fields")
+                                .iter()
+                                .map(|f| norm_name(&s(f, "name")))
+                                .collect();
+                            for pc in arr(o, "primary_constructions") {
+                                if norm_name(&s(pc, "ctor")) == ctor_name {
+                                    for (pos, f) in arr(pc, "fields").iter().enumerate() {
+                                        if let Some(doc_field) = f.as_str() {
+                                            if let Some(tl_field) = tl_field_names.get(pos) {
+                                                m.insert(norm_name(doc_field), tl_field.clone());
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        m
+                    };
                     // TL schema evidence: documented args vs the
                     // matched td_api constructor's field list.
                     let tl_verdict = {
@@ -493,7 +520,10 @@ fn main() {
                                 let missing: Vec<String> = arr(d, "args")
                                     .iter()
                                     .map(|a| s(a, "name"))
-                                    .filter(|n| !tl_fields.contains(&norm_name(n)))
+                                    .filter(|n| {
+                                        !tl_fields.contains(&norm_name(n))
+                                            && !pos_map.contains_key(&norm_name(n))
+                                    })
                                     .collect();
                                 if missing.is_empty() {
                                     ("Equal", format!("all documented args present in TL constructor {}", s(c, "name")))
@@ -587,7 +617,10 @@ fn main() {
                                 let mut any_diff = false;
                                 for a in arr(d, "args") {
                                     let aname = s(a, "name");
-                                    if let Some(tl_ty) = tl_map.get(&norm_name(&aname)) {
+                                    let tl_ty_opt = tl_map
+                                        .get(&norm_name(&aname))
+                                        .or_else(|| pos_map.get(&norm_name(&aname)).and_then(|tf| tl_map.get(tf)));
+                                    if let Some(tl_ty) = tl_ty_opt {
                                         let tl_base = tl_ty.trim_start_matches("vector<").trim_end_matches('>');
                                         if enum_like.contains(&norm_name(tl_base)) {
                                             continue;

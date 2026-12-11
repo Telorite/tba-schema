@@ -432,12 +432,25 @@ struct DependencyFact {
     conditioned_fields: Vec<String>,
 }
 
+/// A primary make_object construction dispatched to TDLib:
+/// ctor name plus, per explicit argument position, the
+/// documented field traced through the variable binding
+/// (None when untraced). Enables renamed-field positional
+/// matching (user_id -> bot_user_id) in the comparator.
+#[derive(Serialize, Clone, Debug)]
+struct PrimaryConstruction {
+    ctor: String,
+    line: Option<u64>,
+    fields: Vec<Option<String>>,
+}
+
 #[derive(Serialize, Clone)]
 struct MethodFact {
     callbacks: Vec<String>,
     callback_result_types: Vec<String>,
     answer_kinds: Vec<String>,
     primary_request_types: Vec<String>,
+    primary_constructions: Vec<PrimaryConstruction>,
     gate_fields: Vec<String>,
     direct_request_types: Vec<String>,
     registered_name: String,
@@ -914,6 +927,7 @@ struct HandlerFacts {
     callback_result_types: Vec<String>,
     answer_kinds: Vec<String>,
     primary_request_types: Vec<String>,
+    primary_constructions: Vec<PrimaryConstruction>,
     gate_fields: Vec<String>,
 }
 
@@ -990,11 +1004,127 @@ fn handler_facts_from_objs(
         }
     }
 
+    // var -> documented field bindings (shared by primary
+    // construction tracing and gate-field harvesting).
+        // var -> documented field, from `auto x = query->arg("f")`
+        // initializers and later `x = query->arg("f")` assignments
+        // (predeclared variables assigned after declaration).
+        let mut var_field: HashMap<String, String> = HashMap::new();
+        let arg_literal = |node: &Value| -> Option<String> {
+            let mut sub = Vec::new();
+            walk(node, &mut sub);
+            for x in &sub {
+                let cn = callee_name(x);
+                // Conventional zero-literal helpers (default field names
+                // in pinned Client.h: get_user_id -> "user_id").
+                match cn.as_deref() {
+                    Some("get_user_id") => return Some("user_id".to_string()),
+                    Some("get_chat_id") => return Some("chat_id".to_string()),
+                    _ => {}
+                }
+                let is_arg_like = match cn.as_deref() {
+                    Some("arg") => true,
+                    Some(c) => c.starts_with("get_") && c.ends_with("_arg"),
+                    None => false,
+                };
+                if is_arg_like {
+                    let mut asub = Vec::new();
+                    walk(x, &mut asub);
+                    if let Some(lit) = asub.iter().find(|y| kind(y) == "StringLiteral").and_then(|y| str_lit(y)) {
+                        return Some(lit);
+                    }
+                }
+            }
+            None
+        };
+        for n in &nodes {
+            if kind(n) == "VarDecl" {
+                if let Some(vname) = n.get("name").and_then(|v| v.as_str()) {
+                    if let Some(lit) = arg_literal(n) {
+                        var_field.insert(vname.to_string(), lit);
+                    }
+                }
+            } else if kind(n) == "BinaryOperator"
+                && n.get("opcode").and_then(|v| v.as_str()) == Some("=")
+            {
+                let inner: Vec<&Value> = n.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
+                if let (Some(lhs), Some(rhs)) = (inner.first(), inner.get(1)) {
+                    let mut lsub = Vec::new();
+                    walk(lhs, &mut lsub);
+                    if let Some(vname) = lsub.iter().find(|x| kind(x) == "DeclRefExpr").and_then(|x| decl_ref_name(x)) {
+                        if let Some(lit) = arg_literal(rhs) {
+                            var_field.insert(vname, lit);
+                        }
+                    }
+                }
+            } else if kind(n) == "CXXOperatorCallExpr" {
+                // td::string assignment: operator=(lhs, rhs) with
+                // implicit callee at inner[0], object at inner[1].
+                let inner: Vec<&Value> = n.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
+                let is_assign = inner.first().is_some_and(|cal| {
+                    let mut csub = Vec::new();
+                    walk(cal, &mut csub);
+                    csub.iter().any(|x| kind(x) == "DeclRefExpr" && decl_ref_name(x).as_deref() == Some("operator="))
+                });
+                if is_assign {
+                    if let (Some(lhs), Some(rhs)) = (inner.get(1), inner.get(2)) {
+                        let mut lsub = Vec::new();
+                        walk(lhs, &mut lsub);
+                        if let Some(vname) = lsub.iter().find(|x| kind(x) == "DeclRefExpr").and_then(|x| decl_ref_name(x)) {
+                            if let Some(lit) = arg_literal(rhs) {
+                                var_field.insert(vname, lit);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        // Propagate bindings through copy chains (TRY_RESULT temps:
+        // r_user_id = get_user_id(...); user_id = r_user_id.move_as_ok_unsafe()).
+        for _round in 0..3 {
+            let mut added = false;
+            for n in &nodes {
+                let (target_var, rhs): (Option<String>, Option<&Value>) = if kind(n) == "VarDecl" {
+                    (n.get("name").and_then(|v| v.as_str()).map(|s| s.to_string()), n.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()))
+                } else if kind(n) == "BinaryOperator" && n.get("opcode").and_then(|v| v.as_str()) == Some("=") {
+                    let inner: Vec<&Value> = n.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
+                    let lhs_name = inner.first().and_then(|lhs| {
+                        let mut lsub = Vec::new();
+                        walk(lhs, &mut lsub);
+                        lsub.iter().find(|x| kind(x) == "DeclRefExpr").and_then(|x| decl_ref_name(x))
+                    });
+                    (lhs_name, inner.get(1).copied())
+                } else {
+                    (None, None)
+                };
+                if let (Some(vname), Some(rhs)) = (target_var, rhs) {
+                    if !var_field.contains_key(&vname) {
+                        let mut sub = Vec::new();
+                        walk(rhs, &mut sub);
+                        if let Some(f) = sub.iter().find_map(|x| {
+                            if kind(x) == "DeclRefExpr" {
+                                decl_ref_name(x).and_then(|r| var_field.get(&r).cloned())
+                            } else {
+                                None
+                            }
+                        }) {
+                            var_field.insert(vname, f);
+                            added = true;
+                        }
+                    }
+                }
+            }
+            if !added {
+                break;
+            }
+        }
+
     // Primary TL request types: make_object<td_api::X> passed as
     // the first argument of send_request/do_send_request/
     // do_send_message - the construction actually dispatched to
     // TDLib (breaks overlap ties among referenced types).
     let mut primary_request_types: BTreeSet<String> = BTreeSet::new();
+    let mut primary_constructions: Vec<PrimaryConstruction> = Vec::new();
     for n in &nodes {
         if !matches!(kind(n), "CallExpr" | "CXXMemberCallExpr") {
             continue;
@@ -1008,7 +1138,7 @@ fn handler_facts_from_objs(
         // nested constructions (messageSenderChat arguments etc.)
         // are payloads, not primaries. Conditional branches may
         // yield several outermost candidates at the same depth.
-        fn collect_outermost_make_object(v: &Value, depth: usize, best: &mut Option<usize>, out: &mut Vec<String>) {
+        fn collect_outermost_make_object<'a>(v: &'a Value, depth: usize, best: &mut Option<usize>, out: &mut Vec<(&'a Value, String)>) {
             // Genuine make_object CALLS only: wrapper exprs
             // (MaterializeTemporary/CXXBind/ImplicitCast) also
             // yield callee_name=="make_object" via their subtree
@@ -1037,7 +1167,7 @@ fn handler_facts_from_objs(
                         .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
                         .collect();
                     if !name.is_empty() && name != "Function" && name != "Object" && name != "object_ptr" {
-                        out.push(name);
+                        out.push((v, name));
                     }
                 }
                 return;
@@ -1057,10 +1187,54 @@ fn handler_facts_from_objs(
             }
         }
         let mut best_depth: Option<usize> = None;
-        let mut outermost: Vec<String> = Vec::new();
+        let mut outermost: Vec<(&Value, String)> = Vec::new();
         collect_outermost_make_object(first_arg, 0, &mut best_depth, &mut outermost);
-        for name in outermost {
-            primary_request_types.insert(name);
+        for (node, name) in outermost {
+            primary_request_types.insert(name.clone());
+            // Positional field tracing for renamed TL fields
+            // (user_id -> bot_user_id): each explicit make_object
+            // argument traced to a documented field via var
+            // bindings or inline arg() reads.
+            // Trace ONLY the arg's root expression (through cast/
+            // materialize wrappers): a variable, or an inline
+            // arg()/get_*_arg() call. Composite subtrees (nested
+            // make_object payloads, delegate calls) trace to None -
+            // their first variable is a sub-component, not the
+            // positional field identity.
+            let trace_arg = |arg: &Value| -> Option<String> {
+                fn unwrap<'a>(mut v: &'a Value) -> &'a Value {
+                    loop {
+                        match kind(v) {
+                            "ImplicitCastExpr" | "MaterializeTemporaryExpr" | "CXXBindTemporaryExpr" => {
+                                match v.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()) {
+                                    Some(inner) => v = inner,
+                                    None => return v,
+                                }
+                            }
+                            _ => return v,
+                        }
+                    }
+                }
+                let root = unwrap(arg);
+                if kind(root) == "DeclRefExpr" {
+                    if let Some(rname) = decl_ref_name(root) {
+                        if let Some(f) = var_field.get(&rname) {
+                            return Some(f.clone());
+                        }
+                    }
+                    return None;
+                }
+                if matches!(kind(root), "CallExpr" | "CXXMemberCallExpr") {
+                    return arg_literal(root);
+                }
+                None
+            };
+            let fields: Vec<Option<String>> = node
+                .get("inner")
+                .and_then(|i| i.as_array())
+                .map(|a| a.iter().skip(1).map(|arg| trace_arg(arg)).collect())
+                .unwrap_or_default();
+            primary_constructions.push(PrimaryConstruction { ctor: name, line: line_of(node), fields });
         }
     }
 
@@ -1211,66 +1385,6 @@ fn handler_facts_from_objs(
     // arg() call inlined at the gate call site.
     let gate_fields: Vec<String> = {
         const GATE_DELEGATES: &[&str] = &["check_chat", "check_chat_no_fail", "check_message", "check_messages"];
-        // var -> documented field, from `auto x = query->arg("f")`
-        // initializers and later `x = query->arg("f")` assignments
-        // (predeclared variables assigned after declaration).
-        let mut var_field: HashMap<String, String> = HashMap::new();
-        let arg_literal = |node: &Value| -> Option<String> {
-            let mut sub = Vec::new();
-            walk(node, &mut sub);
-            for x in &sub {
-                if callee_name(x).as_deref() == Some("arg") {
-                    let mut asub = Vec::new();
-                    walk(x, &mut asub);
-                    if let Some(lit) = asub.iter().find(|y| kind(y) == "StringLiteral").and_then(|y| str_lit(y)) {
-                        return Some(lit);
-                    }
-                }
-            }
-            None
-        };
-        for n in &nodes {
-            if kind(n) == "VarDecl" {
-                if let Some(vname) = n.get("name").and_then(|v| v.as_str()) {
-                    if let Some(lit) = arg_literal(n) {
-                        var_field.insert(vname.to_string(), lit);
-                    }
-                }
-            } else if kind(n) == "BinaryOperator"
-                && n.get("opcode").and_then(|v| v.as_str()) == Some("=")
-            {
-                let inner: Vec<&Value> = n.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
-                if let (Some(lhs), Some(rhs)) = (inner.first(), inner.get(1)) {
-                    let mut lsub = Vec::new();
-                    walk(lhs, &mut lsub);
-                    if let Some(vname) = lsub.iter().find(|x| kind(x) == "DeclRefExpr").and_then(|x| decl_ref_name(x)) {
-                        if let Some(lit) = arg_literal(rhs) {
-                            var_field.insert(vname, lit);
-                        }
-                    }
-                }
-            } else if kind(n) == "CXXOperatorCallExpr" {
-                // td::string assignment: operator=(lhs, rhs) with
-                // implicit callee at inner[0], object at inner[1].
-                let inner: Vec<&Value> = n.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
-                let is_assign = inner.first().is_some_and(|cal| {
-                    let mut csub = Vec::new();
-                    walk(cal, &mut csub);
-                    csub.iter().any(|x| kind(x) == "DeclRefExpr" && decl_ref_name(x).as_deref() == Some("operator="))
-                });
-                if is_assign {
-                    if let (Some(lhs), Some(rhs)) = (inner.get(1), inner.get(2)) {
-                        let mut lsub = Vec::new();
-                        walk(lhs, &mut lsub);
-                        if let Some(vname) = lsub.iter().find(|x| kind(x) == "DeclRefExpr").and_then(|x| decl_ref_name(x)) {
-                            if let Some(lit) = arg_literal(rhs) {
-                                var_field.insert(vname, lit);
-                            }
-                        }
-                    }
-                }
-            }
-        }
         let mut fields_set: BTreeSet<String> = BTreeSet::new();
         for n in &nodes {
             if !matches!(kind(n), "CallExpr" | "CXXMemberCallExpr") {
@@ -1419,6 +1533,7 @@ fn handler_facts_from_objs(
         callback_result_types,
         answer_kinds,
         primary_request_types: primary_request_types.into_iter().collect(),
+        primary_constructions,
         gate_fields,
     }
 }
@@ -1622,6 +1737,7 @@ fn handler_facts(
                 callback_result_types: vec![],
                 answer_kinds: vec![],
                 primary_request_types: vec![],
+                primary_constructions: vec![],
                 gate_fields: vec![],
             },
             vec![format!("handler {handler}: dump failed: {e}")],
@@ -2302,6 +2418,7 @@ fn main() {
                 callback_result_types: vec![],
                 answer_kinds: facts.answer_kinds.clone(),
                 primary_request_types: facts.primary_request_types.clone(),
+                primary_constructions: facts.primary_constructions.clone(),
                 gate_fields: facts.gate_fields.clone(),
                 registered_name: reg_name.clone(),
                 handler: handler.clone(),
@@ -3242,6 +3359,9 @@ void Client::answer_only(PromisedQueryPtr query) {
         };
         let fixture = vec![json!({"kind": "CXXMethodDecl", "name": "process_x", "inner": [
             {"kind": "CompoundStmt", "inner": [
+                {"kind": "DeclStmt", "inner": [
+                    {"kind": "VarDecl", "name": "chat_id", "inner": [call("arg", vec![strlit("chat_id")])]}
+                ]},
                 // Nested make_object (messageSenderChat payload) must
                 // NOT become primary; only the outermost dispatched
                 // construction (banChatMember) counts.
@@ -3256,6 +3376,16 @@ void Client::answer_only(PromisedQueryPtr query) {
                     make_obj("td::object_ptr<td::td_api::inputMessageText>"),
                     declref("query")
                 ]),
+                // Positional tracing: banChatMember(chat_id_var, true)
+                // - first arg traces to documented field chat_id.
+                call("send_request", vec![
+                    json!({"kind": "CallExpr", "type": {"qualType": "td::object_ptr<td::td_api::banChatMember>"}, "inner": [
+                        {"kind": "DeclRefExpr", "referencedDecl": {"name": "make_object"}},
+                        declref("chat_id"),
+                        {"kind": "CXXBoolLiteralExpr", "value": true}
+                    ]}),
+                    declref("callback")
+                ]),
                 // Referenced but never dispatched: not primary.
                 make_obj("td::object_ptr<td::td_api::formattedText>")
             ]}
@@ -3265,6 +3395,12 @@ void Client::answer_only(PromisedQueryPtr query) {
         assert!(!facts.primary_request_types.contains(&"messageSenderChat".to_string()), "nested payload construction must not be primary: {:?}", facts.primary_request_types);
         assert!(facts.primary_request_types.contains(&"inputMessageText".to_string()), "{:?}", facts.primary_request_types);
         assert!(!facts.primary_request_types.contains(&"formattedText".to_string()), "undispatched construction must not be primary: {:?}", facts.primary_request_types);
+        // Direct construction banChatMember(chat_id_var, true):
+        // root DeclRef traces via var binding. The nested-payload
+        // construction (messageSenderChat inside) traces to None.
+        let traced = facts.primary_constructions.iter().find(|c| c.fields.first().and_then(|f| f.as_deref()) == Some("chat_id")).expect("direct banChatMember construction with traced chat_id");
+        assert_eq!(traced.fields.first().and_then(|f| f.as_deref()), Some("chat_id"), "positional trace: {:?}", traced.fields);
+        assert!(facts.primary_constructions.iter().filter(|c| c.ctor == "banChatMember").any(|c| c.fields.first() == Some(&None)), "nested-payload construction must trace None: {:?}", facts.primary_constructions);
     }
 
     #[test]

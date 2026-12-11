@@ -218,8 +218,14 @@ target/debug/compare \
   object diffs now 429, manual layer 2,356 entries, object
   partition unchanged at 170+116+101+39=426.)
   TL schema
-  property: Equal 82 / Unknown 112 (presence subset); per-field
-  TL type compatibility Equal 152 / Different 0 / Unknown 42.
+  property: Equal 91 / Unknown 103 (presence subset); per-field
+  TL type compatibility Equal 158 / Different 0 / Unknown 36.
+  Renamed TL fields are matched positionally from primary
+  construction tracing (root-expression arg -> documented
+  field via var bindings incl. TRY_RESULT temp propagation
+  and get_user_id/get_chat_id conventions; nested payload
+  constructions trace to None), resolving user_id ->
+  bot_user_id style renames with type evidence.
   The matched ctor is chosen by documented-arg overlap with
   tiered preference for primary constructions actually
   dispatched via send_request/do_send_request/do_send_message
@@ -301,12 +307,13 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 23/23 compiled mutants detected (incl.
+- Mutation campaign: 24/24 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
   substitution mutant M20, or-gate evidence mutant M21,
-  gate-delegate extraction mutant M24,
+  gate-delegate extraction mutant M24, positional-trace
+  mutant M25,
   primary-request extraction mutant M23)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
