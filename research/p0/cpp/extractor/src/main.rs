@@ -1289,6 +1289,7 @@ fn call_field_literal(n: &Value) -> Option<String> {
         sub.iter()
             .find(|x| kind(x) == "StringLiteral")
             .and_then(|s| str_lit(s))
+        .filter(|x| !x.is_empty())
     })
 }
 
@@ -2596,7 +2597,7 @@ fn handler_facts_from_objs_cm(
                 if callee_name(x).as_deref() == Some("arg") {
                     let mut asub = Vec::new();
                     walk(x, &mut asub);
-                    if let Some(lit) = asub.iter().find(|y| kind(y) == "StringLiteral").and_then(|y| str_lit(y)) {
+                    if let Some(lit) = asub.iter().find(|y| kind(y) == "StringLiteral").and_then(|y| str_lit(y)).filter(|x| !x.is_empty()) {
                         found_field = Some(lit);
                         break;
                     }
@@ -2615,7 +2616,9 @@ fn handler_facts_from_objs_cm(
                 }
             }
             if let Some(f) = found_field {
-                fields_set.insert(f);
+                if !f.is_empty() {
+                    fields_set.insert(f);
+                }
             }
         }
         // Inline numeric conversions: to_integer*(query->arg("f"))
@@ -5663,6 +5666,21 @@ void Client::answer_only(PromisedQueryPtr query) {
         assert_eq!(field("getSentinelDouble"), Some(None), "to_double(arg(\"\")) must stay Unknown");
         assert_eq!(field("getSentinelStr"), Some(None), ".str() on empty-bound var must stay Unknown");
         assert_eq!(field("getSentinelLit"), Some(Some("".to_string())), "integer literal stays ProvenIndependent");
+        // Gate inline path: check_chat(query->arg("")) must not
+        // mint "" into gate_fields/converted_fields (raw str_lit
+        // search bypassed the arg_literal wrapper pre-fix).
+        let gate_fixture = vec![json!({"kind": "CXXMethodDecl", "name": "process_y", "inner": [
+            {"kind": "ParmVarDecl", "name": "query", "type": {"qualType": "Query *"}},
+            {"kind": "CompoundStmt", "inner": [
+                call("check_chat", vec![call("arg", vec![declref("query"), strlit("")]), declref("rights")]),
+                call("check_message", vec![call("arg", vec![declref("query"), strlit("from_chat_id")]), intlit("1")])
+            ]}
+        ]})];
+        let gfacts = handler_facts_from_objs(&gate_fixture, &HashMap::new(), &BTreeMap::new(), &|_| None);
+        assert!(!gfacts.gate_fields.iter().any(|f| f.is_empty()), "empty literal leaked into gate_fields: {:?}", gfacts.gate_fields);
+        assert!(!gfacts.converted_fields.iter().any(|f| f.is_empty()), "empty literal leaked into converted_fields: {:?}", gfacts.converted_fields);
+        assert!(gfacts.gate_fields.iter().any(|f| f == "from_chat_id"), "control gate fact missing: {:?}", gfacts.gate_fields);
+        assert!(gfacts.reads.iter().all(|r| !r.field.is_empty()), "empty literal leaked into arg_reads");
     }
 
     #[test]
