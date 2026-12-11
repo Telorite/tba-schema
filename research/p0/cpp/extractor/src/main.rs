@@ -967,6 +967,75 @@ fn is_query_type(qt: &str) -> bool {
         .any(|t| t == "Query" || t == "PromisedQueryPtr" || t.starts_with("PromisedQueryPtr"))
 }
 
+/// Extract td_api type names from a qualType string.
+/// Primary path: `td_api::<Name>` occurrences (clang >= 19
+/// fully-qualified spelling). Fallback: clang-18 prints
+/// unqualified spellings inside the td namespace
+/// (`object_ptr<sendMessage>`), so when no `td_api::`
+/// occurs, parse the outermost `object_ptr<...>` content
+/// and take its final `::` segment. Bare capitalized
+/// single-token types (downcast targets) also accepted.
+fn td_api_type_names(qt: &str) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    let mut search = 0usize;
+    while let Some(pos) = qt[search..].find("td_api::") {
+        let abs = search + pos;
+        let rest = &qt[abs + "td_api::".len()..];
+        let name: String = rest
+            .chars()
+            .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
+            .collect();
+        if !name.is_empty() && !out.contains(&name) {
+            out.push(name);
+        }
+        search = abs + "td_api::".len();
+    }
+    if !out.is_empty() {
+        return out;
+    }
+    if let Some(pos) = qt.find("object_ptr<") {
+        let start = pos + "object_ptr<".len();
+        let mut depth = 1i32;
+        let mut end = qt.len();
+        for (i, ch) in qt[start..].char_indices() {
+            match ch {
+                '<' => depth += 1,
+                '>' => {
+                    depth -= 1;
+                    if depth == 0 {
+                        end = start + i;
+                        break;
+                    }
+                }
+                _ => {}
+            }
+        }
+        let inner = &qt[start..end];
+        let last = inner.rsplit("::").next().unwrap_or("").trim();
+        let name: String = last
+            .chars()
+            .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
+            .collect();
+        if !name.is_empty() && name.chars().next().is_some_and(|c| c.is_ascii_alphabetic()) {
+            out.push(name);
+        }
+        return out;
+    }
+    let bare = qt.trim();
+    const BARE_SCALARS: &[&str] = &[
+        "int64", "int53", "int32", "int", "long", "double", "float", "string", "bool",
+        "bytes", "Slice", "Unit", "object_ptr",
+    ];
+    if !bare.is_empty()
+        && bare.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
+        && bare.chars().next().is_some_and(|c| c.is_ascii_alphabetic())
+        && !BARE_SCALARS.contains(&bare)
+    {
+        out.push(bare.to_string());
+    }
+    out
+}
+
 fn normalize_type_sig(qt: &str) -> String {
     qt.replace("const ", "")
         .replace('&', "")
@@ -1363,18 +1432,10 @@ fn handler_facts_from_objs_cm(
         // `object_ptr<td::td_api::X>`; extract X from call-like
         // nodes only (construction expressions included).
         if qt.contains("object_ptr<") {
-            let mut search_from = 0;
-            while let Some(pos) = qt[search_from..].find("td_api::") {
-                let abs = search_from + pos;
-                let rest = &qt[abs + "td_api::".len()..];
-                let name: String = rest
-                    .chars()
-                    .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
-                    .collect();
-                if !name.is_empty() && name != "Function" && name != "Object" && name != "object_ptr" {
+            for name in td_api_type_names(qt) {
+                if name != "Function" && name != "Object" && name != "object_ptr" {
                     request_types.insert(name);
                 }
-                search_from = abs + "td_api::".len();
             }
         }
         if matches!(kind(n), "CXXConstructExpr" | "CXXTemporaryObjectExpr") {
@@ -1925,17 +1986,9 @@ fn handler_facts_from_objs_cm(
             .get("type")
             .and_then(|t| t.get("qualType"))
             .and_then(|q| q.as_str())?;
-        let pos = qt.find("td_api::")?;
-        let rest = &qt[pos + "td_api::".len()..];
-        let name: String = rest
-            .chars()
-            .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
-            .collect();
-        if !name.is_empty() && name != "Function" && name != "Object" && name != "object_ptr" {
-            Some(name)
-        } else {
-            None
-        }
+        td_api_type_names(qt)
+            .into_iter()
+            .find(|name| name != "Function" && name != "Object" && name != "object_ptr")
     };
     for n in &nodes {
         if !matches!(kind(n), "CallExpr" | "CXXMemberCallExpr") {
@@ -1972,15 +2025,11 @@ fn handler_facts_from_objs_cm(
                     .and_then(|t| t.get("qualType"))
                     .and_then(|q| q.as_str())
                     .unwrap_or("");
-                if let Some(pos) = qt.find("td_api::") {
-                    let rest = &qt[pos + "td_api::".len()..];
-                    let name: String = rest
-                        .chars()
-                        .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
-                        .collect();
-                    if !name.is_empty() && name != "Function" && name != "Object" && name != "object_ptr" {
-                        out.push((v, name));
-                    }
+                if let Some(name) = td_api_type_names(qt)
+                    .into_iter()
+                    .find(|name| name != "Function" && name != "Object" && name != "object_ptr")
+                {
+                    out.push((v, name));
                 }
                 return;
             }
@@ -2589,13 +2638,8 @@ fn handler_facts_from_objs_cm(
                         .and_then(|t| t.get("qualType"))
                         .and_then(|q| q.as_str())
                         .unwrap_or("");
-                    if let Some(pos) = qt_any.find("td_api::") {
-                        let rest = &qt_any[pos + "td_api::".len()..];
-                        let name: String = rest
-                            .chars()
-                            .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
-                            .collect();
-                        if !name.is_empty() && name != "Function" && name != "Object" && name != "error" {
+                    for name in td_api_type_names(qt_any) {
+                        if name != "Function" && name != "Object" && name != "error" {
                             acc.insert(name);
                         }
                     }
@@ -2606,18 +2650,10 @@ fn handler_facts_from_objs_cm(
                             .and_then(|t| t.get("qualType"))
                             .and_then(|q| q.as_str())
                             .unwrap_or("");
-                        let mut search = 0;
-                        while let Some(pos) = qt[search..].find("td_api::") {
-                            let abs = search + pos;
-                            let rest = &qt[abs + "td_api::".len()..];
-                            let name: String = rest
-                                .chars()
-                                .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
-                                .collect();
-                            if !name.is_empty() && name != "Function" && name != "Object" && name != "error" {
+                        for name in td_api_type_names(qt) {
+                            if name != "Function" && name != "Object" && name != "error" {
                                 acc.insert(name);
                             }
-                            search = abs + "td_api::".len();
                         }
                     }
                 }
@@ -4451,6 +4487,20 @@ mod tests {
         let names = scan_client_method_names("td::Status Client::process_get_updates_query(PromisedQueryPtr &q) { Client::TdOnOkCallback x; }");
         assert!(names.contains("process_get_updates_query"));
         assert!(!names.iter().any(|n| n.starts_with('T')), "nested class names excluded: {names:?}");
+    }
+
+    #[test]
+    fn td_api_type_names_qualified_and_unqualified() {
+        // Clang >= 19 spells td_api types fully qualified;
+        // clang-18 (hosted ubuntu-24.04) spells the specimen
+        // make_object return unqualified inside namespace td.
+        assert_eq!(td_api_type_names("object_ptr<td::td_api::sendMessage>"), vec!["sendMessage".to_string()]);
+        assert_eq!(td_api_type_names("object_ptr<sendMessage>"), vec!["sendMessage".to_string()]);
+        assert_eq!(td_api_type_names("td::object_ptr<td::td_api::banChatMember>"), vec!["banChatMember".to_string()]);
+        assert_eq!(td_api_type_names("td::Result<td::td_api::message>"), vec!["message".to_string()]);
+        assert!(td_api_type_names("int64").is_empty());
+        assert!(td_api_type_names("td::Slice").is_empty());
+        assert_eq!(td_api_type_names("message"), vec!["message".to_string()]);
     }
 
     #[test]
