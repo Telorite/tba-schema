@@ -1889,7 +1889,7 @@ fn arg_properties(
             "Equal"
         };
         if td_dialog_validated && verdict == "Equal" && !any_reject {
-            put(&mut props, "operational", verdict, format!("expected_reject={} observed_kinds={:?}; tdlib DialogParticipantManager rejects prove downstream dialog validation: {:?}", expected_reject, kinds, td_rejects));
+            put(&mut props, "operational", verdict, format!("expected_reject={} observed_kinds={:?}; tdlib rejects prove downstream dialog validation: {:?}", expected_reject, kinds, td_rejects));
         } else {
             put(&mut props, "operational", verdict, format!("expected_reject={} observed_kinds={:?}", expected_reject, kinds));
         }
