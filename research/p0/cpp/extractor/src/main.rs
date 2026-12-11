@@ -1356,6 +1356,79 @@ fn handler_facts_from_objs(
         }
     }
 
+        // Propagate bindings through copy chains (TRY_RESULT temps:
+        // r_user_id = get_user_id(...); user_id = r_user_id.move_as_ok_unsafe()).
+        for _round in 0..3 {
+            let mut added = false;
+            for n in &nodes {
+                let (target_var, rhs): (Option<String>, Option<&Value>) = if kind(n) == "VarDecl" {
+                    (n.get("name").and_then(|v| v.as_str()).map(|s| s.to_string()), n.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()))
+                } else if kind(n) == "BinaryOperator" && n.get("opcode").and_then(|v| v.as_str()) == Some("=") {
+                    let inner: Vec<&Value> = n.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
+                    let lhs_name = inner.first().and_then(|lhs| {
+                        let mut lsub = Vec::new();
+                        walk(lhs, &mut lsub);
+                        lsub.iter().find(|x| kind(x) == "DeclRefExpr").and_then(|x| decl_ref_name(x))
+                    });
+                    (lhs_name, inner.get(1).copied())
+                } else {
+                    (None, None)
+                };
+                if let (Some(vname), Some(rhs)) = (target_var, rhs) {
+                    if !var_field.contains_key(&vname) {
+                        // Only copy-shaped RHS propagate bindings
+                        // (bare variable or move_as_ok_unsafe() on a
+                        // bound temp). Composite initializers
+                        // (make_object<...> aggregating several
+                        // fields) must NOT bind the aggregate var to
+                        // a sub-field.
+                        fn unwrap_copy<'a>(mut v: &'a Value) -> &'a Value {
+                            loop {
+                                match kind(v) {
+                                    "ImplicitCastExpr" | "MaterializeTemporaryExpr" | "CXXBindTemporaryExpr" | "ExprWithCleanups" => {
+                                        match v.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()) {
+                                            Some(inner) => v = inner,
+                                            None => return v,
+                                        }
+                                    }
+                                    "CXXConstructExpr" => {
+                                        match v.get("inner").and_then(|i| i.as_array()) {
+                                            Some(a) if a.len() == 1 => v = &a[0],
+                                            Some(a) if a.len() == 2 => v = &a[1],
+                                            _ => return v,
+                                        }
+                                    }
+                                    _ => return v,
+                                }
+                            }
+                        }
+                        let root = unwrap_copy(rhs);
+                        let is_copy_shape = kind(root) == "DeclRefExpr"
+                            || (matches!(kind(root), "CallExpr" | "CXXMemberCallExpr")
+                                && callee_name(root).as_deref() == Some("move_as_ok_unsafe"));
+                        if is_copy_shape {
+                            let mut sub = Vec::new();
+                            walk(rhs, &mut sub);
+                            if let Some(f) = sub.iter().find_map(|x| {
+                                if kind(x) == "DeclRefExpr" {
+                                    decl_ref_name(x).and_then(|r| var_field.get(&r).cloned())
+                                } else {
+                                    None
+                                }
+                            }) {
+                                var_field.insert(vname, f);
+                                added = true;
+                            }
+                        }
+                    }
+                }
+            }
+            if !added {
+                break;
+            }
+        }
+
+
     // Primary TL request types: make_object<td_api::X> passed as
     // the first argument of send_request/do_send_request/
     // do_send_message - the construction actually dispatched to

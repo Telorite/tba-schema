@@ -199,6 +199,10 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
              "args": [arg("latitude", json!({"kind": "float"})), arg("title", json!({"kind": "string"}))]},
             {"name": "fakeWrongSig", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("latitude", json!({"kind": "float"}))]},
+            {"name": "fakeRich", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("rich_message", json!({"kind": "reference", "name": "RichMessage"}))]},
+            {"name": "fakeRichNoPos", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("rich_message", json!({"kind": "reference", "name": "RichMessage"}))]},
             {"name": "fakeBranch", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("name", json!({"kind": "string"}))]},
             {"name": "fakeGuardTie", "hasMultipart": false, "return_type": {"kind": "bool"},
@@ -305,6 +309,17 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
         ]);
         m
     };
+    let fake_rich = {
+        let mut m = om("fakerich", json!([]), json!([]));
+        m["primary_request_types"] = json!(["fakeRichSend"]);
+        m["primary_constructions"] = json!([{"ctor": "fakeRichSend", "line": 4, "direct": true, "sig": [], "fields": ["rich_message"]}]);
+        m
+    };
+    let fake_rich_no_pos = {
+        let mut m = om("fakerichnopos", json!([]), json!([]));
+        m["primary_request_types"] = json!(["fakeRichSend"]);
+        m
+    };
     let fake_converted = {
         let mut m = om("fakeconverted", json!([]), json!([]));
         m["converted_fields"] = json!(["file_id"]);
@@ -353,7 +368,9 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             fake_rename_down_ok,
             fake_guard_tie,
             fake_guard_tie_both,
-            fake_branch
+            fake_branch,
+            fake_rich,
+            fake_rich_no_pos
         ],
         "serializers": [],
         "tl_constructors": [
@@ -382,6 +399,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             ctor("fakeEnvelope3", json!([{"name": "venue", "ty": "fakeVenue3"}])),
             ctor("fakeVenue3", json!([{"name": "latitude", "ty": "double"}])),
             ctor("fakeBranch", json!([{"name": "set_id", "ty": "int64"}])),
+            ctor("fakeRichSend", json!([{"name": "message", "ty": "inputRichMessage"}])),
+            ctor("inputRichMessage", json!([{"name": "blocks", "ty": "vector<richMessageBlock>"}])),
             ctor("fakeSearch", json!([{"name": "name", "ty": "string"}, {"name": "exclude_archived", "ty": "Bool"}]))
         ],
         "diagnostics": [], "consts": {}, "source": {}
@@ -424,6 +443,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeWrongSig", "tl_field_types"), "Unknown", "wrong-overload downstream construction must not credit");
     assert_eq!(verdict("fakeBranch", "tl_field_types"), "Equal", "zero-overlap by-name ctor must not block primary search ctor");
     assert_eq!(verdict("fakeBranch", "tl_schema"), "Equal", "zero-overlap by-name ctor must not block primary (schema)");
+    assert_eq!(verdict("fakeRich", "tl_field_types"), "Equal", "positional RichMessage->inputRichMessage reference credit");
+    assert_eq!(verdict("fakeRichNoPos", "tl_field_types"), "Unknown", "no positional trace: reference rename not credited");
     assert_eq!(verdict("fakeRenameDown", "tl_field_types"), "Unknown", "depth-1 downstream wrong-sig construction must not credit");
     assert_eq!(verdict("fakeRenameDownOk", "tl_field_types"), "Equal", "depth-1 downstream Query-sig construction credits via call-site match");
     assert_eq!(verdict("fakeGuardTie", "tl_field_types"), "Equal", "guard-selected primary on overlap tie");

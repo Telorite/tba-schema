@@ -748,7 +748,11 @@ fn main() {
                                 "array" => tl_ty.starts_with("vector<"),
                                 "reference" => {
                                     let rn = doc_ty.get("name").and_then(|v| v.as_str()).unwrap_or("");
-                                    !rn.is_empty() && norm_name(base) == norm_name(rn)
+                                    // Bot input-object convention:
+                                    // RichMessage -> inputRichMessage.
+                                    !rn.is_empty()
+                                        && (norm_name(base) == norm_name(rn)
+                                            || norm_name(base) == format!("input{}", norm_name(rn)))
                                 }
                                 "or" => {
                                     let items = arr(doc_ty, "items");
