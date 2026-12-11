@@ -601,7 +601,7 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
     // edit paths go through other actors (Requests.cpp
     // EditMessageChecklistRequest, WidgetManager) and are
     // outside this bounded class.
-    let classes: [(&str, &str, &str, &str, bool); 9] = [
+    let classes: [(&str, &str, &str, &str, bool); 11] = [
         ("banChatMember", "DialogParticipantManager::ban_dialog_participant", "const td_api::banChatMember &request", dpm_rel, true),
         ("setChatMemberStatus", "DialogParticipantManager::set_dialog_participant_status", "td_api::setChatMemberStatus &request", dpm_rel, true),
         ("sendMessage", "MessagesManager::send_message", "td_api::sendMessage &request", mm_rel, false),
@@ -611,6 +611,8 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
         ("editMessageMedia", "MessagesManager::edit_message_media", "td_api::editMessageMedia &request", mm_rel, false),
         ("editMessageLiveLocation", "MessagesManager::edit_message_live_location", "td_api::editMessageLiveLocation &request", mm_rel, false),
         ("editMessageReplyMarkup", "MessagesManager::edit_message_reply_markup", "td_api::editMessageReplyMarkup &request", mm_rel, false),
+        ("deleteMessages", "MessagesManager::delete_messages", "const td_api::deleteMessages &request", mm_rel, false),
+        ("forwardMessages", "MessagesManager::forward_messages", "td_api::forwardMessages &request", mm_rel, false),
     ];
     fn scan_rejects(text: &str, func: &str) -> Option<Vec<TdReject>> {
         let fpos = text.find(&format!("{func}("))?;
@@ -4406,7 +4408,7 @@ mod tests {
         .unwrap();
         std::fs::write(
             tele.join("MessagesManager.cpp"),
-            "Result<td_api::object_ptr<td_api::message>> MessagesManager::send_message(DialogId dialog_id) {\n  if (content.empty()) {\n    return Status::Error(400, \"Can't send message without content\");\n  }\n  if (!have_dialog) {\n    return Status::Error(400, \"Chat not found\");\n  }\n  return send_closure_result(other_error);\n}\nResult<td_api::object_ptr<td_api::messages>> MessagesManager::send_message_group(DialogId dialog_id) {\n  return Status::Error(400, \"There are no messages to send\");\n}\nvoid MessagesManager::edit_message_text(MessageFullId mid) {\n  if (m == nullptr) {\n    return promise.set_error(400, \"Message not found\");\n  }\n  return promise.set_error(400, \"Message can't be edited\");\n}\n",
+            "Result<td_api::object_ptr<td_api::message>> MessagesManager::send_message(DialogId dialog_id) {\n  if (content.empty()) {\n    return Status::Error(400, \"Can't send message without content\");\n  }\n  if (!have_dialog) {\n    return Status::Error(400, \"Chat not found\");\n  }\n  return send_closure_result(other_error);\n}\nResult<td_api::object_ptr<td_api::messages>> MessagesManager::send_message_group(DialogId dialog_id) {\n  return Status::Error(400, \"There are no messages to send\");\n}\nvoid MessagesManager::edit_message_text(MessageFullId mid) {\n  if (m == nullptr) {\n    return promise.set_error(400, \"Message not found\");\n  }\n  return promise.set_error(400, \"Message can't be edited\");\n}\nvoid MessagesManager::delete_messages(DialogId dialog_id) {\n  if (!message_id.is_valid()) {\n    return promise.set_error(400, \"Invalid message identifier\");\n  }\n}\nResult<td_api::object_ptr<td_api::messages>> MessagesManager::forward_messages(DialogId to_id) {\n  if (message_ids.empty()) {\n    return Status::Error(400, \"There are no messages to forward\");\n  }\n}\n",
         )
         .unwrap();
         std::fs::write(
@@ -4415,7 +4417,7 @@ mod tests {
         )
         .unwrap();
         let facts = td_validation_facts(&root);
-        assert_eq!(facts.len(), 5, "{facts:?}");
+        assert_eq!(facts.len(), 7, "{facts:?}");
         let ban = facts.iter().find(|f| f.tl_ctor == "banChatMember").expect("ban class");
         assert_eq!(ban.td_function, "DialogParticipantManager::ban_dialog_participant");
         assert_eq!(ban.requests_line, Some(1));
@@ -4464,6 +4466,14 @@ mod tests {
         assert_eq!(edit.rejects.len(), 2, "{:?}", edit.rejects);
         assert_eq!(edit.rejects[0].message, "Message not found");
         assert!(edit.deeper.is_empty());
+        let del = facts.iter().find(|f| f.tl_ctor == "deleteMessages").expect("delete class");
+        assert_eq!(del.rejects.len(), 1);
+        assert_eq!(del.rejects[0].message, "Invalid message identifier");
+        assert!(del.deeper.is_empty());
+        let fwd = facts.iter().find(|f| f.tl_ctor == "forwardMessages").expect("forward class");
+        assert_eq!(fwd.rejects.len(), 1);
+        assert_eq!(fwd.rejects[0].message, "There are no messages to forward");
+        assert!(fwd.deeper.is_empty());
         let _ = std::fs::remove_dir_all(&root);
     }
 

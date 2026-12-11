@@ -35336,7 +35336,27 @@
         "JsonMessageId"
       ],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "forwardMessages",
+          "td_function": "MessagesManager::forward_messages",
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "requests_line": 5200,
+          "rejects": [
+            {
+              "line": 24906,
+              "code": 400,
+              "message": "Too many messages to forward"
+            },
+            {
+              "line": 24909,
+              "code": 400,
+              "message": "There are no messages to forward"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -53090,7 +53110,32 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "deleteMessages",
+          "td_function": "MessagesManager::delete_messages",
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "requests_line": 4299,
+          "rejects": [
+            {
+              "line": 8532,
+              "code": 400,
+              "message": "Invalid message identifier"
+            },
+            {
+              "line": 8559,
+              "code": 400,
+              "message": "Message can't be deleted"
+            },
+            {
+              "line": 8562,
+              "code": 400,
+              "message": "Message can't be deleted for everyone"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -56318,7 +56363,32 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "deleteMessages",
+          "td_function": "MessagesManager::delete_messages",
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "requests_line": 4299,
+          "rejects": [
+            {
+              "line": 8532,
+              "code": 400,
+              "message": "Invalid message identifier"
+            },
+            {
+              "line": 8559,
+              "code": 400,
+              "message": "Message can't be deleted"
+            },
+            {
+              "line": 8562,
+              "code": 400,
+              "message": "Message can't be deleted for everyone"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -108114,7 +108184,27 @@
         "JsonMessageId"
       ],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "forwardMessages",
+          "td_function": "MessagesManager::forward_messages",
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "requests_line": 5200,
+          "rejects": [
+            {
+              "line": 24906,
+              "code": 400,
+              "message": "Too many messages to forward"
+            },
+            {
+              "line": 24909,
+              "code": 400,
+              "message": "There are no messages to forward"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [

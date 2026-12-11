@@ -457,6 +457,13 @@ target/debug/compare \
   default path is pinned-validated); the `required`
   property is deliberately not credited - tdlib rejects
   do not prove argument presence-requiredness. The
+  delete/forward class (`deleteMessages` ->
+  delete_messages, `forwardMessages` -> forward_messages)
+  is provenance-only: its literal rejects validate
+  message_ids (already operational-Equal via server
+  evidence), while chat_id validation goes through
+  non-literal helpers (check_dialog_access /
+  get_message_send_options), so no credit fires. The
   trace extends deeper along the Channel paths:
   set_channel_participant_status, then its impl and
   restrict_channel_participant (recorded under `deeper`,
