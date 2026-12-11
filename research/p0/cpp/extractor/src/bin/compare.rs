@@ -550,8 +550,10 @@ fn main() {
                     // definition carries a vector<Elem> field, or
                     // a serializer whose store() writes an array.
                     let tl_array_structural = |r: &str| {
+                        // Exact element only: vector<Message> does
+                        // NOT prove array[MessageId] (stem rule was
+                        // a wrong-element credit, review A).
                         let elem = norm_name(r);
-                        let stem = elem.strip_suffix("id").unwrap_or(&elem).to_string();
                         let mut result_names: Vec<String> = tl_candidates
                             .iter()
                             .map(|c| norm_name(&s(c, "result")))
@@ -565,7 +567,7 @@ fn main() {
                             tl_by_name.get(rn).is_some_and(|t| {
                                 arr(t, "fields").iter().any(|f| {
                                     let ty = norm_name(&s(f, "ty"));
-                                    ty == format!("vector{elem}") || ty == format!("vector{stem}")
+                                    ty == format!("vector{elem}")
                                 })
                             })
                         })
@@ -1345,34 +1347,40 @@ fn main() {
                                     // A forwarded-but-uncredited arg
                                     // (pos-map miss) must not NA.
                                     let mut has_construction = false;
-                                    // Every traced field must be
-                                    // ProvenIndependent ("" in IR);
-                                    // a documented name means the
-                                    // arg IS forwarded, and null
-                                    // means origin Unknown - both
-                                    // block the NA proof.
+                                    // Minting requires a handler-direct
+                                    // construction at full ctor arity
+                                    // whose every field is
+                                    // ProvenIndependent (""). Blocking
+                                    // considers ALL constructions of
+                                    // the ctor (direct or downstream):
+                                    // any forwarded (named) or unknown
+                                    // (null) trace anywhere blocks the
+                                    // NA proof - a downstream
+                                    // wrong-sig construction tracing a
+                                    // documented arg must not be
+                                    // ignored (review A probe).
                                     let mut no_forwarded_trace = true;
+                                    let ctor_arity = arr(c, "fields").len();
                                     for pc in arr(o, "primary_constructions") {
-                                        // Only handler-direct
-                                        // constructions count: a
-                                        // downstream wrong-signature
-                                        // construction with proven-
-                                        // independent fields must not
-                                        // mint the vacuous NA for the
-                                        // Query overload never traced
-                                        // (review B counterexample).
-                                        if norm_name(&s(pc, "ctor")) == ctor_name
-                                            && pc.get("direct").and_then(|v| v.as_bool()) == Some(true)
+                                        if norm_name(&s(pc, "ctor")) != ctor_name {
+                                            continue;
+                                        }
+                                        let fields = arr(pc, "fields");
+                                        for f in &fields {
+                                            if f.as_str() != Some("") {
+                                                no_forwarded_trace = false;
+                                            }
+                                        }
+                                        let direct = pc
+                                            .get("direct")
+                                            .and_then(|v| v.as_bool())
+                                            == Some(true);
+                                        if direct
+                                            && !fields.is_empty()
+                                            && fields.len() == ctor_arity
+                                            && fields.iter().all(|f| f.as_str() == Some(""))
                                         {
                                             has_construction = true;
-                                            for f in arr(pc, "fields") {
-                                                match f.as_str() {
-                                                    Some("") => {}
-                                                    _ => {
-                                                        no_forwarded_trace = false;
-                                                    }
-                                                }
-                                            }
                                         }
                                     }
                                     in_primary

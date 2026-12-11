@@ -23,9 +23,12 @@ CORPUS = ROOT / "fixtures/differential/draft7.json"
 def _multiple_of_violated(schema, inst_dec):
     """True when a conjunctive multipleOf constraint (root,
     properties/items/additionalProperties/allOf) is violated
-    under exact Decimal arithmetic parsed from the raw JSON
-    tokens (no float round-trip). Non-conjunctive positions
-    (anyOf/oneOf/not/if) are left to the validator."""
+    under exact arithmetic parsed from the raw JSON tokens
+    (Decimal-parsed schema and instance, Fraction quotient).
+    Non-conjunctive positions (anyOf/oneOf/not/if) and all
+    bound keywords (minimum/maximum/...) are left to the
+    float validator: a documented residual (Stage 1.6),
+    not exactness coverage."""
     if not isinstance(schema, dict):
         return False
     mo = schema.get("multipleOf")

@@ -56,7 +56,8 @@
     "prop:required=NotApplicable": 1031,
     "prop:required=Unknown": 301,
     "prop:return_type=Different": 2,
-    "prop:return_type=Equal": 192,
+    "prop:return_type=Equal": 190,
+    "prop:return_type=Unknown": 2,
     "prop:sentinel=NotApplicable": 2027,
     "prop:sentinel=Unknown": 1,
     "prop:serialization_condition=NotApplicable": 2028,
@@ -163290,7 +163291,7 @@
         },
         "return_type": {
           "detail": "documented return kind=array name=MessageId; observed response_serializers=[\"MessageId\"]",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=1)",
@@ -164762,7 +164763,7 @@
         },
         "return_type": {
           "detail": "documented return kind=array name=MessageId; observed response_serializers=[\"MessageId\"]",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=1)",

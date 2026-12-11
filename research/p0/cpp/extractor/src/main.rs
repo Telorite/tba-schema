@@ -14,6 +14,11 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 const SERVER_COMMIT: &str = "5df614c91dab8662cfbb24a501ec89949fdcfebb";
+// Budget-exhaustion diagnostic prefixes: SINGLE source for
+// both emission and the completeness attestation derivation,
+// so rewording cannot silently flip "closed" to true.
+const DOWNSTREAM_BUDGET_MSG: &str = "downstream fixpoint budget exhausted";
+const CALLBACK_BUDGET_MSG: &str = "callback expansion budget exhausted";
 const TD_COMMIT: &str = "f10611ee1f03f91ddae8185483a1ccfd3d664668";
 const CLIENT_CPP_SHA256: &str =
     "e9f7549116ac31fdfe7a66d49265aa482133c24309aea9aa088c7aa820f27cd6";
@@ -980,16 +985,23 @@ fn td_api_type_names(qt: &str) -> Vec<String> {
     // type names themselves (object_ptr<vector<sendMessage>>
     // must yield sendMessage, not vector).
     const JUNK: &[&str] = &[
-        "object_ptr", "unique_ptr", "vector", "array", "Result", "td", "td_api", "std",
-        "String", "JsonValue", "Object", "Function", "T", "Unit",
+        "object_ptr", "unique_ptr", "vector", "array", "Result", "result", "td", "td_api",
+        "std", "String", "JsonValue", "Object", "Function", "T", "Unit", "const", "void",
+        "Promise", "try_result", "function", "unsigned", "signed", "lambda", "auto",
+        "PromisedQueryPtr",
     ];
     const BARE_SCALARS: &[&str] = &[
         "int64", "int53", "int32", "int", "long", "double", "float", "string", "bool",
         "bytes", "Slice", "Unit", "object_ptr",
     ];
     let mut out: Vec<String> = Vec::new();
-    let mut search = 0usize;
-    while let Some(pos) = qt[search..].find("td_api::") {
+    // Qualified spelling present: never fall through to the
+    // bare token scan (a junk-filtered qualified name such as
+    // td::Promise<td::td_api::Object> must yield [], not
+    // resurrect the wrapper token Promise).
+    if qt.contains("td_api::") {
+        let mut search = 0usize;
+        while let Some(pos) = qt[search..].find("td_api::") {
         let abs = search + pos;
         let rest = &qt[abs + "td_api::".len()..];
         let name: String = rest
@@ -1003,16 +1015,25 @@ fn td_api_type_names(qt: &str) -> Vec<String> {
         {
             out.push(name);
         }
-        search = abs + "td_api::".len();
-    }
-    if !out.is_empty() {
+            search = abs + "td_api::".len();
+        }
         return out;
     }
+    // Function-type qualTypes embed parameter lists and
+    // lambda location annotations ("bool (*)(X &, const
+    // (lambda at /path/File.cpp:1:1) &)"): the bare type core
+    // never contains '(', so truncate there (path components
+    // must never become tokens - the IR must not depend on
+    // the checkout path).
+    let qt = match qt.find('(') {
+        Some(pos) => &qt[..pos],
+        None => qt,
+    };
     // No qualified spelling: scan all identifier tokens and
     // drop wrappers/scalars (handles object_ptr<X>,
     // object_ptr<vector<X>>, Result<X>, bare X uniformly).
     let mut cur = String::new();
-    let mut flush = |cur: &mut String, out: &mut Vec<String>| {
+    let flush = |cur: &mut String, out: &mut Vec<String>| {
         if !cur.is_empty()
             && cur.chars().next().is_some_and(|c| c.is_ascii_alphabetic())
             && !JUNK.contains(&cur.as_str())
@@ -1770,7 +1791,7 @@ fn handler_facts_from_objs_cm(
                         .trim_end_matches(|c: char| c.is_ascii_digit());
                     let mut sub = Vec::new();
                     walk(n, &mut sub);
-                    let converter_hit = sub.iter().any(|x| {
+                    let converter_hit = !stem.is_empty() && sub.iter().any(|x| {
                         callee_name(x).is_some_and(|c| c.starts_with("get_") && c.contains(stem))
                     });
                     if converter_hit {
@@ -1899,8 +1920,8 @@ fn handler_facts_from_objs_cm(
         let root = unwrap(arg);
         // ValueOrigin encoding in the returned Option<String>:
         //   Some(doc_arg)  - traced to a documented argument
-        //   Some("")       - ProvenIndependent (literal or
-        //                    member-field value, no doc arg)
+        //   Some("")       - ProvenIndependent (literal value
+        //                    only; member reads stay Unknown)
         //   None           - Unknown (unresolved provenance)
         // Unknown must never be read as ProvenIndependent.
         if matches!(kind(root), "IntegerLiteral" | "StringLiteral" | "CharacterLiteral" | "FloatingLiteral" | "CXXBoolLiteralExpr") {
@@ -1943,6 +1964,12 @@ fn handler_facts_from_objs_cm(
         if kind(root) == "DeclRefExpr" {
             if let Some(rname) = decl_ref_name(root) {
                 if let Some(f) = var_field.get(&rname) {
+                    // "" in var_field is an empty string literal
+                    // binding (arg("")), NOT ProvenIndependent:
+                    // the sentinel collision must stay Unknown.
+                    if f.is_empty() {
+                        return None;
+                    }
                     return Some(f.clone());
                 }
                 // Delegate parameter named after its documented
@@ -3954,7 +3981,7 @@ fn main() {
         }
         if !frontier.is_empty() {
             diagnostics.push(format!(
-                "downstream fixpoint budget exhausted: {} reachable functions not expanded (sample: {:?})",
+                "{}: {} reachable functions not expanded (sample: {:?})", DOWNSTREAM_BUDGET_MSG,
                 frontier.len(),
                 frontier.iter().take(5).collect::<Vec<_>>()
             ));
@@ -4246,7 +4273,7 @@ fn main() {
         }
         if !queue.is_empty() {
             diagnostics.push(format!(
-                "callback expansion budget exhausted: {} classes not expanded",
+                "{}: {} classes not expanded", CALLBACK_BUDGET_MSG,
                 queue.len()
             ));
         }
@@ -4375,8 +4402,8 @@ fn main() {
     // and callback BFS both closed within budget, pins verified.
     // Absence of this block in a consumed IR means assertions
     // based on absence of evidence must not be made.
-    let downstream_closed = !diagnostics.iter().any(|d| d.contains("downstream fixpoint budget exhausted"));
-    let callback_closed = !diagnostics.iter().any(|d| d.contains("callback expansion budget exhausted"));
+    let downstream_closed = !diagnostics.iter().any(|d| d.contains(DOWNSTREAM_BUDGET_MSG));
+    let callback_closed = !diagnostics.iter().any(|d| d.contains(CALLBACK_BUDGET_MSG));
     let pins_verified = server_head == SERVER_COMMIT && td_head == TD_COMMIT;
     let mut source = BTreeMap::new();
     source.insert(
@@ -4540,6 +4567,11 @@ mod tests {
         assert!(td_api_type_names("object_ptr<JsonValue>").is_empty());
         assert!(td_api_type_names("String").is_empty());
         assert!(td_api_type_names("td::Unit").is_empty());
+        assert!(td_api_type_names("td::Promise<td::td_api::Object>").is_empty(), "qualified junk must not fall through to bare scan");
+        assert_eq!(td_api_type_names("const sendMessage *&"), vec!["sendMessage".to_string()]);
+        assert_eq!(td_api_type_names("object_ptr<sendMessage> ((lambda at /tmp/x/y/Client.cpp:1:1) &&)"), vec!["sendMessage".to_string()]);
+        assert!(td_api_type_names("void (Promise<td::Unit> &&)").is_empty());
+        assert_eq!(td_api_type_names("const array<object_ptr<message>>"), vec!["message".to_string()]);
     }
 
     #[test]

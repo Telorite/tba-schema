@@ -243,6 +243,15 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
              "args": [arg("mode_flag", json!({"kind": "bool"}))]},
             {"name": "fakeLocalForwardedDown", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("mode_flag", json!({"kind": "bool"}))]},
+            {"name": "fakeLocalShortTrace", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("mode_flag", json!({"kind": "bool"}))]},
+            {"name": "fakeLocalDownBlocks", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("mode_flag", json!({"kind": "bool"}))]},
+            {"name": "fakeStemTl", "hasMultipart": false,
+             "return_type": {"kind": "array", "items": {"kind": "reference", "name": "FakeThingId"}},
+             "args": []},
+            {"name": "fakeLocalEmptyFields", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("mode_flag", json!({"kind": "bool"}))]},
             {"name": "fakeLocalForwardedDirect", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("mode_flag", json!({"kind": "bool"}))]},
             {"name": "fakeLocalWrongSigProven", "hasMultipart": false, "return_type": {"kind": "bool"},
@@ -350,6 +359,47 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     let fake_stem_array = {
         let mut m = om("fakestemarray", json!([]), json!([]));
         m["response_serializers"] = json!(["JsonMessages"]);
+        m
+    };
+    let fake_local_short_trace = {
+        let mut m = om("fakelocalshorttrace", json!([]), json!([]));
+        m["arg_reads"] = json!([{"field": "mode_flag", "helper": "to_bool",
+            "args": ["ref:query", "str:mode_flag"], "line": 3, "via": ""}]);
+        m["primary_request_types"] = json!(["banFake"]);
+        // banFake has arity 2; a 1-field proven trace proves
+        // nothing about the untraced field (M59 discriminator).
+        m["primary_constructions"] = json!([
+            {"ctor": "banFake", "line": 4, "direct": true, "sig": [], "fields": [""]}]);
+        m
+    };
+    let fake_local_down_blocks = {
+        let mut m = om("fakelocaldownblocks", json!([]), json!([]));
+        m["arg_reads"] = json!([{"field": "mode_flag", "helper": "to_bool",
+            "args": ["ref:query", "str:mode_flag"], "line": 3, "via": ""}]);
+        m["primary_request_types"] = json!(["fakeLocalInfo"]);
+        // Direct proven construction PLUS a downstream forwarded
+        // trace of the same ctor: blocking considers ALL
+        // constructions (review A probe).
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeLocalInfo", "line": 4, "direct": true, "sig": [], "fields": [""]},
+            {"ctor": "fakeLocalInfo", "line": 5, "direct": false, "sig": ["JsonObject&"], "fields": ["mode_flag"]}]);
+        m["call_sigs"] = json!([{"callee": "get_fakeLocalInfo", "arg0_type": "Query*"}]);
+        m
+    };
+    let fake_stem_tl = {
+        let mut m = om("fakestemtl", json!([]), json!(["fakeArrayPlural"]));
+        m["response_serializers"] = json!([]);
+        m
+    };
+    let fake_local_empty_fields = {
+        let mut m = om("fakelocalemptyfields", json!([]), json!([]));
+        m["arg_reads"] = json!([{"field": "mode_flag", "helper": "to_bool",
+            "args": ["ref:query", "str:mode_flag"], "line": 3, "via": ""}]);
+        m["primary_request_types"] = json!(["fakeLocalInfo"]);
+        // Direct construction with an empty trace proves
+        // nothing about the ctor fields: no vacuous NA.
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeLocalInfo", "line": 4, "direct": true, "sig": [], "fields": []}]);
         m
     };
     let fake_local_forwarded_direct = {
@@ -553,6 +603,10 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             fake_local_forwarded_down,
             fake_local_wrong_sig_proven,
             fake_local_forwarded_direct,
+            fake_local_empty_fields,
+            fake_local_short_trace,
+            fake_local_down_blocks,
+            fake_stem_tl,
             fake_stem_array
         ],
         "serializers": [{"class": "JsonFakeThings", "store_kind": "array", "fields": []}, {"class": "JsonMessages", "store_kind": "array", "fields": []}],
@@ -645,6 +699,10 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeLocalForwarded", "tl_field_types"), "Different", "forwarded arg compares instead of vacuous NA");
     assert_eq!(verdict("fakeLocalForwardedDown", "tl_field_types"), "Unknown", "forwarded downstream trace blocks local-consumption NA");
     assert_eq!(verdict("fakeLocalForwardedDirect", "tl_field_types"), "Unknown", "direct construction with named-origin field blocks local-consumption NA");
+    assert_eq!(verdict("fakeLocalEmptyFields", "tl_field_types"), "Unknown", "empty construction trace must not mint vacuous NA");
+    assert_eq!(verdict("fakeLocalShortTrace", "tl_field_types"), "Unknown", "short construction trace (len<arity) must not mint NA");
+    assert_eq!(verdict("fakeLocalDownBlocks", "tl_field_types"), "Unknown", "downstream forwarded trace blocks local-consumption NA even with direct proven construction");
+    assert_eq!(verdict("fakeStemTl", "return_type"), "Unknown", "vector<FakeThing> must not credit array[FakeThingId] via TL stem rule");
     assert_eq!(verdict("fakeLocalWrongSigProven", "tl_field_types"), "Unknown", "wrong-sig downstream construction (direct=false) must not mint local-consumption NA");
     assert_eq!(verdict("fakeStemArray", "return_type"), "Unknown", "JsonMessages must not credit array[MessageId] via stem rule");
     let detail = |name: &str, prop: &str| {
