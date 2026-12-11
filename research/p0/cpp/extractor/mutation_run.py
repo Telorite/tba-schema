@@ -80,6 +80,9 @@ MUTANTS = [
     ("M19-json-store-delegates-dropped", "src/main.rs",
      'if c.starts_with("json_store_") && !out.contains(&c) {',
      'if c.starts_with("json_store_never_") && !out.contains(&c) {', 1),
+    ("M20-variable-key-substitution-disabled", "src/main.rs",
+     'if let Some(idx) = params.iter().position(|p| p == &rname) {',
+     'if let Some(idx) = params.iter().position(|p| p == "never_param") {', 1),
 ]
 
 

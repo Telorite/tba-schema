@@ -8,10 +8,10 @@
     "doc-arg-not-observed-in-handler": 4,
     "method-both": 194,
     "method-cpp-only": 5,
-    "object-doc-field-missing-in-serializer": 67,
+    "object-doc-field-missing-in-serializer": 48,
     "object-doc-object-no-field-list": 39,
     "object-input-only-decoder": 116,
-    "object-serializer-field-undocumented": 124,
+    "object-serializer-field-undocumented": 125,
     "object-serializer-found": 170,
     "object-union-subtype-via-base": 101,
     "optional-vs-reject-helper": 44,
@@ -168868,58 +168868,6 @@
       "status": "doc-field-not-in-serializer"
     },
     {
-      "classification": "insufficient-evidence",
-      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
-      "field": "last_error_message",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "documented field last_error_message not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-        "source": "manual-review"
-      },
-      "object": "WebhookInfo",
-      "properties": {
-        "const_value": {
-          "detail": "documented const present but field not observed in serializer",
-          "verdict": "NotApplicable"
-        },
-        "presence": {
-          "detail": "serializer walk found no write (nested/delegated writes may exist)",
-          "verdict": "Unknown"
-        },
-        "serialization_condition": {
-          "detail": "documented required=false",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "doc-field-not-in-serializer"
-    },
-    {
-      "classification": "insufficient-evidence",
-      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
-      "field": "url",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "documented field url not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-        "source": "manual-review"
-      },
-      "object": "WebhookInfo",
-      "properties": {
-        "const_value": {
-          "detail": "documented const present but field not observed in serializer",
-          "verdict": "NotApplicable"
-        },
-        "presence": {
-          "detail": "serializer walk found no write (nested/delegated writes may exist)",
-          "verdict": "Unknown"
-        },
-        "serialization_condition": {
-          "detail": "documented required=true",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "doc-field-not-in-serializer"
-    },
-    {
       "classification": "undocumented-behavior-or-doc-gap",
       "detail": "serializer writes a field absent from documented object fields",
       "field": "added_to_attachment_menu",
@@ -170714,84 +170662,6 @@
       "status": "serializer-field-not-documented"
     },
     {
-      "classification": "insufficient-evidence",
-      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
-      "field": "guest_bot_caller_chat",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "documented field guest_bot_caller_chat not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-        "source": "manual-review"
-      },
-      "object": "Message",
-      "properties": {
-        "const_value": {
-          "detail": "documented const present but field not observed in serializer",
-          "verdict": "NotApplicable"
-        },
-        "presence": {
-          "detail": "serializer walk found no write (nested/delegated writes may exist)",
-          "verdict": "Unknown"
-        },
-        "serialization_condition": {
-          "detail": "documented required=false",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "doc-field-not-in-serializer"
-    },
-    {
-      "classification": "insufficient-evidence",
-      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
-      "field": "guest_bot_caller_user",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "documented field guest_bot_caller_user not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-        "source": "manual-review"
-      },
-      "object": "Message",
-      "properties": {
-        "const_value": {
-          "detail": "documented const present but field not observed in serializer",
-          "verdict": "NotApplicable"
-        },
-        "presence": {
-          "detail": "serializer walk found no write (nested/delegated writes may exist)",
-          "verdict": "Unknown"
-        },
-        "serialization_condition": {
-          "detail": "documented required=false",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "doc-field-not-in-serializer"
-    },
-    {
-      "classification": "insufficient-evidence",
-      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
-      "field": "receiver_user",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "documented field receiver_user not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-        "source": "manual-review"
-      },
-      "object": "Message",
-      "properties": {
-        "const_value": {
-          "detail": "documented const present but field not observed in serializer",
-          "verdict": "NotApplicable"
-        },
-        "presence": {
-          "detail": "serializer walk found no write (nested/delegated writes may exist)",
-          "verdict": "Unknown"
-        },
-        "serialization_condition": {
-          "detail": "documented required=false",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "doc-field-not-in-serializer"
-    },
-    {
       "classification": "undocumented-behavior-or-doc-gap",
       "detail": "serializer writes a field absent from documented object fields",
       "field": "forward_date",
@@ -171006,6 +170876,32 @@
       "manual_classification": {
         "classification": "insufficient-evidence",
         "evidence": "serializer writes new_chat_participant (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
+        "source": "manual-review"
+      },
+      "object": "Message",
+      "properties": {
+        "const_value": {
+          "detail": "undocumented field",
+          "verdict": "Unknown"
+        },
+        "presence": {
+          "detail": "serializer writes undocumented field",
+          "verdict": "Different"
+        },
+        "serialization_condition": {
+          "detail": "see serializer conditions",
+          "verdict": "Unknown"
+        }
+      },
+      "status": "serializer-field-not-documented"
+    },
+    {
+      "classification": "undocumented-behavior-or-doc-gap",
+      "detail": "serializer writes a field absent from documented object fields",
+      "field": "receiver_chat",
+      "manual_classification": {
+        "classification": "insufficient-evidence",
+        "evidence": "serializer writes receiver_chat (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
         "source": "manual-review"
       },
       "object": "Message",
@@ -171871,58 +171767,6 @@
       "status": "doc-object-no-field-list"
     },
     {
-      "classification": "insufficient-evidence",
-      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
-      "field": "added_by_chat",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "documented field added_by_chat not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-        "source": "manual-review"
-      },
-      "object": "PollOption",
-      "properties": {
-        "const_value": {
-          "detail": "documented const present but field not observed in serializer",
-          "verdict": "NotApplicable"
-        },
-        "presence": {
-          "detail": "serializer walk found no write (nested/delegated writes may exist)",
-          "verdict": "Unknown"
-        },
-        "serialization_condition": {
-          "detail": "documented required=false",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "doc-field-not-in-serializer"
-    },
-    {
-      "classification": "insufficient-evidence",
-      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
-      "field": "added_by_user",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "documented field added_by_user not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-        "source": "manual-review"
-      },
-      "object": "PollOption",
-      "properties": {
-        "const_value": {
-          "detail": "documented const present but field not observed in serializer",
-          "verdict": "NotApplicable"
-        },
-        "presence": {
-          "detail": "serializer walk found no write (nested/delegated writes may exist)",
-          "verdict": "Unknown"
-        },
-        "serialization_condition": {
-          "detail": "documented required=false",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "doc-field-not-in-serializer"
-    },
-    {
       "classification": "input-only",
       "decoder_helper": "get_input_poll_options",
       "detail": "request-side object; decoded by C++ helper get_input_poll_options (no serializer by design)",
@@ -171943,58 +171787,6 @@
         }
       },
       "status": "input-only-decoder"
-    },
-    {
-      "classification": "insufficient-evidence",
-      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
-      "field": "user",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "documented field user not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-        "source": "manual-review"
-      },
-      "object": "PollAnswer",
-      "properties": {
-        "const_value": {
-          "detail": "documented const present but field not observed in serializer",
-          "verdict": "NotApplicable"
-        },
-        "presence": {
-          "detail": "serializer walk found no write (nested/delegated writes may exist)",
-          "verdict": "Unknown"
-        },
-        "serialization_condition": {
-          "detail": "documented required=false",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "doc-field-not-in-serializer"
-    },
-    {
-      "classification": "insufficient-evidence",
-      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
-      "field": "voter_chat",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "documented field voter_chat not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-        "source": "manual-review"
-      },
-      "object": "PollAnswer",
-      "properties": {
-        "const_value": {
-          "detail": "documented const present but field not observed in serializer",
-          "verdict": "NotApplicable"
-        },
-        "presence": {
-          "detail": "serializer walk found no write (nested/delegated writes may exist)",
-          "verdict": "Unknown"
-        },
-        "serialization_condition": {
-          "detail": "documented required=false",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "doc-field-not-in-serializer"
     },
     {
       "classification": "undocumented-behavior-or-doc-gap",
@@ -172021,58 +171813,6 @@
         }
       },
       "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "insufficient-evidence",
-      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
-      "field": "completed_by_chat",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "documented field completed_by_chat not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-        "source": "manual-review"
-      },
-      "object": "ChecklistTask",
-      "properties": {
-        "const_value": {
-          "detail": "documented const present but field not observed in serializer",
-          "verdict": "NotApplicable"
-        },
-        "presence": {
-          "detail": "serializer walk found no write (nested/delegated writes may exist)",
-          "verdict": "Unknown"
-        },
-        "serialization_condition": {
-          "detail": "documented required=false",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "doc-field-not-in-serializer"
-    },
-    {
-      "classification": "insufficient-evidence",
-      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
-      "field": "completed_by_user",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "documented field completed_by_user not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-        "source": "manual-review"
-      },
-      "object": "ChecklistTask",
-      "properties": {
-        "const_value": {
-          "detail": "documented const present but field not observed in serializer",
-          "verdict": "NotApplicable"
-        },
-        "presence": {
-          "detail": "serializer walk found no write (nested/delegated writes may exist)",
-          "verdict": "Unknown"
-        },
-        "serialization_condition": {
-          "detail": "documented required=false",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "doc-field-not-in-serializer"
     },
     {
       "classification": "input-only",
@@ -173260,32 +173000,6 @@
     {
       "classification": "insufficient-evidence",
       "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
-      "field": "data",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "documented field data not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-        "source": "manual-review"
-      },
-      "object": "WidgetQuery",
-      "properties": {
-        "const_value": {
-          "detail": "documented const present but field not observed in serializer",
-          "verdict": "NotApplicable"
-        },
-        "presence": {
-          "detail": "serializer walk found no write (nested/delegated writes may exist)",
-          "verdict": "Unknown"
-        },
-        "serialization_condition": {
-          "detail": "documented required=true",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "doc-field-not-in-serializer"
-    },
-    {
-      "classification": "insufficient-evidence",
-      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
       "field": "inline_message_id",
       "manual_classification": {
         "classification": "insufficient-evidence",
@@ -173304,32 +173018,6 @@
         },
         "serialization_condition": {
           "detail": "documented required=false",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "doc-field-not-in-serializer"
-    },
-    {
-      "classification": "insufficient-evidence",
-      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
-      "field": "data",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "documented field data not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-        "source": "manual-review"
-      },
-      "object": "SharedWidgetQuery",
-      "properties": {
-        "const_value": {
-          "detail": "documented const present but field not observed in serializer",
-          "verdict": "NotApplicable"
-        },
-        "presence": {
-          "detail": "serializer walk found no write (nested/delegated writes may exist)",
-          "verdict": "Unknown"
-        },
-        "serialization_condition": {
-          "detail": "documented required=true",
           "verdict": "Unknown"
         }
       },
@@ -174031,58 +173719,6 @@
         }
       },
       "status": "union-subtype-via-base-serializer"
-    },
-    {
-      "classification": "insufficient-evidence",
-      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
-      "field": "actor_chat",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "documented field actor_chat not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-        "source": "manual-review"
-      },
-      "object": "MessageReactionUpdated",
-      "properties": {
-        "const_value": {
-          "detail": "documented const present but field not observed in serializer",
-          "verdict": "NotApplicable"
-        },
-        "presence": {
-          "detail": "serializer walk found no write (nested/delegated writes may exist)",
-          "verdict": "Unknown"
-        },
-        "serialization_condition": {
-          "detail": "documented required=false",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "doc-field-not-in-serializer"
-    },
-    {
-      "classification": "insufficient-evidence",
-      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
-      "field": "user",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "documented field user not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-        "source": "manual-review"
-      },
-      "object": "MessageReactionUpdated",
-      "properties": {
-        "const_value": {
-          "detail": "documented const present but field not observed in serializer",
-          "verdict": "NotApplicable"
-        },
-        "presence": {
-          "detail": "serializer walk found no write (nested/delegated writes may exist)",
-          "verdict": "Unknown"
-        },
-        "serialization_condition": {
-          "detail": "documented required=false",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "doc-field-not-in-serializer"
     },
     {
       "classification": "insufficient-evidence",
@@ -178041,110 +177677,6 @@
         }
       },
       "status": "input-only-decoder"
-    },
-    {
-      "classification": "insufficient-evidence",
-      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
-      "field": "invoice_payload",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "documented field invoice_payload not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-        "source": "manual-review"
-      },
-      "object": "SuccessfulPayment",
-      "properties": {
-        "const_value": {
-          "detail": "documented const present but field not observed in serializer",
-          "verdict": "NotApplicable"
-        },
-        "presence": {
-          "detail": "serializer walk found no write (nested/delegated writes may exist)",
-          "verdict": "Unknown"
-        },
-        "serialization_condition": {
-          "detail": "documented required=true",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "doc-field-not-in-serializer"
-    },
-    {
-      "classification": "insufficient-evidence",
-      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
-      "field": "invoice_payload",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "documented field invoice_payload not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-        "source": "manual-review"
-      },
-      "object": "RefundedPayment",
-      "properties": {
-        "const_value": {
-          "detail": "documented const present but field not observed in serializer",
-          "verdict": "NotApplicable"
-        },
-        "presence": {
-          "detail": "serializer walk found no write (nested/delegated writes may exist)",
-          "verdict": "Unknown"
-        },
-        "serialization_condition": {
-          "detail": "documented required=true",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "doc-field-not-in-serializer"
-    },
-    {
-      "classification": "insufficient-evidence",
-      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
-      "field": "invoice_payload",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "documented field invoice_payload not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-        "source": "manual-review"
-      },
-      "object": "ShippingQuery",
-      "properties": {
-        "const_value": {
-          "detail": "documented const present but field not observed in serializer",
-          "verdict": "NotApplicable"
-        },
-        "presence": {
-          "detail": "serializer walk found no write (nested/delegated writes may exist)",
-          "verdict": "Unknown"
-        },
-        "serialization_condition": {
-          "detail": "documented required=true",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "doc-field-not-in-serializer"
-    },
-    {
-      "classification": "insufficient-evidence",
-      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
-      "field": "invoice_payload",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "documented field invoice_payload not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-        "source": "manual-review"
-      },
-      "object": "PreCheckoutQuery",
-      "properties": {
-        "const_value": {
-          "detail": "documented const present but field not observed in serializer",
-          "verdict": "NotApplicable"
-        },
-        "presence": {
-          "detail": "serializer walk found no write (nested/delegated writes may exist)",
-          "verdict": "Unknown"
-        },
-        "serialization_condition": {
-          "detail": "documented required=true",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "doc-field-not-in-serializer"
     },
     {
       "classification": "not-applicable",

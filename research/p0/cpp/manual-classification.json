@@ -6749,16 +6749,6 @@
   "evidence": "documented field widget_query not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
   "source": "manual-review"
  },
- "WebhookInfo|last_error_message": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field last_error_message not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "WebhookInfo|url": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field url not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
  "BotFullInfo|added_to_attachment_menu": {
   "classification": "insufficient-evidence",
   "evidence": "serializer writes added_to_attachment_menu (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
@@ -7104,21 +7094,6 @@
   "evidence": "serializer writes can_send_gift (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "Message|guest_bot_caller_chat": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field guest_bot_caller_chat not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|guest_bot_caller_user": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field guest_bot_caller_user not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|receiver_user": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field receiver_user not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
  "Message|forward_date": {
   "classification": "insufficient-evidence",
   "evidence": "serializer writes forward_date (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
@@ -7162,6 +7137,11 @@
  "Message|new_chat_participant": {
   "classification": "insufficient-evidence",
   "evidence": "serializer writes new_chat_participant (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
+  "source": "manual-review"
+ },
+ "Message|receiver_chat": {
+  "classification": "insufficient-evidence",
+  "evidence": "serializer writes receiver_chat (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
  "Message|user_shared": {
@@ -7339,44 +7319,14 @@
   "evidence": "documented union/unknown object without field list; per-field comparison not applicable (subtypes mapped via base serializer where present)",
   "source": "manual-review"
  },
- "PollOption|added_by_chat": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field added_by_chat not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "PollOption|added_by_user": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field added_by_user not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
  "InputPollOption": {
   "classification": "input-only-decoder",
   "evidence": "request-side object decoded by C++ helper get_input_poll_options; no serializer exists by design (request-side object; decoded by C++ helper get_input_poll_options (no serializer by design))",
   "source": "manual-review"
  },
- "PollAnswer|user": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field user not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "PollAnswer|voter_chat": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field voter_chat not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
  "Poll|correct_option_id": {
   "classification": "insufficient-evidence",
   "evidence": "serializer writes correct_option_id (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-  "source": "manual-review"
- },
- "ChecklistTask|completed_by_chat": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field completed_by_chat not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "ChecklistTask|completed_by_user": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field completed_by_user not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
   "source": "manual-review"
  },
  "InputChecklistTask": {
@@ -7634,19 +7584,9 @@
   "evidence": "documented field chat_type not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
   "source": "manual-review"
  },
- "WidgetQuery|data": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field data not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
  "WidgetQuery|inline_message_id": {
   "classification": "insufficient-evidence",
   "evidence": "documented field inline_message_id not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "SharedWidgetQuery|data": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field data not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
   "source": "manual-review"
  },
  "ForceReply": {
@@ -7802,16 +7742,6 @@
  "ReactionTypePaid": {
   "classification": "union-subtype-via-base-serializer",
   "evidence": "union subtype of ReactionType; serialized by the base Json* serializer discriminator cases (union subtype of ReactionType; base serializer JsonReactionType writes discriminator cases (per-variant field mapping not yet extracted))",
-  "source": "manual-review"
- },
- "MessageReactionUpdated|actor_chat": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field actor_chat not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "MessageReactionUpdated|user": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field user not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
   "source": "manual-review"
  },
  "ForumTopic|is_name_implicit": {
@@ -8697,26 +8627,6 @@
  "ShippingOption": {
   "classification": "input-only-decoder",
   "evidence": "request-side object decoded by C++ helper get_shipping_option; no serializer exists by design (request-side object; decoded by C++ helper get_shipping_option (no serializer by design))",
-  "source": "manual-review"
- },
- "SuccessfulPayment|invoice_payload": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field invoice_payload not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "RefundedPayment|invoice_payload": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field invoice_payload not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "ShippingQuery|invoice_payload": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field invoice_payload not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "PreCheckoutQuery|invoice_payload": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field invoice_payload not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
   "source": "manual-review"
  },
  "RevenueWithdrawalState": {

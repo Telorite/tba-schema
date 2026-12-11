@@ -1712,12 +1712,9 @@ fn out_of_line_store_defs(objs: &[Value], class: &str) -> Vec<Value> {
         .collect()
 }
 
-/// json_store_* callees inside the target serializer record and
-/// its out-of-line store definition ONLY. Whole-dump collection
-/// leaks sibling nested-class stores (e.g.
-/// JsonUniqueGiftModel's json_store_rarity flattening rarity
-/// fields into JsonUniqueGift's field set).
-fn json_store_delegates_in(objs: &[Value], class: &str) -> Vec<String> {
+/// Scoped subtrees of a serializer: its record plus any
+/// out-of-line store definitions attributed to it.
+fn scoped_serializer_subtrees(objs: &[Value], class: &str) -> Vec<Value> {
     let mut all_nodes: Vec<&Value> = Vec::new();
     for o in objs {
         walk(o, &mut all_nodes);
@@ -1730,11 +1727,133 @@ fn json_store_delegates_in(objs: &[Value], class: &str) -> Vec<String> {
                 .is_some_and(|a| !a.is_empty())
     });
     let Some(target) = target else { return Vec::new() };
+    let mut out = vec![(*target).clone()];
+    out.extend(out_of_line_store_defs(objs, class));
+    out
+}
+
+/// Fields written by a json_store_* delegate under PARAMETER
+/// keys (object(user_field_name, ...) in
+/// json_store_message_sender): substitute each call site's
+/// string-literal argument at the parameter position.
+fn variable_key_fields(
+    delegate_objs: &[Value],
+    scoped_nodes: &[&Value],
+    dname: &str,
+    line_of: &dyn Fn(&Value) -> Option<u64>,
+) -> Vec<SerializerField> {
+    let mut all: Vec<&Value> = Vec::new();
+    for o in delegate_objs {
+        walk(o, &mut all);
+    }
+    let def = all.iter().find(|n| {
+        kind(n) == "CXXMethodDecl"
+            && n.get("name").and_then(|v| v.as_str()) == Some(dname)
+            && n.get("inner")
+                .and_then(|i| i.as_array())
+                .is_some_and(|a| a.iter().any(|c| kind(c) == "CompoundStmt"))
+    });
+    let Some(def) = def else { return Vec::new() };
+    let def_inner: Vec<&Value> = def.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
+    let params: Vec<String> = def_inner
+        .iter()
+        .filter(|c| kind(c) == "ParmVarDecl")
+        .map(|p| p.get("name").and_then(|v| v.as_str()).unwrap_or("").to_string())
+        .collect();
+    let param_is_slice: Vec<bool> = def_inner
+        .iter()
+        .filter(|c| kind(c) == "ParmVarDecl")
+        .map(|p| {
+            p.get("type")
+                .and_then(|t| t.get("qualType"))
+                .and_then(|q| q.as_str())
+                .is_some_and(|q| q.contains("Slice"))
+        })
+        .collect();
+    if params.is_empty() {
+        return Vec::new();
+    }
+    // Parameter indices used as object() keys inside the delegate.
+    // Restricted to genuine JsonObjectScope writes (operator() on
+    // the scope param) so unrelated parameter references (logging
+    // `source`, comparisons) never become variable keys.
+    let mut body = Vec::new();
+    walk(def, &mut body);
+    let mut var_params: Vec<usize> = Vec::new();
+    for n in &body {
+        if !matches!(kind(n), "CallExpr" | "CXXMemberCallExpr" | "CXXOperatorCallExpr") {
+            continue;
+        }
+        let callee_is_scope_write = {
+            let mut csub = Vec::new();
+            if let Some(cal) = n.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()) {
+                walk(cal, &mut csub);
+            }
+            csub.iter().any(|x| {
+                (kind(x) == "DeclRefExpr" && decl_ref_name(x).as_deref() == Some("object"))
+                    || (kind(x) == "DeclRefExpr"
+                        && decl_ref_name(x).as_deref() == Some("operator()")
+                        && x.get("type")
+                            .and_then(|t| t.get("qualType"))
+                            .and_then(|q| q.as_str())
+                            .is_some_and(|q| q.contains("JsonObjectScope")))
+            })
+        };
+        if !callee_is_scope_write {
+            continue;
+        }
+        // CXXOperatorCallExpr (object(...) on JsonObjectScope):
+        // inner = [callee, object_expr, explicit args...].
+        let first_idx = if kind(n) == "CXXOperatorCallExpr" { 2 } else { 1 };
+        let Some(first_arg) = n.get("inner").and_then(|i| i.as_array()).and_then(|a| a.get(first_idx)) else { continue };
+        let mut sub = Vec::new();
+        walk(first_arg, &mut sub);
+        for x in &sub {
+            if kind(x) == "DeclRefExpr" {
+                if let Some(rname) = decl_ref_name(x) {
+                    if let Some(idx) = params.iter().position(|p| p == &rname) {
+                        if param_is_slice.get(idx).copied().unwrap_or(false) && !var_params.contains(&idx) {
+                            var_params.push(idx);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if var_params.is_empty() {
+        return Vec::new();
+    }
+    let mut out = Vec::new();
+    for n in scoped_nodes {
+        if callee_name(n).as_deref() != Some(dname) {
+            continue;
+        }
+        let args: Vec<&Value> = n.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().skip(1).collect()).unwrap_or_default();
+        for &pi in &var_params {
+            let Some(arg) = args.get(pi) else { continue };
+            let mut sub = Vec::new();
+            walk(arg, &mut sub);
+            if let Some(lit) = sub.iter().find(|x| kind(x) == "StringLiteral").and_then(|s| str_lit(s)) {
+                out.push(SerializerField { key: lit, line: line_of(n), conditions: Vec::new(), const_value: None, via: dname.to_string() });
+            }
+        }
+    }
+    out
+}
+
+/// json_store_* callees inside the target serializer record and
+/// its out-of-line store definition ONLY. Whole-dump collection
+/// leaks sibling nested-class stores (e.g.
+/// JsonUniqueGiftModel's json_store_rarity flattening rarity
+/// fields into JsonUniqueGift's field set).
+fn json_store_delegates_in(objs: &[Value], class: &str) -> Vec<String> {
+    let subtrees = scoped_serializer_subtrees(objs, class);
+    if subtrees.is_empty() {
+        return Vec::new();
+    }
     let mut scoped = Vec::new();
-    walk(target, &mut scoped);
-    let ool_defs = out_of_line_store_defs(objs, class);
-    for def in &ool_defs {
-        walk(def, &mut scoped);
+    for st in &subtrees {
+        walk(st, &mut scoped);
     }
     let mut out: Vec<String> = Vec::new();
     for n in scoped {
@@ -1755,6 +1874,7 @@ fn serializer_fields(ctx: &Ctx, class: &str) -> (Vec<SerializerField>, bool, Str
     let mut store_kind = "other".to_string();
     let mut out: Vec<SerializerField> = Vec::new();
     let mut delegate_names: Vec<String> = Vec::new();
+    let mut scoped_subtrees: Vec<Value> = Vec::new();
     for filter in [format!("Client::{class}"), class.to_string()] {
         let objs = match ctx.dump(&filter) {
             Ok(o) => o,
@@ -1769,6 +1889,7 @@ fn serializer_fields(ctx: &Ctx, class: &str) -> (Vec<SerializerField>, bool, Str
             store_kind = k;
             out = fields;
             delegate_names = json_store_delegates_in(&objs, class);
+            scoped_subtrees = scoped_serializer_subtrees(&objs, class);
             break;
         }
     }
@@ -1776,10 +1897,20 @@ fn serializer_fields(ctx: &Ctx, class: &str) -> (Vec<SerializerField>, bool, Str
         diags.push(format!("serializer {class}: definition record not found in dump"));
         return (out, false, store_kind, diags);
     }
+    // Scoped call-site nodes for variable-key delegate expansion.
+    let mut scoped_nodes: Vec<&Value> = Vec::new();
+    for st in &scoped_subtrees {
+        walk(st, &mut scoped_nodes);
+    }
     for dname in delegate_names {
         if let Ok(objs) = ctx.dump(&format!("Client::{dname}")) {
-            let arr = Value::Array(objs);
+            let arr = Value::Array(objs.clone());
             collect_object_writes(&arr, &mut Vec::new(), &mut out, &|v| ctx.line_at(v), &dname);
+            for f in variable_key_fields(&objs, &scoped_nodes, &dname, &|v| ctx.line_at(v)) {
+                if !out.iter().any(|e: &SerializerField| e.key == f.key) {
+                    out.push(f);
+                }
+            }
         }
     }
     (out, true, store_kind, diags)
@@ -2869,6 +3000,31 @@ void Client::answer_only(PromisedQueryPtr query) {
         let sibling = json_store_delegates_in(&fixture, "JsonSibling");
         assert!(sibling.contains(&"json_store_rarity".to_string()), "{sibling:?}");
         assert!(json_store_delegates_in(&fixture, "JsonMissing").is_empty());
+    }
+
+    #[test]
+    fn variable_key_delegate_fields_substitute_callsite_literals() {
+        let parm = |n: &str| json!({"kind": "ParmVarDecl", "name": n, "type": {"qualType": "td::Slice"}});
+        let delegate = vec![json!({"kind": "CXXMethodDecl", "name": "json_store_message_sender", "inner": [
+            parm("object"), parm("sender"), parm("user_key"), parm("chat_key"),
+            {"kind": "CompoundStmt", "inner": [
+                call("object", vec![declref("user_key"), declref("u")]),
+                call("object", vec![declref("chat_key"), declref("c")]),
+                call("object", vec![strlit("type"), strlit("user")])
+            ]}
+        ]})];
+        let site1 = call("json_store_message_sender", vec![
+            declref("object"), declref("sender"), strlit("receiver_user"), strlit("receiver_chat")]);
+        let site2 = call("json_store_message_sender", vec![
+            declref("object"), declref("sender"), declref("dynamic_key"), strlit("actor_chat")]);
+        let scoped: Vec<&Value> = vec![&site1, &site2];
+        let fields = variable_key_fields(&delegate, &scoped, "json_store_message_sender", &|_| None);
+        let keys: Vec<&str> = fields.iter().map(|f| f.key.as_str()).collect();
+        assert!(keys.contains(&"receiver_user"), "{keys:?}");
+        assert!(keys.contains(&"receiver_chat"), "{keys:?}");
+        assert!(keys.contains(&"actor_chat"), "{keys:?}");
+        assert!(!keys.contains(&"type"), "literal-key writes are not variable-key fields: {keys:?}");
+        assert!(fields.iter().all(|f| f.via == "json_store_message_sender"));
     }
 
     #[test]

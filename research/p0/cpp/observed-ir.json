@@ -40837,6 +40837,20 @@
           ],
           "const_value": null,
           "via": ""
+        },
+        {
+          "key": "completed_by_user",
+          "line": 3163,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_message_sender"
+        },
+        {
+          "key": "completed_by_chat",
+          "line": 3163,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_message_sender"
         }
       ]
     },
@@ -42990,6 +43004,13 @@
           ],
           "const_value": null,
           "via": ""
+        },
+        {
+          "key": "data",
+          "line": 6046,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_bytes"
         }
       ]
     },
@@ -44541,6 +44562,34 @@
           ],
           "const_value": null,
           "via": ""
+        },
+        {
+          "key": "receiver_user",
+          "line": 5083,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_message_sender"
+        },
+        {
+          "key": "receiver_chat",
+          "line": 5083,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_message_sender"
+        },
+        {
+          "key": "guest_bot_caller_user",
+          "line": 5721,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_message_sender"
+        },
+        {
+          "key": "guest_bot_caller_chat",
+          "line": 5721,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_message_sender"
         }
       ]
     },
@@ -44754,6 +44803,20 @@
           "conditions": [],
           "const_value": null,
           "via": ""
+        },
+        {
+          "key": "user",
+          "line": 6576,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_message_sender"
+        },
+        {
+          "key": "actor_chat",
+          "line": 6576,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_message_sender"
         }
       ]
     },
@@ -45269,6 +45332,20 @@
           "conditions": [],
           "const_value": null,
           "via": ""
+        },
+        {
+          "key": "user",
+          "line": 3083,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_message_sender"
+        },
+        {
+          "key": "voter_chat",
+          "line": 3083,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_message_sender"
         }
       ]
     },
@@ -45403,6 +45480,20 @@
           ],
           "const_value": null,
           "via": ""
+        },
+        {
+          "key": "added_by_user",
+          "line": 2990,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_message_sender"
+        },
+        {
+          "key": "added_by_chat",
+          "line": 2990,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_message_sender"
         }
       ]
     },
@@ -45551,6 +45642,13 @@
           ],
           "const_value": null,
           "via": ""
+        },
+        {
+          "key": "invoice_payload",
+          "line": 6108,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_bytes"
         }
       ]
     },
@@ -45883,6 +45981,20 @@
           ],
           "const_value": null,
           "via": ""
+        },
+        {
+          "key": "sender_user",
+          "line": 6731,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_message_sender"
+        },
+        {
+          "key": "sender_chat",
+          "line": 6731,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_message_sender"
         }
       ]
     },
@@ -45948,6 +46060,13 @@
           ],
           "const_value": null,
           "via": ""
+        },
+        {
+          "key": "invoice_payload",
+          "line": 3697,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_bytes"
         }
       ]
     },
@@ -47610,6 +47729,13 @@
           "conditions": [],
           "const_value": null,
           "via": ""
+        },
+        {
+          "key": "data",
+          "line": 6068,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_bytes"
         }
       ]
     },
@@ -47637,6 +47763,13 @@
           "conditions": [],
           "const_value": null,
           "via": ""
+        },
+        {
+          "key": "invoice_payload",
+          "line": 6087,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_bytes"
         }
       ]
     },
@@ -48008,6 +48141,13 @@
           "conditions": [],
           "const_value": "other",
           "via": ""
+        },
+        {
+          "key": "invoice_payload",
+          "line": 6901,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_bytes"
         }
       ]
     },
@@ -48353,6 +48493,13 @@
           ],
           "const_value": null,
           "via": ""
+        },
+        {
+          "key": "invoice_payload",
+          "line": 3664,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_bytes"
         }
       ]
     },
@@ -50220,6 +50367,20 @@
           ],
           "const_value": null,
           "via": ""
+        },
+        {
+          "key": "url",
+          "line": 7070,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_bytes"
+        },
+        {
+          "key": "last_error_message",
+          "line": 7076,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_bytes"
         }
       ]
     },
@@ -50344,6 +50505,13 @@
           ],
           "const_value": null,
           "via": ""
+        },
+        {
+          "key": "data",
+          "line": 6019,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_bytes"
         }
       ]
     },
