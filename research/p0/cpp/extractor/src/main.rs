@@ -1869,6 +1869,11 @@ fn handler_facts_from_objs(
                 if seen.insert(key) {
                     arg_reads.push(Fact { field, helper: resolved_helper.clone(), args, line, via: String::new() });
                 }
+                // The helper body still executes: register it as
+                // a delegate so downstream expansion merges its
+                // nested reads (e.g. get_input_message_contents
+                // -> get_input_media -> get_input_file).
+                delegates.insert(callee.clone());
                 continue;
             }
         }
@@ -3778,6 +3783,7 @@ mod tests {
         assert_eq!(limit.helper, "get_integer_arg");
         assert!(limit.args.iter().any(|a| a == "int:100"), "{:?}", limit.args);
         assert!(facts.request_types.contains(&"sendMessage".to_string()), "{:?}", facts.request_types);
+        assert!(facts.delegates.iter().any(|d| d == "get_integer_arg"), "helper-read callsites register delegates for downstream expansion: {:?}", facts.delegates);
         assert!(facts.response_serializers.contains(&"JsonPhoto".to_string()), "{:?}", facts.response_serializers);
         assert_eq!(facts.dependencies.len(), 1, "{:?}", facts.dependencies.iter().map(|d| (d.condition_field.clone(), d.condition_kind.clone())).collect::<Vec<_>>());
         assert_eq!(facts.dependencies[0].condition_field, "text");

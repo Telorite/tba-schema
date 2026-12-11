@@ -302,6 +302,17 @@ fn main() {
                             (h == "query-file-arg" && doc_arg_names.contains(&s(r, "field")))
                                 || h.contains("get_input_file")
                         });
+                    // Dynamic Query::file(field_name) reads (from
+                    // get_input_file's body, @11359) prove an upload
+                    // call site exists in the tree but not for which
+                    // documented field: credit only toward a
+                    // documented multipart=true acceptance, never
+                    // as sole evidence for a Different verdict.
+                    let dynamic_file_evidence = arr(o, "arg_reads")
+                        .iter()
+                        .chain(arr(o, "downstream_arg_reads").iter())
+                        .any(|r| s(r, "helper") == "query-file-arg" && s(r, "field") == "<dynamic>");
+                    let file_evidence = file_evidence || (doc_mp && dynamic_file_evidence);
                     let mp_verdict = match (doc_mp, file_evidence) {
                         (true, true) => "Equal",
                         (true, false) => "Unknown",

@@ -343,8 +343,8 @@ target/debug/compare \
   cpp-extractor-error in the manual layer). No Equal without
   evidence: downstream-only presence, weak-reject required,
   doc-null bounds and string/bool defaults are Unknown by
-  construction. Method assessments: multipart (Equal 179 /
-  Different 4 / Unknown 11; evidence = Query::file() upload
+  construction. Method assessments: multipart (Equal 185 /
+  Different 6 / Unknown 3; evidence = Query::file() upload
   reads for documented args or get_input_file helper reads -
   get_sticker_input_file, which reads a file_id string only,
   no longer counts), return_type
@@ -364,7 +364,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 40/40 compiled mutants detected (incl.
+- Mutation campaign: 41/41 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
@@ -382,7 +382,7 @@ target/debug/compare \
   zero-arg-notapplicable mutant M37, var-key-conditions
   mutant M38, overload-family-merge mutant M39,
   tlschema-notapplicable mutant M40, query-file-evidence
-  mutant M41)
+  mutant M41, helper-delegate-registration mutant M42)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/
@@ -396,7 +396,7 @@ target/debug/compare \
   coverage metrics, not diff entries; they carry no
   manual_classification by design. Manual coverage applies to
   all diff entries under both legacy-status and v2-overall
-  definitions (2,327 manual keys).
+  definitions (2,347 manual keys).
 
 - Static extraction only: downstream validation inside TDLib is
   marked insufficient-evidence, never assumed.
@@ -412,7 +412,13 @@ target/debug/compare \
   JsonObject parser attributed to answerInlineQuery) no
   longer surface as method arg diffs. Same-family overloads
   (e.g. get_input_thumbnail Query* 1-arg vs 3-arg) both merge -
-  family-only selection is conservative there.
+  family-only selection is conservative there. Helper-read
+  call sites (get_input_*(query.get(), "field")) also register
+  the helper as a delegate, so nested reads inside helper
+  bodies merge downstream; calls hidden in parser lambdas
+  passed to get_array_generic remain outside the traced graph
+  (filtered dumps prune lambda bodies - sendPaidMedia's
+  multipart stays Unknown for this reason).
 - JSON-object field reads inside get_input_* parsers are counted
   as downstream reads of the handler, not attributed per-field
   to the top-level method.

@@ -143,6 +143,9 @@ MUTANTS = [
     ("M41-query-file-evidence-renamed", "src/main.rs",
      'helper: "query-file-arg".into()',
      'helper: "query-argfile".into()', 1),
+    ("M42-helper-delegate-registration-dropped", "src/main.rs",
+     '// -> get_input_media -> get_input_file).\n                delegates.insert(callee.clone());',
+     '// -> get_input_media -> get_input_file).\n                let _delegate_registration_mutant = callee.clone();', 1),
 ]
 
 
