@@ -1926,10 +1926,53 @@ fn handler_facts_from_objs_cm(
     // Composite subtrees (nested make_object payloads, delegate
     // calls) trace to None - their first variable is a
     // sub-component, not the positional field identity.
+    fn member_census_lookup(
+        stores: &HashMap<String, Vec<Option<String>>>,
+        member: &str,
+    ) -> Option<String> {
+        // Assignment-aware ValueOrigin for member reads: proven
+        // only when the dump contains at least one store to this
+        // member and every store is proven-independent (literal)
+        // or unanimously forwarded from one documented arg.
+        // No store in dump -> Unknown (stores may live in other
+        // translation units); mixed/unknown stores -> Unknown.
+        let stores = stores.get(member)?;
+        if stores.is_empty() {
+            return None;
+        }
+        if stores.iter().all(|o| o.as_deref() == Some("")) {
+            return Some(String::new());
+        }
+        // Mixed provenance (some stores literal-independent,
+        // others forwarded) is ambiguous: the member's value
+        // depends on which store ran last.
+        let mut names: std::collections::BTreeSet<&str> = std::collections::BTreeSet::new();
+        let mut has_literal = false;
+        for o in stores {
+            match o.as_deref() {
+                Some("") => {
+                    has_literal = true;
+                }
+                Some(n) => {
+                    names.insert(n);
+                }
+                None => return None,
+            }
+        }
+        if has_literal && !names.is_empty() {
+            return None;
+        }
+        if names.len() == 1 {
+            return Some(names.into_iter().next().unwrap().to_string());
+        }
+        None
+    }
+
     fn trace_arg_rec(
         arg: &Value,
         var_field: &HashMap<String, String>,
         arg_literal: &dyn Fn(&Value) -> Option<String>,
+        member_stores: &HashMap<String, Vec<Option<String>>>,
     ) -> Option<String> {
         fn unwrap<'a>(mut v: &'a Value) -> &'a Value {
             loop {
@@ -1996,8 +2039,10 @@ fn handler_facts_from_objs_cm(
             // members can be assigned from query args in the
             // same handler (webhook_url_ = query->arg("url")),
             // so member access alone proves nothing about
-            // independence. Assignment-aware tracing is S1.4.
-            return None;
+            // independence. Dump-local assignment census
+            // (member_stores) can prove or forward a member
+            // only when every in-dump store agrees.
+            return member_census_lookup(member_stores, member_name);
         }
         if kind(root) == "DeclRefExpr" {
             if let Some(rname) = decl_ref_name(root) {
@@ -2022,8 +2067,16 @@ fn handler_facts_from_objs_cm(
                 if is_param && rname.ends_with("_id") {
                     return Some(rname);
                 }
-                // Field DeclRefs stay Unknown (see MemberExpr
-                // note above): member stores are not traced yet.
+                // FieldDecl reads resolve through the same member
+                // census (implicit-this member access).
+                let is_field = root
+                    .get("referencedDecl")
+                    .and_then(|r| r.get("kind"))
+                    .and_then(|k| k.as_str())
+                    == Some("FieldDecl");
+                if is_field {
+                    return member_census_lookup(member_stores, &rname);
+                }
             }
             return None;
         }
@@ -2035,7 +2088,7 @@ fn handler_facts_from_objs_cm(
             if let Some(cn) = callee_name(root) {
                 if cn.contains("to_double") || cn.contains("to_integer") || cn == "move" {
                     if let Some(inner_arg) = root.get("inner").and_then(|i| i.as_array()).and_then(|a| a.get(1)) {
-                        return trace_arg_rec(inner_arg, var_field, arg_literal);
+                        return trace_arg_rec(inner_arg, var_field, arg_literal, member_stores);
                     }
                 }
                 // Member .str() on a bound var: trace the object var.
@@ -2061,7 +2114,93 @@ fn handler_facts_from_objs_cm(
         }
         None
     }
-    let trace_arg = |arg: &Value| -> Option<String> { trace_arg_rec(arg, &var_field, &arg_literal) };
+    // Member-store census (S1.4): every assignment to a member
+    // field in this dump, keyed by member name, with the RHS
+    // traced through var_field/arg_literal only (member reads
+    // inside RHS stay Unknown - one-level census, conservative).
+    let member_stores: HashMap<String, Vec<Option<String>>> = {
+        let empty_stores: HashMap<String, Vec<Option<String>>> = HashMap::new();
+        let mut stores: HashMap<String, Vec<Option<String>>> = HashMap::new();
+        let member_name_of = |lhs: &Value| -> Option<String> {
+            let mut cur = lhs;
+            loop {
+                match kind(cur) {
+                    "ImplicitCastExpr" | "MaterializeTemporaryExpr" | "CXXBindTemporaryExpr" | "ExprWithCleanups" => {
+                        match cur.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()) {
+                            Some(inner) => cur = inner,
+                            None => return None,
+                        }
+                    }
+                    "MemberExpr" => {
+                        let n = cur
+                            .get("name")
+                            .and_then(|v| v.as_str())
+                            .or_else(|| {
+                                cur.get("member")
+                                    .and_then(|m| m.get("name"))
+                                    .and_then(|v| v.as_str())
+                            })
+                            .unwrap_or("");
+                        return if n.is_empty() { None } else { Some(n.to_string()) };
+                    }
+                    _ => return None,
+                }
+            }
+        };
+        for n in &nodes {
+            match kind(n) {
+                "BinaryOperator"
+                    if n.get("opcode").and_then(|v| v.as_str()) == Some("=") =>
+                {
+                    let inner = n.get("inner").and_then(|i| i.as_array());
+                    if let (Some(lhs), Some(rhs)) = (
+                        inner.and_then(|a| a.first()),
+                        inner.and_then(|a| a.last()),
+                    ) {
+                        if let Some(member) = member_name_of(lhs) {
+                            stores
+                                .entry(member)
+                                .or_default()
+                                .push(trace_arg_rec(rhs, &var_field, &arg_literal, &empty_stores));
+                        }
+                    }
+                }
+                "CXXOperatorCallExpr" => {
+                    let inner = n.get("inner").and_then(|i| i.as_array());
+                    if let Some(parts) = inner {
+                        if parts.len() >= 3 {
+                            if let Some(member) = member_name_of(&parts[1]) {
+                                stores
+                                    .entry(member)
+                                    .or_default()
+                                    .push(trace_arg_rec(&parts[2], &var_field, &arg_literal, &empty_stores));
+                            }
+                        }
+                    }
+                }
+                "CXXCtorInitializer" => {
+                    let name = n
+                        .get("anyInit")
+                        .and_then(|a| a.get("name"))
+                        .and_then(|v| v.as_str())
+                        .unwrap_or("");
+                    if !name.is_empty() {
+                        if let Some(init) = n.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()) {
+                            stores
+                                .entry(name.to_string())
+                                .or_default()
+                                .push(trace_arg_rec(init, &var_field, &arg_literal, &empty_stores));
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+        stores
+    };
+    let trace_arg = |arg: &Value| -> Option<String> {
+        trace_arg_rec(arg, &var_field, &arg_literal, &member_stores)
+    };
     let make_object_ctor = |v: &Value| -> Option<String> {
         let qt = v
             .get("type")
@@ -5713,6 +5852,48 @@ void Client::answer_only(PromisedQueryPtr query) {
         assert!(!gfacts.converted_fields.iter().any(|f| f.is_empty()), "empty literal leaked into converted_fields: {:?}", gfacts.converted_fields);
         assert!(gfacts.gate_fields.iter().any(|f| f == "from_chat_id"), "control gate fact missing: {:?}", gfacts.gate_fields);
         assert!(gfacts.reads.iter().all(|r| !r.field.is_empty()), "empty literal leaked into arg_reads");
+    }
+
+    #[test]
+    fn member_census_assignment_aware_origins() {
+        // S1.4: member reads resolve only through dump-local
+        // assignment census: literal stores prove independence,
+        // arg stores forward, mixed/no stores stay Unknown.
+        let member = |name: &str| {
+            json!({"kind": "MemberExpr", "name": name, "inner": [declref("this_obj")]})
+        };
+        let store = |name: &str, rhs: Value| {
+            json!({"kind": "BinaryOperator", "opcode": "=", "inner": [member(name), rhs]})
+        };
+        let send = |ctor: &str, arg: Value| {
+            call("send_request", vec![
+                json!({"kind": "CallExpr", "type": {"qualType": format!("td::object_ptr<td::td_api::{ctor}>")}, "inner": [
+                    {"kind": "DeclRefExpr", "referencedDecl": {"name": "make_object"}},
+                    arg
+                ]}),
+                declref("cb")
+            ])
+        };
+        let fixture = vec![json!({"kind": "CXXMethodDecl", "name": "process_x", "inner": [
+            {"kind": "ParmVarDecl", "name": "query", "type": {"qualType": "Query *"}},
+            {"kind": "CompoundStmt", "inner": [
+                store("lit_field_", intlit("7")),
+                store("arg_field_", call("arg", vec![declref("query"), strlit("url")])),
+                store("mixed_field_", intlit("1")),
+                store("mixed_field_", call("arg", vec![declref("query"), strlit("url")])),
+                send("getLitField", member("lit_field_")),
+                send("getArgField", member("arg_field_")),
+                send("getMixedField", member("mixed_field_")),
+                send("getNoStoreField", member("nostore_field_"))
+            ]}
+        ]})];
+        let facts = handler_facts_from_objs(&fixture, &HashMap::new(), &BTreeMap::new(), &|_| None);
+        let field = |ctor: &str| facts.primary_constructions.iter().find(|c| c.ctor == ctor)
+            .map(|c| c.fields.first().cloned()).unwrap_or_else(|| panic!("missing {ctor}"));
+        assert_eq!(field("getLitField"), Some(Some("".to_string())), "all-literal stores prove independence");
+        assert_eq!(field("getArgField"), Some(Some("url".to_string())), "arg store forwards the documented arg");
+        assert_eq!(field("getMixedField"), Some(None), "mixed stores stay Unknown");
+        assert_eq!(field("getNoStoreField"), Some(None), "no in-dump store stays Unknown");
     }
 
     #[test]
