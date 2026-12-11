@@ -1158,7 +1158,11 @@ fn handler_facts_from_objs(
     // Composite subtrees (nested make_object payloads, delegate
     // calls) trace to None - their first variable is a
     // sub-component, not the positional field identity.
-    let trace_arg = |arg: &Value| -> Option<String> {
+    fn trace_arg_rec(
+        arg: &Value,
+        var_field: &HashMap<String, String>,
+        arg_literal: &dyn Fn(&Value) -> Option<String>,
+    ) -> Option<String> {
         fn unwrap<'a>(mut v: &'a Value) -> &'a Value {
             loop {
                 match kind(v) {
@@ -1166,6 +1170,17 @@ fn handler_facts_from_objs(
                         match v.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()) {
                             Some(inner) => v = inner,
                             None => return v,
+                        }
+                    }
+                    // Single-value-arg constructions (td::Slice from
+                    // MutableSlice etc.) wrap the traced variable:
+                    // dumps carry only the value arg (len 1) or
+                    // ctor+value (len 2).
+                    "CXXConstructExpr" => {
+                        match v.get("inner").and_then(|i| i.as_array()) {
+                            Some(a) if a.len() == 1 => v = &a[0],
+                            Some(a) if a.len() == 2 => v = &a[1],
+                            _ => return v,
                         }
                     }
                     _ => return v,
@@ -1182,10 +1197,22 @@ fn handler_facts_from_objs(
             return None;
         }
         if matches!(kind(root), "CallExpr" | "CXXMemberCallExpr") {
+            // Numeric conversion wrappers (to_double(var),
+            // to_integer(arg(...))) preserve the argument's field
+            // identity through recursion (Query-overload location
+            // construction: to_double(latitude_var)).
+            if let Some(cn) = callee_name(root) {
+                if cn.contains("to_double") || cn.contains("to_integer") {
+                    if let Some(inner_arg) = root.get("inner").and_then(|i| i.as_array()).and_then(|a| a.get(1)) {
+                        return trace_arg_rec(inner_arg, var_field, arg_literal);
+                    }
+                }
+            }
             return arg_literal(root);
         }
         None
-    };
+    }
+    let trace_arg = |arg: &Value| -> Option<String> { trace_arg_rec(arg, &var_field, &arg_literal) };
     let make_object_ctor = |v: &Value| -> Option<String> {
         let qt = v
             .get("type")
@@ -3505,7 +3532,7 @@ void Client::answer_only(PromisedQueryPtr query) {
                 call("send_request", vec![
                     json!({"kind": "CallExpr", "type": {"qualType": "td::object_ptr<td::td_api::banChatMember>"}, "inner": [
                         {"kind": "DeclRefExpr", "referencedDecl": {"name": "make_object"}},
-                        declref("chat_id"),
+                        call("to_double", vec![declref("chat_id")]),
                         {"kind": "CXXBoolLiteralExpr", "value": true}
                     ]}),
                     declref("callback")
