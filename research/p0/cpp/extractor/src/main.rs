@@ -438,6 +438,7 @@ struct MethodFact {
     callback_result_types: Vec<String>,
     answer_kinds: Vec<String>,
     primary_request_types: Vec<String>,
+    gate_fields: Vec<String>,
     direct_request_types: Vec<String>,
     registered_name: String,
     handler: String,
@@ -913,6 +914,8 @@ struct HandlerFacts {
     callback_result_types: Vec<String>,
     answer_kinds: Vec<String>,
     primary_request_types: Vec<String>,
+    gate_fields: Vec<String>,
+    resolved_params: Vec<bool>,
 }
 
 fn handler_facts_from_objs(
@@ -1201,6 +1204,110 @@ fn handler_facts_from_objs(
             }
         }
     }
+    // Field-scoped resolving-gate facts: variables bound from
+    // query->arg("field") and passed to string-ID resolving gates
+    // (check_chat/check_chat_no_fail/check_message/check_messages
+    // take td::Slice at position 0 and resolve it inside), or the
+    // arg() call inlined at the gate call site. Also records which
+    // of this function's own parameters are gate-resolved (for
+    // multi-hop gate chains through wrappers).
+    let (gate_fields, resolved_params): (Vec<String>, Vec<bool>) = {
+        const GATE_DELEGATES: &[&str] = &["check_chat", "check_chat_no_fail", "check_message", "check_messages"];
+        // var -> documented field, from `auto x = query->arg("f")`
+        let mut var_field: HashMap<String, String> = HashMap::new();
+        for n in &nodes {
+            if kind(n) == "VarDecl" {
+                if let Some(vname) = n.get("name").and_then(|v| v.as_str()) {
+                    let mut sub = Vec::new();
+                    walk(n, &mut sub);
+                    for x in &sub {
+                        if callee_name(x).as_deref() == Some("arg") {
+                            let mut asub = Vec::new();
+                            walk(x, &mut asub);
+                            if let Some(lit) = asub.iter().find(|y| kind(y) == "StringLiteral").and_then(|y| str_lit(y)) {
+                                var_field.insert(vname.to_string(), lit);
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        // Enclosing function params (for resolved-param summary).
+        let mut param_names: Vec<String> = Vec::new();
+        for o in objs {
+            let mut sub = Vec::new();
+            walk(o, &mut sub);
+            for n in &sub {
+                if kind(n) == "CXXMethodDecl"
+                    && n.get("inner")
+                        .and_then(|i| i.as_array())
+                        .is_some_and(|a| a.iter().any(|c| kind(c) == "CompoundStmt"))
+                {
+                    param_names = n
+                        .get("inner")
+                        .and_then(|i| i.as_array())
+                        .map(|a| {
+                            a.iter()
+                                .filter(|c| kind(c) == "ParmVarDecl")
+                                .map(|p| p.get("name").and_then(|v| v.as_str()).unwrap_or("").to_string())
+                                .collect()
+                        })
+                        .unwrap_or_default();
+                    break;
+                }
+            }
+            if !param_names.is_empty() {
+                break;
+            }
+        }
+        let mut resolved_params = vec![false; param_names.len()];
+        let mut fields_set: BTreeSet<String> = BTreeSet::new();
+        for n in &nodes {
+            if !matches!(kind(n), "CallExpr" | "CXXMemberCallExpr") {
+                continue;
+            }
+            let Some(callee) = callee_name(n) else { continue };
+            if !GATE_DELEGATES.contains(&callee.as_str()) {
+                continue;
+            }
+            let Some(arg0) = n.get("inner").and_then(|i| i.as_array()).and_then(|a| a.get(1)) else { continue };
+            let mut sub = Vec::new();
+            walk(arg0, &mut sub);
+            // Inline query->arg("field") at the call site.
+            let mut found_field: Option<String> = None;
+            for x in &sub {
+                if callee_name(x).as_deref() == Some("arg") {
+                    let mut asub = Vec::new();
+                    walk(x, &mut asub);
+                    if let Some(lit) = asub.iter().find(|y| kind(y) == "StringLiteral").and_then(|y| str_lit(y)) {
+                        found_field = Some(lit);
+                        break;
+                    }
+                }
+            }
+            if found_field.is_none() {
+                for x in &sub {
+                    if kind(x) == "DeclRefExpr" {
+                        if let Some(rname) = decl_ref_name(x) {
+                            if let Some(f) = var_field.get(&rname) {
+                                found_field = Some(f.clone());
+                                break;
+                            }
+                            if let Some(idx) = param_names.iter().position(|p| p == &rname) {
+                                resolved_params[idx] = true;
+                            }
+                        }
+                    }
+                }
+            }
+            if let Some(f) = found_field {
+                fields_set.insert(f);
+            }
+        }
+        (fields_set.into_iter().collect(), resolved_params)
+    };
+
     let mut dependencies = Vec::new();
     collect_dependencies(&arr, helpers, consts, &|v| line_of(v), &mut dependencies);
     let callback_result_types: Vec<String> = {
@@ -1306,6 +1413,8 @@ fn handler_facts_from_objs(
         callback_result_types,
         answer_kinds,
         primary_request_types: primary_request_types.into_iter().collect(),
+        gate_fields,
+        resolved_params,
     }
 }
 
@@ -1508,6 +1617,8 @@ fn handler_facts(
                 callback_result_types: vec![],
                 answer_kinds: vec![],
                 primary_request_types: vec![],
+                gate_fields: vec![],
+                resolved_params: vec![],
             },
             vec![format!("handler {handler}: dump failed: {e}")],
         ),
@@ -2187,6 +2298,7 @@ fn main() {
                 callback_result_types: vec![],
                 answer_kinds: facts.answer_kinds.clone(),
                 primary_request_types: facts.primary_request_types.clone(),
+                gate_fields: facts.gate_fields.clone(),
                 registered_name: reg_name.clone(),
                 handler: handler.clone(),
                 provenance_line: *line,
@@ -3141,6 +3253,30 @@ void Client::answer_only(PromisedQueryPtr query) {
         assert!(!facts.primary_request_types.contains(&"messageSenderChat".to_string()), "nested payload construction must not be primary: {:?}", facts.primary_request_types);
         assert!(facts.primary_request_types.contains(&"inputMessageText".to_string()), "{:?}", facts.primary_request_types);
         assert!(!facts.primary_request_types.contains(&"formattedText".to_string()), "undispatched construction must not be primary: {:?}", facts.primary_request_types);
+    }
+
+    #[test]
+    fn gate_fields_from_var_binding_and_inline_arg() {
+        let fixture = vec![json!({"kind": "CXXMethodDecl", "name": "process_x", "inner": [
+            {"kind": "ParmVarDecl", "name": "q_unused"},
+            {"kind": "CompoundStmt", "inner": [
+                // auto chat_id = query->arg("chat_id"); check_chat(chat_id, ...)
+                {"kind": "DeclStmt", "inner": [
+                    {"kind": "VarDecl", "name": "chat_id", "inner": [
+                        call("arg", vec![strlit("chat_id")])
+                    ]}
+                ]},
+                call("check_chat", vec![declref("chat_id"), declref("rights")]),
+                // Inline: check_message(query->arg("from_chat_id"), ...)
+                call("check_message", vec![call("arg", vec![strlit("from_chat_id")]), intlit("1")]),
+                // Unbound variable: no gate fact.
+                call("check_chat", vec![declref("unbound_var"), declref("rights")])
+            ]}
+        ]})];
+        let facts = handler_facts_from_objs(&fixture, &HashMap::new(), &BTreeMap::new(), &|_| None);
+        assert!(facts.gate_fields.contains(&"chat_id".to_string()), "{:?}", facts.gate_fields);
+        assert!(facts.gate_fields.contains(&"from_chat_id".to_string()), "{:?}", facts.gate_fields);
+        assert_eq!(facts.gate_fields.len(), 2, "unbound var must not gate: {:?}", facts.gate_fields);
     }
 
     #[test]

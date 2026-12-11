@@ -86,12 +86,12 @@ MUTANTS = [
     ("M21-or-gate-evidence-disabled", "src/bin/compare.rs",
      'seg.starts_with("check_chat")',
      'seg.starts_with("check_chat_never")', 1),
-    ("M22-or-delegate-gate-disabled", "src/bin/compare.rs",
-     'name.starts_with("check_chat")',
-     'name.starts_with("check_chat_never")', 1),
     ("M23-primary-request-caller-disabled", "src/main.rs",
      '"send_request" | "do_send_request" | "do_send_message"',
      '"send_request_never" | "do_send_request" | "do_send_message"', 1),
+    ("M24-gate-delegates-disabled", "src/main.rs",
+     'const GATE_DELEGATES: &[&str] = &["check_chat", "check_chat_no_fail", "check_message", "check_messages"];',
+     'const GATE_DELEGATES: &[&str] = &["check_chat_never", "check_chat_no_fail", "check_message", "check_messages"];', 1),
 ]
 
 

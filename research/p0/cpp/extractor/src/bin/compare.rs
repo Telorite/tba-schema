@@ -552,6 +552,16 @@ fn main() {
                         // arg count (a get_user_id read of some other
                         // field proves nothing about chat_id).
                         let gate_for = |aname: &str| -> bool {
+                            // Extractor-recorded gate dataflow:
+                            // this arg's raw string is passed to a
+                            // resolving gate (check_chat/check_message
+                            // family) in the handler body.
+                            if arr(o, "gate_fields")
+                                .iter()
+                                .any(|v| v.as_str() == Some(aname))
+                            {
+                                return true;
+                            }
                             let field_scoped = arr(o, "arg_reads")
                                 .iter()
                                 .chain(arr(o, "downstream_arg_reads").iter())
@@ -567,23 +577,7 @@ fn main() {
                                                 || seg.contains("get_user_id")
                                         })
                                 });
-                            if field_scoped {
-                                return true;
-                            }
-                            // Handler delegates the raw ID string to a
-                            // resolving gate (check_chat/check_user take
-                            // the string form and resolve it inside):
-                            // evidenced for _id args the handler reads.
-                            let has_read = arr(o, "arg_reads")
-                                .iter()
-                                .chain(arr(o, "downstream_arg_reads").iter())
-                                .any(|r| s(r, "field") == aname);
-                            has_read
-                                && aname.ends_with("_id")
-                                && arr(o, "delegates").iter().any(|d| {
-                                    let name = d.as_str().unwrap_or("");
-                                    name.starts_with("check_chat") || name.starts_with("check_user")
-                                })
+                            field_scoped
                         };
                         match matched_ctor {
                             Some(c) => {

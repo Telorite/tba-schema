@@ -197,6 +197,9 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
         let mut m = om(reg, delegates, json!([]));
         m["arg_reads"] = json!([{"field": "chat_id", "helper": "direct-query-arg",
             "args": ["ref:query", "str:chat_id"], "line": 3, "via": ""}]);
+        // Extractor-recorded gate dataflow (chat_id var passed to
+        // check_chat in the handler body).
+        m["gate_fields"] = json!(["chat_id"]);
         m
     };
     let om_gated = |reg: &str| {
