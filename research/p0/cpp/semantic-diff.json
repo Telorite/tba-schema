@@ -162307,7 +162307,8 @@
           "detail": "all documented args present in TL constructor addStickerToSet",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "answerCallbackQuery",
@@ -162328,7 +162329,8 @@
           "detail": "all documented args present in TL constructor answerCallbackQuery",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "answerChatJoinRequestQuery",
@@ -162349,7 +162351,8 @@
           "detail": "all documented args present in TL constructor answerChatJoinRequestQuery",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "answerGuestQuery",
@@ -162370,7 +162373,8 @@
           "detail": "all documented args present in TL constructor answerGuestQuery",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "answerInlineQuery",
@@ -162391,7 +162395,8 @@
           "detail": "all documented args present in TL constructor answerInlineQuery",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "answerPreCheckoutQuery",
@@ -162412,7 +162417,8 @@
           "detail": "documented args not in TL constructor answerPreCheckoutQuery: [\"ok\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "answerShippingQuery",
@@ -162433,7 +162439,8 @@
           "detail": "documented args not in TL constructor answerShippingQuery: [\"ok\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "answerWebAppQuery",
@@ -162454,7 +162461,8 @@
           "detail": "all documented args present in TL constructor answerWebAppQuery",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "answerWidgetQuery",
@@ -162475,7 +162483,8 @@
           "detail": "all documented args present in TL constructor answerWidgetQuery",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "approveChatJoinRequest",
@@ -162496,7 +162505,8 @@
           "detail": "all documented args present in TL constructor processChatJoinRequest",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "approveSuggestedPost",
@@ -162517,7 +162527,8 @@
           "detail": "all documented args present in TL constructor approveSuggestedPost",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "banChatMember",
@@ -162538,7 +162549,37 @@
           "detail": "all documented args present in TL constructor banChatMember",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": [
+        {
+          "rejects": [
+            {
+              "code": 400,
+              "line": 2372,
+              "message": "Chat not found"
+            },
+            {
+              "code": 400,
+              "line": 2377,
+              "message": "Can't ban members in private chats"
+            },
+            {
+              "code": 400,
+              "line": 2380,
+              "message": "Can't ban chats in basic groups"
+            },
+            {
+              "code": 400,
+              "line": 2390,
+              "message": "Can't ban members in secret chats"
+            }
+          ],
+          "requests_line": 6419,
+          "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+          "td_function": "DialogParticipantManager::ban_dialog_participant",
+          "tl_ctor": "banChatMember"
+        }
+      ]
     },
     {
       "method": "banChatSenderChat",
@@ -162559,7 +162600,37 @@
           "detail": "all documented args present in TL constructor banChatMember",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": [
+        {
+          "rejects": [
+            {
+              "code": 400,
+              "line": 2372,
+              "message": "Chat not found"
+            },
+            {
+              "code": 400,
+              "line": 2377,
+              "message": "Can't ban members in private chats"
+            },
+            {
+              "code": 400,
+              "line": 2380,
+              "message": "Can't ban chats in basic groups"
+            },
+            {
+              "code": 400,
+              "line": 2390,
+              "message": "Can't ban members in secret chats"
+            }
+          ],
+          "requests_line": 6419,
+          "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+          "td_function": "DialogParticipantManager::ban_dialog_participant",
+          "tl_ctor": "banChatMember"
+        }
+      ]
     },
     {
       "method": "close",
@@ -162580,7 +162651,8 @@
           "detail": "all documented args present in TL constructor close",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "closeForumTopic",
@@ -162601,7 +162673,8 @@
           "detail": "documented args not in TL constructor toggleForumTopicIsClosed: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "closeGeneralForumTopic",
@@ -162622,7 +162695,8 @@
           "detail": "all documented args present in TL constructor toggleForumTopicIsClosed",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "convertGiftToStars",
@@ -162643,7 +162717,8 @@
           "detail": "all documented args present in TL constructor sellGift",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "copyMessage",
@@ -162664,7 +162739,8 @@
           "detail": "documented args not in TL constructor inputMessageForwarded: [\"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"caption\", \"parse_mode\", \"caption_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "copyMessages",
@@ -162685,7 +162761,8 @@
           "detail": "documented args not in TL constructor forwardMessages: [\"message_thread_id\", \"disable_notification\", \"protect_content\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "createChatInviteLink",
@@ -162706,7 +162783,8 @@
           "detail": "all documented args present in TL constructor createChatInviteLink",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "createChatSubscriptionInviteLink",
@@ -162727,7 +162805,8 @@
           "detail": "all documented args present in TL constructor createChatSubscriptionInviteLink",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "createForumTopic",
@@ -162748,7 +162827,8 @@
           "detail": "all documented args present in TL constructor createForumTopic",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "createInvoiceLink",
@@ -162769,7 +162849,8 @@
           "detail": "documented args not in TL constructor createInvoiceLink: [\"prices\", \"max_tip_amount\", \"suggested_tip_amounts\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "createNewStickerSet",
@@ -162790,7 +162871,8 @@
           "detail": "all documented args present in TL constructor createNewStickerSet",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "declineChatJoinRequest",
@@ -162811,7 +162893,8 @@
           "detail": "all documented args present in TL constructor processChatJoinRequest",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "declineSuggestedPost",
@@ -162832,7 +162915,8 @@
           "detail": "all documented args present in TL constructor declineSuggestedPost",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "deleteAllMessageReactions",
@@ -162853,7 +162937,8 @@
           "detail": "all documented args present in TL constructor deleteAllRecentMessageReactionsFromSender",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "deleteBusinessAccountGift",
@@ -162874,7 +162959,8 @@
           "detail": "all documented args present in TL constructor deleteGift",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "deleteBusinessMessages",
@@ -162895,7 +162981,8 @@
           "detail": "all documented args present in TL constructor deleteBusinessMessages",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "deleteChatPhoto",
@@ -162916,7 +163003,8 @@
           "detail": "all documented args present in TL constructor setChatPhoto",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "deleteChatStickerSet",
@@ -162937,7 +163025,8 @@
           "detail": "all documented args present in TL constructor setSupergroupStickerSet",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "deleteEphemeralMessage",
@@ -162958,7 +163047,8 @@
           "detail": "all documented args present in TL constructor deleteEphemeralMessage",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "deleteForumTopic",
@@ -162979,7 +163069,8 @@
           "detail": "documented args not in TL constructor deleteForumTopic: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "deleteMessage",
@@ -163000,7 +163091,8 @@
           "detail": "documented args not in TL constructor deleteMessages: [\"message_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "deleteMessageReaction",
@@ -163021,7 +163113,8 @@
           "detail": "all documented args present in TL constructor deleteMessageReactionsFromSender",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "deleteMessages",
@@ -163042,7 +163135,8 @@
           "detail": "all documented args present in TL constructor deleteMessages",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "deleteMyCommands",
@@ -163063,7 +163157,8 @@
           "detail": "all documented args present in TL constructor deleteCommands",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "deleteStickerFromSet",
@@ -163084,7 +163179,8 @@
           "detail": "all documented args present in TL constructor removeStickerFromSet",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "deleteStickerSet",
@@ -163105,7 +163201,8 @@
           "detail": "all documented args present in TL constructor deleteStickerSet",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "deleteStory",
@@ -163126,7 +163223,8 @@
           "detail": "documented args not in TL constructor deleteStory: [\"business_connection_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "deleteWebhook",
@@ -163147,7 +163245,8 @@
           "detail": "no TL constructor exists anywhere for this method (server-local handler)",
           "verdict": "NotApplicable"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "editChatInviteLink",
@@ -163168,7 +163267,8 @@
           "detail": "all documented args present in TL constructor editChatInviteLink",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "editChatSubscriptionInviteLink",
@@ -163189,7 +163289,8 @@
           "detail": "all documented args present in TL constructor editChatSubscriptionInviteLink",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "editEphemeralMessageCaption",
@@ -163210,7 +163311,8 @@
           "detail": "documented args not in TL constructor editEphemeralMessageCaption: [\"parse_mode\", \"caption_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "editEphemeralMessageMedia",
@@ -163231,7 +163333,8 @@
           "detail": "documented args not in TL constructor editEphemeralMessage: [\"media\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "editEphemeralMessageReplyMarkup",
@@ -163252,7 +163355,8 @@
           "detail": "all documented args present in TL constructor editEphemeralMessage",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "editEphemeralMessageText",
@@ -163273,7 +163377,8 @@
           "detail": "documented args not in TL constructor inputMessageText: [\"chat_id\", \"receiver_user_id\", \"ephemeral_message_id\", \"parse_mode\", \"entities\", \"rich_message\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "editForumTopic",
@@ -163294,7 +163399,8 @@
           "detail": "documented args not in TL constructor editForumTopic: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "editGeneralForumTopic",
@@ -163315,7 +163421,8 @@
           "detail": "all documented args present in TL constructor editForumTopic",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "editMessageCaption",
@@ -163336,7 +163443,8 @@
           "detail": "documented args not in TL constructor editMessageCaption: [\"business_connection_id\", \"inline_message_id\", \"parse_mode\", \"caption_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "editMessageChecklist",
@@ -163357,7 +163465,8 @@
           "detail": "documented args not in TL constructor editMessageChecklist: [\"business_connection_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "editMessageLiveLocation",
@@ -163378,7 +163487,8 @@
           "detail": "documented args not in TL constructor editMessageLiveLocation: [\"business_connection_id\", \"inline_message_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "editMessageMedia",
@@ -163399,7 +163509,8 @@
           "detail": "documented args not in TL constructor editMessageMedia: [\"business_connection_id\", \"inline_message_id\", \"media\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "editMessageReplyMarkup",
@@ -163420,7 +163531,8 @@
           "detail": "documented args not in TL constructor editMessageReplyMarkup: [\"business_connection_id\", \"inline_message_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "editMessageText",
@@ -163441,7 +163553,8 @@
           "detail": "documented args not in TL constructor editMessageText: [\"business_connection_id\", \"inline_message_id\", \"text\", \"parse_mode\", \"entities\", \"link_preview_options\", \"rich_message\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "editMessageWidgetData",
@@ -163462,7 +163575,8 @@
           "detail": "documented args not in TL constructor editMessageWidgetData: [\"inline_message_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "editSharedWidgetData",
@@ -163483,7 +163597,8 @@
           "detail": "all documented args present in TL constructor editWidgetData",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "editStory",
@@ -163504,7 +163619,8 @@
           "detail": "documented args not in TL constructor editStory: [\"business_connection_id\", \"parse_mode\", \"caption_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "editUserStarSubscription",
@@ -163525,7 +163641,8 @@
           "detail": "all documented args present in TL constructor editUserStarSubscription",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "exportChatInviteLink",
@@ -163546,7 +163663,8 @@
           "detail": "all documented args present in TL constructor replacePrimaryChatInviteLink",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "forwardMessage",
@@ -163567,7 +163685,8 @@
           "detail": "documented args not in TL constructor inputMessageForwarded: [\"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"disable_notification\", \"protect_content\", \"message_effect_id\", \"suggested_post_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "forwardMessages",
@@ -163588,7 +163707,8 @@
           "detail": "documented args not in TL constructor forwardMessages: [\"message_thread_id\", \"disable_notification\", \"protect_content\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getAvailableGifts",
@@ -163609,7 +163729,8 @@
           "detail": "all documented args present in TL constructor getAvailableGifts",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getBusinessAccountGifts",
@@ -163630,7 +163751,8 @@
           "detail": "all documented args present in TL constructor getReceivedGifts",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getBusinessAccountStarBalance",
@@ -163651,7 +163773,8 @@
           "detail": "all documented args present in TL constructor getBusinessAccountStarAmount",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getBusinessConnection",
@@ -163672,7 +163795,8 @@
           "detail": "all documented args present in TL constructor getBusinessConnection",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getChat",
@@ -163693,7 +163817,8 @@
           "detail": "all documented args present in TL constructor getChat",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getChatAdministrators",
@@ -163714,7 +163839,8 @@
           "detail": "documented args not in TL constructor getChatAdministrators: [\"return_bots\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getChatGifts",
@@ -163735,7 +163861,8 @@
           "detail": "all documented args present in TL constructor getReceivedGifts",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getChatMember",
@@ -163756,7 +163883,8 @@
           "detail": "all documented args present in TL constructor getChatMember",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getChatMemberCount",
@@ -163777,7 +163905,8 @@
           "detail": "all documented args present in TL constructor getSupergroupFullInfo",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getChatMenuButton",
@@ -163798,7 +163927,8 @@
           "detail": "all documented args present in TL constructor getMenuButton",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getChatShareThemeBackdrops",
@@ -163819,7 +163949,8 @@
           "detail": "all documented args present in TL constructor getProfileShareThemeBackdrops",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getCustomEmojiStickers",
@@ -163840,7 +163971,8 @@
           "detail": "all documented args present in TL constructor getCustomEmojiStickers",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getFile",
@@ -163861,7 +163993,8 @@
           "detail": "all documented args present in TL constructor getFile",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getForumTopicIconStickers",
@@ -163882,7 +164015,8 @@
           "detail": "all documented args present in TL constructor getForumTopicDefaultIcons",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getGameHighScores",
@@ -163903,7 +164037,8 @@
           "detail": "documented args not in TL constructor getGameHighScores: [\"inline_message_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getManagedBotAccessSettings",
@@ -163924,7 +164059,8 @@
           "detail": "all documented args present in TL constructor getManagedBotAccessSettings",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getManagedBotToken",
@@ -163945,7 +164081,8 @@
           "detail": "all documented args present in TL constructor getManagedBotToken",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getMe",
@@ -163966,7 +164103,8 @@
           "detail": "all documented args present in TL constructor getMe",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getMyCommands",
@@ -163987,7 +164125,8 @@
           "detail": "all documented args present in TL constructor getCommands",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getMyDefaultAdministratorRights",
@@ -164008,7 +164147,8 @@
           "detail": "documented args not in TL constructor getUserFullInfo: [\"for_channels\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getMyDescription",
@@ -164029,7 +164169,8 @@
           "detail": "all documented args present in TL constructor getBotInfoDescription",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getMyName",
@@ -164050,7 +164191,8 @@
           "detail": "all documented args present in TL constructor getBotName",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getMyShortDescription",
@@ -164071,7 +164213,8 @@
           "detail": "all documented args present in TL constructor getBotInfoShortDescription",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getMyStarBalance",
@@ -164092,7 +164235,8 @@
           "detail": "all documented args present in TL constructor getStarTransactions",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getStarTransactions",
@@ -164113,7 +164257,8 @@
           "detail": "all documented args present in TL constructor getStarTransactions",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getStickerSet",
@@ -164134,7 +164279,8 @@
           "detail": "all documented args present in TL constructor searchStickerSet",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getUniqueGift",
@@ -164155,7 +164301,8 @@
           "detail": "all documented args present in TL constructor getUpgradedGift",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getUpdates",
@@ -164176,7 +164323,8 @@
           "detail": "no TL constructor matched by method name or request types",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getUserChatBoosts",
@@ -164197,7 +164345,8 @@
           "detail": "all documented args present in TL constructor getUserChatBoosts",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getUserGifts",
@@ -164218,7 +164367,8 @@
           "detail": "all documented args present in TL constructor getReceivedGifts",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getUserPersonalChatMessages",
@@ -164239,7 +164389,8 @@
           "detail": "all documented args present in TL constructor getPersonalChatHistory",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getUserProfileAudios",
@@ -164260,7 +164411,8 @@
           "detail": "all documented args present in TL constructor getUserProfileAudios",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getUserProfilePhotos",
@@ -164281,7 +164433,8 @@
           "detail": "all documented args present in TL constructor getUserProfilePhotos",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "getWebhookInfo",
@@ -164302,7 +164455,8 @@
           "detail": "no TL constructor exists anywhere for this method (server-local handler)",
           "verdict": "NotApplicable"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "giftPremiumSubscription",
@@ -164323,7 +164477,8 @@
           "detail": "documented args not in TL constructor giftPremiumWithStars: [\"text_parse_mode\", \"text_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "hideGeneralForumTopic",
@@ -164344,7 +164499,8 @@
           "detail": "all documented args present in TL constructor toggleGeneralForumTopicIsHidden",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "leaveChat",
@@ -164365,7 +164521,8 @@
           "detail": "all documented args present in TL constructor leaveChat",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "logOut",
@@ -164386,7 +164543,8 @@
           "detail": "all documented args present in TL constructor logOut",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "pinChatMessage",
@@ -164407,7 +164565,8 @@
           "detail": "documented args not in TL constructor pinChatMessage: [\"business_connection_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "postStory",
@@ -164428,7 +164587,8 @@
           "detail": "documented args not in TL constructor postStory: [\"business_connection_id\", \"parse_mode\", \"caption_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "promoteChatMember",
@@ -164449,7 +164609,37 @@
           "detail": "documented args not in TL constructor chatAdministratorRights: [\"chat_id\", \"user_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": [
+        {
+          "rejects": [
+            {
+              "code": 400,
+              "line": 2318,
+              "message": "Chat not found"
+            },
+            {
+              "code": 400,
+              "line": 2323,
+              "message": "Chat member status can't be changed in private chats"
+            },
+            {
+              "code": 400,
+              "line": 2330,
+              "message": "Chats can't be members of basic groups"
+            },
+            {
+              "code": 400,
+              "line": 2340,
+              "message": "Chat member status can't be changed in secret chats"
+            }
+          ],
+          "requests_line": 6404,
+          "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+          "td_function": "DialogParticipantManager::set_dialog_participant_status",
+          "tl_ctor": "setChatMemberStatus"
+        }
+      ]
     },
     {
       "method": "readBusinessMessage",
@@ -164470,7 +164660,8 @@
           "detail": "all documented args present in TL constructor readBusinessMessage",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "refundStarPayment",
@@ -164491,7 +164682,8 @@
           "detail": "all documented args present in TL constructor refundStarPayment",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "removeBusinessAccountProfilePhoto",
@@ -164512,7 +164704,8 @@
           "detail": "all documented args present in TL constructor setBusinessAccountProfilePhoto",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "removeChatVerification",
@@ -164533,7 +164726,8 @@
           "detail": "all documented args present in TL constructor messageSenderChat",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "removeMyProfilePhoto",
@@ -164554,7 +164748,8 @@
           "detail": "all documented args present in TL constructor deleteProfilePhoto",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "removeUserVerification",
@@ -164575,7 +164770,8 @@
           "detail": "all documented args present in TL constructor messageSenderUser",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "reopenForumTopic",
@@ -164596,7 +164792,8 @@
           "detail": "documented args not in TL constructor toggleForumTopicIsClosed: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "reopenGeneralForumTopic",
@@ -164617,7 +164814,8 @@
           "detail": "all documented args present in TL constructor toggleForumTopicIsClosed",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "replaceManagedBotToken",
@@ -164638,7 +164836,8 @@
           "detail": "all documented args present in TL constructor getManagedBotToken",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "replaceStickerInSet",
@@ -164659,7 +164858,8 @@
           "detail": "all documented args present in TL constructor replaceStickerInSet",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "repostStory",
@@ -164680,7 +164880,8 @@
           "detail": "documented args not in TL constructor postStory: [\"business_connection_id\", \"from_story_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "restrictChatMember",
@@ -164701,7 +164902,37 @@
           "detail": "documented args not in TL constructor setChatMemberStatus: [\"use_independent_chat_permissions\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": [
+        {
+          "rejects": [
+            {
+              "code": 400,
+              "line": 2318,
+              "message": "Chat not found"
+            },
+            {
+              "code": 400,
+              "line": 2323,
+              "message": "Chat member status can't be changed in private chats"
+            },
+            {
+              "code": 400,
+              "line": 2330,
+              "message": "Chats can't be members of basic groups"
+            },
+            {
+              "code": 400,
+              "line": 2340,
+              "message": "Chat member status can't be changed in secret chats"
+            }
+          ],
+          "requests_line": 6404,
+          "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+          "td_function": "DialogParticipantManager::set_dialog_participant_status",
+          "tl_ctor": "setChatMemberStatus"
+        }
+      ]
     },
     {
       "method": "revokeChatInviteLink",
@@ -164722,7 +164953,8 @@
           "detail": "all documented args present in TL constructor revokeChatInviteLink",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "savePreparedInlineMessage",
@@ -164743,7 +164975,8 @@
           "detail": "all documented args present in TL constructor savePreparedInlineMessage",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "savePreparedKeyboardButton",
@@ -164764,7 +164997,8 @@
           "detail": "all documented args present in TL constructor savePreparedKeyboardButton",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendAnimation",
@@ -164785,7 +165019,8 @@
           "detail": "documented args not in TL constructor inputAnimation: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"caption\", \"parse_mode\", \"caption_entities\", \"show_caption_above_media\", \"has_spoiler\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendAudio",
@@ -164806,7 +165041,8 @@
           "detail": "documented args not in TL constructor inputAudio: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"caption\", \"parse_mode\", \"caption_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendChatAction",
@@ -164827,7 +165063,8 @@
           "detail": "documented args not in TL constructor sendChatAction: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendChatJoinRequestWebApp",
@@ -164848,7 +165085,8 @@
           "detail": "all documented args present in TL constructor answerChatJoinRequestQuery",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendChecklist",
@@ -164869,7 +165107,8 @@
           "detail": "documented args not in TL constructor inputMessageChecklist: [\"business_connection_id\", \"chat_id\", \"disable_notification\", \"protect_content\", \"message_effect_id\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendContact",
@@ -164890,7 +165129,8 @@
           "detail": "documented args not in TL constructor contact: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendDice",
@@ -164911,7 +165151,8 @@
           "detail": "documented args not in TL constructor inputMessageDice: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendDocument",
@@ -164932,7 +165173,8 @@
           "detail": "documented args not in TL constructor inputDocument: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"caption\", \"parse_mode\", \"caption_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendGame",
@@ -164953,7 +165195,8 @@
           "detail": "documented args not in TL constructor inputMessageGame: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendGift",
@@ -164974,7 +165217,8 @@
           "detail": "documented args not in TL constructor sendGift: [\"text_parse_mode\", \"text_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendInvoice",
@@ -164995,7 +165239,8 @@
           "detail": "documented args not in TL constructor inputMessageInvoice: [\"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"prices\", \"max_tip_amount\", \"suggested_tip_amounts\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendLivePhoto",
@@ -165016,7 +165261,8 @@
           "detail": "documented args not in TL constructor inputMessagePhoto: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"live_photo\", \"parse_mode\", \"caption_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendLocation",
@@ -165037,7 +165283,8 @@
           "detail": "documented args not in TL constructor inputMessageLiveLocation: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendMediaGroup",
@@ -165058,7 +165305,8 @@
           "detail": "documented args not in TL constructor sendBusinessMessageAlbum: [\"message_thread_id\", \"direct_messages_topic_id\", \"media\", \"allow_paid_broadcast\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendMessage",
@@ -165079,7 +165327,8 @@
           "detail": "documented args not in TL constructor sendMessage: [\"business_connection_id\", \"message_thread_id\", \"ephemeral_message_parameters\", \"text\", \"parse_mode\", \"entities\", \"link_preview_options\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendMessageDraft",
@@ -165100,7 +165349,8 @@
           "detail": "documented args not in TL constructor sendTextMessageDraft: [\"message_thread_id\", \"parse_mode\", \"entities\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendPaidMedia",
@@ -165121,7 +165371,8 @@
           "detail": "documented args not in TL constructor inputMessagePaidMedia: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"media\", \"parse_mode\", \"caption_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendPhoto",
@@ -165142,7 +165393,8 @@
           "detail": "documented args not in TL constructor inputMessagePhoto: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"parse_mode\", \"caption_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendPoll",
@@ -165163,7 +165415,8 @@
           "detail": "documented args not in TL constructor inputMessagePoll: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"question_parse_mode\", \"question_entities\", \"correct_option_ids\", \"explanation_parse_mode\", \"explanation_entities\", \"explanation_media\", \"description_parse_mode\", \"description_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendRichMessage",
@@ -165184,7 +165437,8 @@
           "detail": "documented args not in TL constructor inputMessageRichMessage: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendRichMessageDraft",
@@ -165205,7 +165459,8 @@
           "detail": "documented args not in TL constructor sendRichMessageDraft: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendSharedWidget",
@@ -165226,7 +165481,8 @@
           "detail": "documented args not in TL constructor inputMessageSharedWidget: [\"chat_id\", \"message_thread_id\", \"parse_mode\", \"caption_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendSticker",
@@ -165247,7 +165503,8 @@
           "detail": "documented args not in TL constructor inputMessageSticker: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendVenue",
@@ -165268,7 +165525,8 @@
           "detail": "documented args not in TL constructor inputMessageVenue: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"foursquare_id\", \"foursquare_type\", \"google_place_id\", \"google_place_type\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendVideo",
@@ -165289,7 +165547,8 @@
           "detail": "documented args not in TL constructor inputVideo: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"caption\", \"parse_mode\", \"caption_entities\", \"show_caption_above_media\", \"has_spoiler\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendVideoNote",
@@ -165310,7 +165569,8 @@
           "detail": "documented args not in TL constructor inputVideoNote: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendVoice",
@@ -165331,7 +165591,8 @@
           "detail": "documented args not in TL constructor inputMessageVoiceNote: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"voice\", \"parse_mode\", \"caption_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "sendWidget",
@@ -165352,7 +165613,8 @@
           "detail": "documented args not in TL constructor inputMessageWidget: [\"chat_id\", \"message_thread_id\", \"parse_mode\", \"caption_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setBusinessAccountBio",
@@ -165373,7 +165635,8 @@
           "detail": "all documented args present in TL constructor setBusinessAccountBio",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setBusinessAccountGiftSettings",
@@ -165394,7 +165657,8 @@
           "detail": "all documented args present in TL constructor setBusinessAccountGiftSettings",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setBusinessAccountName",
@@ -165415,7 +165679,8 @@
           "detail": "all documented args present in TL constructor setBusinessAccountName",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setBusinessAccountProfilePhoto",
@@ -165436,7 +165701,8 @@
           "detail": "all documented args present in TL constructor setBusinessAccountProfilePhoto",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setBusinessAccountUsername",
@@ -165457,7 +165723,8 @@
           "detail": "all documented args present in TL constructor setBusinessAccountUsername",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setChatAdministratorCustomTitle",
@@ -165478,7 +165745,8 @@
           "detail": "all documented args present in TL constructor setChatMemberTag",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setChatDescription",
@@ -165499,7 +165767,8 @@
           "detail": "all documented args present in TL constructor setChatDescription",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setChatMemberTag",
@@ -165520,7 +165789,8 @@
           "detail": "all documented args present in TL constructor setChatMemberTag",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setChatMenuButton",
@@ -165541,7 +165811,8 @@
           "detail": "all documented args present in TL constructor setMenuButton",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setChatPermissions",
@@ -165562,7 +165833,8 @@
           "detail": "documented args not in TL constructor setChatPermissions: [\"use_independent_chat_permissions\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setChatPhoto",
@@ -165583,7 +165855,8 @@
           "detail": "all documented args present in TL constructor setChatPhoto",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setChatStickerSet",
@@ -165604,7 +165877,8 @@
           "detail": "documented args not in TL constructor setSupergroupStickerSet: [\"sticker_set_name\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setChatTitle",
@@ -165625,7 +165899,8 @@
           "detail": "all documented args present in TL constructor setChatTitle",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setCustomEmojiStickerSetThumbnail",
@@ -165646,7 +165921,8 @@
           "detail": "all documented args present in TL constructor setCustomEmojiStickerSetThumbnail",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setGameScore",
@@ -165667,7 +165943,8 @@
           "detail": "documented args not in TL constructor setGameScore: [\"disable_edit_message\", \"inline_message_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setManagedBotAccessSettings",
@@ -165688,7 +165965,8 @@
           "detail": "documented args not in TL constructor botAccessSettings: [\"user_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setMessageReaction",
@@ -165709,7 +165987,8 @@
           "detail": "documented args not in TL constructor setMessageReactions: [\"reaction\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setMyCommands",
@@ -165730,7 +166009,8 @@
           "detail": "all documented args present in TL constructor setCommands",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setMyDefaultAdministratorRights",
@@ -165751,7 +166031,8 @@
           "detail": "documented args not in TL constructor setDefaultChannelAdministratorRights: [\"for_channels\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setMyDescription",
@@ -165772,7 +166053,8 @@
           "detail": "all documented args present in TL constructor setBotInfoDescription",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setMyName",
@@ -165793,7 +166075,8 @@
           "detail": "all documented args present in TL constructor setBotName",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setMyProfilePhoto",
@@ -165814,7 +166097,8 @@
           "detail": "all documented args present in TL constructor setProfilePhoto",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setMySettings",
@@ -165835,7 +166119,8 @@
           "detail": "documented args not in TL constructor setBotSettings: [\"callback_query_mode\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setMyShortDescription",
@@ -165856,7 +166141,8 @@
           "detail": "all documented args present in TL constructor setBotInfoShortDescription",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setPassportDataErrors",
@@ -165877,7 +166163,8 @@
           "detail": "all documented args present in TL constructor setPassportElementErrors",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setStickerEmojiList",
@@ -165898,7 +166185,8 @@
           "detail": "all documented args present in TL constructor setStickerEmojis",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setStickerKeywords",
@@ -165919,7 +166207,8 @@
           "detail": "all documented args present in TL constructor setStickerKeywords",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setStickerMaskPosition",
@@ -165940,7 +166229,8 @@
           "detail": "all documented args present in TL constructor setStickerMaskPosition",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setStickerPositionInSet",
@@ -165961,7 +166251,8 @@
           "detail": "all documented args present in TL constructor setStickerPositionInSet",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setStickerSetThumbnail",
@@ -165982,7 +166273,8 @@
           "detail": "all documented args present in TL constructor setStickerSetThumbnail",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setStickerSetTitle",
@@ -166003,7 +166295,8 @@
           "detail": "all documented args present in TL constructor setStickerSetTitle",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setUserEmojiStatus",
@@ -166024,7 +166317,8 @@
           "detail": "all documented args present in TL constructor setUserEmojiStatus",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "setWebhook",
@@ -166045,7 +166339,8 @@
           "detail": "no TL constructor exists anywhere for this method (server-local handler)",
           "verdict": "NotApplicable"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "stopMessageLiveLocation",
@@ -166066,7 +166361,8 @@
           "detail": "documented args not in TL constructor editBusinessMessageLiveLocation: [\"inline_message_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "stopPoll",
@@ -166087,7 +166383,8 @@
           "detail": "documented args not in TL constructor stopPoll: [\"business_connection_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "transferBusinessAccountStars",
@@ -166108,7 +166405,8 @@
           "detail": "all documented args present in TL constructor transferBusinessAccountStars",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "transferGift",
@@ -166129,7 +166427,8 @@
           "detail": "documented args not in TL constructor transferGift: [\"new_owner_chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "unbanChatMember",
@@ -166150,7 +166449,37 @@
           "detail": "documented args not in TL constructor setChatMemberStatus: [\"only_if_banned\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": [
+        {
+          "rejects": [
+            {
+              "code": 400,
+              "line": 2318,
+              "message": "Chat not found"
+            },
+            {
+              "code": 400,
+              "line": 2323,
+              "message": "Chat member status can't be changed in private chats"
+            },
+            {
+              "code": 400,
+              "line": 2330,
+              "message": "Chats can't be members of basic groups"
+            },
+            {
+              "code": 400,
+              "line": 2340,
+              "message": "Chat member status can't be changed in secret chats"
+            }
+          ],
+          "requests_line": 6404,
+          "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+          "td_function": "DialogParticipantManager::set_dialog_participant_status",
+          "tl_ctor": "setChatMemberStatus"
+        }
+      ]
     },
     {
       "method": "unbanChatSenderChat",
@@ -166171,7 +166500,37 @@
           "detail": "all documented args present in TL constructor setChatMemberStatus",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": [
+        {
+          "rejects": [
+            {
+              "code": 400,
+              "line": 2318,
+              "message": "Chat not found"
+            },
+            {
+              "code": 400,
+              "line": 2323,
+              "message": "Chat member status can't be changed in private chats"
+            },
+            {
+              "code": 400,
+              "line": 2330,
+              "message": "Chats can't be members of basic groups"
+            },
+            {
+              "code": 400,
+              "line": 2340,
+              "message": "Chat member status can't be changed in secret chats"
+            }
+          ],
+          "requests_line": 6404,
+          "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+          "td_function": "DialogParticipantManager::set_dialog_participant_status",
+          "tl_ctor": "setChatMemberStatus"
+        }
+      ]
     },
     {
       "method": "unhideGeneralForumTopic",
@@ -166192,7 +166551,8 @@
           "detail": "all documented args present in TL constructor toggleGeneralForumTopicIsHidden",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "unpinAllChatMessages",
@@ -166213,7 +166573,8 @@
           "detail": "all documented args present in TL constructor unpinAllChatMessages",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "unpinAllForumTopicMessages",
@@ -166234,7 +166595,8 @@
           "detail": "documented args not in TL constructor unpinAllForumTopicMessages: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "unpinAllGeneralForumTopicMessages",
@@ -166255,7 +166617,8 @@
           "detail": "all documented args present in TL constructor unpinAllForumTopicMessages",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "unpinChatMessage",
@@ -166276,7 +166639,8 @@
           "detail": "documented args not in TL constructor unpinChatMessage: [\"business_connection_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "upgradeGift",
@@ -166297,7 +166661,8 @@
           "detail": "all documented args present in TL constructor upgradeGift",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "uploadStickerFile",
@@ -166318,7 +166683,8 @@
           "detail": "all documented args present in TL constructor uploadStickerFile",
           "verdict": "Equal"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "verifyChat",
@@ -166339,7 +166705,8 @@
           "detail": "documented args not in TL constructor setMessageSenderBotVerification: [\"custom_description_parse_mode\", \"custom_description_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     },
     {
       "method": "verifyUser",
@@ -166360,7 +166727,8 @@
           "detail": "documented args not in TL constructor setMessageSenderBotVerification: [\"custom_description_parse_mode\", \"custom_description_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
-      }
+      },
+      "tdlib_validation": []
     }
   ],
   "object_diffs": [

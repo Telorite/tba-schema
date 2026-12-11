@@ -149,6 +149,9 @@ MUTANTS = [
     ("M43-overload-exact-tier-disabled", "src/main.rs",
      'let exact = tier_ok(&|i, st| matches_exact(i, st), &|st| !st.0.is_empty());',
      'let exact = tier_ok(&|i, st| false && matches_exact(i, st), &|st| !st.0.is_empty());', 1),
+    ("M44-td-validation-needle-disabled", "src/main.rs",
+     'let needle = "promise.set_error(";',
+     'let needle = "promise.set_never(";', 1),
 ]
 
 

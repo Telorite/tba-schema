@@ -495,6 +495,106 @@ struct MethodFact {
     request_types: Vec<String>,
     response_serializers: Vec<String>,
     dependencies: Vec<DependencyFact>,
+    tdlib_validation: Vec<TdValidationFact>,
+}
+
+/// One explicit TDLib-side reject recorded inside a bounded
+/// validation function (promise.set_error(code, "message")).
+#[derive(Serialize, Clone, Debug)]
+struct TdReject {
+    line: u64,
+    code: Option<i64>,
+    message: String,
+}
+
+/// Bounded TDLib-side validation provenance for one TL
+/// constructor class: the Requests::on_request entry line and
+/// the DialogParticipantManager function whose explicit
+/// set_error rejects are recorded. Text-scanned from pinned
+/// td sources (brace counting); provenance only - no verdict
+/// is derived from these facts yet.
+#[derive(Serialize, Clone, Debug)]
+struct TdValidationFact {
+    tl_ctor: String,
+    td_function: String,
+    source_file: String,
+    requests_line: Option<u64>,
+    rejects: Vec<TdReject>,
+}
+
+/// Bounded TDLib validation census for the chat-member ban
+/// class: td_api::banChatMember -> ban_dialog_participant and
+/// td_api::setChatMemberStatus -> set_dialog_participant_status
+/// (DialogParticipantManager). Extracts explicit
+/// promise.set_error(code, "message") rejects from each
+/// function body in the pinned td sources.
+fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
+    fn brace_span(text: &str, start: usize) -> usize {
+        let mut depth = 0i32;
+        let mut started = false;
+        for (i, ch) in text[start..].char_indices() {
+            match ch {
+                '{' => {
+                    depth += 1;
+                    started = true;
+                }
+                '}' => {
+                    depth -= 1;
+                    if started && depth == 0 {
+                        return start + i;
+                    }
+                }
+                _ => {}
+            }
+        }
+        text.len()
+    }
+    fn line_of(text: &str, byte: usize) -> u64 {
+        text[..byte.min(text.len())].matches('\n').count() as u64 + 1
+    }
+    let dpm_rel = "td/td/telegram/DialogParticipantManager.cpp";
+    let requests_rel = "td/td/telegram/Requests.cpp";
+    let dpm_text = std::fs::read_to_string(server.join(dpm_rel)).unwrap_or_default();
+    let requests_text = std::fs::read_to_string(server.join(requests_rel)).unwrap_or_default();
+    let classes: [(&str, &str, &str); 2] = [
+        ("banChatMember", "DialogParticipantManager::ban_dialog_participant", "const td_api::banChatMember &request"),
+        ("setChatMemberStatus", "DialogParticipantManager::set_dialog_participant_status", "td_api::setChatMemberStatus &request"),
+    ];
+    let mut out = Vec::new();
+    for (ctor, func, req_anchor) in classes {
+        let Some(fpos) = dpm_text.find(&format!("void {func}(")) else { continue };
+        let end = brace_span(&dpm_text, fpos);
+        let body = &dpm_text[fpos..end];
+        let needle = "promise.set_error(";
+        let mut rejects = Vec::new();
+        let mut search = 0usize;
+        while let Some(rel) = body[search..].find(needle) {
+            let abs = fpos + search + rel;
+            let rest = &dpm_text[abs + needle.len()..];
+            let mut code: Option<i64> = None;
+            let mut message = String::new();
+            if let Some(comma) = rest.find(',') {
+                code = rest[..comma].trim().parse::<i64>().ok();
+                let after = rest[comma + 1..].trim_start();
+                if let Some(q1) = after.find('"') {
+                    if let Some(q2) = after[q1 + 1..].find('"') {
+                        message = after[q1 + 1..q1 + 1 + q2].to_string();
+                    }
+                }
+            }
+            rejects.push(TdReject { line: line_of(&dpm_text, abs), code, message });
+            search += rel + needle.len();
+        }
+        let requests_line = requests_text.find(req_anchor).map(|pos| line_of(&requests_text, pos));
+        out.push(TdValidationFact {
+            tl_ctor: ctor.to_string(),
+            td_function: func.to_string(),
+            source_file: dpm_rel.to_string(),
+            requests_line,
+            rejects,
+        });
+    }
+    out
 }
 
 #[derive(Serialize, Clone)]
@@ -3383,6 +3483,7 @@ fn main() {
                 direct_request_types: facts.request_types.clone(),
                 response_serializers: facts.response_serializers.clone(),
                 dependencies: facts.dependencies.clone(),
+                tdlib_validation: vec![],
             });
         }
     }
@@ -3832,6 +3933,23 @@ fn main() {
         println!("serializers with fields: {}", serializers.len());
     }
 
+    // Bounded TDLib-side validation provenance (chat-member
+    // ban class): attach recorded rejects to methods whose
+    // primary TL constructor is in the traced class.
+    {
+        let facts = td_validation_facts(&server);
+        let by_ctor: std::collections::HashMap<&str, &TdValidationFact> =
+            facts.iter().map(|f| (f.tl_ctor.as_str(), f)).collect();
+        for m in &mut methods {
+            for ct in &m.primary_request_types {
+                if let Some(f) = by_ctor.get(ct.as_str()) {
+                    m.tdlib_validation.push((*f).clone());
+                }
+            }
+        }
+        println!("td validation classes traced: {}", facts.len());
+    }
+
     let mut source = BTreeMap::new();
     source.insert("server_commit".into(), server_head);
     source.insert("td_commit".into(), td_head);
@@ -3939,6 +4057,47 @@ mod tests {
         assert!(facts.dependencies[0].conditioned_fields.contains(&"caption".to_string()));
         let mutant = handler_facts_from_objs(&handler_fixture(false), &helpers, &consts, &|_| None);
         assert!(mutant.reads.iter().all(|f| f.field != "limit"), "limit fact must depend on the clamp call");
+    }
+
+    #[test]
+    fn td_validation_scanner_extracts_set_error_rejects() {
+        // Bounded tdlib validation scan: explicit
+        // promise.set_error(code, "message") rejects inside
+        // the two traced DialogParticipantManager bodies are
+        // recorded with lines; other functions are ignored.
+        let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("target/test-tmp")
+            .join(format!("tdval-{}", std::process::id()));
+        let tele = root.join("td/td/telegram");
+        std::fs::create_dir_all(&tele).unwrap();
+        let needle = concat!("promise.set", "_error(");
+        std::fs::write(
+            tele.join("DialogParticipantManager.cpp"),
+            format!(
+                "void DialogParticipantManager::ban_dialog_participant( /*x*/ ) {{\n  if (!have) {{\n    return {needle}400, \"Chat not found\");\n  }}\n  switch (x) {{\n    case 1: return {needle}403, \"Private\");\n  }}\n}}\nvoid DialogParticipantManager::set_dialog_participant_status( /*x*/ ) {{\n  return {needle}400, \"Chat member status can't be changed in private chats\");\n}}\nvoid Other::untraced() {{\n  return {needle}500, \"ignored\");\n}}\n"
+            ),
+        )
+        .unwrap();
+        std::fs::write(
+            tele.join("Requests.cpp"),
+            "void Requests::on_request(uint64 id, const td_api::banChatMember &request) {}\nvoid Requests::on_request(uint64 id, td_api::setChatMemberStatus &request) {}\n",
+        )
+        .unwrap();
+        let facts = td_validation_facts(&root);
+        assert_eq!(facts.len(), 2, "{facts:?}");
+        let ban = facts.iter().find(|f| f.tl_ctor == "banChatMember").expect("ban class");
+        assert_eq!(ban.td_function, "DialogParticipantManager::ban_dialog_participant");
+        assert_eq!(ban.requests_line, Some(1));
+        assert_eq!(ban.rejects.len(), 2, "{:?}", ban.rejects);
+        assert_eq!(ban.rejects[0].code, Some(400));
+        assert_eq!(ban.rejects[0].message, "Chat not found");
+        assert_eq!(ban.rejects[0].line, 3);
+        assert_eq!(ban.rejects[1].message, "Private");
+        let set = facts.iter().find(|f| f.tl_ctor == "setChatMemberStatus").expect("set class");
+        assert_eq!(set.rejects.len(), 1);
+        assert_eq!(set.requests_line, Some(2));
+        assert!(facts.iter().all(|f| f.rejects.iter().all(|r| r.message != "ignored")), "untraced functions excluded");
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     #[test]

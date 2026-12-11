@@ -2744,7 +2744,8 @@
         "user"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -2962,7 +2963,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -3160,7 +3162,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -3278,7 +3281,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -8590,7 +8594,8 @@
       "response_serializers": [
         "JsonInlineMessageId"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -14056,7 +14061,8 @@
         "richTexts"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -14262,7 +14268,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -14834,7 +14841,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -20139,7 +20147,8 @@
       "response_serializers": [
         "JsonInlineMessageId"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -20257,7 +20266,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -21536,7 +21546,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -23078,7 +23089,8 @@
         "message"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -24450,7 +24462,37 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": [
+        {
+          "tl_ctor": "banChatMember",
+          "td_function": "DialogParticipantManager::ban_dialog_participant",
+          "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+          "requests_line": 6419,
+          "rejects": [
+            {
+              "line": 2372,
+              "code": 400,
+              "message": "Chat not found"
+            },
+            {
+              "line": 2377,
+              "code": 400,
+              "message": "Can't ban members in private chats"
+            },
+            {
+              "line": 2380,
+              "code": 400,
+              "message": "Can't ban chats in basic groups"
+            },
+            {
+              "line": 2390,
+              "code": 400,
+              "message": "Can't ban members in secret chats"
+            }
+          ]
+        }
+      ]
     },
     {
       "callbacks": [
@@ -25465,7 +25507,37 @@
         "chatMember"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": [
+        {
+          "tl_ctor": "banChatMember",
+          "td_function": "DialogParticipantManager::ban_dialog_participant",
+          "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+          "requests_line": 6419,
+          "rejects": [
+            {
+              "line": 2372,
+              "code": 400,
+              "message": "Chat not found"
+            },
+            {
+              "line": 2377,
+              "code": 400,
+              "message": "Can't ban members in private chats"
+            },
+            {
+              "line": 2380,
+              "code": 400,
+              "message": "Can't ban chats in basic groups"
+            },
+            {
+              "line": 2390,
+              "code": 400,
+              "message": "Can't ban members in secret chats"
+            }
+          ]
+        }
+      ]
     },
     {
       "callbacks": [
@@ -25758,7 +25830,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -26710,7 +26783,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -27632,7 +27706,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -27881,7 +27956,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -32417,7 +32493,8 @@
         "JsonMessage",
         "JsonMessageId"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -34484,7 +34561,8 @@
       "response_serializers": [
         "JsonMessageId"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -35499,7 +35577,8 @@
       "response_serializers": [
         "JsonChatInviteLink"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -36528,7 +36607,8 @@
       "response_serializers": [
         "JsonChatInviteLink"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -37554,7 +37634,8 @@
       "response_serializers": [
         "JsonForumTopicInfo"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -39534,7 +39615,8 @@
         "httpUrl"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -41031,7 +41113,8 @@
       "response_serializers": [
         "JsonStickerSet"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -42310,7 +42393,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -43851,7 +43935,8 @@
         "message"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -45243,7 +45328,8 @@
         "chatMember"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -45492,7 +45578,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -46132,7 +46219,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -47052,7 +47140,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -47981,7 +48070,8 @@
         "chatMember"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -49291,7 +49381,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -50241,7 +50332,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -51773,7 +51865,8 @@
         "message"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -53491,7 +53584,8 @@
         "message"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -54865,7 +54959,8 @@
         "messages"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -56085,7 +56180,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -56267,7 +56363,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -56367,7 +56464,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -56657,7 +56755,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [],
@@ -57151,7 +57250,8 @@
       ],
       "request_types": [],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -58177,7 +58277,8 @@
       "response_serializers": [
         "JsonChatInviteLink"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -59121,7 +59222,8 @@
       "response_serializers": [
         "JsonChatInviteLink"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -61663,7 +61765,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -64879,7 +64982,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -66879,7 +66983,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -71822,7 +71927,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -72797,7 +72903,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -73732,7 +73839,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -76737,7 +76845,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -79707,7 +79816,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -82340,7 +82450,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -86002,7 +86113,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -88440,7 +88552,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -93836,7 +93949,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -95450,7 +95564,8 @@
         "message"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -95620,7 +95735,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -97169,7 +97285,8 @@
       "response_serializers": [
         "JsonStory"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -97793,7 +97910,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -98707,7 +98825,8 @@
         "chatInviteLink"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -103125,7 +103244,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -105174,7 +105294,8 @@
       "response_serializers": [
         "JsonMessageId"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -105254,7 +105375,8 @@
       "response_serializers": [
         "JsonGifts"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -105795,7 +105917,8 @@
       "response_serializers": [
         "JsonReceivedGifts"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -106029,7 +106152,8 @@
       "response_serializers": [
         "JsonStarAmount"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -106234,7 +106358,8 @@
       "response_serializers": [
         "JsonBusinessConnection"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -107213,7 +107338,8 @@
       "response_serializers": [
         "JsonChat"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -108212,7 +108338,8 @@
       "response_serializers": [
         "JsonChatMembers"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -109385,7 +109512,8 @@
       "response_serializers": [
         "JsonReceivedGifts"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -110628,7 +110756,8 @@
       "response_serializers": [
         "JsonChatMember"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -111551,7 +111680,8 @@
         "supergroupFullInfo"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -112474,7 +112604,8 @@
         "supergroupFullInfo"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -113223,7 +113354,8 @@
             "chat_id"
           ]
         }
-      ]
+      ],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -113302,7 +113434,8 @@
       "response_serializers": [
         "JsonChatShareThemeBackdrops"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -113837,7 +113970,8 @@
       "response_serializers": [
         "JsonStickers"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -114032,7 +114166,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -114111,7 +114246,8 @@
       "response_serializers": [
         "JsonStickers"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -115720,7 +115856,8 @@
       "response_serializers": [
         "JsonGameHighScore"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -116435,7 +116572,8 @@
       "response_serializers": [
         "JsonBotAccessSettings"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -117151,7 +117289,8 @@
         "text"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [],
@@ -117222,7 +117361,8 @@
       "response_serializers": [
         "JsonUser"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -118445,7 +118585,8 @@
       "response_serializers": [
         "JsonBotCommand"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -118571,7 +118712,8 @@
       "response_serializers": [
         "JsonChatAdministratorRights"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -118675,7 +118817,8 @@
       "response_serializers": [
         "JsonBotInfoDescription"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -118779,7 +118922,8 @@
       "response_serializers": [
         "JsonBotName"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -118883,7 +119027,8 @@
       "response_serializers": [
         "JsonBotInfoShortDescription"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -118989,7 +119134,8 @@
       "response_serializers": [
         "JsonStarAmount"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -119179,7 +119325,8 @@
       "response_serializers": [
         "JsonStarTransactions"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -119321,7 +119468,8 @@
       "response_serializers": [
         "JsonStickerSet"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -119424,7 +119572,8 @@
       "response_serializers": [
         "JsonUniqueGift"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -119797,7 +119946,8 @@
       "response_serializers": [
         "JsonUpdates"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -121076,7 +121226,8 @@
       "response_serializers": [
         "JsonChatBoosts"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -122005,7 +122156,8 @@
       "response_serializers": [
         "JsonReceivedGifts"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -122761,7 +122913,8 @@
         "JsonMessage",
         "JsonMessages"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -123529,7 +123682,8 @@
       "response_serializers": [
         "JsonAudios"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -124297,7 +124451,8 @@
       "response_serializers": [
         "JsonChatPhotos"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [],
@@ -124346,7 +124501,8 @@
       "response_serializers": [
         "JsonWebhookInfo"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -125719,7 +125875,8 @@
         "user"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -126639,7 +126796,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -128011,7 +128169,37 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": [
+        {
+          "tl_ctor": "banChatMember",
+          "td_function": "DialogParticipantManager::ban_dialog_participant",
+          "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+          "requests_line": 6419,
+          "rejects": [
+            {
+              "line": 2372,
+              "code": 400,
+              "message": "Chat not found"
+            },
+            {
+              "line": 2377,
+              "code": 400,
+              "message": "Can't ban members in private chats"
+            },
+            {
+              "line": 2380,
+              "code": 400,
+              "message": "Can't ban chats in basic groups"
+            },
+            {
+              "line": 2390,
+              "code": 400,
+              "message": "Can't ban members in secret chats"
+            }
+          ]
+        }
+      ]
     },
     {
       "callbacks": [
@@ -128923,7 +129111,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -129216,7 +129405,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -130904,7 +131094,8 @@
         "message"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -132511,7 +132702,8 @@
         "story"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -134222,7 +134414,37 @@
         "chatMember"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": [
+        {
+          "tl_ctor": "setChatMemberStatus",
+          "td_function": "DialogParticipantManager::set_dialog_participant_status",
+          "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+          "requests_line": 6404,
+          "rejects": [
+            {
+              "line": 2318,
+              "code": 400,
+              "message": "Chat not found"
+            },
+            {
+              "line": 2323,
+              "code": 400,
+              "message": "Chat member status can't be changed in private chats"
+            },
+            {
+              "line": 2330,
+              "code": 400,
+              "message": "Chats can't be members of basic groups"
+            },
+            {
+              "line": 2340,
+              "code": 400,
+              "message": "Chat member status can't be changed in secret chats"
+            }
+          ]
+        }
+      ]
     },
     {
       "callbacks": [
@@ -134858,7 +135080,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -135452,7 +135675,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -135731,7 +135955,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -136564,7 +136789,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -136642,7 +136868,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -137234,7 +137461,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -138186,7 +138414,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -139108,7 +139337,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -139824,7 +140054,8 @@
         "text"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -141201,7 +141432,8 @@
         "user"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -142449,7 +142681,8 @@
       "response_serializers": [
         "JsonStory"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -143971,7 +144204,37 @@
         "chatMember"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": [
+        {
+          "tl_ctor": "setChatMemberStatus",
+          "td_function": "DialogParticipantManager::set_dialog_participant_status",
+          "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+          "requests_line": 6404,
+          "rejects": [
+            {
+              "line": 2318,
+              "code": 400,
+              "message": "Chat not found"
+            },
+            {
+              "line": 2323,
+              "code": 400,
+              "message": "Chat member status can't be changed in private chats"
+            },
+            {
+              "line": 2330,
+              "code": 400,
+              "message": "Chats can't be members of basic groups"
+            },
+            {
+              "line": 2340,
+              "code": 400,
+              "message": "Chat member status can't be changed in secret chats"
+            }
+          ]
+        }
+      ]
     },
     {
       "callbacks": [
@@ -144904,7 +145167,8 @@
       "response_serializers": [
         "JsonChatInviteLink"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -150351,7 +150615,8 @@
       "response_serializers": [
         "JsonPreparedInlineMessageId"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -151358,7 +151623,8 @@
       "response_serializers": [
         "JsonPreparedKeyboardButton"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -155934,7 +156200,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -160462,7 +160729,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -161621,7 +161889,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -161791,7 +162060,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -166085,7 +166355,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -170343,7 +170614,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -170507,7 +170779,8 @@
       "response_serializers": [
         "JsonCustomJson"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -174705,7 +174978,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -179194,7 +179468,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -183400,7 +183675,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -185495,7 +185771,8 @@
             "user_id"
           ]
         }
-      ]
+      ],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -190444,7 +190721,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -194915,7 +195193,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -199299,7 +199578,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -203800,7 +204080,8 @@
         "JsonMessage",
         "JsonMessages"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -208172,7 +208453,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -210046,7 +210328,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -214736,7 +215019,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -219189,7 +219473,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -224881,7 +225166,8 @@
             "allows_revoting"
           ]
         }
-      ]
+      ],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -230776,7 +231062,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -235248,7 +235535,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -239540,7 +239828,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -243903,7 +244192,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -248253,7 +248543,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -252875,7 +253166,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -257340,7 +257632,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -261789,7 +262082,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -266189,7 +266483,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -266438,7 +266733,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -266871,7 +267167,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -267163,7 +267460,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -267711,7 +268009,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -267960,7 +268259,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -269280,7 +269580,8 @@
         "chatMember"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -270209,7 +270510,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -271505,7 +271807,8 @@
         "chatMember"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -272379,7 +272682,8 @@
             "chat_id"
           ]
         }
-      ]
+      ],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -273391,7 +273695,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -274527,7 +274832,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -275471,7 +275777,8 @@
         "chatMember"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -276400,7 +276707,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -276518,7 +276826,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -278232,7 +278541,8 @@
             "edit_message"
           ]
         }
-      ]
+      ],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -278985,7 +279295,8 @@
             "added_user_ids"
           ]
         }
-      ]
+      ],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -280575,7 +280886,8 @@
         "message"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -282125,7 +282437,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -282432,7 +282745,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -282543,7 +282857,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -282654,7 +282969,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -283046,7 +283362,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -283872,7 +284189,8 @@
             "callback_query_mode"
           ]
         }
-      ]
+      ],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -283983,7 +284301,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -284747,7 +285066,8 @@
         "user"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -285325,7 +285645,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -285912,7 +286233,8 @@
             "keywords"
           ]
         }
-      ]
+      ],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -286235,7 +286557,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -286462,7 +286785,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -287429,7 +287753,8 @@
         "user"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -288396,7 +288721,8 @@
         "user"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -288506,7 +288832,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -289283,7 +289610,8 @@
         "user"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [],
@@ -289777,7 +290105,8 @@
       ],
       "request_types": [],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -292410,7 +292739,8 @@
       "response_serializers": [
         "JsonMessage"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -294779,7 +295109,8 @@
       "response_serializers": [
         "JsonPoll"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -295069,7 +295400,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -295421,7 +295753,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -296928,7 +297261,37 @@
         "chatMember"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": [
+        {
+          "tl_ctor": "setChatMemberStatus",
+          "td_function": "DialogParticipantManager::set_dialog_participant_status",
+          "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+          "requests_line": 6404,
+          "rejects": [
+            {
+              "line": 2318,
+              "code": 400,
+              "message": "Chat not found"
+            },
+            {
+              "line": 2323,
+              "code": 400,
+              "message": "Chat member status can't be changed in private chats"
+            },
+            {
+              "line": 2330,
+              "code": 400,
+              "message": "Chats can't be members of basic groups"
+            },
+            {
+              "line": 2340,
+              "code": 400,
+              "message": "Chat member status can't be changed in secret chats"
+            }
+          ]
+        }
+      ]
     },
     {
       "callbacks": [
@@ -297922,7 +298285,37 @@
         "chatMember"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": [
+        {
+          "tl_ctor": "setChatMemberStatus",
+          "td_function": "DialogParticipantManager::set_dialog_participant_status",
+          "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+          "requests_line": 6404,
+          "rejects": [
+            {
+              "line": 2318,
+              "code": 400,
+              "message": "Chat not found"
+            },
+            {
+              "line": 2323,
+              "code": 400,
+              "message": "Chat member status can't be changed in private chats"
+            },
+            {
+              "line": 2330,
+              "code": 400,
+              "message": "Chats can't be members of basic groups"
+            },
+            {
+              "line": 2340,
+              "code": 400,
+              "message": "Chat member status can't be changed in secret chats"
+            }
+          ]
+        }
+      ]
     },
     {
       "callbacks": [
@@ -298842,7 +299235,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -299754,7 +300148,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -300704,7 +301099,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -301624,7 +302020,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -303329,7 +303726,8 @@
         "message"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -303669,7 +304067,8 @@
         "error"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -304672,7 +305071,8 @@
             "sticker_format"
           ]
         }
-      ]
+      ],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -306498,7 +306898,8 @@
         "chat"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     },
     {
       "callbacks": [
@@ -307837,7 +308238,8 @@
         "user"
       ],
       "response_serializers": [],
-      "dependencies": []
+      "dependencies": [],
+      "tdlib_validation": []
     }
   ],
   "serializers": [

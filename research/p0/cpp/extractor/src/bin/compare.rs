@@ -1073,7 +1073,8 @@ fn main() {
                             "return_type": {"verdict": ret_verdict, "detail": format!("documented return kind={ret_kind} name={ret_ref}; observed response_serializers={sers:?}")},
                             "tl_schema": {"verdict": tl_verdict.0, "detail": tl_verdict.1},
                             "tl_field_types": {"verdict": tl_field_types_verdict, "detail": "per-field TL type compatibility over fields present on both sides"}
-                        }
+                        },
+                        "tdlib_validation": o.get("tdlib_validation").cloned().unwrap_or(json!([]))
                     }));
                     bump(&mut counts_v2, &format!("prop:multipart={mp_verdict}"));
                     bump(&mut counts_v2, &format!("prop:return_type={ret_verdict}"));
