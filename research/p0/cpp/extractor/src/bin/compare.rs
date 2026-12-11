@@ -558,10 +558,13 @@ fn main() {
                                     let pc_direct = pc.get("direct").and_then(|v| v.as_bool()).unwrap_or(false);
                                     let pc_sig0 = arr(pc, "sig").first().and_then(|v| v.as_str()).unwrap_or("");
                                     let pc_fam = sig_family(pc_sig0);
+                                    let pc_origin = norm_name(&s(pc, "origin"));
                                     let group_ok = pc_direct
                                         || call_families.iter().any(|(callee, cfam)| {
                                             cfam == &pc_fam
-                                                && (callee.contains(&ctor_name) || ctor_name.contains(callee.as_str()))
+                                                && ((!pc_origin.is_empty() && callee == &pc_origin)
+                                                    || callee.contains(&ctor_name)
+                                                    || ctor_name.contains(callee.as_str()))
                                         });
                                     if !group_ok {
                                         continue;
@@ -644,7 +647,13 @@ fn main() {
                                         ));
                                     }
                                     let fam = sig_family(sig0);
+                                    let origin_match = pcs.iter().any(|pc| {
+                                        let origin = norm_name(&s(pc, "origin"));
+                                        !origin.is_empty()
+                                            && call_families.iter().any(|(callee, cfam)| cfam == &fam && callee == &origin)
+                                    });
                                     let group_ok = *direct
+                                        || origin_match
                                         || call_families.iter().any(|(callee, cfam)| {
                                             cfam == &fam
                                                 && (callee.contains(pc_ctor_norm.as_str())

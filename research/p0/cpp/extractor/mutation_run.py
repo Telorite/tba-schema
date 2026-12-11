@@ -90,8 +90,8 @@ MUTANTS = [
      '"send_request" | "do_send_request" | "do_send_message"',
      '"send_request_never" | "do_send_request" | "do_send_message"', 1),
     ("M24-gate-delegates-disabled", "src/main.rs",
-     'const GATE_DELEGATES: &[&str] = &["check_chat", "check_chat_no_fail", "check_message", "check_messages", "check_remote_file_id"];',
-     'const GATE_DELEGATES: &[&str] = &["check_chat_never", "check_chat_no_fail", "check_message", "check_messages", "check_remote_file_id"];', 1),
+     'const GATE_DELEGATES: &[&str] = &["check_chat", "check_chat_no_fail", "check_message", "check_messages", "check_remote_file_id", "check_business_connection"];',
+     'const GATE_DELEGATES: &[&str] = &["check_chat_never", "check_chat_no_fail", "check_message", "check_messages", "check_remote_file_id", "check_business_connection"];', 1),
     ("M25-positional-trace-disabled", "src/main.rs",
      '                if let Some(f) = var_field.get(&rname) {\n                    return Some(f.clone());',
      '                if let Some(f) = var_field.get(&rname) {\n                    return Some("never_field".to_string());', 1),
@@ -105,8 +105,8 @@ MUTANTS = [
      'for _level in 0..2 {',
      'for _level in 0..1 {', 1),
     ("M29-sig-family-match-inverted", "src/bin/compare.rs",
-     'cfam == &fam',
-     'cfam != &fam', 1),
+     'cfam == &fam\n                                                && (callee.contains(pc_ctor_norm.as_str())',
+     'cfam != &fam\n                                                && (callee.contains(pc_ctor_norm.as_str())', 1),
     ("M30-depth1-sig-family-disabled", "src/bin/compare.rs",
      'let pc_fam = sig_family(pc_sig0);',
      'let pc_fam = "never_family".to_string();', 1),
@@ -116,6 +116,9 @@ MUTANTS = [
     ("M32-supergroup-member-trace-disabled", "src/main.rs",
      'member_name == "supergroup_id"',
      'member_name == "supergroup_id_never"', 1),
+    ("M33-business-connection-member-trace-disabled", "src/main.rs",
+     'member_name == "id_"',
+     'member_name == "id_never"', 1),
 ]
 
 

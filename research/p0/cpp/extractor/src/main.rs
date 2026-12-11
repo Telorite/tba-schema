@@ -458,6 +458,10 @@ struct PrimaryConstruction {
     /// True when recorded from the method's own handler facts
     /// (false when merged in from a downstream delegate).
     direct: bool,
+    /// Producing delegate name when downstream-merged (""
+    /// for handler-local constructions): exact call-site
+    /// provenance for sig-family matching in the comparator.
+    origin: String,
     /// Documented fields traced in enclosing IfStmt conditions
     /// (branch guards, e.g. live_period -> liveLocation branch).
     guards: Vec<String>,
@@ -1080,8 +1084,15 @@ fn handler_facts_from_objs(
                         for x in &sub {
                             let cn2 = callee_name(x);
                             match cn2.as_deref() {
-                                Some("get_user_id") => return Some("user_id".to_string()),
-                                Some("get_chat_id") => return Some("chat_id".to_string()),
+                                Some("get_user_id") | Some("get_chat_id") => {
+                                    // Literal wins over convention.
+                                    let mut asub = Vec::new();
+                                    walk(x, &mut asub);
+                                    if let Some(lit) = asub.iter().find(|y| kind(y) == "StringLiteral").and_then(|y| str_lit(y)) {
+                                        return Some(lit);
+                                    }
+                                    return Some(if cn2.as_deref() == Some("get_user_id") { "user_id".to_string() } else { "chat_id".to_string() });
+                                }
                                 _ => {}
                             }
                             let is_arg_like = match cn2.as_deref() {
@@ -1101,10 +1112,19 @@ fn handler_facts_from_objs(
                     return None;
                 }
                 let Some(cn) = callee_name(cur) else { return None };
-                match cn.as_str() {
-                    "get_user_id" => return Some("user_id".to_string()),
-                    "get_chat_id" => return Some("chat_id".to_string()),
-                    _ => {}
+                if cn == "get_user_id" || cn == "get_chat_id" {
+                    // Explicit field literal wins over the
+                    // zero-literal default convention
+                    // (get_user_id(query, "chat_id") reads chat_id).
+                    let inner: Vec<&Value> = cur.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
+                    for a in inner.iter().skip(1) {
+                        let mut asub = Vec::new();
+                        walk(a, &mut asub);
+                        if let Some(lit) = asub.iter().find(|y| kind(y) == "StringLiteral").and_then(|y| str_lit(y)) {
+                            return Some(lit);
+                        }
+                    }
+                    return Some(if cn == "get_user_id" { "user_id".to_string() } else { "chat_id".to_string() });
                 }
                 let is_arg_like = cn == "arg" || (cn.starts_with("get_") && cn.ends_with("_arg"));
                 if is_arg_like {
@@ -1166,8 +1186,14 @@ fn handler_facts_from_objs(
                     for x in &sub {
                         let cn2 = callee_name(x);
                         match cn2.as_deref() {
-                            Some("get_user_id") => return Some("user_id".to_string()),
-                            Some("get_chat_id") => return Some("chat_id".to_string()),
+                            Some("get_user_id") | Some("get_chat_id") => {
+                                let mut asub = Vec::new();
+                                walk(x, &mut asub);
+                                if let Some(lit) = asub.iter().find(|y| kind(y) == "StringLiteral").and_then(|y| str_lit(y)) {
+                                    return Some(lit);
+                                }
+                                return Some(if cn2.as_deref() == Some("get_user_id") { "user_id".to_string() } else { "chat_id".to_string() });
+                            }
                             _ => {}
                         }
                         let is_arg_like = match cn2.as_deref() {
@@ -1383,12 +1409,39 @@ fn handler_facts_from_objs(
             if member_name == "supergroup_id" && var_field.values().any(|f| f == "chat_id") {
                 return Some("chat_id".to_string());
             }
+            // Gate-resolved business connection object:
+            // business_connection->id_ inside check_business_connection
+            // lambdas is the documented business_connection_id.
+            if member_name == "id_" {
+                let mut osub = Vec::new();
+                if let Some(obj) = root.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()) {
+                    walk(obj, &mut osub);
+                }
+                let obj_is_business_connection = osub.iter().any(|x| {
+                    kind(x) == "DeclRefExpr" && decl_ref_name(x).as_deref() == Some("business_connection")
+                });
+                if obj_is_business_connection {
+                    return Some("business_connection_id".to_string());
+                }
+            }
             return None;
         }
         if kind(root) == "DeclRefExpr" {
             if let Some(rname) = decl_ref_name(root) {
                 if let Some(f) = var_field.get(&rname) {
                     return Some(f.clone());
+                }
+                // Delegate parameter named after its documented
+                // field (business_connection_id param of
+                // check_business_connection): param identity is
+                // the field identity in delegate dumps.
+                let is_param = root
+                    .get("referencedDecl")
+                    .and_then(|r| r.get("kind"))
+                    .and_then(|k| k.as_str())
+                    == Some("ParmVarDecl");
+                if is_param && rname.ends_with("_id") {
+                    return Some(rname);
                 }
             }
             return None;
@@ -1622,7 +1675,7 @@ fn handler_facts_from_objs(
                                 .and_then(|i| i.as_array())
                                 .map(|a| a.iter().skip(1).map(|arg| trace_arg(arg)).collect())
                                 .unwrap_or_default();
-                            out.push(PrimaryConstruction { ctor, line, sig: sig.to_vec(), direct: true, guards: conds.to_vec(), fields });
+                            out.push(PrimaryConstruction { ctor, line, sig: sig.to_vec(), direct: true, origin: String::new(), guards: conds.to_vec(), fields });
                         }
                     }
                 }
@@ -1812,7 +1865,7 @@ fn handler_facts_from_objs(
     // take td::Slice at position 0 and resolve it inside), or the
     // arg() call inlined at the gate call site.
     let (gate_fields, converted_fields): (Vec<String>, Vec<String>) = {
-        const GATE_DELEGATES: &[&str] = &["check_chat", "check_chat_no_fail", "check_message", "check_messages", "check_remote_file_id"];
+        const GATE_DELEGATES: &[&str] = &["check_chat", "check_chat_no_fail", "check_message", "check_messages", "check_remote_file_id", "check_business_connection"];
         let mut fields_set: BTreeSet<String> = BTreeSet::new();
         for n in &nodes {
             if !matches!(kind(n), "CallExpr" | "CXXMemberCallExpr") {
@@ -2990,6 +3043,7 @@ fn main() {
                         if !m.primary_constructions.iter().any(|e| e.ctor == pc.ctor && e.line == pc.line && e.sig == pc.sig) {
                             let mut npc = pc.clone();
                             npc.direct = false;
+                            npc.origin = callee.clone();
                             m.primary_constructions.push(npc);
                         }
                     }
@@ -4019,6 +4073,41 @@ void Client::answer_only(PromisedQueryPtr query) {
         assert!(live.guards.contains(&"live_period".to_string()), "then-branch guards: {:?}", live.guards);
         let plain = facts.primary_constructions.iter().find(|c| c.ctor == "inputMessageLocation").expect("plain construction");
         assert!(plain.guards.is_empty(), "else-branch has no positive guard: {:?}", plain.guards);
+    }
+
+    #[test]
+    fn member_trace_business_connection_and_literal_precedence() {
+        let fixture = vec![json!({"kind": "CXXMethodDecl", "name": "process_x", "inner": [
+            {"kind": "ParmVarDecl", "name": "business_connection", "type": {"qualType": "const BusinessConnection *"}},
+            {"kind": "CompoundStmt", "inner": [
+                // uid bound via explicit literal: get_user_id(query, "chat_id")
+                // must bind chat_id (literal wins over convention).
+                {"kind": "DeclStmt", "inner": [
+                    {"kind": "VarDecl", "name": "uid", "inner": [
+                        call("get_user_id", vec![declref("query"), strlit("chat_id")])
+                    ]}
+                ]},
+                call("send_request", vec![
+                    json!({"kind": "CallExpr", "type": {"qualType": "td::object_ptr<td::td_api::getBusinessConnection>"}, "inner": [
+                        {"kind": "DeclRefExpr", "referencedDecl": {"name": "make_object"}},
+                        {"kind": "MemberExpr", "name": "id_", "inner": [declref("business_connection")]}
+                    ]}),
+                    declref("cb")
+                ]),
+                call("send_request", vec![
+                    json!({"kind": "CallExpr", "type": {"qualType": "td::object_ptr<td::td_api::getMenuButton>"}, "inner": [
+                        {"kind": "DeclRefExpr", "referencedDecl": {"name": "make_object"}},
+                        declref("uid")
+                    ]}),
+                    declref("cb")
+                ])
+            ]}
+        ]})];
+        let facts = handler_facts_from_objs(&fixture, &HashMap::new(), &BTreeMap::new(), &|_| None);
+        let bc = facts.primary_constructions.iter().find(|c| c.ctor == "getBusinessConnection").expect("getBusinessConnection construction");
+        assert_eq!(bc.fields.first().and_then(|f| f.as_deref()), Some("business_connection_id"), "business_connection->id_ trace: {:?}", bc.fields);
+        let menu = facts.primary_constructions.iter().find(|c| c.ctor == "getMenuButton").expect("getMenuButton construction");
+        assert_eq!(menu.fields.first().and_then(|f| f.as_deref()), Some("chat_id"), "explicit literal must win over convention: {:?}", menu.fields);
     }
 
     #[test]
