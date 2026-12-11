@@ -63,8 +63,8 @@
     "prop:serialization_condition=NotApplicable": 2039,
     "prop:string_bounds=NotApplicable": 1985,
     "prop:string_bounds=Unknown": 54,
-    "prop:tl_field_types=Equal": 153,
-    "prop:tl_field_types=Unknown": 41,
+    "prop:tl_field_types=Equal": 152,
+    "prop:tl_field_types=Unknown": 42,
     "prop:tl_schema=Equal": 82,
     "prop:tl_schema=Unknown": 112,
     "prop:type=Different": 14,
@@ -166779,10 +166779,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor sendBusinessMessage: [\"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"latitude\", \"longitude\", \"horizontal_accuracy\", \"live_period\", \"heading\", \"proximity_alert_radius\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "no TL constructor matched by method name or request types",
           "verdict": "Unknown"
         }
       }

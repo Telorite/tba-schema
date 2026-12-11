@@ -219,7 +219,7 @@ target/debug/compare \
   partition unchanged at 170+116+101+39=426.)
   TL schema
   property: Equal 82 / Unknown 112 (presence subset); per-field
-  TL type compatibility Equal 153 / Different 0 / Unknown 41.
+  TL type compatibility Equal 152 / Different 0 / Unknown 42.
   The matched ctor is chosen by documented-arg overlap with
   tiered preference for primary constructions actually
   dispatched via send_request/do_send_request/do_send_message
@@ -234,6 +234,10 @@ target/debug/compare \
   selecting only on a UNIQUE
   maximum (ties are ambiguous and stay Unknown - an earlier
   alphabetical-tie selection was reverted as unsupported);
+  the downstream-closure tier is consulted only when the
+  handler body constructed nothing at all, so a tied
+  primary/direct pool can never be overridden by the generic
+  sendBusinessMessage envelope (sendLocation);
   array fields compare by element compatibility, reference
   fields only on exact TL base-name match, or-fields only
   with resolving-gate evidence: field-scoped reads of that

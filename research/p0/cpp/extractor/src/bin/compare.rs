@@ -467,11 +467,17 @@ fn main() {
                                 (Some((pc, pov)), Some((_, dov))) if pov >= dov => Some(pc),
                                 (Some((pc, _)), None) => Some(pc),
                                 (_, Some((dc, _))) => Some(dc),
-                                (Some((pc, _)), None) => Some(pc),
-                                _ => {
+                                // Downstream closure tier is consulted
+                                // only when the handler body constructed
+                                // nothing at all: a tied primary/direct
+                                // pool is ambiguous evidence, and the
+                                // downstream envelope (sendBusinessMessage
+                                // generic fields) must not win by overlap.
+                                _ if primary.is_empty() && direct.is_empty() => {
                                     let pool = ctors_of("request_types");
                                     pick_unique_max_ctor(&pool, &doc_arg_names).map(|(c, _)| c)
                                 }
+                                _ => None,
                             }
                         }
                     };
