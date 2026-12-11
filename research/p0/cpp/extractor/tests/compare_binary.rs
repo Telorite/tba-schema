@@ -221,6 +221,10 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
              "args": [arg("rich_message", json!({"kind": "reference", "name": "RichMessage"}))]},
             {"name": "fakeBranch", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("name", json!({"kind": "string"}))]},
+            {"name": "fakeLocalOnly", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("mode_flag", json!({"kind": "bool"}))]},
+            {"name": "fakeLocalUnread", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("mode_flag", json!({"kind": "bool"}))]},
             {"name": "fakeGuardTie", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("latitude", json!({"kind": "float"})), arg("live_period", int_ty.clone())]},
             {"name": "fakeGuardTieBoth", "hasMultipart": false, "return_type": {"kind": "bool"},
@@ -248,6 +252,22 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
         let mut m = om(reg, json!([]), json!([]));
         m["downstream_arg_reads"] = json!([{"field": "chat_id", "helper": "direct-query-arg",
             "args": [], "line": 7, "via": "do_send_message->check_chat"}]);
+        m
+    };
+    let fake_local_only = {
+        let mut m = om("fakelocalonly", json!([]), json!([]));
+        m["arg_reads"] = json!([{"field": "mode_flag", "helper": "to_bool",
+            "args": ["ref:query", "str:mode_flag"], "line": 3, "via": ""}]);
+        m["primary_request_types"] = json!(["fakeLocalInfo"]);
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeLocalInfo", "line": 4, "direct": true, "sig": [], "fields": [null]}]);
+        m
+    };
+    let fake_local_unread = {
+        let mut m = om("fakelocalunread", json!([]), json!([]));
+        m["primary_request_types"] = json!(["fakeLocalInfo"]);
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeLocalInfo", "line": 4, "direct": true, "sig": [], "fields": [null]}]);
         m
     };
     let fake_nested = {
@@ -388,7 +408,9 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             fake_guard_tie_both,
             fake_branch,
             fake_rich,
-            fake_rich_no_pos
+            fake_rich_no_pos,
+            fake_local_only,
+            fake_local_unread
         ],
         "serializers": [],
         "tl_constructors": [
@@ -419,7 +441,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             ctor("fakeBranch", json!([{"name": "set_id", "ty": "int64"}])),
             ctor("fakeRichSend", json!([{"name": "message", "ty": "inputRichMessage"}])),
             ctor("inputRichMessage", json!([{"name": "blocks", "ty": "vector<richMessageBlock>"}])),
-            ctor("fakeSearch", json!([{"name": "name", "ty": "string"}, {"name": "exclude_archived", "ty": "Bool"}]))
+            ctor("fakeSearch", json!([{"name": "name", "ty": "string"}, {"name": "exclude_archived", "ty": "Bool"}])),
+            ctor("fakeLocalInfo", json!([{"name": "user_id", "ty": "int53"}]))
         ],
         "diagnostics": [], "consts": {}, "source": {}
     });
@@ -461,6 +484,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeWrongSig", "tl_field_types"), "Unknown", "wrong-overload downstream construction must not credit");
     assert_eq!(verdict("fakeZeroArg", "tl_field_types"), "NotApplicable", "zero documented args: vacuous");
     assert_eq!(verdict("fakeNoCtor", "tl_field_types"), "NotApplicable", "no TL ctor exists anywhere: server-local");
+    assert_eq!(verdict("fakeLocalOnly", "tl_field_types"), "NotApplicable", "all doc args consumed locally, zero compared: vacuous NA");
+    assert_eq!(verdict("fakeLocalUnread", "tl_field_types"), "Unknown", "unread doc arg: no local-consumption evidence, stays Unknown");
     assert_eq!(verdict("fakeNoCtor", "tl_schema"), "NotApplicable", "no TL ctor exists anywhere: schema NA too");
     assert_eq!(verdict("fakeBranch", "tl_field_types"), "Equal", "zero-overlap by-name ctor must not block primary search ctor");
     assert_eq!(verdict("fakeBranch", "tl_schema"), "Equal", "zero-overlap by-name ctor must not block primary (schema)");

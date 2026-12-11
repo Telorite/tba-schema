@@ -542,6 +542,18 @@ struct TdValidationFact {
     source_file: String,
     requests_line: Option<u64>,
     rejects: Vec<TdReject>,
+    /// One-hop-deep validation functions reached from
+    /// td_function's Channel branches (text-scanned rejects).
+    deeper: Vec<TdDeeperFact>,
+}
+
+/// A one-hop-deeper validation function in the same bounded
+/// class (set_channel_participant_status for both ctors).
+#[derive(Serialize, Clone, Debug)]
+struct TdDeeperFact {
+    td_function: String,
+    source_file: String,
+    rejects: Vec<TdReject>,
 }
 
 /// Bounded TDLib validation census for the chat-member ban
@@ -582,17 +594,16 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
         ("banChatMember", "DialogParticipantManager::ban_dialog_participant", "const td_api::banChatMember &request"),
         ("setChatMemberStatus", "DialogParticipantManager::set_dialog_participant_status", "td_api::setChatMemberStatus &request"),
     ];
-    let mut out = Vec::new();
-    for (ctor, func, req_anchor) in classes {
-        let Some(fpos) = dpm_text.find(&format!("void {func}(")) else { continue };
-        let end = brace_span(&dpm_text, fpos);
-        let body = &dpm_text[fpos..end];
+    fn scan_rejects(text: &str, func: &str) -> Option<Vec<TdReject>> {
+        let fpos = text.find(&format!("void {func}("))?;
+        let end = brace_span(text, fpos);
+        let body = &text[fpos..end];
         let needle = "promise.set_error(";
         let mut rejects = Vec::new();
         let mut search = 0usize;
         while let Some(rel) = body[search..].find(needle) {
             let abs = fpos + search + rel;
-            let rest = &dpm_text[abs + needle.len()..];
+            let rest = &text[abs + needle.len()..];
             let mut code: Option<i64> = None;
             let mut message = String::new();
             if let Some(comma) = rest.find(',') {
@@ -604,9 +615,27 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
                     }
                 }
             }
-            rejects.push(TdReject { line: line_of(&dpm_text, abs), code, message });
+            // Only literal-code rejects are recorded; error
+            // forwarding (set_error(other_error)) is not a
+            // local validation rejection.
+            if code.is_some() {
+                rejects.push(TdReject { line: line_of(text, abs), code, message });
+            }
             search += rel + needle.len();
         }
+        Some(rejects)
+    }
+    let deeper: Vec<TdDeeperFact> = match scan_rejects(&dpm_text, "DialogParticipantManager::set_channel_participant_status") {
+        Some(rejects) => vec![TdDeeperFact {
+            td_function: "DialogParticipantManager::set_channel_participant_status".to_string(),
+            source_file: dpm_rel.to_string(),
+            rejects,
+        }],
+        None => Vec::new(),
+    };
+    let mut out = Vec::new();
+    for (ctor, func, req_anchor) in classes {
+        let Some(rejects) = scan_rejects(&dpm_text, func) else { continue };
         let requests_line = requests_text.find(req_anchor).map(|pos| line_of(&requests_text, pos));
         out.push(TdValidationFact {
             tl_ctor: ctor.to_string(),
@@ -614,6 +643,7 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
             source_file: dpm_rel.to_string(),
             requests_line,
             rejects,
+            deeper: deeper.clone(),
         });
     }
     out
@@ -4131,7 +4161,7 @@ mod tests {
         std::fs::write(
             tele.join("DialogParticipantManager.cpp"),
             format!(
-                "void DialogParticipantManager::ban_dialog_participant( /*x*/ ) {{\n  if (!have) {{\n    return {needle}400, \"Chat not found\");\n  }}\n  switch (x) {{\n    case 1: return {needle}403, \"Private\");\n  }}\n}}\nvoid DialogParticipantManager::set_dialog_participant_status( /*x*/ ) {{\n  return {needle}400, \"Chat member status can't be changed in private chats\");\n}}\nvoid Other::untraced() {{\n  return {needle}500, \"ignored\");\n}}\n"
+                "void DialogParticipantManager::ban_dialog_participant( /*x*/ ) {{\n  if (!have) {{\n    return {needle}400, \"Chat not found\");\n  }}\n  switch (x) {{\n    case 1: return {needle}403, \"Private\");\n  }}\n}}\nvoid DialogParticipantManager::set_dialog_participant_status( /*x*/ ) {{\n  return {needle}400, \"Chat member status can't be changed in private chats\");\n}}\nvoid DialogParticipantManager::set_channel_participant_status( /*x*/ ) {{\n  if (!have_channel) {{\n    return {needle}400, \"Chat info not found\");\n  }}\n  return {needle}other_error);\n}}\nvoid Other::untraced() {{\n  return {needle}500, \"ignored\");\n}}\n"
             ),
         )
         .unwrap();
@@ -4154,6 +4184,16 @@ mod tests {
         assert_eq!(set.rejects.len(), 1);
         assert_eq!(set.requests_line, Some(2));
         assert!(facts.iter().all(|f| f.rejects.iter().all(|r| r.message != "ignored")), "untraced functions excluded");
+        // One hop deeper: set_channel_participant_status is
+        // attached to both classes; error-forwarding calls
+        // (non-literal code) are not recorded as rejects.
+        for f in &facts {
+            assert_eq!(f.deeper.len(), 1, "deeper level attached to {}", f.tl_ctor);
+            let deep = &f.deeper[0];
+            assert_eq!(deep.td_function, "DialogParticipantManager::set_channel_participant_status");
+            assert_eq!(deep.rejects.len(), 1, "forwarding call excluded: {:?}", deep.rejects);
+            assert_eq!(deep.rejects[0].message, "Chat info not found");
+        }
         let _ = std::fs::remove_dir_all(&root);
     }
 

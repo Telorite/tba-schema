@@ -244,14 +244,16 @@ target/debug/compare \
   the same zero-overlap downstream rule; the 75 Unknowns are
   Bot-layer transformations - documented args consumed by the
   server layer rather than forwarded); per-field
-  TL type compatibility Equal 181 / Different 0 / Unknown 1 /
-  NotApplicable 12 (zero documented args, or no TL candidate
-  can be the delegation target: primary/direct pools empty
-  and downstream ctors have zero field-name overlap with the
-  documented args - server-local webhook handlers and
-  getUpdates, whose args are consumed by the long-poll
-  handler while setBotUpdatesStatus carries only
-  server-internal counts).
+  TL type compatibility Equal 181 / Different 0 / Unknown 0 /
+  NotApplicable 13 (zero documented args; no TL candidate
+  can be the delegation target - primary/direct pools empty
+  and downstream ctors have zero field-name overlap:
+  server-local webhook handlers and getUpdates, whose args
+  are consumed by the long-poll handler while
+  setBotUpdatesStatus carries only server-internal counts;
+  or matched ctor with zero compared fields because every
+  documented arg is consumed locally as a branch selector -
+  getMyDefaultAdministratorRights' for_channels).
   Reference positional credit also accepts the Bot
   input-object naming convention (RichMessage ->
   inputRichMessage) when the field is traced positionally
@@ -433,9 +435,13 @@ target/debug/compare \
   set_dialog_participant_status explicit `promise.set_error`
   rejects into per-method `tdlib_validation` IR facts
   (text-scanned, brace-counted) surfaced in method
-  assessments; no verdict is derived from them yet, and
-  deeper TDLib validation (set_channel_participant_status
-  onward) remains analysis-only.
+  assessments; no verdict is derived from them yet. The
+  trace extends one hop deeper: both classes' Channel
+  branches reach set_channel_participant_status (recorded
+  under `deeper`, literal-code rejects only - error
+  forwarding excluded); validation beyond that hop
+  (set_channel_participant_status_impl onward) remains
+  analysis-only.
 - Downstream expansion is a memoized call-graph fixpoint over
   Client methods (budget 800 functions / 32 waves; exhaustion is
   a diagnostic, never silent). Delegate facts are split per
@@ -501,18 +507,19 @@ target/debug/compare \
   pinned corpus every observed case is the gate resolution of
   that same documented field, but the mechanism does not
   distinguish shadowed scopes.
-- Remaining tl_field_types Unknown (1/194:
-  getMyDefaultAdministratorRights zero-overlap folding -
-  matched getUserFullInfo ctor lacks the sole documented
-  for_channels arg). The other 12
-  former Unknowns are NotApplicable by pinned evidence:
+- tl_field_types Unknowns: 0/194. All former Unknowns are
+  NotApplicable by pinned evidence:
   8 zero documented args (vacuous), 3 server-local webhook
-  methods with no TL ctor anywhere in td_api.tl, and
+  methods with no TL ctor anywhere in td_api.tl,
   getUpdates (handler consumes offset/limit/timeout/
   allowed_updates locally in the long-poll path @17704;
   downstream setBotUpdatesStatus carries server-internal
   pending_update_count only - zero overlap, primary/direct
-  pools empty). Query-first Client-method callees now
+  pools empty), and getMyDefaultAdministratorRights
+  (sole doc arg for_channels read locally @14455 as the
+  callback branch selector; matched getUserFullInfo
+  construction traces only my_id_ - zero compared fields,
+  vacuous). Query-first Client-method callees now
   register as delegates (client-method set from
   Client.cpp), closing the update_allowed_update_types
   expansion gap. Note the Query-first test is a substring

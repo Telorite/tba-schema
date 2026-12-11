@@ -63,8 +63,7 @@
     "prop:string_bounds=NotApplicable": 1974,
     "prop:string_bounds=Unknown": 54,
     "prop:tl_field_types=Equal": 181,
-    "prop:tl_field_types=NotApplicable": 12,
-    "prop:tl_field_types=Unknown": 1,
+    "prop:tl_field_types=NotApplicable": 13,
     "prop:tl_schema=Equal": 115,
     "prop:tl_schema=NotApplicable": 4,
     "prop:tl_schema=Unknown": 75,
@@ -162743,6 +162742,24 @@
       },
       "tdlib_validation": [
         {
+          "deeper": [
+            {
+              "rejects": [
+                {
+                  "code": 400,
+                  "line": 2789,
+                  "message": "Chat info not found"
+                },
+                {
+                  "code": 400,
+                  "line": 2803,
+                  "message": "Other chats can only be banned or unbanned"
+                }
+              ],
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "td_function": "DialogParticipantManager::set_channel_participant_status"
+            }
+          ],
           "rejects": [
             {
               "code": 400,
@@ -162794,6 +162811,24 @@
       },
       "tdlib_validation": [
         {
+          "deeper": [
+            {
+              "rejects": [
+                {
+                  "code": 400,
+                  "line": 2789,
+                  "message": "Chat info not found"
+                },
+                {
+                  "code": 400,
+                  "line": 2803,
+                  "message": "Other chats can only be banned or unbanned"
+                }
+              ],
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "td_function": "DialogParticipantManager::set_channel_participant_status"
+            }
+          ],
           "rejects": [
             {
               "code": 400,
@@ -164332,7 +164367,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "NotApplicable"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor getUserFullInfo: [\"for_channels\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164803,6 +164838,24 @@
       },
       "tdlib_validation": [
         {
+          "deeper": [
+            {
+              "rejects": [
+                {
+                  "code": 400,
+                  "line": 2789,
+                  "message": "Chat info not found"
+                },
+                {
+                  "code": 400,
+                  "line": 2803,
+                  "message": "Other chats can only be banned or unbanned"
+                }
+              ],
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "td_function": "DialogParticipantManager::set_channel_participant_status"
+            }
+          ],
           "rejects": [
             {
               "code": 400,
@@ -165096,6 +165149,24 @@
       },
       "tdlib_validation": [
         {
+          "deeper": [
+            {
+              "rejects": [
+                {
+                  "code": 400,
+                  "line": 2789,
+                  "message": "Chat info not found"
+                },
+                {
+                  "code": 400,
+                  "line": 2803,
+                  "message": "Other chats can only be banned or unbanned"
+                }
+              ],
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "td_function": "DialogParticipantManager::set_channel_participant_status"
+            }
+          ],
           "rejects": [
             {
               "code": 400,
@@ -166643,6 +166714,24 @@
       },
       "tdlib_validation": [
         {
+          "deeper": [
+            {
+              "rejects": [
+                {
+                  "code": 400,
+                  "line": 2789,
+                  "message": "Chat info not found"
+                },
+                {
+                  "code": 400,
+                  "line": 2803,
+                  "message": "Other chats can only be banned or unbanned"
+                }
+              ],
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "td_function": "DialogParticipantManager::set_channel_participant_status"
+            }
+          ],
           "rejects": [
             {
               "code": 400,
@@ -166694,6 +166783,24 @@
       },
       "tdlib_validation": [
         {
+          "deeper": [
+            {
+              "rejects": [
+                {
+                  "code": 400,
+                  "line": 2789,
+                  "message": "Chat info not found"
+                },
+                {
+                  "code": 400,
+                  "line": 2803,
+                  "message": "Other chats can only be banned or unbanned"
+                }
+              ],
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "td_function": "DialogParticipantManager::set_channel_participant_status"
+            }
+          ],
           "rejects": [
             {
               "code": 400,

@@ -1055,10 +1055,33 @@ fn main() {
                                         }
                                     }
                                 }
+                                // Zero compared fields with every
+                                // documented arg consumed locally
+                                // (branch selector never forwarded:
+                                // getMyDefaultAdministratorRights
+                                // for_channels) and the matched ctor
+                                // primary-constructed -> vacuous
+                                // NotApplicable, same semantics as
+                                // the zero-arg override below.
+                                let all_locally_consumed = {
+                                    let ctor_name = norm_name(&s(c, "name"));
+                                    let in_primary = arr(o, "primary_request_types")
+                                        .iter()
+                                        .any(|v| v.as_str().is_some_and(|rn| norm_name(rn) == ctor_name));
+                                    let doc_names: Vec<String> =
+                                        arr(d, "args").iter().map(|a| s(a, "name")).collect();
+                                    in_primary
+                                        && !doc_names.is_empty()
+                                        && doc_names
+                                            .iter()
+                                            .all(|n| obs_args.contains_key(n) || downstream_args.contains_key(n))
+                                };
                                 if any_diff {
                                     "Different"
                                 } else if any_compared {
                                     "Equal"
+                                } else if all_locally_consumed {
+                                    "NotApplicable"
                                 } else {
                                     "Unknown"
                                 }

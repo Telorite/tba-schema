@@ -25398,6 +25398,24 @@
               "code": 400,
               "message": "Can't ban members in secret chats"
             }
+          ],
+          "deeper": [
+            {
+              "td_function": "DialogParticipantManager::set_channel_participant_status",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2789,
+                  "code": 400,
+                  "message": "Chat info not found"
+                },
+                {
+                  "line": 2803,
+                  "code": 400,
+                  "message": "Other chats can only be banned or unbanned"
+                }
+              ]
+            }
           ]
         }
       ]
@@ -26442,6 +26460,24 @@
               "line": 2390,
               "code": 400,
               "message": "Can't ban members in secret chats"
+            }
+          ],
+          "deeper": [
+            {
+              "td_function": "DialogParticipantManager::set_channel_participant_status",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2789,
+                  "code": 400,
+                  "message": "Chat info not found"
+                },
+                {
+                  "line": 2803,
+                  "code": 400,
+                  "message": "Other chats can only be banned or unbanned"
+                }
+              ]
             }
           ]
         }
@@ -133067,6 +133103,24 @@
               "code": 400,
               "message": "Can't ban members in secret chats"
             }
+          ],
+          "deeper": [
+            {
+              "td_function": "DialogParticipantManager::set_channel_participant_status",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2789,
+                  "code": 400,
+                  "message": "Chat info not found"
+                },
+                {
+                  "line": 2803,
+                  "code": 400,
+                  "message": "Other chats can only be banned or unbanned"
+                }
+              ]
+            }
           ]
         }
       ]
@@ -139541,6 +139595,24 @@
               "line": 2340,
               "code": 400,
               "message": "Chat member status can't be changed in secret chats"
+            }
+          ],
+          "deeper": [
+            {
+              "td_function": "DialogParticipantManager::set_channel_participant_status",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2789,
+                  "code": 400,
+                  "message": "Chat info not found"
+                },
+                {
+                  "line": 2803,
+                  "code": 400,
+                  "message": "Other chats can only be banned or unbanned"
+                }
+              ]
             }
           ]
         }
@@ -149774,6 +149846,24 @@
               "line": 2340,
               "code": 400,
               "message": "Chat member status can't be changed in secret chats"
+            }
+          ],
+          "deeper": [
+            {
+              "td_function": "DialogParticipantManager::set_channel_participant_status",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2789,
+                  "code": 400,
+                  "message": "Chat info not found"
+                },
+                {
+                  "line": 2803,
+                  "code": 400,
+                  "message": "Other chats can only be banned or unbanned"
+                }
+              ]
             }
           ]
         }
@@ -308215,6 +308305,24 @@
               "code": 400,
               "message": "Chat member status can't be changed in secret chats"
             }
+          ],
+          "deeper": [
+            {
+              "td_function": "DialogParticipantManager::set_channel_participant_status",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2789,
+                  "code": 400,
+                  "message": "Chat info not found"
+                },
+                {
+                  "line": 2803,
+                  "code": 400,
+                  "message": "Other chats can only be banned or unbanned"
+                }
+              ]
+            }
           ]
         }
       ]
@@ -309238,6 +309346,24 @@
               "line": 2340,
               "code": 400,
               "message": "Chat member status can't be changed in secret chats"
+            }
+          ],
+          "deeper": [
+            {
+              "td_function": "DialogParticipantManager::set_channel_participant_status",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2789,
+                  "code": 400,
+                  "message": "Chat info not found"
+                },
+                {
+                  "line": 2803,
+                  "code": 400,
+                  "message": "Other chats can only be banned or unbanned"
+                }
+              ]
             }
           ]
         }
