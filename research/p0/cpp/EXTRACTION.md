@@ -382,6 +382,13 @@ target/debug/compare \
   traces from delegate JsonObject receivers (no documented
   arg is named `object` on this corpus; verifier-swept, no
   verdict impact, unanimity rule drops conflicts).
+- Delegate dumps/constructions are merged by callee NAME:
+  overloads of one delegate (e.g. get_location Query vs
+  JsonObject) both appear in a caller's construction list.
+  Verdict-neutral on this corpus because both overloads now
+  trace identical fields at identical positions (verified),
+  but per-method construction lists are not call-site-exact
+  provenance.
 - Downstream-unioned converted_fields carry no per-entry
   provenance and include delegate-internal names that never
   collide with documented args on this corpus (verified by

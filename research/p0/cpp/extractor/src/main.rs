@@ -3527,6 +3527,18 @@ void Client::answer_only(PromisedQueryPtr query) {
                     make_obj("td::object_ptr<td::td_api::inputMessageText>"),
                     declref("query")
                 ]),
+                // Single-value CXXConstructExpr wrapper (td::Slice
+                // from MutableSlice): len-2 peel must reach the var.
+                call("send_request", vec![
+                    json!({"kind": "CallExpr", "type": {"qualType": "td::object_ptr<td::td_api::location>"}, "inner": [
+                        {"kind": "DeclRefExpr", "referencedDecl": {"name": "make_object"}},
+                        call("to_double", vec![json!({"kind": "CXXConstructExpr", "inner": [
+                            {"kind": "DeclRefExpr", "referencedDecl": {"name": "Slice"}},
+                            declref("chat_id")
+                        ]})])
+                    ]}),
+                    declref("callback")
+                ]),
                 // Positional tracing: banChatMember(chat_id_var, true)
                 // - first arg traces to documented field chat_id.
                 call("send_request", vec![
@@ -3552,6 +3564,8 @@ void Client::answer_only(PromisedQueryPtr query) {
         let traced = facts.primary_constructions.iter().find(|c| c.fields.first().and_then(|f| f.as_deref()) == Some("chat_id")).expect("direct banChatMember construction with traced chat_id");
         assert_eq!(traced.fields.first().and_then(|f| f.as_deref()), Some("chat_id"), "positional trace: {:?}", traced.fields);
         assert!(facts.primary_constructions.iter().filter(|c| c.ctor == "banChatMember").any(|c| c.fields.first() == Some(&None)), "nested-payload construction must trace None: {:?}", facts.primary_constructions);
+        let loc = facts.primary_constructions.iter().find(|c| c.ctor == "location").expect("location construction");
+        assert_eq!(loc.fields.first().and_then(|f| f.as_deref()), Some("chat_id"), "CXXConstruct len-2 peel must reach the var: {:?}", loc.fields);
         // General scan also records the nested payload construction
         // itself (depth-2 source), traced root-only.
         let nested = facts.primary_constructions.iter().find(|c| c.ctor == "messageSenderChat").expect("nested construction recorded");
