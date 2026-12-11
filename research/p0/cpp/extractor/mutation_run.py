@@ -93,8 +93,8 @@ MUTANTS = [
      'const GATE_DELEGATES: &[&str] = &["check_chat", "check_chat_no_fail", "check_message", "check_messages", "check_remote_file_id"];',
      'const GATE_DELEGATES: &[&str] = &["check_chat_never", "check_chat_no_fail", "check_message", "check_messages", "check_remote_file_id"];', 1),
     ("M25-positional-trace-disabled", "src/main.rs",
-     'return Some(f.clone());',
-     'return Some("never_field".to_string());', 1),
+     '                if let Some(f) = var_field.get(&rname) {\n                    return Some(f.clone());',
+     '                if let Some(f) = var_field.get(&rname) {\n                    return Some("never_field".to_string());', 1),
     ("M26-to-integer-conversion-disabled", "src/main.rs",
      'if !callee.contains("to_integer") {',
      'if !callee.contains("to_integer_never") {', 1),
@@ -104,6 +104,9 @@ MUTANTS = [
     ("M28-depth3-level-disabled", "src/bin/compare.rs",
      'for _level in 0..2 {',
      'for _level in 0..1 {', 1),
+    ("M29-sig-family-match-inverted", "src/bin/compare.rs",
+     'cfam == &fam',
+     'cfam != &fam', 1),
 ]
 
 

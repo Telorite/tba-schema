@@ -218,7 +218,7 @@ target/debug/compare \
   object diffs now 429, manual layer 2,356 entries, object
   partition unchanged at 170+116+101+39=426.)
   TL schema
-  property: Equal 94 / Unknown 100 (presence subset); per-field
+  property: Equal 98 / Unknown 96 (presence subset); per-field
   TL type compatibility Equal 169 / Different 0 / Unknown 25.
   Fields with extractor-recorded conversion evidence
   (converted_fields: inline to_integer parsing, gate
@@ -320,7 +320,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 27/27 compiled mutants detected (incl.
+- Mutation campaign: 28/28 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
@@ -328,6 +328,7 @@ target/debug/compare \
   gate-delegate extraction mutant M24, positional-trace
   mutant M25, to_integer-conversion mutant M26,
   depth-2 posmap mutant M27, depth-3 level mutant M28,
+  sig-family match mutant M29,
   primary-request extraction mutant M23)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range

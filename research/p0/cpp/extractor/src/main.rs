@@ -437,10 +437,27 @@ struct DependencyFact {
 /// documented field traced through the variable binding
 /// (None when untraced). Enables renamed-field positional
 /// matching (user_id -> bot_user_id) in the comparator.
+/// One call-site signature observation: callee name plus the
+/// normalized type of its first explicit argument (used to
+/// match delegate constructions to the overload actually
+/// called from this method's chain).
+#[derive(Serialize, Clone, Debug, PartialEq)]
+struct CallSig {
+    callee: String,
+    arg0_type: String,
+}
+
 #[derive(Serialize, Clone, Debug)]
 struct PrimaryConstruction {
     ctor: String,
     line: Option<u64>,
+    /// Normalized parameter-type signature of the containing
+    /// function definition (separates overloads merged by name
+    /// in delegate dumps, e.g. get_location Query vs JsonObject).
+    sig: Vec<String>,
+    /// True when recorded from the method's own handler facts
+    /// (false when merged in from a downstream delegate).
+    direct: bool,
     fields: Vec<Option<String>>,
 }
 
@@ -451,6 +468,7 @@ struct MethodFact {
     answer_kinds: Vec<String>,
     primary_request_types: Vec<String>,
     primary_constructions: Vec<PrimaryConstruction>,
+    call_sigs: Vec<CallSig>,
     gate_fields: Vec<String>,
     converted_fields: Vec<String>,
     direct_request_types: Vec<String>,
@@ -929,6 +947,7 @@ struct HandlerFacts {
     answer_kinds: Vec<String>,
     primary_request_types: Vec<String>,
     primary_constructions: Vec<PrimaryConstruction>,
+    call_sigs: Vec<CallSig>,
     gate_fields: Vec<String>,
     converted_fields: Vec<String>,
 }
@@ -1012,30 +1031,157 @@ fn handler_facts_from_objs(
         // initializers and later `x = query->arg("f")` assignments
         // (predeclared variables assigned after declaration).
         let mut var_field: HashMap<String, String> = HashMap::new();
+        // Bounded root-chain literal search: follow only cast/
+        // materialize wrappers and single-arg wrapper calls
+        // (trim/to_lower/.str()/move_as_ok_unsafe) from the root;
+        // composite initializers (make_object<...> aggregating
+        // several fields) bind NOTHING - their sub-args belong to
+        // sub-objects, not to the variable being bound.
         let arg_literal = |node: &Value| -> Option<String> {
-            let mut sub = Vec::new();
-            walk(node, &mut sub);
-            for x in &sub {
-                let cn = callee_name(x);
-                // Conventional zero-literal helpers (default field names
-                // in pinned Client.h: get_user_id -> "user_id").
-                match cn.as_deref() {
-                    Some("get_user_id") => return Some("user_id".to_string()),
-                    Some("get_chat_id") => return Some("chat_id".to_string()),
-                    _ => {}
-                }
-                let is_arg_like = match cn.as_deref() {
-                    Some("arg") => true,
-                    Some(c) => c.starts_with("get_") && c.ends_with("_arg"),
-                    None => false,
-                };
-                if is_arg_like {
-                    let mut asub = Vec::new();
-                    walk(x, &mut asub);
-                    if let Some(lit) = asub.iter().find(|y| kind(y) == "StringLiteral").and_then(|y| str_lit(y)) {
-                        return Some(lit);
+            fn unwrap_shallow<'a>(mut v: &'a Value) -> &'a Value {
+                loop {
+                    match kind(v) {
+                        "ImplicitCastExpr" | "MaterializeTemporaryExpr" | "CXXBindTemporaryExpr" | "ExprWithCleanups" => {
+                            match v.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()) {
+                                Some(inner) => v = inner,
+                                None => return v,
+                            }
+                        }
+                        "CXXConstructExpr" => {
+                            match v.get("inner").and_then(|i| i.as_array()) {
+                                Some(a) if a.len() == 1 => v = &a[0],
+                                Some(a) if a.len() == 2 => v = &a[1],
+                                _ => return v,
+                            }
+                        }
+                        _ => return v,
                     }
                 }
+            }
+            let mut cur = unwrap_shallow(node);
+            // VarDecl entry: descend into the initializer root.
+            if kind(cur) == "VarDecl" {
+                match cur.get("inner").and_then(|i| i.as_array()).and_then(|a| a.last()) {
+                    Some(init) => cur = unwrap_shallow(init),
+                    None => return None,
+                }
+            }
+            for _ in 0..5 {
+                if !matches!(kind(cur), "CallExpr" | "CXXMemberCallExpr") {
+                    // Non-call root (e.g. TRY_RESULT temp holding a
+                    // Result construction): bounded deep search.
+                    let mut sub = Vec::new();
+                    walk(cur, &mut sub);
+                    let has_make_object = sub.iter().any(|x| callee_name(x).as_deref() == Some("make_object"));
+                    if !has_make_object {
+                        for x in &sub {
+                            let cn2 = callee_name(x);
+                            match cn2.as_deref() {
+                                Some("get_user_id") => return Some("user_id".to_string()),
+                                Some("get_chat_id") => return Some("chat_id".to_string()),
+                                _ => {}
+                            }
+                            let is_arg_like = match cn2.as_deref() {
+                                Some("arg") => true,
+                                Some(c) => c.starts_with("get_") && c.ends_with("_arg"),
+                                None => false,
+                            };
+                            if is_arg_like {
+                                let mut asub = Vec::new();
+                                walk(x, &mut asub);
+                                if let Some(lit) = asub.iter().find(|y| kind(y) == "StringLiteral").and_then(|y| str_lit(y)) {
+                                    return Some(lit);
+                                }
+                            }
+                        }
+                    }
+                    return None;
+                }
+                let Some(cn) = callee_name(cur) else { return None };
+                match cn.as_str() {
+                    "get_user_id" => return Some("user_id".to_string()),
+                    "get_chat_id" => return Some("chat_id".to_string()),
+                    _ => {}
+                }
+                let is_arg_like = cn == "arg" || (cn.starts_with("get_") && cn.ends_with("_arg"));
+                if is_arg_like {
+                    let inner: Vec<&Value> = cur.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
+                    for a in inner.iter().skip(1) {
+                        let mut asub = Vec::new();
+                        walk(a, &mut asub);
+                        if let Some(lit) = asub.iter().find(|y| kind(y) == "StringLiteral").and_then(|y| str_lit(y)) {
+                            return Some(lit);
+                        }
+                    }
+                    return None;
+                }
+                if cn == "str" || cn == "move_as_ok_unsafe" {
+                    // Object expression is inside inner[0] (callee);
+                    // synthetic/fallback shapes may carry it as an
+                    // explicit argument instead - search both.
+                    let inner: Vec<&Value> = cur.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
+                    let mut next: Option<&Value> = None;
+                    for part in &inner {
+                        let mut osub = Vec::new();
+                        walk(part, &mut osub);
+                        for x in &osub {
+                            if matches!(kind(x), "CallExpr" | "CXXMemberCallExpr") {
+                                if let Some(c2) = callee_name(x) {
+                                    if c2 == "arg" || (c2.starts_with("get_") && c2.ends_with("_arg")) || c2 == "get_user_id" || c2 == "get_chat_id" {
+                                        next = Some(x);
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        if next.is_some() {
+                            break;
+                        }
+                    }
+                    match next {
+                        Some(n) => {
+                            cur = n;
+                            continue;
+                        }
+                        None => return None,
+                    }
+                }
+                // Single-explicit-arg wrapper call: descend into it.
+                let inner: Vec<&Value> = cur.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
+                if inner.len() == 2 {
+                    cur = unwrap_shallow(inner[1]);
+                    continue;
+                }
+                // Fallback: bounded subtree search for an arg-like
+                // call, ONLY when the root subtree contains no
+                // make_object construction (composite initializers
+                // aggregating several fields must not bind).
+                let mut sub = Vec::new();
+                walk(cur, &mut sub);
+                let has_make_object = sub.iter().any(|x| callee_name(x).as_deref() == Some("make_object"));
+                if !has_make_object {
+                    for x in &sub {
+                        let cn2 = callee_name(x);
+                        match cn2.as_deref() {
+                            Some("get_user_id") => return Some("user_id".to_string()),
+                            Some("get_chat_id") => return Some("chat_id".to_string()),
+                            _ => {}
+                        }
+                        let is_arg_like = match cn2.as_deref() {
+                            Some("arg") => true,
+                            Some(c) => c.starts_with("get_") && c.ends_with("_arg"),
+                            None => false,
+                        };
+                        if is_arg_like {
+                            let mut asub = Vec::new();
+                            walk(x, &mut asub);
+                            if let Some(lit) = asub.iter().find(|y| kind(y) == "StringLiteral").and_then(|y| str_lit(y)) {
+                                return Some(lit);
+                            }
+                        }
+                    }
+                }
+                return None;
             }
             None
         };
@@ -1045,31 +1191,6 @@ fn handler_facts_from_objs(
                 if let Some(vname) = n.get("name").and_then(|v| v.as_str()) {
                     if let Some(lit) = arg_literal(n) {
                         var_field.insert(vname.to_string(), lit);
-                    } else {
-                        // TRY_RESULT-style converter binding:
-                        // varname is conventionally the documented
-                        // field (photo = get_input_chat_photo(...),
-                        // result = get_inline_query_result(...)).
-                        let mut sub = Vec::new();
-                        walk(n, &mut sub);
-                        let stem = vname
-                            .strip_prefix("r_")
-                            .unwrap_or(vname)
-                            .trim_end_matches(|c: char| c.is_ascii_digit());
-                        let converter_hit = sub.iter().any(|x| {
-                            callee_name(x).is_some_and(|c| c.starts_with("get_") && c.contains(stem))
-                        });
-                        if converter_hit {
-                            // TRY_RESULT temp vars are named
-                            // r_<field><line>; normalize to the field.
-                            let field = vname
-                                .strip_prefix("r_")
-                                .unwrap_or(vname)
-                                .trim_end_matches(|c: char| c.is_ascii_digit())
-                                .to_string();
-                            var_field.insert(vname.to_string(), field.clone());
-                            converter_bound.insert(field);
-                        }
                     }
                 }
             } else if kind(n) == "BinaryOperator"
@@ -1127,17 +1248,49 @@ fn handler_facts_from_objs(
                 };
                 if let (Some(vname), Some(rhs)) = (target_var, rhs) {
                     if !var_field.contains_key(&vname) {
-                        let mut sub = Vec::new();
-                        walk(rhs, &mut sub);
-                        if let Some(f) = sub.iter().find_map(|x| {
-                            if kind(x) == "DeclRefExpr" {
-                                decl_ref_name(x).and_then(|r| var_field.get(&r).cloned())
-                            } else {
-                                None
+                        // Only copy-shaped RHS propagate bindings
+                        // (bare variable or move_as_ok_unsafe() on a
+                        // bound temp). Composite initializers
+                        // (make_object<...> aggregating several
+                        // fields) must NOT bind the aggregate var to
+                        // a sub-field.
+                        fn unwrap_copy<'a>(mut v: &'a Value) -> &'a Value {
+                            loop {
+                                match kind(v) {
+                                    "ImplicitCastExpr" | "MaterializeTemporaryExpr" | "CXXBindTemporaryExpr" | "ExprWithCleanups" => {
+                                        match v.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()) {
+                                            Some(inner) => v = inner,
+                                            None => return v,
+                                        }
+                                    }
+                                    "CXXConstructExpr" => {
+                                        match v.get("inner").and_then(|i| i.as_array()) {
+                                            Some(a) if a.len() == 1 => v = &a[0],
+                                            Some(a) if a.len() == 2 => v = &a[1],
+                                            _ => return v,
+                                        }
+                                    }
+                                    _ => return v,
+                                }
                             }
-                        }) {
-                            var_field.insert(vname, f);
-                            added = true;
+                        }
+                        let root = unwrap_copy(rhs);
+                        let is_copy_shape = kind(root) == "DeclRefExpr"
+                            || (matches!(kind(root), "CallExpr" | "CXXMemberCallExpr")
+                                && callee_name(root).as_deref() == Some("move_as_ok_unsafe"));
+                        if is_copy_shape {
+                            let mut sub = Vec::new();
+                            walk(rhs, &mut sub);
+                            if let Some(f) = sub.iter().find_map(|x| {
+                                if kind(x) == "DeclRefExpr" {
+                                    decl_ref_name(x).and_then(|r| var_field.get(&r).cloned())
+                                } else {
+                                    None
+                                }
+                            }) {
+                                var_field.insert(vname, f);
+                                added = true;
+                            }
                         }
                     }
                 }
@@ -1146,6 +1299,33 @@ fn handler_facts_from_objs(
                 break;
             }
         }
+
+    // Converter fallback bindings for vars still unbound after
+    // literal+propagation passes: TRY_RESULT(photo,
+    // get_input_chat_photo(...)) / result=get_inline_query_result
+    // - varname (temp-normalized) is the documented field.
+    for n in &nodes {
+        if kind(n) == "VarDecl" {
+            if let Some(vname) = n.get("name").and_then(|v| v.as_str()) {
+                if !var_field.contains_key(vname) {
+                    let stem = vname
+                        .strip_prefix("r_")
+                        .unwrap_or(vname)
+                        .trim_end_matches(|c: char| c.is_ascii_digit());
+                    let mut sub = Vec::new();
+                    walk(n, &mut sub);
+                    let converter_hit = sub.iter().any(|x| {
+                        callee_name(x).is_some_and(|c| c.starts_with("get_") && c.contains(stem))
+                    });
+                    if converter_hit {
+                        let field = stem.to_string();
+                        var_field.insert(vname.to_string(), field.clone());
+                        converter_bound.insert(field);
+                    }
+                }
+            }
+        }
+    }
 
     // Primary TL request types: make_object<td_api::X> passed as
     // the first argument of send_request/do_send_request/
@@ -1166,7 +1346,7 @@ fn handler_facts_from_objs(
         fn unwrap<'a>(mut v: &'a Value) -> &'a Value {
             loop {
                 match kind(v) {
-                    "ImplicitCastExpr" | "MaterializeTemporaryExpr" | "CXXBindTemporaryExpr" => {
+                    "ImplicitCastExpr" | "MaterializeTemporaryExpr" | "CXXBindTemporaryExpr" | "ExprWithCleanups" => {
                         match v.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()) {
                             Some(inner) => v = inner,
                             None => return v,
@@ -1202,9 +1382,25 @@ fn handler_facts_from_objs(
             // identity through recursion (Query-overload location
             // construction: to_double(latitude_var)).
             if let Some(cn) = callee_name(root) {
-                if cn.contains("to_double") || cn.contains("to_integer") {
+                if cn.contains("to_double") || cn.contains("to_integer") || cn == "move" {
                     if let Some(inner_arg) = root.get("inner").and_then(|i| i.as_array()).and_then(|a| a.get(1)) {
                         return trace_arg_rec(inner_arg, var_field, arg_literal);
+                    }
+                }
+                // Member .str() on a bound var: trace the object var.
+                if cn == "str" {
+                    if let Some(obj) = root.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()) {
+                        let mut sub = Vec::new();
+                        walk(obj, &mut sub);
+                        for x in &sub {
+                            if kind(x) == "DeclRefExpr" {
+                                if let Some(rname) = decl_ref_name(x) {
+                                    if let Some(f) = var_field.get(&rname) {
+                                        return Some(f.clone());
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -1296,55 +1492,92 @@ fn handler_facts_from_objs(
         collect_outermost_make_object(first_arg, 0, &mut best_depth, &mut outermost);
         for (node, name) in outermost {
             primary_request_types.insert(name.clone());
-            // Positional field tracing for renamed TL fields
-            // (user_id -> bot_user_id): each explicit make_object
-            // argument traced to a documented field via var
-            // bindings or inline arg() reads.
-            // Trace ONLY the arg's root expression (through cast/
-            // materialize wrappers): a variable, or an inline
-            // arg()/get_*_arg() call. Composite subtrees (nested
-            // make_object payloads, delegate calls) trace to None -
-            // their first variable is a sub-component, not the
-            // positional field identity.
-            let fields: Vec<Option<String>> = node
-                .get("inner")
-                .and_then(|i| i.as_array())
-                .map(|a| a.iter().skip(1).map(|arg| trace_arg(arg)).collect())
-                .unwrap_or_default();
-            primary_constructions.push(PrimaryConstruction { ctor: name, line: line_of(node), fields });
         }
     }
-    // General construction recording (depth-2 positional source):
-    // every genuine make_object call in this dump, traced the same
-    // root-only way. Deduped against dispatch-site constructions
-    // by (ctor, line). Nested payload constructions recorded here
-    // let the comparator stitch documented fields into nested TL
-    // types (venue/location inside inputMessageVenue etc.).
+    // General construction recording (depth-2/3 positional source):
+    // every genuine make_object call, attributed to its containing
+    // function definition and recorded with that definition's
+    // parameter-type signature - overloads merged by name in
+    // delegate dumps (get_location Query vs JsonObject) stay
+    // separable. Deduped by (ctor, line, sig).
     {
-        let mut seen: std::collections::HashSet<(String, Option<u64>)> = primary_constructions
-            .iter()
-            .map(|c| (c.ctor.clone(), c.line))
-            .collect();
+        let mut seen: std::collections::HashSet<(String, Option<u64>, String)> = std::collections::HashSet::new();
+        let mut fn_defs: Vec<&Value> = Vec::new();
+        for n in &nodes {
+            if kind(n) == "CXXMethodDecl"
+                && n.get("inner")
+                    .and_then(|i| i.as_array())
+                    .is_some_and(|a| a.iter().any(|c| kind(c) == "CompoundStmt"))
+            {
+                fn_defs.push(n);
+            }
+        }
+        if fn_defs.is_empty() {
+            fn_defs = nodes.iter().copied().collect();
+        }
+        for fdef in &fn_defs {
+            let sig: Vec<String> = fdef
+                .get("inner")
+                .and_then(|i| i.as_array())
+                .map(|a| {
+                    a.iter()
+                        .filter(|c| kind(c) == "ParmVarDecl")
+                        .map(|p| {
+                            p.get("type")
+                                .and_then(|t| t.get("qualType"))
+                                .and_then(|q| q.as_str())
+                                .map(normalize_type_sig)
+                                .unwrap_or_default()
+                        })
+                        .collect()
+                })
+                .unwrap_or_default();
+            let sig_key = sig.join(",");
+            let mut sub = Vec::new();
+            walk(fdef, &mut sub);
+            for n in sub {
+                if !matches!(kind(n), "CallExpr" | "CXXMemberCallExpr") {
+                    continue;
+                }
+                if callee_name(n).as_deref() != Some("make_object") {
+                    continue;
+                }
+                let Some(ctor) = make_object_ctor(n) else { continue };
+                let line = line_of(n);
+                if !seen.insert((ctor.clone(), line, sig_key.clone())) {
+                    continue;
+                }
+                let fields: Vec<Option<String>> = n
+                    .get("inner")
+                    .and_then(|i| i.as_array())
+                    .map(|a| a.iter().skip(1).map(|arg| trace_arg(arg)).collect())
+                    .unwrap_or_default();
+                primary_constructions.push(PrimaryConstruction { ctor, line, sig: sig.clone(), direct: true, fields });
+            }
+        }
+    }
+    // Call-site signatures for overload matching: (callee,
+    // normalized first-arg type) for every call in this dump.
+    let call_sigs: Vec<CallSig> = {
+        let mut set: BTreeSet<(String, String)> = BTreeSet::new();
         for n in &nodes {
             if !matches!(kind(n), "CallExpr" | "CXXMemberCallExpr") {
                 continue;
             }
-            if callee_name(n).as_deref() != Some("make_object") {
-                continue;
-            }
-            let Some(ctor) = make_object_ctor(n) else { continue };
-            let line = line_of(n);
-            if !seen.insert((ctor.clone(), line)) {
-                continue;
-            }
-            let fields: Vec<Option<String>> = n
+            let Some(callee) = callee_name(n) else { continue };
+            let arg0_type = n
                 .get("inner")
                 .and_then(|i| i.as_array())
-                .map(|a| a.iter().skip(1).map(|arg| trace_arg(arg)).collect())
+                .and_then(|a| a.get(1))
+                .and_then(|a| a.get("type"))
+                .and_then(|t| t.get("qualType"))
+                .and_then(|q| q.as_str())
+                .map(normalize_type_sig)
                 .unwrap_or_default();
-            primary_constructions.push(PrimaryConstruction { ctor, line, fields });
+            set.insert((callee, arg0_type));
         }
-    }
+        set.into_iter().map(|(callee, arg0_type)| CallSig { callee, arg0_type }).collect()
+    };
 
     for n in nodes.iter().copied() {
         if !matches!(kind(n), "CallExpr" | "CXXMemberCallExpr") {
@@ -1672,6 +1905,7 @@ fn handler_facts_from_objs(
         answer_kinds,
         primary_request_types: primary_request_types.into_iter().collect(),
         primary_constructions,
+        call_sigs,
         gate_fields,
         converted_fields,
     }
@@ -1877,6 +2111,7 @@ fn handler_facts(
                 answer_kinds: vec![],
                 primary_request_types: vec![],
                 primary_constructions: vec![],
+                call_sigs: vec![],
                 gate_fields: vec![],
                 converted_fields: vec![],
             },
@@ -2559,6 +2794,7 @@ fn main() {
                 answer_kinds: facts.answer_kinds.clone(),
                 primary_request_types: facts.primary_request_types.clone(),
                 primary_constructions: facts.primary_constructions.clone(),
+                call_sigs: facts.call_sigs.clone(),
                 gate_fields: facts.gate_fields.clone(),
                 converted_fields: facts.converted_fields.clone(),
                 registered_name: reg_name.clone(),
@@ -2580,7 +2816,7 @@ fn main() {
     // reachable from each handler, attributed via the chain.
     {
         use std::collections::HashMap as StdMap;
-        let mut fn_cache: StdMap<String, (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<PrimaryConstruction>)> = StdMap::new();
+        let mut fn_cache: StdMap<String, (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<PrimaryConstruction>, Vec<CallSig>)> = StdMap::new();
         let collect_delegates = |methods: &[MethodFact]| -> Vec<String> {
             let mut set = BTreeSet::new();
             for m in methods {
@@ -2607,16 +2843,16 @@ fn main() {
             frontier.clear();
             let results = parallel_map(wanted, 8, |callee| {
                 let (facts, diags) = handler_facts(&ctx, callee, &helper_kind, &consts);
-                (callee.clone(), facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, facts.gate_fields, facts.converted_fields, facts.primary_constructions, diags)
+                (callee.clone(), facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, facts.gate_fields, facts.converted_fields, facts.primary_constructions, facts.call_sigs, diags)
             });
-            for (callee, reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs, diags) in results {
+            for (callee, reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs, css, diags) in results {
                 diagnostics.extend(diags);
                 for d in &dels {
                     if !fn_cache.contains_key(d) {
                         frontier.insert(d.clone());
                     }
                 }
-                fn_cache.insert(callee, (reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs));
+                fn_cache.insert(callee, (reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs, css));
             }
         }
         if !frontier.is_empty() {
@@ -2636,7 +2872,7 @@ fn main() {
                 if !visited.insert(callee.clone()) {
                     continue;
                 }
-                if let Some((reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs)) = fn_cache.get(&callee) {
+                if let Some((reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs, css)) = fn_cache.get(&callee) {
                     // Delegate-reachable callbacks (e.g. copyMessage
                     // -> do_send_message -> TdOnSendMessageCallback)
                     // seed the callback BFS below.
@@ -2664,8 +2900,15 @@ fn main() {
                         }
                     }
                     for pc in pcs {
-                        if !m.primary_constructions.iter().any(|e| e.ctor == pc.ctor && e.line == pc.line) {
-                            m.primary_constructions.push(pc.clone());
+                        if !m.primary_constructions.iter().any(|e| e.ctor == pc.ctor && e.line == pc.line && e.sig == pc.sig) {
+                            let mut npc = pc.clone();
+                            npc.direct = false;
+                            m.primary_constructions.push(npc);
+                        }
+                    }
+                    for cs in css {
+                        if !m.call_sigs.contains(cs) {
+                            m.call_sigs.push(cs.clone());
                         }
                     }
                     for r in reqs {

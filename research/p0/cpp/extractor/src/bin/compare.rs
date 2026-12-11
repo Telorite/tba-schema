@@ -515,7 +515,24 @@ fn main() {
                     // inside venue). BFS over ctor field types for
                     // two levels below the matched ctor; only
                     // unanimous (docfield -> TL ty) mappings count.
+                    // Signature-grouped nested credit: constructions
+                    // are grouped by (ctor, containing-function
+                    // signature); a group credits only if it is
+                    // handler-direct or its first-parameter family
+                    // matches a call-site signature recorded for a
+                    // callee naming that ctor (get_location⟶location).
+                    // This separates overloads merged by name in
+                    // delegate dumps (Query vs JsonObject).
                     let pos_map2: BTreeMap<String, String> = {
+                        fn sig_family(sig0: &str) -> String {
+                            if sig0.contains("Query") {
+                                "query".to_string()
+                            } else if sig0.contains("JsonObject") {
+                                "jsonobject".to_string()
+                            } else {
+                                sig0.to_ascii_lowercase()
+                            }
+                        }
                         let mut cand: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
                         if let Some(c) = matched_ctor {
                             let ctor_name = norm_name(&s(c, "name"));
@@ -525,14 +542,26 @@ fn main() {
                                 .collect();
                             let mut visited: BTreeSet<String> = BTreeSet::new();
                             visited.insert(ctor_name.clone());
+                            // (ctor, sig_family) -> direct?
+                            let call_families: Vec<(String, String)> = arr(o, "call_sigs")
+                                .iter()
+                                .map(|cs| (norm_name(&s(cs, "callee")), sig_family(&s(cs, "arg0_type"))))
+                                .collect();
                             for _level in 0..2 {
                                 let mut next_frontier: BTreeSet<String> = BTreeSet::new();
+                                // Group constructions by (ctor, sig).
+                                let mut groups: BTreeMap<(String, String, bool), Vec<&Value>> = BTreeMap::new();
                                 for pc in arr(o, "primary_constructions") {
                                     let pc_ctor_norm = norm_name(&s(pc, "ctor"));
                                     if visited.contains(&pc_ctor_norm) || !frontier_tys.contains(&pc_ctor_norm) {
                                         continue;
                                     }
-                                    let Some(inner) = tl_by_name.get(&pc_ctor_norm) else { continue };
+                                    let sig0 = arr(pc, "sig").first().and_then(|v| v.as_str()).unwrap_or("");
+                                    let direct = pc.get("direct").and_then(|v| v.as_bool()).unwrap_or(false);
+                                    groups.entry((pc_ctor_norm, sig0.to_string(), direct)).or_default().push(pc);
+                                }
+                                for ((pc_ctor_norm, sig0, direct), pcs) in &groups {
+                                    let Some(inner) = tl_by_name.get(pc_ctor_norm) else { continue };
                                     let inner_fields: Vec<String> = arr(inner, "fields")
                                         .iter()
                                         .map(|f| s(f, "ty"))
@@ -542,12 +571,24 @@ fn main() {
                                             tl_ty.trim_start_matches("vector<").trim_end_matches('>'),
                                         ));
                                     }
-                                    for (pos, f) in arr(pc, "fields").iter().enumerate() {
-                                        if let Some(doc_field) = f.as_str() {
-                                            if let Some(tl_ty) = inner_fields.get(pos) {
-                                                cand.entry(norm_name(doc_field))
-                                                    .or_default()
-                                                    .insert(tl_ty.clone());
+                                    let fam = sig_family(sig0);
+                                    let group_ok = *direct
+                                        || call_families.iter().any(|(callee, cfam)| {
+                                            cfam == &fam
+                                                && (callee.contains(pc_ctor_norm.as_str())
+                                                    || pc_ctor_norm.contains(callee.as_str()))
+                                        });
+                                    if !group_ok {
+                                        continue;
+                                    }
+                                    for pc in pcs {
+                                        for (pos, f) in arr(pc, "fields").iter().enumerate() {
+                                            if let Some(doc_field) = f.as_str() {
+                                                if let Some(tl_ty) = inner_fields.get(pos) {
+                                                    cand.entry(norm_name(doc_field))
+                                                        .or_default()
+                                                        .insert(tl_ty.clone());
+                                                }
                                             }
                                         }
                                     }
@@ -775,7 +816,7 @@ fn main() {
                                                         let string_id_elem = elem_kind == "string"
                                                             && (inner_ty.starts_with("int")
                                                                 || inner_ty == "long");
-                                                        if string_id_elem && conversion_evidenced {
+                                                        if string_id_elem && (conversion_evidenced || has_converter_read) {
                                                             any_compared = true;
                                                         } else if !matches!(elem_kind, "reference" | "or")
                                                             && !string_id_elem

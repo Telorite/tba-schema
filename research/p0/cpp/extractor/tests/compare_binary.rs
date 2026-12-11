@@ -192,7 +192,9 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             {"name": "fakeNested", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("latitude", json!({"kind": "float"})), arg("longitude", json!({"kind": "float"}))]},
             {"name": "fakeDeep", "hasMultipart": false, "return_type": {"kind": "bool"},
-             "args": [arg("latitude", json!({"kind": "float"})), arg("title", json!({"kind": "string"}))]}
+             "args": [arg("latitude", json!({"kind": "float"})), arg("title", json!({"kind": "string"}))]},
+            {"name": "fakeWrongSig", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("latitude", json!({"kind": "float"}))]}
         ],
         "objects": []
     });
@@ -222,8 +224,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
         let mut m = om("fakenested", json!([]), json!([]));
         m["primary_request_types"] = json!(["fakeEnvelope"]);
         m["primary_constructions"] = json!([
-            {"ctor": "fakeEnvelope", "line": 3, "fields": [null]},
-            {"ctor": "fakeVenue", "line": 4, "fields": ["latitude", "longitude", "title"]}
+            {"ctor": "fakeEnvelope", "line": 3, "direct": true, "sig": [], "fields": [null]},
+            {"ctor": "fakeVenue", "line": 4, "direct": true, "sig": [], "fields": ["latitude", "longitude", "title"]}
         ]);
         m
     };
@@ -231,10 +233,22 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
         let mut m = om("fakedeep", json!([]), json!([]));
         m["primary_request_types"] = json!(["fakeEnvelope2"]);
         m["primary_constructions"] = json!([
-            {"ctor": "fakeEnvelope2", "line": 3, "fields": [null]},
-            {"ctor": "fakeVenue2", "line": 4, "fields": [null, "title"]},
-            {"ctor": "fakeLocation2", "line": 5, "fields": ["latitude"]}
+            {"ctor": "fakeEnvelope2", "line": 3, "direct": true, "sig": [], "fields": [null]},
+            {"ctor": "fakeVenue2", "line": 4, "direct": true, "sig": [], "fields": [null, "title"]},
+            {"ctor": "fakeLocation2", "line": 5, "direct": true, "sig": [], "fields": ["latitude"]}
         ]);
+        m
+    };
+    let fake_wrong_sig = {
+        let mut m = om("fakewrongsig", json!([]), json!([]));
+        m["primary_request_types"] = json!(["fakeEnvelope3"]);
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeEnvelope3", "line": 3, "direct": true, "sig": [], "fields": [null]},
+            {"ctor": "fakeVenue3", "line": 4, "direct": false, "sig": ["JsonObject&"], "fields": ["latitude"]}
+        ]);
+        // Handler calls the Query overload only - the JsonObject
+        // construction merged downstream must NOT credit.
+        m["call_sigs"] = json!([{"callee": "get_fakeVenue3", "arg0_type": "Query*"}]);
         m
     };
     let fake_converted = {
@@ -279,7 +293,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             fake_converted,
             om("fakeunconverted", json!([]), json!([])),
             fake_nested,
-            fake_deep
+            fake_deep,
+            fake_wrong_sig
         ],
         "serializers": [],
         "tl_constructors": [
@@ -300,7 +315,9 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             ctor("fakeVenue", json!([{"name": "latitude", "ty": "double"}, {"name": "longitude", "ty": "double"}, {"name": "title", "ty": "string"}])),
             ctor("fakeEnvelope2", json!([{"name": "venue", "ty": "fakeVenue2"}])),
             ctor("fakeVenue2", json!([{"name": "location", "ty": "fakeLocation2"}, {"name": "title", "ty": "string"}])),
-            ctor("fakeLocation2", json!([{"name": "latitude", "ty": "double"}]))
+            ctor("fakeLocation2", json!([{"name": "latitude", "ty": "double"}])),
+            ctor("fakeEnvelope3", json!([{"name": "venue", "ty": "fakeVenue3"}])),
+            ctor("fakeVenue3", json!([{"name": "latitude", "ty": "double"}]))
         ],
         "diagnostics": [], "consts": {}, "source": {}
     });
@@ -339,5 +356,6 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeNested", "tl_schema"), "Equal", "depth-2 nested positional presence (schema)");
     assert_eq!(verdict("fakeDeep", "tl_field_types"), "Equal", "depth-3 nested positional latitude via location");
     assert_eq!(verdict("fakeDeep", "tl_schema"), "Equal", "depth-3 nested positional presence (schema)");
+    assert_eq!(verdict("fakeWrongSig", "tl_field_types"), "Unknown", "wrong-overload downstream construction must not credit");
     let _ = std::fs::remove_dir_all(&dir);
 }
