@@ -252,18 +252,27 @@ fn main() {
                             })
                             .map(|dep| format!("condition on {} via {} guards {}", s(dep, "condition_field"), s(dep, "condition_kind"), arr(dep, "conditioned_fields").iter().filter_map(|f| f.as_str()).collect::<Vec<_>>().join(",")))
                             .collect();
+                        // Only dialog-relevant rejects credit
+                        // operational: messages naming the chat/
+                        // member/dialog validation (existence and
+                        // type checks), not unrelated state such
+                        // as permission or content rejects.
+                        let dialog_relevant = |m: &str| {
+                            let l = m.to_ascii_lowercase();
+                            l.contains("chat") || l.contains("member") || l.contains("dialog")
+                        };
                         let mut td_rejects: Vec<String> = Vec::new();
                         for f in arr(o, "tdlib_validation") {
                             for r in arr(f, "rejects") {
                                 let m = s(r, "message");
-                                if !m.is_empty() {
+                                if !m.is_empty() && dialog_relevant(&m) {
                                     td_rejects.push(m);
                                 }
                             }
                             for d2 in arr(f, "deeper") {
                                 for r in arr(d2, "rejects") {
                                     let m = s(r, "message");
-                                    if !m.is_empty() {
+                                    if !m.is_empty() && dialog_relevant(&m) {
                                         td_rejects.push(m);
                                     }
                                 }
