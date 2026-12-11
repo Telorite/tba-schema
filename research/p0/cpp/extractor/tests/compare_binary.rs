@@ -108,9 +108,11 @@ fn field_exact_serializer_match_and_superset_guard() {
             "return_type": {"kind": "reference", "name": ret}, "args": []})
     };
     let documented = json!({
-        "methods": [m("fakeExact", "OwnedFake"), m("fakeSuperset", "OwnedFake"), m("fakeDisjoint", "OwnedFake")],
+        "methods": [m("fakeExact", "OwnedFake"), m("fakeSuperset", "OwnedFake"), m("fakeDisjoint", "OwnedFake"), m("fakeFull", "FullFakeInfo"), m("fakeFullOff", "FullFakeInfo")],
         "objects": [{"name": "OwnedFake", "data": {"fields": [
-            {"name": "total_count"}, {"name": "gifts"}]}}]
+            {"name": "total_count"}, {"name": "gifts"}]}},
+            {"name": "FullFakeInfo", "data": {"fields": [
+                {"name": "id"}, {"name": "name"}]}}]
     });
     let ser = |cls: &str, keys: &[&str]| {
         json!({"class": cls, "store_kind": "object",
@@ -123,17 +125,25 @@ fn field_exact_serializer_match_and_superset_guard() {
             "dependencies": [], "answer_kinds": [], "callbacks": [],
             "callback_result_types": []})
     };
+    let fake_full = {
+        let mut m = om("fakefull", json!(["JsonFullFake"]));
+        m["full_mode_serializers"] = json!(["JsonFullFake"]);
+        m
+    };
     let observed = json!({
         "helpers": [],
         "methods": [
             om("fakeexact", json!(["JsonReceivedFake"])),
             om("fakesuperset", json!(["JsonBigFake"])),
-            om("fakedisjoint", json!(["JsonOtherFake"]))
+            om("fakedisjoint", json!(["JsonOtherFake"])),
+            fake_full,
+            om("fakefulloff", json!(["JsonFullFake"]))
         ],
         "serializers": [
             ser("JsonReceivedFake", &["total_count", "gifts"]),
             ser("JsonBigFake", &["total_count", "gifts", "extra_full_only"]),
-            ser("JsonOtherFake", &["unrelated"])
+            ser("JsonOtherFake", &["unrelated"]),
+            ser("JsonFullFake", &["id", "name", "extra_full"])
         ],
         "diagnostics": [], "consts": {}, "source": {}
     });
@@ -159,6 +169,8 @@ fn field_exact_serializer_match_and_superset_guard() {
     assert_eq!(verdict("fakeExact"), "Equal", "exact field-set match under wrapper name");
     assert_eq!(verdict("fakeSuperset"), "Unknown", "superset serializer must not claim Different");
     assert_eq!(verdict("fakeDisjoint"), "Different", "disjoint serializer is a name-level signal");
+    assert_eq!(verdict("fakeFull"), "Equal", "full-mode superset serializer credits");
+    assert_eq!(verdict("fakeFullOff"), "Unknown", "superset without full-mode evidence stays Unknown");
     let _ = std::fs::remove_dir_all(&dir);
 }
 

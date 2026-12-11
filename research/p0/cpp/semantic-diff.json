@@ -56,8 +56,7 @@
     "prop:required=NotApplicable": 1042,
     "prop:required=Unknown": 300,
     "prop:return_type=Different": 2,
-    "prop:return_type=Equal": 190,
-    "prop:return_type=Unknown": 2,
+    "prop:return_type=Equal": 192,
     "prop:sentinel=NotApplicable": 2038,
     "prop:sentinel=Unknown": 1,
     "prop:serialization_condition=NotApplicable": 2039,
@@ -165431,7 +165430,7 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=ChatFullInfo; observed response_serializers=[\"Chat\"]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165704,7 +165703,7 @@
         },
         "return_type": {
           "detail": "documented return kind=reference name=BotFullInfo; observed response_serializers=[\"User\"]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",

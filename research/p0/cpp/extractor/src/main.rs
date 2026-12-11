@@ -476,6 +476,7 @@ struct MethodFact {
     primary_request_types: Vec<String>,
     primary_constructions: Vec<PrimaryConstruction>,
     call_sigs: Vec<CallSig>,
+    full_mode_serializers: Vec<String>,
     gate_fields: Vec<String>,
     converted_fields: Vec<String>,
     direct_request_types: Vec<String>,
@@ -957,6 +958,7 @@ struct HandlerFacts {
     call_sigs: Vec<CallSig>,
     gate_fields: Vec<String>,
     converted_fields: Vec<String>,
+    full_mode_serializers: Vec<String>,
 }
 
 fn handler_facts_from_objs(
@@ -2012,6 +2014,39 @@ fn handler_facts_from_objs(
         (fields_set.into_iter().collect::<Vec<String>>(), converted_set.into_iter().collect::<Vec<String>>())
     };
 
+    // Full-mode serializer evidence: Json* constructions with a
+    // literal true boolean argument (JsonChat(..., is_full=true)
+    // in return_chat_full_info). Such serializers emit their
+    // full-mode field union at this call site.
+    let full_mode_serializers: Vec<String> = {
+        let mut acc = BTreeSet::new();
+        for n in &nodes {
+            if !matches!(kind(n), "CXXConstructExpr" | "CallExpr" | "CXXMemberCallExpr" | "CXXTemporaryObjectExpr") {
+                continue;
+            }
+            let qt = n
+                .get("type")
+                .and_then(|t| t.get("qualType"))
+                .and_then(|q| q.as_str())
+                .unwrap_or("");
+            let Some(pos) = qt.find("Json") else { continue };
+            let rest = &qt[pos + 4..];
+            let name: String = rest.chars().take_while(|c| c.is_ascii_alphanumeric() || *c == '_').collect();
+            if name.is_empty() || !name.chars().next().is_some_and(|c| c.is_ascii_uppercase()) {
+                continue;
+            }
+            let mut sub = Vec::new();
+            walk(n, &mut sub);
+            let has_true = sub.iter().any(|x| {
+                kind(x) == "CXXBoolLiteralExpr" && x.get("value").and_then(|v| v.as_bool()) == Some(true)
+            });
+            if has_true && !matches!(name.as_str(), "Value" | "Bool" | "String" | "Number" | "Null" | "Object" | "Array" | "True" | "False" | "able") {
+                acc.insert(format!("Json{name}"));
+            }
+        }
+        acc.into_iter().collect()
+    };
+
     let mut dependencies = Vec::new();
     collect_dependencies(&arr, helpers, consts, &|v| line_of(v), &mut dependencies);
     let callback_result_types: Vec<String> = {
@@ -2121,6 +2156,7 @@ fn handler_facts_from_objs(
         call_sigs,
         gate_fields,
         converted_fields,
+        full_mode_serializers,
     }
 }
 
@@ -2327,6 +2363,7 @@ fn handler_facts(
                 call_sigs: vec![],
                 gate_fields: vec![],
                 converted_fields: vec![],
+                full_mode_serializers: vec![],
             },
             vec![format!("handler {handler}: dump failed: {e}")],
         ),
@@ -3010,6 +3047,7 @@ fn main() {
                 call_sigs: facts.call_sigs.clone(),
                 gate_fields: facts.gate_fields.clone(),
                 converted_fields: facts.converted_fields.clone(),
+                full_mode_serializers: facts.full_mode_serializers.clone(),
                 registered_name: reg_name.clone(),
                 handler: handler.clone(),
                 provenance_line: *line,
@@ -3029,7 +3067,7 @@ fn main() {
     // reachable from each handler, attributed via the chain.
     {
         use std::collections::HashMap as StdMap;
-        let mut fn_cache: StdMap<String, (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<PrimaryConstruction>, Vec<CallSig>)> = StdMap::new();
+        let mut fn_cache: StdMap<String, (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<PrimaryConstruction>, Vec<CallSig>, Vec<String>)> = StdMap::new();
         let collect_delegates = |methods: &[MethodFact]| -> Vec<String> {
             let mut set = BTreeSet::new();
             for m in methods {
@@ -3056,16 +3094,16 @@ fn main() {
             frontier.clear();
             let results = parallel_map(wanted, 8, |callee| {
                 let (facts, diags) = handler_facts(&ctx, callee, &helper_kind, &consts);
-                (callee.clone(), facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, facts.gate_fields, facts.converted_fields, facts.primary_constructions, facts.call_sigs, diags)
+                (callee.clone(), facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, facts.gate_fields, facts.converted_fields, facts.primary_constructions, facts.call_sigs, facts.full_mode_serializers, diags)
             });
-            for (callee, reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs, css, diags) in results {
+            for (callee, reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs, css, fms, diags) in results {
                 diagnostics.extend(diags);
                 for d in &dels {
                     if !fn_cache.contains_key(d) {
                         frontier.insert(d.clone());
                     }
                 }
-                fn_cache.insert(callee, (reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs, css));
+                fn_cache.insert(callee, (reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs, css, fms));
             }
         }
         if !frontier.is_empty() {
@@ -3085,7 +3123,7 @@ fn main() {
                 if !visited.insert(callee.clone()) {
                     continue;
                 }
-                if let Some((reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs, css)) = fn_cache.get(&callee) {
+                if let Some((reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs, css, fms)) = fn_cache.get(&callee) {
                     // Delegate-reachable callbacks (e.g. copyMessage
                     // -> do_send_message -> TdOnSendMessageCallback)
                     // seed the callback BFS below.
@@ -3097,6 +3135,11 @@ fn main() {
                     for ak in aks {
                         if !m.answer_kinds.contains(ak) {
                             m.answer_kinds.push(ak.clone());
+                        }
+                    }
+                    for fm in fms {
+                        if !m.full_mode_serializers.contains(fm) {
+                            m.full_mode_serializers.push(fm.clone());
                         }
                     }
                     // Query-forwarding gate union: delegates receiving
@@ -3123,6 +3166,11 @@ fn main() {
                     for cs in css {
                         if !m.call_sigs.contains(cs) {
                             m.call_sigs.push(cs.clone());
+                        }
+                    }
+                    for fm in fms {
+                        if !m.full_mode_serializers.contains(fm) {
+                            m.full_mode_serializers.push(fm.clone());
                         }
                     }
                     for r in reqs {
@@ -3157,7 +3205,7 @@ fn main() {
     // callback). Expand the reachable callback graph to a
     // fixpoint with memoization per class name.
     {
-        let mut cb_facts: std::collections::HashMap<String, (Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>)> =
+        let mut cb_facts: std::collections::HashMap<String, (Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>)> =
             std::collections::HashMap::new();
         let mut queue: std::collections::VecDeque<String> = std::collections::VecDeque::new();
         for m in &methods {
@@ -3176,6 +3224,7 @@ fn main() {
             let mut outgoing: Vec<String> = Vec::new();
             let mut result_types: Vec<String> = Vec::new();
             let mut answer_kinds: Vec<String> = Vec::new();
+            let mut full_modes: Vec<String> = Vec::new();
             for filter in [format!("Client::{cb}"), cb.clone()] {
                 match ctx.dump(&filter) {
                     Ok(objs) => {
@@ -3185,6 +3234,7 @@ fn main() {
                         outgoing = f.callbacks;
                         result_types = f.callback_result_types;
                         answer_kinds = f.answer_kinds;
+                        full_modes = f.full_mode_serializers;
                         // Expand return_* answer helpers called from
                         // callback bodies (return_gifts,
                         // return_received_gifts, return_chat_full_info,
@@ -3192,6 +3242,35 @@ fn main() {
                         // one hop below the callback.
                         let mut ret_callees: BTreeSet<String> = BTreeSet::new();
                         {
+                            // Filtered dumps can prune nested lambda
+                            // bodies (send_closure(&Client::return_*)
+                            // inside on_result lambdas): also text-scan
+                            // the class definition in Client.cpp.
+                            let cpp_text = std::fs::read_to_string(&client_cpp).unwrap_or_default();
+                            if let Some(pos) = cpp_text.find(&format!("class Client::{cb}")) {
+                                let mut depth = 0i32;
+                                let mut started = false;
+                                let mut end = pos;
+                                for (i, ch) in cpp_text[pos..].char_indices() {
+                                    match ch {
+                                        '{' => { depth += 1; started = true; }
+                                        '}' => {
+                                            depth -= 1;
+                                            if started && depth == 0 {
+                                                end = pos + i;
+                                                break;
+                                            }
+                                        }
+                                        _ => {}
+                                    }
+                                }
+                                let seg = &cpp_text[pos..=end.min(cpp_text.len().saturating_sub(1))];
+                                for tok in seg.split(|c: char| !c.is_ascii_alphanumeric() && c != '_') {
+                                    if tok.starts_with("return_") && tok.len() > 7 {
+                                        ret_callees.insert(tok.to_string());
+                                    }
+                                }
+                            }
                             let arr = Value::Array(objs.clone());
                             let mut sub_nodes = Vec::new();
                             walk(&arr, &mut sub_nodes);
@@ -3199,6 +3278,15 @@ fn main() {
                                 if let Some(cn) = callee_name(n) {
                                     if cn.starts_with("return_") {
                                         ret_callees.insert(cn);
+                                    }
+                                }
+                                // Function-pointer references passed to
+                                // send_closure: &Client::return_chat_full_info.
+                                if kind(n) == "DeclRefExpr" {
+                                    if let Some(rname) = decl_ref_name(n) {
+                                        if rname.starts_with("return_") {
+                                            ret_callees.insert(rname);
+                                        }
                                     }
                                 }
                             }
@@ -3221,6 +3309,11 @@ fn main() {
                                         result_types.push(x);
                                     }
                                 }
+                                for x in rf.full_mode_serializers {
+                                    if !full_modes.contains(&x) {
+                                        full_modes.push(x);
+                                    }
+                                }
                             }
                         }
                         break;
@@ -3233,7 +3326,7 @@ fn main() {
                     queue.push_back(o.clone());
                 }
             }
-            cb_facts.insert(cb, (sers, reqs, outgoing, result_types, answer_kinds));
+            cb_facts.insert(cb, (sers, reqs, outgoing, result_types, answer_kinds, full_modes));
         }
         if !queue.is_empty() {
             diagnostics.push(format!(
@@ -3248,10 +3341,15 @@ fn main() {
                 if !visited.insert(cb.clone()) {
                     continue;
                 }
-                if let Some((sers, reqs, outgoing, rts, aks)) = cb_facts.get(&cb) {
+                if let Some((sers, reqs, outgoing, rts, aks, fms)) = cb_facts.get(&cb) {
                     for ak in aks {
                         if !m.answer_kinds.contains(ak) {
                             m.answer_kinds.push(ak.clone());
+                        }
+                    }
+                    for fm in fms {
+                        if !m.full_mode_serializers.contains(fm) {
+                            m.full_mode_serializers.push(fm.clone());
                         }
                     }
                     for r in rts {
@@ -4181,6 +4279,26 @@ void Client::answer_only(PromisedQueryPtr query) {
         assert_eq!(bc.fields.first().and_then(|f| f.as_deref()), Some("business_connection_id"), "business_connection->id_ trace: {:?}", bc.fields);
         let menu = facts.primary_constructions.iter().find(|c| c.ctor == "getMenuButton").expect("getMenuButton construction");
         assert_eq!(menu.fields.first().and_then(|f| f.as_deref()), Some("chat_id"), "explicit literal must win over convention: {:?}", menu.fields);
+    }
+
+    #[test]
+    fn full_mode_serializers_from_bool_true_construction() {
+        let fixture = vec![json!({"kind": "CXXMethodDecl", "name": "process_x", "inner": [
+            {"kind": "CompoundStmt", "inner": [
+                // JsonChat(chat_id, client, true, pinned) - full mode.
+                {"kind": "CXXConstructExpr", "type": {"qualType": "JsonChat"}, "inner": [
+                    declref("chat_id"),
+                    {"kind": "CXXBoolLiteralExpr", "value": true}
+                ]},
+                // Same serializer, mode false: not full-mode evidence.
+                {"kind": "CXXConstructExpr", "type": {"qualType": "JsonChat"}, "inner": [
+                    declref("chat_id"),
+                    {"kind": "CXXBoolLiteralExpr", "value": false}
+                ]}
+            ]}
+        ]})];
+        let facts = handler_facts_from_objs(&fixture, &HashMap::new(), &BTreeMap::new(), &|_| None);
+        assert_eq!(facts.full_mode_serializers, vec!["JsonChat".to_string()], "{:?}", facts.full_mode_serializers);
     }
 
     #[test]

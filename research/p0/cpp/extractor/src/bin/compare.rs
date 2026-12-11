@@ -408,7 +408,32 @@ fn main() {
                         if tl_result_match {
                             "Equal"
                         } else if !sers.is_empty() {
-                            if field_superset { "Unknown" } else { "Different" }
+                            // Full-mode superset: a serializer recorded
+                            // with a literal true mode argument at this
+                            // call chain emits its full-mode union here
+                            // (JsonChat is_full=true via
+                            // return_chat_full_info) - documented fields
+                            // subset + mode evidence = Equal.
+                            let full_mode_superset = ret_kind == "reference"
+                                && ret_refs.iter().any(|r| {
+                                    doc_obj_fields.get(&norm_name(r)).is_some_and(|df| {
+                                        sers.iter().any(|ser| {
+                                            ser_fields
+                                                .get(&norm_name(ser))
+                                                .is_some_and(|sf| df.is_subset(sf))
+                                                && arr(o, "full_mode_serializers").iter().any(|v| {
+                                                    v.as_str() == Some(format!("Json{ser}").as_str())
+                                                })
+                                        })
+                                    })
+                                });
+                            if full_mode_superset {
+                                "Equal"
+                            } else if field_superset {
+                                "Unknown"
+                            } else {
+                                "Different"
+                            }
                         } else {
                             "Unknown"
                         }

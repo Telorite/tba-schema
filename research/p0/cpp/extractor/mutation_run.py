@@ -125,6 +125,9 @@ MUTANTS = [
     ("M35-input-prefix-reference-disabled", "src/bin/compare.rs",
      'norm_name(base) == format!("input{}", norm_name(rn))',
      'norm_name(base) == format!("input_never{}", norm_name(rn))', 1),
+    ("M36-fullmode-superset-disabled", "src/bin/compare.rs",
+     'v.as_str() == Some(format!("Json{ser}").as_str())',
+     'v.as_str() == Some(format!("JsonNever{ser}").as_str())', 1),
 ]
 
 

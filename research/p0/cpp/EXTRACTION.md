@@ -180,7 +180,7 @@ target/debug/compare \
   on_message_send_succeeded answers JsonMessageId for
   copymessage and encodes JsonMessageId elements for
   forwardmessages/copymessages - Client.cpp:14261-14282):
-  return_type Equal 190 / Different 2 / Unknown 2. Wrapper
+  return_type Equal 192 / Different 2 / Unknown 0. Wrapper
   renames are evidenced at field level: a response serializer
   whose field-name set exactly equals the documented return
   object's fields proves the emitted shape (OwnedGifts vs
@@ -188,8 +188,14 @@ target/debug/compare \
   JsonBotInfoDescription, SentGuestMessage/
   SentWebAppMessage vs JsonInlineMessageId, ...); a strict
   superset serializer (JsonChat/JsonUser full-mode unions vs
-  ChatFullInfo/BotFullInfo) blocks Different but stays
-  Unknown - those are the 2 remaining Unknowns. The 2
+  ChatFullInfo/BotFullInfo) blocks Different and stays
+  Unknown unless the superset serializer is recorded with
+  full-mode evidence (literal true mode argument at a traced
+  construction in the method's callback chain:
+  JsonChat is_full=true via return_chat_full_info,
+  JsonUser bot-mode union for getMe) - with that evidence
+  the superset credits Equal (extras are conditional
+  fields already surfaced as object-level diffs). The 2
   Different are name-level signals: createForumTopic diverges
   at field level (documented ForumTopic has is_name_implicit,
   JsonForumTopicInfo does not); getChatMenuButton's documented
@@ -326,7 +332,7 @@ target/debug/compare \
   evidence: downstream-only presence, weak-reject required,
   doc-null bounds and string/bool defaults are Unknown by
   construction. Method assessments: multipart, return_type
-  (Equal 190 / Different 2 / Unknown 2 of 194; see above).
+  (Equal 192 / Different 2 / Unknown 0 of 194; see above).
 - Extractor: call-graph fixpoint downstream expansion (106 delegate
   functions cached, closure reached, budget not exhausted); td_api request
   types from make_object return types (191 methods, junk-free);
@@ -342,7 +348,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 34/34 compiled mutants detected (incl.
+- Mutation campaign: 35/35 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
@@ -356,7 +362,7 @@ target/debug/compare \
   supergroup-member-trace mutant M32,
   business-connection-member-trace mutant M33,
   byname-zero-overlap mutant M34, input-prefix-reference
-  mutant M35)
+  mutant M35, fullmode-superset mutant M36)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/
