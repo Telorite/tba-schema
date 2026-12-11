@@ -594,6 +594,8 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
     let mm_text = std::fs::read_to_string(server.join(mm_rel)).unwrap_or_default();
     let ftm_rel = "td/td/telegram/ForumTopicManager.cpp";
     let ftm_text = std::fs::read_to_string(server.join(ftm_rel)).unwrap_or_default();
+    let dm_rel = "td/td/telegram/DialogManager.cpp";
+    let dm_text = std::fs::read_to_string(server.join(dm_rel)).unwrap_or_default();
     // (tl_ctor, td_function, Requests anchor, source text, is_ban_class)
     // (tl_ctor, td_function, Requests anchor, source file,
     // with_deeper) - deeper hops are traced for the ban class
@@ -603,7 +605,7 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
     // edit paths go through other actors (Requests.cpp
     // EditMessageChecklistRequest, WidgetManager) and are
     // outside this bounded class.
-    let classes: [(&str, &str, &str, &str, bool); 20] = [
+    let classes: [(&str, &str, &str, &str, bool); 25] = [
         ("banChatMember", "DialogParticipantManager::ban_dialog_participant", "const td_api::banChatMember &request", dpm_rel, true),
         ("setChatMemberStatus", "DialogParticipantManager::set_dialog_participant_status", "td_api::setChatMemberStatus &request", dpm_rel, true),
         ("sendMessage", "MessagesManager::send_message", "td_api::sendMessage &request", mm_rel, false),
@@ -624,6 +626,11 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
         ("toggleForumTopicIsClosed", "ForumTopicManager::toggle_forum_topic_is_closed", "const td_api::toggleForumTopicIsClosed &request", ftm_rel, false),
         ("toggleGeneralForumTopicIsHidden", "ForumTopicManager::toggle_forum_topic_is_hidden", "const td_api::toggleGeneralForumTopicIsHidden &request", ftm_rel, false),
         ("deleteForumTopic", "ForumTopicManager::delete_forum_topic", "const td_api::deleteForumTopic &request", ftm_rel, false),
+        ("setChatTitle", "DialogManager::set_dialog_title", "td_api::setChatTitle &request", dm_rel, false),
+        ("setChatPhoto", "DialogManager::set_dialog_photo", "const td_api::setChatPhoto &request", dm_rel, false),
+        ("setChatDescription", "DialogManager::set_dialog_description", "td_api::setChatDescription &request", dm_rel, false),
+        ("setChatPermissions", "DialogManager::set_dialog_permissions", "const td_api::setChatPermissions &request", dm_rel, false),
+        ("leaveChat", "DialogParticipantManager::set_dialog_participant_status", "const td_api::leaveChat &request", dpm_rel, true),
     ];
     fn scan_rejects(text: &str, func: &str) -> Option<Vec<TdReject>> {
         let fpos = text.find(&format!("{func}("))?;
@@ -732,6 +739,8 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
             &mm_text
         } else if file_rel == ftm_rel {
             &ftm_text
+        } else if file_rel == dm_rel {
+            &dm_text
         } else {
             &dpm_text
         };
@@ -4434,12 +4443,17 @@ mod tests {
         )
         .unwrap();
         std::fs::write(
+            tele.join("DialogManager.cpp"),
+            "void DialogManager::set_dialog_title(DialogId dialog_id) {\n  if (!have_dialog) {\n    return promise.set_error(400, \"Chat not found\");\n  }\n  return promise.set_error(400, \"Title must be non-empty\");\n}\n",
+        )
+        .unwrap();
+        std::fs::write(
             tele.join("Requests.cpp"),
             "void Requests::on_request(uint64 id, const td_api::banChatMember &request) {}\nvoid Requests::on_request(uint64 id, td_api::setChatMemberStatus &request) {}\n",
         )
         .unwrap();
         let facts = td_validation_facts(&root);
-        assert_eq!(facts.len(), 10, "{facts:?}");
+        assert_eq!(facts.len(), 12, "{facts:?}");
         let ban = facts.iter().find(|f| f.tl_ctor == "banChatMember").expect("ban class");
         assert_eq!(ban.td_function, "DialogParticipantManager::ban_dialog_participant");
         assert_eq!(ban.requests_line, Some(1));
@@ -4503,6 +4517,13 @@ mod tests {
         assert_eq!(forum.rejects.len(), 1);
         assert_eq!(forum.rejects[0].message, "Not enough rights to create a topic");
         assert_eq!(forum.source_file, "td/td/telegram/ForumTopicManager.cpp");
+        let title = facts.iter().find(|f| f.tl_ctor == "setChatTitle").expect("title class");
+        assert_eq!(title.rejects.len(), 2, "{:?}", title.rejects);
+        assert_eq!(title.rejects[0].message, "Chat not found");
+        assert_eq!(title.source_file, "td/td/telegram/DialogManager.cpp");
+        let leave = facts.iter().find(|f| f.tl_ctor == "leaveChat").expect("leave class");
+        assert_eq!(leave.td_function, "DialogParticipantManager::set_dialog_participant_status");
+        assert_eq!(leave.deeper.len(), 5, "leaveChat shares set-status deeper hops");
         let _ = std::fs::remove_dir_all(&root);
     }
 

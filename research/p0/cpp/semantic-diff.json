@@ -45,9 +45,9 @@
     "prop:multipart=Equal": 186,
     "prop:multipart=Unknown": 2,
     "prop:operational=Different": 67,
-    "prop:operational=Equal": 748,
+    "prop:operational=Equal": 754,
     "prop:operational=NotApplicable": 1031,
-    "prop:operational=Unknown": 182,
+    "prop:operational=Unknown": 176,
     "prop:presence=Different": 1031,
     "prop:presence=Equal": 572,
     "prop:presence=Unknown": 425,
@@ -22855,8 +22855,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib rejects prove downstream dialog validation: [\"Chat not found\", \"Can't change private chat photo\", \"Not enough rights to change chat photo\", \"Not enough rights to change chat photo\", \"Can't change chat photo\", \"Can't change secret chat photo\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented and directly observed",
@@ -63104,8 +63104,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib rejects prove downstream dialog validation: [\"Chat not found\", \"Chat member status can't be changed in private chats\", \"Chats can't be members of basic groups\", \"Chat member status can't be changed in secret chats\", \"Chat info not found\", \"Other chats can only be banned or unbanned\", \"Can't edit chat owner\", \"Can't add another owner to the chat\", \"Can't remove chat owner\", \"Not enough rights to edit chat owner rights\", \"Can't promote chats to chat administrators\", \"Can't add chats as chat members\", \"Chat info not found\", \"Not in the chat\", \"Member not found\", \"Can't leave channel direct messages chats; leave the parent chat instead\", \"Other chats can only be banned or unbanned\", \"Can't restrict the chat\", \"Can't restrict members in the chat; users must be banned in the corresponding channel chat\", \"Not enough rights to restrict/unrestrict chat member\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented and directly observed",
@@ -141320,8 +141320,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib rejects prove downstream dialog validation: [\"Chat not found\", \"Can't change private chat description\", \"Can't change secret chat description\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented and directly observed",
@@ -142976,8 +142976,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib rejects prove downstream dialog validation: [\"Can't change private chat permissions\", \"Not enough rights to change chat permissions\", \"Can't change channel chat permissions\", \"Not enough rights to change chat permissions\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented and directly observed",
@@ -143673,8 +143673,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib rejects prove downstream dialog validation: [\"Chat not found\", \"Can't change private chat photo\", \"Not enough rights to change chat photo\", \"Not enough rights to change chat photo\", \"Can't change chat photo\", \"Can't change secret chat photo\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented and directly observed",
@@ -145027,8 +145027,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib rejects prove downstream dialog validation: [\"Chat not found\", \"Can't change private chat title\", \"Not enough rights to change chat title\", \"Not enough rights to change chat title\", \"Can't change secret chat title\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented and directly observed",
@@ -163539,7 +163539,47 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 2410,
+              "message": "Chat not found"
+            },
+            {
+              "code": 400,
+              "line": 2415,
+              "message": "Can't change private chat photo"
+            },
+            {
+              "code": 400,
+              "line": 2421,
+              "message": "Not enough rights to change chat photo"
+            },
+            {
+              "code": 400,
+              "line": 2429,
+              "message": "Not enough rights to change chat photo"
+            },
+            {
+              "code": 400,
+              "line": 2432,
+              "message": "Can't change chat photo"
+            },
+            {
+              "code": 400,
+              "line": 2437,
+              "message": "Can't change secret chat photo"
+            }
+          ],
+          "requests_line": 5988,
+          "source_file": "td/td/telegram/DialogManager.cpp",
+          "td_function": "DialogManager::set_dialog_photo",
+          "tl_ctor": "setChatPhoto"
+        }
+      ]
     },
     {
       "method": "deleteChatStickerSet",
@@ -165367,7 +165407,161 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [
+            {
+              "rejects": [
+                {
+                  "code": 400,
+                  "line": 2789,
+                  "message": "Chat info not found"
+                },
+                {
+                  "code": 400,
+                  "line": 2803,
+                  "message": "Other chats can only be banned or unbanned"
+                }
+              ],
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "td_function": "DialogParticipantManager::set_channel_participant_status"
+            },
+            {
+              "rejects": [
+                {
+                  "code": 400,
+                  "line": 2845,
+                  "message": "Can't edit chat owner"
+                },
+                {
+                  "code": 400,
+                  "line": 2848,
+                  "message": "Can't add another owner to the chat"
+                },
+                {
+                  "code": 400,
+                  "line": 2851,
+                  "message": "Can't remove chat owner"
+                },
+                {
+                  "code": 400,
+                  "line": 2855,
+                  "message": "Not enough rights to edit chat owner rights"
+                },
+                {
+                  "code": 400,
+                  "line": 2903,
+                  "message": "Can't promote chats to chat administrators"
+                },
+                {
+                  "code": 400,
+                  "line": 2913,
+                  "message": "Can't add chats as chat members"
+                }
+              ],
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "td_function": "DialogParticipantManager::set_channel_participant_status_impl"
+            },
+            {
+              "rejects": [
+                {
+                  "code": 400,
+                  "line": 2959,
+                  "message": "Chat info not found"
+                },
+                {
+                  "code": 400,
+                  "line": 2965,
+                  "message": "Can't unrestrict self"
+                },
+                {
+                  "code": 400,
+                  "line": 2969,
+                  "message": "Not in the chat"
+                },
+                {
+                  "code": 400,
+                  "line": 2974,
+                  "message": "Member not found"
+                },
+                {
+                  "code": 400,
+                  "line": 2979,
+                  "message": "Can't restrict self"
+                },
+                {
+                  "code": 400,
+                  "line": 2982,
+                  "message": "Can't unrestrict self"
+                },
+                {
+                  "code": 400,
+                  "line": 2985,
+                  "message": "Can't leave channel direct messages chats; leave the parent chat instead"
+                },
+                {
+                  "code": 400,
+                  "line": 3000,
+                  "message": "Other chats can only be banned or unbanned"
+                },
+                {
+                  "code": 400,
+                  "line": 3004,
+                  "message": "Can't restrict the chat"
+                },
+                {
+                  "code": 400,
+                  "line": 3011,
+                  "message": "Can't restrict members in the chat; users must be banned in the corresponding channel chat"
+                },
+                {
+                  "code": 400,
+                  "line": 3015,
+                  "message": "Not enough rights to restrict/unrestrict chat member"
+                }
+              ],
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "td_function": "DialogParticipantManager::restrict_channel_participant"
+            },
+            {
+              "rejects": [],
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "td_function": "EditChannelAdminQuery::send"
+            },
+            {
+              "rejects": [],
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "td_function": "EditChannelBannedQuery::send"
+            }
+          ],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 2318,
+              "message": "Chat not found"
+            },
+            {
+              "code": 400,
+              "line": 2323,
+              "message": "Chat member status can't be changed in private chats"
+            },
+            {
+              "code": 400,
+              "line": 2330,
+              "message": "Chats can't be members of basic groups"
+            },
+            {
+              "code": 400,
+              "line": 2340,
+              "message": "Chat member status can't be changed in secret chats"
+            }
+          ],
+          "requests_line": 6372,
+          "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+          "td_function": "DialogParticipantManager::set_dialog_participant_status",
+          "tl_ctor": "leaveChat"
+        }
+      ]
     },
     {
       "method": "logOut",
@@ -167368,7 +167562,32 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 2793,
+              "message": "Chat not found"
+            },
+            {
+              "code": 400,
+              "line": 2798,
+              "message": "Can't change private chat description"
+            },
+            {
+              "code": 400,
+              "line": 2804,
+              "message": "Can't change secret chat description"
+            }
+          ],
+          "requests_line": 6305,
+          "source_file": "td/td/telegram/DialogManager.cpp",
+          "td_function": "DialogManager::set_dialog_description",
+          "tl_ctor": "setChatDescription"
+        }
+      ]
     },
     {
       "method": "setChatMemberTag",
@@ -167434,7 +167653,42 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 2683,
+              "message": "New permissions must be non-empty"
+            },
+            {
+              "code": 400,
+              "line": 2689,
+              "message": "Can't change private chat permissions"
+            },
+            {
+              "code": 400,
+              "line": 2694,
+              "message": "Not enough rights to change chat permissions"
+            },
+            {
+              "code": 400,
+              "line": 2700,
+              "message": "Can't change channel chat permissions"
+            },
+            {
+              "code": 400,
+              "line": 2704,
+              "message": "Not enough rights to change chat permissions"
+            }
+          ],
+          "requests_line": 6022,
+          "source_file": "td/td/telegram/DialogManager.cpp",
+          "td_function": "DialogManager::set_dialog_permissions",
+          "tl_ctor": "setChatPermissions"
+        }
+      ]
     },
     {
       "method": "setChatPhoto",
@@ -167456,7 +167710,47 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 2410,
+              "message": "Chat not found"
+            },
+            {
+              "code": 400,
+              "line": 2415,
+              "message": "Can't change private chat photo"
+            },
+            {
+              "code": 400,
+              "line": 2421,
+              "message": "Not enough rights to change chat photo"
+            },
+            {
+              "code": 400,
+              "line": 2429,
+              "message": "Not enough rights to change chat photo"
+            },
+            {
+              "code": 400,
+              "line": 2432,
+              "message": "Can't change chat photo"
+            },
+            {
+              "code": 400,
+              "line": 2437,
+              "message": "Can't change secret chat photo"
+            }
+          ],
+          "requests_line": 5988,
+          "source_file": "td/td/telegram/DialogManager.cpp",
+          "td_function": "DialogManager::set_dialog_photo",
+          "tl_ctor": "setChatPhoto"
+        }
+      ]
     },
     {
       "method": "setChatStickerSet",
@@ -167500,7 +167794,47 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 2365,
+              "message": "Chat not found"
+            },
+            {
+              "code": 400,
+              "line": 2370,
+              "message": "Title must be non-empty"
+            },
+            {
+              "code": 400,
+              "line": 2375,
+              "message": "Can't change private chat title"
+            },
+            {
+              "code": 400,
+              "line": 2381,
+              "message": "Not enough rights to change chat title"
+            },
+            {
+              "code": 400,
+              "line": 2388,
+              "message": "Not enough rights to change chat title"
+            },
+            {
+              "code": 400,
+              "line": 2393,
+              "message": "Can't change secret chat title"
+            }
+          ],
+          "requests_line": 5982,
+          "source_file": "td/td/telegram/DialogManager.cpp",
+          "td_function": "DialogManager::set_dialog_title",
+          "tl_ctor": "setChatTitle"
+        }
+      ]
     },
     {
       "method": "setCustomEmojiStickerSetThumbnail",

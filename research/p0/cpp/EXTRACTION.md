@@ -464,6 +464,12 @@ target/debug/compare \
   evidence), while chat_id validation goes through
   non-literal helpers (check_dialog_access /
   get_message_send_options), so no credit fires. The
+  chat-management class (`setChatTitle`/`setChatPhoto`/
+  `setChatDescription`/`setChatPermissions` ->
+  DialogManager setters, `leaveChat` ->
+  set_dialog_participant_status) traces literal dialog
+  rejects (Chat not found / type / rights), crediting
+  chat_id operational for those six methods. The
   pin/forum class (`pinChatMessage`/`unpinChatMessage` ->
   pin_dialog_message, `unpinAll*` ->
   unpin_all_dialog_messages, forum-topic constructors ->
