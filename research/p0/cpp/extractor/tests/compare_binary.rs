@@ -177,6 +177,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
              "args": [arg("chat_id", json!({"kind": "or", "items": [{"kind": "integer"}, {"kind": "string"}]}))]},
             {"name": "fakeOrNoGate", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("chat_id", json!({"kind": "or", "items": [{"kind": "integer"}, {"kind": "string"}]}))]},
+            {"name": "fakeOrDelegateGate", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("chat_id", json!({"kind": "or", "items": [{"kind": "integer"}, {"kind": "string"}]}))]},
             {"name": "fakeFold", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("from_chat_id", int_ty.clone()), arg("message_id", int_ty)]}
         ],
@@ -188,6 +190,12 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             "delegates": delegates, "request_types": reqs, "response_serializers": [],
             "dependencies": [], "answer_kinds": ["true"], "callbacks": [],
             "callback_result_types": []})
+    };
+    let om_with_read = |reg: &str, delegates: serde_json::Value| {
+        let mut m = om(reg, delegates, json!([]));
+        m["arg_reads"] = json!([{"field": "chat_id", "helper": "direct-query-arg",
+            "args": ["ref:query", "str:chat_id"], "line": 3, "via": ""}]);
+        m
     };
     let om_gated = |reg: &str| {
         let mut m = om(reg, json!([]), json!([]));
@@ -206,6 +214,10 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             // Method-wide check_chat delegate but no chat_id-scoped
             // read evidence: gate must NOT fire (field-scoped rule).
             om("fakeornogate", json!(["check_chat"]), json!([])),
+            // Delegate-positive twin: check_chat delegate AND a
+            // chat_id read (handler binds the raw arg and delegates
+            // resolution to the gate) -> Equal via delegate path.
+            om_with_read("fakeordelegategate", json!(["check_chat"])),
             om("fakefold", json!([]), json!(["formattedText", "inputMessageForwarded"]))
         ],
         "serializers": [],
@@ -213,6 +225,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             ctor("fakeArr", json!([{"name": "ids", "ty": "vector<int53>"}])),
             ctor("fakeOrGate", json!([{"name": "chat_id", "ty": "int53"}])),
             ctor("fakeOrNoGate", json!([{"name": "chat_id", "ty": "int53"}])),
+            ctor("fakeOrDelegateGate", json!([{"name": "chat_id", "ty": "int53"}])),
             ctor("formattedText", json!([{"name": "text", "ty": "string"}])),
             ctor("inputMessageForwarded", json!([
                 {"name": "from_chat_id", "ty": "int53"},
@@ -242,6 +255,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeArr", "tl_field_types"), "Equal", "array element compatibility");
     assert_eq!(verdict("fakeOrGate", "tl_field_types"), "Equal", "or-field with resolving gate");
     assert_eq!(verdict("fakeOrNoGate", "tl_field_types"), "Unknown", "or-field without gate evidence");
+    assert_eq!(verdict("fakeOrDelegateGate", "tl_field_types"), "Equal", "or-field with delegate gate + read");
     assert_eq!(verdict("fakeFold", "tl_field_types"), "Equal", "max-overlap ctor selection");
     assert_eq!(verdict("fakeFold", "tl_schema"), "Equal", "max-overlap ctor selection (schema)");
     let _ = std::fs::remove_dir_all(&dir);

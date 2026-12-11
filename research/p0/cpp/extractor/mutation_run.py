@@ -86,6 +86,9 @@ MUTANTS = [
     ("M21-or-gate-evidence-disabled", "src/bin/compare.rs",
      'seg.starts_with("check_chat")',
      'seg.starts_with("check_chat_never")', 1),
+    ("M22-or-delegate-gate-disabled", "src/bin/compare.rs",
+     'name.starts_with("check_chat")',
+     'name.starts_with("check_chat_never")', 1),
 ]
 
 

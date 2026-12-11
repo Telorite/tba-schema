@@ -235,7 +235,12 @@ target/debug/compare \
   get_user_id helpers), or the handler delegating to
   check_chat/check_user with a read of the _id arg (the
   string form is resolved inside those gates; each flipped
-  method was pinned-audited for the chat_id variable flow),
+  method was pinned-audited for the chat_id variable flow.
+  Known imprecision: the delegate path is method-scoped, so
+  deleteMessageReaction's chat_id is credited via a
+  check_chat_no_fail gate that in pinned code resolves
+  actor_chat_id instead (chat_id flows via check_message) -
+  verdict-neutral there (Equal rests on message_id)),
   and scalar mismatches with get_*
   converter reads (get_caption, get_integer_arg, ...) are
   transformations, not diffs - builtin TL scalars are never
@@ -284,11 +289,11 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 21/21 compiled mutants detected (incl.
+- Mutation campaign: 22/22 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
-  substitution mutant M20, or-gate evidence mutant M21)
+  substitution mutant M20, or-gate evidence mutants M21/M22)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/
