@@ -440,8 +440,10 @@ target/debug/compare \
   tier requiring full call-site coverage, plus sibling
   self-delegation closure));
   parser lambdas passed to get_array_generic are walked when
-  present in dumps (census at 14b82cb: 227 LambdaExpr in
-  handler dumps, every lambda-body Client callee already in
+  present in dumps (census at 14b82cb: 216 LambdaExpr across
+  194 unique handler dumps - 227 counted per-method with
+  shared handlers double-counted - every lambda-body Client
+  callee already in
   IR call_sigs/delegates - only operator callees absent; all
   6 PromiseCreator::lambda callback classes have their
   lambdas in dumps). Remaining opaque flows are continuations
