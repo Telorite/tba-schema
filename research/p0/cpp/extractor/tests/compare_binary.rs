@@ -223,6 +223,10 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
              "args": [arg("name", json!({"kind": "string"}))]},
             {"name": "fakeSigToken", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("user_id", int_ty.clone())]},
+            {"name": "fakeSchemaLocal", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("user_id", int_ty.clone()), arg("mode_flag", json!({"kind": "bool"}))]},
+            {"name": "fakeSchemaUnread", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("user_id", int_ty.clone()), arg("mode_flag", json!({"kind": "bool"}))]},
             {"name": "fakeLocalOnly", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("mode_flag", json!({"kind": "bool"}))]},
             {"name": "fakeLocalUnread", "hasMultipart": false, "return_type": {"kind": "bool"},
@@ -254,6 +258,22 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
         let mut m = om(reg, json!([]), json!([]));
         m["downstream_arg_reads"] = json!([{"field": "chat_id", "helper": "direct-query-arg",
             "args": [], "line": 7, "via": "do_send_message->check_chat"}]);
+        m
+    };
+    let fake_schema_local = {
+        let mut m = om("fakeschemalocal", json!([]), json!([]));
+        m["arg_reads"] = json!([{"field": "mode_flag", "helper": "to_bool",
+            "args": ["ref:query", "str:mode_flag"], "line": 3, "via": ""}]);
+        m["primary_request_types"] = json!(["fakeLocalInfo"]);
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeLocalInfo", "line": 4, "direct": true, "sig": [], "fields": [null]}]);
+        m
+    };
+    let fake_schema_unread = {
+        let mut m = om("fakeschemaunread", json!([]), json!([]));
+        m["primary_request_types"] = json!(["fakeLocalInfo"]);
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeLocalInfo", "line": 4, "direct": true, "sig": [], "fields": [null]}]);
         m
     };
     let fake_local_only = {
@@ -424,7 +444,9 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             fake_rich_no_pos,
             fake_local_only,
             fake_local_unread,
-            fake_sig_token
+            fake_sig_token,
+            fake_schema_local,
+            fake_schema_unread
         ],
         "serializers": [],
         "tl_constructors": [
@@ -502,6 +524,16 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeLocalOnly", "tl_field_types"), "NotApplicable", "all doc args consumed locally, zero compared: vacuous NA");
     assert_eq!(verdict("fakeLocalUnread", "tl_field_types"), "Unknown", "unread doc arg: no local-consumption evidence, stays Unknown");
     assert_eq!(verdict("fakeSigToken", "tl_field_types"), "Unknown", "InputInlineQueryResult arg0 must not family-match Query* construction sig");
+    let detail = |name: &str, prop: &str| {
+        diff["method_assessments"].as_array().unwrap()
+            .iter().find(|a| a["method"] == name)
+            .and_then(|a| a["properties"][prop]["detail"].as_str())
+            .unwrap_or("missing").to_string()
+    };
+    assert_eq!(verdict("fakeSchemaLocal", "tl_schema"), "Unknown", "missing arg stays schema Unknown");
+    assert!(detail("fakeSchemaLocal", "tl_schema").contains("all missing args read by Bot layer"), "{}", detail("fakeSchemaLocal", "tl_schema"));
+    assert_eq!(verdict("fakeSchemaUnread", "tl_schema"), "Unknown");
+    assert!(detail("fakeSchemaUnread", "tl_schema").contains("never read in handler/delegate facts"), "{}", detail("fakeSchemaUnread", "tl_schema"));
     assert_eq!(verdict("fakeNoCtor", "tl_schema"), "NotApplicable", "no TL ctor exists anywhere: schema NA too");
     assert_eq!(verdict("fakeBranch", "tl_field_types"), "Equal", "zero-overlap by-name ctor must not block primary search ctor");
     assert_eq!(verdict("fakeBranch", "tl_schema"), "Equal", "zero-overlap by-name ctor must not block primary (schema)");

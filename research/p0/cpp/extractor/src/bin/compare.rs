@@ -867,16 +867,33 @@ fn main() {
                                 if missing.is_empty() {
                                     ("Equal", format!("all documented args present in TL constructor {}", s(c, "name")))
                                 } else {
-                                    ("Unknown", format!("documented args not in TL constructor {}: {:?} (Bot-layer transformation or optional-folding unevidenced)", s(c, "name"), missing))
+                                    // Classify the transformation
+                                    // evidence without changing the
+                                    // verdict: missing args that the
+                                    // server layer reads (routing/
+                                    // folding into ctor fields) vs
+                                    // args never read in handler/
+                                    // delegate facts (potential
+                                    // divergence - repostStory's
+                                    // from_story_id is the pinned
+                                    // instance).
+                                    let unread: Vec<&String> = missing
+                                        .iter()
+                                        .filter(|n| !obs_args.contains_key(*n) && !downstream_args.contains_key(*n))
+                                        .collect();
+                                    if unread.is_empty() {
+                                        ("Unknown", format!("documented args not in TL constructor {}: {:?} (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)", s(c, "name"), missing))
+                                    } else {
+                                        ("Unknown", format!("documented args not in TL constructor {}: {:?} (missing args never read in handler/delegate facts: {:?})", s(c, "name"), missing, unread))
+                                    }
                                 }
                             }
                             None => {
-                                // No TL ctor exists anywhere (server-
-                                // local webhook handlers): schema
-                                // presence is NotApplicable, mirroring
-                                // tl_field_types. A tied-but-existing
-                                // candidate pool (getUpdates) stays
-                                // Unknown (ambiguous selection).
+                                // No TL candidate can be the
+                                // delegation target (see
+                                // pool_has_candidate): schema
+                                // presence is NotApplicable,
+                                // mirroring tl_field_types.
                                 if pool_has_candidate(o, d, &tl_by_name) {
                                     ("Unknown", "no TL constructor matched by method name or request types".to_string())
                                 } else {
@@ -1147,11 +1164,11 @@ fn main() {
                                 }
                             }
                             None => {
-                                // No TL ctor exists for this method at
-                                // all (server-local handlers: webhook
-                                // family) -> NotApplicable, not Unknown.
-                                // A tied-but-existing candidate pool
-                                // stays Unknown (ambiguous selection).
+                                // No TL candidate can be the
+                                // delegation target (see
+                                // pool_has_candidate): field types
+                                // are NotApplicable, mirroring
+                                // tl_schema.
                                 if pool_has_candidate(o, d, &tl_by_name) { "Unknown" } else { "NotApplicable" }
                             }
                         }

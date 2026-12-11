@@ -241,9 +241,13 @@ target/debug/compare \
   TL schema
   property: Equal 115 / Unknown 75 / NotApplicable 4 (webhook
   handlers with no TL ctor anywhere plus getUpdates under
-  the same zero-overlap downstream rule; the 75 Unknowns are
-  Bot-layer transformations - documented args consumed by the
-  server layer rather than forwarded); per-field
+  the same zero-overlap downstream rule; of the 75 Unknowns,
+  73 have every missing arg read by the Bot layer
+  (transformation evidenced in detail; ctor presence
+  unproven) and 2 have never-read missing args
+  (repostStory from_story_id - draft 001;
+  getChatAdministrators return_bots, read only inside
+  its callback handler)); per-field
   TL type compatibility Equal 181 / Different 0 / Unknown 0 /
   NotApplicable 13 (zero documented args; no TL candidate
   can be the delegation target - primary/direct pools empty
@@ -380,7 +384,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 47/47 compiled mutants detected (incl.
+- Mutation campaign: 48/48 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
@@ -402,7 +406,8 @@ target/debug/compare \
   overload-exact-tier mutant M43, td-validation-needle
   mutant M44, pool-candidate-overlap mutant M45,
   first-arg-query-test mutant M46, sig-family-substring
-  mutant M47, td-dialog-operational mutant M48)
+  mutant M47, td-dialog-operational mutant M48,
+  tlschema-unread-classification mutant M49)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/
@@ -490,8 +495,9 @@ target/debug/compare \
   can_manage_dialog_invite_links check, so no credit
   fires. The story class (`postStory` ->
   StoryManager::send_story (Chat-not-found/rights literal
-  rejects; chat_id operational already Equal via server
-  evidence), `editBusinessStory` ->
+  rejects; no documented chat_id arg on postStory -
+  repostStory's from_chat_id operational rests on server
+  gate evidence), `editBusinessStory` ->
   StoryManager::edit_business_story, `deleteBusinessStory`
   -> BusinessConnectionManager::delete_business_story
   (zero literal rejects, non-literal checks)) is
