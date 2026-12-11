@@ -492,8 +492,9 @@ target/debug/compare \
   CallbackQueriesManager::answer_callback_query (dispatch
   only, zero literal rejects), `answerShippingQuery` ->
   answer_shipping_query (rejects validate shipping
-  options; that arg's operational stays Different via
-  server lenient reads, precedence preserved),
+  options; that arg's operational stays Different via the
+  non-required reject branch, query-id credit blocked by
+  name/dialog gates independent of the ctor exclusion),
   `answerPreCheckoutQuery` -> answer_pre_checkout_query
   (dispatch only)) is likewise provenance-only: query-id
   validation is backend-side, no credit fires. The
