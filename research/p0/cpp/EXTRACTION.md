@@ -513,7 +513,10 @@ target/debug/compare \
   check_payment_amount has literal amount rejects, which
   credit star_count operational - amount validation
   proven, presence-requiredness still not credited)) is
-  provenance-only except that single amount credit.
+  provenance-only except that single amount credit; the
+  star_count name guard is global (positional binding to
+  giftPremiumWithStars is pinned-proven on this corpus,
+  not enforced by the comparator code itself).
   The business class (`setBusinessAccountName`/`Bio`/
   `Username`/`GiftSettings`/`getBusinessAccountStarAmount`/
   `transferBusinessAccountStars`/`readBusinessMessage`/
