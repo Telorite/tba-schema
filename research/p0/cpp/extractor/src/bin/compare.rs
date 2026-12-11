@@ -508,6 +508,45 @@ fn main() {
                         }
                         m
                     };
+                    // Depth-2 nested positional mapping: documented
+                    // fields traced into constructions of nested TL
+                    // types that appear as field types of the matched
+                    // ctor (venue/location inside inputMessageVenue).
+                    // Only unanimous (docfield -> TL ty) mappings count.
+                    let pos_map2: BTreeMap<String, String> = {
+                        let mut cand: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+                        if let Some(c) = matched_ctor {
+                            let ctor_name = norm_name(&s(c, "name"));
+                            let top_tys: BTreeSet<String> = arr(c, "fields")
+                                .iter()
+                                .map(|f| norm_name(s(f, "ty").trim_start_matches("vector<").trim_end_matches('>')))
+                                .collect();
+                            for pc in arr(o, "primary_constructions") {
+                                let pc_ctor_norm = norm_name(&s(pc, "ctor"));
+                                if pc_ctor_norm == ctor_name || !top_tys.contains(&pc_ctor_norm) {
+                                    continue;
+                                }
+                                let Some(inner) = tl_by_name.get(&pc_ctor_norm) else { continue };
+                                let inner_fields: Vec<String> = arr(inner, "fields")
+                                    .iter()
+                                    .map(|f| s(f, "ty"))
+                                    .collect();
+                                for (pos, f) in arr(pc, "fields").iter().enumerate() {
+                                    if let Some(doc_field) = f.as_str() {
+                                        if let Some(tl_ty) = inner_fields.get(pos) {
+                                            cand.entry(norm_name(doc_field))
+                                                .or_default()
+                                                .insert(tl_ty.clone());
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        cand.into_iter()
+                            .filter(|(_, tys)| tys.len() == 1)
+                            .map(|(k, mut tys)| (k, tys.iter().next().cloned().unwrap_or_default()))
+                            .collect()
+                    };
                     // TL schema evidence: documented args vs the
                     // matched td_api constructor's field list.
                     let tl_verdict = {
@@ -523,6 +562,7 @@ fn main() {
                                     .filter(|n| {
                                         !tl_fields.contains(&norm_name(n))
                                             && !pos_map.contains_key(&norm_name(n))
+                                            && !pos_map2.contains_key(&norm_name(n))
                                     })
                                     .collect();
                                 if missing.is_empty() {
@@ -619,7 +659,8 @@ fn main() {
                                     let aname = s(a, "name");
                                     let tl_ty_opt = tl_map
                                         .get(&norm_name(&aname))
-                                        .or_else(|| pos_map.get(&norm_name(&aname)).and_then(|tf| tl_map.get(tf)));
+                                        .or_else(|| pos_map.get(&norm_name(&aname)).and_then(|tf| tl_map.get(tf)))
+                                        .or_else(|| pos_map2.get(&norm_name(&aname)));
                                     if let Some(tl_ty) = tl_ty_opt {
                                         let tl_base = tl_ty.trim_start_matches("vector<").trim_end_matches('>');
                                         // Conversion evidence recorded by the

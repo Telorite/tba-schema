@@ -218,7 +218,7 @@ target/debug/compare \
   object diffs now 429, manual layer 2,356 entries, object
   partition unchanged at 170+116+101+39=426.)
   TL schema
-  property: Equal 91 / Unknown 103 (presence subset); per-field
+  property: Equal 94 / Unknown 100 (presence subset); per-field
   TL type compatibility Equal 168 / Different 0 / Unknown 26.
   Fields with extractor-recorded conversion evidence
   (converted_fields: inline to_integer parsing, gate
@@ -231,7 +231,14 @@ target/debug/compare \
   field via var bindings incl. TRY_RESULT temp propagation
   and get_user_id/get_chat_id conventions; nested payload
   constructions trace to None), resolving user_id ->
-  bot_user_id style renames with type evidence.
+  bot_user_id style renames with type evidence. Depth-2
+  nested positional stitching (all make_object constructions
+  recorded per function dump and merged downstream; nested
+  ctor fields matched when every construction of that ctor
+  agrees) adds presence/type evidence through one nesting
+  level (forumTopicIcon inside createForumTopic); venue/
+  location delegates pass prebuilt objects whose inner args
+  remain untraced - measured boundary, no verdicts forced.
   The matched ctor is chosen by documented-arg overlap with
   tiered preference for primary constructions actually
   dispatched via send_request/do_send_request/do_send_message
@@ -313,13 +320,14 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 25/25 compiled mutants detected (incl.
+- Mutation campaign: 26/26 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
   substitution mutant M20, or-gate evidence mutant M21,
   gate-delegate extraction mutant M24, positional-trace
   mutant M25, to_integer-conversion mutant M26,
+  depth-2 posmap mutant M27,
   primary-request extraction mutant M23)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
@@ -364,11 +372,12 @@ target/debug/compare \
   enum/id-conversion-only sole fields without converter
   evidence (getFile-style cases now resolved where evidenced;
   the rest trace to delegate-internal conversions the
-  extractor cannot attribute). No further rule was added:
-  depth-2/3 nested positional stitching through delegate
-  constructions (venue/location inside get_venue helpers)
-  was measured at <=3 flips against high misattribution
-  risk, and name-based matching there would invent evidence.
+  extractor cannot attribute). Depth-2 nested positional
+  stitching is implemented (unanimous-mapping rule); it
+  resolved presence for 3 methods (forumTopicIcon nesting)
+  and no tl_field_types flips on this corpus, because
+  venue/location delegates pass prebuilt objects whose inner
+  arguments remain untraced.
 - Downstream-unioned converted_fields carry no per-entry
   provenance and include delegate-internal names that never
   collide with documented args on this corpus (verified by

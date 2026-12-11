@@ -1153,6 +1153,56 @@ fn handler_facts_from_objs(
     // TDLib (breaks overlap ties among referenced types).
     let mut primary_request_types: BTreeSet<String> = BTreeSet::new();
     let mut primary_constructions: Vec<PrimaryConstruction> = Vec::new();
+    // Trace ONLY an arg's root expression (through cast/materialize
+    // wrappers): a variable, or an inline arg()/get_*_arg() call.
+    // Composite subtrees (nested make_object payloads, delegate
+    // calls) trace to None - their first variable is a
+    // sub-component, not the positional field identity.
+    let trace_arg = |arg: &Value| -> Option<String> {
+        fn unwrap<'a>(mut v: &'a Value) -> &'a Value {
+            loop {
+                match kind(v) {
+                    "ImplicitCastExpr" | "MaterializeTemporaryExpr" | "CXXBindTemporaryExpr" => {
+                        match v.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()) {
+                            Some(inner) => v = inner,
+                            None => return v,
+                        }
+                    }
+                    _ => return v,
+                }
+            }
+        }
+        let root = unwrap(arg);
+        if kind(root) == "DeclRefExpr" {
+            if let Some(rname) = decl_ref_name(root) {
+                if let Some(f) = var_field.get(&rname) {
+                    return Some(f.clone());
+                }
+            }
+            return None;
+        }
+        if matches!(kind(root), "CallExpr" | "CXXMemberCallExpr") {
+            return arg_literal(root);
+        }
+        None
+    };
+    let make_object_ctor = |v: &Value| -> Option<String> {
+        let qt = v
+            .get("type")
+            .and_then(|t| t.get("qualType"))
+            .and_then(|q| q.as_str())?;
+        let pos = qt.find("td_api::")?;
+        let rest = &qt[pos + "td_api::".len()..];
+        let name: String = rest
+            .chars()
+            .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
+            .collect();
+        if !name.is_empty() && name != "Function" && name != "Object" && name != "object_ptr" {
+            Some(name)
+        } else {
+            None
+        }
+    };
     for n in &nodes {
         if !matches!(kind(n), "CallExpr" | "CXXMemberCallExpr") {
             continue;
@@ -1229,40 +1279,43 @@ fn handler_facts_from_objs(
             // make_object payloads, delegate calls) trace to None -
             // their first variable is a sub-component, not the
             // positional field identity.
-            let trace_arg = |arg: &Value| -> Option<String> {
-                fn unwrap<'a>(mut v: &'a Value) -> &'a Value {
-                    loop {
-                        match kind(v) {
-                            "ImplicitCastExpr" | "MaterializeTemporaryExpr" | "CXXBindTemporaryExpr" => {
-                                match v.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()) {
-                                    Some(inner) => v = inner,
-                                    None => return v,
-                                }
-                            }
-                            _ => return v,
-                        }
-                    }
-                }
-                let root = unwrap(arg);
-                if kind(root) == "DeclRefExpr" {
-                    if let Some(rname) = decl_ref_name(root) {
-                        if let Some(f) = var_field.get(&rname) {
-                            return Some(f.clone());
-                        }
-                    }
-                    return None;
-                }
-                if matches!(kind(root), "CallExpr" | "CXXMemberCallExpr") {
-                    return arg_literal(root);
-                }
-                None
-            };
             let fields: Vec<Option<String>> = node
                 .get("inner")
                 .and_then(|i| i.as_array())
                 .map(|a| a.iter().skip(1).map(|arg| trace_arg(arg)).collect())
                 .unwrap_or_default();
             primary_constructions.push(PrimaryConstruction { ctor: name, line: line_of(node), fields });
+        }
+    }
+    // General construction recording (depth-2 positional source):
+    // every genuine make_object call in this dump, traced the same
+    // root-only way. Deduped against dispatch-site constructions
+    // by (ctor, line). Nested payload constructions recorded here
+    // let the comparator stitch documented fields into nested TL
+    // types (venue/location inside inputMessageVenue etc.).
+    {
+        let mut seen: std::collections::HashSet<(String, Option<u64>)> = primary_constructions
+            .iter()
+            .map(|c| (c.ctor.clone(), c.line))
+            .collect();
+        for n in &nodes {
+            if !matches!(kind(n), "CallExpr" | "CXXMemberCallExpr") {
+                continue;
+            }
+            if callee_name(n).as_deref() != Some("make_object") {
+                continue;
+            }
+            let Some(ctor) = make_object_ctor(n) else { continue };
+            let line = line_of(n);
+            if !seen.insert((ctor.clone(), line)) {
+                continue;
+            }
+            let fields: Vec<Option<String>> = n
+                .get("inner")
+                .and_then(|i| i.as_array())
+                .map(|a| a.iter().skip(1).map(|arg| trace_arg(arg)).collect())
+                .unwrap_or_default();
+            primary_constructions.push(PrimaryConstruction { ctor, line, fields });
         }
     }
 
@@ -2500,7 +2553,7 @@ fn main() {
     // reachable from each handler, attributed via the chain.
     {
         use std::collections::HashMap as StdMap;
-        let mut fn_cache: StdMap<String, (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>)> = StdMap::new();
+        let mut fn_cache: StdMap<String, (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<PrimaryConstruction>)> = StdMap::new();
         let collect_delegates = |methods: &[MethodFact]| -> Vec<String> {
             let mut set = BTreeSet::new();
             for m in methods {
@@ -2527,16 +2580,16 @@ fn main() {
             frontier.clear();
             let results = parallel_map(wanted, 8, |callee| {
                 let (facts, diags) = handler_facts(&ctx, callee, &helper_kind, &consts);
-                (callee.clone(), facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, facts.gate_fields, facts.converted_fields, diags)
+                (callee.clone(), facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, facts.gate_fields, facts.converted_fields, facts.primary_constructions, diags)
             });
-            for (callee, reads, dels, reqs, sers, cbs, aks, gfs, cfs, diags) in results {
+            for (callee, reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs, diags) in results {
                 diagnostics.extend(diags);
                 for d in &dels {
                     if !fn_cache.contains_key(d) {
                         frontier.insert(d.clone());
                     }
                 }
-                fn_cache.insert(callee, (reads, dels, reqs, sers, cbs, aks, gfs, cfs));
+                fn_cache.insert(callee, (reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs));
             }
         }
         if !frontier.is_empty() {
@@ -2556,7 +2609,7 @@ fn main() {
                 if !visited.insert(callee.clone()) {
                     continue;
                 }
-                if let Some((reads, dels, reqs, sers, cbs, aks, gfs, cfs)) = fn_cache.get(&callee) {
+                if let Some((reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs)) = fn_cache.get(&callee) {
                     // Delegate-reachable callbacks (e.g. copyMessage
                     // -> do_send_message -> TdOnSendMessageCallback)
                     // seed the callback BFS below.
@@ -2581,6 +2634,11 @@ fn main() {
                     for cf in cfs {
                         if !m.converted_fields.contains(cf) {
                             m.converted_fields.push(cf.clone());
+                        }
+                    }
+                    for pc in pcs {
+                        if !m.primary_constructions.iter().any(|e| e.ctor == pc.ctor && e.line == pc.line) {
+                            m.primary_constructions.push(pc.clone());
                         }
                     }
                     for r in reqs {
@@ -3467,6 +3525,10 @@ void Client::answer_only(PromisedQueryPtr query) {
         let traced = facts.primary_constructions.iter().find(|c| c.fields.first().and_then(|f| f.as_deref()) == Some("chat_id")).expect("direct banChatMember construction with traced chat_id");
         assert_eq!(traced.fields.first().and_then(|f| f.as_deref()), Some("chat_id"), "positional trace: {:?}", traced.fields);
         assert!(facts.primary_constructions.iter().filter(|c| c.ctor == "banChatMember").any(|c| c.fields.first() == Some(&None)), "nested-payload construction must trace None: {:?}", facts.primary_constructions);
+        // General scan also records the nested payload construction
+        // itself (depth-2 source), traced root-only.
+        let nested = facts.primary_constructions.iter().find(|c| c.ctor == "messageSenderChat").expect("nested construction recorded");
+        assert_eq!(nested.fields.first().and_then(|f| f.as_deref()), Some("chat_id"), "nested trace: {:?}", nested.fields);
     }
 
     #[test]

@@ -98,6 +98,9 @@ MUTANTS = [
     ("M26-to-integer-conversion-disabled", "src/main.rs",
      'if !callee.contains("to_integer") {',
      'if !callee.contains("to_integer_never") {', 1),
+    ("M27-depth2-posmap-disabled", "src/bin/compare.rs",
+     '.filter(|(_, tys)| tys.len() == 1)',
+     '.filter(|(_, tys)| tys.len() == 999)', 1),
 ]
 
 

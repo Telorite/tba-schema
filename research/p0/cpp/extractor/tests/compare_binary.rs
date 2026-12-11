@@ -188,7 +188,9 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             {"name": "fakeConverted", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("file_id", json!({"kind": "string"}))]},
             {"name": "fakeUnconverted", "hasMultipart": false, "return_type": {"kind": "bool"},
-             "args": [arg("file_id", json!({"kind": "string"}))]}
+             "args": [arg("file_id", json!({"kind": "string"}))]},
+            {"name": "fakeNested", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("latitude", json!({"kind": "float"})), arg("longitude", json!({"kind": "float"}))]}
         ],
         "objects": []
     });
@@ -212,6 +214,15 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
         let mut m = om(reg, json!([]), json!([]));
         m["downstream_arg_reads"] = json!([{"field": "chat_id", "helper": "direct-query-arg",
             "args": [], "line": 7, "via": "do_send_message->check_chat"}]);
+        m
+    };
+    let fake_nested = {
+        let mut m = om("fakenested", json!([]), json!([]));
+        m["primary_request_types"] = json!(["fakeEnvelope"]);
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeEnvelope", "line": 3, "fields": [null]},
+            {"ctor": "fakeVenue", "line": 4, "fields": ["latitude", "longitude", "title"]}
+        ]);
         m
     };
     let fake_converted = {
@@ -254,7 +265,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             fake_primary,
             fake_rename,
             fake_converted,
-            om("fakeunconverted", json!([]), json!([]))
+            om("fakeunconverted", json!([]), json!([])),
+            fake_nested
         ],
         "serializers": [],
         "tl_constructors": [
@@ -270,7 +282,9 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             ctor("banFake", json!([{"name": "chat_id", "ty": "int53"}, {"name": "until_date", "ty": "int32"}])),
             ctor("fakeRename", json!([{"name": "bot_user_id", "ty": "int53"}, {"name": "revoke", "ty": "Bool"}])),
             ctor("fakeConverted", json!([{"name": "file_id", "ty": "int32"}])),
-            ctor("fakeUnconverted", json!([{"name": "file_id", "ty": "int32"}]))
+            ctor("fakeUnconverted", json!([{"name": "file_id", "ty": "int32"}])),
+            ctor("fakeEnvelope", json!([{"name": "venue", "ty": "fakeVenue"}])),
+            ctor("fakeVenue", json!([{"name": "latitude", "ty": "double"}, {"name": "longitude", "ty": "double"}, {"name": "title", "ty": "string"}]))
         ],
         "diagnostics": [], "consts": {}, "source": {}
     });
@@ -305,5 +319,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeRename", "tl_schema"), "Equal", "positional rename counts as present (schema)");
     assert_eq!(verdict("fakeConverted", "tl_field_types"), "Equal", "idconv field with conversion evidence counts");
     assert_eq!(verdict("fakeUnconverted", "tl_field_types"), "Unknown", "idconv field without conversion evidence stays skipped");
+    assert_eq!(verdict("fakeNested", "tl_field_types"), "Equal", "depth-2 nested positional latitude/longitude");
+    assert_eq!(verdict("fakeNested", "tl_schema"), "Equal", "depth-2 nested positional presence (schema)");
     let _ = std::fs::remove_dir_all(&dir);
 }

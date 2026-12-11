@@ -65,8 +65,8 @@
     "prop:string_bounds=Unknown": 54,
     "prop:tl_field_types=Equal": 168,
     "prop:tl_field_types=Unknown": 26,
-    "prop:tl_schema=Equal": 91,
-    "prop:tl_schema=Unknown": 103,
+    "prop:tl_schema=Equal": 94,
+    "prop:tl_schema=Unknown": 100,
     "prop:type=Different": 14,
     "prop:type=Equal": 371,
     "prop:type=NotApplicable": 1042,
@@ -164409,7 +164409,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor inputMessageForwarded: [\"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"caption\", \"parse_mode\", \"caption_entities\", \"show_caption_above_media\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor inputMessageForwarded: [\"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"caption\", \"parse_mode\", \"caption_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -164472,8 +164472,8 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor createChatSubscriptionInviteLink: [\"subscription_period\", \"subscription_price\"] (Bot-layer transformation or optional-folding unevidenced)",
-          "verdict": "Unknown"
+          "detail": "all documented args present in TL constructor createChatSubscriptionInviteLink",
+          "verdict": "Equal"
         }
       }
     },
@@ -164493,8 +164493,8 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor createForumTopic: [\"icon_color\", \"icon_custom_emoji_id\"] (Bot-layer transformation or optional-folding unevidenced)",
-          "verdict": "Unknown"
+          "detail": "all documented args present in TL constructor createForumTopic",
+          "verdict": "Equal"
         }
       }
     },
@@ -165123,7 +165123,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor editMessageLiveLocation: [\"business_connection_id\", \"inline_message_id\", \"latitude\", \"longitude\", \"live_period\", \"horizontal_accuracy\", \"heading\", \"proximity_alert_radius\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor editMessageLiveLocation: [\"business_connection_id\", \"inline_message_id\", \"latitude\", \"longitude\", \"horizontal_accuracy\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -166425,7 +166425,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor postStory: [\"business_connection_id\", \"from_chat_id\", \"from_story_id\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor postStory: [\"business_connection_id\", \"from_story_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -166488,8 +166488,8 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor savePreparedInlineMessage: [\"allow_user_chats\", \"allow_bot_chats\", \"allow_group_chats\", \"allow_channel_chats\"] (Bot-layer transformation or optional-folding unevidenced)",
-          "verdict": "Unknown"
+          "detail": "all documented args present in TL constructor savePreparedInlineMessage",
+          "verdict": "Equal"
         }
       }
     },
@@ -166740,7 +166740,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor inputMessageInvoice: [\"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"currency\", \"prices\", \"max_tip_amount\", \"suggested_tip_amounts\", \"need_name\", \"need_phone_number\", \"need_email\", \"need_shipping_address\", \"send_phone_number_to_provider\", \"send_email_to_provider\", \"is_flexible\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor inputMessageInvoice: [\"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"currency\", \"prices\", \"suggested_tip_amounts\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -167076,7 +167076,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor inputMessageVoiceNote: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"voice\", \"parse_mode\", \"caption_entities\", \"duration\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor inputMessageVoiceNote: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"voice\", \"parse_mode\", \"caption_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -167139,7 +167139,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor setBusinessAccountGiftSettings: [\"show_gift_button\", \"accepted_gift_types\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor setBusinessAccountGiftSettings: [\"accepted_gift_types\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -167433,7 +167433,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor setManagedBotAccessSettings: [\"is_access_restricted\", \"added_user_ids\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor setManagedBotAccessSettings: [\"added_user_ids\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -167769,7 +167769,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor setUserEmojiStatus: [\"emoji_status_custom_emoji_id\", \"emoji_status_expiration_date\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor setUserEmojiStatus: [\"emoji_status_custom_emoji_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
