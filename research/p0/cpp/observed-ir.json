@@ -170729,6 +170729,167 @@
           ]
         },
         {
+          "ctor": "inputPaidMediaTypePhoto",
+          "line": 13639,
+          "sig": [
+            "Query*",
+            "td::JsonValue"
+          ],
+          "direct": false,
+          "origin": "get_input_paid_media",
+          "guards": [],
+          "fields": [
+            null
+          ]
+        },
+        {
+          "ctor": "inputPaidMediaTypePhoto",
+          "line": 13642,
+          "sig": [
+            "Query*",
+            "td::JsonValue"
+          ],
+          "direct": false,
+          "origin": "get_input_paid_media",
+          "guards": [],
+          "fields": [
+            "input_file"
+          ]
+        },
+        {
+          "ctor": "inputPaidMediaTypeVideo",
+          "line": 13654,
+          "sig": [
+            "Query*",
+            "td::JsonValue"
+          ],
+          "direct": false,
+          "origin": "get_input_paid_media",
+          "guards": [],
+          "fields": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "inputPaidMedia",
+          "line": 13660,
+          "sig": [
+            "Query*",
+            "td::JsonValue"
+          ],
+          "direct": false,
+          "origin": "get_input_paid_media",
+          "guards": [],
+          "fields": [
+            null,
+            "input_file",
+            "input_thumbnail",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "inputThumbnail",
+          "line": 11375,
+          "sig": [
+            "Query*"
+          ],
+          "direct": false,
+          "origin": "get_input_thumbnail",
+          "guards": [],
+          "fields": [
+            "input_file",
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "inputThumbnail",
+          "line": 11394,
+          "sig": [
+            "Query*",
+            "td::JsonObject",
+            "bool"
+          ],
+          "direct": false,
+          "origin": "get_input_thumbnail",
+          "guards": [],
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "inputThumbnail",
+          "line": 11399,
+          "sig": [
+            "Query*",
+            "td::JsonObject",
+            "bool"
+          ],
+          "direct": false,
+          "origin": "get_input_thumbnail",
+          "guards": [],
+          "fields": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "ctor": "inputFileLocal",
+          "line": 11347,
+          "sig": [
+            "Query*",
+            "td::Slice",
+            "td::Slice",
+            "bool"
+          ],
+          "direct": false,
+          "origin": "get_input_file",
+          "guards": [],
+          "fields": [
+            null
+          ]
+        },
+        {
+          "ctor": "inputFileRemote",
+          "line": 11355,
+          "sig": [
+            "Query*",
+            "td::Slice",
+            "td::Slice",
+            "bool"
+          ],
+          "direct": false,
+          "origin": "get_input_file",
+          "guards": [],
+          "fields": [
+            null
+          ]
+        },
+        {
+          "ctor": "inputFileLocal",
+          "line": 11361,
+          "sig": [
+            "Query*",
+            "td::Slice",
+            "td::Slice",
+            "bool"
+          ],
+          "direct": false,
+          "origin": "get_input_file",
+          "guards": [],
+          "fields": [
+            null
+          ]
+        },
+        {
           "ctor": "textParseModeMarkdown",
           "line": 12560,
           "sig": [
@@ -172816,6 +172977,114 @@
           "arg0_type": ""
         },
         {
+          "callee": "Error",
+          "arg0_type": "Slice"
+        },
+        {
+          "callee": "clamp",
+          "arg0_type": "int"
+        },
+        {
+          "callee": "get_input_file",
+          "arg0_type": "Query*"
+        },
+        {
+          "callee": "get_input_thumbnail",
+          "arg0_type": "Query*"
+        },
+        {
+          "callee": "get_object",
+          "arg0_type": ""
+        },
+        {
+          "callee": "get_optional_bool_field",
+          "arg0_type": "Slice"
+        },
+        {
+          "callee": "get_optional_int_field",
+          "arg0_type": "Slice"
+        },
+        {
+          "callee": "get_optional_string_field",
+          "arg0_type": "Slice"
+        },
+        {
+          "callee": "get_required_string_field",
+          "arg0_type": "Slice"
+        },
+        {
+          "callee": "make_object",
+          "arg0_type": "std::nullptr_t"
+        },
+        {
+          "callee": "make_object",
+          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::InputFile>>::type"
+        },
+        {
+          "callee": "make_object",
+          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::InputPaidMediaType>>::type"
+        },
+        {
+          "callee": "move",
+          "arg0_type": "object_ptr<td_api::InputPaidMediaType>"
+        },
+        {
+          "callee": "move",
+          "arg0_type": "td::tl::unique_ptr<td::td_api::inputThumbnail>"
+        },
+        {
+          "callee": "move",
+          "arg0_type": "td_api::object_ptr<td_api::InputFile>"
+        },
+        {
+          "callee": "type",
+          "arg0_type": ""
+        },
+        {
+          "callee": "message",
+          "arg0_type": ""
+        },
+        {
+          "callee": "begins_with",
+          "arg0_type": "Slice"
+        },
+        {
+          "callee": "file",
+          "arg0_type": "td::Slice"
+        },
+        {
+          "callee": "get_local_file_path",
+          "arg0_type": "Slice"
+        },
+        {
+          "callee": "make_object",
+          "arg0_type": "string"
+        },
+        {
+          "callee": "make_object",
+          "arg0_type": "td::string"
+        },
+        {
+          "callee": "size",
+          "arg0_type": ""
+        },
+        {
+          "callee": "substr",
+          "arg0_type": "size_t"
+        },
+        {
+          "callee": "remove_prefix",
+          "arg0_type": "size_t"
+        },
+        {
+          "callee": "resize",
+          "arg0_type": "size_t"
+        },
+        {
+          "callee": "url_decode",
+          "arg0_type": "Slice"
+        },
+        {
           "callee": "begin",
           "arg0_type": ""
         },
@@ -172834,10 +173103,6 @@
         {
           "callee": "items",
           "arg0_type": "<dependenttype>"
-        },
-        {
-          "callee": "message",
-          "arg0_type": ""
         },
         {
           "callee": "move",
@@ -172913,10 +173178,6 @@
         },
         {
           "callee": "r_item",
-          "arg0_type": ""
-        },
-        {
-          "callee": "type",
           "arg0_type": ""
         },
         {
@@ -173008,10 +173269,6 @@
           "arg0_type": "td::tl::unique_ptr<td::td_api::shippingOption>"
         },
         {
-          "callee": "clamp",
-          "arg0_type": "int"
-        },
-        {
           "callee": "max",
           "arg0_type": ""
         },
@@ -173060,10 +173317,6 @@
           "arg0_type": "int"
         },
         {
-          "callee": "make_object",
-          "arg0_type": "td::string"
-        },
-        {
           "callee": "move",
           "arg0_type": "object_ptr<td_api::TextParseMode>"
         },
@@ -173088,14 +173341,6 @@
           "arg0_type": "td::tl::unique_ptr<td::td_api::textEntity>"
         },
         {
-          "callee": "size",
-          "arg0_type": ""
-        },
-        {
-          "callee": "get_object",
-          "arg0_type": ""
-        },
-        {
           "callee": "get_required_int_field",
           "arg0_type": "Slice"
         },
@@ -173108,10 +173353,6 @@
           "arg0_type": "td::tl::unique_ptr<td::td_api::TextEntityType>"
         },
         {
-          "callee": "Error",
-          "arg0_type": "Slice"
-        },
-        {
           "callee": "extract_required_field",
           "arg0_type": "Slice"
         },
@@ -173120,15 +173361,7 @@
           "arg0_type": "td::Slice"
         },
         {
-          "callee": "get_optional_string_field",
-          "arg0_type": "Slice"
-        },
-        {
           "callee": "get_required_long_field",
-          "arg0_type": "Slice"
-        },
-        {
-          "callee": "get_required_string_field",
           "arg0_type": "Slice"
         },
         {
@@ -173280,14 +173513,6 @@
           "arg0_type": "td::string"
         },
         {
-          "callee": "get_optional_bool_field",
-          "arg0_type": "Slice"
-        },
-        {
-          "callee": "get_optional_int_field",
-          "arg0_type": "Slice"
-        },
-        {
           "callee": "get_rich_text",
           "arg0_type": "typenamestd::remove_reference<td::JsonValue>::type"
         },
@@ -173358,10 +173583,6 @@
         {
           "callee": "get_rich_text",
           "arg0_type": "JsonValue"
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "string"
         },
         {
           "callee": "make_object",
@@ -173763,8 +173984,11 @@
       "converted_fields": [
         "caption",
         "paid_media",
-        "entity",
+        "input_file",
+        "input_thumbnail",
         "object",
+        "input_paid_media",
+        "entity",
         "type",
         "formatting_type",
         "direct_messages_topic_id",
@@ -173849,6 +174073,61 @@
         }
       ],
       "downstream_arg_reads": [
+        {
+          "field": "photo",
+          "helper": "get_input_file/4:query",
+          "args": [
+            "ref:query",
+            "str:photo",
+            "ref:photo",
+            "CXXBoolLiteralExpr"
+          ],
+          "line": 13643,
+          "via": "get_paid_media->get_input_paid_media"
+        },
+        {
+          "field": "cover",
+          "helper": "get_input_file/4:query",
+          "args": [
+            "ref:query",
+            "str:cover",
+            "ref:cover",
+            "CXXBoolLiteralExpr"
+          ],
+          "line": 13652,
+          "via": "get_paid_media->get_input_paid_media"
+        },
+        {
+          "field": "thumbnail",
+          "helper": "get_input_file/3:query",
+          "args": [
+            "ref:query",
+            "str:thumbnail",
+            "CXXBoolLiteralExpr"
+          ],
+          "line": 11368,
+          "via": "get_paid_media->get_input_paid_media->get_input_thumbnail"
+        },
+        {
+          "field": "thumb",
+          "helper": "get_input_file/3:query",
+          "args": [
+            "ref:query",
+            "str:thumb",
+            "CXXBoolLiteralExpr"
+          ],
+          "line": 11370,
+          "via": "get_paid_media->get_input_paid_media->get_input_thumbnail"
+        },
+        {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_paid_media->get_input_paid_media->get_input_thumbnail->get_input_file"
+        },
         {
           "field": "caption",
           "helper": "get_formatted_text",
@@ -174121,6 +174400,13 @@
         "formattedText",
         "inputMessagePaidMedia",
         "inputPaidMedia",
+        "InputFile",
+        "InputPaidMediaType",
+        "inputPaidMediaTypePhoto",
+        "inputPaidMediaTypeVideo",
+        "inputThumbnail",
+        "inputFileLocal",
+        "inputFileRemote",
         "InputInlineQueryResult",
         "InputPageBlock",
         "inlineKeyboardButton",

@@ -4579,6 +4579,11 @@
   "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: do_send_message, get_caption, get_integer_arg, get_paid_media - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
   "source": "manual-review"
  },
+ "sendPaidMedia|cover": {
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_paid_media->get_input_paid_media (Client.cpp:13652); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "source": "manual-review"
+ },
  "sendPaidMedia|ephemeral_message_parameters": {
   "classification": "cpp-extractor-error",
   "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->get_ephemeral_message_parameters (Client.cpp:10755); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
@@ -4592,6 +4597,11 @@
  "sendPaidMedia|permissions": {
   "classification": "cpp-extractor-error",
   "evidence": "extractor attribution artifact: read only via shared downstream delegate chain do_send_message->check_reply_parameters->check_message_topic->get_chat (Client.cpp:13161); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "source": "manual-review"
+ },
+ "sendPaidMedia|photo": {
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_paid_media->get_input_paid_media (Client.cpp:13643); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPaidMedia|receiver_user_id": {
@@ -4617,6 +4627,16 @@
  "sendPaidMedia|star_count": {
   "classification": "doc-vs-impl-divergence-lenient-default",
   "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:14848: int32 star_count = get_integer_arg(query.get(), \"star_count\", 0, 0, 1000000000);); documented required=true - server accepts absence (downstream may still reject sentinel 0 values)",
+  "source": "manual-review"
+ },
+ "sendPaidMedia|thumb": {
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_paid_media->get_input_paid_media->get_input_thumbnail (Client.cpp:11370); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "source": "manual-review"
+ },
+ "sendPaidMedia|thumbnail": {
+  "classification": "cpp-extractor-error",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_paid_media->get_input_paid_media->get_input_thumbnail (Client.cpp:11368); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPhoto|action": {

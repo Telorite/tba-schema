@@ -1863,6 +1863,17 @@ fn handler_facts_from_objs(
                 }
             }
         };
+        // Variant fallback: same-arity+same-family overloads
+        // (get_input_paid_media Query*+Slice vs Query*+JsonValue)
+        // leave resolved_helper as the plain callee name, which
+        // is not a helpers key. The callee still executes as a
+        // helper: register it as a delegate (downstream merge
+        // sig-selects the overload) even when the read itself
+        // cannot be attributed to one variant.
+        let has_helper_variant = helpers.keys().any(|k| k.starts_with(&format!("{callee}/")));
+        if has_helper_variant && first_is_query {
+            delegates.insert(callee.clone());
+        }
         if helpers.contains_key(&resolved_helper) && first_is_query {
             if let Some(field) = call_field_literal(n) {
                 let key = format!("{resolved_helper}:{field}:{:?}", args);

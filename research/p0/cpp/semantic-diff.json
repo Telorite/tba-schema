@@ -3,7 +3,7 @@
     "agree": 363,
     "agree-downstream": 359,
     "cpp-only-arg": 20,
-    "cpp-only-arg-downstream": 1013,
+    "cpp-only-arg-downstream": 1017,
     "default-mismatch": 1,
     "doc-arg-not-observed-in-handler": 4,
     "method-both": 194,
@@ -20,7 +20,7 @@
     "type-family-mismatch": 1
   },
   "counts_v2": {
-    "overall:Different": 1124,
+    "overall:Different": 1128,
     "overall:Equal": 117,
     "overall:Unknown": 789,
     "prop:bounds.max=Different": 13,
@@ -33,34 +33,34 @@
     "prop:bounds.min=Unknown": 179,
     "prop:bounds=Different": 15,
     "prop:bounds=Equal": 21,
-    "prop:bounds=NotApplicable": 1815,
+    "prop:bounds=NotApplicable": 1819,
     "prop:bounds=Unknown": 179,
     "prop:default=Different": 3,
     "prop:default=Equal": 12,
-    "prop:default=NotApplicable": 1951,
+    "prop:default=NotApplicable": 1955,
     "prop:default=Unknown": 64,
-    "prop:dependencies=NotApplicable": 2001,
+    "prop:dependencies=NotApplicable": 2005,
     "prop:dependencies=Unknown": 29,
     "prop:multipart=Different": 6,
-    "prop:multipart=Equal": 185,
-    "prop:multipart=Unknown": 3,
+    "prop:multipart=Equal": 186,
+    "prop:multipart=Unknown": 2,
     "prop:operational=Different": 67,
     "prop:operational=Equal": 719,
-    "prop:operational=NotApplicable": 1033,
+    "prop:operational=NotApplicable": 1037,
     "prop:operational=Unknown": 211,
-    "prop:presence=Different": 1033,
+    "prop:presence=Different": 1037,
     "prop:presence=Equal": 572,
     "prop:presence=Unknown": 425,
     "prop:required=Different": 32,
     "prop:required=Equal": 665,
-    "prop:required=NotApplicable": 1033,
+    "prop:required=NotApplicable": 1037,
     "prop:required=Unknown": 300,
     "prop:return_type=Different": 2,
     "prop:return_type=Equal": 192,
-    "prop:sentinel=NotApplicable": 2029,
+    "prop:sentinel=NotApplicable": 2033,
     "prop:sentinel=Unknown": 1,
-    "prop:serialization_condition=NotApplicable": 2030,
-    "prop:string_bounds=NotApplicable": 1976,
+    "prop:serialization_condition=NotApplicable": 2034,
+    "prop:string_bounds=NotApplicable": 1980,
     "prop:string_bounds=Unknown": 54,
     "prop:tl_field_types=Equal": 181,
     "prop:tl_field_types=NotApplicable": 11,
@@ -70,7 +70,7 @@
     "prop:tl_schema=Unknown": 76,
     "prop:type=Different": 14,
     "prop:type=Equal": 371,
-    "prop:type=NotApplicable": 1033,
+    "prop:type=NotApplicable": 1037,
     "prop:type=Unknown": 612
   },
   "documented_source": "/tmp/opencode/cpp-work/documented-ir.json",
@@ -109160,6 +109160,81 @@
       "via_downstream": true
     },
     {
+      "classification": "insufficient-evidence-shared-delegate",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/4:query)",
+      "field": "cover",
+      "legacy_status": "cpp-only-arg",
+      "manual_classification": {
+        "classification": "cpp-extractor-error",
+        "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_paid_media->get_input_paid_media (Client.cpp:13652); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+        "source": "manual-review"
+      },
+      "method": "sendPaidMedia",
+      "observed_helpers": [
+        "get_input_file/4:query"
+      ],
+      "overall": "Different",
+      "properties": {
+        "bounds": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "default": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "dependencies": {
+          "detail": "",
+          "verdict": "NotApplicable"
+        },
+        "operational": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "presence": {
+          "detail": "observed in C++ but not documented",
+          "verdict": "Different"
+        },
+        "required": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "sentinel": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "serialization_condition": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "string_bounds": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "type": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        }
+      },
+      "reads": [
+        {
+          "args": [
+            "ref:query",
+            "str:cover",
+            "ref:cover",
+            "CXXBoolLiteralExpr"
+          ],
+          "helper": "get_input_file/4:query",
+          "helper_kind": "default-if-empty",
+          "layer": "downstream",
+          "line": 13652,
+          "via": "get_paid_media->get_input_paid_media"
+        }
+      ],
+      "status": "cpp-only-arg-downstream",
+      "via_downstream": true
+    },
+    {
       "classification": "agree",
       "detail": "",
       "documented": {
@@ -109894,6 +109969,81 @@
           "layer": "downstream",
           "line": 13161,
           "via": "do_send_message->check_reply_parameters->check_message_topic->get_chat"
+        }
+      ],
+      "status": "cpp-only-arg-downstream",
+      "via_downstream": true
+    },
+    {
+      "classification": "insufficient-evidence-shared-delegate",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/4:query)",
+      "field": "photo",
+      "legacy_status": "cpp-only-arg",
+      "manual_classification": {
+        "classification": "cpp-extractor-error",
+        "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_paid_media->get_input_paid_media (Client.cpp:13643); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+        "source": "manual-review"
+      },
+      "method": "sendPaidMedia",
+      "observed_helpers": [
+        "get_input_file/4:query"
+      ],
+      "overall": "Different",
+      "properties": {
+        "bounds": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "default": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "dependencies": {
+          "detail": "",
+          "verdict": "NotApplicable"
+        },
+        "operational": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "presence": {
+          "detail": "observed in C++ but not documented",
+          "verdict": "Different"
+        },
+        "required": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "sentinel": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "serialization_condition": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "string_bounds": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "type": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        }
+      },
+      "reads": [
+        {
+          "args": [
+            "ref:query",
+            "str:photo",
+            "ref:photo",
+            "CXXBoolLiteralExpr"
+          ],
+          "helper": "get_input_file/4:query",
+          "helper_kind": "default-if-empty",
+          "layer": "downstream",
+          "line": 13643,
+          "via": "get_paid_media->get_input_paid_media"
         }
       ],
       "status": "cpp-only-arg-downstream",
@@ -110711,6 +110861,154 @@
         }
       ],
       "status": "agree-downstream",
+      "via_downstream": true
+    },
+    {
+      "classification": "insufficient-evidence-shared-delegate",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
+      "field": "thumb",
+      "legacy_status": "cpp-only-arg",
+      "manual_classification": {
+        "classification": "cpp-extractor-error",
+        "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_paid_media->get_input_paid_media->get_input_thumbnail (Client.cpp:11370); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+        "source": "manual-review"
+      },
+      "method": "sendPaidMedia",
+      "observed_helpers": [
+        "get_input_file/3:query"
+      ],
+      "overall": "Different",
+      "properties": {
+        "bounds": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "default": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "dependencies": {
+          "detail": "",
+          "verdict": "NotApplicable"
+        },
+        "operational": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "presence": {
+          "detail": "observed in C++ but not documented",
+          "verdict": "Different"
+        },
+        "required": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "sentinel": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "serialization_condition": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "string_bounds": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "type": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        }
+      },
+      "reads": [
+        {
+          "args": [
+            "ref:query",
+            "str:thumb",
+            "CXXBoolLiteralExpr"
+          ],
+          "helper": "get_input_file/3:query",
+          "helper_kind": "delegate-or-unknown",
+          "layer": "downstream",
+          "line": 11370,
+          "via": "get_paid_media->get_input_paid_media->get_input_thumbnail"
+        }
+      ],
+      "status": "cpp-only-arg-downstream",
+      "via_downstream": true
+    },
+    {
+      "classification": "insufficient-evidence-shared-delegate",
+      "detail": "C++ reads arg not in documented args (helpers: get_input_file/3:query)",
+      "field": "thumbnail",
+      "legacy_status": "cpp-only-arg",
+      "manual_classification": {
+        "classification": "cpp-extractor-error",
+        "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_paid_media->get_input_paid_media->get_input_thumbnail (Client.cpp:11368); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+        "source": "manual-review"
+      },
+      "method": "sendPaidMedia",
+      "observed_helpers": [
+        "get_input_file/3:query"
+      ],
+      "overall": "Different",
+      "properties": {
+        "bounds": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "default": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "dependencies": {
+          "detail": "",
+          "verdict": "NotApplicable"
+        },
+        "operational": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "presence": {
+          "detail": "observed in C++ but not documented",
+          "verdict": "Different"
+        },
+        "required": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "sentinel": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "serialization_condition": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "string_bounds": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "type": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        }
+      },
+      "reads": [
+        {
+          "args": [
+            "ref:query",
+            "str:thumbnail",
+            "CXXBoolLiteralExpr"
+          ],
+          "helper": "get_input_file/3:query",
+          "helper_kind": "delegate-or-unknown",
+          "layer": "downstream",
+          "line": 11368,
+          "via": "get_paid_media->get_input_paid_media->get_input_thumbnail"
+        }
+      ],
+      "status": "cpp-only-arg-downstream",
       "via_downstream": true
     },
     {
@@ -165284,8 +165582,8 @@
       "method": "sendPaidMedia",
       "properties": {
         "multipart": {
-          "detail": "documented hasMultipart=true; C++ file-arg evidence=false",
-          "verdict": "Unknown"
+          "detail": "documented hasMultipart=true; C++ file-arg evidence=true",
+          "verdict": "Equal"
         },
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",

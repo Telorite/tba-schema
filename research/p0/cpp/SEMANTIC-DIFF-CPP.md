@@ -9,7 +9,7 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 | agree | 363 |
 | agree-downstream | 359 |
 | cpp-only-arg | 20 |
-| cpp-only-arg-downstream | 1013 |
+| cpp-only-arg-downstream | 1017 |
 | default-mismatch | 1 |
 | doc-arg-not-observed-in-handler | 4 |
 | method-both | 194 |
@@ -1170,6 +1170,7 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `sendPaidMedia` field `caption`: "optional-vs-reject-helper" — documented required=false but C++ helper get_formatted_text (reject-if-empty) rejects absent; may be conditional call (insufficient-evidence)
 - `sendPaidMedia` field `caption_entities`: "agree-downstream" —  (agree)
 - `sendPaidMedia` field `chat_id`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
+- `sendPaidMedia` field `cover`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: get_input_file/4:query) (insufficient-evidence-shared-delegate)
 - `sendPaidMedia` field `direct_messages_topic_id`: "agree-downstream" —  (agree)
 - `sendPaidMedia` field `disable_notification`: "agree-downstream" —  (agree)
 - `sendPaidMedia` field `ephemeral_message_parameters`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: direct-query-arg) (insufficient-evidence-shared-delegate)
@@ -1177,6 +1178,7 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `sendPaidMedia` field `message_thread_id`: "agree-downstream" —  (agree)
 - `sendPaidMedia` field `parse_mode`: "agree-downstream" —  (agree)
 - `sendPaidMedia` field `permissions`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: direct-query-arg) (insufficient-evidence-shared-delegate)
+- `sendPaidMedia` field `photo`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: get_input_file/4:query) (insufficient-evidence-shared-delegate)
 - `sendPaidMedia` field `protect_content`: "agree-downstream" —  (agree)
 - `sendPaidMedia` field `receiver_user_id`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: get_user_id) (insufficient-evidence-shared-delegate)
 - `sendPaidMedia` field `replace_callback_query_message`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: to_bool) (insufficient-evidence-shared-delegate)
@@ -1186,6 +1188,8 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `sendPaidMedia` field `rights`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: direct-query-arg) (insufficient-evidence-shared-delegate)
 - `sendPaidMedia` field `star_count`: "required-mismatch" — documented required=true but C++ helper get_integer_arg (clamp) does not reject absent; documented range [Some(1),Some(25000)] vs C++ clamp [Some(0),Some(1000000000)] (doc-required-vs-cpp-optional-or-unobserved)
 - `sendPaidMedia` field `suggested_post_parameters`: "agree-downstream" —  (agree)
+- `sendPaidMedia` field `thumb`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: get_input_file/3:query) (insufficient-evidence-shared-delegate)
+- `sendPaidMedia` field `thumbnail`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: get_input_file/3:query) (insufficient-evidence-shared-delegate)
 - `sendPhoto` field `action`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: direct-query-arg) (insufficient-evidence-shared-delegate)
 - `sendPhoto` field `allow_paid_broadcast`: "agree-downstream" —  (agree)
 - `sendPhoto` field `allow_sending_without_reply`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: to_bool) (insufficient-evidence-shared-delegate)

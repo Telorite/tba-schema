@@ -343,8 +343,8 @@ target/debug/compare \
   cpp-extractor-error in the manual layer). No Equal without
   evidence: downstream-only presence, weak-reject required,
   doc-null bounds and string/bool defaults are Unknown by
-  construction. Method assessments: multipart (Equal 185 /
-  Different 6 / Unknown 3; evidence = Query::file() upload
+  construction. Method assessments: multipart (Equal 186 /
+  Different 6 / Unknown 2; evidence = Query::file() upload
   reads for documented args or get_input_file helper reads -
   get_sticker_input_file, which reads a file_id string only,
   no longer counts), return_type
@@ -396,7 +396,7 @@ target/debug/compare \
   coverage metrics, not diff entries; they carry no
   manual_classification by design. Manual coverage applies to
   all diff entries under both legacy-status and v2-overall
-  definitions (2,347 manual keys).
+  definitions (2,351 manual keys).
 
 - Static extraction only: downstream validation inside TDLib is
   marked insufficient-evidence, never assumed.
@@ -415,10 +415,13 @@ target/debug/compare \
   family-only selection is conservative there. Helper-read
   call sites (get_input_*(query.get(), "field")) also register
   the helper as a delegate, so nested reads inside helper
-  bodies merge downstream; calls hidden in parser lambdas
-  passed to get_array_generic remain outside the traced graph
-  (filtered dumps prune lambda bodies - sendPaidMedia's
-  multipart stays Unknown for this reason).
+  bodies merge downstream (including same-arity overload
+  variants whose read cannot be attributed to one signature -
+  get_input_paid_media's Query*+Slice/JsonValue pair - via
+  variant delegate registration with sig-selected merge);
+  parser lambdas passed to get_array_generic are walked when
+  present in dumps, but std::function/lambda-registered
+  update-dispatch flows remain outside the traced graph.
 - JSON-object field reads inside get_input_* parsers are counted
   as downstream reads of the handler, not attributed per-field
   to the top-level method.
