@@ -146,6 +146,9 @@ MUTANTS = [
     ("M42-helper-delegate-registration-dropped", "src/main.rs",
      '// -> get_input_media -> get_input_file).\n                delegates.insert(callee.clone());',
      '// -> get_input_media -> get_input_file).\n                let _delegate_registration_mutant = callee.clone();', 1),
+    ("M43-overload-exact-tier-disabled", "src/main.rs",
+     'let exact = tier_ok(&|i, st| matches_exact(i, st), &|st| !st.0.is_empty());',
+     'let exact = tier_ok(&|i, st| false && matches_exact(i, st), &|st| !st.0.is_empty());', 1),
 ]
 
 

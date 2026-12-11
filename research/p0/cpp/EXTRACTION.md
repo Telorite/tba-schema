@@ -364,7 +364,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 41/41 compiled mutants detected (incl.
+- Mutation campaign: 42/42 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
@@ -382,7 +382,8 @@ target/debug/compare \
   zero-arg-notapplicable mutant M37, var-key-conditions
   mutant M38, overload-family-merge mutant M39,
   tlschema-notapplicable mutant M40, query-file-evidence
-  mutant M41, helper-delegate-registration mutant M42)
+  mutant M41, helper-delegate-registration mutant M42,
+  overload-exact-tier mutant M43)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/
@@ -396,7 +397,7 @@ target/debug/compare \
   coverage metrics, not diff entries; they carry no
   manual_classification by design. Manual coverage applies to
   all diff entries under both legacy-status and v2-overall
-  definitions (2,351 manual keys).
+  definitions (2,344 manual keys).
 
 - Static extraction only: downstream validation inside TDLib is
   marked insufficient-evidence, never assumed.
@@ -410,20 +411,24 @@ target/debug/compare \
   declarations in the same dump keep their historical merged
   attribution. Wrong-overload reads (e.g. get_location's
   JsonObject parser attributed to answerInlineQuery) no
-  longer surface as method arg diffs. Same-family overloads
-  (e.g. get_input_thumbnail Query* 1-arg vs 3-arg) both merge -
-  family-only selection is conservative there. Helper-read
+  longer surface as method arg diffs. Overload selection is
+  tiered by call-site evidence: exact full-typesig match,
+  then per-arg family-prefix, then first-arg family; a tier
+  narrows only when it accounts for every recorded call site
+  of the callee, and sibling-overload self-delegation pulls
+  the delegated overload in (get_input_media JsonValue ->
+  JsonObject). Same-family pairs whose call-site typesigs are
+  argued through remove_reference wrappers or omitted
+  defaults fall through tiers conservatively. Helper-read
   call sites (get_input_*(query.get(), "field")) also register
   the helper as a delegate, so nested reads inside helper
   bodies merge downstream (including same-arity overload
   variants whose read cannot be attributed to one signature -
   get_input_paid_media's Query*+Slice/JsonValue pair - via
-  variant delegate registration; merge selection is by
-  first-param family only, so same-family overload pairs
-  (get_input_paid_media's Query*+Slice/JsonValue) still merge
-  facts - inert where the non-executed overload's facts are
-  empty, and provenance lines can cite the sibling overload
-  with identical literals);
+  variant delegate registration; merge selection is tiered
+  (exact typesig -> family-prefix -> first-arg family, each
+  tier requiring full call-site coverage, plus sibling
+  self-delegation closure));
   parser lambdas passed to get_array_generic are walked when
   present in dumps, but std::function/lambda-registered
   update-dispatch flows remain outside the traced graph.

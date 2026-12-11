@@ -445,6 +445,11 @@ struct DependencyFact {
 struct CallSig {
     callee: String,
     arg0_type: String,
+    /// Normalized types of all explicit argument expressions
+    /// joined by '+', for typesig-level overload selection.
+    typesig: String,
+    /// first_param_family per argument joined by '+'.
+    families: String,
 }
 
 #[derive(Serialize, Clone, Debug)]
@@ -1772,26 +1777,36 @@ fn handler_facts_from_objs(
         }
     }
     // Call-site signatures for overload matching: (callee,
-    // normalized first-arg type) for every call in this dump.
+    // normalized first-arg type, full normalized argument
+    // typesig, per-arg families) for every call in this dump.
     let call_sigs: Vec<CallSig> = {
-        let mut set: BTreeSet<(String, String)> = BTreeSet::new();
+        let mut set: BTreeSet<(String, String, String, String)> = BTreeSet::new();
         for n in &nodes {
             if !matches!(kind(n), "CallExpr" | "CXXMemberCallExpr") {
                 continue;
             }
             let Some(callee) = callee_name(n) else { continue };
-            let arg0_type = n
+            let arg_types: Vec<String> = n
                 .get("inner")
                 .and_then(|i| i.as_array())
-                .and_then(|a| a.get(1))
-                .and_then(|a| a.get("type"))
-                .and_then(|t| t.get("qualType"))
-                .and_then(|q| q.as_str())
-                .map(normalize_type_sig)
+                .map(|a| {
+                    a.iter()
+                        .skip(1)
+                        .filter_map(|arg| arg.get("type"))
+                        .filter_map(|t| t.get("qualType"))
+                        .filter_map(|q| q.as_str())
+                        .map(normalize_type_sig)
+                        .collect()
+                })
                 .unwrap_or_default();
-            set.insert((callee, arg0_type));
+            let arg0_type = arg_types.first().cloned().unwrap_or_default();
+            let typesig = arg_types.join("+");
+            let families = arg_types.iter().map(|t| first_param_family(t)).collect::<Vec<_>>().join("+");
+            set.insert((callee, arg0_type, typesig, families));
         }
-        set.into_iter().map(|(callee, arg0_type)| CallSig { callee, arg0_type }).collect()
+        set.into_iter()
+            .map(|(callee, arg0_type, typesig, families)| CallSig { callee, arg0_type, typesig, families })
+            .collect()
     };
 
     for n in nodes.iter().copied() {
@@ -2393,12 +2408,123 @@ fn first_param_family(qt: &str) -> &'static str {
     }
 }
 
+/// Overload key: (decl_name, first-param family, normalized
+/// full typesig).
+type OverloadKey = (String, String, String);
+
+/// Select cache entries to merge for `callee` given recorded
+/// call sites ((typesig, families, arg0_family) triples).
+/// Sibling entries (decl_name != callee, swept into the dump
+/// by the fuzzy filter) always merge, preserving historical
+/// attribution. Named overloads narrow by tier, never wider
+/// than the previous family-only rule: exact typesig match,
+/// then per-arg family-prefix match (defaulted trailing args
+/// omitted at callsites), then first-arg family. Empty tier
+/// falls through; a tier covering all named entries merges
+/// all named entries.
+fn select_overload_indices(
+    keys: &[OverloadKey],
+    callee: &str,
+    sites: &[(String, String, String)],
+    entry_sites: &[Vec<(String, String, String)>],
+) -> Vec<usize> {
+    let named: Vec<usize> = keys.iter().enumerate().filter(|(_, k)| k.0 == callee).map(|(i, _)| i).collect();
+    let siblings: Vec<usize> = keys.iter().enumerate().filter(|(_, k)| k.0 != callee).map(|(i, _)| i).collect();
+    if named.is_empty() {
+        return (0..keys.len()).collect();
+    }
+    let entry_families = |ts: &str| -> String {
+        if ts.is_empty() {
+            String::new()
+        } else {
+            ts.split('+').map(first_param_family).collect::<Vec<_>>().join("+")
+        }
+    };
+    let matches_exact = |idx: usize, site: &(String, String, String)| -> bool {
+        !keys[idx].2.is_empty() && !site.0.is_empty() && site.0 == keys[idx].2
+    };
+    let matches_prefix = |idx: usize, site: &(String, String, String)| -> bool {
+        if site.1.is_empty() {
+            return false;
+        }
+        let ef = entry_families(&keys[idx].2);
+        ef == site.1 || ef.starts_with(&format!("{}+", site.1))
+    };
+    let matches_family = |idx: usize, site: &(String, String, String)| -> bool {
+        site.2 == keys[idx].1
+    };
+    // A tier may narrow only when it accounts for EVERY call
+    // site of this callee (sites whose discriminating fields
+    // are present). Partial coverage falls through to the next
+    // tier: one exact-matching overload must not exclude a
+    // sibling reached through an unmatched site shape (e.g.
+    // remove_reference-wrapped lambda argument types).
+    let tier_ok = |pred: &dyn Fn(usize, &(String, String, String)) -> bool, applicable: &dyn Fn(&(String, String, String)) -> bool| -> Option<Vec<usize>> {
+        let relevant: Vec<&(String, String, String)> = sites.iter().filter(|st| applicable(st)).collect();
+        if relevant.is_empty() {
+            return None;
+        }
+        if !relevant.iter().all(|st| named.iter().any(|&i| pred(i, st))) {
+            return None;
+        }
+        Some(named.iter().copied().filter(|&i| relevant.iter().any(|st| pred(i, st))).collect())
+    };
+    let exact = tier_ok(&|i, st| matches_exact(i, st), &|st| !st.0.is_empty());
+    let prefix = tier_ok(&|i, st| matches_prefix(i, st), &|st| !st.1.is_empty());
+    let family_named: Vec<usize> = named
+        .iter()
+        .copied()
+        .filter(|&i| sites.iter().any(|st| matches_family(i, st)))
+        .collect();
+    let mut chosen: Vec<usize> = exact
+        .or(prefix)
+        .filter(|v| !v.is_empty())
+        .unwrap_or_else(|| {
+            if family_named.is_empty() {
+                named.clone()
+            } else {
+                family_named.clone()
+            }
+        });
+    // Self-delegation closure: an overload delegating to a
+    // sibling overload of the same name (get_input_media
+    // JsonValue -> JsonObject) must pull the sibling in even
+    // though merge visits each callee name once. Closure over
+    // the selected entries' own call sites, exact/prefix match.
+    for _round in 0..4 {
+        let mut added: Vec<usize> = Vec::new();
+        for &i in &chosen.clone() {
+            if let Some(css) = entry_sites.get(i) {
+                for st in css {
+                    for &cand in &named {
+                        if !chosen.contains(&cand) && (matches_exact(cand, st) || matches_prefix(cand, st)) {
+                            added.push(cand);
+                        }
+                    }
+                }
+            }
+        }
+        if added.is_empty() {
+            break;
+        }
+        for a in added {
+            if !chosen.contains(&a) {
+                chosen.push(a);
+            }
+        }
+    }
+    let mut out = siblings;
+    out.extend(chosen);
+    out.sort_unstable();
+    out.dedup();
+    out
+}
 /// Split a delegate dump into per-overload body definitions,
 /// grouped by (arity, first-param family, normalized typesig).
 /// Returns (family, decls) groups; empty when no definition
 /// with a body exists for `name` (caller falls back to merged
 /// facts, preserving prior behavior).
-fn overload_groups(objs: &[Value]) -> Vec<((String, String), Vec<Value>)> {
+fn overload_groups(objs: &[Value]) -> Vec<((String, String, String), Vec<Value>)> {
     let mut by_sig: BTreeMap<(String, usize, String, String), Vec<Value>> = BTreeMap::new();
     for n in objs {
         let Some(decl_name) = n.get("name").and_then(|v| v.as_str()) else { continue };
@@ -2426,7 +2552,7 @@ fn overload_groups(objs: &[Value]) -> Vec<((String, String), Vec<Value>)> {
     }
     by_sig
         .into_iter()
-        .map(|((decl_name, _arity, family, _ts), decls)| ((decl_name, family), decls))
+        .map(|((decl_name, _arity, family, ts), decls)| ((decl_name, family, ts), decls))
         .collect()
 }
 
@@ -2439,13 +2565,13 @@ fn handler_facts_overloads(
     handler: &str,
     helpers: &HashMap<String, String>,
     consts: &BTreeMap<String, i64>,
-) -> Vec<((String, String), HandlerFacts, Vec<String>)> {
+) -> Vec<((String, String, String), HandlerFacts, Vec<String>)> {
     let filter = format!("Client::{handler}");
     match ctx.dump(&filter) {
         Ok(objs) => {
             let groups = overload_groups(&objs);
             if groups.is_empty() {
-                vec![(((String::new(), String::new())), handler_facts_from_objs(&objs, helpers, consts, &|v| ctx.line_at(v)), Vec::new())]
+                vec![(((String::new(), String::new(), String::new())), handler_facts_from_objs(&objs, helpers, consts, &|v| ctx.line_at(v)), Vec::new())]
             } else {
                 groups
                     .into_iter()
@@ -2455,7 +2581,7 @@ fn handler_facts_overloads(
                     .collect()
             }
         }
-        Err(_) => vec![(((String::new(), String::new())), handler_facts_from_objs(&[], helpers, consts, &|v| ctx.line_at(v)), Vec::new())],
+        Err(_) => vec![(((String::new(), String::new(), String::new())), handler_facts_from_objs(&[], helpers, consts, &|v| ctx.line_at(v)), Vec::new())],
     }
 }
 
@@ -3268,7 +3394,7 @@ fn main() {
         // (first-param family, facts tuple) per overload: same-name
         // overloads (Query* vs JsonValue&&) never merge facts.
         type FactsTuple = (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<PrimaryConstruction>, Vec<CallSig>, Vec<String>);
-        let mut fn_cache: StdMap<String, Vec<((String, String), FactsTuple)>> = StdMap::new();
+        let mut fn_cache: StdMap<String, Vec<((String, String, String), FactsTuple)>> = StdMap::new();
         let collect_delegates = |methods: &[MethodFact]| -> Vec<String> {
             let mut set = BTreeSet::new();
             for m in methods {
@@ -3296,7 +3422,7 @@ fn main() {
             let results = parallel_map(wanted, 8, |callee| {
                 let overloads = handler_facts_overloads(&ctx, callee, &helper_kind, &consts);
                 let mut all_diags: Vec<String> = Vec::new();
-                let mut entries: Vec<((String, String), FactsTuple)> = Vec::new();
+                let mut entries: Vec<((String, String, String), FactsTuple)> = Vec::new();
                 for (key, facts, diags) in overloads {
                     all_diags.extend(diags);
                     entries.push((key, (facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, facts.gate_fields, facts.converted_fields, facts.primary_constructions, facts.call_sigs, facts.full_mode_serializers)));
@@ -3358,37 +3484,47 @@ fn main() {
                 if !visited.insert(callee.clone()) {
                     continue;
                 }
-                // Overload selection: merge only the overloads whose
-                // first-param family matches a recorded call site
-                // of this callee in the current method; fall back
-                // to all overloads when no call site discriminates
-                // (never narrower than the previous by-name merge).
+                // Overload selection (typesig tiers with
+                // family fallback): sibling declarations swept
+                // into the dump keep historical merged
+                // attribution; named overloads narrow by exact
+                // typesig, then family-prefix, then first-arg
+                // family. Never narrower than the previous
+                // family-only rule without typesig evidence.
                 let selected_facts: Vec<&FactsTuple> = match fn_cache.get(&callee) {
                     Some(entries) => {
-                        let fams: BTreeSet<String> = m
+                        let keys: Vec<OverloadKey> = entries.iter().map(|(k, _)| k.clone()).collect();
+                        let sites: Vec<(String, String, String)> = m
                             .call_sigs
                             .iter()
                             .filter(|cs| cs.callee == callee)
-                            .map(|cs| first_param_family(&cs.arg0_type).to_string())
-                            .collect();
-                        let has_named = entries.iter().any(|((decl_name, _), _)| decl_name == &callee);
-                        // Sibling declarations swept into the dump
-                        // by the fuzzy name filter keep their
-                        // historical merged attribution; only true
-                        // overloads of the callee itself are
-                        // selected by call-site first-arg family.
-                        let matching: Vec<&FactsTuple> = entries
-                            .iter()
-                            .filter(|((decl_name, fam), _)| {
-                                decl_name != &callee || !has_named || fams.is_empty() || fams.contains(fam)
+                            .map(|cs| {
+                                (
+                                    cs.typesig.clone(),
+                                    cs.families.clone(),
+                                    first_param_family(&cs.arg0_type).to_string(),
+                                )
                             })
-                            .map(|(_, t)| t)
                             .collect();
-                        if matching.is_empty() {
-                            entries.iter().map(|(_, t)| t).collect()
-                        } else {
-                            matching
-                        }
+                        let entry_sites: Vec<Vec<(String, String, String)>> = entries
+                            .iter()
+                            .map(|(_, t)| {
+                                t.9.iter()
+                                    .filter(|cs| cs.callee == callee)
+                                    .map(|cs| {
+                                        (
+                                            cs.typesig.clone(),
+                                            cs.families.clone(),
+                                            first_param_family(&cs.arg0_type).to_string(),
+                                        )
+                                    })
+                                    .collect()
+                            })
+                            .collect();
+                        select_overload_indices(&keys, &callee, &sites, &entry_sites)
+                            .iter()
+                            .map(|&i| &entries[i].1)
+                            .collect()
                     }
                     None => Vec::new(),
                 };
@@ -4671,13 +4807,57 @@ void Client::answer_only(PromisedQueryPtr query) {
         ];
         let groups = overload_groups(&objs);
         assert_eq!(groups.len(), 3, "query/jsonvalue overloads + sibling split: {:?}", groups.iter().map(|(k, d)| (k.clone(), d.len())).collect::<Vec<_>>());
-        let mine: Vec<&((String, String), Vec<Value>)> = groups.iter().filter(|((n, _), _)| n == "get_input_thing").collect();
+        let mine: Vec<&((String, String, String), Vec<Value>)> = groups.iter().filter(|((n, _, _), _)| n == "get_input_thing").collect();
         assert_eq!(mine.len(), 2, "sibling decls grouped under their own names");
-        let fams: Vec<&str> = mine.iter().map(|((_n, f), _)| f.as_str()).collect();
+        let fams: Vec<&str> = mine.iter().map(|((_n, f, _), _)| f.as_str()).collect();
         assert!(fams.contains(&"query") && fams.contains(&"jsonvalue"), "families: {fams:?}");
-        let query_group = mine.iter().find(|((_n, f), _)| f == "query").expect("query group");
+        let query_group = mine.iter().find(|((_n, f, _), _)| f == "query").expect("query group");
         assert_eq!(query_group.1.len(), 2, "identical sigs dedupe into one group");
-        assert!(groups.iter().any(|((n, _), _)| n == "other"), "sibling name present in groups");
+        assert!(groups.iter().any(|((n, _, _), _)| n == "other"), "sibling name present in groups");
+    }
+
+    #[test]
+    fn overload_selection_tiers_exact_prefix_family() {
+        let keys: Vec<OverloadKey> = vec![
+            ("get_paid_media_sig".into(), "query".into(), "Query*+Slice".into()),       // 0 named: Slice overload
+            ("get_paid_media_sig".into(), "query".into(), "Query*+td::JsonValue".into()), // 1 named: JsonValue overload
+            ("get_paid_media_sig".into(), "query".into(), "Query*".into()),            // 2 named: 1-arg overload
+            ("sibling_fn".into(), "other".into(), "int64".into()),                        // 3 sibling: always merged
+        ];
+        let site = |ts: &str, fams: &str, fam: &str| (ts.to_string(), fams.to_string(), fam.to_string());
+        // Exact typesig narrows to the JsonValue overload + sibling.
+        let no_inner: Vec<Vec<(String, String, String)>> = vec![Vec::new(); keys.len()];
+        let sel = select_overload_indices(&keys, "get_paid_media_sig", &[site("Query*+td::JsonValue", "query+jsonvalue", "query")], &no_inner);
+        assert_eq!(sel, vec![1, 3], "exact typesig tier: {sel:?}");
+        // No exact match: family-prefix (defaulted trailing args
+        // omitted at the callsite) selects the 1-arg overload.
+        let sel = select_overload_indices(&keys, "get_paid_media_sig", &[site("Query*", "query", "query")], &no_inner);
+        assert_eq!(sel, vec![2, 3], "family-prefix tier: {sel:?}");
+        // Unknown arg0 family and no typesig: named overloads all
+        // merge (previous family-only fallback), sibling included.
+        let sel = select_overload_indices(&keys, "get_paid_media_sig", &[site("double", "other", "other")], &no_inner);
+        assert_eq!(sel, vec![0, 1, 2, 3], "fallback merges all named: {sel:?}");
+        // Two callsites exercising both overloads merge both.
+        let sel = select_overload_indices(&keys, "get_paid_media_sig", &[
+            site("Query*+Slice", "query+slice", "query"),
+            site("Query*+td::JsonValue", "query+jsonvalue", "query"),
+        ], &no_inner);
+        assert_eq!(sel, vec![0, 1, 3], "multi-callsite exact tier: {sel:?}");
+        // Partial exact coverage (second site shape unmatched
+        // exactly, e.g. remove_reference-wrapped) falls through
+        // to the family-prefix tier instead of narrowing to
+        // only the exactly-matched overload.
+        let sel = select_overload_indices(&keys, "get_paid_media_sig", &[
+            site("Query*+td::JsonValue", "query+jsonvalue", "query"),
+            site("typenamestd::remove_reference<td::Slice>::type", "slice", "slice"),
+        ], &no_inner);
+        assert!(sel.contains(&1), "prefix tier keeps exact-matched overload: {sel:?}");
+        // Self-delegation closure: selected overload 1 delegates
+        // to sibling overload 0 via its own call site.
+        let mut inner = no_inner.clone();
+        inner[1] = vec![site("Query*+Slice", "query+slice", "query")];
+        let sel = select_overload_indices(&keys, "get_paid_media_sig", &[site("Query*+td::JsonValue", "query+jsonvalue", "query")], &inner);
+        assert_eq!(sel, vec![0, 1, 3], "self-delegation closure pulls sibling: {sel:?}");
     }
 
     #[test]

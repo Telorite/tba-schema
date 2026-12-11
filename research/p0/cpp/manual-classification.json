@@ -129,19 +129,14 @@
   "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_result (Client.cpp:11591); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
- "answerGuestQuery|rich_message": {
-  "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_result->get_input_message_content->get_input_rich_message (Client.cpp:13050); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
-  "source": "manual-review"
- },
  "answerGuestQuery|thumb": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_result->get_input_message_content->get_input_media->get_input_thumbnail (Client.cpp:11370); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_result->get_input_message_content->get_input_media->get_input_thumbnail (Client.cpp:11390); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "answerGuestQuery|thumbnail": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_result->get_input_message_content->get_input_media->get_input_thumbnail (Client.cpp:11368); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_result->get_input_message_content->get_input_media->get_input_thumbnail (Client.cpp:11388); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "answerInlineQuery|blocks": {
@@ -179,19 +174,9 @@
   "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_results->get_inline_query_result->get_input_message_content->get_input_rich_message (Client.cpp:13079); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
- "answerInlineQuery|result": {
-  "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_results->get_inline_query_result (Client.cpp:11610); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
-  "source": "manual-review"
- },
  "answerInlineQuery|results": {
   "classification": "insufficient-evidence",
   "evidence": "raw query->arg read at Client.cpp:11591 (const Query *query, BotUserIds &bot_user_ids) const { | auto results_encoded = query->arg(\"results\"); | if (results_encoded.empty()) {); recorded downstream callees: get_inline_query_results, get_inline_query_results_button, get_integer_arg, to_bool - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
-  "source": "manual-review"
- },
- "answerInlineQuery|rich_message": {
-  "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_results->get_inline_query_result->get_input_message_content->get_input_rich_message (Client.cpp:13050); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "answerInlineQuery|switch_pm_parameter": {
@@ -206,12 +191,12 @@
  },
  "answerInlineQuery|thumb": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_results->get_inline_query_result->get_input_message_content->get_input_media->get_input_thumbnail (Client.cpp:11370); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_results->get_inline_query_result->get_input_message_content->get_input_media->get_input_thumbnail (Client.cpp:11390); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "answerInlineQuery|thumbnail": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_results->get_inline_query_result->get_input_message_content->get_input_media->get_input_thumbnail (Client.cpp:11368); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_results->get_inline_query_result->get_input_message_content->get_input_media->get_input_thumbnail (Client.cpp:11388); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "answerPreCheckoutQuery|error_message": {
@@ -284,19 +269,14 @@
   "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_result (Client.cpp:11591); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
- "answerWebAppQuery|rich_message": {
-  "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_result->get_input_message_content->get_input_rich_message (Client.cpp:13050); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
-  "source": "manual-review"
- },
  "answerWebAppQuery|thumb": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_result->get_input_message_content->get_input_media->get_input_thumbnail (Client.cpp:11370); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_result->get_input_message_content->get_input_media->get_input_thumbnail (Client.cpp:11390); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "answerWebAppQuery|thumbnail": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_result->get_input_message_content->get_input_media->get_input_thumbnail (Client.cpp:11368); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_result->get_input_message_content->get_input_media->get_input_thumbnail (Client.cpp:11388); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "answerWebAppQuery|web_app_query_id": {
@@ -896,17 +876,12 @@
  },
  "createInvoiceLink|thumb": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_message_invoice->get_input_paid_media->get_input_thumbnail (Client.cpp:11370); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_message_invoice->get_input_paid_media->get_input_thumbnail (Client.cpp:11390); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "createInvoiceLink|thumbnail": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_message_invoice->get_input_paid_media->get_input_thumbnail (Client.cpp:11368); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
-  "source": "manual-review"
- },
- "createNewStickerSet|auto": {
-  "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_new_stickers->get_new_sticker (Client.cpp:12275); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_message_invoice->get_input_paid_media->get_input_thumbnail (Client.cpp:11388); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "createNewStickerSet|contains_masks": {
@@ -932,11 +907,6 @@
  "createNewStickerSet|png_sticker": {
   "classification": "cpp-extractor-error",
   "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_new_stickers->get_new_sticker->get_legacy_new_sticker (Client.cpp:12287); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
-  "source": "manual-review"
- },
- "createNewStickerSet|sticker": {
-  "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_new_stickers->get_new_sticker (Client.cpp:12266); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "createNewStickerSet|sticker_format": {
@@ -1681,12 +1651,12 @@
  },
  "editEphemeralMessageMedia|thumb": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_media->get_input_thumbnail (Client.cpp:11370); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_media->get_input_thumbnail (Client.cpp:11390); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "editEphemeralMessageMedia|thumbnail": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_media->get_input_thumbnail (Client.cpp:11368); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_media->get_input_thumbnail (Client.cpp:11388); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "editEphemeralMessageReplyMarkup|action": {
@@ -1806,12 +1776,12 @@
  },
  "editEphemeralMessageText|thumb": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail (Client.cpp:11370); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail (Client.cpp:11390); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "editEphemeralMessageText|thumbnail": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail (Client.cpp:11368); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail (Client.cpp:11388); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "editForumTopic|action": {
@@ -2106,12 +2076,12 @@
  },
  "editMessageMedia|thumb": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_media->get_input_thumbnail (Client.cpp:11370); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_media->get_input_thumbnail (Client.cpp:11390); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "editMessageMedia|thumbnail": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_media->get_input_thumbnail (Client.cpp:11368); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_media->get_input_thumbnail (Client.cpp:11388); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "editMessageReplyMarkup|action": {
@@ -2221,12 +2191,12 @@
  },
  "editMessageText|thumb": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail (Client.cpp:11370); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail (Client.cpp:11390); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "editMessageText|thumbnail": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail (Client.cpp:11368); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail (Client.cpp:11388); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "editMessageWidgetData|action": {
@@ -3449,19 +3419,14 @@
   "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_result (Client.cpp:11591); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
- "savePreparedInlineMessage|rich_message": {
-  "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_result->get_input_message_content->get_input_rich_message (Client.cpp:13050); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
-  "source": "manual-review"
- },
  "savePreparedInlineMessage|thumb": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_result->get_input_message_content->get_input_media->get_input_thumbnail (Client.cpp:11370); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_result->get_input_message_content->get_input_media->get_input_thumbnail (Client.cpp:11390); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "savePreparedInlineMessage|thumbnail": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_result->get_input_message_content->get_input_media->get_input_thumbnail (Client.cpp:11368); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_inline_query_result->get_input_message_content->get_input_media->get_input_thumbnail (Client.cpp:11388); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "savePreparedKeyboardButton|button": {
@@ -4196,12 +4161,12 @@
  },
  "sendInvoice|thumb": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_message_invoice->get_input_paid_media->get_input_thumbnail (Client.cpp:11370); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_message_invoice->get_input_paid_media->get_input_thumbnail (Client.cpp:11390); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendInvoice|thumbnail": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_message_invoice->get_input_paid_media->get_input_thumbnail (Client.cpp:11368); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_message_invoice->get_input_paid_media->get_input_thumbnail (Client.cpp:11388); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendLivePhoto|action": {
@@ -4411,12 +4376,12 @@
  },
  "sendMediaGroup|thumb": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_message_contents->get_input_media->get_input_thumbnail (Client.cpp:11370); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_message_contents->get_input_media->get_input_thumbnail (Client.cpp:11390); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendMediaGroup|thumbnail": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_message_contents->get_input_media->get_input_thumbnail (Client.cpp:11368); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_message_contents->get_input_media->get_input_thumbnail (Client.cpp:11388); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendMessage|action": {
@@ -4631,12 +4596,12 @@
  },
  "sendPaidMedia|thumb": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_paid_media->get_input_paid_media->get_input_thumbnail (Client.cpp:11370); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_paid_media->get_input_paid_media->get_input_thumbnail (Client.cpp:11390); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPaidMedia|thumbnail": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_paid_media->get_input_paid_media->get_input_thumbnail (Client.cpp:11368); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_paid_media->get_input_paid_media->get_input_thumbnail (Client.cpp:11388); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPhoto|action": {
@@ -4826,12 +4791,12 @@
  },
  "sendPoll|thumb": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_poll_options->get_input_poll_media->get_input_thumbnail (Client.cpp:11370); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_poll_options->get_input_poll_media->get_input_thumbnail (Client.cpp:11390); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendPoll|thumbnail": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_poll_options->get_input_poll_media->get_input_thumbnail (Client.cpp:11368); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_poll_options->get_input_poll_media->get_input_thumbnail (Client.cpp:11388); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendRichMessage|action": {
@@ -4916,12 +4881,12 @@
  },
  "sendRichMessage|thumb": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail (Client.cpp:11370); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail (Client.cpp:11390); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendRichMessage|thumbnail": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail (Client.cpp:11368); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail (Client.cpp:11388); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendRichMessageDraft|action": {
@@ -4991,12 +4956,12 @@
  },
  "sendRichMessageDraft|thumb": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail (Client.cpp:11370); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail (Client.cpp:11390); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendRichMessageDraft|thumbnail": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail (Client.cpp:11368); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_thumbnail (Client.cpp:11388); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "sendSharedWidget|action": {
