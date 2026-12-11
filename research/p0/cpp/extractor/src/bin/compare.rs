@@ -274,7 +274,7 @@ fn main() {
                         // options / dispatch-only, query-id
                         // validation is backend-side) never credit.
                         let provenance_only_fact = |f: &Value| {
-                            matches!(s(f, "tl_ctor").as_str(), "pinChatMessage" | "unpinChatMessage" | "unpinAllChatMessages" | "unpinAllForumTopicMessages" | "createChatInviteLink" | "createChatSubscriptionInviteLink" | "replacePrimaryChatInviteLink" | "editChatInviteLink" | "editChatSubscriptionInviteLink" | "revokeChatInviteLink" | "answerCallbackQuery" | "answerShippingQuery" | "answerPreCheckoutQuery" | "sendGift" | "refundStarPayment" | "editUserStarSubscription" | "giftPremiumWithStars")
+                            matches!(s(f, "tl_ctor").as_str(), "pinChatMessage" | "unpinChatMessage" | "unpinAllChatMessages" | "unpinAllForumTopicMessages" | "createChatInviteLink" | "createChatSubscriptionInviteLink" | "replacePrimaryChatInviteLink" | "editChatInviteLink" | "editChatSubscriptionInviteLink" | "revokeChatInviteLink" | "answerCallbackQuery" | "answerShippingQuery" | "answerPreCheckoutQuery" | "sendGift" | "refundStarPayment" | "editUserStarSubscription" | "giftPremiumWithStars" | "setBusinessAccountName" | "setBusinessAccountBio" | "setBusinessAccountUsername" | "setBusinessAccountGiftSettings" | "getBusinessAccountStarAmount" | "transferBusinessAccountStars" | "readBusinessMessage" | "deleteBusinessMessages")
                         };
                         let mut td_rejects: Vec<String> = Vec::new();
                         for f in arr(o, "tdlib_validation") {

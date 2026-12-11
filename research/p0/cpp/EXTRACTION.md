@@ -509,7 +509,15 @@ target/debug/compare \
   StarManager (zero literal rejects, non-literal user
   checks), `giftPremiumWithStars` -> gift_premium_with_stars
   (zero literal rejects)) is likewise provenance-only.
-  The answer-query class (`answerCallbackQuery` ->
+  The business class (`setBusinessAccountName`/`Bio`/
+  `Username`/`GiftSettings`/`getBusinessAccountStarAmount`/
+  `transferBusinessAccountStars`/`readBusinessMessage`/
+  `deleteBusinessMessages` -> BusinessConnectionManager;
+  profile-photo ctor goes through UserManager and stays
+  outside) is provenance-only: connection validation is
+  the non-literal check_business_connection TRY_STATUS in
+  every body, literal rejects validate username/stars/
+  message-count only. The answer-query class (`answerCallbackQuery` ->
   CallbackQueriesManager::answer_callback_query (dispatch
   only, zero literal rejects), `answerShippingQuery` ->
   answer_shipping_query (rejects validate shipping

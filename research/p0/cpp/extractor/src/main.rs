@@ -621,7 +621,7 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
     // edit paths go through other actors (Requests.cpp
     // EditMessageChecklistRequest, WidgetManager) and are
     // outside this bounded class.
-    let classes: [(&str, &str, &str, &str, bool); 41] = [
+    let classes: [(&str, &str, &str, &str, bool); 49] = [
         ("banChatMember", "DialogParticipantManager::ban_dialog_participant", "const td_api::banChatMember &request", dpm_rel, true),
         ("setChatMemberStatus", "DialogParticipantManager::set_dialog_participant_status", "td_api::setChatMemberStatus &request", dpm_rel, true),
         ("sendMessage", "MessagesManager::send_message", "td_api::sendMessage &request", mm_rel, false),
@@ -663,6 +663,14 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
         ("refundStarPayment", "StarManager::refund_star_payment", "td_api::refundStarPayment &request", stm_rel, false),
         ("editUserStarSubscription", "StarManager::edit_user_star_subscription", "td_api::editUserStarSubscription &request", stm_rel, false),
         ("giftPremiumWithStars", "gift_premium_with_stars", "td_api::giftPremiumWithStars &request", prem_rel, false),
+        ("setBusinessAccountName", "BusinessConnectionManager::set_business_name", "td_api::setBusinessAccountName &request", bc_rel, false),
+        ("setBusinessAccountBio", "BusinessConnectionManager::set_business_about", "td_api::setBusinessAccountBio &request", bc_rel, false),
+        ("setBusinessAccountUsername", "BusinessConnectionManager::set_business_username", "td_api::setBusinessAccountUsername &request", bc_rel, false),
+        ("setBusinessAccountGiftSettings", "BusinessConnectionManager::set_business_gift_settings", "td_api::setBusinessAccountGiftSettings &request", bc_rel, false),
+        ("getBusinessAccountStarAmount", "BusinessConnectionManager::get_business_star_status", "td_api::getBusinessAccountStarAmount &request", bc_rel, false),
+        ("transferBusinessAccountStars", "BusinessConnectionManager::transfer_business_stars", "td_api::transferBusinessAccountStars &request", bc_rel, false),
+        ("readBusinessMessage", "BusinessConnectionManager::read_business_message", "td_api::readBusinessMessage &request", bc_rel, false),
+        ("deleteBusinessMessages", "BusinessConnectionManager::delete_business_messages", "td_api::deleteBusinessMessages &request", bc_rel, false),
     ];
     fn scan_rejects(text: &str, func: &str) -> Option<Vec<TdReject>> {
         let fpos = text.find(&format!("{func}("))?;
@@ -4531,7 +4539,7 @@ mod tests {
         .unwrap();
         std::fs::write(
             tele.join("BusinessConnectionManager.cpp"),
-            "void BusinessConnectionManager::delete_business_story(BusinessConnectionId business_connection_id, StoryId story_id) {\n  TRY_STATUS_PROMISE(promise, check_business_connection(business_connection_id));\n}\n",
+            "void BusinessConnectionManager::delete_business_story(BusinessConnectionId business_connection_id, StoryId story_id) {\n  TRY_STATUS_PROMISE(promise, check_business_connection(business_connection_id));\n}\nvoid BusinessConnectionManager::set_business_name(BusinessConnectionId business_connection_id) {\n  TRY_STATUS_PROMISE(promise, check_business_connection(business_connection_id));\n}\nvoid BusinessConnectionManager::transfer_business_stars(BusinessConnectionId business_connection_id, int64 star_count) {\n  if (star_count <= 0) {\n    return promise.set_error(400, \"Invalid amount of Telegram Stars to transfer specified\");\n  }\n}\nvoid BusinessConnectionManager::read_business_message(BusinessConnectionId business_connection_id, DialogId dialog_id) {\n  TRY_STATUS_PROMISE(promise, check_business_connection(business_connection_id));\n}\nvoid BusinessConnectionManager::delete_business_messages(BusinessConnectionId business_connection_id) {\n  if (message_ids.size() > 100) {\n    return promise.set_error(400, \"Too many messages identifiers specified\");\n  }\n}\nvoid BusinessConnectionManager::set_business_about(BusinessConnectionId business_connection_id) {\n  TRY_STATUS_PROMISE(promise, check_business_connection(business_connection_id));\n}\nvoid BusinessConnectionManager::set_business_username(BusinessConnectionId business_connection_id) {\n  if (!username.empty() && !is_allowed_username(username)) {\n    return promise.set_error(400, \"Username is invalid\");\n  }\n}\nvoid BusinessConnectionManager::set_business_gift_settings(BusinessConnectionId business_connection_id) {\n  TRY_STATUS_PROMISE(promise, check_business_connection(business_connection_id));\n}\nvoid BusinessConnectionManager::get_business_star_status(BusinessConnectionId business_connection_id) {\n  TRY_STATUS_PROMISE(promise, check_business_connection(business_connection_id));\n}\n",
         )
         .unwrap();
         std::fs::write(
@@ -4555,7 +4563,7 @@ mod tests {
         )
         .unwrap();
         let facts = td_validation_facts(&root);
-        assert_eq!(facts.len(), 28, "{facts:?}");
+        assert_eq!(facts.len(), 36, "{facts:?}");
         let ban = facts.iter().find(|f| f.tl_ctor == "banChatMember").expect("ban class");
         assert_eq!(ban.td_function, "DialogParticipantManager::ban_dialog_participant");
         assert_eq!(ban.requests_line, Some(1));
@@ -4657,6 +4665,11 @@ mod tests {
         assert!(refund.rejects.is_empty(), "non-literal checks only: {:?}", refund.rejects);
         let gprem = facts.iter().find(|f| f.tl_ctor == "giftPremiumWithStars").expect("gift premium class");
         assert!(gprem.rejects.is_empty());
+        let bname = facts.iter().find(|f| f.tl_ctor == "setBusinessAccountName").expect("business name class");
+        assert!(bname.rejects.is_empty(), "non-literal connection check only: {:?}", bname.rejects);
+        let transfer = facts.iter().find(|f| f.tl_ctor == "transferBusinessAccountStars").expect("transfer class");
+        assert_eq!(transfer.rejects.len(), 1);
+        assert!(transfer.rejects[0].message.contains("Telegram Stars"));
         let _ = std::fs::remove_dir_all(&root);
     }
 

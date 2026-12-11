@@ -163617,7 +163617,22 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 1885,
+              "message": "Too many messages identifiers specified"
+            }
+          ],
+          "requests_line": 4716,
+          "source_file": "td/td/telegram/BusinessConnectionManager.cpp",
+          "td_function": "BusinessConnectionManager::delete_business_messages",
+          "tl_ctor": "deleteBusinessMessages"
+        }
+      ]
     },
     {
       "method": "deleteChatPhoto",
@@ -164843,7 +164858,16 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [],
+          "requests_line": 4779,
+          "source_file": "td/td/telegram/BusinessConnectionManager.cpp",
+          "td_function": "BusinessConnectionManager::get_business_star_status",
+          "tl_ctor": "getBusinessAccountStarAmount"
+        }
+      ]
     },
     {
       "method": "getBusinessConnection",
@@ -166088,7 +166112,16 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [],
+          "requests_line": 4708,
+          "source_file": "td/td/telegram/BusinessConnectionManager.cpp",
+          "td_function": "BusinessConnectionManager::read_business_message",
+          "tl_ctor": "readBusinessMessage"
+        }
+      ]
     },
     {
       "method": "refundStarPayment",
@@ -167767,7 +167800,16 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [],
+          "requests_line": 4748,
+          "source_file": "td/td/telegram/BusinessConnectionManager.cpp",
+          "td_function": "BusinessConnectionManager::set_business_about",
+          "tl_ctor": "setBusinessAccountBio"
+        }
+      ]
     },
     {
       "method": "setBusinessAccountGiftSettings",
@@ -167789,7 +167831,16 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [],
+          "requests_line": 4771,
+          "source_file": "td/td/telegram/BusinessConnectionManager.cpp",
+          "td_function": "BusinessConnectionManager::set_business_gift_settings",
+          "tl_ctor": "setBusinessAccountGiftSettings"
+        }
+      ]
     },
     {
       "method": "setBusinessAccountName",
@@ -167811,7 +167862,16 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [],
+          "requests_line": 4739,
+          "source_file": "td/td/telegram/BusinessConnectionManager.cpp",
+          "td_function": "BusinessConnectionManager::set_business_name",
+          "tl_ctor": "setBusinessAccountName"
+        }
+      ]
     },
     {
       "method": "setBusinessAccountProfilePhoto",
@@ -167855,7 +167915,22 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 1921,
+              "message": "Username is invalid"
+            }
+          ],
+          "requests_line": 4763,
+          "source_file": "td/td/telegram/BusinessConnectionManager.cpp",
+          "td_function": "BusinessConnectionManager::set_business_username",
+          "tl_ctor": "setBusinessAccountUsername"
+        }
+      ]
     },
     {
       "method": "setChatAdministratorCustomTitle",
@@ -168707,7 +168782,22 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 1947,
+              "message": "Invalid amount of Telegram Stars to transfer specified"
+            }
+          ],
+          "requests_line": 4786,
+          "source_file": "td/td/telegram/BusinessConnectionManager.cpp",
+          "td_function": "BusinessConnectionManager::transfer_business_stars",
+          "tl_ctor": "transferBusinessAccountStars"
+        }
+      ]
     },
     {
       "method": "transferGift",
