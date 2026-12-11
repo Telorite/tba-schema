@@ -536,8 +536,10 @@ target/debug/compare \
   be Query-typed or a member call on a Query-typed receiver
   (substring fallback only when no type is recorded).
   send_request no longer registers via callback_query_id
-  substring accidents; resolve_inline_query_results_
-  bot_usernames now registers in the answer* methods.
+  substring accidents. The Query-type test is token-aware
+  (identifier token equals Query/PromisedQueryPtr), so
+  InputInlineQueryResult-typed arguments do not classify
+  as Query in helper families or delegate registration.
   Depth-2/3 nested positional stitching is implemented
   (unanimous-mapping rule, subtype frontier, branch-guard
   tie selection, gate-resolved member tracing for

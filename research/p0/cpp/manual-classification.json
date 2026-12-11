@@ -101,7 +101,7 @@
  },
  "answerGuestQuery|guest_query_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:16191 (td::Status Client::process_answer_guest_query_query(PromisedQueryPtr &query) { | auto guest_query_id = td::to_integer<int64>(query->arg(\"guest_query_id\")); | TRY_RESULT(result, get_inline_query_result(query.get(), bot_user_ids_));); recorded downstream callees: get_inline_query_result, process_check_error, resolve_inline_query_results_bot_usernames - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+  "evidence": "raw query->arg read at Client.cpp:16191 (td::Status Client::process_answer_guest_query_query(PromisedQueryPtr &query) { | auto guest_query_id = td::to_integer<int64>(query->arg(\"guest_query_id\")); | TRY_RESULT(result, get_inline_query_result(query.get(), bot_user_ids_));); recorded downstream callees: get_inline_query_result, process_check_error - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
   "source": "manual-review"
  },
  "answerGuestQuery|link_preview_options": {
@@ -121,7 +121,7 @@
  },
  "answerGuestQuery|result": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:11610 (const Query *query, BotUserIds &bot_user_ids) const { | auto result_encoded = query->arg(\"result\"); | if (result_encoded.empty()) {); recorded downstream callees: get_inline_query_result, process_check_error, resolve_inline_query_results_bot_usernames - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+  "evidence": "raw query->arg read at Client.cpp:11610 (const Query *query, BotUserIds &bot_user_ids) const { | auto result_encoded = query->arg(\"result\"); | if (result_encoded.empty()) {); recorded downstream callees: get_inline_query_result, process_check_error - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
   "source": "manual-review"
  },
  "answerGuestQuery|results": {
@@ -156,7 +156,7 @@
  },
  "answerInlineQuery|inline_query_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:16207 (td::Status Client::process_answer_inline_query_query(PromisedQueryPtr &query) { | auto inline_query_id = td::to_integer<int64>(query->arg(\"inline_query_id\")); | auto is_personal = to_bool(query->arg(\"is_personal\"));); recorded downstream callees: get_inline_query_results, get_inline_query_results_button, get_integer_arg, resolve_inline_query_results_bot_usernames - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+  "evidence": "raw query->arg read at Client.cpp:16207 (td::Status Client::process_answer_inline_query_query(PromisedQueryPtr &query) { | auto inline_query_id = td::to_integer<int64>(query->arg(\"inline_query_id\")); | auto is_personal = to_bool(query->arg(\"is_personal\"));); recorded downstream callees: get_inline_query_results, get_inline_query_results_button, get_integer_arg, to_bool - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
   "source": "manual-review"
  },
  "answerInlineQuery|link_preview_options": {
@@ -176,7 +176,7 @@
  },
  "answerInlineQuery|results": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:11591 (const Query *query, BotUserIds &bot_user_ids) const { | auto results_encoded = query->arg(\"results\"); | if (results_encoded.empty()) {); recorded downstream callees: get_inline_query_results, get_inline_query_results_button, get_integer_arg, resolve_inline_query_results_bot_usernames - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+  "evidence": "raw query->arg read at Client.cpp:11591 (const Query *query, BotUserIds &bot_user_ids) const { | auto results_encoded = query->arg(\"results\"); | if (results_encoded.empty()) {); recorded downstream callees: get_inline_query_results, get_inline_query_results_button, get_integer_arg, to_bool - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
   "source": "manual-review"
  },
  "answerInlineQuery|switch_pm_parameter": {
@@ -261,7 +261,7 @@
  },
  "answerWebAppQuery|result": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:11610 (const Query *query, BotUserIds &bot_user_ids) const { | auto result_encoded = query->arg(\"result\"); | if (result_encoded.empty()) {); recorded downstream callees: get_inline_query_result, process_check_error, resolve_inline_query_results_bot_usernames - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+  "evidence": "raw query->arg read at Client.cpp:11610 (const Query *query, BotUserIds &bot_user_ids) const { | auto result_encoded = query->arg(\"result\"); | if (result_encoded.empty()) {); recorded downstream callees: get_inline_query_result, process_check_error - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
   "source": "manual-review"
  },
  "answerWebAppQuery|results": {
@@ -281,7 +281,7 @@
  },
  "answerWebAppQuery|web_app_query_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:16173 (td::Status Client::process_answer_web_app_query_query(PromisedQueryPtr &query) { | auto web_app_query_id = query->arg(\"web_app_query_id\"); | ); recorded downstream callees: get_inline_query_result, process_check_error, resolve_inline_query_results_bot_usernames - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+  "evidence": "raw query->arg read at Client.cpp:16173 (td::Status Client::process_answer_web_app_query_query(PromisedQueryPtr &query) { | auto web_app_query_id = query->arg(\"web_app_query_id\"); | ); recorded downstream callees: get_inline_query_result, process_check_error - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
   "source": "manual-review"
  },
  "answerWidgetQuery|widget_query_id": {
@@ -3406,7 +3406,7 @@
  },
  "savePreparedInlineMessage|result": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:11610 (const Query *query, BotUserIds &bot_user_ids) const { | auto result_encoded = query->arg(\"result\"); | if (result_encoded.empty()) {); recorded downstream callees: get_inline_query_result, get_user_id, process_check_error, resolve_inline_query_results_bot_usernames - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+  "evidence": "raw query->arg read at Client.cpp:11610 (const Query *query, BotUserIds &bot_user_ids) const { | auto result_encoded = query->arg(\"result\"); | if (result_encoded.empty()) {); recorded downstream callees: get_inline_query_result, get_user_id, process_check_error, to_bool - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
   "source": "manual-review"
  },
  "savePreparedInlineMessage|results": {

@@ -826,6 +826,15 @@ fn inventory(ctx: &Ctx) -> Result<Vec<(String, String, Option<u64>)>, String> {
     Ok(inventory_from_objs(&objs, &|v| ctx.line_at(v)))
 }
 
+/// Token-aware Query-type test: true when some
+/// identifier token of the qualType is exactly `Query` or a
+/// `PromisedQueryPtr` spelling. Prevents substring accidents
+/// like `InputInlineQueryResult` classifying as Query.
+fn is_query_type(qt: &str) -> bool {
+    qt.split(|c: char| !c.is_ascii_alphanumeric() && c != '_')
+        .any(|t| t == "Query" || t == "PromisedQueryPtr" || t.starts_with("PromisedQueryPtr"))
+}
+
 fn normalize_type_sig(qt: &str) -> String {
     qt.replace("const ", "")
         .replace('&', "")
@@ -851,7 +860,7 @@ fn classify_from_objs(objs: &[Value], name: &str) -> Vec<HelperFact> {
             "jsonvalue"
         } else if qt.contains("JsonObject") {
             "jsonobject"
-        } else if qt.contains("Query") {
+        } else if is_query_type(qt) {
             "query"
         } else if qt.contains("Slice") {
             "slice"
@@ -2095,7 +2104,7 @@ fn handler_facts_from_objs_cm(
                         .and_then(|t| t.get("qualType"))
                         .and_then(|q| q.as_str())
                         .unwrap_or("");
-                    if root_type.contains("Query") {
+                    if is_query_type(&root_type) {
                         true
                     } else if kind(a0) == "CXXMemberCallExpr" {
                         // Receiver of the member call: DeclRef
@@ -2114,7 +2123,7 @@ fn handler_facts_from_objs_cm(
                                     .and_then(|q| q.as_str())
                                 {
                                     has_typed = true;
-                                    if q.contains("Query") {
+                                    if is_query_type(q) {
                                         any_query = true;
                                     }
                                 }
@@ -2149,7 +2158,7 @@ fn handler_facts_from_objs_cm(
                 "jsonvalue"
             } else if fam_src.contains("JsonObject") {
                 "jsonobject"
-            } else if fam_src.contains("Query") {
+            } else if is_query_type(&fam_src) {
                 "query"
             } else if fam_src.contains("Slice") {
                 "slice"
@@ -2248,7 +2257,7 @@ fn handler_facts_from_objs_cm(
                         && x.get("type")
                             .and_then(|t| t.get("qualType"))
                             .and_then(|q| q.as_str())
-                            .is_some_and(|q| q.contains("Query"))
+                            .is_some_and(|q| is_query_type(q))
                 })
             };
             if receiver_is_query {
@@ -2716,7 +2725,7 @@ fn first_param_family(qt: &str) -> &'static str {
         "jsonvalue"
     } else if qt.contains("JsonObject") {
         "jsonobject"
-    } else if qt.contains("Query") {
+    } else if is_query_type(qt) {
         "query"
     } else if qt.contains("Slice") {
         "slice"
@@ -4299,6 +4308,17 @@ mod tests {
         let names = scan_client_method_names("td::Status Client::process_get_updates_query(PromisedQueryPtr &q) { Client::TdOnOkCallback x; }");
         assert!(names.contains("process_get_updates_query"));
         assert!(!names.iter().any(|n| n.starts_with('T')), "nested class names excluded: {names:?}");
+    }
+
+    #[test]
+    fn is_query_type_is_token_aware() {
+        assert!(is_query_type("const Query *"));
+        assert!(is_query_type("telegram_bot_api::Query *"));
+        assert!(is_query_type("PromisedQueryPtr &"));
+        assert!(is_query_type("td::Promise<telegram_bot_api::Query> &"));
+        assert!(!is_query_type("td::vector<object_ptr<td_api::InputInlineQueryResult>>"));
+        assert!(!is_query_type("int64"));
+        assert!(!is_query_type(""));
     }
 
     #[test]

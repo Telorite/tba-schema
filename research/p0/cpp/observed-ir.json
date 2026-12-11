@@ -1753,7 +1753,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -1909,7 +1909,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -2023,7 +2023,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -2885,7 +2885,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -3147,7 +3147,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_integer",
@@ -3288,7 +3288,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -3347,11 +3347,9 @@
     },
     {
       "callbacks": [
-        "TdOnAnswerWebAppQueryCallback",
-        "TdOnResolveBotUsernameCallback"
+        "TdOnAnswerWebAppQueryCallback"
       ],
       "callback_result_types": [
-        "chat",
         "inlineMessageId"
       ],
       "answer_kinds": [],
@@ -3385,20 +3383,6 @@
           "guards": [],
           "fields": [
             "guest_query_id",
-            null
-          ]
-        },
-        {
-          "ctor": "searchPublicChat",
-          "line": 9808,
-          "sig": [
-            "PromisedQueryPtr",
-            "td::Promise<PromisedQueryPtr>"
-          ],
-          "direct": false,
-          "origin": "resolve_bot_usernames",
-          "guards": [],
-          "fields": [
             null
           ]
         },
@@ -6326,7 +6310,7 @@
           "callee": "make_object",
           "arg0_type": "std::enable_if_t<std::is_signed<long>::value,long>",
           "typesig": "std::enable_if_t<std::is_signed<long>::value,long>+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>::type",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "make_unique",
@@ -6344,13 +6328,13 @@
           "callee": "move",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -6380,19 +6364,19 @@
           "callee": "push_back",
           "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>::type",
           "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>::type",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "resolve_inline_query_results_bot_usernames",
           "arg0_type": "td::vector<object_ptr<td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td_api::InputInlineQueryResult>>+PromisedQueryPtr+OnInlineQueryResultsResolved",
-          "families": "query+query+query"
+          "families": "other+query+other"
         },
         {
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "size",
@@ -6407,118 +6391,16 @@
           "families": "slice"
         },
         {
-          "callee": "empty",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "fix_inline_query_results_bot_user_ids",
-          "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
-          "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
-          "families": "query"
-        },
-        {
-          "callee": "is_ok",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9839:36)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9839:36)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "OnInlineQueryResultsResolved",
-          "typesig": "OnInlineQueryResultsResolved",
-          "families": "query"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
-          "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
-          "families": "query"
-        },
-        {
-          "callee": "move_as_ok",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "resolve_bot_usernames",
-          "arg0_type": "PromisedQueryPtr",
-          "typesig": "PromisedQueryPtr+Promise<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>",
-          "families": "query+query"
-        },
-        {
-          "callee": "begin",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "clear",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "end",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "std::basic_string<char>",
-          "typesig": "std::basic_string<char>",
-          "families": "other"
-        },
-        {
-          "callee": "make_unique",
-          "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+std::basic_string<char>",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::Promise<PromisedQueryPtr>",
-          "typesig": "td::Promise<PromisedQueryPtr>",
-          "families": "query"
-        },
-        {
-          "callee": "push_back",
-          "arg0_type": "value_type",
-          "typesig": "value_type",
-          "families": "other"
-        },
-        {
-          "callee": "downcast_call",
-          "arg0_type": "td::td_api::InputInlineQueryResult",
-          "typesig": "td::td_api::InputInlineQueryResult+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9793:18)",
-          "families": "query+other"
-        },
-        {
-          "callee": "fix_reply_markup_bot_user_ids",
-          "arg0_type": "<dependenttype>",
-          "typesig": "<dependenttype>",
-          "families": "other"
-        },
-        {
-          "callee": "fix_reply_markup_bot_user_ids",
-          "arg0_type": "object_ptr<ReplyMarkup>",
-          "typesig": "object_ptr<ReplyMarkup>",
-          "families": "other"
-        },
-        {
           "callee": "Error",
           "arg0_type": "int",
           "typesig": "int+Slice",
           "families": "other+slice"
+        },
+        {
+          "callee": "empty",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
         },
         {
           "callee": "error",
@@ -6546,6 +6428,12 @@
         },
         {
           "callee": "message",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "move_as_ok",
           "arg0_type": "",
           "typesig": "",
           "families": ""
@@ -6877,20 +6765,38 @@
         {
           "callee": "make_object",
           "arg0_type": "std::basic_string<char>",
+          "typesig": "std::basic_string<char>",
+          "families": "other"
+        },
+        {
+          "callee": "make_object",
+          "arg0_type": "std::basic_string<char>",
           "typesig": "std::basic_string<char>+object_ptr<td::td_api::inlineQueryResultsButtonTypeStartBot>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "make_object",
           "arg0_type": "std::basic_string<char>",
           "typesig": "std::basic_string<char>+object_ptr<td::td_api::inlineQueryResultsButtonTypeWebApp>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "get_inline_query_results_button",
           "arg0_type": "td::JsonValue",
           "typesig": "td::JsonValue",
           "families": "jsonvalue"
+        },
+        {
+          "callee": "begin",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "end",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
         },
         {
           "callee": "func",
@@ -6914,7 +6820,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -6968,7 +6874,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -7191,6 +7097,12 @@
           "arg0_type": "td::MutableSlice",
           "typesig": "td::MutableSlice",
           "families": "slice"
+        },
+        {
+          "callee": "clear",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
         },
         {
           "callee": "get_array",
@@ -7587,6 +7499,12 @@
           "arg0_type": "object_ptr<td::td_api::dateTimeFormattingTypeAbsolute>",
           "typesig": "object_ptr<td::td_api::dateTimeFormattingTypeAbsolute>",
           "families": "other"
+        },
+        {
+          "callee": "is_ok",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
         },
         {
           "callee": "check_utf8",
@@ -8273,6 +8191,12 @@
           "families": "other"
         },
         {
+          "callee": "push_back",
+          "arg0_type": "value_type",
+          "typesig": "value_type",
+          "families": "other"
+        },
+        {
           "callee": "make_object",
           "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputPageBlock>,std::allocator<td::tl::unique_ptr<td::td_api::InputPageBlock>>>>::type",
           "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputPageBlock>,std::allocator<td::tl::unique_ptr<td::td_api::InputPageBlock>>>>::type+bool+bool+int+std::basic_string<char>",
@@ -8548,13 +8472,11 @@
       "rejects": [],
       "delegates": [
         "get_inline_query_result",
-        "process_check_error",
-        "resolve_inline_query_results_bot_usernames"
+        "process_check_error"
       ],
       "request_types": [
         "InputInlineQueryResult",
         "answerGuestQuery",
-        "searchPublicChat",
         "InputMessageContent",
         "ReplyMarkup",
         "contact",
@@ -8728,7 +8650,6 @@
         "richTextUnderline",
         "richTextUrl",
         "richTexts",
-        "chat",
         "inlineMessageId"
       ],
       "response_serializers": [
@@ -8739,12 +8660,9 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback",
-        "TdOnResolveBotUsernameCallback"
+        "TdOnOkQueryCallback"
       ],
-      "callback_result_types": [
-        "chat"
-      ],
+      "callback_result_types": [],
       "answer_kinds": [
         "true"
       ],
@@ -8820,20 +8738,6 @@
             "results",
             "cache_time",
             "next_offset"
-          ]
-        },
-        {
-          "ctor": "searchPublicChat",
-          "line": 9808,
-          "sig": [
-            "PromisedQueryPtr",
-            "td::Promise<PromisedQueryPtr>"
-          ],
-          "direct": false,
-          "origin": "resolve_bot_usernames",
-          "guards": [],
-          "fields": [
-            null
           ]
         },
         {
@@ -11778,7 +11682,7 @@
           "callee": "make_object",
           "arg0_type": "std::enable_if_t<std::is_signed<long>::value,long>",
           "typesig": "std::enable_if_t<std::is_signed<long>::value,long>+bool+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::inlineQueryResultsButton>>::type+typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type+int32+string",
-          "families": "other+other+query+query+other+other"
+          "families": "other+other+other+other+other+other"
         },
         {
           "callee": "make_object",
@@ -11790,7 +11694,7 @@
           "callee": "make_object",
           "arg0_type": "string",
           "typesig": "string+object_ptr<td::td_api::inlineQueryResultsButtonTypeStartBot>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "make_unique",
@@ -11808,25 +11712,25 @@
           "callee": "move",
           "arg0_type": "std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
           "arg0_type": "td::tl::unique_ptr<td::td_api::inlineQueryResultsButton>",
           "typesig": "td::tl::unique_ptr<td::td_api::inlineQueryResultsButton>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
           "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::inlineQueryResultsButton>>::type",
           "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::inlineQueryResultsButton>>::type",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move_as_error_unsafe",
@@ -11844,13 +11748,13 @@
           "callee": "resolve_inline_query_results_bot_usernames",
           "arg0_type": "td::vector<object_ptr<td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td_api::InputInlineQueryResult>>+PromisedQueryPtr+OnInlineQueryResultsResolved",
-          "families": "query+query+query"
+          "families": "other+query+other"
         },
         {
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -11881,120 +11785,6 @@
           "arg0_type": "td::MutableSlice",
           "typesig": "td::MutableSlice",
           "families": "slice"
-        },
-        {
-          "callee": "fix_inline_query_results_bot_user_ids",
-          "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
-          "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
-          "families": "query"
-        },
-        {
-          "callee": "is_ok",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9839:36)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9839:36)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "OnInlineQueryResultsResolved",
-          "typesig": "OnInlineQueryResultsResolved",
-          "families": "query"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
-          "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
-          "families": "query"
-        },
-        {
-          "callee": "move_as_ok",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "resolve_bot_usernames",
-          "arg0_type": "PromisedQueryPtr",
-          "typesig": "PromisedQueryPtr+Promise<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>",
-          "families": "query+query"
-        },
-        {
-          "callee": "begin",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "clear",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "end",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "std::basic_string<char>",
-          "typesig": "std::basic_string<char>",
-          "families": "other"
-        },
-        {
-          "callee": "make_unique",
-          "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+std::basic_string<char>",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::Promise<PromisedQueryPtr>",
-          "typesig": "td::Promise<PromisedQueryPtr>",
-          "families": "query"
-        },
-        {
-          "callee": "process_check_error",
-          "arg0_type": "char*",
-          "typesig": "char*+char*+int",
-          "families": "other+other+other"
-        },
-        {
-          "callee": "push_back",
-          "arg0_type": "value_type",
-          "typesig": "value_type",
-          "families": "other"
-        },
-        {
-          "callee": "size",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "downcast_call",
-          "arg0_type": "td::td_api::InputInlineQueryResult",
-          "typesig": "td::td_api::InputInlineQueryResult+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9793:18)",
-          "families": "query+other"
-        },
-        {
-          "callee": "fix_reply_markup_bot_user_ids",
-          "arg0_type": "<dependenttype>",
-          "typesig": "<dependenttype>",
-          "families": "other"
-        },
-        {
-          "callee": "fix_reply_markup_bot_user_ids",
-          "arg0_type": "object_ptr<ReplyMarkup>",
-          "typesig": "object_ptr<ReplyMarkup>",
-          "families": "other"
         },
         {
           "callee": "clamp",
@@ -12047,14 +11837,20 @@
         {
           "callee": "make_object",
           "arg0_type": "std::basic_string<char>",
+          "typesig": "std::basic_string<char>",
+          "families": "other"
+        },
+        {
+          "callee": "make_object",
+          "arg0_type": "std::basic_string<char>",
           "typesig": "std::basic_string<char>+object_ptr<td::td_api::inlineQueryResultsButtonTypeStartBot>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "make_object",
           "arg0_type": "std::basic_string<char>",
           "typesig": "std::basic_string<char>+object_ptr<td::td_api::inlineQueryResultsButtonTypeWebApp>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "type",
@@ -12088,6 +11884,12 @@
         },
         {
           "callee": "message",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "move_as_ok",
           "arg0_type": "",
           "typesig": "",
           "families": ""
@@ -12387,6 +12189,24 @@
           "families": "other"
         },
         {
+          "callee": "process_check_error",
+          "arg0_type": "char*",
+          "typesig": "char*+char*+int",
+          "families": "other+other+other"
+        },
+        {
+          "callee": "begin",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "end",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
           "callee": "func",
           "arg0_type": "typenamestd::remove_reference<td::JsonValue>::type",
           "typesig": "typenamestd::remove_reference<td::JsonValue>::type",
@@ -12408,7 +12228,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -12462,7 +12282,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -12679,6 +12499,12 @@
           "arg0_type": "Slice",
           "typesig": "Slice",
           "families": "slice"
+        },
+        {
+          "callee": "clear",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
         },
         {
           "callee": "get_array",
@@ -13005,6 +12831,12 @@
           "families": "other"
         },
         {
+          "callee": "size",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
           "callee": "get_required_int_field",
           "arg0_type": "Slice",
           "typesig": "Slice",
@@ -13063,6 +12895,12 @@
           "arg0_type": "object_ptr<td::td_api::dateTimeFormattingTypeAbsolute>",
           "typesig": "object_ptr<td::td_api::dateTimeFormattingTypeAbsolute>",
           "families": "other"
+        },
+        {
+          "callee": "is_ok",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
         },
         {
           "callee": "check_utf8",
@@ -13743,6 +13581,12 @@
           "families": "other"
         },
         {
+          "callee": "push_back",
+          "arg0_type": "value_type",
+          "typesig": "value_type",
+          "families": "other"
+        },
+        {
           "callee": "make_object",
           "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputPageBlock>,std::allocator<td::tl::unique_ptr<td::td_api::InputPageBlock>>>>::type",
           "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputPageBlock>,std::allocator<td::tl::unique_ptr<td::td_api::InputPageBlock>>>>::type+bool+bool+int+std::basic_string<char>",
@@ -14098,7 +13942,6 @@
         "get_inline_query_results",
         "get_inline_query_results_button",
         "get_integer_arg",
-        "resolve_inline_query_results_bot_usernames",
         "to_bool"
       ],
       "request_types": [
@@ -14106,7 +13949,6 @@
         "answerInlineQuery",
         "inlineQueryResultsButton",
         "inlineQueryResultsButtonTypeStartBot",
-        "searchPublicChat",
         "inlineQueryResultsButtonTypeWebApp",
         "InputMessageContent",
         "ReplyMarkup",
@@ -14277,8 +14119,7 @@
         "richTextTonAddress",
         "richTextUnderline",
         "richTextUrl",
-        "richTexts",
-        "chat"
+        "richTexts"
       ],
       "response_serializers": [],
       "dependencies": [],
@@ -14376,7 +14217,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -14596,7 +14437,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -14734,7 +14575,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -14854,7 +14695,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -15066,11 +14907,9 @@
     },
     {
       "callbacks": [
-        "TdOnAnswerWebAppQueryCallback",
-        "TdOnResolveBotUsernameCallback"
+        "TdOnAnswerWebAppQueryCallback"
       ],
       "callback_result_types": [
-        "chat",
         "inlineMessageId"
       ],
       "answer_kinds": [],
@@ -15104,20 +14943,6 @@
           "guards": [],
           "fields": [
             "web_app_query_id",
-            null
-          ]
-        },
-        {
-          "ctor": "searchPublicChat",
-          "line": 9808,
-          "sig": [
-            "PromisedQueryPtr",
-            "td::Promise<PromisedQueryPtr>"
-          ],
-          "direct": false,
-          "origin": "resolve_bot_usernames",
-          "guards": [],
-          "fields": [
             null
           ]
         },
@@ -18045,7 +17870,7 @@
           "callee": "make_object",
           "arg0_type": "string",
           "typesig": "string+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>::type",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "make_unique",
@@ -18063,13 +17888,13 @@
           "callee": "move",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -18099,19 +17924,19 @@
           "callee": "push_back",
           "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>::type",
           "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>::type",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "resolve_inline_query_results_bot_usernames",
           "arg0_type": "td::vector<object_ptr<td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td_api::InputInlineQueryResult>>+PromisedQueryPtr+OnInlineQueryResultsResolved",
-          "families": "query+query+query"
+          "families": "other+query+other"
         },
         {
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "size",
@@ -18126,118 +17951,16 @@
           "families": ""
         },
         {
-          "callee": "empty",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "fix_inline_query_results_bot_user_ids",
-          "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
-          "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
-          "families": "query"
-        },
-        {
-          "callee": "is_ok",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9839:36)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9839:36)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "OnInlineQueryResultsResolved",
-          "typesig": "OnInlineQueryResultsResolved",
-          "families": "query"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
-          "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
-          "families": "query"
-        },
-        {
-          "callee": "move_as_ok",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "resolve_bot_usernames",
-          "arg0_type": "PromisedQueryPtr",
-          "typesig": "PromisedQueryPtr+Promise<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>",
-          "families": "query+query"
-        },
-        {
-          "callee": "begin",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "clear",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "end",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "std::basic_string<char>",
-          "typesig": "std::basic_string<char>",
-          "families": "other"
-        },
-        {
-          "callee": "make_unique",
-          "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+std::basic_string<char>",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::Promise<PromisedQueryPtr>",
-          "typesig": "td::Promise<PromisedQueryPtr>",
-          "families": "query"
-        },
-        {
-          "callee": "push_back",
-          "arg0_type": "value_type",
-          "typesig": "value_type",
-          "families": "other"
-        },
-        {
-          "callee": "downcast_call",
-          "arg0_type": "td::td_api::InputInlineQueryResult",
-          "typesig": "td::td_api::InputInlineQueryResult+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9793:18)",
-          "families": "query+other"
-        },
-        {
-          "callee": "fix_reply_markup_bot_user_ids",
-          "arg0_type": "<dependenttype>",
-          "typesig": "<dependenttype>",
-          "families": "other"
-        },
-        {
-          "callee": "fix_reply_markup_bot_user_ids",
-          "arg0_type": "object_ptr<ReplyMarkup>",
-          "typesig": "object_ptr<ReplyMarkup>",
-          "families": "other"
-        },
-        {
           "callee": "Error",
           "arg0_type": "int",
           "typesig": "int+Slice",
           "families": "other+slice"
+        },
+        {
+          "callee": "empty",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
         },
         {
           "callee": "error",
@@ -18265,6 +17988,12 @@
         },
         {
           "callee": "message",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "move_as_ok",
           "arg0_type": "",
           "typesig": "",
           "families": ""
@@ -18596,20 +18325,38 @@
         {
           "callee": "make_object",
           "arg0_type": "std::basic_string<char>",
+          "typesig": "std::basic_string<char>",
+          "families": "other"
+        },
+        {
+          "callee": "make_object",
+          "arg0_type": "std::basic_string<char>",
           "typesig": "std::basic_string<char>+object_ptr<td::td_api::inlineQueryResultsButtonTypeStartBot>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "make_object",
           "arg0_type": "std::basic_string<char>",
           "typesig": "std::basic_string<char>+object_ptr<td::td_api::inlineQueryResultsButtonTypeWebApp>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "get_inline_query_results_button",
           "arg0_type": "td::JsonValue",
           "typesig": "td::JsonValue",
           "families": "jsonvalue"
+        },
+        {
+          "callee": "begin",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "end",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
         },
         {
           "callee": "func",
@@ -18633,7 +18380,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -18687,7 +18434,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -18910,6 +18657,12 @@
           "arg0_type": "td::MutableSlice",
           "typesig": "td::MutableSlice",
           "families": "slice"
+        },
+        {
+          "callee": "clear",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
         },
         {
           "callee": "get_array",
@@ -19300,6 +19053,12 @@
           "arg0_type": "object_ptr<td::td_api::dateTimeFormattingTypeAbsolute>",
           "typesig": "object_ptr<td::td_api::dateTimeFormattingTypeAbsolute>",
           "families": "other"
+        },
+        {
+          "callee": "is_ok",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
         },
         {
           "callee": "check_utf8",
@@ -19986,6 +19745,12 @@
           "families": "other"
         },
         {
+          "callee": "push_back",
+          "arg0_type": "value_type",
+          "typesig": "value_type",
+          "families": "other"
+        },
+        {
           "callee": "make_object",
           "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputPageBlock>,std::allocator<td::tl::unique_ptr<td::td_api::InputPageBlock>>>>::type",
           "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputPageBlock>,std::allocator<td::tl::unique_ptr<td::td_api::InputPageBlock>>>>::type+bool+bool+int+std::basic_string<char>",
@@ -20260,13 +20025,11 @@
       "rejects": [],
       "delegates": [
         "get_inline_query_result",
-        "process_check_error",
-        "resolve_inline_query_results_bot_usernames"
+        "process_check_error"
       ],
       "request_types": [
         "InputInlineQueryResult",
         "answerWebAppQuery",
-        "searchPublicChat",
         "InputMessageContent",
         "ReplyMarkup",
         "contact",
@@ -20440,7 +20203,6 @@
         "richTextUnderline",
         "richTextUrl",
         "richTexts",
-        "chat",
         "inlineMessageId"
       ],
       "response_serializers": [
@@ -20511,7 +20273,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -21036,7 +20798,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -21186,7 +20948,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -21300,7 +21062,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -22441,7 +22203,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_integer",
@@ -22597,7 +22359,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -22717,7 +22479,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -23979,7 +23741,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_bool",
@@ -24147,7 +23909,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -24261,7 +24023,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -25482,7 +25244,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -26234,7 +25996,7 @@
           "callee": "do_send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "empty",
@@ -26504,7 +26266,7 @@
           "callee": "create",
           "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
           "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
+          "families": "other+other"
         },
         {
           "callee": "move",
@@ -26516,7 +26278,7 @@
           "callee": "move",
           "arg0_type": "td::unique_ptr<TdQueryCallback>",
           "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "send_closure",
@@ -27001,7 +26763,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "as_client_message_id",
@@ -27942,7 +27704,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "check_chat_access",
@@ -28534,7 +28296,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -31209,7 +30971,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -31329,7 +31091,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -31851,7 +31613,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "extract_field",
@@ -34244,7 +34006,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "size",
@@ -34406,7 +34168,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -34526,7 +34288,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -36010,7 +35772,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -37051,7 +36813,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -38094,7 +37856,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -39314,7 +39076,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -39530,7 +39292,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -39650,7 +39412,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -41079,7 +40841,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -41247,7 +41009,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -41361,7 +41123,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -42692,7 +42454,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -42842,7 +42604,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -42956,7 +42718,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -44097,7 +43859,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -44259,7 +44021,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -44379,7 +44141,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -45694,7 +45456,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -45844,7 +45606,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -45958,7 +45720,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -46607,7 +46369,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -47014,7 +46776,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -47164,7 +46926,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -47284,7 +47046,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -48027,7 +47789,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "check_chat_access",
@@ -48972,7 +48734,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "get_supergroup_info",
@@ -49928,7 +49690,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -50078,7 +49840,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -50192,7 +49954,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -51201,7 +50963,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "as_client_message_id",
@@ -52303,7 +52065,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "as_tdlib_message_id",
@@ -52459,7 +52221,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -52579,7 +52341,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -54083,7 +53845,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -54233,7 +53995,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -54347,7 +54109,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -55608,7 +55370,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -55746,7 +55508,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -55866,7 +55628,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -57210,7 +56972,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -57864,7 +57626,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -58003,7 +57765,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -58156,7 +57918,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -58701,7 +58463,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "begin",
@@ -58833,7 +58595,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -58953,7 +58715,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -59935,7 +59697,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -60938,7 +60700,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -62693,7 +62455,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -62867,7 +62629,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -62981,7 +62743,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -66120,7 +65882,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -66240,7 +66002,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -66456,7 +66218,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "max",
@@ -68128,7 +67890,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -68284,7 +68046,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -68398,7 +68160,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -71985,7 +71747,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -72039,7 +71801,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -73341,7 +73103,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "max",
@@ -74610,7 +74372,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -75568,7 +75330,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -77599,7 +77361,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -77971,7 +77733,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -78025,7 +77787,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -80633,7 +80395,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -80993,7 +80755,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -81047,7 +80809,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -83442,7 +83204,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -83802,7 +83564,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -83856,7 +83618,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -86751,7 +86513,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -87111,7 +86873,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -87165,7 +86927,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -89762,7 +89524,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -90122,7 +89884,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -90176,7 +89938,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -94018,7 +93780,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -94378,7 +94140,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -94432,7 +94194,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -97211,7 +96973,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -97361,7 +97123,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -97481,7 +97243,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -98295,7 +98057,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -99027,7 +98789,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -99291,7 +99053,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -99411,7 +99173,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -100111,7 +99873,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -100285,7 +100047,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -100399,7 +100161,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -101050,7 +100812,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "check_chat_access",
@@ -103883,7 +103645,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -104003,7 +103765,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -104315,7 +104077,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -106870,7 +106632,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "size",
@@ -107032,7 +106794,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -107152,7 +106914,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -108218,7 +107980,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         }
       ],
       "full_mode_serializers": [],
@@ -108414,7 +108176,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -109000,7 +108762,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -109343,7 +109105,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "check_business_connection",
@@ -110068,7 +109830,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "get_pointer",
@@ -111081,7 +110843,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "get_supergroup_info",
@@ -112051,7 +111813,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -113303,7 +113065,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -113417,7 +113179,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -113663,7 +113425,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "get_id",
@@ -114424,7 +114186,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "get_pointer",
@@ -115348,7 +115110,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "get_pointer",
@@ -115984,7 +115746,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -116140,7 +115902,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -116254,7 +116016,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -116713,7 +116475,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         }
       ],
       "full_mode_serializers": [],
@@ -116897,7 +116659,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_integer_safe",
@@ -116969,7 +116731,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -117083,7 +116845,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -117399,7 +117161,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "empty",
@@ -117525,7 +117287,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         }
       ],
       "full_mode_serializers": [],
@@ -118211,7 +117973,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -118361,7 +118123,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -118475,7 +118237,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -119369,7 +119131,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -119525,7 +119287,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -119639,7 +119401,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -120179,7 +119941,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -120335,7 +120097,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -120449,7 +120211,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -121588,7 +121350,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -122201,7 +121963,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_bool",
@@ -122329,7 +122091,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -122434,7 +122196,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -122539,7 +122301,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -122660,7 +122422,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         }
       ],
       "full_mode_serializers": [],
@@ -122786,7 +122548,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_string",
@@ -122966,7 +122728,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -123084,7 +122846,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -123328,7 +123090,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "begin",
@@ -123478,7 +123240,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -123598,7 +123360,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -124427,7 +124189,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -124577,7 +124339,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -124691,7 +124453,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -125426,7 +125188,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -125600,7 +125362,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -125714,7 +125476,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -126404,7 +126166,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -126560,7 +126322,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -126674,7 +126436,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -127259,7 +127021,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -127415,7 +127177,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -127529,7 +127291,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -128119,7 +127881,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -128275,7 +128037,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -128389,7 +128151,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -129376,7 +129138,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -129532,7 +129294,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -129646,7 +129408,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -130746,7 +130508,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "check_chat_access",
@@ -131758,7 +131520,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_bool",
@@ -131926,7 +131688,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -132040,7 +131802,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -133192,7 +132954,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "check_chat_access",
@@ -133756,7 +133518,7 @@
           "callee": "do_send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "empty",
@@ -134026,7 +133788,7 @@
           "callee": "create",
           "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
           "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
+          "families": "other+other"
         },
         {
           "callee": "move",
@@ -134038,7 +133800,7 @@
           "callee": "move",
           "arg0_type": "td::unique_ptr<TdQueryCallback>",
           "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "send_closure",
@@ -134746,7 +134508,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -134920,7 +134682,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -135040,7 +134802,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -136481,7 +136243,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -136763,7 +136525,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -136883,7 +136645,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -138091,7 +137853,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_bool",
@@ -138259,7 +138021,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -138373,7 +138135,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -139480,7 +139242,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -139642,7 +139404,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -139762,7 +139524,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -140200,7 +139962,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -140362,7 +140124,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -140476,7 +140238,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -140784,7 +140546,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -141503,7 +141265,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "empty",
@@ -141965,7 +141727,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         }
       ],
       "full_mode_serializers": [],
@@ -142116,7 +141878,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -142272,7 +142034,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -142386,7 +142148,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -143026,7 +142788,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "as_client_message_id",
@@ -143967,7 +143729,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "check_chat_access",
@@ -144601,7 +144363,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -144757,7 +144519,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -144871,7 +144633,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -145632,7 +145394,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -145788,7 +145550,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -145902,7 +145664,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -147332,7 +147094,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -148689,7 +148451,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_bool",
@@ -148857,7 +148619,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -148971,7 +148733,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -150152,7 +149914,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -150658,11 +150420,9 @@
     },
     {
       "callbacks": [
-        "TdOnSavePreparedInlineMessageCallback",
-        "TdOnResolveBotUsernameCallback"
+        "TdOnSavePreparedInlineMessageCallback"
       ],
       "callback_result_types": [
-        "chat",
         "preparedInlineMessageId"
       ],
       "answer_kinds": [],
@@ -150714,20 +150474,6 @@
           "fields": [
             "user_id",
             null,
-            null
-          ]
-        },
-        {
-          "ctor": "searchPublicChat",
-          "line": 9808,
-          "sig": [
-            "PromisedQueryPtr",
-            "td::Promise<PromisedQueryPtr>"
-          ],
-          "direct": false,
-          "origin": "resolve_bot_usernames",
-          "guards": [],
-          "fields": [
             null
           ]
         },
@@ -153667,7 +153413,7 @@
           "callee": "make_object",
           "arg0_type": "long",
           "typesig": "long+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>::type+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::targetChatTypes>>::type",
-          "families": "other+query+other"
+          "families": "other+other+other"
         },
         {
           "callee": "make_unique",
@@ -153691,13 +153437,13 @@
           "callee": "move",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -153733,19 +153479,19 @@
           "callee": "push_back",
           "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>::type",
           "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>::type",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "resolve_inline_query_results_bot_usernames",
           "arg0_type": "td::vector<object_ptr<td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td_api::InputInlineQueryResult>>+PromisedQueryPtr+OnInlineQueryResultsResolved",
-          "families": "query+query+query"
+          "families": "other+query+other"
         },
         {
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "size",
@@ -153772,114 +153518,6 @@
           "families": "slice"
         },
         {
-          "callee": "empty",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "fix_inline_query_results_bot_user_ids",
-          "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
-          "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
-          "families": "query"
-        },
-        {
-          "callee": "is_ok",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9839:36)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9839:36)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "OnInlineQueryResultsResolved",
-          "typesig": "OnInlineQueryResultsResolved",
-          "families": "query"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
-          "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
-          "families": "query"
-        },
-        {
-          "callee": "move_as_ok",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "resolve_bot_usernames",
-          "arg0_type": "PromisedQueryPtr",
-          "typesig": "PromisedQueryPtr+Promise<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>",
-          "families": "query+query"
-        },
-        {
-          "callee": "begin",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "clear",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "end",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "std::basic_string<char>",
-          "typesig": "std::basic_string<char>",
-          "families": "other"
-        },
-        {
-          "callee": "make_unique",
-          "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+std::basic_string<char>",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::Promise<PromisedQueryPtr>",
-          "typesig": "td::Promise<PromisedQueryPtr>",
-          "families": "query"
-        },
-        {
-          "callee": "push_back",
-          "arg0_type": "value_type",
-          "typesig": "value_type",
-          "families": "other"
-        },
-        {
-          "callee": "downcast_call",
-          "arg0_type": "td::td_api::InputInlineQueryResult",
-          "typesig": "td::td_api::InputInlineQueryResult+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9793:18)",
-          "families": "query+other"
-        },
-        {
-          "callee": "fix_reply_markup_bot_user_ids",
-          "arg0_type": "<dependenttype>",
-          "typesig": "<dependenttype>",
-          "families": "other"
-        },
-        {
-          "callee": "fix_reply_markup_bot_user_ids",
-          "arg0_type": "object_ptr<ReplyMarkup>",
-          "typesig": "object_ptr<ReplyMarkup>",
-          "families": "other"
-        },
-        {
           "callee": "Error",
           "arg0_type": "int",
           "typesig": "int+Slice",
@@ -153902,6 +153540,24 @@
           "arg0_type": "Slice",
           "typesig": "Slice",
           "families": "slice"
+        },
+        {
+          "callee": "begin",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "empty",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "end",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
         },
         {
           "callee": "get_array",
@@ -153932,6 +153588,12 @@
           "arg0_type": "td::vector<int64>",
           "typesig": "td::vector<int64>",
           "families": "other"
+        },
+        {
+          "callee": "move_as_ok",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
         },
         {
           "callee": "ok",
@@ -153997,7 +153659,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -154111,7 +153773,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -154542,14 +154204,20 @@
         {
           "callee": "make_object",
           "arg0_type": "std::basic_string<char>",
+          "typesig": "std::basic_string<char>",
+          "families": "other"
+        },
+        {
+          "callee": "make_object",
+          "arg0_type": "std::basic_string<char>",
           "typesig": "std::basic_string<char>+object_ptr<td::td_api::inlineQueryResultsButtonTypeStartBot>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "make_object",
           "arg0_type": "std::basic_string<char>",
           "typesig": "std::basic_string<char>+object_ptr<td::td_api::inlineQueryResultsButtonTypeWebApp>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "get_inline_query_results_button",
@@ -154586,6 +154254,12 @@
           "arg0_type": "Slice",
           "typesig": "Slice",
           "families": "slice"
+        },
+        {
+          "callee": "clear",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
         },
         {
           "callee": "get_array",
@@ -154964,6 +154638,12 @@
           "arg0_type": "object_ptr<td::td_api::dateTimeFormattingTypeAbsolute>",
           "typesig": "object_ptr<td::td_api::dateTimeFormattingTypeAbsolute>",
           "families": "other"
+        },
+        {
+          "callee": "is_ok",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
         },
         {
           "callee": "check_utf8",
@@ -155650,6 +155330,12 @@
           "families": "other"
         },
         {
+          "callee": "push_back",
+          "arg0_type": "value_type",
+          "typesig": "value_type",
+          "families": "other"
+        },
+        {
           "callee": "make_object",
           "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputPageBlock>,std::allocator<td::tl::unique_ptr<td::td_api::InputPageBlock>>>>::type",
           "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputPageBlock>,std::allocator<td::tl::unique_ptr<td::td_api::InputPageBlock>>>>::type+bool+bool+int+std::basic_string<char>",
@@ -155994,14 +155680,12 @@
         "get_inline_query_result",
         "get_user_id",
         "process_check_error",
-        "resolve_inline_query_results_bot_usernames",
         "to_bool"
       ],
       "request_types": [
         "InputInlineQueryResult",
         "savePreparedInlineMessage",
         "targetChatTypes",
-        "searchPublicChat",
         "InputMessageContent",
         "InputPageBlock",
         "inlineKeyboardButton",
@@ -156174,7 +155858,6 @@
         "richTextUnderline",
         "richTextUrl",
         "richTexts",
-        "chat",
         "preparedInlineMessageId"
       ],
       "response_serializers": [
@@ -156555,7 +156238,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "max",
@@ -156669,7 +156352,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -156783,7 +156466,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -159807,7 +159490,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -159927,7 +159610,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -160233,7 +159916,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "as_tdlib_message_id",
@@ -164430,7 +164113,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -164550,7 +164233,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -164856,7 +164539,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_bool",
@@ -166993,7 +166676,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -167763,7 +167446,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -170308,7 +169991,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -170428,7 +170111,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -170740,7 +170423,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -174536,7 +174219,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_bool",
@@ -174794,7 +174477,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -174914,7 +174597,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -176645,7 +176328,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -178987,7 +178670,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_bool",
@@ -179269,7 +178952,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -179389,7 +179072,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -183577,7 +183260,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -183697,7 +183380,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -184003,7 +183686,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_integer",
@@ -187846,7 +187529,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_bool",
@@ -188104,7 +187787,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -188224,7 +187907,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -190774,7 +190457,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -190942,7 +190625,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -191056,7 +190739,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -194459,7 +194142,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -194579,7 +194262,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -195263,7 +194946,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "as_tdlib_message_id",
@@ -199555,7 +199238,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -199675,7 +199358,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -199981,7 +199664,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_integer",
@@ -203947,7 +203630,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -204205,7 +203888,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -204325,7 +204008,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -208361,7 +208044,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "size",
@@ -208655,7 +208338,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -208775,7 +208458,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -213035,7 +212718,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -213155,7 +212838,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -213533,7 +213216,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_integer",
@@ -215828,7 +215511,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -216164,7 +215847,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -216284,7 +215967,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -219446,7 +219129,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -219500,7 +219183,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -220076,7 +219759,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "as_tdlib_message_id",
@@ -224196,7 +223879,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -224316,7 +223999,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -224622,7 +224305,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_integer",
@@ -229017,7 +228700,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -229137,7 +228820,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -230013,7 +229696,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "as_tdlib_message_id",
@@ -235136,7 +234819,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -235190,7 +234873,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -236516,7 +236199,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_bool",
@@ -240276,7 +239959,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_bool",
@@ -240522,7 +240205,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -240576,7 +240259,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -244763,7 +244446,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -244883,7 +244566,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -245189,7 +244872,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "as_tdlib_message_id",
@@ -249131,7 +248814,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_bool",
@@ -249401,7 +249084,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -249521,7 +249204,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -253506,7 +253189,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_bool",
@@ -253764,7 +253447,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -253884,7 +253567,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -258189,7 +257872,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -258309,7 +257992,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -258615,7 +258298,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "as_tdlib_message_id",
@@ -262757,7 +262440,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_bool",
@@ -263003,7 +262686,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -263123,7 +262806,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -267353,7 +267036,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -267473,7 +267156,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -267779,7 +267462,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_bool",
@@ -271753,7 +271436,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -271873,7 +271556,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -272179,7 +271862,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "as_tdlib_message_id",
@@ -273872,7 +273555,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -274322,7 +274005,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -274806,7 +274489,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -275297,7 +274980,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -275810,7 +275493,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -276582,7 +276265,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -276738,7 +276421,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -276852,7 +276535,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -277825,7 +277508,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -278805,7 +278488,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -278961,7 +278644,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -279075,7 +278758,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -279852,7 +279535,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -280008,7 +279691,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -280122,7 +279805,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -281054,7 +280737,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_bool",
@@ -282136,7 +281819,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "get_input_file",
@@ -283186,7 +282869,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -284101,7 +283784,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -284663,7 +284346,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -285401,7 +285084,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -285569,7 +285252,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -285683,7 +285366,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -286666,7 +286349,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_bool",
@@ -286816,7 +286499,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -286930,7 +286613,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -287978,7 +287661,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_bool",
@@ -288098,7 +287781,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -288218,7 +287901,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -289697,7 +289380,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -289805,7 +289488,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -289925,7 +289608,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -290699,7 +290382,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_bool",
@@ -290927,7 +290610,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -291039,7 +290722,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -291257,7 +290940,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -291801,7 +291484,7 @@
           "callee": "make_object",
           "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::BotCallbackQueryMode>>::type",
           "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::BotCallbackQueryMode>>::type",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "make_unique",
@@ -291819,7 +291502,7 @@
           "callee": "move",
           "arg0_type": "object_ptr<td_api::BotCallbackQueryMode>",
           "typesig": "object_ptr<td_api::BotCallbackQueryMode>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -291837,7 +291520,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -292371,7 +292054,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -292580,7 +292263,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -292736,7 +292419,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -292850,7 +292533,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -293382,7 +293065,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -293538,7 +293221,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -293658,7 +293341,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -294033,7 +293716,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -294099,7 +293782,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -294219,7 +293902,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -294565,7 +294248,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -294879,7 +294562,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -295256,7 +294939,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -295406,7 +295089,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -295520,7 +295203,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -296297,7 +295980,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -296447,7 +296130,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -296561,7 +296244,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -297127,7 +296810,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -297363,7 +297046,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_integer",
@@ -297513,7 +297196,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -297627,7 +297310,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -298297,7 +297980,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "begin",
@@ -298429,7 +298112,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -298549,7 +298232,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -300344,7 +300027,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -300704,7 +300387,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -300758,7 +300441,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -302893,7 +302576,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -303253,7 +302936,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -303307,7 +302990,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -304320,7 +304003,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -304765,7 +304448,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -305782,7 +305465,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "to_bool",
@@ -305950,7 +305633,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -306064,7 +305747,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -307243,7 +306926,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -308322,7 +308005,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "check_chat_access",
@@ -309241,7 +308924,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "check_chat_access",
@@ -310168,7 +309851,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "as_client_message_id",
@@ -311107,7 +310790,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "check_chat_access",
@@ -312310,7 +311993,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -312466,7 +312149,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -312586,7 +312269,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -313488,7 +313171,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -314121,7 +313804,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "Error",
@@ -314271,7 +313954,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -314385,7 +314068,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -315738,7 +315421,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -316050,7 +315733,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -316170,7 +315853,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",
@@ -317244,7 +316927,7 @@
           "callee": "send_request",
           "arg0_type": "object_ptr<td_api::Function>",
           "typesig": "object_ptr<td_api::Function>+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "families": "other+other"
         },
         {
           "callee": "str",
@@ -317400,7 +317083,7 @@
           "callee": "move",
           "arg0_type": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
           "typesig": "td::vector<object_ptr<td::td_api::InputInlineQueryResult>>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "move",
@@ -317514,7 +317197,7 @@
           "callee": "push_back",
           "arg0_type": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
           "typesig": "td::tl::unique_ptr<td::td_api::InputInlineQueryResult>",
-          "families": "query"
+          "families": "other"
         },
         {
           "callee": "push_back",

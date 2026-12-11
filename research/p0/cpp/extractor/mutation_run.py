@@ -156,8 +156,8 @@ MUTANTS = [
      'arr(c, "fields").iter().any(|f| doc_args.contains(&norm_name(&s(f, "name"))))',
      'arr(c, "fields").iter().any(|f| !doc_args.contains(&norm_name(&s(f, "name"))))', 1),
     ("M46-first-arg-query-test-disabled", "src/main.rs",
-     'root_type.contains("Query")',
-     'root_type.contains("QueryNever")', 1),
+     'is_query_type(&root_type) {',
+     '!is_query_type(&root_type) {', 1),
 ]
 
 
