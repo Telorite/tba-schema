@@ -443,9 +443,13 @@ target/debug/compare \
   operational Equal (downstream dialog validation proven;
   sender_chat_id participant-existence is branch-dependent
   - basic-group unban path skips it, type validation holds
-  in all branches); the `required` property is deliberately
-  not credited - tdlib rejects do not prove argument
-  presence-requiredness. The
+  in all branches; send-class chat_id credit has analogous
+  branch exceptions - paid-broadcast force-creates the
+  dialog and business_connection_id routes to
+  sendBusinessMessage instead of sendMessage - while the
+  default path is pinned-validated); the `required`
+  property is deliberately not credited - tdlib rejects
+  do not prove argument presence-requiredness. The
   trace extends deeper along the Channel paths:
   set_channel_participant_status, then its impl and
   restrict_channel_participant (recorded under `deeper`,
