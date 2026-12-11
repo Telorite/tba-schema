@@ -519,7 +519,11 @@ target/debug/compare \
   (sole doc arg for_channels read locally @14455 as the
   callback branch selector; matched getUserFullInfo
   construction traces only my_id_ - zero compared fields,
-  vacuous). Query-first Client-method callees now
+  vacuous). Caveat: the local-consumption test counts
+  downstream reads and does not by itself prove
+  non-forwarding; a forwarded-but-uncredited field with a
+  primary matched ctor would misflip - no corpus instance
+  (single-flip diff). Query-first Client-method callees now
   register as delegates (client-method set from
   Client.cpp), closing the update_allowed_update_types
   expansion gap. Note the Query-first test is a substring

@@ -1063,6 +1063,14 @@ fn main() {
                                 // primary-constructed -> vacuous
                                 // NotApplicable, same semantics as
                                 // the zero-arg override below.
+                                // Latent caveat: local reads include
+                                // downstream reads and do not by
+                                // themselves prove non-forwarding; a
+                                // forwarded-but-uncredited field
+                                // (reference/enum/ID-skip paths) with
+                                // a primary matched ctor would
+                                // misflip Unknown->NA. No corpus
+                                // instance (single-flip diff proven).
                                 let all_locally_consumed = {
                                     let ctor_name = norm_name(&s(c, "name"));
                                     let in_primary = arr(o, "primary_request_types")
