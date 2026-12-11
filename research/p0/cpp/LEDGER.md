@@ -39,13 +39,15 @@ ours to modify.
 ## Current verified state (2026-12-11)
 
 - PR #6 @ `c20dc7b` pushed, CI green (differential + offline-checks).
-- Local commits on top: `9aa4ef8` (round-2 evidence tightening,
-  verified PASS), `b3e606f` (typed-evidence round-1: attestation v1,
-  ValueOrigin v1, per-branch TL, numeric guards) — **verifier FAIL**
-  (no regenerated IR/diff in commit; `ser_array_match` global leak;
-  corpus duplicates; dead code in run.py), followed by uncommitted
-  fixes (per-method ser_array, corpus dedupe, dead-code removal,
-  regenerated IR/diff) awaiting re-verification.
+- Local stack on top of `c20dc7b`, pushed to PR #6 after dual
+  independent PASS at `2d33854`: `9aa4ef8` (round-2 tightening),
+  `b3e606f`+`e621612` (attestation, per-branch TL, numeric,
+  regen-in-commit), `765524d` (Review A/B round-1: member-origin
+  soundness, direct-gated NA, exact numeric lane, td_api rewrite),
+  `c5a53ec` (round-2: block-aware NA, TL stem removal,
+  sentinel collisions, diagnostic consts), `04fe1c0` (round-3:
+  arity-block, arg_literal choke point, path-free typesigs),
+  `2d33854` (round-4: inline gate sentinel leak).
 - Metrics at `9aa4ef8`: tl_field_types 146/0/35/13NA,
   tl_schema 115/75/4NA (73 transformation-evidenced, 2 never-read),
   return_type 191/2/1, multipart 177/6/11, objects 426/426,
@@ -96,7 +98,7 @@ pre-recorded so they are not later "fixed back":
 
 | # | Task | Acceptance | Status |
 |---|------|-----------|--------|
-| S1.1 | Regenerate IR/diff in commit; per-method `ser_array_match`; corpus dedupe; remove dead run.py defs | Verifier FAIL items closed; 0 unjustified flips | done (e621612..c5a53ec, re-review in progress) |
+| S1.1 | Regenerate IR/diff in commit; per-method `ser_array_match`; corpus dedupe; remove dead run.py defs | Verifier FAIL items closed; 0 unjustified flips | **verified PASS both reviewers (2d33854)** |
 | S1.2 | Typed Evidence/Proof layer + independent checker: every Equal/NA carries a checkable evidence object (proven/heuristic/unknown separated) | evidence types in comparator; heuristic matches never produce Equal; checker validates evidence objects independently of verdict logic | plan review pending |
 | S1.3 | Positive completeness attestation per method/property/branch (not global boolean): unknown helper, missing definition, unresolved call/origin block the corresponding proofs | attestation fields in IR; gates consume them; synthetics for blocked cases | plan review pending |
 | S1.4 | ValueOrigin soundness: ProvenIndependent only with assignment-level proof (member access alone is NOT proof); Unknown blocks non-forwarding | extractor emits origin enum; comparator NA requires ProvenIndependent for every field | plan review pending |
