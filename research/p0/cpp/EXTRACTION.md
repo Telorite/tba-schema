@@ -242,9 +242,12 @@ target/debug/compare \
   fields only on exact TL base-name match, or-fields only
   with resolving-gate evidence: extractor-recorded gate
   dataflow (gate_fields: the arg's raw string variable -
-  bound from query->arg("field") or inlined - passed to
+  bound from query->arg("field") via VarDecl initializer,
+  later assignment (incl. td::string operator= through
+  conversions) or inlined - passed to
   check_chat/check_chat_no_fail/check_message/check_messages
-  at their Slice position 0), or field-scoped reads of that
+  at their Slice position 0, unioned through downstream
+  query-forwarding delegates), or field-scoped reads of that
   arg (check_chat/check_user via-segments or get_chat_id/
   get_user_id helpers). An earlier method-wide delegate path
   was removed once gate_fields covered all its flips with

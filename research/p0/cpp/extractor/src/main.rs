@@ -1249,6 +1249,26 @@ fn handler_facts_from_objs(
                         }
                     }
                 }
+            } else if kind(n) == "CXXOperatorCallExpr" {
+                // td::string assignment: operator=(lhs, rhs) with
+                // implicit callee at inner[0], object at inner[1].
+                let inner: Vec<&Value> = n.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
+                let is_assign = inner.first().is_some_and(|cal| {
+                    let mut csub = Vec::new();
+                    walk(cal, &mut csub);
+                    csub.iter().any(|x| kind(x) == "DeclRefExpr" && decl_ref_name(x).as_deref() == Some("operator="))
+                });
+                if is_assign {
+                    if let (Some(lhs), Some(rhs)) = (inner.get(1), inner.get(2)) {
+                        let mut lsub = Vec::new();
+                        walk(lhs, &mut lsub);
+                        if let Some(vname) = lsub.iter().find(|x| kind(x) == "DeclRefExpr").and_then(|x| decl_ref_name(x)) {
+                            if let Some(lit) = arg_literal(rhs) {
+                                var_field.insert(vname, lit);
+                            }
+                        }
+                    }
+                }
             }
         }
         let mut fields_set: BTreeSet<String> = BTreeSet::new();
@@ -2302,7 +2322,7 @@ fn main() {
     // reachable from each handler, attributed via the chain.
     {
         use std::collections::HashMap as StdMap;
-        let mut fn_cache: StdMap<String, (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>)> = StdMap::new();
+        let mut fn_cache: StdMap<String, (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>)> = StdMap::new();
         let collect_delegates = |methods: &[MethodFact]| -> Vec<String> {
             let mut set = BTreeSet::new();
             for m in methods {
@@ -2329,16 +2349,16 @@ fn main() {
             frontier.clear();
             let results = parallel_map(wanted, 8, |callee| {
                 let (facts, diags) = handler_facts(&ctx, callee, &helper_kind, &consts);
-                (callee.clone(), facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, diags)
+                (callee.clone(), facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, facts.gate_fields, diags)
             });
-            for (callee, reads, dels, reqs, sers, cbs, aks, diags) in results {
+            for (callee, reads, dels, reqs, sers, cbs, aks, gfs, diags) in results {
                 diagnostics.extend(diags);
                 for d in &dels {
                     if !fn_cache.contains_key(d) {
                         frontier.insert(d.clone());
                     }
                 }
-                fn_cache.insert(callee, (reads, dels, reqs, sers, cbs, aks));
+                fn_cache.insert(callee, (reads, dels, reqs, sers, cbs, aks, gfs));
             }
         }
         if !frontier.is_empty() {
@@ -2358,7 +2378,7 @@ fn main() {
                 if !visited.insert(callee.clone()) {
                     continue;
                 }
-                if let Some((reads, dels, reqs, sers, cbs, aks)) = fn_cache.get(&callee) {
+                if let Some((reads, dels, reqs, sers, cbs, aks, gfs)) = fn_cache.get(&callee) {
                     // Delegate-reachable callbacks (e.g. copyMessage
                     // -> do_send_message -> TdOnSendMessageCallback)
                     // seed the callback BFS below.
@@ -2370,6 +2390,14 @@ fn main() {
                     for ak in aks {
                         if !m.answer_kinds.contains(ak) {
                             m.answer_kinds.push(ak.clone());
+                        }
+                    }
+                    // Query-forwarding gate union: delegates receiving
+                    // the same PromisedQueryPtr resolve the same
+                    // documented string args inside their own bodies.
+                    for gf in gfs {
+                        if !m.gate_fields.contains(gf) {
+                            m.gate_fields.push(gf.clone());
                         }
                     }
                     for r in reqs {
@@ -3260,6 +3288,14 @@ void Client::answer_only(PromisedQueryPtr query) {
                     call("arg", vec![strlit("actor_chat_id")])
                 ]},
                 call("check_chat_no_fail", vec![declref("actor"), declref("rights")]),
+                // td::string assignment via operator=: sender = query->arg("sender_chat_id").str()
+                {"kind": "VarDecl", "name": "sender", "inner": []},
+                {"kind": "CXXOperatorCallExpr", "inner": [
+                    {"kind": "ImplicitCastExpr", "inner": [{"kind": "DeclRefExpr", "referencedDecl": {"name": "operator="}}]},
+                    declref("sender"),
+                    call("str", vec![call("arg", vec![strlit("sender_chat_id")])])
+                ]},
+                call("check_chat_no_fail", vec![declref("sender"), declref("rights")]),
                 // Unbound variable: no gate fact.
                 call("check_chat", vec![declref("unbound_var"), declref("rights")])
             ]}
@@ -3268,7 +3304,8 @@ void Client::answer_only(PromisedQueryPtr query) {
         assert!(facts.gate_fields.contains(&"chat_id".to_string()), "{:?}", facts.gate_fields);
         assert!(facts.gate_fields.contains(&"from_chat_id".to_string()), "{:?}", facts.gate_fields);
         assert!(facts.gate_fields.contains(&"actor_chat_id".to_string()), "assignment binding must gate: {:?}", facts.gate_fields);
-        assert_eq!(facts.gate_fields.len(), 3, "unbound var must not gate: {:?}", facts.gate_fields);
+        assert!(facts.gate_fields.contains(&"sender_chat_id".to_string()), "operator= assignment binding must gate: {:?}", facts.gate_fields);
+        assert_eq!(facts.gate_fields.len(), 4, "unbound var must not gate: {:?}", facts.gate_fields);
     }
 
     #[test]

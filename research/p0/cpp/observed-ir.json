@@ -6456,6 +6456,7 @@
         "deleteAllRecentMessageReactionsFromSender"
       ],
       "gate_fields": [
+        "actor_chat_id",
         "chat_id"
       ],
       "direct_request_types": [
@@ -7537,6 +7538,7 @@
         "deleteMessageReactionsFromSender"
       ],
       "gate_fields": [
+        "actor_chat_id",
         "chat_id"
       ],
       "direct_request_types": [
