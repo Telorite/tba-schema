@@ -593,11 +593,24 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
     let mm_rel = "td/td/telegram/MessagesManager.cpp";
     let mm_text = std::fs::read_to_string(server.join(mm_rel)).unwrap_or_default();
     // (tl_ctor, td_function, Requests anchor, source text, is_ban_class)
-    let classes: [(&str, &str, &str, &str, bool); 4] = [
+    // (tl_ctor, td_function, Requests anchor, source file,
+    // with_deeper) - deeper hops are traced for the ban class
+    // only; edit class validates message state (recorded
+    // provenance, no dialog operational credit beyond the
+    // existing server-gate evidence); checklist/widget-data
+    // edit paths go through other actors (Requests.cpp
+    // EditMessageChecklistRequest, WidgetManager) and are
+    // outside this bounded class.
+    let classes: [(&str, &str, &str, &str, bool); 9] = [
         ("banChatMember", "DialogParticipantManager::ban_dialog_participant", "const td_api::banChatMember &request", dpm_rel, true),
         ("setChatMemberStatus", "DialogParticipantManager::set_dialog_participant_status", "td_api::setChatMemberStatus &request", dpm_rel, true),
         ("sendMessage", "MessagesManager::send_message", "td_api::sendMessage &request", mm_rel, false),
         ("sendMessageAlbum", "MessagesManager::send_message_group", "td_api::sendMessageAlbum &request", mm_rel, false),
+        ("editMessageText", "MessagesManager::edit_message_text", "td_api::editMessageText &request", mm_rel, false),
+        ("editMessageCaption", "MessagesManager::edit_message_caption", "td_api::editMessageCaption &request", mm_rel, false),
+        ("editMessageMedia", "MessagesManager::edit_message_media", "td_api::editMessageMedia &request", mm_rel, false),
+        ("editMessageLiveLocation", "MessagesManager::edit_message_live_location", "td_api::editMessageLiveLocation &request", mm_rel, false),
+        ("editMessageReplyMarkup", "MessagesManager::edit_message_reply_markup", "td_api::editMessageReplyMarkup &request", mm_rel, false),
     ];
     fn scan_rejects(text: &str, func: &str) -> Option<Vec<TdReject>> {
         let fpos = text.find(&format!("{func}("))?;
@@ -701,7 +714,7 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
         }
     }
     let mut out = Vec::new();
-    for (ctor, func, req_anchor, file_rel, is_ban) in classes {
+    for (ctor, func, req_anchor, file_rel, with_deeper) in classes {
         let text = if file_rel == mm_rel { &mm_text } else { &dpm_text };
         let Some(rejects) = scan_rejects(text, func) else { continue };
         let requests_line = requests_text.find(req_anchor).map(|pos| line_of(&requests_text, pos));
@@ -711,7 +724,7 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
             source_file: file_rel.to_string(),
             requests_line,
             rejects,
-            deeper: if is_ban { deeper.clone() } else { Vec::new() },
+            deeper: if with_deeper { deeper.clone() } else { Vec::new() },
         });
     }
     out
@@ -4393,7 +4406,7 @@ mod tests {
         .unwrap();
         std::fs::write(
             tele.join("MessagesManager.cpp"),
-            "Result<td_api::object_ptr<td_api::message>> MessagesManager::send_message(DialogId dialog_id) {\n  if (content.empty()) {\n    return Status::Error(400, \"Can't send message without content\");\n  }\n  if (!have_dialog) {\n    return Status::Error(400, \"Chat not found\");\n  }\n  return send_closure_result(other_error);\n}\nResult<td_api::object_ptr<td_api::messages>> MessagesManager::send_message_group(DialogId dialog_id) {\n  return Status::Error(400, \"There are no messages to send\");\n}\n",
+            "Result<td_api::object_ptr<td_api::message>> MessagesManager::send_message(DialogId dialog_id) {\n  if (content.empty()) {\n    return Status::Error(400, \"Can't send message without content\");\n  }\n  if (!have_dialog) {\n    return Status::Error(400, \"Chat not found\");\n  }\n  return send_closure_result(other_error);\n}\nResult<td_api::object_ptr<td_api::messages>> MessagesManager::send_message_group(DialogId dialog_id) {\n  return Status::Error(400, \"There are no messages to send\");\n}\nvoid MessagesManager::edit_message_text(MessageFullId mid) {\n  if (m == nullptr) {\n    return promise.set_error(400, \"Message not found\");\n  }\n  return promise.set_error(400, \"Message can't be edited\");\n}\n",
         )
         .unwrap();
         std::fs::write(
@@ -4402,7 +4415,7 @@ mod tests {
         )
         .unwrap();
         let facts = td_validation_facts(&root);
-        assert_eq!(facts.len(), 4, "{facts:?}");
+        assert_eq!(facts.len(), 5, "{facts:?}");
         let ban = facts.iter().find(|f| f.tl_ctor == "banChatMember").expect("ban class");
         assert_eq!(ban.td_function, "DialogParticipantManager::ban_dialog_participant");
         assert_eq!(ban.requests_line, Some(1));
@@ -4447,6 +4460,10 @@ mod tests {
         let album = facts.iter().find(|f| f.tl_ctor == "sendMessageAlbum").expect("album class");
         assert_eq!(album.rejects.len(), 1);
         assert_eq!(album.rejects[0].message, "There are no messages to send");
+        let edit = facts.iter().find(|f| f.tl_ctor == "editMessageText").expect("edit class");
+        assert_eq!(edit.rejects.len(), 2, "{:?}", edit.rejects);
+        assert_eq!(edit.rejects[0].message, "Message not found");
+        assert!(edit.deeper.is_empty());
         let _ = std::fs::remove_dir_all(&root);
     }
 

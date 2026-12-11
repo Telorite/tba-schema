@@ -78915,7 +78915,32 @@
         "JsonMessage"
       ],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "editMessageCaption",
+          "td_function": "MessagesManager::edit_message_caption",
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "requests_line": 4492,
+          "rejects": [
+            {
+              "line": 23866,
+              "code": 400,
+              "message": "Message not found"
+            },
+            {
+              "line": 23869,
+              "code": 400,
+              "message": "Message can't be edited"
+            },
+            {
+              "line": 23873,
+              "code": 400,
+              "message": "There is no caption in the message to edit"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -84648,7 +84673,37 @@
         "JsonMessage"
       ],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "editMessageLiveLocation",
+          "td_function": "MessagesManager::edit_message_live_location",
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "requests_line": 4477,
+          "rejects": [
+            {
+              "line": 23627,
+              "code": 400,
+              "message": "Message not found"
+            },
+            {
+              "line": 23630,
+              "code": 400,
+              "message": "Message can't be edited"
+            },
+            {
+              "line": 23635,
+              "code": 400,
+              "message": "There is no live location in the message to edit"
+            },
+            {
+              "line": 23639,
+              "code": 400,
+              "message": "Can't edit live location in scheduled message"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -88366,7 +88421,47 @@
         "JsonMessage"
       ],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "editMessageMedia",
+          "td_function": "MessagesManager::edit_message_media",
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "requests_line": 4487,
+          "rejects": [
+            {
+              "line": 23804,
+              "code": 400,
+              "message": "Message not found"
+            },
+            {
+              "line": 23807,
+              "code": 400,
+              "message": "Message media can't be edited"
+            },
+            {
+              "line": 23814,
+              "code": 400,
+              "message": "Unallowed message content specified"
+            },
+            {
+              "line": 23817,
+              "code": 400,
+              "message": "Can't enable self-destruction for media"
+            },
+            {
+              "line": 23824,
+              "code": 400,
+              "message": "Message content type can't be used in an album"
+            },
+            {
+              "line": 23828,
+              "code": 400,
+              "message": "Can't change media type in the album"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -90872,7 +90967,27 @@
         "JsonMessage"
       ],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "editMessageReplyMarkup",
+          "td_function": "MessagesManager::edit_message_reply_markup",
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "requests_line": 4497,
+          "rejects": [
+            {
+              "line": 23901,
+              "code": 400,
+              "message": "Message not found"
+            },
+            {
+              "line": 23904,
+              "code": 400,
+              "message": "Message can't be edited"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -96318,7 +96433,42 @@
         "JsonMessage"
       ],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "editMessageText",
+          "td_function": "MessagesManager::edit_message_text",
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "requests_line": 4472,
+          "rejects": [
+            {
+              "line": 23574,
+              "code": 400,
+              "message": "Can't edit message without new content"
+            },
+            {
+              "line": 23579,
+              "code": 400,
+              "message": "Input message content type must be inputMessageText or inputMessageRichMessage"
+            },
+            {
+              "line": 23587,
+              "code": 400,
+              "message": "Message not found"
+            },
+            {
+              "line": 23590,
+              "code": 400,
+              "message": "Message can't be edited"
+            },
+            {
+              "line": 23597,
+              "code": 400,
+              "message": "There is no text in the message to edit"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -301951,7 +302101,37 @@
         "JsonMessage"
       ],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "editMessageLiveLocation",
+          "td_function": "MessagesManager::edit_message_live_location",
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "requests_line": 4477,
+          "rejects": [
+            {
+              "line": 23627,
+              "code": 400,
+              "message": "Message not found"
+            },
+            {
+              "line": 23630,
+              "code": 400,
+              "message": "Message can't be edited"
+            },
+            {
+              "line": 23635,
+              "code": 400,
+              "message": "There is no live location in the message to edit"
+            },
+            {
+              "line": 23639,
+              "code": 400,
+              "message": "Can't edit live location in scheduled message"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [

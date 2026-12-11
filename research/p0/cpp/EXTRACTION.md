@@ -432,11 +432,18 @@ target/debug/compare \
   marked insufficient-evidence, never assumed. Bounded
   exceptions record provenance: the chat-member ban class
   (`banChatMember`, `setChatMemberStatus`) traces
-  DialogParticipantManager rejects, and the send class
+  DialogParticipantManager rejects, the send class
   (`sendMessage`, `sendMessageAlbum`) traces
   MessagesManager::send_message/send_message_group
-  Status::Error rejects, into per-method `tdlib_validation`
-  IR facts (text-scanned, brace-counted) surfaced in method
+  Status::Error rejects, and the edit class
+  (`editMessageText/Caption/Media/LiveLocation/
+  ReplyMarkup`) traces MessagesManager::edit_message_*
+  message-state rejects (provenance only - those methods'
+  chat_id/message_id operational verdicts already rest on
+  server-gate evidence; checklist/widget-data edit paths
+  go through other actors and are outside the class),
+  into per-method `tdlib_validation` IR facts
+  (text-scanned, brace-counted) surfaced in method
   assessments. Verdict integration is confined to the
   `operational` property: for required dialog arguments
   (chat_id/sender_chat_id), recorded rejects credit
