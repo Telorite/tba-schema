@@ -915,8 +915,8 @@
   "source": "manual-review"
  },
  "createNewStickerSet|sticker_type": {
-  "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_sticker_type/1:slice at Client.cpp:17524; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx:  | TRY_RESULT(sticker_type, get_sticker_type(query->arg(\"sticker_type\"))); | if (to_bool(query->arg(\"contains_masks\"))) {",
+  "classification": "insufficient-evidence",
+  "evidence": "sticker_type read unconditional via TRY_RESULT(get_sticker_type(query->arg(\"sticker_type\"))) at pinned Client.cpp:17524; the conditional at :17525 (contains_masks) only overrides sticker_type afterwards. v2 type/tl verdicts remain Unknown (heuristic family/conversion evidence downgraded, Stage 1.2); no equality claim.",
   "source": "manual-review"
  },
  "createNewStickerSet|stickers": {

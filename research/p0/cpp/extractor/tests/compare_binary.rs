@@ -276,6 +276,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
              "args": [arg("count", int_ty.clone())]},
             {"name": "fakeArrayStrId", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("ids", json!({"kind": "array", "items": {"kind": "string"}}))]},
+            {"name": "fakeTypeConflict", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("amount", int_ty.clone())]},
             {"name": "fakeTypeFam", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("amount", int_ty.clone())]},
             {"name": "fakeMpSubstring", "hasMultipart": true, "return_type": {"kind": "bool"},
@@ -434,6 +436,15 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
         m["primary_constructions"] = json!([
             {"ctor": "fakeIdsInfo", "line": 4, "direct": true, "sig": [], "fields": ["ids"]}]);
         m["converted_fields"] = json!(["ids"]);
+        m
+    };
+    let fake_type_conflict = {
+        let mut m = om("faketypeconflict", json!([]), json!([]));
+        m["arg_reads"] = json!([
+            {"field": "amount", "helper": "get_integer_arg",
+             "args": ["ref:query", "str:amount"], "line": 3, "via": ""},
+            {"field": "amount", "helper": "get_required_string_arg",
+             "args": ["ref:query", "str:amount"], "line": 4, "via": ""}]);
         m
     };
     let fake_type_fam = {
@@ -698,6 +709,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             fake_scalar_conv,
             fake_array_str_id,
             fake_type_fam,
+            fake_type_conflict,
             fake_mp_substring,
             fake_local_arity_zero,
             fake_local_down_blocks,
@@ -770,12 +782,12 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             .unwrap_or_else(|| "missing".into())
     };
     assert_eq!(verdict("fakeArr", "tl_field_types"), "Equal", "array element compatibility");
-    assert_eq!(verdict("fakeOrGate", "tl_field_types"), "Equal", "or-field with resolving gate");
+    assert_eq!(verdict("fakeOrGate", "tl_field_types"), "Unknown", "or-field gate credit downgraded (Stage 1.2)");
     assert_eq!(verdict("fakeOrNoGate", "tl_field_types"), "Unknown", "or-field without gate evidence");
-    assert_eq!(verdict("fakeOrDelegateGate", "tl_field_types"), "Equal", "or-field with delegate gate + read");
+    assert_eq!(verdict("fakeOrDelegateGate", "tl_field_types"), "Unknown", "or-field delegate-gate credit downgraded (Stage 1.2)");
     assert_eq!(verdict("fakeFold", "tl_field_types"), "Equal", "max-overlap ctor selection");
     assert_eq!(verdict("fakeFold", "tl_schema"), "Equal", "max-overlap ctor selection (schema)");
-    assert_eq!(verdict("fakePrimary", "tl_field_types"), "Equal", "primary tier breaks direct overlap tie");
+    assert_eq!(verdict("fakePrimary", "tl_field_types"), "Unknown", "primary tier selects banFake (schema Equal below); or-field credit downgraded");
     assert_eq!(verdict("fakePrimary", "tl_schema"), "Equal", "primary tier breaks direct overlap tie (schema)");
     assert_eq!(verdict("fakeRename", "tl_field_types"), "Equal", "positional rename user_id->bot_user_id");
     assert_eq!(verdict("fakeRename", "tl_schema"), "Equal", "positional rename counts as present (schema)");
@@ -819,6 +831,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
                 .unwrap_or_else(|| "missing".into())
         };
         assert_eq!(arg_verdict("fakeTypeFam", "amount", "type"), "Unknown", "helper-family name match is heuristic, not Equal");
+        assert_eq!(arg_verdict("fakeTypeConflict", "amount", "type"), "Unknown", "conflicting helper families are heuristic, not Different");
     }
     assert_eq!(verdict("fakeMpSubstring", "multipart"), "Unknown", "get_input_file substring without documented field must not credit");
     assert_eq!(verdict("fakeLocalDownBlocks", "tl_field_types"), "Unknown", "downstream forwarded trace blocks local-consumption NA even with direct proven construction");

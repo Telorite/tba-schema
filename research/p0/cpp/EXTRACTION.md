@@ -256,7 +256,7 @@ target/debug/compare \
   (repostStory from_story_id - draft 001;
   getChatAdministrators return_bots, read only inside
   its callback handler)); per-field
-  TL type compatibility Equal 106 / Different 0 / Unknown 76 /
+  TL type compatibility Equal 55 / Different 0 / Unknown 127 /
   (Unknowns are partial comparisons: compared fields exist
   but some present-on-both-sides fields were skipped
   unevidenced - enum-like/reference/or-kind without gate;
@@ -404,8 +404,7 @@ target/debug/compare \
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
-  substitution mutant M20, or-gate evidence mutant M21,
-  gate-delegate extraction mutant M24, positional-trace
+  substitution mutant M20,   gate-delegate extraction mutant M24, positional-trace
   mutant M25, to_integer-conversion mutant M26,
   depth-2 posmap mutant M27, depth-3 level mutant M28,
   sig-family match mutant M29,
@@ -433,7 +432,7 @@ target/debug/compare \
   M58, local-NA arity-block mutant M60,
   enumlike-credit mutant M61, scalar-converter mutant
   M62, type-family mutant M63, multipart-substring
-  mutant M64)
+  mutant M64, or-gate credit mutant M65)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/

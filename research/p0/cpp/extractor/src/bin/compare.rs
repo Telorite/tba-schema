@@ -1306,14 +1306,15 @@ fn main() {
                                                 continue;
                                             }
                                             "or" => {
-                                                let any_true = arr(&a["type"], "items")
-                                                    .iter()
-                                                    .any(|it| compat(it, tl_ty) == Some(true));
-                                                if any_true && gate_for(&aname) {
-                                                    compared_count += 1;
-                                                } else {
-                                                    skipped_unknown += 1;
-                                                }
+                                                // A compatible branch plus a
+                                                // resolving-gate read is
+                                                // heuristic transformation
+                                                // evidence (gate_fields flat
+                                                // membership / via-substring),
+                                                // same class downgraded for
+                                                // enum-like fields: skip.
+                                                let _ = gate_for(&aname);
+                                                skipped_unknown += 1;
                                                 continue;
                                             }
                                             _ => {}
@@ -1999,18 +2000,17 @@ fn arg_properties(
         let fams: Vec<Option<&str>> = helpers.iter().map(|h| helper_family(h)).collect();
         let mut verdict = "Unknown";
         let mut detail = format!("helper families {:?} vs documented kind {}", fams, dkind);
-        if fams.iter().any(|f| *f == Some(dkind.as_str())) {
-            if fams.iter().any(|f| f.is_some() && *f != Some(dkind.as_str())) {
-                verdict = "Different";
-                detail = format!("conflicting helper families {:?} vs documented {}", fams, dkind);
-            } else {
-                // Helper-family name table is heuristic evidence:
-                // a matching family alone does not prove the type.
-                verdict = "Unknown";
-                detail = format!("heuristic helper-family match {:?} vs documented {} (typed evidence pending)", fams, dkind);
-            }
-        } else if fams.iter().any(|f| f.is_some()) {
-            verdict = "Different";
+        // The helper-family name table is heuristic in BOTH
+        // directions: matching families do not prove the type
+        // (get_required_string_arg is a wire fetch feeding
+        // downstream parsers), and mismatching/conflicting
+        // families do not prove a mismatch either (dual reads
+        // via shared delegates are a normal superset pattern).
+        // All family-table outcomes are Unknown until typed
+        // evidence exists.
+        if fams.iter().any(|f| f.is_some()) {
+            verdict = "Unknown";
+            detail = format!("heuristic helper-family evidence {:?} vs documented {} (typed evidence pending)", fams, dkind);
         }
         put(&mut props, "type", verdict, detail);
     }

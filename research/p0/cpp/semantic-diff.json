@@ -20,8 +20,8 @@
     "type-family-mismatch": 1
   },
   "counts_v2": {
-    "overall:Different": 1122,
-    "overall:Unknown": 906,
+    "overall:Different": 1110,
+    "overall:Unknown": 918,
     "prop:bounds.max=Different": 13,
     "prop:bounds.max=Equal": 9,
     "prop:bounds.max=NotApplicable": 20,
@@ -61,15 +61,14 @@
     "prop:serialization_condition=NotApplicable": 2028,
     "prop:string_bounds=NotApplicable": 1974,
     "prop:string_bounds=Unknown": 54,
-    "prop:tl_field_types=Equal": 106,
+    "prop:tl_field_types=Equal": 55,
     "prop:tl_field_types=NotApplicable": 12,
-    "prop:tl_field_types=Unknown": 76,
+    "prop:tl_field_types=Unknown": 127,
     "prop:tl_schema=Equal": 115,
     "prop:tl_schema=NotApplicable": 4,
     "prop:tl_schema=Unknown": 75,
-    "prop:type=Different": 14,
     "prop:type=NotApplicable": 1031,
-    "prop:type=Unknown": 983
+    "prop:type=Unknown": 997
   },
   "documented_source": "/tmp/opencode/cpp-work/documented-ir.json",
   "method_arg_diffs": [
@@ -826,7 +825,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -997,7 +996,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -1167,7 +1166,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -2585,7 +2584,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -2827,7 +2826,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -3610,7 +3609,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -3694,7 +3693,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -3871,7 +3870,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -3955,7 +3954,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -4049,8 +4048,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"string\")] vs documented kind array",
-          "verdict": "Different"
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented array (typed evidence pending)",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -5758,7 +5757,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -6304,7 +6303,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -7139,7 +7138,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -7317,7 +7316,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -7414,7 +7413,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -9758,7 +9757,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -10708,7 +10707,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -10826,7 +10825,7 @@
         "helper_kind": "reject-if-empty",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -10865,8 +10864,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"string\")] vs documented kind or",
-          "verdict": "Different"
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented or (typed evidence pending)",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -11043,7 +11042,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -11378,7 +11377,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -11920,7 +11919,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -12110,7 +12109,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -12732,7 +12731,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -12787,7 +12786,7 @@
         "helper_kind": "reject-if-empty",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -12826,8 +12825,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"string\")] vs documented kind or",
-          "verdict": "Different"
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented or (typed evidence pending)",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -12944,7 +12943,7 @@
         "helper_kind": "reject-if-empty",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -12983,8 +12982,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind array",
-          "verdict": "Different"
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented array (typed evidence pending)",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -13234,7 +13233,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -13327,7 +13326,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -14007,7 +14006,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -14113,7 +14112,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -14213,7 +14212,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -15210,7 +15209,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -15310,7 +15309,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -15853,7 +15852,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -16409,7 +16408,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -16495,7 +16494,7 @@
           "verdict": "Unknown"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -16652,7 +16651,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -16829,7 +16828,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -16913,7 +16912,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -16997,7 +16996,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -17081,7 +17080,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -17457,7 +17456,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -17630,7 +17629,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -17731,7 +17730,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -17916,7 +17915,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -17966,7 +17965,7 @@
         "helper_kind": "reject-if-empty",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -18005,8 +18004,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"string\")] vs documented kind array",
-          "verdict": "Different"
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented array (typed evidence pending)",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -18258,7 +18257,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -18342,7 +18341,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -18511,7 +18510,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -18834,7 +18833,7 @@
           "verdict": "Unknown"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -19229,7 +19228,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -19427,8 +19426,8 @@
       "field": "sticker_type",
       "legacy_status": "optional-vs-reject-helper",
       "manual_classification": {
-        "classification": "conditional-call-either-or",
-        "evidence": "documented optional but read via get_sticker_type/1:slice at Client.cpp:17524; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx:  | TRY_RESULT(sticker_type, get_sticker_type(query->arg(\"sticker_type\"))); | if (to_bool(query->arg(\"contains_masks\"))) {",
+        "classification": "insufficient-evidence",
+        "evidence": "sticker_type read unconditional via TRY_RESULT(get_sticker_type(query->arg(\"sticker_type\"))) at pinned Client.cpp:17524; the conditional at :17525 (contains_masks) only overrides sticker_type afterwards. v2 type/tl verdicts remain Unknown (heuristic family/conversion evidence downgraded, Stage 1.2); no equality claim.",
         "source": "manual-review"
       },
       "method": "createNewStickerSet",
@@ -19833,7 +19832,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -20588,7 +20587,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -21217,7 +21216,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -22133,7 +22132,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [None, Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [None, Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -22439,7 +22438,7 @@
         "helper_kind": "reject-if-empty",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -22478,8 +22477,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind array",
-          "verdict": "Different"
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented array (typed evidence pending)",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -24193,7 +24192,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -24362,7 +24361,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -25652,7 +25651,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -26425,7 +26424,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -26662,7 +26661,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [None, Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [None, Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -27162,7 +27161,7 @@
         "helper_kind": "reject-if-empty",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -27201,8 +27200,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind array",
-          "verdict": "Different"
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented array (typed evidence pending)",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -28365,7 +28364,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -28616,7 +28615,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None, Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None, Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -29511,7 +29510,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -29617,7 +29616,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -29800,7 +29799,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -31497,7 +31496,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -31750,7 +31749,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -31990,7 +31989,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -32540,7 +32539,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -32870,7 +32869,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -33718,7 +33717,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -33888,7 +33887,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -34841,7 +34840,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -35327,7 +35326,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -38110,7 +38109,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -38204,7 +38203,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -38600,7 +38599,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -39314,7 +39313,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -40165,7 +40164,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -40337,7 +40336,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -40518,7 +40517,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -40699,7 +40698,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -40868,7 +40867,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -41638,7 +41637,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -41892,7 +41891,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -42881,7 +42880,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -42975,7 +42974,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -44069,7 +44068,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -44395,7 +44394,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -45642,7 +45641,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -45736,7 +45735,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -46060,7 +46059,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -46835,7 +46834,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -46922,7 +46921,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -47108,7 +47107,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -48615,7 +48614,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -48733,7 +48732,7 @@
         "helper_kind": "reject-if-empty",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -48772,8 +48771,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"string\")] vs documented kind or",
-          "verdict": "Different"
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented or (typed evidence pending)",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -48950,7 +48949,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -49201,7 +49200,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -49816,7 +49815,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -50438,7 +50437,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -50493,7 +50492,7 @@
         "helper_kind": "reject-if-empty",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -50532,8 +50531,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"string\")] vs documented kind or",
-          "verdict": "Different"
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented or (typed evidence pending)",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -50650,7 +50649,7 @@
         "helper_kind": "reject-if-empty",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -50689,8 +50688,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind array",
-          "verdict": "Different"
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented array (typed evidence pending)",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -50940,7 +50939,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -51260,7 +51259,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -51435,7 +51434,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -51528,7 +51527,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -51621,7 +51620,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -51714,7 +51713,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -51807,7 +51806,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -51900,7 +51899,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -52006,7 +52005,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -52176,7 +52175,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -54109,7 +54108,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -54202,7 +54201,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -54295,7 +54294,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -54388,7 +54387,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -54481,7 +54480,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -54574,7 +54573,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -54667,7 +54666,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -54773,7 +54772,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -55087,7 +55086,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -55777,7 +55776,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -56470,7 +56469,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -56516,7 +56515,7 @@
         "helper_kind": "reject-if-empty",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -56555,8 +56554,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"string\")] vs documented kind array",
-          "verdict": "Different"
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented array (typed evidence pending)",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -57175,7 +57174,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -57269,7 +57268,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -57507,7 +57506,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -57601,7 +57600,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -57695,7 +57694,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -58450,7 +58449,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -58805,7 +58804,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -58905,7 +58904,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -59257,7 +59256,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -59357,7 +59356,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -59457,7 +59456,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -60141,7 +60140,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -60225,7 +60224,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -60318,7 +60317,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -60411,7 +60410,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -60504,7 +60503,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -60597,7 +60596,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -60703,7 +60702,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -60873,7 +60872,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -60976,7 +60975,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -61073,7 +61072,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -61170,7 +61169,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -61267,7 +61266,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -61367,7 +61366,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -61464,7 +61463,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -61561,7 +61560,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -61661,7 +61660,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -61758,7 +61757,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -61855,7 +61854,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -62309,7 +62308,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -64105,7 +64104,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -64208,7 +64207,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -64449,7 +64448,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -65045,7 +65044,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -65138,7 +65137,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -65375,7 +65374,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -65468,7 +65467,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -65561,7 +65560,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -65654,7 +65653,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -65747,7 +65746,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -65840,7 +65839,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -65933,7 +65932,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -66026,7 +66025,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -66119,7 +66118,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -66212,7 +66211,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -66305,7 +66304,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -66480,7 +66479,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -66573,7 +66572,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -66666,7 +66665,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -66759,7 +66758,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -66852,7 +66851,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -67161,7 +67160,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -67337,7 +67336,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -67584,7 +67583,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -67853,7 +67852,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -67938,7 +67937,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -68032,7 +68031,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -68199,7 +68198,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -68889,7 +68888,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -70251,7 +70250,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -71108,7 +71107,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -71351,7 +71350,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -71771,7 +71770,7 @@
         "helper_kind": "reject-if-empty",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "max": {
@@ -71819,8 +71818,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"string\")] vs documented kind integer",
-          "verdict": "Different"
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented integer (typed evidence pending)",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -72041,7 +72040,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -72134,7 +72133,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -73040,7 +73039,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -73127,7 +73126,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -73230,7 +73229,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -73984,7 +73983,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -74077,7 +74076,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -74170,7 +74169,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -74263,7 +74262,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -75061,7 +75060,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -75238,7 +75237,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -75394,7 +75393,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -76442,7 +76441,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -76539,7 +76538,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -76710,7 +76709,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -76816,7 +76815,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -77238,7 +77237,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -77780,7 +77779,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -78132,7 +78131,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -78291,7 +78290,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -79339,7 +79338,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -79436,7 +79435,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -80025,7 +80024,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -81766,7 +81765,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -82761,7 +82760,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -83146,7 +83145,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -83832,7 +83831,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -84619,7 +84618,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -84788,7 +84787,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -85207,7 +85206,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -85291,7 +85290,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -86084,7 +86083,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -86871,7 +86870,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -87361,7 +87360,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -88059,7 +88058,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -89020,7 +89019,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -89113,7 +89112,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -89703,7 +89702,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -90563,7 +90562,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -91329,7 +91328,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -91486,7 +91485,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -91821,7 +91820,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -92961,7 +92960,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -93473,7 +93472,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -93629,7 +93628,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -94388,7 +94387,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -94474,7 +94473,7 @@
           "verdict": "Unknown"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -94652,7 +94651,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -94880,7 +94879,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -95236,7 +95235,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -95320,7 +95319,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -95404,7 +95403,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -95488,7 +95487,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -95864,7 +95863,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -96109,7 +96108,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -96210,7 +96209,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -96395,7 +96394,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -96445,7 +96444,7 @@
         "helper_kind": "reject-if-empty",
         "reads": 1
       },
-      "overall": "Different",
+      "overall": "Unknown",
       "properties": {
         "bounds": {
           "detail": "non-integer kind",
@@ -96484,8 +96483,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"string\")] vs documented kind array",
-          "verdict": "Different"
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented array (typed evidence pending)",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -96569,7 +96568,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -97279,7 +97278,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -97363,7 +97362,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -97926,7 +97925,7 @@
           "verdict": "Unknown"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -98083,7 +98082,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -99044,7 +99043,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -99212,7 +99211,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -99814,7 +99813,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -100356,7 +100355,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -100605,7 +100604,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -101392,7 +101391,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -101573,7 +101572,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -101841,7 +101840,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -102263,7 +102262,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -102360,7 +102359,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -103061,7 +103060,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -103772,7 +103771,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -104274,7 +104273,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -104890,7 +104889,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -105686,7 +105685,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -106431,7 +106430,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -107507,7 +107506,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -107869,7 +107868,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -108452,7 +108451,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -109488,7 +109487,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -110210,7 +110209,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -110752,7 +110751,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -110858,7 +110857,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -111251,7 +111250,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -112212,7 +112211,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -112380,7 +112379,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -112895,7 +112894,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -113437,7 +113436,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -113686,7 +113685,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -113779,7 +113778,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -113935,7 +113934,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -114028,7 +114027,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -114672,7 +114671,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -114919,7 +114918,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"array\")] vs documented array (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"array\")] vs documented array (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -115341,7 +115340,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -115847,7 +115846,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -115940,7 +115939,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -116033,7 +116032,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -116298,7 +116297,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -116583,7 +116582,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -116826,7 +116825,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -117633,7 +117632,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -118103,7 +118102,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -118996,7 +118995,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -119563,7 +119562,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -120880,7 +120879,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -121157,7 +121156,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -121942,7 +121941,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -122954,7 +122953,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -123445,7 +123444,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -123987,7 +123986,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -124307,7 +124306,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -125094,7 +125093,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -125596,7 +125595,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -126464,7 +126463,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -127251,7 +127250,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -128242,7 +128241,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -129023,7 +129022,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -130071,7 +130070,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -130168,7 +130167,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -130339,7 +130338,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -130445,7 +130444,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -130867,7 +130866,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -131409,7 +131408,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -131515,7 +131514,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -131686,7 +131685,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -132041,7 +132040,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -132200,7 +132199,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -132987,7 +132986,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -133084,7 +133083,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -133268,7 +133267,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -133606,7 +133605,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -134553,7 +134552,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -135514,7 +135513,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -135611,7 +135610,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -136117,7 +136116,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -136902,7 +136901,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -136986,7 +136985,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -138007,7 +138006,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -138176,7 +138175,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -138264,7 +138263,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -138348,7 +138347,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -138776,7 +138775,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -139401,7 +139400,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -139579,7 +139578,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -139999,7 +139998,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -140176,7 +140175,7 @@
           "verdict": "Unknown"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -140426,7 +140425,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -141449,7 +141448,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -142883,7 +142882,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -142977,7 +142976,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -143798,7 +143797,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -146533,7 +146532,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -146708,7 +146707,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -146802,7 +146801,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -146896,7 +146895,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -147226,7 +147225,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -147312,8 +147311,8 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [Some(\"integer\")] vs documented kind array",
-          "verdict": "Different"
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented array (typed evidence pending)",
+          "verdict": "Unknown"
         }
       },
       "reads": [
@@ -147397,7 +147396,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -147500,7 +147499,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -148027,7 +148026,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -148130,7 +148129,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -149197,7 +149196,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -149790,7 +149789,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -149966,7 +149965,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -150059,7 +150058,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -150152,7 +150151,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -150245,7 +150244,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -150338,7 +150337,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -150431,7 +150430,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -150524,7 +150523,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -150792,7 +150791,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -150885,7 +150884,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -150978,7 +150977,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -151071,7 +151070,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -151424,7 +151423,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -152037,7 +152036,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -152557,7 +152556,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -152992,7 +152991,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -153265,7 +153264,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None, Some(\"bool\")] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None, Some(\"bool\")] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -153484,7 +153483,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -154452,7 +154451,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"string\")] vs documented string (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"string\")] vs documented string (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -154765,7 +154764,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -155688,7 +155687,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -156096,7 +156095,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -156454,7 +156453,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -156984,7 +156983,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -157231,7 +157230,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -160972,7 +160971,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -161283,7 +161282,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"bool\"), None] vs documented bool (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -161472,7 +161471,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -161830,7 +161829,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -163041,7 +163040,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "heuristic helper-family match [Some(\"integer\")] vs documented integer (typed evidence pending)",
+          "detail": "heuristic helper-family evidence [Some(\"integer\")] vs documented integer (typed evidence pending)",
           "verdict": "Unknown"
         }
       },
@@ -163320,8 +163319,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor processChatJoinRequest",
@@ -163364,8 +163363,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor banChatMember",
@@ -163540,8 +163539,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor banChatMember",
@@ -163738,8 +163737,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor toggleForumTopicIsClosed: [\"message_thread_id\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -163775,8 +163774,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor toggleForumTopicIsClosed",
@@ -163834,8 +163833,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputMessageForwarded: [\"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"caption\", \"parse_mode\", \"caption_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -163876,7 +163875,7 @@
           "verdict": "Unknown"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=1)",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=2)",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -163918,8 +163917,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=5 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor createChatInviteLink",
@@ -163966,8 +163965,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor createChatSubscriptionInviteLink",
@@ -164014,7 +164013,7 @@
           "verdict": "Different"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=1)",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=2)",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -164105,8 +164104,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor processChatJoinRequest",
@@ -164149,8 +164148,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor deleteAllRecentMessageReactionsFromSender",
@@ -164230,8 +164229,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setChatPhoto",
@@ -164292,8 +164291,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setSupergroupStickerSet",
@@ -164314,8 +164313,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor deleteEphemeralMessage",
@@ -164336,8 +164335,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor deleteForumTopic: [\"message_thread_id\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -164373,8 +164372,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor deleteMessages: [\"message_id\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -164420,8 +164419,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor deleteMessageReactionsFromSender",
@@ -164442,8 +164441,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor deleteMessages",
@@ -164608,8 +164607,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=6 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=5 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor editChatInviteLink",
@@ -164650,8 +164649,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor editChatSubscriptionInviteLink",
@@ -164780,7 +164779,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=1)",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=2)",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -164822,8 +164821,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor editForumTopic",
@@ -165146,8 +165145,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editMessageWidgetData: [\"inline_message_id\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -165258,8 +165257,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor replacePrimaryChatInviteLink",
@@ -165306,8 +165305,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputMessageForwarded: [\"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"disable_notification\", \"protect_content\", \"message_effect_id\", \"suggested_post_parameters\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -165348,7 +165347,7 @@
           "verdict": "Unknown"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=1)",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=2)",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -165487,8 +165486,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getChat",
@@ -165509,8 +165508,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor getChatAdministrators: [\"return_bots\"] (missing args never read in handler/delegate facts: [\"return_bots\"])",
@@ -165531,8 +165530,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=11 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=10 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getReceivedGifts",
@@ -165553,8 +165552,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getChatMember",
@@ -165575,8 +165574,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getSupergroupFullInfo",
@@ -166015,8 +166014,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getUserChatBoosts",
@@ -166195,8 +166194,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor toggleGeneralForumTopicIsHidden",
@@ -166232,8 +166231,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor leaveChat",
@@ -166430,8 +166429,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor pinChatMessage: [\"business_connection_id\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -166789,8 +166788,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor messageSenderChat",
@@ -166855,8 +166854,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor toggleForumTopicIsClosed: [\"message_thread_id\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -166892,8 +166891,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor toggleForumTopicIsClosed",
@@ -167035,8 +167034,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor setChatMemberStatus: [\"use_independent_chat_permissions\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -167211,8 +167210,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor revokeChatInviteLink",
@@ -167376,7 +167375,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=1)",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=2)",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -167630,7 +167629,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=2)",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=3)",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -168545,8 +168544,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setChatMemberTag",
@@ -168567,8 +168566,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setChatDescription",
@@ -168614,8 +168613,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setChatMemberTag",
@@ -168658,8 +168657,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor setChatPermissions: [\"use_independent_chat_permissions\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -168715,7 +168714,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=2)",
           "verdict": "Unknown"
         },
         "tl_schema": {
@@ -168777,8 +168776,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor setSupergroupStickerSet: [\"sticker_set_name\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -168799,8 +168798,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setChatTitle",
@@ -168927,8 +168926,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor setMessageReactions: [\"reaction\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -169434,8 +169433,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor setChatMemberStatus: [\"only_if_banned\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -169610,8 +169609,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setChatMemberStatus",
@@ -169786,8 +169785,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor toggleGeneralForumTopicIsHidden",
@@ -169823,8 +169822,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor unpinAllChatMessages",
@@ -169854,8 +169853,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor unpinAllForumTopicMessages: [\"message_thread_id\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -169885,8 +169884,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor unpinAllForumTopicMessages",
@@ -169916,8 +169915,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor unpinChatMessage: [\"business_connection_id\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -169997,7 +169996,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=2)",
           "verdict": "Unknown"
         },
         "tl_schema": {
