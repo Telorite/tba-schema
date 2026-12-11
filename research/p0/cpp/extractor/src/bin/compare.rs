@@ -49,6 +49,34 @@ fn observed_int(repr: &str) -> Option<i64> {
     digits.parse::<i64>().ok()
 }
 
+/// Select the ctor with the unique maximum documented-arg
+/// overlap; ties are ambiguous selection and yield None.
+fn pick_unique_max_ctor<'x>(pool: &[&'x Value], doc_arg_names: &[String]) -> Option<&'x Value> {
+    let mut best: Option<(&Value, usize)> = None;
+    let mut tied = false;
+    for &c in pool {
+        let fields: BTreeSet<String> = arr(c, "fields")
+            .iter()
+            .map(|f| norm_name(&s(f, "name")))
+            .collect();
+        let overlap = doc_arg_names.iter().filter(|n| fields.contains(*n)).count();
+        match &best {
+            None => best = Some((c, overlap)),
+            Some((_, bov)) if overlap > *bov => {
+                best = Some((c, overlap));
+                tied = false;
+            }
+            Some((_, bov)) if overlap == *bov => tied = true,
+            _ => {}
+        }
+    }
+    if tied {
+        None
+    } else {
+        best.map(|(c, _)| c)
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let flag = |name: &str| -> Option<String> {
@@ -397,37 +425,30 @@ fn main() {
                         if by_method.is_some() {
                             by_method.copied()
                         } else {
+                            // Fallback tiers: constructions in the
+                            // handler's own body first (direct), then
+                            // the downstream closure. A tier selects
+                            // only on a UNIQUE maximum documented-arg
+                            // overlap; ties are ambiguous selection
+                            // (alphabetical artifacts prove nothing).
                             let doc_arg_names: Vec<String> = arr(d, "args")
                                 .iter()
                                 .map(|a| norm_name(&s(a, "name")))
                                 .collect();
-                            let mut best: Option<(&Value, usize)> = None;
-                            for rt in arr(o, "request_types") {
-                                if let Some(rt_name) = rt.as_str() {
-                                    if let Some(c) = tl_by_name.get(&norm_name(rt_name)) {
-                                        let fields: BTreeSet<String> = arr(c, "fields")
-                                            .iter()
-                                            .map(|f| norm_name(&s(f, "name")))
-                                            .collect();
-                                        let overlap = doc_arg_names
-                                            .iter()
-                                            .filter(|n| fields.contains(*n))
-                                            .count();
-                                        let better = match &best {
-                                            None => true,
-                                            Some((bc, bov)) => {
-                                                overlap > *bov
-                                                    || (overlap == *bov
-                                                        && s(c, "name") < s(bc, "name"))
-                                            }
-                                        };
-                                        if better {
-                                            best = Some((c, overlap));
-                                        }
-                                    }
-                                }
+                            let ctors_of = |key: &str| -> Vec<&Value> {
+                                arr(o, key)
+                                    .iter()
+                                    .filter_map(|v| v.as_str())
+                                    .filter_map(|rn| tl_by_name.get(&norm_name(rn)).copied())
+                                    .collect()
+                            };
+                            let direct = ctors_of("direct_request_types");
+                            if !direct.is_empty() {
+                                pick_unique_max_ctor(&direct, &doc_arg_names)
+                            } else {
+                                let pool = ctors_of("request_types");
+                                pick_unique_max_ctor(&pool, &doc_arg_names)
                             }
-                            best.map(|(c, _)| c)
                         }
                     };
                     // TL schema evidence: documented args vs the
@@ -496,30 +517,26 @@ fn main() {
                                 .map(|(k, _)| norm_name(&k))
                                 .collect()
                         };
-                        // Resolving-gate evidence for or-fields:
-                        // the handler/delegate chain resolves raw
-                        // string IDs (check_chat/check_user gates or
-                        // get_chat_id/get_user_id helpers in reads).
-                        let gate_evidence = {
-                            let mut names: Vec<String> = arr(o, "delegates")
-                                .iter()
-                                .filter_map(|v| v.as_str().map(|x| x.to_string()))
-                                .collect();
-                            for r in arr(o, "arg_reads")
+                        // Field-scoped resolving-gate evidence for
+                        // or-fields: only reads/via chains of THIS
+                        // arg count (a get_user_id read of some other
+                        // field proves nothing about chat_id).
+                        let gate_for = |aname: &str| -> bool {
+                            arr(o, "arg_reads")
                                 .iter()
                                 .chain(arr(o, "downstream_arg_reads").iter())
-                            {
-                                names.push(s(r, "helper"));
-                                for seg in s(r, "via").split("->") {
-                                    names.push(seg.to_string());
-                                }
-                            }
-                            names.iter().any(|n| {
-                                n.starts_with("check_chat")
-                                    || n.starts_with("check_user")
-                                    || n.contains("get_chat_id")
-                                    || n.contains("get_user_id")
-                            })
+                                .filter(|r| s(r, "field") == aname)
+                                .any(|r| {
+                                    let helper = s(r, "helper");
+                                    helper.contains("get_chat_id")
+                                        || helper.contains("get_user_id")
+                                        || s(r, "via").split("->").any(|seg| {
+                                            seg.starts_with("check_chat")
+                                                || seg.starts_with("check_user")
+                                                || seg.contains("get_chat_id")
+                                                || seg.contains("get_user_id")
+                                        })
+                                })
                         };
                         match matched_ctor {
                             Some(c) => {
@@ -613,7 +630,7 @@ fn main() {
                                                 let any_true = arr(&a["type"], "items")
                                                     .iter()
                                                     .any(|it| compat(it, tl_ty) == Some(true));
-                                                if any_true && gate_evidence {
+                                                if any_true && gate_for(&aname) {
                                                     any_compared = true;
                                                 }
                                                 continue;

@@ -63,10 +63,10 @@
     "prop:serialization_condition=NotApplicable": 2039,
     "prop:string_bounds=NotApplicable": 1985,
     "prop:string_bounds=Unknown": 54,
-    "prop:tl_field_types=Equal": 165,
-    "prop:tl_field_types=Unknown": 29,
-    "prop:tl_schema=Equal": 86,
-    "prop:tl_schema=Unknown": 108,
+    "prop:tl_field_types=Equal": 129,
+    "prop:tl_field_types=Unknown": 65,
+    "prop:tl_schema=Equal": 81,
+    "prop:tl_schema=Unknown": 113,
     "prop:type=Different": 14,
     "prop:type=Equal": 371,
     "prop:type=NotApplicable": 1042,
@@ -164301,10 +164301,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor banChatMember: [\"sender_chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "no TL constructor matched by method name or request types",
           "verdict": "Unknown"
         }
       }
@@ -164343,10 +164343,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor getChat: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor toggleForumTopicIsClosed: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -164364,10 +164364,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "all documented args present in TL constructor getChat",
+          "detail": "all documented args present in TL constructor toggleForumTopicIsClosed",
           "verdict": "Equal"
         }
       }
@@ -164409,7 +164409,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor sendBusinessMessage: [\"message_thread_id\", \"direct_messages_topic_id\", \"from_chat_id\", \"message_id\", \"video_start_timestamp\", \"caption\", \"parse_mode\", \"caption_entities\", \"show_caption_above_media\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor inputMessageForwarded: [\"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"video_start_timestamp\", \"caption\", \"parse_mode\", \"caption_entities\", \"show_caption_above_media\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -164595,10 +164595,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor deleteAllRecentMessageReactionsFromSender: [\"user_id\", \"actor_chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "no TL constructor matched by method name or request types",
           "verdict": "Unknown"
         }
       }
@@ -164658,10 +164658,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "all documented args present in TL constructor getChat",
+          "detail": "all documented args present in TL constructor setChatPhoto",
           "verdict": "Equal"
         }
       }
@@ -164679,11 +164679,11 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "all documented args present in TL constructor getChat",
-          "verdict": "Equal"
+          "detail": "documented args not in TL constructor setSupergroupStickerSet: [\"chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "verdict": "Unknown"
         }
       }
     },
@@ -164721,7 +164721,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor deleteForumTopic: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -164742,11 +164742,11 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "all documented args present in TL constructor getMessage",
-          "verdict": "Equal"
+          "detail": "documented args not in TL constructor deleteMessages: [\"message_id\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "verdict": "Unknown"
         }
       }
     },
@@ -165018,7 +165018,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor editEphemeralMessage: [\"text\", \"parse_mode\", \"entities\", \"rich_message\", \"link_preview_options\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor inputMessageText: [\"chat_id\", \"receiver_user_id\", \"ephemeral_message_id\", \"parse_mode\", \"entities\", \"rich_message\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -165288,10 +165288,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "all documented args present in TL constructor getChat",
+          "detail": "all documented args present in TL constructor replacePrimaryChatInviteLink",
           "verdict": "Equal"
         }
       }
@@ -165312,7 +165312,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor sendBusinessMessage: [\"message_thread_id\", \"direct_messages_topic_id\", \"from_chat_id\", \"video_start_timestamp\", \"message_effect_id\", \"suggested_post_parameters\", \"message_id\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor inputMessageForwarded: [\"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"video_start_timestamp\", \"disable_notification\", \"protect_content\", \"message_effect_id\", \"suggested_post_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -165435,7 +165435,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor getChat",
@@ -165456,7 +165456,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor getChatAdministrators: [\"return_bots\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165498,7 +165498,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor getChatMember: [\"user_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -165519,11 +165519,11 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "all documented args present in TL constructor getChat",
-          "verdict": "Equal"
+          "detail": "documented args not in TL constructor getSupergroupFullInfo: [\"chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "verdict": "Unknown"
         }
       }
     },
@@ -165543,7 +165543,7 @@
           "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor botMenuButton: [\"chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor getMenuButton: [\"chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -165564,7 +165564,7 @@
           "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "all documented args present in TL constructor error",
+          "detail": "all documented args present in TL constructor getProfileShareThemeBackdrops",
           "verdict": "Equal"
         }
       }
@@ -165627,7 +165627,7 @@
           "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "all documented args present in TL constructor error",
+          "detail": "all documented args present in TL constructor getForumTopicDefaultIcons",
           "verdict": "Equal"
         }
       }
@@ -165753,7 +165753,7 @@
           "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor error: [\"for_channels\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor getUserFullInfo: [\"for_channels\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -165837,8 +165837,8 @@
           "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "all documented args present in TL constructor error",
-          "verdict": "Equal"
+          "detail": "no TL constructor matched by method name or request types",
+          "verdict": "Unknown"
         }
       }
     },
@@ -165921,7 +165921,7 @@
           "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor error: [\"offset\", \"limit\", \"timeout\", \"allowed_updates\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "no TL constructor matched by method name or request types",
           "verdict": "Unknown"
         }
       }
@@ -166086,10 +166086,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "all documented args present in TL constructor getChat",
+          "detail": "all documented args present in TL constructor toggleGeneralForumTopicIsHidden",
           "verdict": "Equal"
         }
       }
@@ -166107,7 +166107,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor leaveChat",
@@ -166275,10 +166275,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "all documented args present in TL constructor getChat",
+          "detail": "all documented args present in TL constructor messageSenderChat",
           "verdict": "Equal"
         }
       }
@@ -166320,7 +166320,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "all documented args present in TL constructor getUser",
+          "detail": "all documented args present in TL constructor messageSenderUser",
           "verdict": "Equal"
         }
       }
@@ -166338,10 +166338,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor getChat: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor toggleForumTopicIsClosed: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -166359,10 +166359,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "all documented args present in TL constructor getChat",
+          "detail": "all documented args present in TL constructor toggleForumTopicIsClosed",
           "verdict": "Equal"
         }
       }
@@ -166380,11 +166380,11 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "all documented args present in TL constructor getUser",
-          "verdict": "Equal"
+          "detail": "documented args not in TL constructor getManagedBotToken: [\"user_id\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "verdict": "Unknown"
         }
       }
     },
@@ -166443,10 +166443,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor chat: [\"chat_id\", \"user_id\", \"use_independent_chat_permissions\", \"until_date\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "no TL constructor matched by method name or request types",
           "verdict": "Unknown"
         }
       }
@@ -166551,7 +166551,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor sendBusinessMessage: [\"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"audio\", \"caption\", \"parse_mode\", \"caption_entities\", \"duration\", \"performer\", \"title\", \"thumbnail\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor inputAudio: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"caption\", \"parse_mode\", \"caption_entities\", \"thumbnail\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -166614,7 +166614,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor sendBusinessMessage: [\"checklist\", \"message_effect_id\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor inputMessageChecklist: [\"business_connection_id\", \"chat_id\", \"disable_notification\", \"protect_content\", \"message_effect_id\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -166635,7 +166635,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor sendBusinessMessage: [\"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"phone_number\", \"first_name\", \"last_name\", \"vcard\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor contact: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -166656,7 +166656,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor sendBusinessMessage: [\"message_thread_id\", \"direct_messages_topic_id\", \"emoji\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor inputMessageDice: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -166677,7 +166677,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor sendBusinessMessage: [\"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"document\", \"thumbnail\", \"caption\", \"parse_mode\", \"caption_entities\", \"disable_content_type_detection\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor inputDocument: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"caption\", \"parse_mode\", \"caption_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -166698,7 +166698,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor sendBusinessMessage: [\"message_thread_id\", \"game_short_name\", \"allow_paid_broadcast\", \"message_effect_id\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor inputMessageGame: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -166761,7 +166761,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor sendBusinessMessage: [\"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"live_photo\", \"photo\", \"caption\", \"parse_mode\", \"caption_entities\", \"show_caption_above_media\", \"has_spoiler\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor inputMessagePhoto: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"live_photo\", \"parse_mode\", \"caption_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -166779,10 +166779,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor sendBusinessMessage: [\"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"latitude\", \"longitude\", \"horizontal_accuracy\", \"live_period\", \"heading\", \"proximity_alert_radius\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "no TL constructor matched by method name or request types",
           "verdict": "Unknown"
         }
       }
@@ -166821,7 +166821,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor sendMessage: [\"business_connection_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"text\", \"parse_mode\", \"entities\", \"link_preview_options\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -166866,7 +166866,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor sendBusinessMessage: [\"message_thread_id\", \"direct_messages_topic_id\", \"star_count\", \"media\", \"payload\", \"caption\", \"parse_mode\", \"caption_entities\", \"show_caption_above_media\", \"allow_paid_broadcast\", \"suggested_post_parameters\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor inputMessagePaidMedia: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"media\", \"parse_mode\", \"caption_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -166887,7 +166887,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor sendBusinessMessage: [\"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"photo\", \"caption\", \"parse_mode\", \"caption_entities\", \"show_caption_above_media\", \"has_spoiler\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor inputMessagePhoto: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"parse_mode\", \"caption_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -166926,10 +166926,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor sendBusinessMessage: [\"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"rich_message\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "no TL constructor matched by method name or request types",
           "verdict": "Unknown"
         }
       }
@@ -166992,7 +166992,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor sendBusinessMessage: [\"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"sticker\", \"emoji\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor inputMessageSticker: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -167010,10 +167010,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor sendBusinessMessage: [\"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"latitude\", \"longitude\", \"title\", \"address\", \"foursquare_id\", \"foursquare_type\", \"google_place_id\", \"google_place_type\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "no TL constructor matched by method name or request types",
           "verdict": "Unknown"
         }
       }
@@ -167055,7 +167055,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor sendBusinessMessage: [\"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"video_note\", \"duration\", \"length\", \"thumbnail\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor inputVideoNote: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -167073,10 +167073,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor sendBusinessMessage: [\"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"voice\", \"caption\", \"parse_mode\", \"caption_entities\", \"duration\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "no TL constructor matched by method name or request types",
           "verdict": "Unknown"
         }
       }
@@ -167325,7 +167325,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setChatPhoto",
@@ -167346,10 +167346,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor getChat: [\"sticker_set_name\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor setSupergroupStickerSet: [\"chat_id\", \"sticker_set_name\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -167496,7 +167496,7 @@
           "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor chatAdministratorRights: [\"rights\", \"for_channels\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "no TL constructor matched by method name or request types",
           "verdict": "Unknown"
         }
       }
@@ -167559,7 +167559,7 @@
           "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "all documented args present in TL constructor inputChatPhotoStatic",
+          "detail": "all documented args present in TL constructor setProfilePhoto",
           "verdict": "Equal"
         }
       }
@@ -167577,10 +167577,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor botSettingAllowsUsersToCreateTopics: [\"supports_inline_queries\", \"inline_query_placeholder\", \"needs_inline_query_location\", \"inline_feedback_share_denominator\", \"can_join_groups\", \"can_read_all_group_messages\", \"can_connect_to_business\", \"can_manage_bots\", \"supports_guest_queries\", \"supports_join_request_queries\", \"has_topics_enabled\", \"has_topic_sidebar\", \"can_communicate_with_bots\", \"callback_query_mode\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "no TL constructor matched by method name or request types",
           "verdict": "Unknown"
         }
       }
@@ -167892,10 +167892,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor getChat: [\"user_id\", \"only_if_banned\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "no TL constructor matched by method name or request types",
           "verdict": "Unknown"
         }
       }
@@ -167913,10 +167913,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor getChat: [\"sender_chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "no TL constructor matched by method name or request types",
           "verdict": "Unknown"
         }
       }
@@ -167934,10 +167934,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "all documented args present in TL constructor getChat",
+          "detail": "all documented args present in TL constructor toggleGeneralForumTopicIsHidden",
           "verdict": "Equal"
         }
       }
@@ -167955,7 +167955,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor unpinAllChatMessages",
@@ -167976,7 +167976,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor unpinAllForumTopicMessages: [\"message_thread_id\"] (Bot-layer transformation or optional-folding unevidenced)",
@@ -167997,10 +167997,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "all documented args present in TL constructor getChat",
+          "detail": "all documented args present in TL constructor unpinAllForumTopicMessages",
           "verdict": "Equal"
         }
       }
@@ -168081,10 +168081,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor getChat: [\"custom_description\", \"custom_description_parse_mode\", \"custom_description_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "no TL constructor matched by method name or request types",
           "verdict": "Unknown"
         }
       }
@@ -168102,10 +168102,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor getUser: [\"custom_description\", \"custom_description_parse_mode\", \"custom_description_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "no TL constructor matched by method name or request types",
           "verdict": "Unknown"
         }
       }

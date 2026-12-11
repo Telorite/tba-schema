@@ -189,6 +189,12 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             "dependencies": [], "answer_kinds": ["true"], "callbacks": [],
             "callback_result_types": []})
     };
+    let om_gated = |reg: &str| {
+        let mut m = om(reg, json!([]), json!([]));
+        m["downstream_arg_reads"] = json!([{"field": "chat_id", "helper": "direct-query-arg",
+            "args": [], "line": 7, "via": "do_send_message->check_chat"}]);
+        m
+    };
     let ctor = |name: &str, fields: serde_json::Value| {
         json!({"name": name, "result": format!("{name}Result"), "fields": fields})
     };
@@ -196,8 +202,10 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
         "helpers": [],
         "methods": [
             om("fakearr", json!([]), json!([])),
-            om("fakeorgate", json!(["check_chat"]), json!([])),
-            om("fakeornogate", json!([]), json!([])),
+            om_gated("fakeorgate"),
+            // Method-wide check_chat delegate but no chat_id-scoped
+            // read evidence: gate must NOT fire (field-scoped rule).
+            om("fakeornogate", json!(["check_chat"]), json!([])),
             om("fakefold", json!([]), json!(["formattedText", "inputMessageForwarded"]))
         ],
         "serializers": [],

@@ -218,19 +218,23 @@ target/debug/compare \
   object diffs now 429, manual layer 2,356 entries, object
   partition unchanged at 170+116+101+39=426.)
   TL schema
-  property: Equal 86 / Unknown 108 (presence subset); per-field
-  TL type compatibility Equal 165 / Different 0 / Unknown 29.
-  The matched ctor is chosen by documented-arg overlap (not
-  first downstream construction); array fields compare by
-  element compatibility, reference fields only on exact TL
-  base-name match, or-fields only with resolving-gate
-  evidence (check_chat/check_user/get_chat_id chains), and
-  scalar mismatches with get_* converter reads (get_caption,
-  get_integer_arg, ...) are transformations, not diffs -
-  builtin TL scalars are never enum-like (Bool has two
-  constructors). Remaining Unknowns are zero-arg methods,
-  zero-overlap foldings into input* constructors, and
-  enum-dispatch-only fields.
+  property: Equal 81 / Unknown 113 (presence subset); per-field
+  TL type compatibility Equal 129 / Different 0 / Unknown 65.
+  The matched ctor is chosen by documented-arg overlap with
+  tiered preference for constructions in the handler's own
+  body (direct_request_types), selecting only on a UNIQUE
+  maximum (ties are ambiguous and stay Unknown - an earlier
+  alphabetical-tie selection was reverted as unsupported);
+  array fields compare by element compatibility, reference
+  fields only on exact TL base-name match, or-fields only
+  with field-scoped resolving-gate evidence (check_chat/
+  check_user segments or get_chat_id/get_user_id helpers on
+  reads of that field), and scalar mismatches with get_*
+  converter reads (get_caption, get_integer_arg, ...) are
+  transformations, not diffs - builtin TL scalars are never
+  enum-like (Bool has two constructors). Remaining Unknowns
+  are zero-arg methods, ambiguous/zero-overlap foldings into
+  input* constructors, and enum-dispatch-only fields.
 - Specimen tests: synthetic Clang-JSON fixtures exercise the
   inventory/handler/classifier/serializer walkers directly,
   plus seeded mutation fuzzing (256 mutated fixtures: cores

@@ -437,6 +437,7 @@ struct MethodFact {
     callbacks: Vec<String>,
     callback_result_types: Vec<String>,
     answer_kinds: Vec<String>,
+    direct_request_types: Vec<String>,
     registered_name: String,
     handler: String,
     provenance_line: Option<u64>,
@@ -2115,6 +2116,7 @@ fn main() {
                 rejects: facts.rejects.clone(),
                 delegates: facts.delegates.clone(),
                 request_types: facts.request_types.clone(),
+                direct_request_types: facts.request_types.clone(),
                 response_serializers: facts.response_serializers.clone(),
                 dependencies: facts.dependencies.clone(),
             });
