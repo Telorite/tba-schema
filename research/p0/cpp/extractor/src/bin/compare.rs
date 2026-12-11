@@ -124,6 +124,16 @@ fn main() {
         &std::fs::read_to_string(&observed_path).expect("read observed IR"),
     )
     .expect("parse observed IR");
+    // Traversal-completeness model for negative claims:
+    // absence of rejecting/file evidence only counts as
+    // evidence of absence when the extractor's fixpoint
+    // walk completed (no budget-exhaustion or pin-mismatch
+    // diagnostic). Helper-classification notices are not
+    // incompleteness.
+    let traversal_complete = !arr(&observed, "diagnostics")
+        .iter()
+        .filter_map(|d| d.as_str())
+        .any(|d| d.contains("budget exhausted") || d.contains("pin mismatch") || d.contains("dump failed"));
     let manual: Value = manual_path
         .as_ref()
         .and_then(|p| std::fs::read_to_string(p).ok())
@@ -310,7 +320,7 @@ fn main() {
                                 }
                             }
                         }
-                        let (props, overall) = arg_properties(da.copied(), &all_reads, &helper_kind, &dep_notes, &td_rejects, &td_amount_rejects);
+                        let (props, overall) = arg_properties(da.copied(), &all_reads, &helper_kind, &dep_notes, &td_rejects, &td_amount_rejects, traversal_complete);
                         entry["properties"] = props;
                         entry["overall"] = json!(overall);
                         bump(&mut counts_v2, &format!("overall:{overall}"));
@@ -407,7 +417,9 @@ fn main() {
                         // exist); an untraced method cannot prove
                         // non-acceptance of multipart uploads.
                         (false, false) => {
-                            if arr(o, "arg_reads").is_empty() && arr(o, "downstream_arg_reads").is_empty() {
+                            if (arr(o, "arg_reads").is_empty() && arr(o, "downstream_arg_reads").is_empty())
+                                || !traversal_complete
+                            {
                                 "Unknown"
                             } else {
                                 "Equal"
@@ -492,32 +504,38 @@ fn main() {
                     // exact result-name match is real evidence;
                     // absence/mismatch stays Unknown (subclass
                     // transformations are unevidenced).
-                    let tl_result_match = {
-                        // Search every candidate ctor (by-name
-                        // first, then all request_types): stopping
-                        // at the first found ctor misses the
-                        // dispatched one (sendMediaGroup ->
-                        // sendMessageAlbum behind other types).
-                        let mut candidates: Vec<&Value> = Vec::new();
-                        if let Some(c) = tl_by_name.get(&norm_name(&doc_name)) {
-                            candidates.push(c);
-                        }
-                        for rt in arr(o, "request_types") {
-                            if let Some(rn) = rt.as_str() {
-                                if let Some(c) = tl_by_name.get(&norm_name(rn)) {
-                                    candidates.push(c);
-                                }
+                    // TL result evidence is PER REFERENCE: a
+                    // ctor result matching one union branch must
+                    // not credit another branch, and an exact
+                    // singular result does not prove an array
+                    // return (plural result required there).
+                    // Search every candidate ctor (by-name first,
+                    // then all request_types): stopping at the
+                    // first found ctor misses the dispatched one
+                    // (sendMediaGroup -> sendMessageAlbum behind
+                    // other types).
+                    let mut tl_candidates: Vec<&Value> = Vec::new();
+                    if let Some(c) = tl_by_name.get(&norm_name(&doc_name)) {
+                        tl_candidates.push(c);
+                    }
+                    for rt in arr(o, "request_types") {
+                        if let Some(rn) = rt.as_str() {
+                            if let Some(c) = tl_by_name.get(&norm_name(rn)) {
+                                tl_candidates.push(c);
                             }
                         }
-                        candidates.iter().any(|c| {
-                            let res = s(c, "result");
-                            ret_refs.iter().any(|r| {
-                                norm_name(r) == norm_name(&res)
-                                    || (ret_kind == "array"
-                                        && norm_name(&res) == format!("{}s", norm_name(r)))
-                            })
-                        })
+                    }
+                    let tl_ref_match = |r: &str| {
+                        tl_candidates
+                            .iter()
+                            .any(|c| norm_name(r) == norm_name(&s(c, "result")))
                     };
+                    let tl_plural_match = |r: &str| {
+                        tl_candidates
+                            .iter()
+                            .any(|c| norm_name(&s(c, "result")) == format!("{}s", norm_name(r)))
+                    };
+                    let tl_result_match = ret_refs.iter().any(|r| tl_ref_match(r));
                     // Per-reference evidence predicates. Name or
                     // single-branch matches are NOT sufficient for
                     // array/or documented returns: array-ness needs
@@ -610,7 +628,7 @@ fn main() {
                                     n == format!("{stem}s") || n == format!("{base}s")
                                 })
                         });
-                        if tl_result_match || (elem_name_match && cb_plural_match) {
+                        if ret_refs.iter().any(|r| tl_plural_match(r)) || (elem_name_match && cb_plural_match) {
                             "Equal"
                         } else {
                             "Unknown"
@@ -626,12 +644,16 @@ fn main() {
                                     "reference" => {
                                         let rn = it.get("name").and_then(|v| v.as_str()).unwrap_or("");
                                         ref_name_match(rn) || ref_field_exact(rn)
-                                            || ref_cb_match(rn) || tl_result_match
+                                            || ref_cb_match(rn) || tl_ref_match(rn)
                                     }
                                     "bool" => answer_kinds.contains(&"true"),
                                     "string" => answer_kinds.contains(&"string"),
                                     "integer" => answer_kinds.contains(&"int"),
-                                    "array" => tl_result_match,
+                                    "array" => {
+                                        let mut item_refs: Vec<String> = Vec::new();
+                                        collect_refs(it, &mut item_refs);
+                                        item_refs.iter().any(|r| tl_plural_match(r))
+                                    }
                                     _ => false,
                                 }
                             });
@@ -1273,7 +1295,30 @@ fn main() {
                                         .any(|v| v.as_str().is_some_and(|rn| norm_name(rn) == ctor_name));
                                     let doc_names: Vec<String> =
                                         arr(d, "args").iter().map(|a| s(a, "name")).collect();
+                                    // Non-forwarding proof: no
+                                    // primary construction of the
+                                    // matched ctor traces a
+                                    // documented arg (field traces
+                                    // are None or unrelated names).
+                                    // A forwarded-but-uncredited arg
+                                    // (pos-map miss) must not NA.
+                                    let mut has_construction = false;
+                                    let mut no_forwarded_trace = true;
+                                    for pc in arr(o, "primary_constructions") {
+                                        if norm_name(&s(pc, "ctor")) == ctor_name {
+                                            has_construction = true;
+                                            for f in arr(pc, "fields") {
+                                                if let Some(fname) = f.as_str() {
+                                                    if doc_names.iter().any(|n| n == fname) {
+                                                        no_forwarded_trace = false;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
                                     in_primary
+                                        && has_construction
+                                        && no_forwarded_trace
                                         && !doc_names.is_empty()
                                         && doc_names
                                             .iter()
@@ -1785,6 +1830,7 @@ fn arg_properties(
     dep_notes: &[String],
     td_rejects: &[String],
     td_amount_rejects: &[String],
+    traversal_complete: bool,
 ) -> (Value, String) {
     let mut props = serde_json::Map::new();
     let mut put = |props: &mut serde_json::Map<String, Value>, name: &str, verdict: &str, detail: String| {
@@ -1842,8 +1888,10 @@ fn arg_properties(
             // with no observed read we cannot claim the arg
             // is accepted without rejection downstream.
             put(&mut props, "required", "Unknown", "no observed read; downstream validation unevidenced".into());
+        } else if !traversal_complete {
+            put(&mut props, "required", "Unknown", "extractor traversal incomplete (budget/pin diagnostics); absence of rejecting read is not proof".into());
         } else {
-            put(&mut props, "required", "Equal", "no rejecting read observed".into());
+            put(&mut props, "required", "Equal", "no rejecting read observed in complete traversal".into());
         }
     }
     // type
@@ -2058,6 +2106,8 @@ fn arg_properties(
             // No observed read: absence of rejecting evidence
             // is not proof of acceptance (extractor traversal
             // completeness is diagnosed, not proven).
+            "Unknown"
+        } else if !traversal_complete {
             "Unknown"
         } else {
             "Equal"
@@ -2286,7 +2336,7 @@ mod tests {
         let r2 = json!({"field":"limit","helper":"get_integer_arg","args":["ref:query","str:limit","int:20","int:1","int:100"]});
         let e = compare_arg("limit", Some(&d["args"][1]), Some(&[&r1, &r2]), &hk);
         assert_eq!(e["status"], "agree", "legacy scalar compare uses first read: {e}");
-        let (_props, overall) = arg_properties(Some(&d["args"][1]), &[&r1, &r2], &hk, &[], &[], &[]);
+        let (_props, overall) = arg_properties(Some(&d["args"][1]), &[&r1, &r2], &hk, &[], &[], &[], true);
         assert_eq!(overall, "Different", "v2 properties must catch inconsistent defaults");
     }
 
@@ -2297,9 +2347,24 @@ mod tests {
         let oarg = json!({"field":"caption","helper":"get_required_string_arg","args":["ref:query","str:caption"]});
         let e = compare_arg("caption", Some(&darg), Some(&[&oarg]), &hk);
         assert_eq!(e["status"], "agree", "{e}");
-        let (props, overall) = arg_properties(Some(&darg), &[&oarg], &hk, &[], &[], &[]);
+        let (props, overall) = arg_properties(Some(&darg), &[&oarg], &hk, &[], &[], &[], true);
         assert_eq!(props["required"]["verdict"], "Equal");
         assert_eq!(overall, "Equal");
+    }
+
+    #[test]
+    fn incomplete_traversal_blocks_negative_equal() {
+        // Non-required arg with reads but incomplete traversal:
+        // absence of rejecting reads is not proof of acceptance.
+        let hk: BTreeMap<String, String> = BTreeMap::new();
+        let darg = json!({"name":"mode_flag","required":false,"type":{"kind":"bool"}});
+        let read = json!({"field":"mode_flag","helper":"direct-query-arg","args":["ref:query","str:mode_flag"]});
+        let (props, _o) = arg_properties(Some(&darg), &[&read], &hk, &[], &[], &[], false);
+        assert_eq!(props["required"]["verdict"], "Unknown", "{props}");
+        assert_eq!(props["operational"]["verdict"], "Unknown", "{props}");
+        let (props2, _o2) = arg_properties(Some(&darg), &[&read], &hk, &[], &[], &[], true);
+        assert_eq!(props2["required"]["verdict"], "Equal", "{props2}");
+        assert_eq!(props2["operational"]["verdict"], "Equal", "{props2}");
     }
 
     #[test]
@@ -2313,25 +2378,25 @@ mod tests {
         let td = vec!["Chat not found".to_string(), "Can't ban members in private chats".to_string()];
         let read = json!({"field":"chat_id","helper":"direct-query-arg","args":["ref:query","str:chat_id"]});
         let darg = json!({"name":"chat_id","required":true,"type":{"kind":"or","items":[{"kind":"integer"},{"kind":"string"}]}});
-        let (props, _overall) = arg_properties(Some(&darg), &[&read], &hk, &[], &td, &[]);
+        let (props, _overall) = arg_properties(Some(&darg), &[&read], &hk, &[], &td, &[], true);
         assert_eq!(props["operational"]["verdict"], "Equal", "{props}");
         assert_eq!(props["required"]["verdict"], "Unknown", "tdlib rejects do not prove strong-form requiredness: {props}");
         let darg2 = json!({"name":"user_id","required":true,"type":{"kind":"integer"}});
         let read2 = json!({"field":"user_id","helper":"direct-query-arg","args":["ref:query","str:user_id"]});
-        let (props2, _o2) = arg_properties(Some(&darg2), &[&read2], &hk, &[], &td, &[]);
+        let (props2, _o2) = arg_properties(Some(&darg2), &[&read2], &hk, &[], &td, &[], true);
         assert_eq!(props2["operational"]["verdict"], "Unknown", "non-dialog arg not credited: {props2}");
         // No td rejects: operational stays Unknown for chat_id.
-        let (props3, _o3) = arg_properties(Some(&darg), &[&read], &hk, &[], &[], &[]);
+        let (props3, _o3) = arg_properties(Some(&darg), &[&read], &hk, &[], &[], &[], true);
         assert_eq!(props3["operational"]["verdict"], "Unknown", "{props3}");
         // Amount validation: star_count credited only via
         // check_payment_amount deeper-hop rejects.
         let darg3 = json!({"name":"star_count","required":true,"type":{"kind":"integer"}});
         let read3 = json!({"field":"star_count","helper":"direct-query-arg","args":["ref:query","str:star_count"]});
         let amt = vec!["Invalid amount of the currency specified".to_string()];
-        let (props4, _o4) = arg_properties(Some(&darg3), &[&read3], &hk, &[], &[], &amt);
+        let (props4, _o4) = arg_properties(Some(&darg3), &[&read3], &hk, &[], &[], &amt, true);
         assert_eq!(props4["operational"]["verdict"], "Equal", "amount rejects credit star_count: {props4}");
         assert_eq!(props4["required"]["verdict"], "Unknown", "required still not credited: {props4}");
-        let (props5, _o5) = arg_properties(Some(&darg3), &[&read3], &hk, &[], &[], &[]);
+        let (props5, _o5) = arg_properties(Some(&darg3), &[&read3], &hk, &[], &[], &[], true);
         assert_eq!(props5["operational"]["verdict"], "Unknown", "no amount rejects: {props5}");
     }
 
@@ -2340,7 +2405,7 @@ mod tests {
         let hk: BTreeMap<String, String> = BTreeMap::from([("get_integer_arg".to_string(), "clamp".to_string())]);
         let darg = json!({"name":"limit","required":false,"type":{"kind":"integer","default":100,"min":1,"max":100}});
         let oarg = json!({"field":"limit","helper":"get_integer_arg","args":["ref:query","str:limit","int:100","int:1","int:100"],"via":"do_x","line":42});
-        let (props, overall) = arg_properties(Some(&darg), &[&oarg], &hk, &[], &[], &[]);
+        let (props, overall) = arg_properties(Some(&darg), &[&oarg], &hk, &[], &[], &[], true);
         assert_eq!(props["presence"]["verdict"], "Unknown", "{props}");
         assert_eq!(overall, "Unknown", "{props}");
     }

@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import platform
 import subprocess
+from decimal import Decimal
 import sys
 
 import fastjsonschema
@@ -18,24 +19,68 @@ ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "fixtures/differential/draft7.json"
 
 
+def _multiple_of_violated(schema, inst_dec):
+    """True when a conjunctive multipleOf constraint (root,
+    properties/items/additionalProperties/allOf) is violated
+    under exact Decimal arithmetic. Non-conjunctive positions
+    (anyOf/oneOf/not/if) are left to the validator."""
+    if not isinstance(schema, dict):
+        return False
+    mo = schema.get("multipleOf")
+    if isinstance(mo, (int, float)) and not isinstance(mo, bool) and isinstance(inst_dec, Decimal):
+        q = inst_dec / Decimal(str(mo))
+        if q != q.to_integral_value():
+            return True
+    props = schema.get("properties")
+    if isinstance(props, dict) and isinstance(inst_dec, dict):
+        for k, sub in props.items():
+            if k in inst_dec and _multiple_of_violated(sub, inst_dec[k]):
+                return True
+    items = schema.get("items")
+    if isinstance(items, dict) and isinstance(inst_dec, list):
+        if any(_multiple_of_violated(items, v) for v in inst_dec):
+            return True
+    elif isinstance(items, list) and isinstance(inst_dec, list):
+        if any(_multiple_of_violated(sub, v) for sub, v in zip(items, inst_dec)):
+            return True
+    addl = schema.get("additionalProperties")
+    if isinstance(addl, dict) and isinstance(inst_dec, dict):
+        known = set(props) if isinstance(props, dict) else set()
+        if any(_multiple_of_violated(addl, v) for k, v in inst_dec.items() if k not in known):
+            return True
+    allof = schema.get("allOf")
+    if isinstance(allof, list):
+        if any(_multiple_of_violated(sub, inst_dec) for sub in allof):
+            return True
+    return False
+
+
+def _strip_conjunctive_multiple_of(schema):
+    if not isinstance(schema, dict):
+        return schema
+    out = {k: v for k, v in schema.items() if k != "multipleOf"}
+    if isinstance(out.get("properties"), dict):
+        out["properties"] = {k: _strip_conjunctive_multiple_of(v) for k, v in out["properties"].items()}
+    if isinstance(out.get("items"), dict):
+        out["items"] = _strip_conjunctive_multiple_of(out["items"])
+    elif isinstance(out.get("items"), list):
+        out["items"] = [_strip_conjunctive_multiple_of(v) for v in out["items"]]
+    if isinstance(out.get("additionalProperties"), dict):
+        out["additionalProperties"] = _strip_conjunctive_multiple_of(out["additionalProperties"])
+    if isinstance(out.get("allOf"), list):
+        out["allOf"] = [_strip_conjunctive_multiple_of(v) for v in out["allOf"]]
+    return out
+
+
 def python_reference(case):
     schema = json.loads(case["schema_json"])
     instance = json.loads(case["instance_json"])
     Draft7Validator.check_schema(schema)
-    if "multipleOf" in schema and isinstance(instance, (int, float)) and not isinstance(instance, bool):
-        # jsonschema (CPython floats) computes 0.3 / 0.1 as
-        # 2.9999999999999996 and rejects a mathematically
-        # exact multiple. Draft 7 defines multipleOf over
-        # exact arithmetic, so evaluate it with Fraction
-        # from the decimal spellings and AND the verdict
-        # with the rest of the schema minus multipleOf.
-        from fractions import Fraction
-        divisor = schema["multipleOf"]
-        if isinstance(divisor, (int, float)) and not isinstance(divisor, bool):
-            quotient = Fraction(str(instance)) / Fraction(str(divisor))
-            rest = {k: v for k, v in schema.items() if k != "multipleOf"}
-            return quotient.denominator == 1 and Draft7Validator(rest, registry=Registry()).is_valid(instance)
-    return Draft7Validator(schema, registry=Registry()).is_valid(instance)
+    dec_instance = json.loads(case["instance_json"], parse_float=Decimal, parse_int=Decimal)
+    if _multiple_of_violated(schema, dec_instance):
+        return False
+    rest = _strip_conjunctive_multiple_of(schema)
+    return Draft7Validator(rest, registry=Registry()).is_valid(instance)
 
 
 def python_compiled(case):

@@ -21,6 +21,105 @@ fn int128_of(v: &serde_json::Value) -> Option<i128> {
     }
 }
 
+/// Exact i128 bound check over conjunctive schema positions
+/// (properties/items/additionalProperties/allOf). Returns
+/// true only when an integral instance definitively
+/// violates an integral bound - sound short-circuit to
+/// `false`. Non-integral bounds/instances delegate.
+fn bound_violated(schema: &serde_json::Value, inst: &serde_json::Value) -> bool {
+    if let Some(i) = int128_of(inst) {
+        let le = |key: &str| {
+            schema
+                .get(key)
+                .and_then(int128_of)
+                .map(|b| i <= b)
+                .unwrap_or(true)
+        };
+        let ge = |key: &str| {
+            schema
+                .get(key)
+                .and_then(int128_of)
+                .map(|b| i >= b)
+                .unwrap_or(true)
+        };
+        let lt = |key: &str| {
+            schema
+                .get(key)
+                .and_then(int128_of)
+                .map(|b| i < b)
+                .unwrap_or(true)
+        };
+        let gt = |key: &str| {
+            schema
+                .get(key)
+                .and_then(int128_of)
+                .map(|b| i > b)
+                .unwrap_or(true)
+        };
+        if !(le("maximum") && ge("minimum") && lt("exclusiveMaximum") && gt("exclusiveMinimum")) {
+            return true;
+        }
+    }
+    let Some(obj) = schema.as_object() else {
+        return false;
+    };
+    if let Some(props) = obj.get("properties").and_then(|v| v.as_object()) {
+        if let Some(inst_obj) = inst.as_object() {
+            for (k, sub) in props {
+                if let Some(v) = inst_obj.get(k) {
+                    if bound_violated(sub, v) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    if let Some(items) = obj.get("items") {
+        if let Some(arr) = inst.as_array() {
+            match items {
+                serde_json::Value::Array(tuple) => {
+                    for (sub, v) in tuple.iter().zip(arr.iter()) {
+                        if bound_violated(sub, v) {
+                            return true;
+                        }
+                    }
+                }
+                sub => {
+                    for v in arr {
+                        if bound_violated(sub, v) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if let Some(additional) = obj.get("additionalProperties") {
+        if additional.is_object() {
+            if let Some(inst_obj) = inst.as_object() {
+                let known: std::collections::HashSet<&String> = obj
+                    .get("properties")
+                    .and_then(|v| v.as_object())
+                    .map(|p| p.keys().collect())
+                    .unwrap_or_default();
+                for (k, v) in inst_obj {
+                    if !known.contains(k) && bound_violated(additional, v) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    if let Some(all) = obj.get("allOf").and_then(|v| v.as_array()) {
+        for sub in all {
+            if bound_violated(sub, inst) {
+                return true;
+            }
+        }
+    }
+    false
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut lines = io::stdin().lock().lines();
     let schema_line = lines.next().ok_or("missing schema line")??;
@@ -33,33 +132,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // serde_json parses out-of-range integers as f64, which
     // rounds -9223372036854775809 to exactly i64::MIN and
     // would wrongly satisfy `minimum: -9223372036854775808`.
-    // Guard integral minimum/maximum bounds in i128 space
-    // (raw instance text) before delegating to jsonschema.
-    if let Ok(inst) = instance_line.trim().parse::<i128>() {
-        if let Some(min) = schema.get("minimum").and_then(int128_of) {
-            if inst < min {
-                println!("false");
-                return Ok(());
-            }
-        }
-        if let Some(max) = schema.get("maximum").and_then(int128_of) {
-            if inst > max {
-                println!("false");
-                return Ok(());
-            }
-        }
-        if let Some(min) = schema.get("exclusiveMinimum").and_then(int128_of) {
-            if inst <= min {
-                println!("false");
-                return Ok(());
-            }
-        }
-        if let Some(max) = schema.get("exclusiveMaximum").and_then(int128_of) {
-            if inst >= max {
-                println!("false");
-                return Ok(());
-            }
-        }
+    // Guard integral bounds in i128 space (arbitrary
+    // precision raw tokens) over conjunctive schema
+    // positions before delegating to jsonschema.
+    if bound_violated(&schema, &instance) {
+        println!("false");
+        return Ok(());
     }
     let validator = jsonschema::validator_for(&schema)?;
     println!("{}", validator.is_valid(&instance));

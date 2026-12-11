@@ -390,7 +390,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 51/51 compiled mutants detected (incl.
+- Mutation campaign: 54/54 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
@@ -415,7 +415,9 @@ target/debug/compare \
   mutant M47, td-dialog-operational mutant M48,
   tlschema-unread-classification mutant M49,
   td-amount-operational mutant M50, tdapi-unqualified
-  fallback mutant M51, tlfield-skipped-gate mutant M52)
+  fallback mutant M51, tlfield-skipped-gate mutant M52,
+  or-tl-global-credit mutant M53, completeness-gate
+  mutant M54, local-forwarding-check mutant M55)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/
@@ -634,9 +636,13 @@ target/debug/compare \
   construction traces only my_id_ - zero compared fields,
   vacuous). Caveat: the local-consumption test counts
   downstream reads and does not by itself prove
-  non-forwarding; a forwarded-but-uncredited field with a
-  primary matched ctor would misflip - no corpus instance
-  (single-flip diff). Query-first Client-method callees now
+  non-forwarding; it now additionally requires that no
+  primary construction of the matched ctor traces a
+  documented arg (forwarded traces block the NA). Negative
+  claims (required/operational/multipart absence) require
+  reads-present AND traversal-complete (no
+  budget-exhaustion/pin-mismatch diagnostic in the
+  observed IR). Query-first Client-method callees now
   register as delegates (client-method set from
   Client.cpp), closing the update_allowed_update_types
   expansion gap. The Query-first test is type-precise:

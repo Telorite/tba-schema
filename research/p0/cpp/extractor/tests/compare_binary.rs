@@ -227,6 +227,19 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
              "args": [arg("user_id", int_ty.clone()), arg("mode_flag", json!({"kind": "bool"}))]},
             {"name": "fakeSchemaUnread", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("user_id", int_ty.clone()), arg("mode_flag", json!({"kind": "bool"}))]},
+            {"name": "fakeUnionTl", "hasMultipart": false,
+             "return_type": {"kind": "or", "items": [{"kind": "reference", "name": "FakeA"}, {"kind": "reference", "name": "FakeB"}]},
+             "args": []},
+            {"name": "fakeArraySingular", "hasMultipart": false,
+             "return_type": {"kind": "array", "items": {"kind": "reference", "name": "FakeThing"}},
+             "args": []},
+            {"name": "fakeArrayPlural", "hasMultipart": false,
+             "return_type": {"kind": "array", "items": {"kind": "reference", "name": "FakeThing"}},
+             "args": []},
+            {"name": "fakeLocalForwarded", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("mode_flag", json!({"kind": "bool"}))]},
+            {"name": "fakeLocalForwardedDown", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("mode_flag", json!({"kind": "bool"}))]},
             {"name": "fakeLocalOnly", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("mode_flag", json!({"kind": "bool"}))]},
             {"name": "fakeLocalUnread", "hasMultipart": false, "return_type": {"kind": "bool"},
@@ -274,6 +287,45 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
         m["primary_request_types"] = json!(["fakeLocalInfo"]);
         m["primary_constructions"] = json!([
             {"ctor": "fakeLocalInfo", "line": 4, "direct": true, "sig": [], "fields": [null]}]);
+        m
+    };
+    let fake_union_tl = {
+        let mut m = om("fakeuniontl", json!([]), json!(["fakeUnionTl"]));
+        m["response_serializers"] = json!(["JsonFakeA"]);
+        m["answer_kinds"] = json!([]);
+        m
+    };
+    let fake_array_singular = {
+        let mut m = om("fakearraysingular", json!([]), json!(["fakeArraySingular"]));
+        m["response_serializers"] = json!(["JsonFakeThing"]);
+        m
+    };
+    let fake_array_plural = {
+        let mut m = om("fakearrayplural", json!([]), json!(["fakeArrayPlural"]));
+        m["response_serializers"] = json!(["JsonFakeThing"]);
+        m
+    };
+    let fake_local_forwarded_down = {
+        let mut m = om("fakelocalforwardeddown", json!([]), json!([]));
+        m["arg_reads"] = json!([{"field": "mode_flag", "helper": "to_bool",
+            "args": ["ref:query", "str:mode_flag"], "line": 3, "via": ""}]);
+        m["primary_request_types"] = json!(["fakeLocalInfo"]);
+        // Downstream wrong-sig construction traces mode_flag but
+        // positional credit is refused (sig mismatch): the arg
+        // IS forwarded, so vacuous local-consumption NA must
+        // not fire.
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeLocalInfo", "line": 4, "direct": false, "sig": ["JsonObject&"], "fields": ["mode_flag"]}]);
+        m["call_sigs"] = json!([{"callee": "get_fakeLocalInfo", "arg0_type": "Query*"}]);
+        m
+    };
+    let fake_local_forwarded = {
+        let mut m = om("fakelocalforwarded", json!([]), json!([]));
+        m["arg_reads"] = json!([{"field": "mode_flag", "helper": "to_bool",
+            "args": ["ref:query", "str:mode_flag"], "line": 3, "via": ""}]);
+        m["primary_request_types"] = json!(["fakeLocalInfo"]);
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeLocalInfo", "line": 4, "direct": true, "sig": [], "fields": ["mode_flag"]}]);
         m
     };
     let fake_local_only = {
@@ -446,7 +498,12 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             fake_local_unread,
             fake_sig_token,
             fake_schema_local,
-            fake_schema_unread
+            fake_schema_unread,
+            fake_union_tl,
+            fake_array_singular,
+            fake_array_plural,
+            fake_local_forwarded,
+            fake_local_forwarded_down
         ],
         "serializers": [],
         "tl_constructors": [
@@ -479,6 +536,9 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             ctor("inputRichMessage", json!([{"name": "blocks", "ty": "vector<richMessageBlock>"}])),
             ctor("fakeSearch", json!([{"name": "name", "ty": "string"}, {"name": "exclude_archived", "ty": "Bool"}])),
             ctor("fakeLocalInfo", json!([{"name": "user_id", "ty": "int53"}])),
+            {"name": "fakeUnionTl", "result": "FakeA", "fields": [{"name": "id", "ty": "int53"}]},
+            {"name": "fakeArraySingular", "result": "FakeThing", "fields": [{"name": "id", "ty": "int53"}]},
+            {"name": "fakeArrayPlural", "result": "FakeThings", "fields": [{"name": "id", "ty": "int53"}]},
             ctor("fakeRename4", json!([{"name": "bot_user_id", "ty": "int53"}, {"name": "revoke", "ty": "Bool"}]))
         ],
         "diagnostics": [], "consts": {}, "source": {}
@@ -524,6 +584,14 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeLocalOnly", "tl_field_types"), "NotApplicable", "all doc args consumed locally, zero compared: vacuous NA");
     assert_eq!(verdict("fakeLocalUnread", "tl_field_types"), "Unknown", "unread doc arg: no local-consumption evidence, stays Unknown");
     assert_eq!(verdict("fakeSigToken", "tl_field_types"), "Unknown", "InputInlineQueryResult arg0 must not family-match Query* construction sig");
+    assert_eq!(verdict("fakeUnionTl", "return_type"), "Unknown", "TL result for branch A must not credit branch B");
+    assert_eq!(verdict("fakeArraySingular", "return_type"), "Unknown", "singular TL result does not prove array return");
+    assert_eq!(verdict("fakeArrayPlural", "return_type"), "Equal", "plural TL result proves array return");
+    // Forwarded trace maps mode_flag onto user_id (bool vs int53):
+    // a real comparison happens (and mismatches) - the vacuous
+    // local-consumption NA must not fire for forwarded args.
+    assert_eq!(verdict("fakeLocalForwarded", "tl_field_types"), "Different", "forwarded arg compares instead of vacuous NA");
+    assert_eq!(verdict("fakeLocalForwardedDown", "tl_field_types"), "Unknown", "forwarded downstream trace blocks local-consumption NA");
     let detail = |name: &str, prop: &str| {
         diff["method_assessments"].as_array().unwrap()
             .iter().find(|a| a["method"] == name)
