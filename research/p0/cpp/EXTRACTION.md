@@ -399,6 +399,11 @@ target/debug/compare \
   inert on this corpus (matched ctor changed only for
   sendLocation/setMyDefaultAdministratorRights), recorded
   as a latent residual.
+- The supergroup_id member trace does not verify the receiver
+  expression's provenance (any `->supergroup_id` in a handler
+  that bound chat_id traces to chat_id): exhaustive sweep of
+  the pinned corpus shows all credited sites are genuine
+  gate-resolved chat flows, but the rule is name-based.
 - Depth-2 traced constructions include inert `object`-named
   traces from delegate JsonObject receivers (no documented
   arg is named `object` on this corpus; verifier-swept, no
