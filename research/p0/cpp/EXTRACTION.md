@@ -418,6 +418,15 @@ target/debug/compare \
   traces from delegate JsonObject receivers (no documented
   arg is named `object` on this corpus; verifier-swept, no
   verdict impact, unanimity rule drops conflicts).
+- Delegate origin labels come from dump-filter names: the
+  `Client::get_chat` filter also matches `get_chat_member`
+  bodies, so @9888 constructions carry origin `get_chat`
+  although the containing function is `get_chat_member`.
+  Their one verdict-relevant credit (getChatMember
+  tl_schema) is independently pinned-substantiated, and the
+  same trace keys (`effect_id`, `story_id`, `topic_id` param
+  names for differently-named documented fields) are inert
+  no-ops elsewhere.
 - Delegate dumps/constructions are merged by callee NAME:
   overloads of one delegate (e.g. get_location Query vs
   JsonObject) both appear in a caller's construction list.
