@@ -63,10 +63,10 @@
     "prop:serialization_condition=NotApplicable": 2039,
     "prop:string_bounds=NotApplicable": 1985,
     "prop:string_bounds=Unknown": 54,
-    "prop:tl_field_types=Equal": 173,
-    "prop:tl_field_types=Unknown": 21,
-    "prop:tl_schema=Equal": 106,
-    "prop:tl_schema=Unknown": 88,
+    "prop:tl_field_types=Equal": 176,
+    "prop:tl_field_types=Unknown": 18,
+    "prop:tl_schema=Equal": 108,
+    "prop:tl_schema=Unknown": 86,
     "prop:type=Different": 14,
     "prop:type=Equal": 371,
     "prop:type=NotApplicable": 1042,
@@ -164679,11 +164679,11 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor setSupergroupStickerSet: [\"chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
-          "verdict": "Unknown"
+          "detail": "all documented args present in TL constructor setSupergroupStickerSet",
+          "verdict": "Equal"
         }
       }
     },
@@ -165519,11 +165519,11 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor getSupergroupFullInfo: [\"chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
-          "verdict": "Unknown"
+          "detail": "all documented args present in TL constructor getSupergroupFullInfo",
+          "verdict": "Equal"
         }
       }
     },
@@ -167346,10 +167346,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor setSupergroupStickerSet: [\"chat_id\", \"sticker_set_name\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor setSupergroupStickerSet: [\"sticker_set_name\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }

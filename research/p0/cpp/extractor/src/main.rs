@@ -1371,6 +1371,20 @@ fn handler_facts_from_objs(
             }
         }
         let root = unwrap(arg);
+        // Gate-resolved chat object member: chat_info->supergroup_id
+        // where the handler bound chat_id from arg("chat_id") and
+        // resolved it through check_chat before get_chat(chat_id).
+        if kind(root) == "MemberExpr" {
+            let member_name = root
+                .get("name")
+                .and_then(|v| v.as_str())
+                .or_else(|| root.get("member").and_then(|m| m.get("name")).and_then(|v| v.as_str()))
+                .unwrap_or("");
+            if member_name == "supergroup_id" && var_field.values().any(|f| f == "chat_id") {
+                return Some("chat_id".to_string());
+            }
+            return None;
+        }
         if kind(root) == "DeclRefExpr" {
             if let Some(rname) = decl_ref_name(root) {
                 if let Some(f) = var_field.get(&rname) {
@@ -3866,7 +3880,17 @@ void Client::answer_only(PromisedQueryPtr query) {
                     declref("callback")
                 ]),
                 // Referenced but never dispatched: not primary.
-                make_obj("td::object_ptr<td::td_api::formattedText>")
+                make_obj("td::object_ptr<td::td_api::formattedText>"),
+                // Gate-resolved chat member: chat_info->supergroup_id
+                // traces to documented chat_id (bound above).
+                call("send_request", vec![
+                    json!({"kind": "CallExpr", "type": {"qualType": "td::object_ptr<td::td_api::setSupergroupStickerSet>"}, "inner": [
+                        {"kind": "DeclRefExpr", "referencedDecl": {"name": "make_object"}},
+                        {"kind": "MemberExpr", "name": "supergroup_id", "inner": [declref("chat_info")]},
+                        intlit("0")
+                    ]}),
+                    declref("callback")
+                ])
             ]}
         ]})];
         let facts = handler_facts_from_objs(&fixture, &HashMap::new(), &BTreeMap::new(), &|_| None);
@@ -3880,6 +3904,8 @@ void Client::answer_only(PromisedQueryPtr query) {
         let traced = facts.primary_constructions.iter().find(|c| c.fields.first().and_then(|f| f.as_deref()) == Some("chat_id")).expect("direct banChatMember construction with traced chat_id");
         assert_eq!(traced.fields.first().and_then(|f| f.as_deref()), Some("chat_id"), "positional trace: {:?}", traced.fields);
         assert!(facts.primary_constructions.iter().filter(|c| c.ctor == "banChatMember").any(|c| c.fields.first() == Some(&None)), "nested-payload construction must trace None: {:?}", facts.primary_constructions);
+        let sg = facts.primary_constructions.iter().find(|c| c.ctor == "setSupergroupStickerSet").expect("setSupergroupStickerSet construction");
+        assert_eq!(sg.fields.first().and_then(|f| f.as_deref()), Some("chat_id"), "supergroup_id member must trace to chat_id: {:?}", sg.fields);
         let loc = facts.primary_constructions.iter().find(|c| c.ctor == "location").expect("location construction");
         assert_eq!(loc.fields.first().and_then(|f| f.as_deref()), Some("chat_id"), "CXXConstruct len-2 peel must reach the var: {:?}", loc.fields);
         // General scan also records the nested payload construction

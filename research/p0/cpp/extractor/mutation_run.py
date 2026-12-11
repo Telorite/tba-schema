@@ -113,6 +113,9 @@ MUTANTS = [
     ("M31-guard-tie-selection-disabled", "src/bin/compare.rs",
      'if guarded.len() == 1 {',
      'if guarded.len() == 999 {', 1),
+    ("M32-supergroup-member-trace-disabled", "src/main.rs",
+     'member_name == "supergroup_id"',
+     'member_name == "supergroup_id_never"', 1),
 ]
 
 
