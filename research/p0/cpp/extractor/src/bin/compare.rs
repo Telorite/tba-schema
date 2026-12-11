@@ -563,8 +563,9 @@ fn main() {
                                         || call_families.iter().any(|(callee, cfam)| {
                                             cfam == &pc_fam
                                                 && ((!pc_origin.is_empty() && callee == &pc_origin)
-                                                    || callee.contains(&ctor_name)
-                                                    || ctor_name.contains(callee.as_str()))
+                                                    || (pc_origin.is_empty()
+                                                        && (callee.contains(&ctor_name)
+                                                            || ctor_name.contains(callee.as_str()))))
                                         });
                                     if !group_ok {
                                         continue;
@@ -654,11 +655,12 @@ fn main() {
                                     });
                                     let group_ok = *direct
                                         || origin_match
-                                        || call_families.iter().any(|(callee, cfam)| {
-                                            cfam == &fam
-                                                && (callee.contains(pc_ctor_norm.as_str())
-                                                    || pc_ctor_norm.contains(callee.as_str()))
-                                        });
+                                        || (pcs.iter().all(|pc| norm_name(&s(pc, "origin")).is_empty())
+                                            && call_families.iter().any(|(callee, cfam)| {
+                                                cfam == &fam
+                                                    && (callee.contains(pc_ctor_norm.as_str())
+                                                        || pc_ctor_norm.contains(callee.as_str()))
+                                            }));
                                     if !group_ok {
                                         continue;
                                     }
