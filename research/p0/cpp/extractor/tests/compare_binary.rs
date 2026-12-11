@@ -180,7 +180,9 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             {"name": "fakeOrDelegateGate", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("chat_id", json!({"kind": "or", "items": [{"kind": "integer"}, {"kind": "string"}]}))]},
             {"name": "fakeFold", "hasMultipart": false, "return_type": {"kind": "bool"},
-             "args": [arg("from_chat_id", int_ty.clone()), arg("message_id", int_ty)]}
+             "args": [arg("from_chat_id", int_ty.clone()), arg("message_id", int_ty)]},
+            {"name": "fakePrimary", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("chat_id", json!({"kind": "or", "items": [{"kind": "integer"}, {"kind": "string"}]}))]}
         ],
         "objects": []
     });
@@ -206,6 +208,16 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     let ctor = |name: &str, fields: serde_json::Value| {
         json!({"name": name, "result": format!("{name}Result"), "fields": fields})
     };
+    // Direct pool ties at overlap 1 (getChat vs banFake);
+    // primary_request_types breaks it toward banFake.
+    let fake_primary = {
+        let mut m = om("fakeprimary", json!([]), json!(["getChat", "banFake"]));
+        m["direct_request_types"] = json!(["getChat", "banFake"]);
+        m["primary_request_types"] = json!(["banFake"]);
+        m["downstream_arg_reads"] = json!([{"field": "chat_id", "helper": "direct-query-arg",
+            "args": [], "line": 9, "via": "check_chat"}]);
+        m
+    };
     let observed = json!({
         "helpers": [],
         "methods": [
@@ -218,7 +230,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             // chat_id read (handler binds the raw arg and delegates
             // resolution to the gate) -> Equal via delegate path.
             om_with_read("fakeordelegategate", json!(["check_chat"])),
-            om("fakefold", json!([]), json!(["formattedText", "inputMessageForwarded"]))
+            om("fakefold", json!([]), json!(["formattedText", "inputMessageForwarded"])),
+            fake_primary
         ],
         "serializers": [],
         "tl_constructors": [
@@ -229,7 +242,9 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             ctor("formattedText", json!([{"name": "text", "ty": "string"}])),
             ctor("inputMessageForwarded", json!([
                 {"name": "from_chat_id", "ty": "int53"},
-                {"name": "message_id", "ty": "int53"}]))
+                {"name": "message_id", "ty": "int53"}])),
+            ctor("getChat", json!([{"name": "chat_id", "ty": "int53"}])),
+            ctor("banFake", json!([{"name": "chat_id", "ty": "int53"}, {"name": "until_date", "ty": "int32"}]))
         ],
         "diagnostics": [], "consts": {}, "source": {}
     });
@@ -258,5 +273,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeOrDelegateGate", "tl_field_types"), "Equal", "or-field with delegate gate + read");
     assert_eq!(verdict("fakeFold", "tl_field_types"), "Equal", "max-overlap ctor selection");
     assert_eq!(verdict("fakeFold", "tl_schema"), "Equal", "max-overlap ctor selection (schema)");
+    assert_eq!(verdict("fakePrimary", "tl_field_types"), "Equal", "primary tier breaks direct overlap tie");
+    assert_eq!(verdict("fakePrimary", "tl_schema"), "Equal", "primary tier breaks direct overlap tie (schema)");
     let _ = std::fs::remove_dir_all(&dir);
 }

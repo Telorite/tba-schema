@@ -218,14 +218,17 @@ target/debug/compare \
   object diffs now 429, manual layer 2,356 entries, object
   partition unchanged at 170+116+101+39=426.)
   TL schema
-  property: Equal 81 / Unknown 113 (presence subset); per-field
-  TL type compatibility Equal 147 / Different 0 / Unknown 47.
+  property: Equal 83 / Unknown 111 (presence subset); per-field
+  TL type compatibility Equal 153 / Different 0 / Unknown 41.
   The matched ctor is chosen by documented-arg overlap with
-  tiered preference for td_api types referenced by call/
-  construct nodes in the handler's own body
-  (direct_request_types - includes delegate call return types
-  such as get_caption's formattedText, which simply lose the
-  overlap vote), selecting only on a UNIQUE
+  tiered preference for primary constructions actually
+  dispatched via send_request/do_send_request/do_send_message
+  (primary_request_types, merged through downstream
+  delegates), then td_api types referenced by call/construct
+  nodes in the handler's own body (direct_request_types -
+  includes delegate call return types such as get_caption's
+  formattedText, which simply lose the overlap vote),
+  selecting only on a UNIQUE
   maximum (ties are ambiguous and stay Unknown - an earlier
   alphabetical-tie selection was reverted as unsupported);
   array fields compare by element compatibility, reference
@@ -289,11 +292,12 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 22/22 compiled mutants detected (incl.
+- Mutation campaign: 23/23 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
-  substitution mutant M20, or-gate evidence mutants M21/M22)
+  substitution mutant M20, or-gate evidence mutants M21/M22,
+  primary-request extraction mutant M23)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/

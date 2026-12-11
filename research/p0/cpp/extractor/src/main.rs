@@ -437,6 +437,7 @@ struct MethodFact {
     callbacks: Vec<String>,
     callback_result_types: Vec<String>,
     answer_kinds: Vec<String>,
+    primary_request_types: Vec<String>,
     direct_request_types: Vec<String>,
     registered_name: String,
     handler: String,
@@ -911,6 +912,7 @@ struct HandlerFacts {
     callbacks: Vec<String>,
     callback_result_types: Vec<String>,
     answer_kinds: Vec<String>,
+    primary_request_types: Vec<String>,
 }
 
 fn handler_facts_from_objs(
@@ -981,6 +983,43 @@ fn handler_facts_from_objs(
                     idx += 4 + name.len();
                 } else {
                     idx += 1;
+                }
+            }
+        }
+    }
+
+    // Primary TL request types: make_object<td_api::X> passed as
+    // the first argument of send_request/do_send_request/
+    // do_send_message - the construction actually dispatched to
+    // TDLib (breaks overlap ties among referenced types).
+    let mut primary_request_types: BTreeSet<String> = BTreeSet::new();
+    for n in &nodes {
+        if !matches!(kind(n), "CallExpr" | "CXXMemberCallExpr") {
+            continue;
+        }
+        let Some(callee) = callee_name(n) else { continue };
+        if !matches!(callee.as_str(), "send_request" | "do_send_request" | "do_send_message") {
+            continue;
+        }
+        let Some(first_arg) = n.get("inner").and_then(|i| i.as_array()).and_then(|a| a.get(1)) else { continue };
+        let mut sub = Vec::new();
+        walk(first_arg, &mut sub);
+        for x in sub {
+            if callee_name(x).as_deref() == Some("make_object") {
+                let qt = x
+                    .get("type")
+                    .and_then(|t| t.get("qualType"))
+                    .and_then(|q| q.as_str())
+                    .unwrap_or("");
+                if let Some(pos) = qt.find("td_api::") {
+                    let rest = &qt[pos + "td_api::".len()..];
+                    let name: String = rest
+                        .chars()
+                        .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
+                        .collect();
+                    if !name.is_empty() && name != "Function" && name != "Object" && name != "object_ptr" {
+                        primary_request_types.insert(name);
+                    }
                 }
             }
         }
@@ -1229,6 +1268,7 @@ fn handler_facts_from_objs(
         callbacks: callbacks.into_iter().collect(),
         callback_result_types,
         answer_kinds,
+        primary_request_types: primary_request_types.into_iter().collect(),
     }
 }
 
@@ -1430,6 +1470,7 @@ fn handler_facts(
                 callbacks: vec![],
                 callback_result_types: vec![],
                 answer_kinds: vec![],
+                primary_request_types: vec![],
             },
             vec![format!("handler {handler}: dump failed: {e}")],
         ),
@@ -2108,6 +2149,7 @@ fn main() {
                 callbacks: facts.callbacks.clone(),
                 callback_result_types: vec![],
                 answer_kinds: facts.answer_kinds.clone(),
+                primary_request_types: facts.primary_request_types.clone(),
                 registered_name: reg_name.clone(),
                 handler: handler.clone(),
                 provenance_line: *line,
@@ -2127,7 +2169,7 @@ fn main() {
     // reachable from each handler, attributed via the chain.
     {
         use std::collections::HashMap as StdMap;
-        let mut fn_cache: StdMap<String, (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>)> = StdMap::new();
+        let mut fn_cache: StdMap<String, (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>)> = StdMap::new();
         let collect_delegates = |methods: &[MethodFact]| -> Vec<String> {
             let mut set = BTreeSet::new();
             for m in methods {
@@ -2154,16 +2196,16 @@ fn main() {
             frontier.clear();
             let results = parallel_map(wanted, 8, |callee| {
                 let (facts, diags) = handler_facts(&ctx, callee, &helper_kind, &consts);
-                (callee.clone(), facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, diags)
+                (callee.clone(), facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, facts.primary_request_types, diags)
             });
-            for (callee, reads, dels, reqs, sers, cbs, aks, diags) in results {
+            for (callee, reads, dels, reqs, sers, cbs, aks, prs, diags) in results {
                 diagnostics.extend(diags);
                 for d in &dels {
                     if !fn_cache.contains_key(d) {
                         frontier.insert(d.clone());
                     }
                 }
-                fn_cache.insert(callee, (reads, dels, reqs, sers, cbs, aks));
+                fn_cache.insert(callee, (reads, dels, reqs, sers, cbs, aks, prs));
             }
         }
         if !frontier.is_empty() {
@@ -2183,7 +2225,7 @@ fn main() {
                 if !visited.insert(callee.clone()) {
                     continue;
                 }
-                if let Some((reads, dels, reqs, sers, cbs, aks)) = fn_cache.get(&callee) {
+                if let Some((reads, dels, reqs, sers, cbs, aks, prs)) = fn_cache.get(&callee) {
                     // Delegate-reachable callbacks (e.g. copyMessage
                     // -> do_send_message -> TdOnSendMessageCallback)
                     // seed the callback BFS below.
@@ -2195,6 +2237,11 @@ fn main() {
                     for ak in aks {
                         if !m.answer_kinds.contains(ak) {
                             m.answer_kinds.push(ak.clone());
+                        }
+                    }
+                    for pr in prs {
+                        if !m.primary_request_types.contains(pr) {
+                            m.primary_request_types.push(pr.clone());
                         }
                     }
                     for r in reqs {
@@ -3027,6 +3074,34 @@ void Client::answer_only(PromisedQueryPtr query) {
         assert!(keys.contains(&"actor_chat"), "{keys:?}");
         assert!(!keys.contains(&"type"), "literal-key writes are not variable-key fields: {keys:?}");
         assert!(fields.iter().all(|f| f.via == "json_store_message_sender"));
+    }
+
+    #[test]
+    fn primary_request_types_from_send_request_make_object() {
+        let make_obj = |ty: &str| {
+            json!({"kind": "CallExpr", "type": {"qualType": ty}, "inner": [
+                {"kind": "DeclRefExpr", "referencedDecl": {"name": "make_object"}},
+                declref("chat_id")
+            ]})
+        };
+        let fixture = vec![json!({"kind": "CXXMethodDecl", "name": "process_x", "inner": [
+            {"kind": "CompoundStmt", "inner": [
+                call("send_request", vec![
+                    make_obj("td::object_ptr<td::td_api::banChatMember>"),
+                    declref("callback")
+                ]),
+                call("do_send_message", vec![
+                    make_obj("td::object_ptr<td::td_api::inputMessageText>"),
+                    declref("query")
+                ]),
+                // Referenced but never dispatched: not primary.
+                make_obj("td::object_ptr<td::td_api::formattedText>")
+            ]}
+        ]})];
+        let facts = handler_facts_from_objs(&fixture, &HashMap::new(), &BTreeMap::new(), &|_| None);
+        assert!(facts.primary_request_types.contains(&"banChatMember".to_string()), "{:?}", facts.primary_request_types);
+        assert!(facts.primary_request_types.contains(&"inputMessageText".to_string()), "{:?}", facts.primary_request_types);
+        assert!(!facts.primary_request_types.contains(&"formattedText".to_string()), "undispatched construction must not be primary: {:?}", facts.primary_request_types);
     }
 
     #[test]

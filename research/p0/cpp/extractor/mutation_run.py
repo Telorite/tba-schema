@@ -89,6 +89,9 @@ MUTANTS = [
     ("M22-or-delegate-gate-disabled", "src/bin/compare.rs",
      'name.starts_with("check_chat")',
      'name.starts_with("check_chat_never")', 1),
+    ("M23-primary-request-caller-disabled", "src/main.rs",
+     '"send_request" | "do_send_request" | "do_send_message"',
+     '"send_request_never" | "do_send_request" | "do_send_message"', 1),
 ]
 
 

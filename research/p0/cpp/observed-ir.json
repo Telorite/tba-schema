@@ -1433,6 +1433,10 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "addStickerToSet",
+        "getUser"
+      ],
       "direct_request_types": [
         "addStickerToSet",
         "newSticker"
@@ -1593,6 +1597,9 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "answerCallbackQuery"
+      ],
       "direct_request_types": [
         "answerCallbackQuery"
       ],
@@ -1677,6 +1684,9 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "answerChatJoinRequestQuery"
+      ],
       "direct_request_types": [
         "ChatJoinRequestResult",
         "answerChatJoinRequestQuery",
@@ -1737,6 +1747,9 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "answerCustomQuery"
+      ],
       "direct_request_types": [
         "answerCustomQuery"
       ],
@@ -1781,6 +1794,9 @@
         "inlineMessageId"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "answerGuestQuery"
+      ],
       "direct_request_types": [
         "InputInlineQueryResult",
         "answerGuestQuery"
@@ -2101,6 +2117,9 @@
       "callback_result_types": [],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "answerInlineQuery"
       ],
       "direct_request_types": [
         "InputInlineQueryResult",
@@ -2506,6 +2525,9 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "answerPreCheckoutQuery"
+      ],
       "direct_request_types": [
         "answerPreCheckoutQuery"
       ],
@@ -2568,6 +2590,9 @@
       "callback_result_types": [],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "answerShippingQuery"
       ],
       "direct_request_types": [
         "answerShippingQuery",
@@ -2656,6 +2681,9 @@
         "inlineMessageId"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "answerWebAppQuery"
+      ],
       "direct_request_types": [
         "InputInlineQueryResult",
         "answerWebAppQuery"
@@ -2977,6 +3005,9 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "answerWidgetQuery"
+      ],
       "direct_request_types": [
         "answerWidgetQuery"
       ],
@@ -3027,6 +3058,14 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "processChatJoinRequest",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser"
       ],
       "direct_request_types": [
         "processChatJoinRequest"
@@ -3183,6 +3222,17 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "approveSuggestedPost",
+        "getForumTopic",
+        "getMessage",
+        "getMessages",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat"
       ],
       "direct_request_types": [
         "approveSuggestedPost"
@@ -3349,6 +3399,14 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "banChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember"
       ],
       "direct_request_types": [
         "banChatMember",
@@ -3532,6 +3590,15 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "banChatMember",
+        "messageSenderChat",
+        "getChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "searchPublicChat"
+      ],
       "direct_request_types": [
         "banChatMember",
         "messageSenderChat"
@@ -3689,6 +3756,10 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "close",
+        "logOut"
+      ],
       "direct_request_types": [
         "close",
         "logOut"
@@ -3725,6 +3796,14 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "toggleForumTopicIsClosed",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
       ],
       "direct_request_types": [
         "toggleForumTopicIsClosed"
@@ -3875,6 +3954,14 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "toggleForumTopicIsClosed",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "toggleForumTopicIsClosed"
       ],
@@ -4010,6 +4097,10 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "sellGift",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "sellGift"
       ],
@@ -4074,6 +4165,23 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputMessageForwarded",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection",
+        "getMessages"
+      ],
       "direct_request_types": [
         "InputMessageContent",
         "formattedText",
@@ -4579,6 +4687,17 @@
         "message"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "forwardMessages",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getMessages"
+      ],
       "direct_request_types": [
         "forwardMessages",
         "inputSuggestedPostInfo",
@@ -4867,6 +4986,14 @@
         "chatInviteLinks"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "createChatInviteLink",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "createChatInviteLink"
       ],
@@ -5063,6 +5190,15 @@
         "chatInviteLinks"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "createChatSubscriptionInviteLink",
+        "starSubscriptionPricing",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "createChatSubscriptionInviteLink",
         "starSubscriptionPricing"
@@ -5242,6 +5378,15 @@
         "forumTopicInfo"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "createForumTopic",
+        "forumTopicIcon",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "createForumTopic",
         "forumTopicIcon"
@@ -5413,6 +5558,10 @@
       ],
       "answer_kinds": [
         "string"
+      ],
+      "primary_request_types": [
+        "createInvoiceLink",
+        "getBusinessConnection"
       ],
       "direct_request_types": [
         "createInvoiceLink",
@@ -5743,6 +5892,10 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "createNewStickerSet",
+        "getUser"
+      ],
       "direct_request_types": [
         "StickerType",
         "createNewStickerSet",
@@ -5998,6 +6151,14 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "processChatJoinRequest",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser"
+      ],
       "direct_request_types": [
         "processChatJoinRequest"
       ],
@@ -6153,6 +6314,17 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "declineSuggestedPost",
+        "getForumTopic",
+        "getMessage",
+        "getMessages",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat"
       ],
       "direct_request_types": [
         "declineSuggestedPost"
@@ -6319,6 +6491,15 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "deleteAllRecentMessageReactionsFromSender",
+        "messageSenderChat",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "getChatMember",
+        "searchPublicChat"
       ],
       "direct_request_types": [
         "deleteAllRecentMessageReactionsFromSender",
@@ -6488,6 +6669,10 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "deleteGift",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "deleteGift"
       ],
@@ -6538,6 +6723,10 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "deleteBusinessMessages",
+        "getBusinessConnection"
       ],
       "direct_request_types": [
         "deleteBusinessMessages"
@@ -6595,6 +6784,14 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "setChatPhoto",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
       ],
       "direct_request_types": [
         "setChatPhoto"
@@ -6734,6 +6931,14 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "setSupergroupStickerSet",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat"
       ],
       "direct_request_types": [
         "setSupergroupStickerSet"
@@ -6876,6 +7081,14 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "deleteEphemeralMessage",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
       ],
       "direct_request_types": [
         "deleteEphemeralMessage"
@@ -7039,6 +7252,14 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "deleteForumTopic",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "deleteForumTopic"
       ],
@@ -7193,6 +7414,17 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "deleteMessages",
+        "getForumTopic",
+        "getMessage",
+        "getMessages",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat"
       ],
       "direct_request_types": [
         "deleteMessages"
@@ -7356,6 +7588,18 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "deleteMessageReactionsFromSender",
+        "messageSenderChat",
+        "messageSenderUser",
+        "getUser",
+        "getForumTopic",
+        "getMessage",
+        "getMessages",
+        "getChatMember",
+        "getChat",
+        "searchPublicChat"
       ],
       "direct_request_types": [
         "deleteMessageReactionsFromSender",
@@ -7549,6 +7793,15 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "deleteMessages",
+        "getMessages",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "deleteMessages"
       ],
@@ -7701,6 +7954,14 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "deleteCommands",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser"
+      ],
       "direct_request_types": [
         "deleteCommands"
       ],
@@ -7851,6 +8112,9 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "removeStickerFromSet"
+      ],
       "direct_request_types": [
         "InputFile",
         "removeStickerFromSet"
@@ -7889,6 +8153,9 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "deleteStickerSet"
+      ],
       "direct_request_types": [
         "deleteStickerSet"
       ],
@@ -7926,6 +8193,10 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "deleteBusinessStory",
+        "getBusinessConnection"
       ],
       "direct_request_types": [
         "deleteBusinessStory"
@@ -7977,6 +8248,7 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [],
       "direct_request_types": [],
       "registered_name": "deletewebhook",
       "handler": "process_set_webhook_query",
@@ -8133,6 +8405,14 @@
         "chatInviteLinks"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "editChatInviteLink",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "editChatInviteLink"
       ],
@@ -8338,6 +8618,14 @@
         "chatInviteLinks"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "editChatSubscriptionInviteLink",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "editChatSubscriptionInviteLink"
       ],
@@ -8498,6 +8786,14 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "editEphemeralMessageCaption",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
       ],
       "direct_request_types": [
         "ReplyMarkup",
@@ -8757,6 +9053,14 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "editEphemeralMessage",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "InputMessageContent"
       ],
@@ -8972,6 +9276,14 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "editEphemeralMessage",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "InputMessageContent"
       ],
@@ -9175,6 +9487,14 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "editEphemeralMessage",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
       ],
       "direct_request_types": [
         "InputMessageContent",
@@ -9546,6 +9866,14 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "editForumTopic",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "editForumTopic"
       ],
@@ -9713,6 +10041,14 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "editForumTopic",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "editForumTopic"
       ],
@@ -9871,6 +10207,20 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "editBusinessMessageCaption",
+        "editInlineMessageCaption",
+        "editMessageCaption",
+        "getForumTopic",
+        "getMessage",
+        "getMessages",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
       ],
       "direct_request_types": [
         "ReplyMarkup",
@@ -10162,6 +10512,19 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "editBusinessMessageChecklist",
+        "editMessageChecklist",
+        "getForumTopic",
+        "getMessage",
+        "getMessages",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "ReplyMarkup",
         "editBusinessMessageChecklist",
@@ -10403,6 +10766,20 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "editBusinessMessageLiveLocation",
+        "editInlineMessageLiveLocation",
+        "editMessageLiveLocation",
+        "getForumTopic",
+        "getMessage",
+        "getMessages",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
       ],
       "direct_request_types": [
         "ReplyMarkup",
@@ -10717,6 +11094,20 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "editBusinessMessageMedia",
+        "editInlineMessageMedia",
+        "editMessageMedia",
+        "getForumTopic",
+        "getMessage",
+        "getMessages",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputMessageContent",
         "ReplyMarkup",
@@ -10970,6 +11361,20 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "editBusinessMessageReplyMarkup",
+        "editInlineMessageReplyMarkup",
+        "editMessageReplyMarkup",
+        "getForumTopic",
+        "getMessage",
+        "getMessages",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "ReplyMarkup",
         "editBusinessMessageReplyMarkup",
@@ -11211,6 +11616,20 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "editBusinessMessageText",
+        "editInlineMessageText",
+        "editMessageText",
+        "getForumTopic",
+        "getMessage",
+        "getMessages",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
       ],
       "direct_request_types": [
         "InputMessageContent",
@@ -11616,6 +12035,17 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "editMessageWidgetData",
+        "getForumTopic",
+        "getMessage",
+        "getMessages",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat"
+      ],
       "direct_request_types": [
         "editInlineMessageWidgetData",
         "editMessageWidgetData"
@@ -11796,6 +12226,9 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "editWidgetData"
+      ],
       "direct_request_types": [
         "editWidgetData"
       ],
@@ -11855,6 +12288,11 @@
         "story"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "editBusinessStory",
+        "storyPrivacySettingsEveryone",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputStoryContent",
         "editBusinessStory",
@@ -11984,6 +12422,10 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "editUserStarSubscription",
+        "getUser"
+      ],
       "direct_request_types": [
         "editUserStarSubscription"
       ],
@@ -12057,6 +12499,14 @@
       ],
       "answer_kinds": [
         "string"
+      ],
+      "primary_request_types": [
+        "replacePrimaryChatInviteLink",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
       ],
       "direct_request_types": [
         "replacePrimaryChatInviteLink"
@@ -12207,6 +12657,23 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputMessageForwarded",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection",
+        "getMessages"
+      ],
       "direct_request_types": [
         "InputMessageContent",
         "inputMessageForwarded"
@@ -12659,6 +13126,17 @@
         "message"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "forwardMessages",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getMessages"
+      ],
       "direct_request_types": [
         "forwardMessages",
         "inputSuggestedPostInfo",
@@ -12923,6 +13401,9 @@
         "availableGifts"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getAvailableGifts"
+      ],
       "direct_request_types": [
         "getAvailableGifts"
       ],
@@ -12953,6 +13434,11 @@
         "receivedGifts"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getReceivedGifts",
+        "messageSenderUser",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "getReceivedGifts",
         "messageSenderUser"
@@ -13183,6 +13669,10 @@
         "starAmount"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getBusinessAccountStarAmount",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "getBusinessAccountStarAmount"
       ],
@@ -13225,6 +13715,9 @@
         "businessConnection"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getBusinessConnection"
+      ],
       "direct_request_types": [],
       "registered_name": "getbusinessconnection",
       "handler": "process_get_business_connection_query",
@@ -13269,6 +13762,16 @@
         "message"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getBasicGroupFullInfo",
+        "getSupergroupFullInfo",
+        "getUserFullInfo",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat"
+      ],
       "direct_request_types": [
         "getBasicGroupFullInfo",
         "getSupergroupFullInfo",
@@ -13419,6 +13922,16 @@
         "basicGroupFullInfo"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getBasicGroupFullInfo",
+        "getSupergroupMembers",
+        "supergroupMembersFilterAdministrators",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat"
+      ],
       "direct_request_types": [
         "getBasicGroupFullInfo",
         "getSupergroupMembers",
@@ -13568,6 +14081,15 @@
         "receivedGifts"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getReceivedGifts",
+        "messageSenderChat",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "getReceivedGifts",
         "messageSenderChat"
@@ -13875,6 +14397,13 @@
         "chatMember"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat"
+      ],
       "direct_request_types": [],
       "registered_name": "getchatmember",
       "handler": "process_get_chat_member_query",
@@ -14026,6 +14555,14 @@
       "answer_kinds": [
         "int"
       ],
+      "primary_request_types": [
+        "getSupergroupFullInfo",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat"
+      ],
       "direct_request_types": [
         "getSupergroupFullInfo"
       ],
@@ -14170,6 +14707,14 @@
       "answer_kinds": [
         "int"
       ],
+      "primary_request_types": [
+        "getSupergroupFullInfo",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat"
+      ],
       "direct_request_types": [
         "getSupergroupFullInfo"
       ],
@@ -14310,6 +14855,10 @@
         "botMenuButton"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getMenuButton",
+        "getUser"
+      ],
       "direct_request_types": [
         "getMenuButton"
       ],
@@ -14362,6 +14911,9 @@
         "profileShareThemeBackdrops"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getProfileShareThemeBackdrops"
+      ],
       "direct_request_types": [
         "getProfileShareThemeBackdrops"
       ],
@@ -14390,6 +14942,9 @@
         "stickers"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getCustomEmojiStickers"
+      ],
       "direct_request_types": [
         "getCustomEmojiStickers"
       ],
@@ -14470,6 +15025,10 @@
         "file"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "downloadFile",
+        "getRemoteFile"
+      ],
       "direct_request_types": [
         "file"
       ],
@@ -14510,6 +15069,9 @@
         "stickers"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getForumTopicDefaultIcons"
+      ],
       "direct_request_types": [
         "getForumTopicDefaultIcons"
       ],
@@ -14551,6 +15113,18 @@
         "gameHighScores"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getGameHighScores",
+        "getInlineGameHighScores",
+        "getUser",
+        "getForumTopic",
+        "getMessage",
+        "getMessages",
+        "getChatMember",
+        "messageSenderUser",
+        "getChat",
+        "searchPublicChat"
+      ],
       "direct_request_types": [
         "getGameHighScores",
         "getInlineGameHighScores"
@@ -14731,6 +15305,10 @@
         "botAccessSettings"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getManagedBotAccessSettings",
+        "getUser"
+      ],
       "direct_request_types": [
         "getManagedBotAccessSettings"
       ],
@@ -14780,6 +15358,10 @@
       "answer_kinds": [
         "string"
       ],
+      "primary_request_types": [
+        "getManagedBotToken",
+        "getUser"
+      ],
       "direct_request_types": [
         "getManagedBotToken"
       ],
@@ -14817,6 +15399,7 @@
       "callbacks": [],
       "callback_result_types": [],
       "answer_kinds": [],
+      "primary_request_types": [],
       "direct_request_types": [],
       "registered_name": "getme",
       "handler": "process_get_me_query",
@@ -14854,6 +15437,14 @@
         "botCommands"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getCommands",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser"
+      ],
       "direct_request_types": [
         "getCommands"
       ],
@@ -15007,6 +15598,9 @@
         "userFullInfo"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getUserFullInfo"
+      ],
       "direct_request_types": [
         "getUserFullInfo"
       ],
@@ -15054,6 +15648,9 @@
         "text"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getBotInfoDescription"
+      ],
       "direct_request_types": [
         "getBotInfoDescription"
       ],
@@ -15092,6 +15689,9 @@
         "text"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getBotName"
+      ],
       "direct_request_types": [
         "getBotName"
       ],
@@ -15130,6 +15730,9 @@
         "text"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getBotInfoShortDescription"
+      ],
       "direct_request_types": [
         "getBotInfoShortDescription"
       ],
@@ -15168,6 +15771,10 @@
         "starTransactions"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getStarTransactions",
+        "messageSenderUser"
+      ],
       "direct_request_types": [
         "getStarTransactions",
         "messageSenderUser"
@@ -15199,6 +15806,10 @@
         "starTransactions"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getStarTransactions",
+        "messageSenderUser"
+      ],
       "direct_request_types": [
         "getStarTransactions",
         "messageSenderUser"
@@ -15258,6 +15869,10 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "getStickerSet",
+        "searchStickerSet"
+      ],
       "direct_request_types": [
         "getStickerSet",
         "searchStickerSet"
@@ -15298,6 +15913,9 @@
         "upgradedGift"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getUpgradedGift"
+      ],
       "direct_request_types": [
         "getUpgradedGift"
       ],
@@ -15334,6 +15952,9 @@
       ],
       "callback_result_types": [],
       "answer_kinds": [],
+      "primary_request_types": [
+        "setBotUpdatesStatus"
+      ],
       "direct_request_types": [],
       "registered_name": "getupdates",
       "handler": "process_get_updates_query",
@@ -15407,6 +16028,14 @@
         "foundChatBoosts"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getUserChatBoosts",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser"
+      ],
       "direct_request_types": [
         "getUserChatBoosts"
       ],
@@ -15557,6 +16186,11 @@
         "receivedGifts"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getReceivedGifts",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "getReceivedGifts",
         "messageSenderUser"
@@ -15736,6 +16370,10 @@
         "messages"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getPersonalChatHistory",
+        "getUser"
+      ],
       "direct_request_types": [
         "getPersonalChatHistory"
       ],
@@ -15798,6 +16436,10 @@
         "audios"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getUserProfileAudios",
+        "getUser"
+      ],
       "direct_request_types": [
         "getUserProfileAudios"
       ],
@@ -15871,6 +16513,10 @@
         "chatPhotos"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "getUserProfilePhotos",
+        "getUser"
+      ],
       "direct_request_types": [
         "getUserProfilePhotos"
       ],
@@ -15936,6 +16582,7 @@
       "callbacks": [],
       "callback_result_types": [],
       "answer_kinds": [],
+      "primary_request_types": [],
       "direct_request_types": [],
       "registered_name": "getwebhookinfo",
       "handler": "process_get_webhook_info_query",
@@ -15962,6 +16609,10 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "giftPremiumWithStars",
+        "getUser"
       ],
       "direct_request_types": [
         "formattedText",
@@ -16072,6 +16723,14 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "toggleGeneralForumTopicIsHidden",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
       ],
       "direct_request_types": [
         "toggleGeneralForumTopicIsHidden"
@@ -16211,6 +16870,14 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "banChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember"
       ],
       "direct_request_types": [
         "banChatMember",
@@ -16394,6 +17061,14 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "leaveChat",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "leaveChat"
       ],
@@ -16526,6 +17201,10 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "close",
+        "logOut"
+      ],
       "direct_request_types": [
         "close",
         "logOut"
@@ -16570,6 +17249,19 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "pinChatMessage",
+        "setBusinessMessageIsPinned",
+        "getForumTopic",
+        "getMessage",
+        "getMessages",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
       ],
       "direct_request_types": [
         "pinChatMessage",
@@ -16755,6 +17447,11 @@
         "story"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "postStory",
+        "storyPrivacySettingsEveryone",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputStoryContent",
         "formattedText",
@@ -16924,6 +17621,14 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "messageSenderUser",
+        "setChatMemberStatus",
+        "getChatMember",
+        "getUser",
+        "getChat",
+        "searchPublicChat"
       ],
       "direct_request_types": [
         "chatAdministratorRights",
@@ -17419,6 +18124,10 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "readBusinessMessage",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "readBusinessMessage"
       ],
@@ -17478,6 +18187,10 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "refundStarPayment",
+        "getUser"
+      ],
       "direct_request_types": [
         "refundStarPayment"
       ],
@@ -17529,6 +18242,10 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "setBusinessAccountProfilePhoto",
+        "getBusinessConnection"
       ],
       "direct_request_types": [
         "setBusinessAccountProfilePhoto"
@@ -17591,6 +18308,14 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "messageSenderChat",
+        "removeMessageSenderBotVerification",
+        "getChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
       ],
       "direct_request_types": [
         "messageSenderChat",
@@ -17724,6 +18449,9 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "deleteProfilePhoto"
+      ],
       "direct_request_types": [
         "deleteProfilePhoto"
       ],
@@ -17749,6 +18477,11 @@
       "callback_result_types": [],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "messageSenderUser",
+        "removeMessageSenderBotVerification",
+        "getUser"
       ],
       "direct_request_types": [
         "messageSenderUser",
@@ -17797,6 +18530,14 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "toggleForumTopicIsClosed",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
       ],
       "direct_request_types": [
         "toggleForumTopicIsClosed"
@@ -17947,6 +18688,14 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "toggleForumTopicIsClosed",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "toggleForumTopicIsClosed"
       ],
@@ -18085,6 +18834,10 @@
       "answer_kinds": [
         "string"
       ],
+      "primary_request_types": [
+        "getManagedBotToken",
+        "getUser"
+      ],
       "direct_request_types": [
         "getManagedBotToken"
       ],
@@ -18130,6 +18883,10 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "replaceStickerInSet",
+        "getUser"
       ],
       "direct_request_types": [
         "InputFile",
@@ -18310,6 +19067,17 @@
         "story"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "postStory",
+        "storyFullId",
+        "storyPrivacySettingsEveryone",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "postStory",
         "storyFullId",
@@ -18530,6 +19298,15 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "chatMemberStatusRestricted",
+        "messageSenderUser",
+        "setChatMemberStatus",
+        "getChatMember",
+        "getUser",
+        "getChat",
+        "searchPublicChat"
       ],
       "direct_request_types": [
         "chatMemberStatusRestricted",
@@ -18763,6 +19540,14 @@
         "chatInviteLinks"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "revokeChatInviteLink",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "revokeChatInviteLink"
       ],
@@ -18908,6 +19693,9 @@
         "preparedInlineMessageId"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "savePreparedInlineMessage"
+      ],
       "direct_request_types": [
         "InputInlineQueryResult",
         "savePreparedInlineMessage",
@@ -19303,6 +20091,9 @@
         "text"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "savePreparedKeyboardButton"
+      ],
       "direct_request_types": [
         "keyboardButton",
         "savePreparedKeyboardButton"
@@ -19409,6 +20200,23 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputAnimation",
+        "inputMessageAnimation",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputFile",
         "InputMessageContent",
@@ -19985,6 +20793,23 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputAudio",
+        "inputMessageAudio",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputFile",
         "InputMessageContent",
@@ -20512,6 +21337,16 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "messageTopicForum",
+        "sendChatAction",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "ChatAction",
         "messageTopicForum",
@@ -20687,6 +21522,9 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "answerChatJoinRequestQuery"
+      ],
       "direct_request_types": [
         "answerChatJoinRequestQuery"
       ],
@@ -20746,6 +21584,22 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputMessageChecklist",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputMessageContent",
         "inputChecklist",
@@ -21177,6 +22031,23 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "contact",
+        "inputMessageContact",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputMessageContent",
         "contact",
@@ -21622,6 +22493,9 @@
         "customRequestResult"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "sendCustomRequest"
+      ],
       "direct_request_types": [
         "sendCustomRequest"
       ],
@@ -21684,6 +22558,22 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputMessageDice",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputMessageContent",
         "inputMessageDice"
@@ -22112,6 +23002,23 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputDocument",
+        "inputMessageDocument",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputFile",
         "InputMessageContent",
@@ -22631,6 +23538,22 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputMessageGame",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputMessageContent",
         "inputMessageGame"
@@ -23056,6 +23979,15 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "messageSenderChat",
+        "messageSenderUser",
+        "sendGift",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember"
+      ],
       "direct_request_types": [
         "formattedText",
         "messageSenderChat",
@@ -23302,6 +24234,20 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputMessageContent",
         "inputMessageInvoice"
@@ -23990,6 +24936,23 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputMessagePhoto",
+        "inputPhoto",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputFile",
         "InputMessageContent",
@@ -24518,6 +25481,24 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputMessageLiveLocation",
+        "inputMessageLocation",
+        "liveLocation",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputMessageContent",
         "inputMessageLiveLocation",
@@ -25010,6 +25991,18 @@
         "businessMessages"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "sendBusinessMessageAlbum",
+        "sendMessageAlbum",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputMessageContent",
         "InputMessageReplyTo",
@@ -25416,6 +26409,20 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputMessageContent",
         "inputMessageText"
@@ -25888,6 +26895,14 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "sendTextMessageDraft",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "formattedText",
         "sendTextMessageDraft"
@@ -26130,6 +27145,22 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputMessagePaidMedia",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputMessageContent",
         "formattedText",
@@ -26632,6 +27663,23 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputMessagePhoto",
+        "inputPhoto",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputFile",
         "InputMessageContent",
@@ -27142,6 +28190,22 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputMessagePoll",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputMessageContent",
         "InputPollMedia",
@@ -28019,6 +29083,22 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputMessageRichMessage",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputMessageContent",
         "inputMessageRichMessage",
@@ -28525,6 +29605,14 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "sendRichMessageDraft",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "inputRichMessage",
         "sendRichMessageDraft"
@@ -28846,6 +29934,22 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputMessageSharedWidget",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputMessageContent",
         "formattedText",
@@ -29333,6 +30437,23 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputMessageSticker",
+        "inputSticker",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputFile",
         "InputMessageContent",
@@ -29784,6 +30905,23 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputMessageVenue",
+        "venue",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputMessageContent",
         "inputMessageVenue",
@@ -30289,6 +31427,23 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputMessageVideo",
+        "inputVideo",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputFile",
         "InputMessageContent",
@@ -30907,6 +32062,23 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputMessageVideoNote",
+        "inputVideoNote",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputFile",
         "InputMessageContent",
@@ -31402,6 +32574,23 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputMessageVoiceNote",
+        "inputVoiceNote",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputFile",
         "InputMessageContent",
@@ -31889,6 +33078,22 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "InputMessageContent",
+        "inputMessageWidget",
+        "sendBusinessMessage",
+        "sendEphemeralMessage",
+        "sendMessage",
+        "replyToCallbackQueryWithEphemeralMessage",
+        "getMessage",
+        "getForumTopic",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "InputMessageContent",
         "formattedText",
@@ -32437,6 +33642,10 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "setBusinessAccountBio",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "setBusinessAccountBio"
       ],
@@ -32487,6 +33696,10 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "setBusinessAccountGiftSettings",
+        "getBusinessConnection"
       ],
       "direct_request_types": [
         "acceptedGiftTypes",
@@ -32563,6 +33776,10 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "setBusinessAccountName",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "setBusinessAccountName"
       ],
@@ -32623,6 +33840,10 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "setBusinessAccountProfilePhoto",
+        "getBusinessConnection"
       ],
       "direct_request_types": [
         "InputChatPhoto",
@@ -32702,6 +33923,10 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "setBusinessAccountUsername",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "setBusinessAccountUsername"
       ],
@@ -32756,6 +33981,14 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "setChatMemberTag",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat"
       ],
       "direct_request_types": [
         "chatMemberStatusAdministrator",
@@ -32919,6 +34152,14 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "setChatDescription",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "setChatDescription"
       ],
@@ -33066,6 +34307,14 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "setChatMemberTag",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat"
       ],
       "direct_request_types": [
         "setChatMemberTag"
@@ -33225,6 +34474,10 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "setMenuButton",
+        "getUser"
+      ],
       "direct_request_types": [
         "botMenuButton",
         "setMenuButton"
@@ -33293,6 +34546,14 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "setChatPermissions",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
       ],
       "direct_request_types": [
         "chatPermissions",
@@ -33499,6 +34760,15 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "inputChatPhotoStatic",
+        "setChatPhoto",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "InputFile",
         "inputChatPhotoStatic",
@@ -33677,6 +34947,14 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "setSupergroupStickerSet",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat"
+      ],
       "direct_request_types": [
         "setSupergroupStickerSet"
       ],
@@ -33828,6 +35106,14 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "setChatTitle",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "setChatTitle"
       ],
@@ -33969,6 +35255,9 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "setCustomEmojiStickerSetThumbnail"
+      ],
       "direct_request_types": [
         "setCustomEmojiStickerSetThumbnail"
       ],
@@ -34026,6 +35315,18 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "setGameScore",
+        "setInlineGameScore",
+        "getUser",
+        "getForumTopic",
+        "getMessage",
+        "getMessages",
+        "getChatMember",
+        "messageSenderUser",
+        "getChat",
+        "searchPublicChat"
       ],
       "direct_request_types": [
         "setGameScore",
@@ -34291,6 +35592,10 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "setManagedBotAccessSettings",
+        "getUser"
+      ],
       "direct_request_types": [
         "botAccessSettings",
         "setManagedBotAccessSettings"
@@ -34382,6 +35687,17 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "setMessageReactions",
+        "getForumTopic",
+        "getMessage",
+        "getMessages",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat"
       ],
       "direct_request_types": [
         "ReactionType",
@@ -34579,6 +35895,14 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "setCommands",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser"
+      ],
       "direct_request_types": [
         "botCommand",
         "setCommands"
@@ -34750,6 +36074,10 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "setDefaultChannelAdministratorRights",
+        "setDefaultGroupAdministratorRights"
+      ],
       "direct_request_types": [
         "chatAdministratorRights",
         "setDefaultChannelAdministratorRights",
@@ -34810,6 +36138,9 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "setBotInfoDescription"
+      ],
       "direct_request_types": [
         "setBotInfoDescription"
       ],
@@ -34853,6 +36184,9 @@
       "callback_result_types": [],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "setBotName"
       ],
       "direct_request_types": [
         "setBotName"
@@ -34898,6 +36232,9 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "setProfilePhoto"
+      ],
       "direct_request_types": [
         "InputChatPhoto",
         "setProfilePhoto"
@@ -34941,6 +36278,9 @@
       "callback_result_types": [],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "setBotSettings"
       ],
       "direct_request_types": [
         "BotCallbackQueryMode",
@@ -35380,6 +36720,9 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "setBotInfoShortDescription"
+      ],
       "direct_request_types": [
         "setBotInfoShortDescription"
       ],
@@ -35428,6 +36771,10 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "setPassportElementErrors",
+        "getUser"
       ],
       "direct_request_types": [
         "inputPassportElementError",
@@ -35491,6 +36838,9 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "setStickerEmojis"
+      ],
       "direct_request_types": [
         "InputFile",
         "setStickerEmojis"
@@ -35546,6 +36896,9 @@
       "callback_result_types": [],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "setStickerKeywords"
       ],
       "direct_request_types": [
         "InputFile",
@@ -35636,6 +36989,9 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "setStickerMaskPosition"
+      ],
       "direct_request_types": [
         "InputFile",
         "maskPosition",
@@ -35685,6 +37041,9 @@
       "callback_result_types": [],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "setStickerPositionInSet"
       ],
       "direct_request_types": [
         "InputFile",
@@ -35741,6 +37100,10 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "setStickerSetThumbnail",
+        "getUser"
       ],
       "direct_request_types": [
         "InputFile",
@@ -35835,6 +37198,10 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "setStickerSetThumbnail",
+        "getUser"
+      ],
       "direct_request_types": [
         "InputFile",
         "StickerFormat",
@@ -35923,6 +37290,9 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "setStickerSetTitle"
+      ],
       "direct_request_types": [
         "setStickerSetTitle"
       ],
@@ -35971,6 +37341,12 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "emojiStatus",
+        "emojiStatusTypeCustomEmoji",
+        "setUserEmojiStatus",
+        "getUser"
       ],
       "direct_request_types": [
         "emojiStatus",
@@ -36032,6 +37408,7 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [],
       "direct_request_types": [],
       "registered_name": "setwebhook",
       "handler": "process_set_webhook_query",
@@ -36198,6 +37575,20 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "editBusinessMessageLiveLocation",
+        "editInlineMessageLiveLocation",
+        "editMessageLiveLocation",
+        "getForumTopic",
+        "getMessage",
+        "getMessages",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
       ],
       "direct_request_types": [
         "ReplyMarkup",
@@ -36510,6 +37901,19 @@
         "businessMessage"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "stopBusinessPoll",
+        "stopPoll",
+        "getForumTopic",
+        "getMessage",
+        "getMessages",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "ReplyMarkup",
         "stopBusinessPoll",
@@ -36725,6 +38129,10 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "transferBusinessAccountStars",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "transferBusinessAccountStars"
       ],
@@ -36779,6 +38187,11 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "messageSenderChat",
+        "transferGift",
+        "getBusinessConnection"
       ],
       "direct_request_types": [
         "messageSenderChat",
@@ -36858,6 +38271,15 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "chatMemberStatusLeft",
+        "messageSenderUser",
+        "setChatMemberStatus",
+        "getChatMember",
+        "getUser",
+        "getChat",
+        "searchPublicChat"
       ],
       "direct_request_types": [
         "chatMemberStatusLeft",
@@ -37033,6 +38455,16 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "chatMemberStatusLeft",
+        "messageSenderChat",
+        "setChatMemberStatus",
+        "getChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "searchPublicChat"
+      ],
       "direct_request_types": [
         "chatMemberStatusLeft",
         "messageSenderChat",
@@ -37186,6 +38618,14 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "toggleGeneralForumTopicIsHidden",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "toggleGeneralForumTopicIsHidden"
       ],
@@ -37325,6 +38765,14 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "unpinAllChatMessages",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "unpinAllChatMessages"
       ],
@@ -37463,6 +38911,14 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "unpinAllForumTopicMessages",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
       ],
       "direct_request_types": [
         "unpinAllForumTopicMessages"
@@ -37613,6 +39069,14 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "unpinAllForumTopicMessages",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
+      ],
       "direct_request_types": [
         "unpinAllForumTopicMessages"
       ],
@@ -37760,6 +39224,20 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "getChatPinnedMessage",
+        "setBusinessMessageIsPinned",
+        "unpinChatMessage",
+        "getForumTopic",
+        "getMessage",
+        "getMessages",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser",
+        "getChat",
+        "searchPublicChat",
+        "getBusinessConnection"
       ],
       "direct_request_types": [
         "getChatPinnedMessage",
@@ -37931,6 +39409,10 @@
       "answer_kinds": [
         "true"
       ],
+      "primary_request_types": [
+        "upgradeGift",
+        "getBusinessConnection"
+      ],
       "direct_request_types": [
         "upgradeGift"
       ],
@@ -38014,6 +39496,10 @@
         "file"
       ],
       "answer_kinds": [],
+      "primary_request_types": [
+        "uploadStickerFile",
+        "getUser"
+      ],
       "direct_request_types": [
         "InputFile",
         "StickerFormat",
@@ -38118,6 +39604,15 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "messageSenderChat",
+        "setMessageSenderBotVerification",
+        "getChat",
+        "searchPublicChat",
+        "getChatMember",
+        "messageSenderUser",
+        "getUser"
       ],
       "direct_request_types": [
         "formattedText",
@@ -38298,6 +39793,11 @@
       ],
       "answer_kinds": [
         "true"
+      ],
+      "primary_request_types": [
+        "messageSenderUser",
+        "setMessageSenderBotVerification",
+        "getUser"
       ],
       "direct_request_types": [
         "formattedText",

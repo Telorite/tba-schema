@@ -442,12 +442,27 @@ fn main() {
                                     .filter_map(|rn| tl_by_name.get(&norm_name(rn)).copied())
                                     .collect()
                             };
-                            let direct = ctors_of("direct_request_types");
-                            if !direct.is_empty() {
-                                pick_unique_max_ctor(&direct, &doc_arg_names)
+                            // Tier 0: primary constructions actually
+                            // dispatched via send_request/do_send_*
+                            // (extractor evidence, breaks overlap ties
+                            // among referenced types). Tie there falls
+                            // through to the direct tier.
+                            let primary = ctors_of("primary_request_types");
+                            let primary_pick = if primary.is_empty() {
+                                None
                             } else {
-                                let pool = ctors_of("request_types");
-                                pick_unique_max_ctor(&pool, &doc_arg_names)
+                                pick_unique_max_ctor(&primary, &doc_arg_names)
+                            };
+                            if primary_pick.is_some() {
+                                primary_pick
+                            } else {
+                                let direct = ctors_of("direct_request_types");
+                                if !direct.is_empty() {
+                                    pick_unique_max_ctor(&direct, &doc_arg_names)
+                                } else {
+                                    let pool = ctors_of("request_types");
+                                    pick_unique_max_ctor(&pool, &doc_arg_names)
+                                }
                             }
                         }
                     };
