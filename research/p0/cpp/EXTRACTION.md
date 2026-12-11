@@ -355,6 +355,20 @@ target/debug/compare \
   pinned corpus every observed case is the gate resolution of
   that same documented field, but the mechanism does not
   distinguish shadowed scopes.
+- Remaining tl_field_types Unknowns (26/194) were censused
+  individually: 8 zero-arg/vacuous (close, logOut, getMe, ...),
+  3 with no TL constructor (server-local webhook methods),
+  10 zero-overlap foldings where the dispatched ctor shares
+  no documented arg names (renames inside delegates,
+  e.g. chat_id -> supergroup_id via lambda params), and
+  enum/id-conversion-only sole fields without converter
+  evidence (getFile-style cases now resolved where evidenced;
+  the rest trace to delegate-internal conversions the
+  extractor cannot attribute). No further rule was added:
+  depth-2/3 nested positional stitching through delegate
+  constructions (venue/location inside get_venue helpers)
+  was measured at <=3 flips against high misattribution
+  risk, and name-based matching there would invent evidence.
 - Downstream-unioned converted_fields carry no per-entry
   provenance and include delegate-internal names that never
   collide with documented args on this corpus (verified by
