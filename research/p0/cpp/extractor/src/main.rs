@@ -1655,6 +1655,38 @@ fn serializer_fields_from_objs(
     }
 }
 
+/// json_store_* callees inside the target serializer record ONLY.
+/// Whole-dump collection leaks sibling nested-class stores
+/// (e.g. JsonUniqueGiftModel's json_store_rarity flattening
+/// rarity fields into JsonUniqueGift's field set).
+fn json_store_delegates_in(objs: &[Value], class: &str) -> Vec<String> {
+    let mut all_nodes: Vec<&Value> = Vec::new();
+    for o in objs {
+        walk(o, &mut all_nodes);
+    }
+    let target = all_nodes.iter().find(|n| {
+        kind(n) == "CXXRecordDecl"
+            && n.get("name").and_then(|v| v.as_str()) == Some(class)
+            && n.get("inner")
+                .and_then(|i| i.as_array())
+                .is_some_and(|a| !a.is_empty())
+    });
+    let Some(target) = target else { return Vec::new() };
+    let mut scoped = Vec::new();
+    walk(target, &mut scoped);
+    let mut out: Vec<String> = Vec::new();
+    for n in scoped {
+        if matches!(kind(n), "CallExpr" | "CXXMemberCallExpr" | "CXXOperatorCallExpr") {
+            if let Some(c) = callee_name(n) {
+                if c.starts_with("json_store_") && !out.contains(&c) {
+                    out.push(c);
+                }
+            }
+        }
+    }
+    out
+}
+
 fn serializer_fields(ctx: &Ctx, class: &str) -> (Vec<SerializerField>, bool, String, Vec<String>) {
     let mut diags: Vec<String> = Vec::new();
     let mut found_any = false;
@@ -1674,18 +1706,7 @@ fn serializer_fields(ctx: &Ctx, class: &str) -> (Vec<SerializerField>, bool, Str
             found_any = true;
             store_kind = k;
             out = fields;
-            let arr = Value::Array(objs);
-            let mut nodes = Vec::new();
-            walk(&arr, &mut nodes);
-            for n in nodes {
-                if matches!(kind(n), "CallExpr" | "CXXMemberCallExpr" | "CXXOperatorCallExpr") {
-                    if let Some(c) = callee_name(n) {
-                        if c.starts_with("json_store_") && !delegate_names.contains(&c) {
-                            delegate_names.push(c);
-                        }
-                    }
-                }
-            }
+            delegate_names = json_store_delegates_in(&objs, class);
             break;
         }
     }
@@ -2733,6 +2754,35 @@ void Client::answer_only(PromisedQueryPtr query) {
 "#;
         let fns = dispatch_answer_functions(text);
         assert_eq!(fns, vec!["on_message_send_succeeded".to_string()], "{fns:?}");
+    }
+
+    #[test]
+    fn json_store_delegates_scoped_to_target_record() {
+        // Sibling nested class in the same dump calls json_store_rarity;
+        // the target class calls only json_store_string. Collection
+        // must not leak the sibling's delegate into the target.
+        let fixture = vec![
+            json!({"kind": "CXXRecordDecl", "name": "JsonTarget", "inner": [
+                {"kind": "CXXMethodDecl", "name": "store", "inner": [
+                    {"kind": "CompoundStmt", "inner": [
+                        call("json_store_string", vec![declref("field"), declref("value")])
+                    ]}
+                ]}
+            ]}),
+            json!({"kind": "CXXRecordDecl", "name": "JsonSibling", "inner": [
+                {"kind": "CXXMethodDecl", "name": "store", "inner": [
+                    {"kind": "CompoundStmt", "inner": [
+                        call("json_store_rarity", vec![declref("value")]),
+                        call("json_store_string", vec![declref("field"), declref("value")])
+                    ]}
+                ]}
+            ]}),
+        ];
+        let delegates = json_store_delegates_in(&fixture, "JsonTarget");
+        assert_eq!(delegates, vec!["json_store_string".to_string()], "{delegates:?}");
+        let sibling = json_store_delegates_in(&fixture, "JsonSibling");
+        assert!(sibling.contains(&"json_store_rarity".to_string()), "{sibling:?}");
+        assert!(json_store_delegates_in(&fixture, "JsonMissing").is_empty());
     }
 
     #[test]

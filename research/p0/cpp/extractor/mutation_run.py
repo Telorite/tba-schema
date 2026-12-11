@@ -77,6 +77,9 @@ MUTANTS = [
     ("M18-field-exact-rule-disabled", "src/bin/compare.rs",
      '} else if field_exact_match {',
      '} else if false && field_exact_match {', 1),
+    ("M19-json-store-delegates-dropped", "src/main.rs",
+     'if c.starts_with("json_store_") && !out.contains(&c) {',
+     'if c.starts_with("json_store_never_") && !out.contains(&c) {', 1),
 ]
 
 

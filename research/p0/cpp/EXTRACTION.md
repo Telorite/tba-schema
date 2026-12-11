@@ -142,7 +142,7 @@ target/debug/compare \
   field lists. Residual no-serializer: 0. Serializer coverage
   includes zero-field classes, WebhookActor JsonUpdate, and
   json_store_* delegate expansion (1338 fields over 220 classes).
-- All 2,564 non-agree entries (legacy status and v2 overall definitions) carry a manual classification with
+- All 2,486 non-agree entries (legacy status and v2 overall definitions) carry a manual classification with
   source evidence; comparator reproducibility and manual samples
   were re-verified by independent subagent review (6/6 PASS).
 - Stage-2 fact coverage (extractor v3): td_api request types for
@@ -190,8 +190,19 @@ target/debug/compare \
   superset serializer (JsonChat/JsonUser full-mode unions vs
   ChatFullInfo/BotFullInfo) blocks Different but stays
   Unknown - those are the 2 remaining Unknowns. The 2
-  Different (createForumTopic, getChatMenuButton) are
-  name-level signals where field sets genuinely diverge.
+  Different are name-level signals: createForumTopic diverges
+  at field level (documented ForumTopic has is_name_implicit,
+  JsonForumTopicInfo does not); getChatMenuButton's documented
+  MenuButton is a union with no single field set, so its
+  Different is conservative ("union not evaluated"), not a
+  proven divergence. (An earlier whole-dump json_store_*
+  collection over-merged nested serializer fields - rarity
+  into JsonUniqueGift, permissions into JsonChat, button
+  fields into JsonInlineKeyboard - into parent field sets;
+  delegates are now collected scoped to the target record,
+  removing 78 spurious object diffs: 637 -> 559, manual
+  layer 2,564 -> 2,486 entries, object partition unchanged
+  at 170+116+101+39=426.)
   TL schema
   property: Equal 80 / Unknown 114 (presence subset); per-field
   TL type compatibility Equal 100 / Different 2 / Unknown 92
@@ -240,9 +251,10 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 18/18 compiled mutants detected (incl.
+- Mutation campaign: 19/19 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
-  attribution mutant M17, field-level rule mutant M18)
+  attribution mutant M17, field-level rule mutant M18,
+  json_store delegate scoping mutant M19)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/
@@ -256,7 +268,7 @@ target/debug/compare \
   coverage metrics, not diff entries; they carry no
   manual_classification by design. Manual coverage applies to
   all diff entries under both legacy-status and v2-overall
-  definitions (2,564 manual keys).
+  definitions (2,486 manual keys).
 
 - Static extraction only: downstream validation inside TDLib is
   marked insufficient-evidence, never assumed.

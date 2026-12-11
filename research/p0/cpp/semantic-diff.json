@@ -8,10 +8,10 @@
     "doc-arg-not-observed-in-handler": 4,
     "method-both": 194,
     "method-cpp-only": 5,
-    "object-doc-field-missing-in-serializer": 191,
+    "object-doc-field-missing-in-serializer": 200,
     "object-doc-object-no-field-list": 39,
     "object-input-only-decoder": 116,
-    "object-serializer-field-undocumented": 190,
+    "object-serializer-field-undocumented": 103,
     "object-serializer-found": 170,
     "object-union-subtype-via-base": 101,
     "optional-vs-reject-helper": 44,
@@ -169676,552 +169676,6 @@
     {
       "classification": "undocumented-behavior-or-doc-gap",
       "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_add_web_page_previews",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_add_web_page_previews (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_change_info",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_change_info (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_delete_messages",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_delete_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_delete_stories",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_delete_stories (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_edit_messages",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_edit_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_edit_stories",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_edit_stories (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_edit_tag",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_edit_tag (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_invite_users",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_invite_users (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_manage_chat",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_manage_chat (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_manage_direct_messages",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_manage_direct_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_manage_tags",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_manage_tags (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_manage_topics",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_manage_topics (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_manage_video_chats",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_manage_video_chats (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_pin_messages",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_pin_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_post_messages",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_post_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_post_stories",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_post_stories (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_promote_members",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_promote_members (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_react_to_messages",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_react_to_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_restrict_members",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_restrict_members (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_audios",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_audios (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_documents",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_documents (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
       "field": "can_send_gift",
       "manual_classification": {
         "classification": "insufficient-evidence",
@@ -170248,244 +169702,10 @@
     {
       "classification": "undocumented-behavior-or-doc-gap",
       "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_media_messages",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_media_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_messages",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_other_messages",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_other_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
       "field": "can_send_paid_media",
       "manual_classification": {
         "classification": "insufficient-evidence",
         "evidence": "serializer writes can_send_paid_media (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_photos",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_photos (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_polls",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_polls (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_video_notes",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_video_notes (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_videos",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_videos (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_voice_notes",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_voice_notes (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_welcome_messages",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_welcome_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
         "source": "manual-review"
       },
       "object": "Chat",
@@ -170876,32 +170096,6 @@
       "manual_classification": {
         "classification": "insufficient-evidence",
         "evidence": "serializer writes invite_link (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "Chat",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "is_anonymous",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes is_anonymous (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
         "source": "manual-review"
       },
       "object": "Chat",
@@ -171496,816 +170690,10 @@
     {
       "classification": "undocumented-behavior-or-doc-gap",
       "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_add_web_page_previews",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_add_web_page_previews (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_change_info",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_change_info (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_delete_messages",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_delete_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_delete_stories",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_delete_stories (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_edit_messages",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_edit_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_edit_stories",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_edit_stories (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_edit_tag",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_edit_tag (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_invite_users",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_invite_users (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_manage_chat",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_manage_chat (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_manage_direct_messages",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_manage_direct_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_manage_tags",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_manage_tags (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_manage_topics",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_manage_topics (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_manage_video_chats",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_manage_video_chats (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_pin_messages",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_pin_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_post_messages",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_post_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_post_stories",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_post_stories (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_promote_members",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_promote_members (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_react_to_messages",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_react_to_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_restrict_members",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_restrict_members (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_audios",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_audios (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_documents",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_documents (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
       "field": "can_send_gift",
       "manual_classification": {
         "classification": "insufficient-evidence",
         "evidence": "serializer writes can_send_gift (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_media_messages",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_media_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_messages",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_other_messages",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_other_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_photos",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_photos (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_polls",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_polls (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_video_notes",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_video_notes (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_videos",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_videos (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_voice_notes",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_voice_notes (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "can_send_welcome_messages",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes can_send_welcome_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "ChatFullInfo",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "is_anonymous",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes is_anonymous (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
         "source": "manual-review"
       },
       "object": "ChatFullInfo",
@@ -178611,58 +176999,6 @@
     {
       "classification": "undocumented-behavior-or-doc-gap",
       "detail": "serializer writes a field absent from documented object fields",
-      "field": "rarity",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes rarity (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "UniqueGift",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "rarity_per_mille",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes rarity_per_mille (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "UniqueGift",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
       "field": "last_resale_star_count",
       "manual_classification": {
         "classification": "insufficient-evidence",
@@ -179808,422 +178144,6 @@
       "status": "input-only-decoder"
     },
     {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "allow_bot_chats",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes allow_bot_chats (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessage",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "allow_channel_chats",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes allow_channel_chats (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessage",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "allow_group_chats",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes allow_group_chats (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessage",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "allow_user_chats",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes allow_user_chats (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessage",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "callback_data",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes callback_data (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessage",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "callback_game",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes callback_game (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessage",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "copy_text",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes copy_text (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessage",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "disabled",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes disabled (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessage",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "pay",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes pay (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessage",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "query",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes query (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessage",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "style",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes style (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessage",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "switch_inline_query",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes switch_inline_query (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessage",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "switch_inline_query_chosen_chat",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes switch_inline_query_chosen_chat (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessage",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "switch_inline_query_current_chat",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes switch_inline_query_current_chat (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessage",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "url",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes url (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessage",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "web_app",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes web_app (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessage",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
       "classification": "input-only",
       "decoder_helper": "get_input_rich_message/1:query",
       "detail": "request-side object; decoded by C++ helper get_input_rich_message/1:query (no serializer by design)",
@@ -180270,10 +178190,192 @@
     {
       "classification": "insufficient-evidence",
       "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
+      "field": "callback_data",
+      "manual_classification": {
+        "classification": "insufficient-evidence",
+        "evidence": "documented field callback_data not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+        "source": "manual-review"
+      },
+      "object": "RichMessageButton",
+      "properties": {
+        "const_value": {
+          "detail": "documented const present but field not observed in serializer",
+          "verdict": "NotApplicable"
+        },
+        "presence": {
+          "detail": "serializer walk found no write (nested/delegated writes may exist)",
+          "verdict": "Unknown"
+        },
+        "serialization_condition": {
+          "detail": "documented required=false",
+          "verdict": "Unknown"
+        }
+      },
+      "status": "doc-field-not-in-serializer"
+    },
+    {
+      "classification": "insufficient-evidence",
+      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
+      "field": "copy_text",
+      "manual_classification": {
+        "classification": "insufficient-evidence",
+        "evidence": "documented field copy_text not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+        "source": "manual-review"
+      },
+      "object": "RichMessageButton",
+      "properties": {
+        "const_value": {
+          "detail": "documented const present but field not observed in serializer",
+          "verdict": "NotApplicable"
+        },
+        "presence": {
+          "detail": "serializer walk found no write (nested/delegated writes may exist)",
+          "verdict": "Unknown"
+        },
+        "serialization_condition": {
+          "detail": "documented required=false",
+          "verdict": "Unknown"
+        }
+      },
+      "status": "doc-field-not-in-serializer"
+    },
+    {
+      "classification": "insufficient-evidence",
+      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
+      "field": "disabled",
+      "manual_classification": {
+        "classification": "insufficient-evidence",
+        "evidence": "documented field disabled not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+        "source": "manual-review"
+      },
+      "object": "RichMessageButton",
+      "properties": {
+        "const_value": {
+          "detail": "documented const present but field not observed in serializer",
+          "verdict": "NotApplicable"
+        },
+        "presence": {
+          "detail": "serializer walk found no write (nested/delegated writes may exist)",
+          "verdict": "Unknown"
+        },
+        "serialization_condition": {
+          "detail": "documented required=false",
+          "verdict": "Unknown"
+        }
+      },
+      "status": "doc-field-not-in-serializer"
+    },
+    {
+      "classification": "insufficient-evidence",
+      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
       "field": "login_url",
       "manual_classification": {
         "classification": "insufficient-evidence",
         "evidence": "documented field login_url not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+        "source": "manual-review"
+      },
+      "object": "RichMessageButton",
+      "properties": {
+        "const_value": {
+          "detail": "documented const present but field not observed in serializer",
+          "verdict": "NotApplicable"
+        },
+        "presence": {
+          "detail": "serializer walk found no write (nested/delegated writes may exist)",
+          "verdict": "Unknown"
+        },
+        "serialization_condition": {
+          "detail": "documented required=false",
+          "verdict": "Unknown"
+        }
+      },
+      "status": "doc-field-not-in-serializer"
+    },
+    {
+      "classification": "insufficient-evidence",
+      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
+      "field": "style",
+      "manual_classification": {
+        "classification": "insufficient-evidence",
+        "evidence": "documented field style not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+        "source": "manual-review"
+      },
+      "object": "RichMessageButton",
+      "properties": {
+        "const_value": {
+          "detail": "documented const present but field not observed in serializer",
+          "verdict": "NotApplicable"
+        },
+        "presence": {
+          "detail": "serializer walk found no write (nested/delegated writes may exist)",
+          "verdict": "Unknown"
+        },
+        "serialization_condition": {
+          "detail": "documented required=false",
+          "verdict": "Unknown"
+        }
+      },
+      "status": "doc-field-not-in-serializer"
+    },
+    {
+      "classification": "insufficient-evidence",
+      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
+      "field": "switch_inline_query",
+      "manual_classification": {
+        "classification": "insufficient-evidence",
+        "evidence": "documented field switch_inline_query not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+        "source": "manual-review"
+      },
+      "object": "RichMessageButton",
+      "properties": {
+        "const_value": {
+          "detail": "documented const present but field not observed in serializer",
+          "verdict": "NotApplicable"
+        },
+        "presence": {
+          "detail": "serializer walk found no write (nested/delegated writes may exist)",
+          "verdict": "Unknown"
+        },
+        "serialization_condition": {
+          "detail": "documented required=false",
+          "verdict": "Unknown"
+        }
+      },
+      "status": "doc-field-not-in-serializer"
+    },
+    {
+      "classification": "insufficient-evidence",
+      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
+      "field": "switch_inline_query_chosen_chat",
+      "manual_classification": {
+        "classification": "insufficient-evidence",
+        "evidence": "documented field switch_inline_query_chosen_chat not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+        "source": "manual-review"
+      },
+      "object": "RichMessageButton",
+      "properties": {
+        "const_value": {
+          "detail": "documented const present but field not observed in serializer",
+          "verdict": "NotApplicable"
+        },
+        "presence": {
+          "detail": "serializer walk found no write (nested/delegated writes may exist)",
+          "verdict": "Unknown"
+        },
+        "serialization_condition": {
+          "detail": "documented required=false",
+          "verdict": "Unknown"
+        }
+      },
+      "status": "doc-field-not-in-serializer"
+    },
+    {
+      "classification": "insufficient-evidence",
+      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
+      "field": "switch_inline_query_current_chat",
+      "manual_classification": {
+        "classification": "insufficient-evidence",
+        "evidence": "documented field switch_inline_query_current_chat not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
         "source": "manual-review"
       },
       "object": "RichMessageButton",
@@ -180320,186 +178422,56 @@
       "status": "doc-field-not-in-serializer"
     },
     {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "allow_bot_chats",
+      "classification": "insufficient-evidence",
+      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
+      "field": "url",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "serializer writes allow_bot_chats (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
+        "evidence": "documented field url not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
         "source": "manual-review"
       },
       "object": "RichMessageButton",
       "properties": {
         "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
+          "detail": "documented const present but field not observed in serializer",
+          "verdict": "NotApplicable"
         },
         "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
+          "detail": "serializer walk found no write (nested/delegated writes may exist)",
+          "verdict": "Unknown"
         },
         "serialization_condition": {
-          "detail": "see serializer conditions",
+          "detail": "documented required=false",
           "verdict": "Unknown"
         }
       },
-      "status": "serializer-field-not-documented"
+      "status": "doc-field-not-in-serializer"
     },
     {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "allow_channel_chats",
+      "classification": "insufficient-evidence",
+      "detail": "documented field not written by matching Json* serializer (may be inherited/generic/delegated)",
+      "field": "web_app",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "serializer writes allow_channel_chats (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
+        "evidence": "documented field web_app not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
         "source": "manual-review"
       },
       "object": "RichMessageButton",
       "properties": {
         "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
+          "detail": "documented const present but field not observed in serializer",
+          "verdict": "NotApplicable"
         },
         "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
+          "detail": "serializer walk found no write (nested/delegated writes may exist)",
+          "verdict": "Unknown"
         },
         "serialization_condition": {
-          "detail": "see serializer conditions",
+          "detail": "documented required=false",
           "verdict": "Unknown"
         }
       },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "allow_group_chats",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes allow_group_chats (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessageButton",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "allow_user_chats",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes allow_user_chats (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessageButton",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "callback_game",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes callback_game (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessageButton",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "pay",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes pay (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessageButton",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
-    },
-    {
-      "classification": "undocumented-behavior-or-doc-gap",
-      "detail": "serializer writes a field absent from documented object fields",
-      "field": "query",
-      "manual_classification": {
-        "classification": "insufficient-evidence",
-        "evidence": "serializer writes query (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
-        "source": "manual-review"
-      },
-      "object": "RichMessageButton",
-      "properties": {
-        "const_value": {
-          "detail": "undocumented field",
-          "verdict": "Unknown"
-        },
-        "presence": {
-          "detail": "serializer writes undocumented field",
-          "verdict": "Different"
-        },
-        "serialization_condition": {
-          "detail": "see serializer conditions",
-          "verdict": "Unknown"
-        }
-      },
-      "status": "serializer-field-not-documented"
+      "status": "doc-field-not-in-serializer"
     },
     {
       "classification": "not-applicable",
