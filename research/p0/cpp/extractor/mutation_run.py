@@ -158,6 +158,9 @@ MUTANTS = [
     ("M46-first-arg-query-test-disabled", "src/main.rs",
      'is_query_type(&root_type) {',
      '!is_query_type(&root_type) {', 1),
+    ("M47-sig-family-substring-revert", "src/bin/compare.rs",
+     'if is_query_token {',
+     'if sig0.contains("Query") {', 1),
 ]
 
 

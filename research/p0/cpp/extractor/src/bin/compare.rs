@@ -631,7 +631,15 @@ fn main() {
                     // Shared signature-family evidence for
                     // positional credit at every depth.
                     fn sig_family(sig0: &str) -> String {
-                        if sig0.contains("Query") {
+                        // Token-aware Query test (mirrors the
+                        // extractor's is_query_type): substring
+                        // matching would classify
+                        // InputInlineQueryResult-typed sig0s as
+                        // query-family positional evidence.
+                        let is_query_token = sig0
+                            .split(|c: char| !c.is_ascii_alphanumeric() && c != '_')
+                            .any(|t| t == "Query" || t.starts_with("PromisedQueryPtr"));
+                        if is_query_token {
                             "query".to_string()
                         } else if sig0.contains("JsonObject") {
                             "jsonobject".to_string()

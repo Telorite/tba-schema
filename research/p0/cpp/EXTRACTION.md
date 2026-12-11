@@ -380,7 +380,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 45/45 compiled mutants detected (incl.
+- Mutation campaign: 46/46 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
@@ -401,7 +401,8 @@ target/debug/compare \
   mutant M41, helper-delegate-registration mutant M42,
   overload-exact-tier mutant M43, td-validation-needle
   mutant M44, pool-candidate-overlap mutant M45,
-  first-arg-query-test mutant M46)
+  first-arg-query-test mutant M46, sig-family-substring
+  mutant M47)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/

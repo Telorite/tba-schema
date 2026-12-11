@@ -221,6 +221,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
              "args": [arg("rich_message", json!({"kind": "reference", "name": "RichMessage"}))]},
             {"name": "fakeBranch", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("name", json!({"kind": "string"}))]},
+            {"name": "fakeSigToken", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("user_id", int_ty.clone())]},
             {"name": "fakeLocalOnly", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("mode_flag", json!({"kind": "bool"}))]},
             {"name": "fakeLocalUnread", "hasMultipart": false, "return_type": {"kind": "bool"},
@@ -318,6 +320,17 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
         m["call_sigs"] = json!([{"callee": "get_fakeRename3", "arg0_type": "Query*"}]);
         m
     };
+    let fake_sig_token = {
+        let mut m = om("fakesigtoken", json!([]), json!([]));
+        m["primary_request_types"] = json!(["fakeRename4"]);
+        // Construction sig0 is genuinely Query-typed, but the
+        // callsite's first-arg type merely contains the
+        // substring "Query" (InputInlineQueryResult vector):
+        // token-aware family must refuse positional credit.
+        m["primary_constructions"] = json!([{"ctor": "fakeRename4", "line": 5, "direct": false, "sig": ["Query*"], "fields": ["user_id", null]}]);
+        m["call_sigs"] = json!([{"callee": "get_fakeRename4", "arg0_type": "td::vector<object_ptr<td_api::InputInlineQueryResult>>"}]);
+        m
+    };
     let fake_guard_tie = {
         let mut m = om("fakeguardtie", json!([]), json!([]));
         m["primary_request_types"] = json!(["fakeLocA", "fakeLocB"]);
@@ -410,7 +423,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             fake_rich,
             fake_rich_no_pos,
             fake_local_only,
-            fake_local_unread
+            fake_local_unread,
+            fake_sig_token
         ],
         "serializers": [],
         "tl_constructors": [
@@ -442,7 +456,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             ctor("fakeRichSend", json!([{"name": "message", "ty": "inputRichMessage"}])),
             ctor("inputRichMessage", json!([{"name": "blocks", "ty": "vector<richMessageBlock>"}])),
             ctor("fakeSearch", json!([{"name": "name", "ty": "string"}, {"name": "exclude_archived", "ty": "Bool"}])),
-            ctor("fakeLocalInfo", json!([{"name": "user_id", "ty": "int53"}]))
+            ctor("fakeLocalInfo", json!([{"name": "user_id", "ty": "int53"}])),
+            ctor("fakeRename4", json!([{"name": "bot_user_id", "ty": "int53"}, {"name": "revoke", "ty": "Bool"}]))
         ],
         "diagnostics": [], "consts": {}, "source": {}
     });
@@ -486,6 +501,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeNoCtor", "tl_field_types"), "NotApplicable", "no TL ctor exists anywhere: server-local");
     assert_eq!(verdict("fakeLocalOnly", "tl_field_types"), "NotApplicable", "all doc args consumed locally, zero compared: vacuous NA");
     assert_eq!(verdict("fakeLocalUnread", "tl_field_types"), "Unknown", "unread doc arg: no local-consumption evidence, stays Unknown");
+    assert_eq!(verdict("fakeSigToken", "tl_field_types"), "Unknown", "InputInlineQueryResult arg0 must not family-match Query* construction sig");
     assert_eq!(verdict("fakeNoCtor", "tl_schema"), "NotApplicable", "no TL ctor exists anywhere: schema NA too");
     assert_eq!(verdict("fakeBranch", "tl_field_types"), "Equal", "zero-overlap by-name ctor must not block primary search ctor");
     assert_eq!(verdict("fakeBranch", "tl_schema"), "Equal", "zero-overlap by-name ctor must not block primary (schema)");
