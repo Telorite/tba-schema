@@ -373,9 +373,8 @@ target/debug/compare \
   cpp-extractor-error in the manual layer). No Equal without
   evidence: downstream-only presence, weak-reject required,
   doc-null bounds and string/bool defaults are Unknown by
-  construction. Method assessments: multipart (Equal 29 /
-  Different 0 / Unknown 165 (negative-attested absence is
-  Unknown/heuristic until per-method attestation, S1.3); evidence = Query::file() upload
+  construction. Method assessments: multipart (Equal 177 /
+  Different 0 / Unknown 17; evidence = Query::file() upload
   reads for documented args or get_input_file helper reads -
   get_sticker_input_file, which reads a file_id string only,
   no longer counts), return_type

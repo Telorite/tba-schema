@@ -347,7 +347,9 @@ fn main() {
                                 }
                             }
                         }
-                        let (props, overall) = arg_properties(da.copied(), &all_reads, &helper_kind, &dep_notes, &td_rejects, &td_amount_rejects, traversal_complete);
+                        let method_complete = o.get("closure_closed").and_then(|v| v.as_bool()).unwrap_or(false)
+                            && o.get("handler_dump_ok").and_then(|v| v.as_bool()).unwrap_or(false);
+                        let (props, overall) = arg_properties(da.copied(), &all_reads, &helper_kind, &dep_notes, &td_rejects, &td_amount_rejects, traversal_complete, method_complete);
                         entry["properties"] = props;
                         entry["overall"] = json!(overall);
                         bump(&mut counts_v2, &format!("overall:{overall}"));
@@ -478,6 +480,8 @@ fn main() {
                         })
                         .map(|r| mp_read_ref(r))
                         .collect();
+                    let method_complete = o.get("closure_closed").and_then(|v| v.as_bool()).unwrap_or(false)
+                        && o.get("handler_dump_ok").and_then(|v| v.as_bool()).unwrap_or(false);
                     let mp_verdict = match (doc_mp, file_evidence) {
                         (true, true) => "Equal",
                         (true, false) => "Unknown",
@@ -487,12 +491,17 @@ fn main() {
                         // exist); an untraced method cannot prove
                         // non-acceptance of multipart uploads.
                         (false, false) => {
-                            // Global attestation is not per-method
-                            // closure proof (same downgrade as
-                            // required/operational complete-absence):
-                            // negative multipart stays Unknown until
-                            // Stage 1.3 per-method attestation.
-                            "Unknown"
+                            if heuristic_file_evidence
+                                || (arr(o, "arg_reads").is_empty() && arr(o, "downstream_arg_reads").is_empty())
+                                || !traversal_complete
+                            {
+                                "Unknown"
+                            } else if method_complete {
+                                "Equal"
+                            } else {
+                                // Global attestation only: heuristic.
+                                "Unknown"
+                            }
                         }
                     };
                     let ret = d.get("return_type").cloned().unwrap_or(json!({}));
@@ -1610,6 +1619,16 @@ fn main() {
                         (true, true, "Equal") | (false, true, "Different") => {
                             ev("multipart.file-evidence", "proven", mp_file_refs.clone())
                         }
+                        (false, false, "Equal") => {
+                            let mut v = vec!["attestation:method-closed".to_string()];
+                            v.extend(
+                                arr(o, "arg_reads")
+                                    .iter()
+                                    .chain(arr(o, "downstream_arg_reads").iter())
+                                    .map(|r| mp_read_ref(r)),
+                            );
+                            ev("multipart.negative-attested", "proven", v)
+                        }
                         (false, false, "Unknown") if !heuristic_file_evidence
                             && !(arr(o, "arg_reads").is_empty() && arr(o, "downstream_arg_reads").is_empty())
                             && traversal_complete =>
@@ -2121,6 +2140,7 @@ fn arg_properties(
     td_rejects: &[String],
     td_amount_rejects: &[String],
     traversal_complete: bool,
+    method_complete: bool,
 ) -> (Value, String) {
     let mut props = serde_json::Map::new();
     let mut put = |props: &mut serde_json::Map<String, Value>, name: &str, verdict: &str, detail: String, evidence: Value| {
@@ -2146,6 +2166,11 @@ fn arg_properties(
         vec!["attestation:closed".to_string()]
     } else {
         vec!["attestation:incomplete".to_string()]
+    };
+    let method_attestation_refs: Vec<String> = if method_complete {
+        vec!["attestation:method-closed".to_string()]
+    } else {
+        attestation_refs.clone()
     };
     let doc_present = da.is_some();
     // presence: direct reads prove presence; downstream-only reads
@@ -2224,10 +2249,14 @@ fn arg_properties(
             put(&mut props, "required", "Unknown", "no observed read; downstream validation unevidenced".into(), ev("required.no-read", "unknown", vec![]));
         } else if !traversal_complete {
             put(&mut props, "required", "Unknown", "extractor traversal incomplete (budget/pin diagnostics); absence of rejecting read is not proof".into(), ev("required.incomplete-traversal", "unknown", attestation_refs.clone()));
+        } else if method_complete {
+            // Per-method closure attestation (handler dump ok,
+            // all transitive delegates resolved): absence of a
+            // rejecting read is proven for this method.
+            put(&mut props, "required", "Equal", "no rejecting read observed in complete per-method closure".into(), ev("required.complete-absence", "proven", { let mut v = vec!["attestation:method-closed".to_string()]; v.extend(all_read_refs.iter().cloned()); v }));
         } else {
-            // Global attestation is not per-method closure proof
-            // (Stage 1.3 will supply per-method attestation):
-            // absence claims stay heuristic Unknown for now.
+            // Global attestation is not per-method closure proof:
+            // absence claims stay heuristic Unknown.
             put(&mut props, "required", "Unknown", "no rejecting read observed; global attestation only (per-method closure unproven)".into(), ev("required.complete-absence", "heuristic", { let mut v = attestation_refs.clone(); v.extend(all_read_refs.iter().cloned()); v }));
         }
     }
@@ -2491,6 +2520,8 @@ fn arg_properties(
             "Unknown"
         } else if !traversal_complete {
             "Unknown"
+        } else if method_complete {
+            "Equal"
         } else {
             // Global attestation only - heuristic (see put below).
             "Unknown"
@@ -2505,6 +2536,8 @@ fn arg_properties(
         } else {
             let (op_rule, op_class, op_refs): (&str, &str, Vec<String>) = if verdict == "Equal" && expected_reject {
                 ("operational.reject-present", "proven", refs_where(&|r| matches!(helper_kind.get(&s(r, "helper")).map(|k| k.as_str()), Some("reject") | Some("reject-if-empty"))))
+            } else if verdict == "Equal" && !expected_reject {
+                ("operational.complete-absence", "proven", { let mut v = vec!["attestation:method-closed".to_string()]; v.extend(all_read_refs.iter().cloned()); v })
             } else if verdict == "Unknown" && !expected_reject && !reads.is_empty() && traversal_complete && !any_reject {
                 ("operational.complete-absence", "heuristic", { let mut v = attestation_refs.clone(); v.extend(all_read_refs.iter().cloned()); v })
             } else if verdict == "Unknown" && (all_lenient || (any_reject && !expected_reject)) {
@@ -2733,7 +2766,7 @@ mod tests {
         let r2 = json!({"field":"limit","helper":"get_integer_arg","args":["ref:query","str:limit","int:20","int:1","int:100"]});
         let e = compare_arg("limit", Some(&d["args"][1]), Some(&[&r1, &r2]), &hk);
         assert_eq!(e["status"], "agree", "legacy scalar compare uses first read: {e}");
-        let (_props, overall) = arg_properties(Some(&d["args"][1]), &[&r1, &r2], &hk, &[], &[], &[], true);
+        let (_props, overall) = arg_properties(Some(&d["args"][1]), &[&r1, &r2], &hk, &[], &[], &[], true, false);
         assert_eq!(overall, "Different", "v2 properties must catch inconsistent defaults");
     }
 
@@ -2744,7 +2777,7 @@ mod tests {
         let oarg = json!({"field":"caption","helper":"get_required_string_arg","args":["ref:query","str:caption"]});
         let e = compare_arg("caption", Some(&darg), Some(&[&oarg]), &hk);
         assert_eq!(e["status"], "agree", "{e}");
-        let (props, overall) = arg_properties(Some(&darg), &[&oarg], &hk, &[], &[], &[], true);
+        let (props, overall) = arg_properties(Some(&darg), &[&oarg], &hk, &[], &[], &[], true, false);
         assert_eq!(props["required"]["verdict"], "Equal");
         // Stage 1.2: helper-family type match is heuristic, so
         // overall is Unknown even though required is proven.
@@ -2756,7 +2789,7 @@ mod tests {
     fn undocumented_downstream_only_presence_is_unknown_not_different() {
         let hk: BTreeMap<String, String> = BTreeMap::new();
         let read = json!({"field":"ghost","helper":"get_integer_arg","args":["ref:query","str:ghost"],"line":5,"via":"do_send_message"});
-        let (props, _) = arg_properties(None, &[&read], &hk, &[], &[], &[], true);
+        let (props, _) = arg_properties(None, &[&read], &hk, &[], &[], &[], true, false);
         assert_eq!(props["presence"]["verdict"], "Unknown", "{props}");
         assert_eq!(props["presence"]["evidence"]["rule"], "presence.undocumented-downstream");
     }
@@ -2768,15 +2801,20 @@ mod tests {
         let hk: BTreeMap<String, String> = BTreeMap::new();
         let darg = json!({"name":"mode_flag","required":false,"type":{"kind":"bool"}});
         let read = json!({"field":"mode_flag","helper":"direct-query-arg","args":["ref:query","str:mode_flag"]});
-        let (props, _o) = arg_properties(Some(&darg), &[&read], &hk, &[], &[], &[], false);
+        let (props, _o) = arg_properties(Some(&darg), &[&read], &hk, &[], &[], &[], false, false);
         assert_eq!(props["required"]["verdict"], "Unknown", "{props}");
         assert_eq!(props["operational"]["verdict"], "Unknown", "{props}");
-        let (props2, _o2) = arg_properties(Some(&darg), &[&read], &hk, &[], &[], &[], true);
+        let (props2, _o2) = arg_properties(Some(&darg), &[&read], &hk, &[], &[], &[], true, false);
         // Global attestation alone is heuristic (per-method
         // closure is Stage 1.3): complete-absence stays Unknown.
         assert_eq!(props2["required"]["verdict"], "Unknown", "{props2}");
         assert_eq!(props2["required"]["evidence"]["class"], "heuristic", "{props2}");
         assert_eq!(props2["operational"]["verdict"], "Unknown", "{props2}");
+        // Per-method closure attested: complete-absence proven.
+        let (props3, _o3) = arg_properties(Some(&darg), &[&read], &hk, &[], &[], &[], true, true);
+        assert_eq!(props3["required"]["verdict"], "Equal", "{props3}");
+        assert_eq!(props3["required"]["evidence"]["class"], "proven", "{props3}");
+        assert_eq!(props3["operational"]["verdict"], "Equal", "{props3}");
     }
 
     #[test]
@@ -2789,26 +2827,26 @@ mod tests {
         let td = vec!["Chat not found".to_string(), "Can't ban members in private chats".to_string()];
         let read = json!({"field":"chat_id","helper":"direct-query-arg","args":["ref:query","str:chat_id"]});
         let darg = json!({"name":"chat_id","required":true,"type":{"kind":"or","items":[{"kind":"integer"},{"kind":"string"}]}});
-        let (props, _overall) = arg_properties(Some(&darg), &[&read], &hk, &[], &td, &[], true);
+        let (props, _overall) = arg_properties(Some(&darg), &[&read], &hk, &[], &td, &[], true, false);
         assert_eq!(props["operational"]["verdict"], "Unknown", "{props}");
         assert_eq!(props["operational"]["evidence"]["class"], "heuristic", "{props}");
         assert_eq!(props["required"]["verdict"], "Unknown", "tdlib rejects do not prove strong-form requiredness: {props}");
         let darg2 = json!({"name":"user_id","required":true,"type":{"kind":"integer"}});
         let read2 = json!({"field":"user_id","helper":"direct-query-arg","args":["ref:query","str:user_id"]});
-        let (props2, _o2) = arg_properties(Some(&darg2), &[&read2], &hk, &[], &td, &[], true);
+        let (props2, _o2) = arg_properties(Some(&darg2), &[&read2], &hk, &[], &td, &[], true, false);
         assert_eq!(props2["operational"]["verdict"], "Unknown", "non-dialog arg not credited: {props2}");
         // No td rejects: operational stays Unknown for chat_id.
-        let (props3, _o3) = arg_properties(Some(&darg), &[&read], &hk, &[], &[], &[], true);
+        let (props3, _o3) = arg_properties(Some(&darg), &[&read], &hk, &[], &[], &[], true, false);
         assert_eq!(props3["operational"]["verdict"], "Unknown", "{props3}");
         // Amount validation: star_count credited only via
         // check_payment_amount deeper-hop rejects.
         let darg3 = json!({"name":"star_count","required":true,"type":{"kind":"integer"}});
         let read3 = json!({"field":"star_count","helper":"direct-query-arg","args":["ref:query","str:star_count"]});
         let amt = vec!["Invalid amount of the currency specified".to_string()];
-        let (props4, _o4) = arg_properties(Some(&darg3), &[&read3], &hk, &[], &[], &amt, true);
+        let (props4, _o4) = arg_properties(Some(&darg3), &[&read3], &hk, &[], &[], &amt, true, false);
         assert_eq!(props4["operational"]["verdict"], "Unknown", "amount rejects are heuristic until dataflow-bound: {props4}");
         assert_eq!(props4["required"]["verdict"], "Unknown", "required still not credited: {props4}");
-        let (props5, _o5) = arg_properties(Some(&darg3), &[&read3], &hk, &[], &[], &[], true);
+        let (props5, _o5) = arg_properties(Some(&darg3), &[&read3], &hk, &[], &[], &[], true, false);
         assert_eq!(props5["operational"]["verdict"], "Unknown", "no amount rejects: {props5}");
     }
 
@@ -2817,7 +2855,7 @@ mod tests {
         let hk: BTreeMap<String, String> = BTreeMap::from([("get_integer_arg".to_string(), "clamp".to_string())]);
         let darg = json!({"name":"limit","required":false,"type":{"kind":"integer","default":100,"min":1,"max":100}});
         let oarg = json!({"field":"limit","helper":"get_integer_arg","args":["ref:query","str:limit","int:100","int:1","int:100"],"via":"do_x","line":42});
-        let (props, overall) = arg_properties(Some(&darg), &[&oarg], &hk, &[], &[], &[], true);
+        let (props, overall) = arg_properties(Some(&darg), &[&oarg], &hk, &[], &[], &[], true, false);
         assert_eq!(props["presence"]["verdict"], "Unknown", "{props}");
         assert_eq!(overall, "Unknown", "{props}");
     }

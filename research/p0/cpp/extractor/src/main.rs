@@ -523,6 +523,13 @@ struct MethodFact {
     response_serializers: Vec<String>,
     dependencies: Vec<DependencyFact>,
     tdlib_validation: Vec<TdValidationFact>,
+    /// Per-method completeness attestation (Stage 1.3):
+    /// handler dump succeeded and the transitive delegate
+    /// closure is fully resolved (no unresolved, no
+    /// dump-failed delegates, global fixpoint closed).
+    handler_dump_ok: bool,
+    closure_closed: bool,
+    unresolved_delegates: Vec<String>,
 }
 
 /// One explicit TDLib-side reject recorded inside a bounded
@@ -1405,6 +1412,10 @@ fn collect_dependencies(
 }
 
 struct HandlerFacts {
+    /// False when the handler/delegate dump itself failed
+    /// (empty facts are then indistinguishable from a
+    /// genuinely empty body without this flag).
+    dump_ok: bool,
     reads: Vec<Fact>,
     rejects: Vec<RejectFact>,
     delegates: Vec<String>,
@@ -1428,7 +1439,7 @@ fn handler_facts_from_objs(
     consts: &BTreeMap<String, i64>,
     line_of: &dyn Fn(&Value) -> Option<u64>,
 ) -> HandlerFacts {
-    handler_facts_from_objs_cm(objs, helpers, consts, line_of, &BTreeSet::new())
+    handler_facts_from_objs_cm(objs, helpers, consts, line_of, &BTreeSet::new(), true)
 }
 
 fn handler_facts_from_objs_cm(
@@ -1437,6 +1448,7 @@ fn handler_facts_from_objs_cm(
     consts: &BTreeMap<String, i64>,
     line_of: &dyn Fn(&Value) -> Option<u64>,
     client_methods: &BTreeSet<String>,
+    dump_ok: bool,
 ) -> HandlerFacts {
     let arr = Value::Array(objs.to_vec());
     let mut nodes = Vec::new();
@@ -2769,6 +2781,7 @@ fn handler_facts_from_objs_cm(
         acc.into_iter().collect()
     };
     HandlerFacts {
+        dump_ok,
         reads: arg_reads,
         rejects,
         delegates: delegates.into_iter().collect(),
@@ -3136,17 +3149,17 @@ fn handler_facts_overloads(
         Ok(objs) => {
             let groups = overload_groups(&objs);
             if groups.is_empty() {
-                vec![(((String::new(), String::new(), String::new())), handler_facts_from_objs_cm(&objs, helpers, consts, &|v| ctx.line_at(v), &ctx.client_methods), Vec::new())]
+                vec![(((String::new(), String::new(), String::new())), handler_facts_from_objs_cm(&objs, helpers, consts, &|v| ctx.line_at(v), &ctx.client_methods, true), Vec::new())]
             } else {
                 groups
                     .into_iter()
                     .map(|(key, decls)| {
-                        (key, handler_facts_from_objs_cm(&decls, helpers, consts, &|v| ctx.line_at(v), &ctx.client_methods), Vec::new())
+                        (key, handler_facts_from_objs_cm(&decls, helpers, consts, &|v| ctx.line_at(v), &ctx.client_methods, true), Vec::new())
                     })
                     .collect()
             }
         }
-        Err(_) => vec![(((String::new(), String::new(), String::new())), handler_facts_from_objs_cm(&[], helpers, consts, &|v| ctx.line_at(v), &ctx.client_methods), Vec::new())],
+        Err(e) => vec![(((String::new(), String::new(), String::new())), handler_facts_from_objs_cm(&[], helpers, consts, &|v| ctx.line_at(v), &ctx.client_methods, false), vec![format!("delegate {handler}: dump failed: {e}")])],
     }
 }
 
@@ -3165,11 +3178,12 @@ fn handler_facts(
     };
     match ctx.dump(&filter) {
         Ok(objs) => (
-            handler_facts_from_objs_cm(&objs, helpers, consts, &|v| ctx.line_at(v), &ctx.client_methods),
+            handler_facts_from_objs_cm(&objs, helpers, consts, &|v| ctx.line_at(v), &ctx.client_methods, true),
             Vec::new(),
         ),
         Err(e) => (
             HandlerFacts {
+                dump_ok: false,
                 reads: vec![],
                 rejects: vec![],
                 delegates: vec![],
@@ -3951,6 +3965,9 @@ fn main() {
                 response_serializers: facts.response_serializers.clone(),
                 dependencies: facts.dependencies.clone(),
                 tdlib_validation: vec![],
+                handler_dump_ok: facts.dump_ok,
+                closure_closed: false,
+                unresolved_delegates: vec![],
             });
         }
     }
@@ -3963,6 +3980,7 @@ fn main() {
         // overloads (Query* vs JsonValue&&) never merge facts.
         type FactsTuple = (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<PrimaryConstruction>, Vec<CallSig>, Vec<String>);
         let mut fn_cache: StdMap<String, Vec<((String, String, String), FactsTuple)>> = StdMap::new();
+        let mut failed_delegates: BTreeSet<String> = BTreeSet::new();
         let collect_delegates = |methods: &[MethodFact]| -> Vec<String> {
             let mut set = BTreeSet::new();
             for m in methods {
@@ -3989,15 +4007,19 @@ fn main() {
             frontier.clear();
             let results = parallel_map(wanted, 8, |callee| {
                 let overloads = handler_facts_overloads(&ctx, callee, &helper_kind, &consts);
+                let dump_ok_any = overloads.iter().any(|(_, f, _)| f.dump_ok);
                 let mut all_diags: Vec<String> = Vec::new();
                 let mut entries: Vec<((String, String, String), FactsTuple)> = Vec::new();
                 for (key, facts, diags) in overloads {
                     all_diags.extend(diags);
                     entries.push((key, (facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, facts.gate_fields, facts.converted_fields, facts.primary_constructions, facts.call_sigs, facts.full_mode_serializers)));
                 }
-                (callee.clone(), entries, all_diags)
+                (callee.clone(), entries, all_diags, dump_ok_any)
             });
-            for (callee, entries, diags) in results {
+            for (callee, entries, diags, dump_ok_any) in results {
+                if !dump_ok_any {
+                    failed_delegates.insert(callee.clone());
+                }
                 diagnostics.extend(diags);
                 for (_key, (_reads, dels, _reqs, _sers, _cbs, _aks, _gfs, _cfs, _pcs, _css, _fms)) in &entries {
                     for d in dels {
@@ -4017,6 +4039,7 @@ fn main() {
             ));
         }
         let _ = collect_delegates(&methods);
+        let global_downstream_closed = !diagnostics.iter().any(|d| d.contains(DOWNSTREAM_BUDGET_MSG));
         for m in &mut methods {
             let mut downstream: Vec<Fact> = Vec::new();
             let mut seen_keys: BTreeSet<String> = m.arg_reads.iter().map(|f| f.field.clone()).collect();
@@ -4045,6 +4068,15 @@ fn main() {
                         }
                     }
                 }
+                let mut unresolved: Vec<String> = name_visited
+                    .iter()
+                    .filter(|n| !fn_cache.contains_key(*n) || failed_delegates.contains(*n))
+                    .cloned()
+                    .collect();
+                unresolved.sort();
+                m.closure_closed =
+                    m.handler_dump_ok && unresolved.is_empty() && global_downstream_closed;
+                m.unresolved_delegates = unresolved;
             }
             let mut queue: Vec<(String, String)> = m.delegates.iter().map(|d| (d.clone(), d.clone())).collect();
             let mut visited: BTreeSet<String> = BTreeSet::new();
@@ -4567,7 +4599,7 @@ mod tests {
             ]}
         ]})];
         let client_methods: BTreeSet<String> = ["update_allowed_update_types".to_string()].into_iter().collect();
-        let facts = handler_facts_from_objs_cm(&objs, &helpers, &consts, &|_| None, &client_methods);
+        let facts = handler_facts_from_objs_cm(&objs, &helpers, &consts, &|_| None, &client_methods, true);
         assert!(facts.delegates.iter().any(|d| d == "update_allowed_update_types"), "{:?}", facts.delegates);
         assert!(!facts.delegates.iter().any(|d| d == "some_td_function"), "non-Client callees not registered: {:?}", facts.delegates);
         // Name scanner collects Client:: definition spellings.
@@ -4640,7 +4672,7 @@ mod tests {
         ]})];
         let client_methods: BTreeSet<String> =
             ["send_request".to_string(), "update_allowed_update_types".to_string()].into_iter().collect();
-        let facts = handler_facts_from_objs_cm(&objs, &helpers, &consts, &|_| None, &client_methods);
+        let facts = handler_facts_from_objs_cm(&objs, &helpers, &consts, &|_| None, &client_methods, true);
         assert!(facts.delegates.iter().any(|d| d == "update_allowed_update_types"), "Query*-typed arg registers: {:?}", facts.delegates);
         assert!(!facts.delegates.iter().any(|d| d == "send_request"), "int64 arg mentioning query must not register: {:?}", facts.delegates);
     }

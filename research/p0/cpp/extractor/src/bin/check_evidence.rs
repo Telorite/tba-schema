@@ -104,7 +104,7 @@ fn matrix(prop: &str, rule: &str) -> Option<&'static [(&'static str, &'static st
         ("required", "required.mixed") => &[("Unknown", "unknown")],
         ("required", "required.no-read") => &[("Unknown", "unknown")],
         ("required", "required.incomplete-traversal") => &[("Unknown", "unknown")],
-        ("required", "required.complete-absence") => &[("Unknown", "heuristic")],
+        ("required", "required.complete-absence") => &[("Unknown", "heuristic"), ("Equal", "proven")],
         ("type", "type.heuristic-family") => &[("Unknown", "heuristic")],
         ("type", "type.no-family") => &[("Unknown", "unknown")],
         ("default", "default.integer-match") => &[("Equal", "proven")],
@@ -125,7 +125,7 @@ fn matrix(prop: &str, rule: &str) -> Option<&'static [(&'static str, &'static st
         ("sentinel", "sentinel.unevidenced") => &[("Unknown", "unknown")],
         ("sentinel", "sentinel.na") => &[("NotApplicable", "proven")],
         ("operational", "operational.reject-present") => &[("Equal", "proven")],
-        ("operational", "operational.complete-absence") => &[("Unknown", "heuristic")],
+        ("operational", "operational.complete-absence") => &[("Unknown", "heuristic"), ("Equal", "proven")],
         ("operational", "operational.contradiction") => &[("Unknown", "heuristic")],
         ("operational", "operational.unevidenced") => &[("Unknown", "unknown")],
         ("operational", "operational.tdlib-dialog") => &[("Unknown", "heuristic")],
@@ -136,7 +136,7 @@ fn matrix(prop: &str, rule: &str) -> Option<&'static [(&'static str, &'static st
         ("multipart", "multipart.file-evidence") => &[("Equal", "proven"), ("Different", "proven")],
         ("multipart", "multipart.no-evidence") => &[("Unknown", "unknown")],
         ("multipart", "multipart.heuristic-only") => &[("Unknown", "heuristic")],
-        ("multipart", "multipart.negative-attested") => &[("Unknown", "heuristic")],
+        ("multipart", "multipart.negative-attested") => &[("Unknown", "heuristic"), ("Equal", "proven")],
         ("multipart", "multipart.untraced") => &[("Unknown", "unknown")],
         ("multipart", "multipart.incomplete") => &[("Unknown", "unknown")],
         ("return_type", "return.scalar-answer") => &[("Equal", "proven")],
@@ -391,6 +391,14 @@ fn predicate_holds(ctx: &Ctx, method_norm: &str, field: &str, prop: &str, rule: 
     let dtype = doc_arg.as_ref().and_then(|a| a.get("type")).cloned().unwrap_or(Value::Null);
     let dkind = dtype.get("kind").and_then(|v| v.as_str()).unwrap_or("?").to_string();
     match (prop, rule) {
+        ("required", "required.complete-absence") | ("operational", "operational.complete-absence") => {
+            verdict == "Equal"
+                && ctx.obs_methods.get(method_norm).is_some_and(|m| {
+                    m.get("closure_closed").and_then(|v| v.as_bool()) == Some(true)
+                        && m.get("handler_dump_ok").and_then(|v| v.as_bool()) == Some(true)
+                })
+                && refs.iter().any(|r| r == "attestation:method-closed")
+        }
         ("presence", "presence.direct") => {
             doc_arg.is_some()
                 && ctx.has_direct_read(method_norm, field)
@@ -915,6 +923,14 @@ fn main() {
                     if ctx.closed {
                         violations.push(format!("{lbl}: attestation:incomplete but observed IR is closed"));
                     }
+                } else if rt == "attestation:method-closed" {
+                    let ok = obs_methods.get(&mkey).is_some_and(|m| {
+                        m.get("closure_closed").and_then(|v| v.as_bool()) == Some(true)
+                            && m.get("handler_dump_ok").and_then(|v| v.as_bool()) == Some(true)
+                    });
+                    if !ok {
+                        violations.push(format!("{lbl}: attestation:method-closed but method closure not attested in observed IR"));
+                    }
                 } else if let Some(text) = rt.strip_prefix("tdlib:") {
                     let resolved = match rule.as_str() {
                         "operational.tdlib-dialog" => ctx.td_dialog_messages(&mkey).contains(text),
@@ -1198,7 +1214,7 @@ fn main() {
                                     .unwrap_or(false)
                             })
                         }).unwrap_or(false);
-                        if !(any_read && !has_file_read && ref_strs.iter().any(|r| r == "attestation:closed")) {
+                        if !(any_read && !has_file_read && ref_strs.iter().any(|r| r == "attestation:closed" || r == "attestation:method-closed")) {
                             violations.push(format!("{lbl}: multipart.negative-attested predicate does not hold"));
                         }
                     }
@@ -1242,6 +1258,14 @@ fn main() {
                     } else if rt == "attestation:incomplete" {
                         if ctx.closed {
                             violations.push(format!("{lbl}: attestation:incomplete but observed IR is closed"));
+                        }
+                    } else if rt == "attestation:method-closed" {
+                        let ok = obs_methods.get(&mkey).is_some_and(|m| {
+                            m.get("closure_closed").and_then(|v| v.as_bool()) == Some(true)
+                                && m.get("handler_dump_ok").and_then(|v| v.as_bool()) == Some(true)
+                        });
+                        if !ok {
+                            violations.push(format!("{lbl}: attestation:method-closed but method closure not attested in observed IR"));
                         }
                     } else if let Some(kind) = rt.strip_prefix("answer:") {
                         let aks: Vec<String> = om
