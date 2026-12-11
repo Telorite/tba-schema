@@ -380,7 +380,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 44/44 compiled mutants detected (incl.
+- Mutation campaign: 45/45 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
@@ -400,7 +400,8 @@ target/debug/compare \
   tlschema-notapplicable mutant M40, query-file-evidence
   mutant M41, helper-delegate-registration mutant M42,
   overload-exact-tier mutant M43, td-validation-needle
-  mutant M44, pool-candidate-overlap mutant M45)
+  mutant M44, pool-candidate-overlap mutant M45,
+  first-arg-query-test mutant M46)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/
@@ -529,12 +530,14 @@ target/debug/compare \
   (single-flip diff). Query-first Client-method callees now
   register as delegates (client-method set from
   Client.cpp), closing the update_allowed_update_types
-  expansion gap. Note the Query-first test is a substring
-  match on the rendered first argument, so a Client callee
-  whose first argument merely mentions a query variable
-  (send_request with a callback_query_id argument) also
-  registers - inert on this corpus (its merged facts carry
-  no arg reads), recorded here as a known imprecision.
+  expansion gap. The Query-first test is type-precise:
+  after unwrapping cast/cleanup and Slice/string
+  conversion constructions, the first argument must itself
+  be Query-typed or a member call on a Query-typed receiver
+  (substring fallback only when no type is recorded).
+  send_request no longer registers via callback_query_id
+  substring accidents; resolve_inline_query_results_
+  bot_usernames now registers in the answer* methods.
   Depth-2/3 nested positional stitching is implemented
   (unanimous-mapping rule, subtype frontier, branch-guard
   tie selection, gate-resolved member tracing for

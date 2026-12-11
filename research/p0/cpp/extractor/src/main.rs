@@ -2036,7 +2036,104 @@ fn handler_facts_from_objs_cm(
         let Some(callee) = callee_name(n) else { continue };
         let args = call_args(n, consts);
         let line = line_of(n);
-        let first_is_query = args.first().is_some_and(|a| a.contains("query"));
+        // Precise Query-first test: unwrapping cast/cleanup
+        // wrappers, the first argument is itself Query-typed
+        // (Query*/PromisedQueryPtr variable or query.get()
+        // result) or a member call on a Query-typed receiver
+        // (query->arg(...) feeding to_bool/get_* helpers).
+        // The old rendered-repr substring test false-
+        // positived on variables merely mentioning "query"
+        // (int64 callback_query_id made send_request
+        // register as a delegate), and a subtree search
+        // still false-positives when a request construction
+        // merely references the query variable deeper.
+        // Fallback to the substring test only when the
+        // unwrapped node carries no type at all (synthetic
+        // fixtures without qualTypes).
+        let first_is_query = {
+            fn unwrap_arg(a: &Value) -> &Value {
+                if matches!(kind(a), "ImplicitCastExpr" | "CXXBindTemporaryExpr" | "MaterializeTemporaryExpr" | "ExprWithCleanups" | "ParenExpr") {
+                    if let Some(inner0) = a.get("inner").and_then(|i| i.as_array()).and_then(|x| x.first()) {
+                        return unwrap_arg(inner0);
+                    }
+                }
+                // String/Slice conversion constructions wrap a
+                // member-call result: get_sticker_type(
+                // query->arg("sticker_type")) arrives as
+                // Slice{MutableSlice{query->arg(...)}}.
+                if matches!(kind(a), "CXXConstructExpr" | "CXXTemporaryObjectExpr") {
+                    // Only string/Slice conversion constructions
+                    // wrap a member-call result this way; object_ptr
+                    // conversions (send_request(make_object<..>))
+                    // must not descend into construction args.
+                    let ctype = a
+                        .get("type")
+                        .and_then(|t| t.get("qualType"))
+                        .and_then(|q| q.as_str())
+                        .unwrap_or("");
+                    if ctype.contains("Slice") || ctype.contains("string") {
+                        if let Some(first_arg) = a
+                            .get("inner")
+                            .and_then(|i| i.as_array())
+                            .and_then(|x| x.iter().find(|c| kind(c) != "CXXConstructorDecl"))
+                        {
+                            return unwrap_arg(first_arg);
+                        }
+                    }
+                }
+                a
+            }
+            let arg0 = n
+                .get("inner")
+                .and_then(|i| i.as_array())
+                .and_then(|a| a.get(1));
+            match arg0 {
+                Some(a0raw) => {
+                    let a0 = unwrap_arg(a0raw);
+                    let root_type = a0
+                        .get("type")
+                        .and_then(|t| t.get("qualType"))
+                        .and_then(|q| q.as_str())
+                        .unwrap_or("");
+                    if root_type.contains("Query") {
+                        true
+                    } else if kind(a0) == "CXXMemberCallExpr" {
+                        // Receiver of the member call: DeclRef
+                        // with Query qualType inside inner[0].
+                        let mut sub = Vec::new();
+                        if let Some(recv) = a0.get("inner").and_then(|i| i.as_array()).and_then(|x| x.first()) {
+                            walk(recv, &mut sub);
+                        }
+                        let mut has_typed = false;
+                        let mut any_query = false;
+                        for x in &sub {
+                            if kind(x) == "DeclRefExpr" {
+                                if let Some(q) = x
+                                    .get("type")
+                                    .and_then(|t| t.get("qualType"))
+                                    .and_then(|q| q.as_str())
+                                {
+                                    has_typed = true;
+                                    if q.contains("Query") {
+                                        any_query = true;
+                                    }
+                                }
+                            }
+                        }
+                        if has_typed {
+                            any_query
+                        } else {
+                            args.first().is_some_and(|a| a.contains("query"))
+                        }
+                    } else if !root_type.is_empty() {
+                        false
+                    } else {
+                        args.first().is_some_and(|a| a.contains("query"))
+                    }
+                }
+                None => args.first().is_some_and(|a| a.contains("query")),
+            }
+        };
         let resolved_helper = {
             let arity = args.len();
             // First-parameter family from the call's first arg type.
@@ -4202,6 +4299,36 @@ mod tests {
         let names = scan_client_method_names("td::Status Client::process_get_updates_query(PromisedQueryPtr &q) { Client::TdOnOkCallback x; }");
         assert!(names.contains("process_get_updates_query"));
         assert!(!names.iter().any(|n| n.starts_with('T')), "nested class names excluded: {names:?}");
+    }
+
+    #[test]
+    fn first_arg_query_test_uses_type_not_substring() {
+        // Registration of Query-first Client callees keys on
+        // the first argument's qualType, not on its rendered
+        // name: callback_query_id (int64) must not register
+        // send_request-style callees, while a renamed Query*
+        // parameter (named "qq") must.
+        let helpers: HashMap<String, String> = HashMap::new();
+        let consts: BTreeMap<String, i64> = BTreeMap::new();
+        let typed = |name: &str, qt: &str| {
+            json!({"kind": "DeclRefExpr", "referencedDecl": {"name": name}, "type": {"qualType": qt}})
+        };
+        let objs = vec![json!({"kind": "CXXMethodDecl", "name": "process_x_query", "inner": [
+            {"kind": "CompoundStmt", "inner": [
+                call("send_request", vec![typed("callback_query_id", "int64"), typed("qq", "const Query *")]),
+                call("update_allowed_update_types", vec![typed("qq", "const Query *")]),
+                call("update_allowed_update_types", vec![typed("callback_query_id", "int64")]),
+                // Request construction merely referencing the
+                // query variable deeper in the subtree must not
+                // register send_request (v2 subtree-search bug):
+                call("send_request", vec![call("make_object", vec![typed("qq", "const Query *")])])
+            ]}
+        ]})];
+        let client_methods: BTreeSet<String> =
+            ["send_request".to_string(), "update_allowed_update_types".to_string()].into_iter().collect();
+        let facts = handler_facts_from_objs_cm(&objs, &helpers, &consts, &|_| None, &client_methods);
+        assert!(facts.delegates.iter().any(|d| d == "update_allowed_update_types"), "Query*-typed arg registers: {:?}", facts.delegates);
+        assert!(!facts.delegates.iter().any(|d| d == "send_request"), "int64 arg mentioning query must not register: {:?}", facts.delegates);
     }
 
     #[test]

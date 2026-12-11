@@ -155,6 +155,9 @@ MUTANTS = [
     ("M45-pool-candidate-overlap-inverted", "src/bin/compare.rs",
      'arr(c, "fields").iter().any(|f| doc_args.contains(&norm_name(&s(f, "name"))))',
      'arr(c, "fields").iter().any(|f| !doc_args.contains(&norm_name(&s(f, "name"))))', 1),
+    ("M46-first-arg-query-test-disabled", "src/main.rs",
+     'root_type.contains("Query")',
+     'root_type.contains("QueryNever")', 1),
 ]
 
 

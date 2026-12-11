@@ -2836,21 +2836,6 @@
             "url",
             "cache_time"
           ]
-        },
-        {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
         }
       ],
       "call_sigs": [
@@ -2933,88 +2918,16 @@
           "families": "slice"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
+          "callee": "clamp",
           "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "max",
-          "arg0_type": "int",
-          "typesig": "int+int",
-          "families": "other+other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "process_check_error",
-          "arg0_type": "char*",
-          "typesig": "char*+char*+int",
+          "typesig": "int+int32+int32",
           "families": "other+other+other"
-        },
-        {
-          "callee": "ref",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
         },
         {
           "callee": "empty",
           "arg0_type": "",
           "typesig": "",
           "families": ""
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
-          "callee": "clamp",
-          "arg0_type": "int",
-          "typesig": "int+int32+int32",
-          "families": "other+other+other"
         },
         {
           "callee": "max",
@@ -3032,8 +2945,7 @@
       "full_mode_serializers": [],
       "gate_fields": [],
       "converted_fields": [
-        "callback_query_id",
-        "error"
+        "callback_query_id"
       ],
       "direct_request_types": [
         "answerCallbackQuery"
@@ -3105,7 +3017,6 @@
       "rejects": [],
       "delegates": [
         "get_integer_arg",
-        "send_request",
         "to_bool"
       ],
       "request_types": [
@@ -3181,21 +3092,6 @@
             null,
             null
           ]
-        },
-        {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
         }
       ],
       "call_sigs": [
@@ -3270,97 +3166,12 @@
           "arg0_type": "td::MutableSlice",
           "typesig": "td::MutableSlice",
           "families": "slice"
-        },
-        {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "str",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "max",
-          "arg0_type": "int",
-          "typesig": "int+int",
-          "families": "other+other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "process_check_error",
-          "arg0_type": "char*",
-          "typesig": "char*+char*+int",
-          "families": "other+other+other"
-        },
-        {
-          "callee": "ref",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "empty",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
         }
       ],
       "full_mode_serializers": [],
       "gate_fields": [],
       "converted_fields": [
-        "chat_join_request_query_id",
-        "error"
+        "chat_join_request_query_id"
       ],
       "direct_request_types": [
         "ChatJoinRequestResult",
@@ -3402,9 +3213,7 @@
           ]
         }
       ],
-      "delegates": [
-        "send_request"
-      ],
+      "delegates": [],
       "request_types": [
         "ChatJoinRequestResult",
         "answerChatJoinRequestQuery",
@@ -3441,21 +3250,6 @@
           "fields": [
             "custom_query_id",
             "data"
-          ]
-        },
-        {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
           ]
         }
       ],
@@ -3507,91 +3301,12 @@
           "arg0_type": "Slice",
           "typesig": "Slice",
           "families": "slice"
-        },
-        {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "max",
-          "arg0_type": "int",
-          "typesig": "int+int",
-          "families": "other+other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "process_check_error",
-          "arg0_type": "char*",
-          "typesig": "char*+char*+int",
-          "families": "other+other+other"
-        },
-        {
-          "callee": "ref",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "empty",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
         }
       ],
       "full_mode_serializers": [],
       "gate_fields": [],
       "converted_fields": [
-        "custom_query_id",
-        "error"
+        "custom_query_id"
       ],
       "direct_request_types": [
         "answerCustomQuery"
@@ -3621,9 +3336,7 @@
       ],
       "downstream_arg_reads": [],
       "rejects": [],
-      "delegates": [
-        "send_request"
-      ],
+      "delegates": [],
       "request_types": [
         "answerCustomQuery",
         "error"
@@ -3634,9 +3347,11 @@
     },
     {
       "callbacks": [
-        "TdOnAnswerWebAppQueryCallback"
+        "TdOnAnswerWebAppQueryCallback",
+        "TdOnResolveBotUsernameCallback"
       ],
       "callback_result_types": [
+        "chat",
         "inlineMessageId"
       ],
       "answer_kinds": [],
@@ -3674,18 +3389,17 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
+          "ctor": "searchPublicChat",
+          "line": 9808,
           "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
+            "PromisedQueryPtr",
+            "td::Promise<PromisedQueryPtr>"
           ],
           "direct": false,
-          "origin": "send_request",
+          "origin": "resolve_bot_usernames",
           "guards": [],
           "fields": [
-            null,
-            "error"
+            null
           ]
         },
         {
@@ -6693,82 +6407,112 @@
           "families": "slice"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "str",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "max",
-          "arg0_type": "int",
-          "typesig": "int+int",
-          "families": "other+other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "ref",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
           "callee": "empty",
           "arg0_type": "",
           "typesig": "",
           "families": ""
         },
         {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
+          "callee": "fix_inline_query_results_bot_user_ids",
+          "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
+          "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
+          "families": "query"
+        },
+        {
+          "callee": "is_ok",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "lambda",
+          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9839:36)",
+          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9839:36)",
+          "families": "other"
+        },
+        {
+          "callee": "move",
+          "arg0_type": "OnInlineQueryResultsResolved",
+          "typesig": "OnInlineQueryResultsResolved",
+          "families": "query"
+        },
+        {
+          "callee": "move",
+          "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
+          "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
+          "families": "query"
+        },
+        {
+          "callee": "move_as_ok",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "resolve_bot_usernames",
+          "arg0_type": "PromisedQueryPtr",
+          "typesig": "PromisedQueryPtr+Promise<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>",
+          "families": "query+query"
+        },
+        {
+          "callee": "begin",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "clear",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "end",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "make_object",
+          "arg0_type": "std::basic_string<char>",
+          "typesig": "std::basic_string<char>",
+          "families": "other"
+        },
+        {
+          "callee": "make_unique",
+          "arg0_type": "telegram_bot_api::Client*",
+          "typesig": "telegram_bot_api::Client*+std::basic_string<char>",
+          "families": "other+other"
+        },
+        {
+          "callee": "move",
+          "arg0_type": "td::Promise<PromisedQueryPtr>",
+          "typesig": "td::Promise<PromisedQueryPtr>",
+          "families": "query"
+        },
+        {
+          "callee": "push_back",
+          "arg0_type": "value_type",
+          "typesig": "value_type",
+          "families": "other"
+        },
+        {
+          "callee": "downcast_call",
+          "arg0_type": "td::td_api::InputInlineQueryResult",
+          "typesig": "td::td_api::InputInlineQueryResult+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9793:18)",
+          "families": "query+other"
+        },
+        {
+          "callee": "fix_reply_markup_bot_user_ids",
+          "arg0_type": "<dependenttype>",
+          "typesig": "<dependenttype>",
+          "families": "other"
+        },
+        {
+          "callee": "fix_reply_markup_bot_user_ids",
+          "arg0_type": "object_ptr<ReplyMarkup>",
+          "typesig": "object_ptr<ReplyMarkup>",
+          "families": "other"
         },
         {
           "callee": "Error",
@@ -6807,13 +6551,13 @@
           "families": ""
         },
         {
-          "callee": "move_as_ok",
+          "callee": "operator int",
           "arg0_type": "",
           "typesig": "",
           "families": ""
         },
         {
-          "callee": "operator int",
+          "callee": "ref",
           "arg0_type": "",
           "typesig": "",
           "families": ""
@@ -7133,12 +6877,6 @@
         {
           "callee": "make_object",
           "arg0_type": "std::basic_string<char>",
-          "typesig": "std::basic_string<char>",
-          "families": "other"
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "std::basic_string<char>",
           "typesig": "std::basic_string<char>+object_ptr<td::td_api::inlineQueryResultsButtonTypeStartBot>",
           "families": "other+query"
         },
@@ -7153,18 +6891,6 @@
           "arg0_type": "td::JsonValue",
           "typesig": "td::JsonValue",
           "families": "jsonvalue"
-        },
-        {
-          "callee": "begin",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "end",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
         },
         {
           "callee": "func",
@@ -7467,12 +7193,6 @@
           "families": "slice"
         },
         {
-          "callee": "clear",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
           "callee": "get_array",
           "arg0_type": "typenamestd::remove_reference<td::JsonValue>::type",
           "typesig": "typenamestd::remove_reference<td::JsonValue>::type+td::Slice+td::Result<td_api::object_ptr<td_api::keyboardButton>>(*)(td::JsonValue)",
@@ -7719,6 +7439,12 @@
           "families": "other"
         },
         {
+          "callee": "str",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
           "callee": "make_object",
           "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::formattedText>>::type",
           "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::formattedText>>::type+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::linkPreviewOptions>>::type+bool",
@@ -7861,12 +7587,6 @@
           "arg0_type": "object_ptr<td::td_api::dateTimeFormattingTypeAbsolute>",
           "typesig": "object_ptr<td::td_api::dateTimeFormattingTypeAbsolute>",
           "families": "other"
-        },
-        {
-          "callee": "is_ok",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
         },
         {
           "callee": "check_utf8",
@@ -8553,12 +8273,6 @@
           "families": "other"
         },
         {
-          "callee": "push_back",
-          "arg0_type": "value_type",
-          "typesig": "value_type",
-          "families": "other"
-        },
-        {
           "callee": "make_object",
           "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputPageBlock>,std::allocator<td::tl::unique_ptr<td::td_api::InputPageBlock>>>>::type",
           "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputPageBlock>,std::allocator<td::tl::unique_ptr<td::td_api::InputPageBlock>>>>::type+bool+bool+int+std::basic_string<char>",
@@ -8666,7 +8380,6 @@
       "converted_fields": [
         "guest_query_id",
         "result",
-        "error",
         "input_message_text",
         "location",
         "object",
@@ -8739,9 +8452,9 @@
         },
         {
           "field": "disable_web_page_preview",
-          "helper": "get_link_preview_options/1:other",
+          "helper": "to_bool",
           "args": [
-            "ref:to_bool+ref:query+str:disable_web_page_preview"
+            "ref:query+str:disable_web_page_preview"
           ],
           "line": 12607,
           "via": "get_inline_query_result->get_link_preview_options"
@@ -8836,12 +8549,12 @@
       "delegates": [
         "get_inline_query_result",
         "process_check_error",
-        "send_request"
+        "resolve_inline_query_results_bot_usernames"
       ],
       "request_types": [
         "InputInlineQueryResult",
         "answerGuestQuery",
-        "error",
+        "searchPublicChat",
         "InputMessageContent",
         "ReplyMarkup",
         "contact",
@@ -8909,6 +8622,7 @@
         "buttonStylePrimary",
         "buttonStyleSuccess",
         "TextParseMode",
+        "error",
         "parseTextEntities",
         "textEntity",
         "textParseModeHTML",
@@ -9014,6 +8728,7 @@
         "richTextUnderline",
         "richTextUrl",
         "richTexts",
+        "chat",
         "inlineMessageId"
       ],
       "response_serializers": [
@@ -9024,9 +8739,12 @@
     },
     {
       "callbacks": [
-        "TdOnOkQueryCallback"
+        "TdOnOkQueryCallback",
+        "TdOnResolveBotUsernameCallback"
       ],
-      "callback_result_types": [],
+      "callback_result_types": [
+        "chat"
+      ],
       "answer_kinds": [
         "true"
       ],
@@ -9105,18 +8823,17 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
+          "ctor": "searchPublicChat",
+          "line": 9808,
           "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
+            "PromisedQueryPtr",
+            "td::Promise<PromisedQueryPtr>"
           ],
           "direct": false,
-          "origin": "send_request",
+          "origin": "resolve_bot_usernames",
           "guards": [],
           "fields": [
-            null,
-            "error"
+            null
           ]
         },
         {
@@ -12166,52 +11883,82 @@
           "families": "slice"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
+          "callee": "fix_inline_query_results_bot_user_ids",
+          "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
+          "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
+          "families": "query"
         },
         {
-          "callee": "get_closing_error",
+          "callee": "is_ok",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "lambda",
+          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9839:36)",
+          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9839:36)",
+          "families": "other"
+        },
+        {
+          "callee": "move",
+          "arg0_type": "OnInlineQueryResultsResolved",
+          "typesig": "OnInlineQueryResultsResolved",
+          "families": "query"
+        },
+        {
+          "callee": "move",
+          "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
+          "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
+          "families": "query"
+        },
+        {
+          "callee": "move_as_ok",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "resolve_bot_usernames",
+          "arg0_type": "PromisedQueryPtr",
+          "typesig": "PromisedQueryPtr+Promise<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>",
+          "families": "query+query"
+        },
+        {
+          "callee": "begin",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "clear",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "end",
           "arg0_type": "",
           "typesig": "",
           "families": ""
         },
         {
           "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
+          "arg0_type": "std::basic_string<char>",
+          "typesig": "std::basic_string<char>",
+          "families": "other"
+        },
+        {
+          "callee": "make_unique",
+          "arg0_type": "telegram_bot_api::Client*",
+          "typesig": "telegram_bot_api::Client*+std::basic_string<char>",
           "families": "other+other"
         },
         {
           "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
+          "arg0_type": "td::Promise<PromisedQueryPtr>",
+          "typesig": "td::Promise<PromisedQueryPtr>",
           "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "max",
-          "arg0_type": "int",
-          "typesig": "int+int",
-          "families": "other+other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
         },
         {
           "callee": "process_check_error",
@@ -12220,22 +11967,34 @@
           "families": "other+other+other"
         },
         {
-          "callee": "ref",
+          "callee": "push_back",
+          "arg0_type": "value_type",
+          "typesig": "value_type",
+          "families": "other"
+        },
+        {
+          "callee": "size",
           "arg0_type": "",
           "typesig": "",
           "families": ""
         },
         {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
+          "callee": "downcast_call",
+          "arg0_type": "td::td_api::InputInlineQueryResult",
+          "typesig": "td::td_api::InputInlineQueryResult+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9793:18)",
           "families": "query+other"
         },
         {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
+          "callee": "fix_reply_markup_bot_user_ids",
+          "arg0_type": "<dependenttype>",
+          "typesig": "<dependenttype>",
+          "families": "other"
+        },
+        {
+          "callee": "fix_reply_markup_bot_user_ids",
+          "arg0_type": "object_ptr<ReplyMarkup>",
+          "typesig": "object_ptr<ReplyMarkup>",
+          "families": "other"
         },
         {
           "callee": "clamp",
@@ -12288,12 +12047,6 @@
         {
           "callee": "make_object",
           "arg0_type": "std::basic_string<char>",
-          "typesig": "std::basic_string<char>",
-          "families": "other"
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "std::basic_string<char>",
           "typesig": "std::basic_string<char>+object_ptr<td::td_api::inlineQueryResultsButtonTypeStartBot>",
           "families": "other+query"
         },
@@ -12340,13 +12093,13 @@
           "families": ""
         },
         {
-          "callee": "move_as_ok",
+          "callee": "operator int",
           "arg0_type": "",
           "typesig": "",
           "families": ""
         },
         {
-          "callee": "operator int",
+          "callee": "ref",
           "arg0_type": "",
           "typesig": "",
           "families": ""
@@ -12632,18 +12385,6 @@
           "arg0_type": "td::tl::unique_ptr<td::td_api::venue>",
           "typesig": "td::tl::unique_ptr<td::td_api::venue>",
           "families": "other"
-        },
-        {
-          "callee": "begin",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "end",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
         },
         {
           "callee": "func",
@@ -12938,12 +12679,6 @@
           "arg0_type": "Slice",
           "typesig": "Slice",
           "families": "slice"
-        },
-        {
-          "callee": "clear",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
         },
         {
           "callee": "get_array",
@@ -13270,12 +13005,6 @@
           "families": "other"
         },
         {
-          "callee": "size",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
           "callee": "get_required_int_field",
           "arg0_type": "Slice",
           "typesig": "Slice",
@@ -13334,12 +13063,6 @@
           "arg0_type": "object_ptr<td::td_api::dateTimeFormattingTypeAbsolute>",
           "typesig": "object_ptr<td::td_api::dateTimeFormattingTypeAbsolute>",
           "families": "other"
-        },
-        {
-          "callee": "is_ok",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
         },
         {
           "callee": "check_utf8",
@@ -14020,12 +13743,6 @@
           "families": "other"
         },
         {
-          "callee": "push_back",
-          "arg0_type": "value_type",
-          "typesig": "value_type",
-          "families": "other"
-        },
-        {
           "callee": "make_object",
           "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputPageBlock>,std::allocator<td::tl::unique_ptr<td::td_api::InputPageBlock>>>>::type",
           "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputPageBlock>,std::allocator<td::tl::unique_ptr<td::td_api::InputPageBlock>>>>::type+bool+bool+int+std::basic_string<char>",
@@ -14133,7 +13850,6 @@
       "converted_fields": [
         "inline_query_id",
         "results",
-        "error",
         "object",
         "button",
         "input_message_text",
@@ -14284,9 +14000,9 @@
         },
         {
           "field": "disable_web_page_preview",
-          "helper": "get_link_preview_options/1:other",
+          "helper": "to_bool",
           "args": [
-            "ref:to_bool+ref:query+str:disable_web_page_preview"
+            "ref:query+str:disable_web_page_preview"
           ],
           "line": 12607,
           "via": "get_inline_query_results->get_inline_query_result->get_link_preview_options"
@@ -14382,7 +14098,7 @@
         "get_inline_query_results",
         "get_inline_query_results_button",
         "get_integer_arg",
-        "send_request",
+        "resolve_inline_query_results_bot_usernames",
         "to_bool"
       ],
       "request_types": [
@@ -14390,7 +14106,7 @@
         "answerInlineQuery",
         "inlineQueryResultsButton",
         "inlineQueryResultsButtonTypeStartBot",
-        "error",
+        "searchPublicChat",
         "inlineQueryResultsButtonTypeWebApp",
         "InputMessageContent",
         "ReplyMarkup",
@@ -14456,6 +14172,7 @@
         "buttonStylePrimary",
         "buttonStyleSuccess",
         "TextParseMode",
+        "error",
         "parseTextEntities",
         "textEntity",
         "textParseModeHTML",
@@ -14560,7 +14277,8 @@
         "richTextTonAddress",
         "richTextUnderline",
         "richTextUrl",
-        "richTexts"
+        "richTexts",
+        "chat"
       ],
       "response_serializers": [],
       "dependencies": [],
@@ -14590,21 +14308,6 @@
           "fields": [
             "pre_checkout_query_id",
             null
-          ]
-        },
-        {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
           ]
         }
       ],
@@ -14706,70 +14409,10 @@
           "families": "slice"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
+          "callee": "Error",
           "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "max",
-          "arg0_type": "int",
-          "typesig": "int+int",
-          "families": "other+other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "process_check_error",
-          "arg0_type": "char*",
-          "typesig": "char*+char*+int",
-          "families": "other+other+other"
-        },
-        {
-          "callee": "ref",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
+          "typesig": "int+Slice",
+          "families": "other+slice"
         },
         {
           "callee": "empty",
@@ -14778,23 +14421,16 @@
           "families": ""
         },
         {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
-          "callee": "Error",
-          "arg0_type": "int",
-          "typesig": "int+Slice",
-          "families": "other+slice"
+          "callee": "ref",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
         }
       ],
       "full_mode_serializers": [],
       "gate_fields": [],
       "converted_fields": [
-        "pre_checkout_query_id",
-        "error"
+        "pre_checkout_query_id"
       ],
       "direct_request_types": [
         "answerPreCheckoutQuery"
@@ -14845,7 +14481,6 @@
       "rejects": [],
       "delegates": [
         "get_required_string_arg",
-        "send_request",
         "to_bool"
       ],
       "request_types": [
@@ -14881,21 +14516,6 @@
             "shipping_query_id",
             null,
             null
-          ]
-        },
-        {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
           ]
         }
       ],
@@ -15009,84 +14629,6 @@
           "families": "slice"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "max",
-          "arg0_type": "int",
-          "typesig": "int+int",
-          "families": "other+other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "process_check_error",
-          "arg0_type": "char*",
-          "typesig": "char*+char*+int",
-          "families": "other+other+other"
-        },
-        {
-          "callee": "ref",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "empty",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "Error",
           "arg0_type": "int",
           "typesig": "int+Slice",
@@ -15124,6 +14666,18 @@
         },
         {
           "callee": "operator int",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "empty",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "ref",
           "arg0_type": "",
           "typesig": "",
           "families": ""
@@ -15426,8 +14980,7 @@
       "full_mode_serializers": [],
       "gate_fields": [],
       "converted_fields": [
-        "shipping_query_id",
-        "error"
+        "shipping_query_id"
       ],
       "direct_request_types": [
         "answerShippingQuery",
@@ -15491,13 +15044,11 @@
       "delegates": [
         "get_required_string_arg",
         "get_shipping_options",
-        "send_request",
         "to_bool"
       ],
       "request_types": [
         "answerShippingQuery",
         "shippingOption",
-        "error",
         "InputInlineQueryResult",
         "InputMessageContent",
         "InputPageBlock",
@@ -15506,7 +15057,8 @@
         "inputPaidMedia",
         "inputPollOption",
         "inputRichMessageMedia",
-        "newSticker"
+        "newSticker",
+        "error"
       ],
       "response_serializers": [],
       "dependencies": [],
@@ -15514,9 +15066,11 @@
     },
     {
       "callbacks": [
-        "TdOnAnswerWebAppQueryCallback"
+        "TdOnAnswerWebAppQueryCallback",
+        "TdOnResolveBotUsernameCallback"
       ],
       "callback_result_types": [
+        "chat",
         "inlineMessageId"
       ],
       "answer_kinds": [],
@@ -15554,18 +15108,17 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
+          "ctor": "searchPublicChat",
+          "line": 9808,
           "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
+            "PromisedQueryPtr",
+            "td::Promise<PromisedQueryPtr>"
           ],
           "direct": false,
-          "origin": "send_request",
+          "origin": "resolve_bot_usernames",
           "guards": [],
           "fields": [
-            null,
-            "error"
+            null
           ]
         },
         {
@@ -18573,76 +18126,112 @@
           "families": ""
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "max",
-          "arg0_type": "int",
-          "typesig": "int+int",
-          "families": "other+other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "ref",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
           "callee": "empty",
           "arg0_type": "",
           "typesig": "",
           "families": ""
         },
         {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
+          "callee": "fix_inline_query_results_bot_user_ids",
+          "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
+          "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
+          "families": "query"
+        },
+        {
+          "callee": "is_ok",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "lambda",
+          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9839:36)",
+          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9839:36)",
+          "families": "other"
+        },
+        {
+          "callee": "move",
+          "arg0_type": "OnInlineQueryResultsResolved",
+          "typesig": "OnInlineQueryResultsResolved",
+          "families": "query"
+        },
+        {
+          "callee": "move",
+          "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
+          "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
+          "families": "query"
+        },
+        {
+          "callee": "move_as_ok",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "resolve_bot_usernames",
+          "arg0_type": "PromisedQueryPtr",
+          "typesig": "PromisedQueryPtr+Promise<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>",
+          "families": "query+query"
+        },
+        {
+          "callee": "begin",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "clear",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "end",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "make_object",
+          "arg0_type": "std::basic_string<char>",
+          "typesig": "std::basic_string<char>",
+          "families": "other"
+        },
+        {
+          "callee": "make_unique",
+          "arg0_type": "telegram_bot_api::Client*",
+          "typesig": "telegram_bot_api::Client*+std::basic_string<char>",
+          "families": "other+other"
+        },
+        {
+          "callee": "move",
+          "arg0_type": "td::Promise<PromisedQueryPtr>",
+          "typesig": "td::Promise<PromisedQueryPtr>",
+          "families": "query"
+        },
+        {
+          "callee": "push_back",
+          "arg0_type": "value_type",
+          "typesig": "value_type",
+          "families": "other"
+        },
+        {
+          "callee": "downcast_call",
+          "arg0_type": "td::td_api::InputInlineQueryResult",
+          "typesig": "td::td_api::InputInlineQueryResult+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9793:18)",
+          "families": "query+other"
+        },
+        {
+          "callee": "fix_reply_markup_bot_user_ids",
+          "arg0_type": "<dependenttype>",
+          "typesig": "<dependenttype>",
+          "families": "other"
+        },
+        {
+          "callee": "fix_reply_markup_bot_user_ids",
+          "arg0_type": "object_ptr<ReplyMarkup>",
+          "typesig": "object_ptr<ReplyMarkup>",
+          "families": "other"
         },
         {
           "callee": "Error",
@@ -18681,13 +18270,13 @@
           "families": ""
         },
         {
-          "callee": "move_as_ok",
+          "callee": "operator int",
           "arg0_type": "",
           "typesig": "",
           "families": ""
         },
         {
-          "callee": "operator int",
+          "callee": "ref",
           "arg0_type": "",
           "typesig": "",
           "families": ""
@@ -19007,12 +18596,6 @@
         {
           "callee": "make_object",
           "arg0_type": "std::basic_string<char>",
-          "typesig": "std::basic_string<char>",
-          "families": "other"
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "std::basic_string<char>",
           "typesig": "std::basic_string<char>+object_ptr<td::td_api::inlineQueryResultsButtonTypeStartBot>",
           "families": "other+query"
         },
@@ -19027,18 +18610,6 @@
           "arg0_type": "td::JsonValue",
           "typesig": "td::JsonValue",
           "families": "jsonvalue"
-        },
-        {
-          "callee": "begin",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "end",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
         },
         {
           "callee": "func",
@@ -19339,12 +18910,6 @@
           "arg0_type": "td::MutableSlice",
           "typesig": "td::MutableSlice",
           "families": "slice"
-        },
-        {
-          "callee": "clear",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
         },
         {
           "callee": "get_array",
@@ -19735,12 +19300,6 @@
           "arg0_type": "object_ptr<td::td_api::dateTimeFormattingTypeAbsolute>",
           "typesig": "object_ptr<td::td_api::dateTimeFormattingTypeAbsolute>",
           "families": "other"
-        },
-        {
-          "callee": "is_ok",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
         },
         {
           "callee": "check_utf8",
@@ -20427,12 +19986,6 @@
           "families": "other"
         },
         {
-          "callee": "push_back",
-          "arg0_type": "value_type",
-          "typesig": "value_type",
-          "families": "other"
-        },
-        {
           "callee": "make_object",
           "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputPageBlock>,std::allocator<td::tl::unique_ptr<td::td_api::InputPageBlock>>>>::type",
           "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputPageBlock>,std::allocator<td::tl::unique_ptr<td::td_api::InputPageBlock>>>>::type+bool+bool+int+std::basic_string<char>",
@@ -20539,7 +20092,6 @@
       "gate_fields": [],
       "converted_fields": [
         "result",
-        "error",
         "input_message_text",
         "location",
         "object",
@@ -20612,9 +20164,9 @@
         },
         {
           "field": "disable_web_page_preview",
-          "helper": "get_link_preview_options/1:other",
+          "helper": "to_bool",
           "args": [
-            "ref:to_bool+ref:query+str:disable_web_page_preview"
+            "ref:query+str:disable_web_page_preview"
           ],
           "line": 12607,
           "via": "get_inline_query_result->get_link_preview_options"
@@ -20709,12 +20261,12 @@
       "delegates": [
         "get_inline_query_result",
         "process_check_error",
-        "send_request"
+        "resolve_inline_query_results_bot_usernames"
       ],
       "request_types": [
         "InputInlineQueryResult",
         "answerWebAppQuery",
-        "error",
+        "searchPublicChat",
         "InputMessageContent",
         "ReplyMarkup",
         "contact",
@@ -20782,6 +20334,7 @@
         "buttonStylePrimary",
         "buttonStyleSuccess",
         "TextParseMode",
+        "error",
         "parseTextEntities",
         "textEntity",
         "textParseModeHTML",
@@ -20887,6 +20440,7 @@
         "richTextUnderline",
         "richTextUrl",
         "richTexts",
+        "chat",
         "inlineMessageId"
       ],
       "response_serializers": [
@@ -20919,21 +20473,6 @@
           "fields": [
             "widget_query_id",
             "data"
-          ]
-        },
-        {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
           ]
         }
       ],
@@ -20985,91 +20524,12 @@
           "arg0_type": "Slice",
           "typesig": "Slice",
           "families": "slice"
-        },
-        {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "max",
-          "arg0_type": "int",
-          "typesig": "int+int",
-          "families": "other+other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "process_check_error",
-          "arg0_type": "char*",
-          "typesig": "char*+char*+int",
-          "families": "other+other+other"
-        },
-        {
-          "callee": "ref",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "empty",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
         }
       ],
       "full_mode_serializers": [],
       "gate_fields": [],
       "converted_fields": [
-        "widget_query_id",
-        "error"
+        "widget_query_id"
       ],
       "direct_request_types": [
         "answerWidgetQuery"
@@ -21099,9 +20559,7 @@
       ],
       "downstream_arg_reads": [],
       "rejects": [],
-      "delegates": [
-        "send_request"
-      ],
+      "delegates": [],
       "request_types": [
         "answerWidgetQuery",
         "error"
@@ -30910,21 +30368,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -32987,60 +32430,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -33530,7 +32919,6 @@
         "style",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -74475,9 +73863,9 @@
         },
         {
           "field": "disable_web_page_preview",
-          "helper": "get_link_preview_options/1:other",
+          "helper": "to_bool",
           "args": [
-            "ref:to_bool+ref:query+str:disable_web_page_preview"
+            "ref:query+str:disable_web_page_preview"
           ],
           "line": 12607,
           "via": "get_input_message_text->get_link_preview_options"
@@ -96879,9 +96267,9 @@
         },
         {
           "field": "disable_web_page_preview",
-          "helper": "get_link_preview_options/1:other",
+          "helper": "to_bool",
           "args": [
-            "ref:to_bool+ref:query+str:disable_web_page_preview"
+            "ref:query+str:disable_web_page_preview"
           ],
           "line": 12607,
           "via": "get_input_message_text->get_link_preview_options"
@@ -103702,21 +103090,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -105737,60 +105110,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -106280,7 +105599,6 @@
         "entity",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -151340,9 +150658,11 @@
     },
     {
       "callbacks": [
-        "TdOnSavePreparedInlineMessageCallback"
+        "TdOnSavePreparedInlineMessageCallback",
+        "TdOnResolveBotUsernameCallback"
       ],
       "callback_result_types": [
+        "chat",
         "preparedInlineMessageId"
       ],
       "answer_kinds": [],
@@ -151394,6 +150714,20 @@
           "fields": [
             "user_id",
             null,
+            null
+          ]
+        },
+        {
+          "ctor": "searchPublicChat",
+          "line": 9808,
+          "sig": [
+            "PromisedQueryPtr",
+            "td::Promise<PromisedQueryPtr>"
+          ],
+          "direct": false,
+          "origin": "resolve_bot_usernames",
+          "guards": [],
+          "fields": [
             null
           ]
         },
@@ -154438,6 +153772,114 @@
           "families": "slice"
         },
         {
+          "callee": "empty",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "fix_inline_query_results_bot_user_ids",
+          "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
+          "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
+          "families": "query"
+        },
+        {
+          "callee": "is_ok",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "lambda",
+          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9839:36)",
+          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9839:36)",
+          "families": "other"
+        },
+        {
+          "callee": "move",
+          "arg0_type": "OnInlineQueryResultsResolved",
+          "typesig": "OnInlineQueryResultsResolved",
+          "families": "query"
+        },
+        {
+          "callee": "move",
+          "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
+          "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>,std::allocator<td::tl::unique_ptr<td::td_api::InputInlineQueryResult>>>>::type",
+          "families": "query"
+        },
+        {
+          "callee": "move_as_ok",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "resolve_bot_usernames",
+          "arg0_type": "PromisedQueryPtr",
+          "typesig": "PromisedQueryPtr+Promise<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>",
+          "families": "query+query"
+        },
+        {
+          "callee": "begin",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "clear",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "end",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
+        },
+        {
+          "callee": "make_object",
+          "arg0_type": "std::basic_string<char>",
+          "typesig": "std::basic_string<char>",
+          "families": "other"
+        },
+        {
+          "callee": "make_unique",
+          "arg0_type": "telegram_bot_api::Client*",
+          "typesig": "telegram_bot_api::Client*+std::basic_string<char>",
+          "families": "other+other"
+        },
+        {
+          "callee": "move",
+          "arg0_type": "td::Promise<PromisedQueryPtr>",
+          "typesig": "td::Promise<PromisedQueryPtr>",
+          "families": "query"
+        },
+        {
+          "callee": "push_back",
+          "arg0_type": "value_type",
+          "typesig": "value_type",
+          "families": "other"
+        },
+        {
+          "callee": "downcast_call",
+          "arg0_type": "td::td_api::InputInlineQueryResult",
+          "typesig": "td::td_api::InputInlineQueryResult+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9793:18)",
+          "families": "query+other"
+        },
+        {
+          "callee": "fix_reply_markup_bot_user_ids",
+          "arg0_type": "<dependenttype>",
+          "typesig": "<dependenttype>",
+          "families": "other"
+        },
+        {
+          "callee": "fix_reply_markup_bot_user_ids",
+          "arg0_type": "object_ptr<ReplyMarkup>",
+          "typesig": "object_ptr<ReplyMarkup>",
+          "families": "other"
+        },
+        {
           "callee": "Error",
           "arg0_type": "int",
           "typesig": "int+Slice",
@@ -154460,24 +153902,6 @@
           "arg0_type": "Slice",
           "typesig": "Slice",
           "families": "slice"
-        },
-        {
-          "callee": "begin",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "empty",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "end",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
         },
         {
           "callee": "get_array",
@@ -154508,12 +153932,6 @@
           "arg0_type": "td::vector<int64>",
           "typesig": "td::vector<int64>",
           "families": "other"
-        },
-        {
-          "callee": "move_as_ok",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
         },
         {
           "callee": "ok",
@@ -155124,12 +154542,6 @@
         {
           "callee": "make_object",
           "arg0_type": "std::basic_string<char>",
-          "typesig": "std::basic_string<char>",
-          "families": "other"
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "std::basic_string<char>",
           "typesig": "std::basic_string<char>+object_ptr<td::td_api::inlineQueryResultsButtonTypeStartBot>",
           "families": "other+query"
         },
@@ -155174,12 +154586,6 @@
           "arg0_type": "Slice",
           "typesig": "Slice",
           "families": "slice"
-        },
-        {
-          "callee": "clear",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
         },
         {
           "callee": "get_array",
@@ -155558,12 +154964,6 @@
           "arg0_type": "object_ptr<td::td_api::dateTimeFormattingTypeAbsolute>",
           "typesig": "object_ptr<td::td_api::dateTimeFormattingTypeAbsolute>",
           "families": "other"
-        },
-        {
-          "callee": "is_ok",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
         },
         {
           "callee": "check_utf8",
@@ -156250,12 +155650,6 @@
           "families": "other"
         },
         {
-          "callee": "push_back",
-          "arg0_type": "value_type",
-          "typesig": "value_type",
-          "families": "other"
-        },
-        {
           "callee": "make_object",
           "arg0_type": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputPageBlock>,std::allocator<td::tl::unique_ptr<td::td_api::InputPageBlock>>>>::type",
           "typesig": "typenamestd::remove_reference<std::vector<td::tl::unique_ptr<td::td_api::InputPageBlock>,std::allocator<td::tl::unique_ptr<td::td_api::InputPageBlock>>>>::type+bool+bool+int+std::basic_string<char>",
@@ -156502,9 +155896,9 @@
         },
         {
           "field": "disable_web_page_preview",
-          "helper": "get_link_preview_options/1:other",
+          "helper": "to_bool",
           "args": [
-            "ref:to_bool+ref:query+str:disable_web_page_preview"
+            "ref:query+str:disable_web_page_preview"
           ],
           "line": 12607,
           "via": "get_inline_query_result->get_link_preview_options"
@@ -156600,12 +155994,14 @@
         "get_inline_query_result",
         "get_user_id",
         "process_check_error",
+        "resolve_inline_query_results_bot_usernames",
         "to_bool"
       ],
       "request_types": [
         "InputInlineQueryResult",
         "savePreparedInlineMessage",
         "targetChatTypes",
+        "searchPublicChat",
         "InputMessageContent",
         "InputPageBlock",
         "inlineKeyboardButton",
@@ -156778,6 +156174,7 @@
         "richTextUnderline",
         "richTextUrl",
         "richTexts",
+        "chat",
         "preparedInlineMessageId"
       ],
       "response_serializers": [
@@ -159405,21 +158802,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -161454,60 +160836,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -161936,7 +161264,6 @@
         "style",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -164110,21 +163437,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -166159,60 +165471,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -166641,7 +165899,6 @@
         "style",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -168439,21 +167696,6 @@
             null,
             "web_app_url"
           ]
-        },
-        {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
         }
       ],
       "call_sigs": [
@@ -168536,70 +167778,10 @@
           "families": "slice"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
+          "callee": "Error",
           "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "max",
-          "arg0_type": "int",
-          "typesig": "int+int",
-          "families": "other+other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "process_check_error",
-          "arg0_type": "char*",
-          "typesig": "char*+char*+int",
-          "families": "other+other+other"
-        },
-        {
-          "callee": "ref",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
+          "typesig": "int+Slice",
+          "families": "other+slice"
         },
         {
           "callee": "empty",
@@ -168608,23 +167790,16 @@
           "families": ""
         },
         {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
-          "callee": "Error",
-          "arg0_type": "int",
-          "typesig": "int+Slice",
-          "families": "other+slice"
+          "callee": "ref",
+          "arg0_type": "",
+          "typesig": "",
+          "families": ""
         }
       ],
       "full_mode_serializers": [],
       "gate_fields": [],
       "converted_fields": [
-        "chat_join_request_query_id",
-        "error"
+        "chat_join_request_query_id"
       ],
       "direct_request_types": [
         "answerChatJoinRequestQuery"
@@ -168656,8 +167831,7 @@
       "downstream_arg_reads": [],
       "rejects": [],
       "delegates": [
-        "get_required_string_arg",
-        "send_request"
+        "get_required_string_arg"
       ],
       "request_types": [
         "answerChatJoinRequestQuery",
@@ -170222,21 +169396,6 @@
             null,
             null,
             null
-          ]
-        },
-        {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
           ]
         },
         {
@@ -172214,60 +171373,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -172700,7 +171805,6 @@
         "style",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -174655,21 +173759,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -176596,60 +175685,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -177081,7 +176116,6 @@
         "entity",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -179212,21 +178246,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -181141,60 +180160,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -181626,7 +180591,6 @@
         "entity",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -183635,21 +182599,6 @@
             null,
             null,
             null
-          ]
-        },
-        {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
           ]
         },
         {
@@ -185663,60 +184612,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -186145,7 +185040,6 @@
         "style",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -188181,21 +187075,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -190116,60 +188995,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -190601,7 +189426,6 @@
         "entity",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -194876,21 +193700,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -197033,60 +195842,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -197517,7 +196272,6 @@
         "style",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -199844,21 +198598,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -201851,60 +200590,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -202331,7 +201016,6 @@
         "style",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -204426,21 +203110,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -206427,60 +205096,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -206913,7 +205528,6 @@
         "entity",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -213518,21 +212132,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -215525,60 +214124,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -216014,7 +214559,6 @@
         "style",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -216082,9 +214626,9 @@
         },
         {
           "field": "disable_web_page_preview",
-          "helper": "get_link_preview_options/1:other",
+          "helper": "to_bool",
           "args": [
-            "ref:to_bool+ref:query+str:disable_web_page_preview"
+            "ref:query+str:disable_web_page_preview"
           ],
           "line": 12607,
           "via": "get_input_message_text->get_link_preview_options"
@@ -220023,21 +218567,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -222138,60 +220667,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -222621,7 +221096,6 @@
         "style",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -224765,21 +223239,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -226772,60 +225231,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -227252,7 +225657,6 @@
         "style",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -229800,21 +228204,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -232167,60 +230556,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -232650,7 +230985,6 @@
         "style",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -236007,21 +234341,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -238560,60 +236879,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -239052,7 +237317,6 @@
         "rich_text",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -245608,21 +243872,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -247561,60 +245810,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -248048,7 +246243,6 @@
         "style",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -250106,21 +248300,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -252095,60 +250274,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -252574,7 +250699,6 @@
         "entity",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -254575,21 +252699,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -256546,60 +254655,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -257032,7 +255087,6 @@
         "entity",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -259130,21 +257184,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -261179,60 +259218,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -261661,7 +259646,6 @@
         "style",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -263876,21 +261860,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -265907,60 +263876,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -266388,7 +264303,6 @@
         "entity",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -268464,21 +266378,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -270495,60 +268394,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -270975,7 +268820,6 @@
         "style",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
@@ -272988,21 +270832,6 @@
           ]
         },
         {
-          "ctor": "error",
-          "line": 9896,
-          "sig": [
-            "object_ptr<td_api::Function>",
-            "td::unique_ptr<TdQueryCallback>"
-          ],
-          "direct": false,
-          "origin": "send_request",
-          "guards": [],
-          "fields": [
-            null,
-            "error"
-          ]
-        },
-        {
           "ctor": "getMessage",
           "line": 9736,
           "sig": [
@@ -274971,60 +272800,6 @@
           "families": "other+query"
         },
         {
-          "callee": "do_send_request",
-          "arg0_type": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "typesig": "typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type+td::unique_ptr<TdQueryCallback>",
-          "families": "other+query"
-        },
-        {
-          "callee": "get_closing_error",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "make_object",
-          "arg0_type": "int",
-          "typesig": "int+string",
-          "families": "other+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "object_ptr<td_api::Function>",
-          "typesig": "object_ptr<td_api::Function>",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "td::unique_ptr<TdQueryCallback>",
-          "typesig": "td::unique_ptr<TdQueryCallback>",
-          "families": "query"
-        },
-        {
-          "callee": "on_result",
-          "arg0_type": "object_ptr<td_api::Object>",
-          "typesig": "object_ptr<td_api::Object>",
-          "families": "other"
-        },
-        {
-          "callee": "now",
-          "arg0_type": "",
-          "typesig": "",
-          "families": ""
-        },
-        {
-          "callee": "create",
-          "arg0_type": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type",
-          "typesig": "typenamestd::remove_reference<td::unique_ptr<telegram_bot_api::Client::TdQueryCallback>>::type+uint8",
-          "families": "query+other"
-        },
-        {
-          "callee": "send_closure",
-          "arg0_type": "td::ActorOwn<td::ClientActor>",
-          "typesig": "td::ActorOwn<td::ClientActor>+void(td::ClientActor::*)(uint64,td_api::object_ptr<td_api::Function>)+Id+typenamestd::remove_reference<td::tl::unique_ptr<td::td_api::Function>>::type",
-          "families": "other+other+other+other"
-        },
-        {
           "callee": "check_chat",
           "arg0_type": "td::Slice",
           "typesig": "td::Slice+telegram_bot_api::Client::AccessRights+PromisedQueryPtr+OnChatChecked+bool",
@@ -275457,7 +273232,6 @@
         "style",
         "callback_query_id",
         "retry_after_time",
-        "error",
         "supergroup_info",
         "rights",
         "group_info",
