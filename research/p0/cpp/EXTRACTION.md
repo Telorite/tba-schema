@@ -218,7 +218,9 @@ target/debug/compare \
   object(field_name, ...) in json_store_bytes) are now
   attributed by substituting call-site string literals at the
   Slice-typed parameter positions, restricted to genuine
-  JsonObjectScope writes: Message doc-missing diffs reach 0
+  JsonObjectScope writes, with enclosing branch conditions
+  (IfStmt/switch-case lines) recorded per write site: Message
+  doc-missing diffs reach 0
   (receiver_user/guest_bot_caller_* emitted at Client.cpp:5083/
   5721), 15 serializers gain their parameter-keyed fields,
   object diffs now 429, manual layer 2,356 entries, object
@@ -351,7 +353,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 36/36 compiled mutants detected (incl.
+- Mutation campaign: 37/37 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
@@ -366,7 +368,8 @@ target/debug/compare \
   business-connection-member-trace mutant M33,
   byname-zero-overlap mutant M34, input-prefix-reference
   mutant M35, fullmode-superset mutant M36,
-  zero-arg-notapplicable mutant M37)
+  zero-arg-notapplicable mutant M37, var-key-conditions
+  mutant M38)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/

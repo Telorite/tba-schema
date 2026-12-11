@@ -131,6 +131,9 @@ MUTANTS = [
     ("M37-zeroarg-notapplicable-disabled", "src/bin/compare.rs",
      'if arr(d, "args").is_empty() { "NotApplicable" }',
      'if arr(d, "args").is_empty() { "Unknown" }', 1),
+    ("M38-variable-key-conditions-dropped", "src/main.rs",
+     'out.push(SerializerField { key: lit, line: line_of(n), conditions: conds.clone(), const_value: None, via: dname.to_string() });',
+     'out.push(SerializerField { key: lit, line: line_of(n), conditions: Vec::new(), const_value: None, via: dname.to_string() });', 1),
 ]
 
 

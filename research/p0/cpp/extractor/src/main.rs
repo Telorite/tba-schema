@@ -2708,54 +2708,113 @@ fn variable_key_fields(
     if params.is_empty() {
         return Vec::new();
     }
-    // Parameter indices used as object() keys inside the delegate.
-    // Restricted to genuine JsonObjectScope writes (operator() on
-    // the scope param) so unrelated parameter references (logging
-    // `source`, comparisons) never become variable keys.
-    let mut body = Vec::new();
-    walk(def, &mut body);
-    let mut var_params: Vec<usize> = Vec::new();
-    for n in &body {
-        if !matches!(kind(n), "CallExpr" | "CXXMemberCallExpr" | "CXXOperatorCallExpr") {
-            continue;
-        }
-        let callee_is_scope_write = {
-            let mut csub = Vec::new();
-            if let Some(cal) = n.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()) {
-                walk(cal, &mut csub);
+    // Parameter indices used as object() keys inside the delegate,
+    // with the enclosing branch conditions (IfStmt line / switch
+    // case line) recorded per write site. Restricted to genuine
+    // JsonObjectScope writes (operator() on the scope param) so
+    // unrelated parameter references (logging `source`,
+    // comparisons) never become variable keys.
+    let mut var_writes: Vec<(usize, Vec<u64>)> = Vec::new();
+    fn visit_var_writes(
+        v: &Value,
+        conds: &[u64],
+        params: &[String],
+        param_is_slice: &[bool],
+        line_of: &dyn Fn(&Value) -> Option<u64>,
+        out: &mut Vec<(usize, Vec<u64>)>,
+    ) {
+        if kind(v) == "IfStmt" {
+            let inner: Vec<&Value> = v.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
+            if let (Some(cond), Some(then_b)) = (inner.first(), inner.get(1)) {
+                let mut c2: Vec<u64> = conds.to_vec();
+                c2.push(line_of(cond).unwrap_or(0));
+                visit_var_writes(cond, conds, params, param_is_slice, line_of, out);
+                visit_var_writes(then_b, &c2, params, param_is_slice, line_of, out);
+                if let Some(else_b) = inner.get(2) {
+                    visit_var_writes(else_b, &c2, params, param_is_slice, line_of, out);
+                }
+                return;
             }
-            csub.iter().any(|x| {
-                (kind(x) == "DeclRefExpr" && decl_ref_name(x).as_deref() == Some("object"))
-                    || (kind(x) == "DeclRefExpr"
-                        && decl_ref_name(x).as_deref() == Some("operator()")
-                        && x.get("type")
-                            .and_then(|t| t.get("qualType"))
-                            .and_then(|q| q.as_str())
-                            .is_some_and(|q| q.contains("JsonObjectScope")))
-            })
-        };
-        if !callee_is_scope_write {
-            continue;
         }
-        // CXXOperatorCallExpr (object(...) on JsonObjectScope):
-        // inner = [callee, object_expr, explicit args...].
-        let first_idx = if kind(n) == "CXXOperatorCallExpr" { 2 } else { 1 };
-        let Some(first_arg) = n.get("inner").and_then(|i| i.as_array()).and_then(|a| a.get(first_idx)) else { continue };
-        let mut sub = Vec::new();
-        walk(first_arg, &mut sub);
-        for x in &sub {
-            if kind(x) == "DeclRefExpr" {
-                if let Some(rname) = decl_ref_name(x) {
-                    if let Some(idx) = params.iter().position(|p| p == &rname) {
-                        if param_is_slice.get(idx).copied().unwrap_or(false) && !var_params.contains(&idx) {
-                            var_params.push(idx);
+        if kind(v) == "SwitchStmt" {
+            let inner: Vec<&Value> = v.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
+            let mut case_conds: Vec<u64> = conds.to_vec();
+            for child in &inner {
+                if kind(child) == "CompoundStmt" {
+                    let stmts: Vec<&Value> = child.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
+                    let mut cur: Vec<u64> = conds.to_vec();
+                    for st in stmts {
+                        if matches!(kind(st), "CaseStmt" | "DefaultStmt") {
+                            cur = conds.to_vec();
+                            cur.push(line_of(st).unwrap_or(0));
+                            case_conds = cur.clone();
+                        }
+                        visit_var_writes(st, &case_conds, params, param_is_slice, line_of, out);
+                    }
+                } else {
+                    visit_var_writes(child, conds, params, param_is_slice, line_of, out);
+                }
+            }
+            return;
+        }
+        if matches!(kind(v), "CallExpr" | "CXXMemberCallExpr" | "CXXOperatorCallExpr") {
+            let callee_is_scope_write = {
+                let mut csub = Vec::new();
+                if let Some(cal) = v.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()) {
+                    walk(cal, &mut csub);
+                }
+                csub.iter().any(|x| {
+                    (kind(x) == "DeclRefExpr" && decl_ref_name(x).as_deref() == Some("object"))
+                        || (kind(x) == "DeclRefExpr"
+                            && decl_ref_name(x).as_deref() == Some("operator()")
+                            && x.get("type")
+                                .and_then(|t| t.get("qualType"))
+                                .and_then(|q| q.as_str())
+                                .is_some_and(|q| q.contains("JsonObjectScope")))
+                })
+            };
+            if callee_is_scope_write {
+                // CXXOperatorCallExpr (object(...) on JsonObjectScope):
+                // inner = [callee, object_expr, explicit args...].
+                let first_idx = if kind(v) == "CXXOperatorCallExpr" { 2 } else { 1 };
+                if let Some(first_arg) = v.get("inner").and_then(|i| i.as_array()).and_then(|a| a.get(first_idx)) {
+                    let mut sub = Vec::new();
+                    walk(first_arg, &mut sub);
+                    for x in &sub {
+                        if kind(x) == "DeclRefExpr" {
+                            if let Some(rname) = decl_ref_name(x) {
+                                if let Some(idx) = params.iter().position(|p| p == &rname) {
+                                    if param_is_slice.get(idx).copied().unwrap_or(false) {
+                                        out.push((idx, conds.to_vec()));
+                                    }
+                                }
+                            }
                         }
                     }
                 }
             }
         }
+        match v {
+            Value::Object(m) => {
+                for x in m.values() {
+                    // Avoid double-descending IfStmt/SwitchStmt handled above
+                    // (their children were visited with branch conds).
+                    if kind(v) == "IfStmt" || kind(v) == "SwitchStmt" {
+                        break;
+                    }
+                    visit_var_writes(x, conds, params, param_is_slice, line_of, out);
+                }
+            }
+            Value::Array(a) => {
+                for x in a {
+                    visit_var_writes(x, conds, params, param_is_slice, line_of, out);
+                }
+            }
+            _ => {}
+        }
     }
-    if var_params.is_empty() {
+    visit_var_writes(def, &[], &params, &param_is_slice, line_of, &mut var_writes);
+    if var_writes.is_empty() {
         return Vec::new();
     }
     let mut out = Vec::new();
@@ -2764,12 +2823,12 @@ fn variable_key_fields(
             continue;
         }
         let args: Vec<&Value> = n.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().skip(1).collect()).unwrap_or_default();
-        for &pi in &var_params {
-            let Some(arg) = args.get(pi) else { continue };
+        for (pi, conds) in &var_writes {
+            let Some(arg) = args.get(*pi) else { continue };
             let mut sub = Vec::new();
             walk(arg, &mut sub);
             if let Some(lit) = sub.iter().find(|x| kind(x) == "StringLiteral").and_then(|s| str_lit(s)) {
-                out.push(SerializerField { key: lit, line: line_of(n), conditions: Vec::new(), const_value: None, via: dname.to_string() });
+                out.push(SerializerField { key: lit, line: line_of(n), conditions: conds.clone(), const_value: None, via: dname.to_string() });
             }
         }
     }
@@ -4036,8 +4095,21 @@ void Client::answer_only(PromisedQueryPtr query) {
         let delegate = vec![json!({"kind": "CXXMethodDecl", "name": "json_store_message_sender", "inner": [
             parm("object"), parm("sender"), parm("user_key"), parm("chat_key"),
             {"kind": "CompoundStmt", "inner": [
-                call("object", vec![declref("user_key"), declref("u")]),
-                call("object", vec![declref("chat_key"), declref("c")]),
+                // user_key write inside an IfStmt branch: conditional.
+                {"kind": "IfStmt", "inner": [
+                    {"kind": "BinaryOperator", "opcode": "!=", "inner": [declref("sender"), intlit("0")]},
+                    {"kind": "CompoundStmt", "inner": [
+                        call("object", vec![declref("user_key"), declref("u")])
+                    ]}
+                ]},
+                // chat_key write inside a switch case: conditional.
+                {"kind": "SwitchStmt", "inner": [
+                    declref("sender"),
+                    {"kind": "CompoundStmt", "inner": [
+                        {"kind": "CaseStmt", "inner": [intlit("1")]},
+                        call("object", vec![declref("chat_key"), declref("c")])
+                    ]}
+                ]},
                 call("object", vec![strlit("type"), strlit("user")])
             ]}
         ]})];
@@ -4053,6 +4125,12 @@ void Client::answer_only(PromisedQueryPtr query) {
         assert!(keys.contains(&"actor_chat"), "{keys:?}");
         assert!(!keys.contains(&"type"), "literal-key writes are not variable-key fields: {keys:?}");
         assert!(fields.iter().all(|f| f.via == "json_store_message_sender"));
+        // Conditional writes carry their branch condition lines
+        // (synthetic line_of returns None -> 0 placeholder).
+        let ru = fields.iter().find(|f| f.key == "receiver_user").expect("receiver_user field");
+        assert_eq!(ru.conditions, vec![0], "if-guarded write conditions: {:?}", ru.conditions);
+        let rc = fields.iter().find(|f| f.key == "receiver_chat").expect("receiver_chat field");
+        assert_eq!(rc.conditions, vec![0], "switch-guarded write conditions: {:?}", rc.conditions);
     }
 
     #[test]
