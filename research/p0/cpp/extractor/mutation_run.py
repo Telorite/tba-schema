@@ -101,6 +101,9 @@ MUTANTS = [
     ("M27-depth2-posmap-disabled", "src/bin/compare.rs",
      '.filter(|(_, tys)| tys.len() == 1)',
      '.filter(|(_, tys)| tys.len() == 999)', 1),
+    ("M28-depth3-level-disabled", "src/bin/compare.rs",
+     'for _level in 0..2 {',
+     'for _level in 0..1 {', 1),
 ]
 
 

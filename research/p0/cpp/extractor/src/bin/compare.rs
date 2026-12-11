@@ -508,37 +508,54 @@ fn main() {
                         }
                         m
                     };
-                    // Depth-2 nested positional mapping: documented
-                    // fields traced into constructions of nested TL
-                    // types that appear as field types of the matched
-                    // ctor (venue/location inside inputMessageVenue).
-                    // Only unanimous (docfield -> TL ty) mappings count.
+                    // Nested positional mapping (depth 2 and 3):
+                    // documented fields traced into constructions of
+                    // TL types nested inside the matched ctor
+                    // (venue inside inputMessageVenue, location
+                    // inside venue). BFS over ctor field types for
+                    // two levels below the matched ctor; only
+                    // unanimous (docfield -> TL ty) mappings count.
                     let pos_map2: BTreeMap<String, String> = {
                         let mut cand: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
                         if let Some(c) = matched_ctor {
                             let ctor_name = norm_name(&s(c, "name"));
-                            let top_tys: BTreeSet<String> = arr(c, "fields")
+                            let mut frontier_tys: BTreeSet<String> = arr(c, "fields")
                                 .iter()
                                 .map(|f| norm_name(s(f, "ty").trim_start_matches("vector<").trim_end_matches('>')))
                                 .collect();
-                            for pc in arr(o, "primary_constructions") {
-                                let pc_ctor_norm = norm_name(&s(pc, "ctor"));
-                                if pc_ctor_norm == ctor_name || !top_tys.contains(&pc_ctor_norm) {
-                                    continue;
-                                }
-                                let Some(inner) = tl_by_name.get(&pc_ctor_norm) else { continue };
-                                let inner_fields: Vec<String> = arr(inner, "fields")
-                                    .iter()
-                                    .map(|f| s(f, "ty"))
-                                    .collect();
-                                for (pos, f) in arr(pc, "fields").iter().enumerate() {
-                                    if let Some(doc_field) = f.as_str() {
-                                        if let Some(tl_ty) = inner_fields.get(pos) {
-                                            cand.entry(norm_name(doc_field))
-                                                .or_default()
-                                                .insert(tl_ty.clone());
+                            let mut visited: BTreeSet<String> = BTreeSet::new();
+                            visited.insert(ctor_name.clone());
+                            for _level in 0..2 {
+                                let mut next_frontier: BTreeSet<String> = BTreeSet::new();
+                                for pc in arr(o, "primary_constructions") {
+                                    let pc_ctor_norm = norm_name(&s(pc, "ctor"));
+                                    if visited.contains(&pc_ctor_norm) || !frontier_tys.contains(&pc_ctor_norm) {
+                                        continue;
+                                    }
+                                    let Some(inner) = tl_by_name.get(&pc_ctor_norm) else { continue };
+                                    let inner_fields: Vec<String> = arr(inner, "fields")
+                                        .iter()
+                                        .map(|f| s(f, "ty"))
+                                        .collect();
+                                    for tl_ty in &inner_fields {
+                                        next_frontier.insert(norm_name(
+                                            tl_ty.trim_start_matches("vector<").trim_end_matches('>'),
+                                        ));
+                                    }
+                                    for (pos, f) in arr(pc, "fields").iter().enumerate() {
+                                        if let Some(doc_field) = f.as_str() {
+                                            if let Some(tl_ty) = inner_fields.get(pos) {
+                                                cand.entry(norm_name(doc_field))
+                                                    .or_default()
+                                                    .insert(tl_ty.clone());
+                                            }
                                         }
                                     }
+                                }
+                                visited.extend(frontier_tys.iter().cloned());
+                                frontier_tys = next_frontier;
+                                if frontier_tys.is_empty() {
+                                    break;
                                 }
                             }
                         }
