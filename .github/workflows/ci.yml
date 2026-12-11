@@ -46,6 +46,7 @@ jobs:
         run: PYTHON=.venv/bin/python ./scripts/differential.sh
       - name: Evidence check (typed-evidence gate on committed artifacts)
         run: |
+          cargo fetch --locked --manifest-path research/p0/cpp/extractor/Cargo.toml
           cargo build --locked --offline --manifest-path research/p0/cpp/extractor/Cargo.toml
           ./research/p0/cpp/extractor/target/debug/check_evidence --documented research/p0/cpp/documented-ir.json --observed research/p0/cpp/observed-ir.json --diff research/p0/cpp/semantic-diff.json
       - name: Show retained differential report if produced
