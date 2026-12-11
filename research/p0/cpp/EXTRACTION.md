@@ -390,6 +390,13 @@ target/debug/compare \
   trace identical fields at identical positions (verified),
   but per-method construction lists are not call-site-exact
   provenance.
+- Depth-1 positional map has no sig/direct filter (only the
+  depth-2/3 nested map groups by signature): scan-verified
+  zero bad empirical credits on this corpus, but the filter
+  asymmetry is a latent residual. Likewise the nested BFS
+  frontier expands structurally before the per-group
+  provenance check (strict-variant replication: identical
+  verdicts).
 - Downstream-unioned converted_fields carry no per-entry
   provenance and include delegate-internal names that never
   collide with documented args on this corpus (verified by
