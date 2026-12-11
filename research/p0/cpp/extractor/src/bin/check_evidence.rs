@@ -712,6 +712,17 @@ fn main() {
             if definitional && !ref_strs.is_empty() {
                 violations.push(format!("{lbl}: definitional rule {rule} carries refs (must be empty)"));
             }
+            // Shape requirement for bounds rules regardless of
+            // class: bounds.compared/unevidenced are only emitted
+            // for documented integer arguments (undocumented gets
+            // na.no-documented-arg, non-integer gets bounds.na-kind).
+            // bounds.unevidenced is Unknown-class, so the proven
+            // predicate gate below never reaches its arm.
+            if (rule == "bounds.compared" || rule == "bounds.unevidenced")
+                && !matches!(ctx.doc_arg(&mkey, &field).as_ref().and_then(|a| a.get("type")).and_then(|t| t.get("kind")).and_then(|v| v.as_str()), Some("integer"))
+            {
+                violations.push(format!("{lbl}: rule {rule} requires a documented integer argument"));
+            }
             // Semantic predicate for proven rules.
             if class == "proven" && !predicate_holds(&ctx, &mkey, &field, pname, &rule, &verdict, &ref_strs) {
                 violations.push(format!("{lbl}: semantic predicate for rule {rule} does not hold"));
