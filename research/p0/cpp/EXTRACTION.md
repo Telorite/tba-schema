@@ -488,7 +488,14 @@ target/debug/compare \
   their literal rejects validate pricing/member-limit/
   link text, dialog validation is the non-literal
   can_manage_dialog_invite_links check, so no credit
-  fires. The answer-query class (`answerCallbackQuery` ->
+  fires. The story class (`postStory` ->
+  StoryManager::send_story (Chat-not-found/rights literal
+  rejects; chat_id operational already Equal via server
+  evidence), `editBusinessStory` ->
+  StoryManager::edit_business_story, `deleteBusinessStory`
+  -> BusinessConnectionManager::delete_business_story
+  (zero literal rejects, non-literal checks)) is
+  provenance-only. The answer-query class (`answerCallbackQuery` ->
   CallbackQueriesManager::answer_callback_query (dispatch
   only, zero literal rejects), `answerShippingQuery` ->
   answer_shipping_query (rejects validate shipping

@@ -602,6 +602,10 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
     let pay_text = std::fs::read_to_string(server.join(pay_rel)).unwrap_or_default();
     let cq_rel = "td/td/telegram/CallbackQueriesManager.cpp";
     let cq_text = std::fs::read_to_string(server.join(cq_rel)).unwrap_or_default();
+    let sm_rel = "td/td/telegram/StoryManager.cpp";
+    let sm_text = std::fs::read_to_string(server.join(sm_rel)).unwrap_or_default();
+    let bc_rel = "td/td/telegram/BusinessConnectionManager.cpp";
+    let bc_text = std::fs::read_to_string(server.join(bc_rel)).unwrap_or_default();
     // (tl_ctor, td_function, Requests anchor, source text, is_ban_class)
     // (tl_ctor, td_function, Requests anchor, source file,
     // with_deeper) - deeper hops are traced for the ban class
@@ -611,7 +615,7 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
     // edit paths go through other actors (Requests.cpp
     // EditMessageChecklistRequest, WidgetManager) and are
     // outside this bounded class.
-    let classes: [(&str, &str, &str, &str, bool); 34] = [
+    let classes: [(&str, &str, &str, &str, bool); 37] = [
         ("banChatMember", "DialogParticipantManager::ban_dialog_participant", "const td_api::banChatMember &request", dpm_rel, true),
         ("setChatMemberStatus", "DialogParticipantManager::set_dialog_participant_status", "td_api::setChatMemberStatus &request", dpm_rel, true),
         ("sendMessage", "MessagesManager::send_message", "td_api::sendMessage &request", mm_rel, false),
@@ -646,6 +650,9 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
         ("answerCallbackQuery", "CallbackQueriesManager::answer_callback_query", "td_api::answerCallbackQuery &request", cq_rel, false),
         ("answerShippingQuery", "answer_shipping_query", "td_api::answerShippingQuery &request", pay_rel, false),
         ("answerPreCheckoutQuery", "answer_pre_checkout_query", "td_api::answerPreCheckoutQuery &request", pay_rel, false),
+        ("postStory", "StoryManager::send_story", "td_api::postStory &request", sm_rel, false),
+        ("editBusinessStory", "StoryManager::edit_business_story", "td_api::editBusinessStory &request", sm_rel, false),
+        ("deleteBusinessStory", "BusinessConnectionManager::delete_business_story", "td_api::deleteBusinessStory &request", bc_rel, false),
     ];
     fn scan_rejects(text: &str, func: &str) -> Option<Vec<TdReject>> {
         let fpos = text.find(&format!("{func}("))?;
@@ -762,6 +769,10 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
             &pay_text
         } else if file_rel == cq_rel {
             &cq_text
+        } else if file_rel == sm_rel {
+            &sm_text
+        } else if file_rel == bc_rel {
+            &bc_text
         } else {
             &dpm_text
         };
@@ -4498,12 +4509,22 @@ mod tests {
         )
         .unwrap();
         std::fs::write(
+            tele.join("StoryManager.cpp"),
+            "void StoryManager::send_story(DialogId dialog_id) {\n  if (!have_dialog) {\n    return promise.set_error(400, \"Chat not found\");\n  }\n}\nvoid StoryManager::edit_business_story(DialogId owner_dialog_id, StoryId story_id) {\n  if (!can_edit) {\n    return promise.set_error(400, \"Story can't be edited\");\n  }\n}\n",
+        )
+        .unwrap();
+        std::fs::write(
+            tele.join("BusinessConnectionManager.cpp"),
+            "void BusinessConnectionManager::delete_business_story(BusinessConnectionId business_connection_id, StoryId story_id) {\n  TRY_STATUS_PROMISE(promise, check_business_connection(business_connection_id));\n}\n",
+        )
+        .unwrap();
+        std::fs::write(
             tele.join("Requests.cpp"),
             "void Requests::on_request(uint64 id, const td_api::banChatMember &request) {}\nvoid Requests::on_request(uint64 id, td_api::setChatMemberStatus &request) {}\n",
         )
         .unwrap();
         let facts = td_validation_facts(&root);
-        assert_eq!(facts.len(), 21, "{facts:?}");
+        assert_eq!(facts.len(), 24, "{facts:?}");
         let ban = facts.iter().find(|f| f.tl_ctor == "banChatMember").expect("ban class");
         assert_eq!(ban.td_function, "DialogParticipantManager::ban_dialog_participant");
         assert_eq!(ban.requests_line, Some(1));
@@ -4591,6 +4612,12 @@ mod tests {
         assert!(cb.rejects.is_empty(), "dispatch-only: {:?}", cb.rejects);
         let pre = facts.iter().find(|f| f.tl_ctor == "answerPreCheckoutQuery").expect("precheckout class");
         assert!(pre.rejects.is_empty());
+        let story = facts.iter().find(|f| f.tl_ctor == "postStory").expect("story class");
+        assert_eq!(story.source_file, "td/td/telegram/StoryManager.cpp");
+        assert_eq!(story.rejects.len(), 1);
+        assert_eq!(story.rejects[0].message, "Chat not found");
+        let delbiz = facts.iter().find(|f| f.tl_ctor == "deleteBusinessStory").expect("delete business story class");
+        assert!(delbiz.rejects.is_empty(), "non-literal checks only: {:?}", delbiz.rejects);
         let _ = std::fs::remove_dir_all(&root);
     }
 

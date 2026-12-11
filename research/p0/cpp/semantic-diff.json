@@ -163964,7 +163964,16 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [],
+          "requests_line": 4732,
+          "source_file": "td/td/telegram/BusinessConnectionManager.cpp",
+          "td_function": "BusinessConnectionManager::delete_business_story",
+          "tl_ctor": "deleteBusinessStory"
+        }
+      ]
     },
     {
       "method": "deleteWebhook",
@@ -164590,7 +164599,22 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 6523,
+              "message": "Story can't be edited"
+            }
+          ],
+          "requests_line": 4724,
+          "source_file": "td/td/telegram/StoryManager.cpp",
+          "td_function": "StoryManager::edit_business_story",
+          "tl_ctor": "editBusinessStory"
+        }
+      ]
     },
     {
       "method": "editUserStarSubscription",
@@ -165808,7 +165832,47 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 5974,
+              "message": "Chat not found"
+            },
+            {
+              "code": 400,
+              "line": 5977,
+              "message": "Not enough rights to post stories in the chat"
+            },
+            {
+              "code": 400,
+              "line": 5987,
+              "message": "Invalid story active period specified"
+            },
+            {
+              "code": 400,
+              "line": 5996,
+              "message": "Invalid story to repost specified"
+            },
+            {
+              "code": 400,
+              "line": 6019,
+              "message": "Story to repost not found"
+            },
+            {
+              "code": 400,
+              "line": 6022,
+              "message": "Story can't be reposted"
+            }
+          ],
+          "requests_line": 4951,
+          "source_file": "td/td/telegram/StoryManager.cpp",
+          "td_function": "StoryManager::send_story",
+          "tl_ctor": "postStory"
+        }
+      ]
     },
     {
       "method": "promoteChatMember",
@@ -166256,7 +166320,47 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 5974,
+              "message": "Chat not found"
+            },
+            {
+              "code": 400,
+              "line": 5977,
+              "message": "Not enough rights to post stories in the chat"
+            },
+            {
+              "code": 400,
+              "line": 5987,
+              "message": "Invalid story active period specified"
+            },
+            {
+              "code": 400,
+              "line": 5996,
+              "message": "Invalid story to repost specified"
+            },
+            {
+              "code": 400,
+              "line": 6019,
+              "message": "Story to repost not found"
+            },
+            {
+              "code": 400,
+              "line": 6022,
+              "message": "Story can't be reposted"
+            }
+          ],
+          "requests_line": 4951,
+          "source_file": "td/td/telegram/StoryManager.cpp",
+          "td_function": "StoryManager::send_story",
+          "tl_ctor": "postStory"
+        }
+      ]
     },
     {
       "method": "restrictChatMember",
