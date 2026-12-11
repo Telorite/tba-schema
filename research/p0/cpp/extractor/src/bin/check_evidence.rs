@@ -133,7 +133,16 @@ fn matrix(prop: &str, rule: &str) -> Option<&'static [(&'static str, &'static st
         ("serialization_condition", "sercond.arg-level") => &[("NotApplicable", "proven")],
         ("dependencies", "deps.none-unevidenced") => &[("Unknown", "unknown")],
         ("dependencies", "deps.present") => &[("Unknown", "unknown")],
-        (_, "na.no-documented-arg") => &[("NotApplicable", "proven")],
+        ("required", "na.no-documented-arg")
+        | ("type", "na.no-documented-arg")
+        | ("default", "na.no-documented-arg")
+        | ("bounds", "na.no-documented-arg")
+        | ("string_bounds", "na.no-documented-arg")
+        | ("sentinel", "na.no-documented-arg")
+        | ("operational", "na.no-documented-arg")
+        | ("serialization_condition", "na.no-documented-arg") => {
+            &[("NotApplicable", "proven")]
+        }
         _ => return None,
     };
     Some(t)
@@ -328,7 +337,22 @@ fn predicate_holds(ctx: &Ctx, method_norm: &str, field: &str, prop: &str, rule: 
     let dtype = doc_arg.as_ref().and_then(|a| a.get("type")).cloned().unwrap_or(Value::Null);
     let dkind = dtype.get("kind").and_then(|v| v.as_str()).unwrap_or("?").to_string();
     match (prop, rule) {
-        ("presence", "presence.direct") => ctx.has_direct_read(method_norm, field),
+        ("presence", "presence.direct") => {
+            doc_arg.is_some()
+                && ctx.has_direct_read(method_norm, field)
+                && refs.iter().all(|r| {
+                    // Cited refs must themselves be direct reads
+                    // (comparator emits direct-read refs only).
+                    let Some(rest) = r.strip_prefix("read:") else { return false };
+                    let Some((helper, line_s)) = rest.split_once('@') else { return false };
+                    let Ok(line) = line_s.parse::<u64>() else { return false };
+                    ctx.obs_reads(method_norm, field).iter().any(|x| {
+                        s(x, "helper") == helper
+                            && x.get("line").and_then(|v| v.as_u64()) == Some(line)
+                            && s(x, "via").is_empty()
+                    })
+                })
+        }
         ("presence", "presence.undocumented") => {
             doc_arg.is_none() && ctx.has_direct_read(method_norm, field)
         }
@@ -410,36 +434,48 @@ fn predicate_holds(ctx: &Ctx, method_norm: &str, field: &str, prop: &str, rule: 
                 })
                 .collect();
             !sentinels.is_empty()
+                && ints.contains(&0)
                 && if rule == "sentinel.convert-to-documented" {
                     verdict == "Equal" && sentinels.iter().all(|v| ints.contains(v))
                 } else {
                     verdict == "Different" && sentinels.iter().any(|v| !ints.contains(v))
                 }
         }
+        ("bounds", "bounds.compared") | ("bounds", "bounds.unevidenced") => {
+            doc_arg.is_some() && dkind == "integer"
+        }
         // Definitional NA predicates (documented IR conditions).
         (_, "na.no-documented-arg") => doc_arg.is_none(),
-        ("default", "default.na") => match dkind.as_str() {
-            "integer" => {
-                dtype.get("default").and_then(as_int).is_none()
-                    && ctx.int_default_reprs(method_norm, field).is_empty()
-            }
-            "bool" => dtype.get("default").and_then(|v| v.as_bool()).is_none(),
-            "string" => dtype.get("default").map(|v| v.is_null()).unwrap_or(true),
-            _ => true,
-        },
-        ("bounds", "bounds.na-kind") => dkind != "integer",
-        ("string_bounds", "string-bounds.na") => {
-            !(dkind == "string"
-                && (dtype.get("min_len").and_then(|v| v.as_u64()).is_some()
-                    || dtype.get("max_len").and_then(|v| v.as_u64()).is_some()))
-        }
-        ("sentinel", "sentinel.na") => {
-            let ints: Vec<i64> = dtype
-                .get("one_of")
-                .and_then(|v| v.as_array())
-                .map(|a| a.iter().filter_map(as_int).collect())
-                .unwrap_or_default();
-            !(dkind == "integer" && ints.contains(&0))
+        ("default", "default.na")
+        | ("bounds", "bounds.na-kind")
+        | ("string_bounds", "string-bounds.na")
+        | ("sentinel", "sentinel.na") => {
+            doc_arg.is_some()
+                && match rule {
+                    "default.na" => match dkind.as_str() {
+                        "integer" => {
+                            dtype.get("default").and_then(as_int).is_none()
+                                && ctx.int_default_reprs(method_norm, field).is_empty()
+                        }
+                        "bool" => dtype.get("default").and_then(|v| v.as_bool()).is_none(),
+                        "string" => dtype.get("default").map(|v| v.is_null()).unwrap_or(true),
+                        _ => true,
+                    },
+                    "bounds.na-kind" => dkind != "integer",
+                    "string-bounds.na" => {
+                        !(dkind == "string"
+                            && (dtype.get("min_len").and_then(|v| v.as_u64()).is_some()
+                                || dtype.get("max_len").and_then(|v| v.as_u64()).is_some()))
+                    }
+                    _ => {
+                        let ints: Vec<i64> = dtype
+                            .get("one_of")
+                            .and_then(|v| v.as_array())
+                            .map(|a| a.iter().filter_map(as_int).collect())
+                            .unwrap_or_default();
+                        !(dkind == "integer" && ints.contains(&0))
+                    }
+                }
         }
         ("serialization_condition", "sercond.arg-level") => doc_arg.is_some(),
         _ => true,
