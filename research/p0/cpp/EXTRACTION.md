@@ -412,9 +412,10 @@ target/debug/compare \
   that same documented field, but the mechanism does not
   distinguish shadowed scopes.
 - Remaining tl_field_types Unknowns (2/194: getUpdates
-  downstream tie at overlap 0; setMyDefaultAdministratorRights
-  guard-selected ctor with zero compared fields - for_channels
-  absent from TL ctor, rights nested untraced). The other 11
+  downstream tie at overlap 0 with existing TL candidates;
+  getMyDefaultAdministratorRights zero-overlap folding -
+  matched getUserFullInfo ctor lacks the sole documented
+  for_channels arg). The other 11
   former Unknowns are NotApplicable by pinned evidence:
   8 zero documented args (vacuous) and 3 server-local webhook
   methods with no TL ctor anywhere in td_api.tl.
