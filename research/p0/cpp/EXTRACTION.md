@@ -343,6 +343,12 @@ target/debug/compare \
   dispatches on `method() == "name"` comparisons (branch
   attribution); other indirect flows (lambda registrations,
   std::function chains) remain a diagnosed boundary.
+- Var bindings for gate/positional tracing are keyed by
+  variable NAME (scope-blind): a lambda parameter sharing the
+  outer variable's name inherits its field binding. On the
+  pinned corpus every observed case is the gate resolution of
+  that same documented field, but the mechanism does not
+  distinguish shadowed scopes.
 - Object correspondence uses serializer class-name matching;
   nested/generic serialization paths appear as
   insufficient-evidence.
