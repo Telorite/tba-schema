@@ -915,7 +915,6 @@ struct HandlerFacts {
     answer_kinds: Vec<String>,
     primary_request_types: Vec<String>,
     gate_fields: Vec<String>,
-    resolved_params: Vec<bool>,
 }
 
 fn handler_facts_from_objs(
@@ -1205,63 +1204,53 @@ fn handler_facts_from_objs(
         }
     }
     // Field-scoped resolving-gate facts: variables bound from
-    // query->arg("field") and passed to string-ID resolving gates
+    // query->arg("field") (VarDecl initializer or later assignment)
+    // and passed to string-ID resolving gates
     // (check_chat/check_chat_no_fail/check_message/check_messages
     // take td::Slice at position 0 and resolve it inside), or the
-    // arg() call inlined at the gate call site. Also records which
-    // of this function's own parameters are gate-resolved (for
-    // multi-hop gate chains through wrappers).
-    let (gate_fields, resolved_params): (Vec<String>, Vec<bool>) = {
+    // arg() call inlined at the gate call site.
+    let gate_fields: Vec<String> = {
         const GATE_DELEGATES: &[&str] = &["check_chat", "check_chat_no_fail", "check_message", "check_messages"];
         // var -> documented field, from `auto x = query->arg("f")`
+        // initializers and later `x = query->arg("f")` assignments
+        // (predeclared variables assigned after declaration).
         let mut var_field: HashMap<String, String> = HashMap::new();
+        let arg_literal = |node: &Value| -> Option<String> {
+            let mut sub = Vec::new();
+            walk(node, &mut sub);
+            for x in &sub {
+                if callee_name(x).as_deref() == Some("arg") {
+                    let mut asub = Vec::new();
+                    walk(x, &mut asub);
+                    if let Some(lit) = asub.iter().find(|y| kind(y) == "StringLiteral").and_then(|y| str_lit(y)) {
+                        return Some(lit);
+                    }
+                }
+            }
+            None
+        };
         for n in &nodes {
             if kind(n) == "VarDecl" {
                 if let Some(vname) = n.get("name").and_then(|v| v.as_str()) {
-                    let mut sub = Vec::new();
-                    walk(n, &mut sub);
-                    for x in &sub {
-                        if callee_name(x).as_deref() == Some("arg") {
-                            let mut asub = Vec::new();
-                            walk(x, &mut asub);
-                            if let Some(lit) = asub.iter().find(|y| kind(y) == "StringLiteral").and_then(|y| str_lit(y)) {
-                                var_field.insert(vname.to_string(), lit);
-                                break;
-                            }
+                    if let Some(lit) = arg_literal(n) {
+                        var_field.insert(vname.to_string(), lit);
+                    }
+                }
+            } else if kind(n) == "BinaryOperator"
+                && n.get("opcode").and_then(|v| v.as_str()) == Some("=")
+            {
+                let inner: Vec<&Value> = n.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
+                if let (Some(lhs), Some(rhs)) = (inner.first(), inner.get(1)) {
+                    let mut lsub = Vec::new();
+                    walk(lhs, &mut lsub);
+                    if let Some(vname) = lsub.iter().find(|x| kind(x) == "DeclRefExpr").and_then(|x| decl_ref_name(x)) {
+                        if let Some(lit) = arg_literal(rhs) {
+                            var_field.insert(vname, lit);
                         }
                     }
                 }
             }
         }
-        // Enclosing function params (for resolved-param summary).
-        let mut param_names: Vec<String> = Vec::new();
-        for o in objs {
-            let mut sub = Vec::new();
-            walk(o, &mut sub);
-            for n in &sub {
-                if kind(n) == "CXXMethodDecl"
-                    && n.get("inner")
-                        .and_then(|i| i.as_array())
-                        .is_some_and(|a| a.iter().any(|c| kind(c) == "CompoundStmt"))
-                {
-                    param_names = n
-                        .get("inner")
-                        .and_then(|i| i.as_array())
-                        .map(|a| {
-                            a.iter()
-                                .filter(|c| kind(c) == "ParmVarDecl")
-                                .map(|p| p.get("name").and_then(|v| v.as_str()).unwrap_or("").to_string())
-                                .collect()
-                        })
-                        .unwrap_or_default();
-                    break;
-                }
-            }
-            if !param_names.is_empty() {
-                break;
-            }
-        }
-        let mut resolved_params = vec![false; param_names.len()];
         let mut fields_set: BTreeSet<String> = BTreeSet::new();
         for n in &nodes {
             if !matches!(kind(n), "CallExpr" | "CXXMemberCallExpr") {
@@ -1294,9 +1283,6 @@ fn handler_facts_from_objs(
                                 found_field = Some(f.clone());
                                 break;
                             }
-                            if let Some(idx) = param_names.iter().position(|p| p == &rname) {
-                                resolved_params[idx] = true;
-                            }
                         }
                     }
                 }
@@ -1305,7 +1291,7 @@ fn handler_facts_from_objs(
                 fields_set.insert(f);
             }
         }
-        (fields_set.into_iter().collect(), resolved_params)
+        fields_set.into_iter().collect()
     };
 
     let mut dependencies = Vec::new();
@@ -1414,7 +1400,6 @@ fn handler_facts_from_objs(
         answer_kinds,
         primary_request_types: primary_request_types.into_iter().collect(),
         gate_fields,
-        resolved_params,
     }
 }
 
@@ -1618,7 +1603,6 @@ fn handler_facts(
                 answer_kinds: vec![],
                 primary_request_types: vec![],
                 gate_fields: vec![],
-                resolved_params: vec![],
             },
             vec![format!("handler {handler}: dump failed: {e}")],
         ),
@@ -3269,6 +3253,13 @@ void Client::answer_only(PromisedQueryPtr query) {
                 call("check_chat", vec![declref("chat_id"), declref("rights")]),
                 // Inline: check_message(query->arg("from_chat_id"), ...)
                 call("check_message", vec![call("arg", vec![strlit("from_chat_id")]), intlit("1")]),
+                // Predeclared var assigned later: actor = query->arg("actor_chat_id")
+                {"kind": "VarDecl", "name": "actor", "inner": []},
+                {"kind": "BinaryOperator", "opcode": "=", "inner": [
+                    declref("actor"),
+                    call("arg", vec![strlit("actor_chat_id")])
+                ]},
+                call("check_chat_no_fail", vec![declref("actor"), declref("rights")]),
                 // Unbound variable: no gate fact.
                 call("check_chat", vec![declref("unbound_var"), declref("rights")])
             ]}
@@ -3276,7 +3267,8 @@ void Client::answer_only(PromisedQueryPtr query) {
         let facts = handler_facts_from_objs(&fixture, &HashMap::new(), &BTreeMap::new(), &|_| None);
         assert!(facts.gate_fields.contains(&"chat_id".to_string()), "{:?}", facts.gate_fields);
         assert!(facts.gate_fields.contains(&"from_chat_id".to_string()), "{:?}", facts.gate_fields);
-        assert_eq!(facts.gate_fields.len(), 2, "unbound var must not gate: {:?}", facts.gate_fields);
+        assert!(facts.gate_fields.contains(&"actor_chat_id".to_string()), "assignment binding must gate: {:?}", facts.gate_fields);
+        assert_eq!(facts.gate_fields.len(), 3, "unbound var must not gate: {:?}", facts.gate_fields);
     }
 
     #[test]
