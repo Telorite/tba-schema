@@ -481,11 +481,29 @@ fn main() {
                             }
                         }
                     };
+                    // Shared signature-family evidence for
+                    // positional credit at every depth.
+                    fn sig_family(sig0: &str) -> String {
+                        if sig0.contains("Query") {
+                            "query".to_string()
+                        } else if sig0.contains("JsonObject") {
+                            "jsonobject".to_string()
+                        } else {
+                            sig0.to_ascii_lowercase()
+                        }
+                    }
+                    let call_families: Vec<(String, String)> = arr(o, "call_sigs")
+                        .iter()
+                        .map(|cs| (norm_name(&s(cs, "callee")), sig_family(&s(cs, "arg0_type"))))
+                        .collect();
                     // Positional construction mapping (renamed TL
                     // fields): documented field -> TL field name via
                     // primary make_object argument positions traced
                     // by the extractor (user_id -> bot_user_id,
-                    // chat_id -> supergroup_id).
+                    // chat_id -> supergroup_id). Constructions credit
+                    // only when handler-direct or their signature
+                    // family matches a recorded call-site for a
+                    // callee naming the ctor (same rule as depth-2).
                     let pos_map: BTreeMap<String, String> = {
                         let mut m: BTreeMap<String, String> = BTreeMap::new();
                         if let Some(c) = matched_ctor {
@@ -496,6 +514,17 @@ fn main() {
                                 .collect();
                             for pc in arr(o, "primary_constructions") {
                                 if norm_name(&s(pc, "ctor")) == ctor_name {
+                                    let pc_direct = pc.get("direct").and_then(|v| v.as_bool()).unwrap_or(false);
+                                    let pc_sig0 = arr(pc, "sig").first().and_then(|v| v.as_str()).unwrap_or("");
+                                    let pc_fam = sig_family(pc_sig0);
+                                    let group_ok = pc_direct
+                                        || call_families.iter().any(|(callee, cfam)| {
+                                            cfam == &pc_fam
+                                                && (callee.contains(&ctor_name) || ctor_name.contains(callee.as_str()))
+                                        });
+                                    if !group_ok {
+                                        continue;
+                                    }
                                     for (pos, f) in arr(pc, "fields").iter().enumerate() {
                                         if let Some(doc_field) = f.as_str() {
                                             if let Some(tl_field) = tl_field_names.get(pos) {
@@ -524,15 +553,6 @@ fn main() {
                     // This separates overloads merged by name in
                     // delegate dumps (Query vs JsonObject).
                     let pos_map2: BTreeMap<String, String> = {
-                        fn sig_family(sig0: &str) -> String {
-                            if sig0.contains("Query") {
-                                "query".to_string()
-                            } else if sig0.contains("JsonObject") {
-                                "jsonobject".to_string()
-                            } else {
-                                sig0.to_ascii_lowercase()
-                            }
-                        }
                         let mut cand: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
                         if let Some(c) = matched_ctor {
                             let ctor_name = norm_name(&s(c, "name"));
@@ -542,6 +562,14 @@ fn main() {
                                 .collect();
                             let mut visited: BTreeSet<String> = BTreeSet::new();
                             visited.insert(ctor_name.clone());
+                            // Subtype expansion: a construction whose
+                            // TL result equals a frontier field type
+                            // feeds that field (messageSenderUser for
+                            // the abstract MessageSender sender field).
+                            let result_of_ctor: BTreeMap<String, String> = tl_by_name
+                                .iter()
+                                .map(|(k, v)| (k.clone(), norm_name(&s(v, "result"))))
+                                .collect();
                             // (ctor, sig_family) -> direct?
                             let call_families: Vec<(String, String)> = arr(o, "call_sigs")
                                 .iter()
@@ -553,7 +581,10 @@ fn main() {
                                 let mut groups: BTreeMap<(String, String, bool), Vec<&Value>> = BTreeMap::new();
                                 for pc in arr(o, "primary_constructions") {
                                     let pc_ctor_norm = norm_name(&s(pc, "ctor"));
-                                    if visited.contains(&pc_ctor_norm) || !frontier_tys.contains(&pc_ctor_norm) {
+                                    let via_subtype = result_of_ctor
+                                        .get(&pc_ctor_norm)
+                                        .is_some_and(|res| frontier_tys.contains(res));
+                                    if visited.contains(&pc_ctor_norm) || !(frontier_tys.contains(&pc_ctor_norm) || via_subtype) {
                                         continue;
                                     }
                                     let sig0 = arr(pc, "sig").first().and_then(|v| v.as_str()).unwrap_or("");

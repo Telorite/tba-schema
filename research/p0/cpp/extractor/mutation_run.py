@@ -107,6 +107,9 @@ MUTANTS = [
     ("M29-sig-family-match-inverted", "src/bin/compare.rs",
      'cfam == &fam',
      'cfam != &fam', 1),
+    ("M30-depth1-sig-family-disabled", "src/bin/compare.rs",
+     'let pc_fam = sig_family(pc_sig0);',
+     'let pc_fam = "never_family".to_string();', 1),
 ]
 
 

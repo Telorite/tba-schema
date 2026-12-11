@@ -63,10 +63,10 @@
     "prop:serialization_condition=NotApplicable": 2039,
     "prop:string_bounds=NotApplicable": 1985,
     "prop:string_bounds=Unknown": 54,
-    "prop:tl_field_types=Equal": 169,
-    "prop:tl_field_types=Unknown": 25,
-    "prop:tl_schema=Equal": 98,
-    "prop:tl_schema=Unknown": 96,
+    "prop:tl_field_types=Equal": 172,
+    "prop:tl_field_types=Unknown": 22,
+    "prop:tl_schema=Equal": 106,
+    "prop:tl_schema=Unknown": 88,
     "prop:type=Different": 14,
     "prop:type=Equal": 371,
     "prop:type=NotApplicable": 1042,
@@ -164283,8 +164283,8 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor banChatMember: [\"user_id\"] (Bot-layer transformation or optional-folding unevidenced)",
-          "verdict": "Unknown"
+          "detail": "all documented args present in TL constructor banChatMember",
+          "verdict": "Equal"
         }
       }
     },
@@ -164304,8 +164304,8 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor banChatMember: [\"sender_chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
-          "verdict": "Unknown"
+          "detail": "all documented args present in TL constructor banChatMember",
+          "verdict": "Equal"
         }
       }
     },
@@ -164514,7 +164514,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor createInvoiceLink: [\"title\", \"description\", \"payload\", \"provider_token\", \"currency\", \"prices\", \"subscription_period\", \"max_tip_amount\", \"suggested_tip_amounts\", \"provider_data\", \"photo_url\", \"photo_size\", \"photo_width\", \"photo_height\", \"need_name\", \"need_phone_number\", \"need_email\", \"need_shipping_address\", \"send_phone_number_to_provider\", \"send_email_to_provider\", \"is_flexible\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor createInvoiceLink: [\"prices\", \"max_tip_amount\", \"suggested_tip_amounts\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -164598,8 +164598,8 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor deleteAllRecentMessageReactionsFromSender: [\"user_id\", \"actor_chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
-          "verdict": "Unknown"
+          "detail": "all documented args present in TL constructor deleteAllRecentMessageReactionsFromSender",
+          "verdict": "Equal"
         }
       }
     },
@@ -164766,8 +164766,8 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor deleteMessageReactionsFromSender: [\"user_id\", \"actor_chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
-          "verdict": "Unknown"
+          "detail": "all documented args present in TL constructor deleteMessageReactionsFromSender",
+          "verdict": "Equal"
         }
       }
     },
@@ -165480,8 +165480,8 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor getReceivedGifts: [\"chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
-          "verdict": "Unknown"
+          "detail": "all documented args present in TL constructor getReceivedGifts",
+          "verdict": "Equal"
         }
       }
     },
@@ -165963,8 +165963,8 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor getReceivedGifts: [\"user_id\"] (Bot-layer transformation or optional-folding unevidenced)",
-          "verdict": "Unknown"
+          "detail": "all documented args present in TL constructor getReceivedGifts",
+          "verdict": "Equal"
         }
       }
     },
@@ -166446,7 +166446,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor setChatMemberStatus: [\"user_id\", \"permissions\", \"use_independent_chat_permissions\", \"until_date\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor setChatMemberStatus: [\"permissions\", \"use_independent_chat_permissions\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -166719,7 +166719,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor sendGift: [\"user_id\", \"chat_id\", \"text_parse_mode\", \"text_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor sendGift: [\"text_parse_mode\", \"text_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -166908,7 +166908,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor inputMessagePoll: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"question_parse_mode\", \"question_entities\", \"correct_option_ids\", \"explanation\", \"explanation_parse_mode\", \"explanation_entities\", \"explanation_media\", \"description_parse_mode\", \"description_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor inputMessagePoll: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"question_parse_mode\", \"question_entities\", \"correct_option_ids\", \"explanation_parse_mode\", \"explanation_entities\", \"explanation_media\", \"description_parse_mode\", \"description_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"reply_parameters\", \"reply_markup\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -167577,10 +167577,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor setBotSettings: [\"supports_inline_queries\", \"inline_query_placeholder\", \"needs_inline_query_location\", \"inline_feedback_share_denominator\", \"can_join_groups\", \"can_read_all_group_messages\", \"can_connect_to_business\", \"can_manage_bots\", \"supports_guest_queries\", \"supports_join_request_queries\", \"has_topics_enabled\", \"allows_users_to_create_topics\", \"has_topic_sidebar\", \"can_communicate_with_bots\", \"callback_query_mode\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor setBotSettings: [\"callback_query_mode\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -167769,8 +167769,8 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor setUserEmojiStatus: [\"emoji_status_custom_emoji_id\"] (Bot-layer transformation or optional-folding unevidenced)",
-          "verdict": "Unknown"
+          "detail": "all documented args present in TL constructor setUserEmojiStatus",
+          "verdict": "Equal"
         }
       }
     },
@@ -167895,7 +167895,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor setChatMemberStatus: [\"user_id\", \"only_if_banned\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor setChatMemberStatus: [\"only_if_banned\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -167916,8 +167916,8 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor setChatMemberStatus: [\"sender_chat_id\"] (Bot-layer transformation or optional-folding unevidenced)",
-          "verdict": "Unknown"
+          "detail": "all documented args present in TL constructor setChatMemberStatus",
+          "verdict": "Equal"
         }
       }
     },
@@ -168081,10 +168081,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor setMessageSenderBotVerification: [\"chat_id\", \"custom_description_parse_mode\", \"custom_description_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor setMessageSenderBotVerification: [\"custom_description_parse_mode\", \"custom_description_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }
@@ -168102,10 +168102,10 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor setMessageSenderBotVerification: [\"user_id\", \"custom_description_parse_mode\", \"custom_description_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor setMessageSenderBotVerification: [\"custom_description_parse_mode\", \"custom_description_entities\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }

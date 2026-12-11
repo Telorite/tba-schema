@@ -218,8 +218,12 @@ target/debug/compare \
   object diffs now 429, manual layer 2,356 entries, object
   partition unchanged at 170+116+101+39=426.)
   TL schema
-  property: Equal 98 / Unknown 96 (presence subset); per-field
-  TL type compatibility Equal 169 / Different 0 / Unknown 25.
+  property: Equal 106 / Unknown 88 (presence subset); per-field
+  TL type compatibility Equal 172 / Different 0 / Unknown 22.
+  Nested credit also traverses TL subtypes of abstract field
+  types (messageSenderUser/Chat for MessageSender fields,
+  botSetting* for settings), and the depth-1 positional map
+  carries the same sig/direct filter as depth-2.
   Fields with extractor-recorded conversion evidence
   (converted_fields: inline to_integer parsing, gate
   resolution, TRY_RESULT get_* converter bindings) count as
@@ -320,7 +324,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 28/28 compiled mutants detected (incl.
+- Mutation campaign: 29/29 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
@@ -329,7 +333,8 @@ target/debug/compare \
   mutant M25, to_integer-conversion mutant M26,
   depth-2 posmap mutant M27, depth-3 level mutant M28,
   sig-family match mutant M29,
-  primary-request extraction mutant M23)
+  primary-request extraction mutant M23, depth-1 sig-family
+  mutant M30)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/
@@ -364,21 +369,17 @@ target/debug/compare \
   pinned corpus every observed case is the gate resolution of
   that same documented field, but the mechanism does not
   distinguish shadowed scopes.
-- Remaining tl_field_types Unknowns (26/194) were censused
+- Remaining tl_field_types Unknowns (22/194) were censused
   individually: 8 zero-arg/vacuous (close, logOut, getMe, ...),
   3 with no TL constructor (server-local webhook methods),
-  10 zero-overlap foldings where the dispatched ctor shares
-  no documented arg names (renames inside delegates,
-  e.g. chat_id -> supergroup_id via lambda params), and
-  enum/id-conversion-only sole fields without converter
-  evidence (getFile-style cases now resolved where evidenced;
-  the rest trace to delegate-internal conversions the
-  extractor cannot attribute). Depth-2 nested positional
-  stitching is implemented (unanimous-mapping rule); it
-  resolved presence for 3 methods (forumTopicIcon nesting)
-  and no tl_field_types flips on this corpus, because
-  venue/location delegates pass prebuilt objects whose inner
-  arguments remain untraced.
+  2 primary-tie methods with no matched ctor (sendLocation,
+  setMyDefaultAdministratorRights), and 9 zero-overlap
+  foldings where the dispatched ctor shares no documented
+  arg names (renames inside delegates, e.g. chat_id ->
+  supergroup_id via lambda params; nested content ctors
+  whose inner arguments remain untraced through delegate
+  boundaries). Depth-2/3 nested positional stitching is
+  implemented (unanimous-mapping rule, subtype frontier).
 - Depth-2 traced constructions include inert `object`-named
   traces from delegate JsonObject receivers (no documented
   arg is named `object` on this corpus; verifier-swept, no
@@ -390,13 +391,12 @@ target/debug/compare \
   trace identical fields at identical positions (verified),
   but per-method construction lists are not call-site-exact
   provenance.
-- Depth-1 positional map has no sig/direct filter (only the
-  depth-2/3 nested map groups by signature): scan-verified
-  zero bad empirical credits on this corpus, but the filter
-  asymmetry is a latent residual. Likewise the nested BFS
-  frontier expands structurally before the per-group
-  provenance check (strict-variant replication: identical
-  verdicts).
+- The nested BFS frontier expands structurally before the
+  per-group provenance check (strict-variant replication:
+  identical verdicts). Depth-1 positional map now carries
+  the same sig/direct filter as depth-2 (measured: zero
+  verdict changes on this corpus - all depth-1 credits were
+  already direct or sig-matched).
 - Downstream-unioned converted_fields carry no per-entry
   provenance and include delegate-internal names that never
   collide with documented args on this corpus (verified by

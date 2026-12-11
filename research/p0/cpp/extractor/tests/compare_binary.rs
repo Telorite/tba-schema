@@ -189,6 +189,10 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
              "args": [arg("file_id", json!({"kind": "string"}))]},
             {"name": "fakeUnconverted", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("file_id", json!({"kind": "string"}))]},
+            {"name": "fakeRenameDown", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("user_id", int_ty.clone())]},
+            {"name": "fakeRenameDownOk", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("user_id", int_ty.clone())]},
             {"name": "fakeNested", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("latitude", json!({"kind": "float"})), arg("longitude", json!({"kind": "float"}))]},
             {"name": "fakeDeep", "hasMultipart": false, "return_type": {"kind": "bool"},
@@ -251,6 +255,23 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
         m["call_sigs"] = json!([{"callee": "get_fakeVenue3", "arg0_type": "Query*"}]);
         m
     };
+    let fake_rename_down = {
+        let mut m = om("fakerenamedown", json!([]), json!([]));
+        m["primary_request_types"] = json!(["fakeRename2"]);
+        // Downstream-merged construction from the WRONG overload
+        // (JsonObject sig; handler calls only the Query overload):
+        // depth-1 positional credit must be refused.
+        m["primary_constructions"] = json!([{"ctor": "fakeRename2", "line": 5, "direct": false, "sig": ["JsonObject&"], "fields": ["user_id", null]}]);
+        m["call_sigs"] = json!([{"callee": "get_fakeRename2", "arg0_type": "Query*"}]);
+        m
+    };
+    let fake_rename_down_ok = {
+        let mut m = om("fakerenamedownok", json!([]), json!([]));
+        m["primary_request_types"] = json!(["fakeRename3"]);
+        m["primary_constructions"] = json!([{"ctor": "fakeRename3", "line": 5, "direct": false, "sig": ["Query*"], "fields": ["user_id", null]}]);
+        m["call_sigs"] = json!([{"callee": "get_fakeRename3", "arg0_type": "Query*"}]);
+        m
+    };
     let fake_converted = {
         let mut m = om("fakeconverted", json!([]), json!([]));
         m["converted_fields"] = json!(["file_id"]);
@@ -259,7 +280,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     let fake_rename = {
         let mut m = om("fakerename", json!([]), json!([]));
         m["primary_request_types"] = json!(["fakeRename"]);
-        m["primary_constructions"] = json!([{"ctor": "fakeRename", "line": 5, "fields": ["user_id", null]}]);
+        m["primary_constructions"] = json!([{"ctor": "fakeRename", "line": 5, "direct": true, "sig": [], "fields": ["user_id", null]}]);
         m
     };
     let ctor = |name: &str, fields: serde_json::Value| {
@@ -294,7 +315,9 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             om("fakeunconverted", json!([]), json!([])),
             fake_nested,
             fake_deep,
-            fake_wrong_sig
+            fake_wrong_sig,
+            fake_rename_down,
+            fake_rename_down_ok
         ],
         "serializers": [],
         "tl_constructors": [
@@ -311,6 +334,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             ctor("fakeRename", json!([{"name": "bot_user_id", "ty": "int53"}, {"name": "revoke", "ty": "Bool"}])),
             ctor("fakeConverted", json!([{"name": "file_id", "ty": "int32"}])),
             ctor("fakeUnconverted", json!([{"name": "file_id", "ty": "int32"}])),
+            ctor("fakeRename2", json!([{"name": "bot_user_id", "ty": "int53"}, {"name": "revoke", "ty": "Bool"}])),
+            ctor("fakeRename3", json!([{"name": "bot_user_id", "ty": "int53"}, {"name": "revoke", "ty": "Bool"}])),
             ctor("fakeEnvelope", json!([{"name": "venue", "ty": "fakeVenue"}])),
             ctor("fakeVenue", json!([{"name": "latitude", "ty": "double"}, {"name": "longitude", "ty": "double"}, {"name": "title", "ty": "string"}])),
             ctor("fakeEnvelope2", json!([{"name": "venue", "ty": "fakeVenue2"}])),
@@ -357,5 +382,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeDeep", "tl_field_types"), "Equal", "depth-3 nested positional latitude via location");
     assert_eq!(verdict("fakeDeep", "tl_schema"), "Equal", "depth-3 nested positional presence (schema)");
     assert_eq!(verdict("fakeWrongSig", "tl_field_types"), "Unknown", "wrong-overload downstream construction must not credit");
+    assert_eq!(verdict("fakeRenameDown", "tl_field_types"), "Unknown", "depth-1 downstream wrong-sig construction must not credit");
+    assert_eq!(verdict("fakeRenameDownOk", "tl_field_types"), "Equal", "depth-1 downstream Query-sig construction credits via call-site match");
     let _ = std::fs::remove_dir_all(&dir);
 }
