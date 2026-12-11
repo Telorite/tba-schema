@@ -2901,7 +2901,16 @@ fn serializer_fields(ctx: &Ctx, class: &str) -> (Vec<SerializerField>, bool, Str
             let arr = Value::Array(objs.clone());
             collect_object_writes(&arr, &mut Vec::new(), &mut out, &|v| ctx.line_at(v), &dname);
             for f in variable_key_fields(&objs, &scoped_nodes, &dname, &|v| ctx.line_at(v)) {
-                if !out.iter().any(|e: &SerializerField| e.key == f.key) {
+                if let Some(existing) = out.iter_mut().find(|e: &&mut SerializerField| e.key == f.key) {
+                    // Same key written at multiple sites: keep the
+                    // first field but union the branch conditions so
+                    // no write-site provenance is lost to dedup.
+                    for c in f.conditions {
+                        if !existing.conditions.contains(&c) {
+                            existing.conditions.push(c);
+                        }
+                    }
+                } else {
                     out.push(f);
                 }
             }

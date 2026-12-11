@@ -219,7 +219,11 @@ target/debug/compare \
   attributed by substituting call-site string literals at the
   Slice-typed parameter positions, restricted to genuine
   JsonObjectScope writes, with enclosing branch conditions
-  (IfStmt/switch-case lines) recorded per write site: Message
+  (IfStmt/switch-case lines) recorded per write site and
+  unioned across multi-site keys (json_store_message_sender's
+  *_user fields carry both the user-case and backward-compat
+  chat-case writes); IfStmt conditions are polarity-blind
+  enclosing lines. Message
   doc-missing diffs reach 0
   (receiver_user/guest_bot_caller_* emitted at Client.cpp:5083/
   5721), 15 serializers gain their parameter-keyed fields,
