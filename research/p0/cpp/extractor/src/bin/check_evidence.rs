@@ -383,7 +383,8 @@ fn predicate_holds(ctx: &Ctx, method_norm: &str, field: &str, prop: &str, rule: 
                 })
         }
         ("operational", "operational.tdlib-dialog") => {
-            doc_required
+            !refs.is_empty()
+                && doc_required
                 && matches!(field, "chat_id" | "sender_chat_id")
                 && refs.iter().all(|r| {
                     r.strip_prefix("tdlib:")
@@ -392,7 +393,8 @@ fn predicate_holds(ctx: &Ctx, method_norm: &str, field: &str, prop: &str, rule: 
                 })
         }
         ("operational", "operational.tdlib-amount") => {
-            doc_required
+            !refs.is_empty()
+                && doc_required
                 && field == "star_count"
                 && refs.iter().all(|r| {
                     r.strip_prefix("tdlib:")
@@ -766,8 +768,13 @@ fn main() {
             {
                 violations.push(format!("{lbl}: rule {rule} requires a documented integer argument"));
             }
-            // Semantic predicate for proven rules.
-            if class == "proven" && !predicate_holds(&ctx, &mkey, &field, pname, &rule, &verdict, &ref_strs) {
+            // Semantic predicate for proven rules. Tdlib rules
+            // also run their predicate as heuristic: their refs
+            // must still be per-rule facts bound to this field
+            // (witnessless/mis-fielded tdlib evidence rejected),
+            // even though the verdict itself is only heuristic.
+            if (class == "proven" || rule.starts_with("operational.tdlib"))
+                && !predicate_holds(&ctx, &mkey, &field, pname, &rule, &verdict, &ref_strs) {
                 violations.push(format!("{lbl}: semantic predicate for rule {rule} does not hold"));
             }
             // Bounds sub-verdict derivation.

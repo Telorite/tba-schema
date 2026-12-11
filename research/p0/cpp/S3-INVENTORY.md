@@ -32,7 +32,7 @@ was generated or modified.
 
 | Generator | Output | Count |
 |---|---|---|
-| `codegen_payloads` | `src/payloads/<snake>.rs` (`impl_payload!{...}` invocations + `OutboundPayload` impl) | 205 |
+| `codegen_payloads` | `src/payloads/<snake>.rs` (`impl_payload!{...}` invocations + `OutboundPayload` impl; 207 `.rs` in dir incl. `codegen.rs` generator itself + `setters.rs`) | 205 generated |
 | `codegen_payload_mods_and_reexports` | block in `src/payloads.rs` | 205 types |
 | `codegen_setters_reexports` | `src/payloads/setters.rs` | 205 |
 | `codegen_requester_methods` | block in `src/requests/requester.rs` (`Requester` trait) | 205 |
