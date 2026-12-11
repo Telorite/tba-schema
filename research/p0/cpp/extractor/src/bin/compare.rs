@@ -989,9 +989,26 @@ fn main() {
                                     "Unknown"
                                 }
                             }
-                            None => "Unknown",
+                            None => {
+                                // No TL ctor exists for this method at
+                                // all (server-local handlers: webhook
+                                // family) -> NotApplicable, not Unknown.
+                                // A tied-but-existing candidate pool
+                                // stays Unknown (ambiguous selection).
+                                let any_tl_candidate = ["primary_request_types", "direct_request_types", "request_types"]
+                                    .iter()
+                                    .any(|k| {
+                                        arr(o, k).iter().any(|v| {
+                                            v.as_str().is_some_and(|rn| tl_by_name.contains_key(&norm_name(rn)))
+                                        })
+                                    });
+                                if any_tl_candidate { "Unknown" } else { "NotApplicable" }
+                            }
                         }
                     };
+                    // Zero documented args: nothing to compare -
+                    // vacuous NotApplicable rather than Unknown.
+                    let tl_field_types_verdict = if arr(d, "args").is_empty() { "NotApplicable" } else { tl_field_types_verdict };
                     let _unused_tl_block_never = ();
                     bump(&mut counts_v2, &format!("prop:tl_schema={}", tl_verdict.0));
                     bump(&mut counts_v2, &format!("prop:tl_field_types={}", tl_field_types_verdict));

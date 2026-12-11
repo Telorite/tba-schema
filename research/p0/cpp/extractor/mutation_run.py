@@ -128,6 +128,9 @@ MUTANTS = [
     ("M36-fullmode-superset-disabled", "src/bin/compare.rs",
      'v.as_str() == Some(format!("Json{ser}").as_str())',
      'v.as_str() == Some(format!("JsonNever{ser}").as_str())', 1),
+    ("M37-zeroarg-notapplicable-disabled", "src/bin/compare.rs",
+     'if arr(d, "args").is_empty() { "NotApplicable" }',
+     'if arr(d, "args").is_empty() { "Unknown" }', 1),
 ]
 
 

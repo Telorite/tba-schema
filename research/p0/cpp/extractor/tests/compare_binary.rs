@@ -211,6 +211,10 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
              "args": [arg("latitude", json!({"kind": "float"})), arg("title", json!({"kind": "string"}))]},
             {"name": "fakeWrongSig", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("latitude", json!({"kind": "float"}))]},
+            {"name": "fakeZeroArg", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": []},
+            {"name": "fakeNoCtor", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("file_id", json!({"kind": "string"}))]},
             {"name": "fakeRich", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("rich_message", json!({"kind": "reference", "name": "RichMessage"}))]},
             {"name": "fakeRichNoPos", "hasMultipart": false, "return_type": {"kind": "bool"},
@@ -373,6 +377,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             fake_rename,
             fake_converted,
             om("fakeunconverted", json!([]), json!([])),
+            om("fakezeroarg", json!([]), json!([])),
+            om("fakenoctor", json!([]), json!([])),
             fake_nested,
             fake_deep,
             fake_wrong_sig,
@@ -453,6 +459,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeDeep", "tl_field_types"), "Equal", "depth-3 nested positional latitude via location");
     assert_eq!(verdict("fakeDeep", "tl_schema"), "Equal", "depth-3 nested positional presence (schema)");
     assert_eq!(verdict("fakeWrongSig", "tl_field_types"), "Unknown", "wrong-overload downstream construction must not credit");
+    assert_eq!(verdict("fakeZeroArg", "tl_field_types"), "NotApplicable", "zero documented args: vacuous");
+    assert_eq!(verdict("fakeNoCtor", "tl_field_types"), "NotApplicable", "no TL ctor exists anywhere: server-local");
     assert_eq!(verdict("fakeBranch", "tl_field_types"), "Equal", "zero-overlap by-name ctor must not block primary search ctor");
     assert_eq!(verdict("fakeBranch", "tl_schema"), "Equal", "zero-overlap by-name ctor must not block primary (schema)");
     assert_eq!(verdict("fakeRich", "tl_field_types"), "Equal", "positional RichMessage->inputRichMessage reference credit");
