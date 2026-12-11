@@ -416,10 +416,10 @@ fn main() {
                     };
                     let ret_ref = ret_refs.join("|");
                     // Matched TL constructor (shared by tl_schema and
-                    // tl_field_types): by method name, else the
-                    // request-type construction sharing the most
-                    // documented arg names (primary request beats
-                    // downstream-closure noise), tie-break by name.
+                    // tl_field_types): by method name, else tiered
+                    // unique-maximum documented-arg overlap over
+                    // handler-body constructions, then downstream
+                    // closure; ties yield no match (Unknown).
                     let matched_ctor: Option<&Value> = {
                         let by_method = tl_by_name.get(&norm_name(&doc_name));
                         if by_method.is_some() {

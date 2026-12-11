@@ -221,8 +221,11 @@ target/debug/compare \
   property: Equal 81 / Unknown 113 (presence subset); per-field
   TL type compatibility Equal 129 / Different 0 / Unknown 65.
   The matched ctor is chosen by documented-arg overlap with
-  tiered preference for constructions in the handler's own
-  body (direct_request_types), selecting only on a UNIQUE
+  tiered preference for td_api types referenced by call/
+  construct nodes in the handler's own body
+  (direct_request_types - includes delegate call return types
+  such as get_caption's formattedText, which simply lose the
+  overlap vote), selecting only on a UNIQUE
   maximum (ties are ambiguous and stay Unknown - an earlier
   alphabetical-tie selection was reverted as unsupported);
   array fields compare by element compatibility, reference
