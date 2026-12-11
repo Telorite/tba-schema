@@ -180,5 +180,19 @@
     "instance_json": "{\"x\":1}",
     "expected": true,
     "rationale": "additionalProperties does not apply to patternProperties-matched names"
+  },
+  {
+    "id": "long-divisor-multiple",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"multipleOf\":0.123456789012345678901234567890}",
+    "instance_json": "0.123456789012345678901234567890",
+    "expected": true,
+    "rationale": "Long decimal divisor parsed exactly (no float round-trip); quotient is exactly 1"
+  },
+  {
+    "id": "huge-quotient-multiple",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"multipleOf\":3}",
+    "instance_json": "3000000000000000000000000001",
+    "expected": false,
+    "rationale": "Quotient has 28 significant digits; Decimal context rounding must not accept it as integral"
   }
 ]

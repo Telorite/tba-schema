@@ -243,6 +243,13 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
              "args": [arg("mode_flag", json!({"kind": "bool"}))]},
             {"name": "fakeLocalForwardedDown", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("mode_flag", json!({"kind": "bool"}))]},
+            {"name": "fakeLocalForwardedDirect", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("mode_flag", json!({"kind": "bool"}))]},
+            {"name": "fakeLocalWrongSigProven", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("mode_flag", json!({"kind": "bool"}))]},
+            {"name": "fakeStemArray", "hasMultipart": false,
+             "return_type": {"kind": "array", "items": {"kind": "reference", "name": "MessageId"}},
+             "args": []},
             {"name": "fakeLocalOnly", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("mode_flag", json!({"kind": "bool"}))]},
             {"name": "fakeLocalUnread", "hasMultipart": false, "return_type": {"kind": "bool"},
@@ -325,6 +332,37 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
         m["primary_constructions"] = json!([
             {"ctor": "fakeLocalInfo", "line": 4, "direct": false, "sig": ["JsonObject&"], "fields": ["mode_flag"]}]);
         m["call_sigs"] = json!([{"callee": "get_fakeLocalInfo", "arg0_type": "Query*"}]);
+        m
+    };
+    let fake_local_wrong_sig_proven = {
+        let mut m = om("fakelocalwrongsigproven", json!([]), json!([]));
+        m["arg_reads"] = json!([{"field": "mode_flag", "helper": "to_bool",
+            "args": ["ref:query", "str:mode_flag"], "line": 3, "via": ""}]);
+        m["primary_request_types"] = json!(["fakeLocalInfo"]);
+        // Review B counterexample: downstream wrong-sig
+        // construction with proven-independent fields must not
+        // mint the local-consumption NA (direct=false).
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeLocalInfo", "line": 4, "direct": false, "sig": ["JsonObject&"], "fields": [""]}]);
+        m["call_sigs"] = json!([{"callee": "get_fakeLocalInfo", "arg0_type": "Query*"}]);
+        m
+    };
+    let fake_stem_array = {
+        let mut m = om("fakestemarray", json!([]), json!([]));
+        m["response_serializers"] = json!(["JsonMessages"]);
+        m
+    };
+    let fake_local_forwarded_direct = {
+        let mut m = om("fakelocalforwardeddirect", json!([]), json!([]));
+        m["arg_reads"] = json!([{"field": "mode_flag", "helper": "to_bool",
+            "args": ["ref:query", "str:mode_flag"], "line": 3, "via": ""}]);
+        m["primary_request_types"] = json!(["fakeLocalInfo"]);
+        // Direct construction whose traced field is a named
+        // (non-proven-independent) origin: forwarding check is
+        // the ONLY blocker of the local-consumption NA here
+        // (compared=0). Discriminates mutant M55.
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeLocalInfo", "line": 4, "direct": true, "sig": [], "fields": ["other_origin"]}]);
         m
     };
     let fake_local_forwarded = {
@@ -512,9 +550,12 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             fake_array_plural,
             fake_array_global_leak,
             fake_local_forwarded,
-            fake_local_forwarded_down
+            fake_local_forwarded_down,
+            fake_local_wrong_sig_proven,
+            fake_local_forwarded_direct,
+            fake_stem_array
         ],
-        "serializers": [{"class": "JsonFakeThings", "store_kind": "array", "fields": []}],
+        "serializers": [{"class": "JsonFakeThings", "store_kind": "array", "fields": []}, {"class": "JsonMessages", "store_kind": "array", "fields": []}],
         "tl_constructors": [
             ctor("fakeArr", json!([{"name": "ids", "ty": "vector<int53>"}])),
             ctor("fakeOrGate", json!([{"name": "chat_id", "ty": "int53"}])),
@@ -603,6 +644,9 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     // local-consumption NA must not fire for forwarded args.
     assert_eq!(verdict("fakeLocalForwarded", "tl_field_types"), "Different", "forwarded arg compares instead of vacuous NA");
     assert_eq!(verdict("fakeLocalForwardedDown", "tl_field_types"), "Unknown", "forwarded downstream trace blocks local-consumption NA");
+    assert_eq!(verdict("fakeLocalForwardedDirect", "tl_field_types"), "Unknown", "direct construction with named-origin field blocks local-consumption NA");
+    assert_eq!(verdict("fakeLocalWrongSigProven", "tl_field_types"), "Unknown", "wrong-sig downstream construction (direct=false) must not mint local-consumption NA");
+    assert_eq!(verdict("fakeStemArray", "return_type"), "Unknown", "JsonMessages must not credit array[MessageId] via stem rule");
     let detail = |name: &str, prop: &str| {
         diff["method_assessments"].as_array().unwrap()
             .iter().find(|a| a["method"] == name)

@@ -976,6 +976,17 @@ fn is_query_type(qt: &str) -> bool {
 /// and take its final `::` segment. Bare capitalized
 /// single-token types (downcast targets) also accepted.
 fn td_api_type_names(qt: &str) -> Vec<String> {
+    // Wrapper/namespace/scalar tokens that are never td_api
+    // type names themselves (object_ptr<vector<sendMessage>>
+    // must yield sendMessage, not vector).
+    const JUNK: &[&str] = &[
+        "object_ptr", "unique_ptr", "vector", "array", "Result", "td", "td_api", "std",
+        "String", "JsonValue", "Object", "Function", "T", "Unit",
+    ];
+    const BARE_SCALARS: &[&str] = &[
+        "int64", "int53", "int32", "int", "long", "double", "float", "string", "bool",
+        "bytes", "Slice", "Unit", "object_ptr",
+    ];
     let mut out: Vec<String> = Vec::new();
     let mut search = 0usize;
     while let Some(pos) = qt[search..].find("td_api::") {
@@ -985,7 +996,11 @@ fn td_api_type_names(qt: &str) -> Vec<String> {
             .chars()
             .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
             .collect();
-        if !name.is_empty() && !out.contains(&name) {
+        if !name.is_empty()
+            && !JUNK.contains(&name.as_str())
+            && !BARE_SCALARS.contains(&name.as_str())
+            && !out.contains(&name)
+        {
             out.push(name);
         }
         search = abs + "td_api::".len();
@@ -993,46 +1008,29 @@ fn td_api_type_names(qt: &str) -> Vec<String> {
     if !out.is_empty() {
         return out;
     }
-    if let Some(pos) = qt.find("object_ptr<") {
-        let start = pos + "object_ptr<".len();
-        let mut depth = 1i32;
-        let mut end = qt.len();
-        for (i, ch) in qt[start..].char_indices() {
-            match ch {
-                '<' => depth += 1,
-                '>' => {
-                    depth -= 1;
-                    if depth == 0 {
-                        end = start + i;
-                        break;
-                    }
-                }
-                _ => {}
-            }
+    // No qualified spelling: scan all identifier tokens and
+    // drop wrappers/scalars (handles object_ptr<X>,
+    // object_ptr<vector<X>>, Result<X>, bare X uniformly).
+    let mut cur = String::new();
+    let mut flush = |cur: &mut String, out: &mut Vec<String>| {
+        if !cur.is_empty()
+            && cur.chars().next().is_some_and(|c| c.is_ascii_alphabetic())
+            && !JUNK.contains(&cur.as_str())
+            && !BARE_SCALARS.contains(&cur.as_str())
+            && !out.contains(cur)
+        {
+            out.push(cur.clone());
         }
-        let inner = &qt[start..end];
-        let last = inner.rsplit("::").next().unwrap_or("").trim();
-        let name: String = last
-            .chars()
-            .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
-            .collect();
-        if !name.is_empty() && name.chars().next().is_some_and(|c| c.is_ascii_alphabetic()) {
-            out.push(name);
+        cur.clear();
+    };
+    for c in qt.chars() {
+        if c.is_ascii_alphanumeric() || c == '_' {
+            cur.push(c);
+        } else {
+            flush(&mut cur, &mut out);
         }
-        return out;
     }
-    let bare = qt.trim();
-    const BARE_SCALARS: &[&str] = &[
-        "int64", "int53", "int32", "int", "long", "double", "float", "string", "bool",
-        "bytes", "Slice", "Unit", "object_ptr",
-    ];
-    if !bare.is_empty()
-        && bare.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
-        && bare.chars().next().is_some_and(|c| c.is_ascii_alphabetic())
-        && !BARE_SCALARS.contains(&bare)
-    {
-        out.push(bare.to_string());
-    }
+    flush(&mut cur, &mut out);
     out
 }
 
@@ -1935,17 +1933,11 @@ fn handler_facts_from_objs_cm(
                     return Some("business_connection_id".to_string());
                 }
             }
-            // Member access on `this` (fields such as my_id_)
-            // is independent of documented arguments.
-            {
-                let mut osub = Vec::new();
-                if let Some(obj) = root.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()) {
-                    walk(obj, &mut osub);
-                }
-                if osub.iter().any(|x| kind(x) == "CXXThisExpr") {
-                    return Some(String::new());
-                }
-            }
+            // Member reads are Unknown origin by default:
+            // members can be assigned from query args in the
+            // same handler (webhook_url_ = query->arg("url")),
+            // so member access alone proves nothing about
+            // independence. Assignment-aware tracing is S1.4.
             return None;
         }
         if kind(root) == "DeclRefExpr" {
@@ -1965,16 +1957,8 @@ fn handler_facts_from_objs_cm(
                 if is_param && rname.ends_with("_id") {
                     return Some(rname);
                 }
-                // Field DeclRef (this->my_id_ and similar member
-                // fields): proven independent of doc args.
-                let is_field = root
-                    .get("referencedDecl")
-                    .and_then(|r| r.get("kind"))
-                    .and_then(|k| k.as_str())
-                    == Some("FieldDecl");
-                if is_field {
-                    return Some(String::new());
-                }
+                // Field DeclRefs stay Unknown (see MemberExpr
+                // note above): member stores are not traced yet.
             }
             return None;
         }
@@ -4547,6 +4531,15 @@ mod tests {
         assert!(td_api_type_names("int64").is_empty());
         assert!(td_api_type_names("td::Slice").is_empty());
         assert_eq!(td_api_type_names("message"), vec!["message".to_string()]);
+        // Nested wrappers must not leak the wrapper name
+        // (review counterexamples).
+        assert_eq!(td_api_type_names("object_ptr<vector<sendMessage>>"), vec!["sendMessage".to_string()]);
+        assert_eq!(td_api_type_names("object_ptr<td::vector<object_ptr<sendMessage>>>"), vec!["sendMessage".to_string()]);
+        assert_eq!(td_api_type_names("td::Result<td_api::object_ptr<td_api::RichText>>"), vec!["RichText".to_string()]);
+        assert!(td_api_type_names("object_ptr<T>").is_empty());
+        assert!(td_api_type_names("object_ptr<JsonValue>").is_empty());
+        assert!(td_api_type_names("String").is_empty());
+        assert!(td_api_type_names("td::Unit").is_empty());
     }
 
     #[test]

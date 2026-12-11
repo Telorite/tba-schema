@@ -29,9 +29,13 @@ def _multiple_of_violated(schema, inst_dec):
     if not isinstance(schema, dict):
         return False
     mo = schema.get("multipleOf")
-    if isinstance(mo, (int, float)) and not isinstance(mo, bool) and isinstance(inst_dec, Decimal):
-        q = inst_dec / Decimal(str(mo))
-        if q != q.to_integral_value():
+    if isinstance(mo, (int, float, Decimal)) and not isinstance(mo, bool) and isinstance(inst_dec, Decimal):
+        # Exact rational arithmetic: Decimal division rounds
+        # at context precision (28 digits) and would wrongly
+        # accept huge quotients; Fraction(Decimal) is exact.
+        from fractions import Fraction
+        q = Fraction(inst_dec) / Fraction(mo if isinstance(mo, Decimal) else Decimal(str(mo)))
+        if q.denominator != 1:
             return True
     props = schema.get("properties")
     if isinstance(props, dict) and isinstance(inst_dec, dict):
@@ -83,7 +87,8 @@ def python_reference(case):
     instance = json.loads(case["instance_json"])
     Draft7Validator.check_schema(schema)
     dec_instance = json.loads(case["instance_json"], parse_float=Decimal, parse_int=Decimal)
-    if _multiple_of_violated(schema, dec_instance):
+    dec_schema = json.loads(case["schema_json"], parse_float=Decimal, parse_int=Decimal)
+    if _multiple_of_violated(dec_schema, dec_instance):
         return False
     rest = _strip_conjunctive_multiple_of(schema)
     return Draft7Validator(rest, registry=Registry()).is_valid(instance)

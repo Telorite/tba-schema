@@ -63,8 +63,8 @@
     "prop:string_bounds=NotApplicable": 1974,
     "prop:string_bounds=Unknown": 54,
     "prop:tl_field_types=Equal": 146,
-    "prop:tl_field_types=NotApplicable": 13,
-    "prop:tl_field_types=Unknown": 35,
+    "prop:tl_field_types=NotApplicable": 12,
+    "prop:tl_field_types=Unknown": 36,
     "prop:tl_schema=Equal": 115,
     "prop:tl_schema=NotApplicable": 4,
     "prop:tl_schema=Unknown": 75,
@@ -165235,7 +165235,7 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=0)",
-          "verdict": "NotApplicable"
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor getUserFullInfo: [\"for_channels\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",

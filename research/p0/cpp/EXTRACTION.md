@@ -251,20 +251,24 @@ target/debug/compare \
   (repostStory from_story_id - draft 001;
   getChatAdministrators return_bots, read only inside
   its callback handler)); per-field
-  TL type compatibility Equal 146 / Different 0 / Unknown 35 /
+  TL type compatibility Equal 146 / Different 0 / Unknown 36 /
   (Unknowns are partial comparisons: compared fields exist
   but some present-on-both-sides fields were skipped
   unevidenced - enum-like/reference/or-kind without gate;
   Equal requires skipped_unknown=0) /
-  NotApplicable 13 (zero documented args; no TL candidate
+  NotApplicable 12 (zero documented args; no TL candidate
   can be the delegation target - primary/direct pools empty
   and downstream ctors have zero field-name overlap:
   server-local webhook handlers and getUpdates, whose args
   are consumed by the long-poll handler while
   setBotUpdatesStatus carries only server-internal counts;
   or matched ctor with zero compared fields because every
-  documented arg is consumed locally as a branch selector -
-  getMyDefaultAdministratorRights' for_channels).
+  documented arg is consumed locally as a branch selector
+  in a handler-direct construction whose traced fields are
+  all ProvenIndependent literals - member reads are NOT
+  proven independent (members can be assigned from query
+  args), so getMyDefaultAdministratorRights' for_channels
+  is Unknown until member-store tracing lands (Stage 1.4).
   Reference positional credit also accepts the Bot
   input-object naming convention (RichMessage ->
   inputRichMessage) when the field is traced positionally
@@ -391,7 +395,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 55/55 compiled mutants detected (incl.
+- Mutation campaign: 57/57 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
@@ -419,7 +423,9 @@ target/debug/compare \
   fallback mutant M51, tlfield-skipped-gate mutant M52,
   or-tl-global-credit mutant M53, completeness-gate
   mutant M54, local-forwarding-check mutant M55,
-  ser-array-global-leak mutant M56)
+  ser-array-global-leak mutant M56,
+  local-NA direct-gate mutant M57, ser-array stem mutant
+  M58)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/

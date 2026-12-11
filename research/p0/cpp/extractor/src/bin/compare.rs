@@ -576,14 +576,16 @@ fn main() {
                     // methods - e.g. JsonUpdates crediting any
                     // array return).
                     let ser_array_match = |r: &str| {
+                        // Serializer name must match the element
+                        // (or its plural) exactly. The old stem
+                        // rule (MessageId -> messages) credited
+                        // JsonMessages for array[MessageId] - a
+                        // wrong-element false Equal (review B).
                         let elem = norm_name(r);
-                        let stem = elem.strip_suffix("id").unwrap_or(&elem).to_string();
                         sers.iter().any(|ser| {
                             let n = norm_name(ser);
                             ser_writes_array.contains(&n)
-                                && (n == elem
-                                    || n == format!("{elem}s")
-                                    || n == format!("{stem}s"))
+                                && (n == elem || n == format!("{elem}s"))
                         })
                     };
                     let tl_result_match = ret_refs.iter().any(|r| tl_ref_match(r));
@@ -593,10 +595,10 @@ fn main() {
                     // the TL result type, union branches each need
                     // their own evidence.
                     let ref_name_match = |r: &str| {
-                        sers.iter().any(|ser| {
-                            norm_name(ser) == norm_name(r)
-                                || norm_name(ser) == format!("{}s", norm_name(r))
-                        })
+                        // Exact name only: a plural serializer
+                        // (JsonMessages) does not prove a singular
+                        // documented reference return.
+                        sers.iter().any(|ser| norm_name(ser) == norm_name(r))
                     };
                     let ref_field_exact = |r: &str| {
                         doc_obj_fields.get(&norm_name(r)).is_some_and(|df| {
@@ -1351,7 +1353,17 @@ fn main() {
                                     // block the NA proof.
                                     let mut no_forwarded_trace = true;
                                     for pc in arr(o, "primary_constructions") {
-                                        if norm_name(&s(pc, "ctor")) == ctor_name {
+                                        // Only handler-direct
+                                        // constructions count: a
+                                        // downstream wrong-signature
+                                        // construction with proven-
+                                        // independent fields must not
+                                        // mint the vacuous NA for the
+                                        // Query overload never traced
+                                        // (review B counterexample).
+                                        if norm_name(&s(pc, "ctor")) == ctor_name
+                                            && pc.get("direct").and_then(|v| v.as_bool()) == Some(true)
+                                        {
                                             has_construction = true;
                                             for f in arr(pc, "fields") {
                                                 match f.as_str() {
