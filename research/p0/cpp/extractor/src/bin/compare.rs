@@ -178,12 +178,18 @@ fn main() {
                 bump(&mut counts, "method-both");
                 // Index observed arg reads by field name (first wins,
                 // duplicates kept in list form for retry inspection).
+                // query-file-arg reads are primarily multipart
+                // evidence facts; <dynamic>-field ones are excluded
+                // from arg-diff entries (bogus field name), while
+                // literal ones still witness arg presence.
                 let mut obs_args: BTreeMap<String, Vec<&Value>> = BTreeMap::new();
                 for a in arr(o, "arg_reads") {
+                    if s(a, "helper") == "query-file-arg" && s(a, "field") == "<dynamic>" { continue; }
                     obs_args.entry(s(a, "field")).or_default().push(a);
                 }
                 let mut downstream_args: BTreeMap<String, Vec<&Value>> = BTreeMap::new();
                 for a in arr(o, "downstream_arg_reads") {
+                    if s(a, "helper") == "query-file-arg" && s(a, "field") == "<dynamic>" { continue; }
                     downstream_args.entry(s(a, "field")).or_default().push(a);
                 }
                 let mut doc_args: BTreeMap<String, &Value> = BTreeMap::new();
@@ -274,10 +280,28 @@ fn main() {
                 // Method-level assessments: multipart + return type.
                 {
                     let doc_mp = d.get("hasMultipart").and_then(|v| v.as_bool()).unwrap_or(false);
+                    // Multipart evidence is precise: Query::file()
+                    // upload reads, or get_input_file helper reads
+                    // (whose body calls Query::file). A bare "file"
+                    // substring would credit get_sticker_input_file
+                    // (reads a file_id string only, pinned @12340).
+                    // Literal Query::file("x") evidence counts only
+                    // when x is a documented arg of this method
+                    // (shared-handler attribution: deleteWebhook
+                    // inherits setWebhook's certificate read, but
+                    // certificate is not a deleteWebhook arg and
+                    // the pinned branch is url-guarded). Dynamic
+                    // reads (field_name params) credit via the
+                    // get_input_file callsites that pass literals.
+                    let doc_arg_names: BTreeSet<String> = arr(d, "args").iter().map(|a| s(a, "name")).collect();
                     let file_evidence = arr(o, "arg_reads")
                         .iter()
                         .chain(arr(o, "downstream_arg_reads").iter())
-                        .any(|r| s(r, "helper").contains("file"));
+                        .any(|r| {
+                            let h = s(r, "helper");
+                            (h == "query-file-arg" && doc_arg_names.contains(&s(r, "field")))
+                                || h.contains("get_input_file")
+                        });
                     let mp_verdict = match (doc_mp, file_evidence) {
                         (true, true) => "Equal",
                         (true, false) => "Unknown",

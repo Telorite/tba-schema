@@ -343,7 +343,11 @@ target/debug/compare \
   cpp-extractor-error in the manual layer). No Equal without
   evidence: downstream-only presence, weak-reject required,
   doc-null bounds and string/bool defaults are Unknown by
-  construction. Method assessments: multipart, return_type
+  construction. Method assessments: multipart (Equal 179 /
+  Different 4 / Unknown 11; evidence = Query::file() upload
+  reads for documented args or get_input_file helper reads -
+  get_sticker_input_file, which reads a file_id string only,
+  no longer counts), return_type
   (Equal 192 / Different 2 / Unknown 0 of 194; see above).
 - Extractor: call-graph fixpoint downstream expansion (106 delegate
   functions cached, closure reached, budget not exhausted); td_api request
@@ -360,7 +364,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 39/39 compiled mutants detected (incl.
+- Mutation campaign: 40/40 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
@@ -377,7 +381,8 @@ target/debug/compare \
   mutant M35, fullmode-superset mutant M36,
   zero-arg-notapplicable mutant M37, var-key-conditions
   mutant M38, overload-family-merge mutant M39,
-  tlschema-notapplicable mutant M40)
+  tlschema-notapplicable mutant M40, query-file-evidence
+  mutant M41)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/
@@ -391,7 +396,7 @@ target/debug/compare \
   coverage metrics, not diff entries; they carry no
   manual_classification by design. Manual coverage applies to
   all diff entries under both legacy-status and v2-overall
-  definitions (2,356 manual keys).
+  definitions (2,327 manual keys).
 
 - Static extraction only: downstream validation inside TDLib is
   marked insufficient-evidence, never assumed.

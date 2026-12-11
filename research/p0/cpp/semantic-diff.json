@@ -1,6 +1,6 @@
 {
   "counts": {
-    "agree": 364,
+    "agree": 363,
     "agree-downstream": 359,
     "cpp-only-arg": 20,
     "cpp-only-arg-downstream": 993,
@@ -16,7 +16,7 @@
     "object-union-subtype-via-base": 101,
     "optional-vs-reject-helper": 44,
     "range-mismatch": 10,
-    "required-mismatch": 214,
+    "required-mismatch": 215,
     "type-family-mismatch": 1
   },
   "counts_v2": {
@@ -41,9 +41,9 @@
     "prop:default=Unknown": 64,
     "prop:dependencies=NotApplicable": 1981,
     "prop:dependencies=Unknown": 29,
-    "prop:multipart=Different": 9,
-    "prop:multipart=Equal": 173,
-    "prop:multipart=Unknown": 12,
+    "prop:multipart=Different": 4,
+    "prop:multipart=Equal": 179,
+    "prop:multipart=Unknown": 11,
     "prop:operational=Different": 67,
     "prop:operational=Equal": 719,
     "prop:operational=NotApplicable": 1013,
@@ -453,7 +453,7 @@
     },
     {
       "classification": "doc-required-vs-cpp-optional-or-unobserved",
-      "detail": "documented required=true but C++ helper direct-query-arg () does not reject absent",
+      "detail": "documented required=true but C++ helper query-file-arg () does not reject absent",
       "documented": {
         "default": null,
         "kind": "reference",
@@ -465,7 +465,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "raw query->arg read at Client.cpp:12267 (if (query->has_arg(\"sticker\") || query->file(\"sticker\") != nullptr) { | auto sticker = query->arg(\"sticker\"); | LOG(INFO) << \"Parsing JSON object: \" << sticker;); recorded downstream callees: check_user, get_new_sticker - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+        "evidence": "helper query-file-arg at Client.cpp:12266 does not reject absent; documented required=true",
         "source": "manual-review"
       },
       "method": "addStickerToSet",
@@ -473,7 +473,7 @@
         "args": [
           "str:sticker"
         ],
-        "helper": "direct-query-arg",
+        "helper": "query-file-arg",
         "helper_kind": "",
         "reads": 1
       },
@@ -500,7 +500,7 @@
           "verdict": "Unknown"
         },
         "required": {
-          "detail": "no rejecting read among [\"direct-query-arg\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"query-file-arg\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -525,10 +525,10 @@
           "args": [
             "str:sticker"
           ],
-          "helper": "direct-query-arg",
+          "helper": "query-file-arg",
           "helper_kind": "",
           "layer": "downstream",
-          "line": 12267,
+          "line": 12266,
           "via": "get_new_sticker"
         }
       ],
@@ -19274,17 +19274,17 @@
     },
     {
       "classification": "insufficient-evidence-shared-delegate",
-      "detail": "C++ reads arg not in documented args (helpers: direct-query-arg)",
+      "detail": "C++ reads arg not in documented args (helpers: query-file-arg)",
       "field": "sticker",
       "legacy_status": "cpp-only-arg",
       "manual_classification": {
         "classification": "cpp-extractor-error",
-        "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_new_stickers->get_new_sticker (Client.cpp:12267); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+        "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_new_stickers->get_new_sticker (Client.cpp:12266); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
         "source": "manual-review"
       },
       "method": "createNewStickerSet",
       "observed_helpers": [
-        "direct-query-arg"
+        "query-file-arg"
       ],
       "overall": "Different",
       "properties": {
@@ -19334,10 +19334,10 @@
           "args": [
             "str:sticker"
           ],
-          "helper": "direct-query-arg",
+          "helper": "query-file-arg",
           "helper_kind": "",
           "layer": "downstream",
-          "line": 12267,
+          "line": 12266,
           "via": "get_new_stickers->get_new_sticker"
         }
       ],
@@ -28472,10 +28472,10 @@
           "args": [
             "str:certificate"
           ],
-          "helper": "direct-query-arg",
+          "helper": "query-file-arg",
           "helper_kind": "",
           "layer": "downstream",
-          "line": 17987,
+          "line": 17985,
           "via": "get_webhook_certificate"
         },
         {
@@ -69817,7 +69817,7 @@
     },
     {
       "classification": "doc-required-vs-cpp-optional-or-unobserved",
-      "detail": "documented required=true but C++ helper direct-query-arg () does not reject absent",
+      "detail": "documented required=true but C++ helper query-file-arg () does not reject absent",
       "documented": {
         "default": null,
         "kind": "reference",
@@ -69829,7 +69829,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "raw query->arg read at Client.cpp:12267 (if (query->has_arg(\"sticker\") || query->file(\"sticker\") != nullptr) { | auto sticker = query->arg(\"sticker\"); | LOG(INFO) << \"Parsing JSON object: \" << sticker;); recorded downstream callees: check_user, get_new_sticker - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+        "evidence": "helper query-file-arg at Client.cpp:12266 does not reject absent; documented required=true",
         "source": "manual-review"
       },
       "method": "replaceStickerInSet",
@@ -69837,7 +69837,7 @@
         "args": [
           "str:sticker"
         ],
-        "helper": "direct-query-arg",
+        "helper": "query-file-arg",
         "helper_kind": "",
         "reads": 1
       },
@@ -69864,7 +69864,7 @@
           "verdict": "Unknown"
         },
         "required": {
-          "detail": "no rejecting read among [\"direct-query-arg\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"query-file-arg\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -69889,10 +69889,10 @@
           "args": [
             "str:sticker"
           ],
-          "helper": "direct-query-arg",
+          "helper": "query-file-arg",
           "helper_kind": "",
           "layer": "downstream",
-          "line": 12267,
+          "line": 12266,
           "via": "get_new_sticker"
         }
       ],
@@ -150880,7 +150880,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 17750), ('direct-query-arg', 'downstream', 17987), ('direct-query-arg', 'downstream', 18041)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 17750), ('query-file-arg', 'downstream', 17985), ('direct-query-arg', 'downstream', 18041)]",
         "source": "manual-review"
       },
       "method": "setWebhook",
@@ -150950,10 +150950,10 @@
           "args": [
             "str:certificate"
           ],
-          "helper": "direct-query-arg",
+          "helper": "query-file-arg",
           "helper_kind": "",
           "layer": "downstream",
-          "line": 17987,
+          "line": 17985,
           "via": "get_webhook_certificate"
         },
         {
@@ -159292,8 +159292,8 @@
       "status": "cpp-only-arg"
     },
     {
-      "classification": "agree",
-      "detail": "",
+      "classification": "doc-required-vs-cpp-optional-or-unobserved",
+      "detail": "documented required=true but C++ helper query-file-arg () does not reject absent",
       "documented": {
         "default": null,
         "kind": "reference",
@@ -159302,22 +159302,20 @@
         "required": true
       },
       "field": "sticker",
-      "legacy_status": "agree",
+      "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown', 'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3:query', 'direct', 17501)]",
+        "evidence": "helper query-file-arg at Client.cpp:17499 does not reject absent; documented required=true",
         "source": "manual-review"
       },
       "method": "uploadStickerFile",
       "observed": {
         "args": [
-          "ref:query",
-          "str:sticker",
-          "CXXBoolLiteralExpr"
+          "str:sticker"
         ],
-        "helper": "get_input_file/3:query",
-        "helper_kind": "delegate-or-unknown",
-        "reads": 1
+        "helper": "query-file-arg",
+        "helper_kind": "",
+        "reads": 2
       },
       "overall": "Unknown",
       "properties": {
@@ -159334,7 +159332,7 @@
           "verdict": "Unknown"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"delegate-or-unknown\"]",
+          "detail": "expected_reject=true observed_kinds=[\"\", \"delegate-or-unknown\"]",
           "verdict": "Unknown"
         },
         "presence": {
@@ -159342,7 +159340,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"get_input_file/3:query\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"query-file-arg\", \"get_input_file/3:query\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -159358,11 +159356,21 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [None] vs documented kind reference",
+          "detail": "helper families [None, None] vs documented kind reference",
           "verdict": "Unknown"
         }
       },
       "reads": [
+        {
+          "args": [
+            "str:sticker"
+          ],
+          "helper": "query-file-arg",
+          "helper_kind": "",
+          "layer": "direct",
+          "line": 17499,
+          "via": ""
+        },
         {
           "args": [
             "ref:query",
@@ -159376,7 +159384,7 @@
           "via": ""
         }
       ],
-      "status": "agree"
+      "status": "required-mismatch"
     },
     {
       "classification": "agree",
@@ -161559,8 +161567,8 @@
       "method": "deleteStickerFromSet",
       "properties": {
         "multipart": {
-          "detail": "documented hasMultipart=false; C++ file-arg evidence=true",
-          "verdict": "Different"
+          "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
+          "verdict": "Equal"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -164373,8 +164381,8 @@
       "method": "setStickerEmojiList",
       "properties": {
         "multipart": {
-          "detail": "documented hasMultipart=false; C++ file-arg evidence=true",
-          "verdict": "Different"
+          "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
+          "verdict": "Equal"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -164394,8 +164402,8 @@
       "method": "setStickerKeywords",
       "properties": {
         "multipart": {
-          "detail": "documented hasMultipart=false; C++ file-arg evidence=true",
-          "verdict": "Different"
+          "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
+          "verdict": "Equal"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -164415,8 +164423,8 @@
       "method": "setStickerMaskPosition",
       "properties": {
         "multipart": {
-          "detail": "documented hasMultipart=false; C++ file-arg evidence=true",
-          "verdict": "Different"
+          "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
+          "verdict": "Equal"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -164436,8 +164444,8 @@
       "method": "setStickerPositionInSet",
       "properties": {
         "multipart": {
-          "detail": "documented hasMultipart=false; C++ file-arg evidence=true",
-          "verdict": "Different"
+          "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
+          "verdict": "Equal"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -164520,8 +164528,8 @@
       "method": "setWebhook",
       "properties": {
         "multipart": {
-          "detail": "documented hasMultipart=true; C++ file-arg evidence=false",
-          "verdict": "Unknown"
+          "detail": "documented hasMultipart=true; C++ file-arg evidence=true",
+          "verdict": "Equal"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",

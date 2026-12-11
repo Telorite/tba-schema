@@ -2265,11 +2265,11 @@
       "downstream_arg_reads": [
         {
           "field": "sticker",
-          "helper": "direct-query-arg",
+          "helper": "query-file-arg",
           "args": [
             "str:sticker"
           ],
-          "line": 12267,
+          "line": 12266,
           "via": "get_new_sticker"
         },
         {
@@ -2352,6 +2352,15 @@
           ],
           "line": 12298,
           "via": "get_new_sticker->get_legacy_new_sticker"
+        },
+        {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_new_sticker->get_input_file"
         }
       ],
       "rejects": [],
@@ -5854,6 +5863,15 @@
           "via": "get_inline_query_result->get_input_message_content->get_input_media"
         },
         {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_inline_query_result->get_input_message_content->get_input_media->get_input_video->get_input_file"
+        },
+        {
           "field": "thumbnail",
           "helper": "get_input_file/3:query",
           "args": [
@@ -9205,6 +9223,15 @@
           ],
           "line": 13431,
           "via": "get_inline_query_results->get_inline_query_result->get_input_message_content->get_input_media"
+        },
+        {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_inline_query_results->get_inline_query_result->get_input_message_content->get_input_media->get_input_video->get_input_file"
         },
         {
           "field": "thumbnail",
@@ -12956,6 +12983,15 @@
           ],
           "line": 13431,
           "via": "get_inline_query_result->get_input_message_content->get_input_media"
+        },
+        {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_inline_query_result->get_input_message_content->get_input_media->get_input_video->get_input_file"
         },
         {
           "field": "thumbnail",
@@ -28297,11 +28333,11 @@
         },
         {
           "field": "sticker",
-          "helper": "direct-query-arg",
+          "helper": "query-file-arg",
           "args": [
             "str:sticker"
           ],
-          "line": 12267,
+          "line": 12266,
           "via": "get_new_stickers->get_new_sticker"
         },
         {
@@ -28384,6 +28420,15 @@
           ],
           "line": 12298,
           "via": "get_new_stickers->get_new_sticker->get_legacy_new_sticker"
+        },
+        {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_new_stickers->get_new_sticker->get_input_file"
         }
       ],
       "rejects": [],
@@ -39320,11 +39365,20 @@
         },
         {
           "field": "certificate",
-          "helper": "direct-query-arg",
+          "helper": "query-file-arg",
           "args": [
             "str:certificate"
           ],
-          "line": 17987,
+          "line": 17985,
+          "via": "get_webhook_certificate"
+        },
+        {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:attach_name+ref:attach_protocol"
+          ],
+          "line": 17990,
           "via": "get_webhook_certificate"
         },
         {
@@ -48391,6 +48445,15 @@
           ],
           "line": 13431,
           "via": "get_input_rich_message->get_input_rich_message_media->get_input_media"
+        },
+        {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_video->get_input_file"
         },
         {
           "field": "thumbnail",
@@ -63066,6 +63129,15 @@
           "via": "get_input_rich_message->get_input_rich_message_media->get_input_media"
         },
         {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_video->get_input_file"
+        },
+        {
           "field": "thumbnail",
           "helper": "get_input_file/3:query",
           "args": [
@@ -65187,6 +65259,15 @@
           ],
           "line": 14011,
           "via": "get_input_story_content"
+        },
+        {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_input_story_content->get_input_file"
         },
         {
           "field": "areas",
@@ -88847,6 +88928,15 @@
           "via": "get_input_story_content"
         },
         {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_input_story_content->get_input_file"
+        },
+        {
           "field": "areas",
           "helper": "direct-query-arg",
           "args": [
@@ -94333,11 +94423,11 @@
       "downstream_arg_reads": [
         {
           "field": "sticker",
-          "helper": "direct-query-arg",
+          "helper": "query-file-arg",
           "args": [
             "str:sticker"
           ],
-          "line": 12267,
+          "line": 12266,
           "via": "get_new_sticker"
         },
         {
@@ -94420,6 +94510,15 @@
           ],
           "line": 12298,
           "via": "get_new_sticker->get_legacy_new_sticker"
+        },
+        {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_new_sticker->get_input_file"
         }
       ],
       "rejects": [],
@@ -100382,6 +100481,15 @@
           "via": "get_inline_query_result->get_input_message_content->get_input_media"
         },
         {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_inline_query_result->get_input_message_content->get_input_media->get_input_video->get_input_file"
+        },
+        {
           "field": "thumbnail",
           "helper": "get_input_file/3:query",
           "args": [
@@ -104455,6 +104563,15 @@
           "via": "get_input_thumbnail"
         },
         {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_input_thumbnail->get_input_file"
+        },
+        {
           "field": "caption",
           "helper": "get_formatted_text",
           "args": [
@@ -108172,6 +108289,15 @@
           ],
           "line": 11370,
           "via": "get_input_thumbnail"
+        },
+        {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_input_thumbnail->get_input_file"
         },
         {
           "field": "caption",
@@ -123424,6 +123550,15 @@
           ],
           "line": 11370,
           "via": "get_input_thumbnail"
+        },
+        {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_input_thumbnail->get_input_file"
         },
         {
           "field": "caption",
@@ -161745,6 +161880,15 @@
           "via": "get_input_rich_message->get_input_rich_message_media->get_input_media"
         },
         {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_video->get_input_file"
+        },
+        {
           "field": "thumbnail",
           "helper": "get_input_file/3:query",
           "args": [
@@ -164180,6 +164324,15 @@
           ],
           "line": 13431,
           "via": "get_input_rich_message->get_input_rich_message_media->get_input_media"
+        },
+        {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_input_rich_message->get_input_rich_message_media->get_input_media->get_input_video->get_input_file"
         },
         {
           "field": "thumbnail",
@@ -178316,6 +178469,15 @@
           "via": "get_input_thumbnail"
         },
         {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_input_thumbnail->get_input_file"
+        },
+        {
           "field": "caption",
           "helper": "get_formatted_text",
           "args": [
@@ -182013,6 +182175,15 @@
           ],
           "line": 11370,
           "via": "get_input_thumbnail"
+        },
+        {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_input_thumbnail->get_input_file"
         },
         {
           "field": "chat_id",
@@ -190681,6 +190852,15 @@
           ],
           "line": 13964,
           "via": "get_input_chat_photo"
+        },
+        {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_input_chat_photo->get_input_file"
         }
       ],
       "rejects": [],
@@ -201667,6 +201847,15 @@
           ],
           "line": 13964,
           "via": "get_input_chat_photo"
+        },
+        {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:field_name"
+          ],
+          "line": 11359,
+          "via": "get_input_chat_photo->get_input_file"
         }
       ],
       "rejects": [],
@@ -205372,11 +205561,20 @@
         },
         {
           "field": "certificate",
-          "helper": "direct-query-arg",
+          "helper": "query-file-arg",
           "args": [
             "str:certificate"
           ],
-          "line": 17987,
+          "line": 17985,
+          "via": "get_webhook_certificate"
+        },
+        {
+          "field": "<dynamic>",
+          "helper": "query-file-arg",
+          "args": [
+            "ref:attach_name+ref:attach_protocol"
+          ],
+          "line": 17990,
           "via": "get_webhook_certificate"
         },
         {
@@ -216395,6 +216593,15 @@
             "str:user_id"
           ],
           "line": 17496,
+          "via": ""
+        },
+        {
+          "field": "sticker",
+          "helper": "query-file-arg",
+          "args": [
+            "str:sticker"
+          ],
+          "line": 17499,
           "via": ""
         },
         {

@@ -1881,6 +1881,35 @@ fn handler_facts_from_objs(
             }
             continue;
         }
+        // Multipart upload acceptance: Query::file(key) returns
+        // the uploaded HttpFile for a form field (Query.h). This
+        // is the precise evidence for the multipart property --
+        // helper names merely containing "file" (e.g.
+        // get_sticker_input_file, which only reads a file_id
+        // string) are not upload evidence.
+        if callee == "file" {
+            let receiver_is_query = {
+                let mut csub = Vec::new();
+                if let Some(cal) = n.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()) {
+                    walk(cal, &mut csub);
+                }
+                csub.iter().any(|x| {
+                    kind(x) == "DeclRefExpr"
+                        && x.get("type")
+                            .and_then(|t| t.get("qualType"))
+                            .and_then(|q| q.as_str())
+                            .is_some_and(|q| q.contains("Query"))
+                })
+            };
+            if receiver_is_query {
+                let field = call_field_literal(n).unwrap_or_else(|| "<dynamic>".to_string());
+                let key = format!("queryfile:{field}");
+                if seen.insert(key) {
+                    arg_reads.push(Fact { field, helper: "query-file-arg".into(), args, line, via: String::new() });
+                }
+            }
+            continue;
+        }
         if callee.starts_with("do_") || callee.starts_with("process_") {
             delegates.insert(callee.clone());
             continue;
@@ -3755,6 +3784,36 @@ mod tests {
         assert!(facts.dependencies[0].conditioned_fields.contains(&"caption".to_string()));
         let mutant = handler_facts_from_objs(&handler_fixture(false), &helpers, &consts, &|_| None);
         assert!(mutant.reads.iter().all(|f| f.field != "limit"), "limit fact must depend on the clamp call");
+    }
+
+    #[test]
+    fn query_file_calls_record_multipart_evidence() {
+        let helpers: HashMap<String, String> = HashMap::new();
+        let consts: BTreeMap<String, i64> = BTreeMap::new();
+        let query_declref = json!({"kind": "DeclRefExpr", "referencedDecl": {"name": "query"}, "type": {"qualType": "const Query *"}});
+        let objs = vec![json!({"kind": "CXXMethodDecl", "name": "process_x_query", "inner": [
+            {"kind": "CompoundStmt", "inner": [
+                {"kind": "CXXMemberCallExpr", "inner": [
+                    {"kind": "MemberExpr", "name": "file", "inner": [query_declref.clone()]},
+                    strlit("certificate")
+                ]},
+                {"kind": "CXXMemberCallExpr", "inner": [
+                    {"kind": "MemberExpr", "name": "file", "inner": [query_declref]},
+                    declref("field_name")
+                ]},
+                // Non-Query receiver named file(): no evidence.
+                {"kind": "CXXMemberCallExpr", "inner": [
+                    {"kind": "MemberExpr", "name": "file", "inner": [declref("archive")]},
+                    strlit("ignored")
+                ]}
+            ]}
+        ]})];
+        let facts = handler_facts_from_objs(&objs, &helpers, &consts, &|_| None);
+        let file_reads: Vec<&Fact> = facts.reads.iter().filter(|f| f.helper == "query-file-arg").collect();
+        assert_eq!(file_reads.len(), 2, "literal + dynamic Query::file reads: {:?}", facts.reads.iter().map(|f| (f.field.clone(), f.helper.clone())).collect::<Vec<_>>());
+        assert!(file_reads.iter().any(|f| f.field == "certificate"));
+        assert!(file_reads.iter().any(|f| f.field == "<dynamic>"));
+        assert!(facts.reads.iter().all(|f| f.field != "ignored"), "non-Query file() must not record evidence");
     }
 
     #[test]

@@ -140,6 +140,9 @@ MUTANTS = [
     ("M40-tlschema-notapplicable-disabled", "src/bin/compare.rs",
      '("NotApplicable", "no TL constructor exists anywhere for this method (server-local handler)".to_string())',
      '("Unknown", "no TL constructor exists anywhere for this method (server-local handler)".to_string())', 1),
+    ("M41-query-file-evidence-renamed", "src/main.rs",
+     'helper: "query-file-arg".into()',
+     'helper: "query-argfile".into()', 1),
 ]
 
 

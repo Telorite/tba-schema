@@ -51,7 +51,7 @@
  },
  "addStickerToSet|sticker": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:12267 (if (query->has_arg(\"sticker\") || query->file(\"sticker\") != nullptr) { | auto sticker = query->arg(\"sticker\"); | LOG(INFO) << \"Parsing JSON object: \" << sticker;); recorded downstream callees: check_user, get_new_sticker - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+  "evidence": "helper query-file-arg at Client.cpp:12266 does not reject absent; documented required=true",
   "source": "manual-review"
  },
  "addStickerToSet|sticker_format": {
@@ -916,7 +916,7 @@
  },
  "createNewStickerSet|sticker": {
   "classification": "cpp-extractor-error",
-  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_new_stickers->get_new_sticker (Client.cpp:12267); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+  "evidence": "extractor attribution artifact: read only via shared downstream delegate chain get_new_stickers->get_new_sticker (Client.cpp:12266); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
   "source": "manual-review"
  },
  "createNewStickerSet|sticker_format": {
@@ -3196,7 +3196,7 @@
  },
  "replaceStickerInSet|sticker": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:12267 (if (query->has_arg(\"sticker\") || query->file(\"sticker\") != nullptr) { | auto sticker = query->arg(\"sticker\"); | LOG(INFO) << \"Parsing JSON object: \" << sticker;); recorded downstream callees: check_user, get_new_sticker - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+  "evidence": "helper query-file-arg at Client.cpp:12266 does not reject absent; documented required=true",
   "source": "manual-review"
  },
  "replaceStickerInSet|sticker_format": {
@@ -6407,6 +6407,11 @@
  "uploadStickerFile|png_sticker": {
   "classification": "undocumented-behavior",
   "evidence": "C++ handler reads png_sticker (helper get_input_file/3:query at Client.cpp:17504); absent from documented args and from the method section of frozen HTML",
+  "source": "manual-review"
+ },
+ "uploadStickerFile|sticker": {
+  "classification": "insufficient-evidence",
+  "evidence": "helper query-file-arg at Client.cpp:17499 does not reject absent; documented required=true",
   "source": "manual-review"
  },
  "verifyChat|action": {
@@ -11526,7 +11531,7 @@
  },
  "setWebhook|certificate": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 17750), ('direct-query-arg', 'downstream', 17987), ('direct-query-arg', 'downstream', 18041)]",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 17750), ('query-file-arg', 'downstream', 17985), ('direct-query-arg', 'downstream', 18041)]",
   "source": "manual-review"
  },
  "setWebhook|ip_address": {
@@ -11592,11 +11597,6 @@
  "upgradeGift|star_count": {
   "classification": "insufficient-evidence",
   "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown'}; reads: [('get_integer_arg', 'direct', 16672)]",
-  "source": "manual-review"
- },
- "uploadStickerFile|sticker": {
-  "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'dependencies': 'Unknown', 'operational': 'Unknown', 'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_input_file/3:query', 'direct', 17501)]",
   "source": "manual-review"
  },
  "uploadStickerFile|sticker_format": {

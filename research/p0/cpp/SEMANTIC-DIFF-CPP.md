@@ -6,7 +6,7 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 
 | Status | Count |
 |---|---|
-| agree | 364 |
+| agree | 363 |
 | agree-downstream | 359 |
 | cpp-only-arg | 20 |
 | cpp-only-arg-downstream | 993 |
@@ -22,7 +22,7 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 | object-union-subtype-via-base | 101 |
 | optional-vs-reject-helper | 44 |
 | range-mismatch | 10 |
-| required-mismatch | 214 |
+| required-mismatch | 215 |
 | type-family-mismatch | 1 |
 
 ## Method / arg discrepancies
@@ -32,7 +32,7 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `addStickerToSet` field `mask_position`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: get_mask_position/2:query) (insufficient-evidence-shared-delegate)
 - `addStickerToSet` field `name`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `addStickerToSet` field `png_sticker`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: get_input_file/3:query) (insufficient-evidence-shared-delegate)
-- `addStickerToSet` field `sticker`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
+- `addStickerToSet` field `sticker`: "required-mismatch" — documented required=true but C++ helper query-file-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `addStickerToSet` field `sticker_format`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: direct-query-arg) (insufficient-evidence-shared-delegate)
 - `addStickerToSet` field `stickers`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: direct-query-arg) (insufficient-evidence-shared-delegate)
 - `addStickerToSet` field `tgs_sticker`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: get_input_file/3:query) (insufficient-evidence-shared-delegate)
@@ -238,7 +238,7 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `createNewStickerSet` field `mask_position`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: get_mask_position/2:query) (insufficient-evidence-shared-delegate)
 - `createNewStickerSet` field `name`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `createNewStickerSet` field `png_sticker`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: get_input_file/3:query) (insufficient-evidence-shared-delegate)
-- `createNewStickerSet` field `sticker`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: direct-query-arg) (insufficient-evidence-shared-delegate)
+- `createNewStickerSet` field `sticker`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: query-file-arg) (insufficient-evidence-shared-delegate)
 - `createNewStickerSet` field `sticker_format`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: direct-query-arg,direct-query-arg) (insufficient-evidence-shared-delegate)
 - `createNewStickerSet` field `sticker_type`: "optional-vs-reject-helper" — documented required=false but C++ helper get_sticker_type/1:slice (reject-if-empty) rejects absent; may be conditional call (insufficient-evidence)
 - `createNewStickerSet` field `stickers`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
@@ -736,7 +736,7 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `replaceStickerInSet` field `mask_position`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: get_mask_position/2:query) (insufficient-evidence-shared-delegate)
 - `replaceStickerInSet` field `name`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `replaceStickerInSet` field `png_sticker`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: get_input_file/3:query) (insufficient-evidence-shared-delegate)
-- `replaceStickerInSet` field `sticker`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
+- `replaceStickerInSet` field `sticker`: "required-mismatch" — documented required=true but C++ helper query-file-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `replaceStickerInSet` field `sticker_format`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: direct-query-arg) (insufficient-evidence-shared-delegate)
 - `replaceStickerInSet` field `stickers`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: direct-query-arg) (insufficient-evidence-shared-delegate)
 - `replaceStickerInSet` field `tgs_sticker`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: get_input_file/3:query) (insufficient-evidence-shared-delegate)
@@ -1668,6 +1668,7 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `upgradeGift` field `business_connection_id`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `upgradeGift` field `owned_gift_id`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `uploadStickerFile` field `png_sticker`: "cpp-only-arg" — C++ reads arg not in documented args (helpers: get_input_file/3:query) (legacy-or-undocumented)
+- `uploadStickerFile` field `sticker`: "required-mismatch" — documented required=true but C++ helper query-file-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `verifyChat` field `action`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: direct-query-arg) (insufficient-evidence-shared-delegate)
 - `verifyChat` field `can_add_web_page_previews`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: to_bool) (insufficient-evidence-shared-delegate)
 - `verifyChat` field `can_send_media_messages`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: to_bool) (insufficient-evidence-shared-delegate)
