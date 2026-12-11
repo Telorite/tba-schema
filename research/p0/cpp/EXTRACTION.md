@@ -218,11 +218,19 @@ target/debug/compare \
   object diffs now 429, manual layer 2,356 entries, object
   partition unchanged at 170+116+101+39=426.)
   TL schema
-  property: Equal 80 / Unknown 114 (presence subset); per-field
-  TL type compatibility Equal 100 / Different 2 / Unknown 92
-  (remaining Different are literal name-level signals, mostly
-  Bot-layer transformations such as numeric-string IDs and
-  enum dispatch, assessed per-method in the diff).
+  property: Equal 86 / Unknown 108 (presence subset); per-field
+  TL type compatibility Equal 165 / Different 0 / Unknown 29.
+  The matched ctor is chosen by documented-arg overlap (not
+  first downstream construction); array fields compare by
+  element compatibility, reference fields only on exact TL
+  base-name match, or-fields only with resolving-gate
+  evidence (check_chat/check_user/get_chat_id chains), and
+  scalar mismatches with get_* converter reads (get_caption,
+  get_integer_arg, ...) are transformations, not diffs -
+  builtin TL scalars are never enum-like (Bool has two
+  constructors). Remaining Unknowns are zero-arg methods,
+  zero-overlap foldings into input* constructors, and
+  enum-dispatch-only fields.
 - Specimen tests: synthetic Clang-JSON fixtures exercise the
   inventory/handler/classifier/serializer walkers directly,
   plus seeded mutation fuzzing (256 mutated fixtures: cores
@@ -265,11 +273,11 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 20/20 compiled mutants detected (incl.
+- Mutation campaign: 21/21 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
-  substitution mutant M20)
+  substitution mutant M20, or-gate evidence mutant M21)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/

@@ -387,25 +387,53 @@ fn main() {
                         "Unknown"
                     };
                     let ret_ref = ret_refs.join("|");
-                    // TL schema evidence: documented args vs the
-                    // matched td_api constructor's field list.
-                    let tl_verdict = {
-                        let mut ctor: Option<&Value> = None;
+                    // Matched TL constructor (shared by tl_schema and
+                    // tl_field_types): by method name, else the
+                    // request-type construction sharing the most
+                    // documented arg names (primary request beats
+                    // downstream-closure noise), tie-break by name.
+                    let matched_ctor: Option<&Value> = {
                         let by_method = tl_by_name.get(&norm_name(&doc_name));
                         if by_method.is_some() {
-                            ctor = by_method.copied();
+                            by_method.copied()
                         } else {
+                            let doc_arg_names: Vec<String> = arr(d, "args")
+                                .iter()
+                                .map(|a| norm_name(&s(a, "name")))
+                                .collect();
+                            let mut best: Option<(&Value, usize)> = None;
                             for rt in arr(o, "request_types") {
                                 if let Some(rt_name) = rt.as_str() {
                                     if let Some(c) = tl_by_name.get(&norm_name(rt_name)) {
-                                        ctor = Some(c);
-                                        break;
+                                        let fields: BTreeSet<String> = arr(c, "fields")
+                                            .iter()
+                                            .map(|f| norm_name(&s(f, "name")))
+                                            .collect();
+                                        let overlap = doc_arg_names
+                                            .iter()
+                                            .filter(|n| fields.contains(*n))
+                                            .count();
+                                        let better = match &best {
+                                            None => true,
+                                            Some((bc, bov)) => {
+                                                overlap > *bov
+                                                    || (overlap == *bov
+                                                        && s(c, "name") < s(bc, "name"))
+                                            }
+                                        };
+                                        if better {
+                                            best = Some((c, overlap));
+                                        }
                                     }
                                 }
                             }
+                            best.map(|(c, _)| c)
                         }
-                        drop(by_method);
-                        match ctor {
+                    };
+                    // TL schema evidence: documented args vs the
+                    // matched td_api constructor's field list.
+                    let tl_verdict = {
+                        match matched_ctor {
                             Some(c) => {
                                 let tl_fields: BTreeSet<String> = arr(c, "fields")
                                     .iter()
@@ -454,27 +482,46 @@ fn main() {
                         // mapped from documented strings by Bot-layer
                         // dispatch - not comparable by name.
                         let enum_like: std::collections::HashSet<String> = {
+                            // Builtin TL scalars are never enum-like, even
+                            // though Bool has two constructors (boolTrue/
+                            // boolFalse) - bool fields must compare.
+                            const BUILTIN_SCALARS: &[&str] = &["bool", "int32", "int53", "int64", "double", "string", "bytes"];
                             let mut counts: BTreeMap<String, usize> = BTreeMap::new();
                             for c in arr(&observed, "tl_constructors") {
                                 *counts.entry(s(c, "result")).or_insert(0) += 1;
                             }
-                            counts.into_iter().filter(|(_, n)| *n > 1).map(|(k, _)| norm_name(&k)).collect()
+                            counts
+                                .into_iter()
+                                .filter(|(k, n)| *n > 1 && !BUILTIN_SCALARS.contains(&norm_name(k).as_str()))
+                                .map(|(k, _)| norm_name(&k))
+                                .collect()
                         };
-                        // Recompute matched constructor (same logic as tl_schema).
-                        let mut ctor2: Option<&Value> = None;
-                        if let Some(c) = tl_by_name.get(&norm_name(&doc_name)) {
-                            ctor2 = Some(c);
-                        } else {
-                            for rt in arr(o, "request_types") {
-                                if let Some(rt_name) = rt.as_str() {
-                                    if let Some(c) = tl_by_name.get(&norm_name(rt_name)) {
-                                        ctor2 = Some(c);
-                                        break;
-                                    }
+                        // Resolving-gate evidence for or-fields:
+                        // the handler/delegate chain resolves raw
+                        // string IDs (check_chat/check_user gates or
+                        // get_chat_id/get_user_id helpers in reads).
+                        let gate_evidence = {
+                            let mut names: Vec<String> = arr(o, "delegates")
+                                .iter()
+                                .filter_map(|v| v.as_str().map(|x| x.to_string()))
+                                .collect();
+                            for r in arr(o, "arg_reads")
+                                .iter()
+                                .chain(arr(o, "downstream_arg_reads").iter())
+                            {
+                                names.push(s(r, "helper"));
+                                for seg in s(r, "via").split("->") {
+                                    names.push(seg.to_string());
                                 }
                             }
-                        }
-                        match ctor2 {
+                            names.iter().any(|n| {
+                                n.starts_with("check_chat")
+                                    || n.starts_with("check_user")
+                                    || n.contains("get_chat_id")
+                                    || n.contains("get_user_id")
+                            })
+                        };
+                        match matched_ctor {
                             Some(c) => {
                                 let tl_map: BTreeMap<String, String> = arr(c, "fields").iter()
                                     .map(|f| (norm_name(&s(f, "name")), s(f, "ty"))).collect();
@@ -497,10 +544,83 @@ fn main() {
                                         if id_conversion {
                                             continue;
                                         }
-                                        // Polymorphic collapse (doc union/
-                                        // subtype refs vs TL abstract base)
-                                        // is unevidenced here, not Different.
-                                        if matches!(doc_kind, "reference" | "or" | "array") {
+                                        // Reference fields compare only on exact
+                                        // TL base-name match; mismatches stay
+                                        // unevidenced (wrapper renames are
+                                        // handled by field-level return rules,
+                                        // not here). Array fields compare via
+                                        // element compatibility against the
+                                        // vector inner type. Or-fields compare
+                                        // when some admitted form is compatible
+                                        // AND a resolving gate evidences the
+                                        // Bot-layer conversion of the others.
+                                        // Converter-read evidence: this arg is
+                                        // read through a get_* converter helper
+                                        // (get_caption -> formattedText,
+                                        // get_new_stickers -> newSticker, ...),
+                                        // so a name-level type mismatch is a
+                                        // Bot-layer transformation, not a diff.
+                                        let has_converter_read = arr(o, "arg_reads")
+                                            .iter()
+                                            .chain(arr(o, "downstream_arg_reads").iter())
+                                            .any(|r| {
+                                                s(r, "field") == aname
+                                                    && s(r, "helper").starts_with("get_")
+                                            });
+                                        match doc_kind {
+                                            "reference" => {
+                                                if compat(&a["type"], tl_ty) == Some(true) {
+                                                    any_compared = true;
+                                                }
+                                                continue;
+                                            }
+                                            "array" => {
+                                                let inner_ty = tl_ty
+                                                    .trim_start_matches("vector<")
+                                                    .trim_end_matches('>');
+                                                let elem = a["type"].get("items");
+                                                let elem_kind = elem
+                                                    .and_then(|it| it.get("kind"))
+                                                    .and_then(|v| v.as_str())
+                                                    .unwrap_or("");
+                                                match elem.and_then(|it| compat(it, inner_ty)) {
+                                                    Some(true) => any_compared = true,
+                                                    Some(false) => {
+                                                        // Reference/or elements: name
+                                                        // mismatch is a wrapper rename
+                                                        // (InputSticker vs newSticker),
+                                                        // never a diff. String elements
+                                                        // vs int TL inners are the
+                                                        // numeric-id conversion, and
+                                                        // converter reads evidence the
+                                                        // transformation: all skip.
+                                                        let string_id_elem = elem_kind == "string"
+                                                            && (inner_ty.starts_with("int")
+                                                                || inner_ty == "long");
+                                                        if !matches!(elem_kind, "reference" | "or")
+                                                            && !string_id_elem
+                                                            && !has_converter_read
+                                                        {
+                                                            any_compared = true;
+                                                            any_diff = true;
+                                                        }
+                                                    }
+                                                    None => {}
+                                                }
+                                                continue;
+                                            }
+                                            "or" => {
+                                                let any_true = arr(&a["type"], "items")
+                                                    .iter()
+                                                    .any(|it| compat(it, tl_ty) == Some(true));
+                                                if any_true && gate_evidence {
+                                                    any_compared = true;
+                                                }
+                                                continue;
+                                            }
+                                            _ => {}
+                                        }
+                                        if compat(&a["type"], tl_ty) == Some(false) && has_converter_read {
                                             continue;
                                         }
                                         any_compared = true;

@@ -161,3 +161,80 @@ fn field_exact_serializer_match_and_superset_guard() {
     assert_eq!(verdict("fakeDisjoint"), "Different", "disjoint serializer is a name-level signal");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn tl_field_types_array_or_gate_and_ctor_selection() {
+    let manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let dir = manifest.join(format!("target/test-tmp/compare-tlfield-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let arg = |name: &str, ty: serde_json::Value| json!({"name": name, "required": true, "type": ty});
+    let int_ty = json!({"kind": "integer"});
+    let documented = json!({
+        "methods": [
+            {"name": "fakeArr", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("ids", json!({"kind": "array", "items": {"kind": "integer"}}))]},
+            {"name": "fakeOrGate", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("chat_id", json!({"kind": "or", "items": [{"kind": "integer"}, {"kind": "string"}]}))]},
+            {"name": "fakeOrNoGate", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("chat_id", json!({"kind": "or", "items": [{"kind": "integer"}, {"kind": "string"}]}))]},
+            {"name": "fakeFold", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("from_chat_id", int_ty.clone()), arg("message_id", int_ty)]}
+        ],
+        "objects": []
+    });
+    let om = |reg: &str, delegates: serde_json::Value, reqs: serde_json::Value| {
+        json!({"registered_name": reg, "handler": "process_fake_query",
+            "arg_reads": [], "downstream_arg_reads": [], "rejects": [],
+            "delegates": delegates, "request_types": reqs, "response_serializers": [],
+            "dependencies": [], "answer_kinds": ["true"], "callbacks": [],
+            "callback_result_types": []})
+    };
+    let ctor = |name: &str, fields: serde_json::Value| {
+        json!({"name": name, "result": format!("{name}Result"), "fields": fields})
+    };
+    let observed = json!({
+        "helpers": [],
+        "methods": [
+            om("fakearr", json!([]), json!([])),
+            om("fakeorgate", json!(["check_chat"]), json!([])),
+            om("fakeornogate", json!([]), json!([])),
+            om("fakefold", json!([]), json!(["formattedText", "inputMessageForwarded"]))
+        ],
+        "serializers": [],
+        "tl_constructors": [
+            ctor("fakeArr", json!([{"name": "ids", "ty": "vector<int53>"}])),
+            ctor("fakeOrGate", json!([{"name": "chat_id", "ty": "int53"}])),
+            ctor("fakeOrNoGate", json!([{"name": "chat_id", "ty": "int53"}])),
+            ctor("formattedText", json!([{"name": "text", "ty": "string"}])),
+            ctor("inputMessageForwarded", json!([
+                {"name": "from_chat_id", "ty": "int53"},
+                {"name": "message_id", "ty": "int53"}]))
+        ],
+        "diagnostics": [], "consts": {}, "source": {}
+    });
+    let doc_path = dir.join("documented.json");
+    let obs_path = dir.join("observed.json");
+    let out_path = dir.join("diff.json");
+    std::fs::write(&doc_path, serde_json::to_string(&documented).unwrap()).unwrap();
+    std::fs::write(&obs_path, serde_json::to_string(&observed).unwrap()).unwrap();
+    let status = Command::new(env!("CARGO_BIN_EXE_compare"))
+        .args(["--documented", &doc_path.to_string_lossy(), "--observed", &obs_path.to_string_lossy(),
+               "--out", &out_path.to_string_lossy(), "--out-md", &dir.join("diff.md").to_string_lossy()])
+        .status()
+        .expect("run compare binary");
+    assert!(status.success());
+    let diff: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&out_path).unwrap()).unwrap();
+    let verdict = |name: &str, prop: &str| {
+        diff["method_assessments"].as_array().unwrap()
+            .iter().find(|a| a["method"] == name)
+            .map(|a| a["properties"][prop]["verdict"].as_str().unwrap_or("?").to_string())
+            .unwrap_or_else(|| "missing".into())
+    };
+    assert_eq!(verdict("fakeArr", "tl_field_types"), "Equal", "array element compatibility");
+    assert_eq!(verdict("fakeOrGate", "tl_field_types"), "Equal", "or-field with resolving gate");
+    assert_eq!(verdict("fakeOrNoGate", "tl_field_types"), "Unknown", "or-field without gate evidence");
+    assert_eq!(verdict("fakeFold", "tl_field_types"), "Equal", "max-overlap ctor selection");
+    assert_eq!(verdict("fakeFold", "tl_schema"), "Equal", "max-overlap ctor selection (schema)");
+    let _ = std::fs::remove_dir_all(&dir);
+}

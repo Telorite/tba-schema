@@ -83,6 +83,9 @@ MUTANTS = [
     ("M20-variable-key-substitution-disabled", "src/main.rs",
      'if let Some(idx) = params.iter().position(|p| p == &rname) {',
      'if let Some(idx) = params.iter().position(|p| p == "never_param") {', 1),
+    ("M21-or-gate-evidence-disabled", "src/bin/compare.rs",
+     'n.starts_with("check_chat")',
+     'n.starts_with("check_chat_never")', 1),
 ]
 
 
