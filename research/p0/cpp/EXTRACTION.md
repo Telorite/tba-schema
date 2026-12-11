@@ -398,6 +398,16 @@ target/debug/compare \
   manual_classification by design. Manual coverage applies to
   all diff entries under both legacy-status and v2-overall
   definitions (2,344 manual keys).
+- Typesig-tier overload selection caveats (re-verified at
+  14b82cb): the no-family-match fallback merges all named
+  overloads where the previous rule excluded them (strictly
+  wider, safe direction); the self-delegation closure is
+  depth-bounded (4 hops) and could miss a hypothetical
+  delegation whose only call-site shape fails both exact and
+  family-prefix matching (none occurs on this corpus - 0
+  verdict flips measured); template-instantiation clouds
+  (get_array<T> sites carry empty typesigs) merge by
+  arity:family as before.
 
 - Static extraction only: downstream validation inside TDLib is
   marked insufficient-evidence, never assumed.
