@@ -197,19 +197,19 @@ target/debug/compare \
   singular in response_serializers union - see S1.5) (array
   credit is structural only: TL vector field or own
   serializer with store_kind=array; getUpdates credits
-  via its own JsonUpdates array serializer). Wrapper
+  via its own JsonUpdates array serializer - heuristic Unknown since the assessments pass). Wrapper
   renames at field level (exact field-name set, superset
   serializer) block Different but stay Unknown since
   Stage 1.2: a field-name set alone does not prove the
-  emitted shape. The one remaining reference Equal path
-  is the any-true superset: doc fields subset of the sole
-  known-field serializer recorded with a literal true
-  somewhere in the method's closure (JsonChat is_full via
-  return_chat_full_info, JsonUser bot-mode for getMe are
-  genuine mode bools; other trues may be non-mode bools
-  such as JsonMessage need_reply - extractor provenance
-  is heuristic, carried as Stage 1.5 dispatch-binding
-  debt, never described as mode proof). createForumTopic
+  emitted shape. The any-true superset path (doc fields
+  subset of the sole known-field serializer recorded with
+  a literal true somewhere in the method's closure -
+  JsonChat is_full and JsonUser bot-mode for getMe are
+  genuine mode bools, other trues may be non-mode bools
+  such as JsonMessage need_reply) is Unknown/heuristic
+  since the assessments evidence pass: heuristic
+  provenance never mints Equal (Stage 1.5 dispatch-bound
+  provenance pending). createForumTopic
   and getChatMenuButton were formerly Different on
   name-level signals; both fields intersect (not
   disjoint), so Unknown since the disjoint-evidence gate. (An earlier whole-dump json_store_*
@@ -373,8 +373,9 @@ target/debug/compare \
   cpp-extractor-error in the manual layer). No Equal without
   evidence: downstream-only presence, weak-reject required,
   doc-null bounds and string/bool defaults are Unknown by
-  construction. Method assessments: multipart (Equal 177 /
-  Different 0 / Unknown 17; evidence = Query::file() upload
+  construction. Method assessments: multipart (Equal 29 /
+  Different 0 / Unknown 165 (negative-attested absence is
+  Unknown/heuristic until per-method attestation, S1.3); evidence = Query::file() upload
   reads for documented args or get_input_file helper reads -
   get_sticker_input_file, which reads a file_id string only,
   no longer counts), return_type
@@ -653,14 +654,12 @@ provider output over frozen Bot API 10.5 HTML
   boundary - lambda bodies present in dumps are walked.
 - Any-true superset evidence is generic: any literal `true`
   bool arg in a Json* construction subtree marks that
-  serializer any-true for the method. Since Stage 1.2 there
-  is no name-match credit path, so these trues are the sole
-  Equal evidence for 26 return verdicts (24 via JsonMessage
-  need_reply=true, plus getChat/getMe genuine mode bools) -
-  NOT inert. The credit additionally requires the serializer
-  to be the method's only known-field serializer. This is
-  an explicit Stage 1.5 exception pending dispatch-bound
-  full-mode provenance from the extractor.
+  serializer any-true for the method. Since the assessments
+  evidence pass these verdicts are Unknown/heuristic (26
+  former Equals: 24 via JsonMessage need_reply=true, plus
+  getChat/getMe genuine mode bools) - the provenance is
+  any-true-in-closure, not dispatch-bound, pending Stage 1.5
+  positional provenance from the extractor.
   The return_* text scan likewise credits any `return_*`
   token in a callback class body (brace counting ignores
   strings/comments); on this corpus all credited tokens are

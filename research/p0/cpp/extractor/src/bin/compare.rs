@@ -487,14 +487,12 @@ fn main() {
                         // exist); an untraced method cannot prove
                         // non-acceptance of multipart uploads.
                         (false, false) => {
-                            if heuristic_file_evidence
-                                || (arr(o, "arg_reads").is_empty() && arr(o, "downstream_arg_reads").is_empty())
-                                || !traversal_complete
-                            {
-                                "Unknown"
-                            } else {
-                                "Equal"
-                            }
+                            // Global attestation is not per-method
+                            // closure proof (same downgrade as
+                            // required/operational complete-absence):
+                            // negative multipart stays Unknown until
+                            // Stage 1.3 per-method attestation.
+                            "Unknown"
                         }
                     };
                     let ret = d.get("return_type").cloned().unwrap_or(json!({}));
@@ -1612,7 +1610,10 @@ fn main() {
                         (true, true, "Equal") | (false, true, "Different") => {
                             ev("multipart.file-evidence", "proven", mp_file_refs.clone())
                         }
-                        (false, false, "Equal") => {
+                        (false, false, "Unknown") if !heuristic_file_evidence
+                            && !(arr(o, "arg_reads").is_empty() && arr(o, "downstream_arg_reads").is_empty())
+                            && traversal_complete =>
+                        {
                             let mut v = vec!["attestation:closed".to_string()];
                             v.extend(
                                 arr(o, "arg_reads")
@@ -1620,7 +1621,7 @@ fn main() {
                                     .chain(arr(o, "downstream_arg_reads").iter())
                                     .map(|r| mp_read_ref(r)),
                             );
-                            ev("multipart.negative-attested", "proven", v)
+                            ev("multipart.negative-attested", "heuristic", v)
                         }
                         (_, _, "Unknown") if heuristic_file_evidence => {
                             ev("multipart.heuristic-only", "heuristic", mp_heuristic_refs.clone())

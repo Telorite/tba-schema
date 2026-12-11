@@ -136,7 +136,7 @@ fn matrix(prop: &str, rule: &str) -> Option<&'static [(&'static str, &'static st
         ("multipart", "multipart.file-evidence") => &[("Equal", "proven"), ("Different", "proven")],
         ("multipart", "multipart.no-evidence") => &[("Unknown", "unknown")],
         ("multipart", "multipart.heuristic-only") => &[("Unknown", "heuristic")],
-        ("multipart", "multipart.negative-attested") => &[("Equal", "proven")],
+        ("multipart", "multipart.negative-attested") => &[("Unknown", "heuristic")],
         ("multipart", "multipart.untraced") => &[("Unknown", "unknown")],
         ("multipart", "multipart.incomplete") => &[("Unknown", "unknown")],
         ("return_type", "return.scalar-answer") => &[("Equal", "proven")],
@@ -534,6 +534,37 @@ fn predicate_holds(ctx: &Ctx, method_norm: &str, field: &str, prop: &str, rule: 
                 }
         }
         ("serialization_condition", "sercond.arg-level") => doc_arg.is_some(),
+        ("multipart", "multipart.negative-attested") => {
+            // No qualifying file read in observed, at least one
+            // traced read, attestation ref present.
+            let doc_fields: BTreeSet<String> = ctx
+                .doc_methods
+                .get(method_norm)
+                .and_then(|m| m.get("args"))
+                .and_then(|v| v.as_array())
+                .map(|a| a.iter().map(|x| s(x, "name")).collect())
+                .unwrap_or_default();
+            let om = ctx.obs_methods.get(method_norm);
+            let any_read = om.map(|m| {
+                !m.get("arg_reads").and_then(|v| v.as_array()).map(|a| a.is_empty()).unwrap_or(true)
+                    || !m.get("downstream_arg_reads").and_then(|v| v.as_array()).map(|a| a.is_empty()).unwrap_or(true)
+            }).unwrap_or(false);
+            let has_file_read = om.map(|m| {
+                ["arg_reads", "downstream_arg_reads"].iter().any(|layer| {
+                    m.get(*layer)
+                        .and_then(|v| v.as_array())
+                        .map(|a| {
+                            a.iter().any(|r| {
+                                let h = s(r, "helper");
+                                (h == "query-file-arg" && doc_fields.contains(&s(r, "field")))
+                                    || (h.contains("get_input_file") && doc_fields.contains(&s(r, "field")))
+                            })
+                        })
+                        .unwrap_or(false)
+                })
+            }).unwrap_or(false);
+            any_read && !has_file_read && refs.iter().any(|r| r == "attestation:closed")
+        }
         _ => true,
     }
 }
@@ -813,7 +844,7 @@ fn main() {
             // must still be per-rule facts bound to this field
             // (witnessless/mis-fielded tdlib evidence rejected),
             // even though the verdict itself is only heuristic.
-            if (class == "proven" || rule.starts_with("operational.tdlib"))
+            if (class == "proven" || rule.starts_with("operational.tdlib") || rule == "multipart.negative-attested")
                 && !predicate_holds(&ctx, &mkey, &field, pname, &rule, &verdict, &ref_strs) {
                 violations.push(format!("{lbl}: semantic predicate for rule {rule} does not hold"));
             }
@@ -986,6 +1017,11 @@ fn main() {
                 violations.push(format!("{method}: assessment without properties"));
                 continue;
             };
+            for expected_prop in ["multipart", "return_type", "tl_schema", "tl_field_types"] {
+                if !props.contains_key(expected_prop) {
+                    violations.push(format!("{method}: assessment missing property {expected_prop}"));
+                }
+            }
             let om = obs_methods.get(&mkey);
             let dm = doc_methods.get(&mkey);
             for (pname, pval) in props {
@@ -1138,6 +1174,34 @@ fn main() {
                             violations.push(format!("{lbl}: array-tl-vector predicate does not hold"));
                         }
                     }
+                    ("multipart", "multipart.negative-attested") => {
+                        let doc_fields: BTreeSet<String> = dm
+                            .and_then(|m| m.get("args"))
+                            .and_then(|v| v.as_array())
+                            .map(|arr2| arr2.iter().map(|x| s(x, "name")).collect())
+                            .unwrap_or_default();
+                        let any_read = om.map(|m| {
+                            !m.get("arg_reads").and_then(|v| v.as_array()).map(|a| a.is_empty()).unwrap_or(true)
+                                || !m.get("downstream_arg_reads").and_then(|v| v.as_array()).map(|a| a.is_empty()).unwrap_or(true)
+                        }).unwrap_or(false);
+                        let has_file_read = om.map(|m| {
+                            ["arg_reads", "downstream_arg_reads"].iter().any(|layer| {
+                                m.get(*layer)
+                                    .and_then(|v| v.as_array())
+                                    .map(|a| {
+                                        a.iter().any(|r| {
+                                            let h = s(r, "helper");
+                                            (h == "query-file-arg" && doc_fields.contains(&s(r, "field")))
+                                                || (h.contains("get_input_file") && doc_fields.contains(&s(r, "field")))
+                                        })
+                                    })
+                                    .unwrap_or(false)
+                            })
+                        }).unwrap_or(false);
+                        if !(any_read && !has_file_read && ref_strs.iter().any(|r| r == "attestation:closed")) {
+                            violations.push(format!("{lbl}: multipart.negative-attested predicate does not hold"));
+                        }
+                    }
                     ("return_type", "return.anytrue-superset") => {
                         let full: BTreeSet<String> = om
                             .and_then(|m| m.get("full_mode_serializers"))
@@ -1214,7 +1278,7 @@ fn main() {
         violations.push("no argument properties checked (evasion by omission?)".into());
     }
     if violations.is_empty() {
-        println!("evidence OK: {checked} argument properties checked");
+        println!("evidence OK: {checked} properties checked");
     } else {
         for v in &violations {
             eprintln!("VIOLATION: {v}");

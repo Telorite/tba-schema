@@ -39,8 +39,8 @@
     "prop:default=NotApplicable": 1949,
     "prop:default=Unknown": 68,
     "prop:dependencies=Unknown": 2028,
-    "prop:multipart=Equal": 177,
-    "prop:multipart=Unknown": 17,
+    "prop:multipart=Equal": 29,
+    "prop:multipart=Unknown": 165,
     "prop:operational=Equal": 77,
     "prop:operational=NotApplicable": 1031,
     "prop:operational=Unknown": 920,
@@ -277506,7 +277506,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16302",
@@ -277518,7 +277518,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -277571,7 +277571,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16234",
@@ -277579,7 +277579,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -277725,7 +277725,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16339",
@@ -277735,7 +277735,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -277788,7 +277788,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16323",
@@ -277799,7 +277799,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -277924,7 +277924,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16314",
@@ -277932,7 +277932,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -277976,7 +277976,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17415",
@@ -277991,7 +277991,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -278035,7 +278035,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16887",
@@ -278051,7 +278051,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -278095,7 +278095,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17282",
@@ -278113,7 +278113,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -278311,7 +278311,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17380",
@@ -278327,7 +278327,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -278571,7 +278571,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16992",
@@ -278586,7 +278586,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -278645,7 +278645,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17052",
@@ -278659,7 +278659,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -278718,7 +278718,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16645",
@@ -278726,7 +278726,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -278770,7 +278770,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_required_string_arg@15068",
@@ -278809,7 +278809,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=MessageId; observed response_serializers=[\"Message\", \"MessageId\"]",
@@ -278874,7 +278874,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@15093",
@@ -278900,7 +278900,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=array name=MessageId; observed response_serializers=[\"MessageId\"]",
@@ -278962,7 +278962,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16362",
@@ -278981,7 +278981,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=ChatInviteLink; observed response_serializers=[\"ChatInviteLink\"]",
@@ -279051,7 +279051,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16379",
@@ -279068,7 +279068,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=ChatInviteLink; observed response_serializers=[\"ChatInviteLink\"]",
@@ -279138,7 +279138,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16959",
@@ -279155,7 +279155,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=ForumTopic; observed response_serializers=[\"ForumTopicInfo\"]",
@@ -279325,7 +279325,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17428",
@@ -279340,7 +279340,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -279384,7 +279384,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16900",
@@ -279400,7 +279400,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -279444,7 +279444,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@15795",
@@ -279461,7 +279461,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -279505,7 +279505,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16657",
@@ -279513,7 +279513,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -279557,7 +279557,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16460",
@@ -279565,7 +279565,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -279624,7 +279624,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16773",
@@ -279638,7 +279638,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -279722,7 +279722,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16936",
@@ -279736,7 +279736,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -279780,7 +279780,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@15750",
@@ -279796,7 +279796,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -279840,7 +279840,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17016",
@@ -279855,7 +279855,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -279914,7 +279914,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@15728",
@@ -279929,7 +279929,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -279998,7 +279998,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@15763",
@@ -280016,7 +280016,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -280060,7 +280060,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@15739",
@@ -280075,7 +280075,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -280144,7 +280144,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@14447",
@@ -280159,7 +280159,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -280203,14 +280203,14 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_sticker_input_file@17624"
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -280254,14 +280254,14 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17608"
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -280305,7 +280305,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@15888",
@@ -280313,7 +280313,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -280366,7 +280366,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17733",
@@ -280390,7 +280390,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -280430,7 +280430,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16395",
@@ -280450,7 +280450,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=ChatInviteLink; observed response_serializers=[\"ChatInviteLink\"]",
@@ -280514,7 +280514,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16413",
@@ -280530,7 +280530,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=ChatInviteLink; observed response_serializers=[\"ChatInviteLink\"]",
@@ -280594,7 +280594,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:to_bool@15700",
@@ -280616,7 +280616,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -280710,7 +280710,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@18278",
@@ -280727,7 +280727,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -280821,7 +280821,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16975",
@@ -280838,7 +280838,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -280902,7 +280902,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17040",
@@ -280917,7 +280917,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -280981,7 +280981,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@15516",
@@ -281004,7 +281004,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=or name=Message; observed response_serializers=[\"Message\"]",
@@ -281119,7 +281119,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_integer_arg@15411",
@@ -281143,7 +281143,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=or name=Message; observed response_serializers=[\"Message\"]",
@@ -281303,7 +281303,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@15639",
@@ -281321,7 +281321,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=or name=Message; observed response_serializers=[\"Message\"]",
@@ -281466,7 +281466,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@15603",
@@ -281484,7 +281484,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -281528,7 +281528,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@15629",
@@ -281537,7 +281537,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -281646,7 +281646,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_user_id@15945",
@@ -281656,7 +281656,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -281709,7 +281709,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16352",
@@ -281723,7 +281723,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=string name=; observed response_serializers=[]",
@@ -281793,7 +281793,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_required_string_arg@15143",
@@ -281827,7 +281827,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
@@ -281891,7 +281891,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@15160",
@@ -281915,7 +281915,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=array name=MessageId; observed response_serializers=[\"MessageId\"]",
@@ -282023,7 +282023,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16574",
@@ -282050,7 +282050,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=OwnedGifts; observed response_serializers=[\"ReceivedGifts\"]",
@@ -282094,14 +282094,14 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16552"
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=StarAmount; observed response_serializers=[\"StarAmount\"]",
@@ -282154,14 +282154,14 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16438"
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=BusinessConnection; observed response_serializers=[\"BusinessConnection\"]",
@@ -282205,7 +282205,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16719",
@@ -282219,7 +282219,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=ChatFullInfo; observed response_serializers=[\"Chat\"]",
@@ -282263,7 +282263,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17117",
@@ -282277,7 +282277,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=array name=ChatMember; observed response_serializers=[\"ChatMembers\"]",
@@ -282322,7 +282322,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16623",
@@ -282354,7 +282354,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=OwnedGifts; observed response_serializers=[\"ReceivedGifts\"]",
@@ -282398,7 +282398,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17102",
@@ -282413,7 +282413,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=ChatMember; observed response_serializers=[\"ChatMember\"]",
@@ -282455,7 +282455,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17142",
@@ -282469,7 +282469,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=integer name=; observed response_serializers=[]",
@@ -282513,14 +282513,14 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_user_id@14604"
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=MenuButton; observed response_serializers=[\"BotMenuButton\"]",
@@ -282608,14 +282608,14 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_required_string_arg@17466"
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=array name=Sticker; observed response_serializers=[\"Stickers\"]",
@@ -282659,14 +282659,14 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17811"
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=File; observed response_serializers=[]",
@@ -282754,7 +282754,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16148",
@@ -282771,7 +282771,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=array name=GameHighScore; observed response_serializers=[\"GameHighScore\"]",
@@ -282815,14 +282815,14 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_user_id@16035"
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=BotAccessSettings; observed response_serializers=[\"BotAccessSettings\"]",
@@ -282866,14 +282866,14 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_user_id@16017"
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=string name=; observed response_serializers=[]",
@@ -282963,7 +282963,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@14420",
@@ -282978,7 +282978,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=array name=BotCommand; observed response_serializers=[\"BotCommand\"]",
@@ -283022,7 +283022,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:to_bool@14455",
@@ -283030,7 +283030,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=ChatAdministratorRights; observed response_serializers=[\"ChatAdministratorRights\"]",
@@ -283074,14 +283074,14 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@14503"
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=BotDescription; observed response_serializers=[\"BotInfoDescription\"]",
@@ -283125,14 +283125,14 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@14476"
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=BotName; observed response_serializers=[\"BotName\"]",
@@ -283176,14 +283176,14 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@14518"
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=BotShortDescription; observed response_serializers=[\"BotInfoShortDescription\"]",
@@ -283273,7 +283273,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_integer_arg@15924",
@@ -283281,7 +283281,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=StarTransactions; observed response_serializers=[\"StarTransactions\"]",
@@ -283325,14 +283325,14 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17454"
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=StickerSet; observed response_serializers=[\"StickerSet\"]",
@@ -283376,14 +283376,14 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@15964"
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=UniqueGift; observed response_serializers=[\"UniqueGift\"]",
@@ -283427,7 +283427,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_integer_arg@17711",
@@ -283437,7 +283437,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=array name=Update; observed response_serializers=[\"Updates\"]",
@@ -283477,7 +283477,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17441",
@@ -283492,7 +283492,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=UserChatBoosts; observed response_serializers=[\"ChatBoosts\"]",
@@ -283536,7 +283536,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_user_id@16603",
@@ -283557,7 +283557,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=OwnedGifts; observed response_serializers=[\"ReceivedGifts\"]",
@@ -283601,7 +283601,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_user_id@16743",
@@ -283609,7 +283609,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=array name=Message; observed response_serializers=[\"Message\", \"Messages\"]",
@@ -283653,7 +283653,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_user_id@14644",
@@ -283662,7 +283662,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=UserProfileAudios; observed response_serializers=[\"Audios\"]",
@@ -283706,7 +283706,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_user_id@14632",
@@ -283715,7 +283715,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=UserProfilePhotos; observed response_serializers=[\"ChatPhotos\"]",
@@ -283803,7 +283803,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_user_id@16002",
@@ -283816,7 +283816,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -283886,7 +283886,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17072",
@@ -283900,7 +283900,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -283959,7 +283959,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17167",
@@ -283973,7 +283973,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -284217,7 +284217,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16822",
@@ -284235,7 +284235,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -284382,7 +284382,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17176",
@@ -284435,7 +284435,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -284633,7 +284633,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16447",
@@ -284642,7 +284642,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -284695,7 +284695,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_user_id@15933",
@@ -284703,7 +284703,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -284756,7 +284756,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16525",
@@ -284765,7 +284765,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -284809,7 +284809,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16101",
@@ -284823,7 +284823,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -284913,14 +284913,14 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_user_id@16091"
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -284964,7 +284964,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17004",
@@ -284979,7 +284979,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -285038,7 +285038,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17062",
@@ -285052,7 +285052,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -285111,14 +285111,14 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_user_id@16026"
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=string name=; observed response_serializers=[]",
@@ -285213,7 +285213,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@15845",
@@ -285234,7 +285234,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=Story; observed response_serializers=[\"Story\"]",
@@ -285318,7 +285318,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17301",
@@ -285341,7 +285341,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -285539,7 +285539,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16426",
@@ -285554,7 +285554,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=ChatInviteLink; observed response_serializers=[\"ChatInviteLink\"]",
@@ -285664,7 +285664,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_user_id@16285",
@@ -285672,7 +285672,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=PreparedKeyboardButton; observed response_serializers=[\"PreparedKeyboardButton\"]",
@@ -285860,7 +285860,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@15270",
@@ -285877,7 +285877,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -285921,7 +285921,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16253",
@@ -285929,7 +285929,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -286041,7 +286041,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_required_string_arg@14918",
@@ -286076,7 +286076,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
@@ -286140,7 +286140,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@14726",
@@ -286172,7 +286172,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
@@ -286308,7 +286308,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_required_string_arg@14860",
@@ -286340,7 +286340,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
@@ -286404,7 +286404,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@15977",
@@ -286426,7 +286426,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -286640,7 +286640,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_integer_arg@14873",
@@ -286677,7 +286677,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
@@ -286811,7 +286811,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@14656",
@@ -286848,7 +286848,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
@@ -286912,7 +286912,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@15301",
@@ -286936,7 +286936,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -287311,7 +287311,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@15051",
@@ -287349,7 +287349,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
@@ -287484,7 +287484,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@14890",
@@ -287524,7 +287524,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
@@ -287804,7 +287804,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_required_string_arg@15034",
@@ -287849,7 +287849,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=Message; observed response_serializers=[\"Message\"]",
@@ -287913,7 +287913,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16499",
@@ -287921,7 +287921,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -287974,7 +287974,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16537",
@@ -287984,7 +287984,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -288037,7 +288037,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16473",
@@ -288046,7 +288046,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -288149,7 +288149,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16487",
@@ -288157,7 +288157,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -288216,7 +288216,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17230",
@@ -288232,7 +288232,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -288276,7 +288276,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16810",
@@ -288291,7 +288291,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -288360,7 +288360,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17263",
@@ -288376,7 +288376,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -288420,7 +288420,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_user_id@14618",
@@ -288428,7 +288428,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -288472,7 +288472,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16795",
@@ -288493,7 +288493,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -288663,7 +288663,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16913",
@@ -288678,7 +288678,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -288722,7 +288722,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16783",
@@ -288737,7 +288737,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -288821,7 +288821,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17600",
@@ -288829,7 +288829,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -288873,7 +288873,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16111",
@@ -288897,7 +288897,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=or name=Message; observed response_serializers=[\"Message\"]",
@@ -288939,7 +288939,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_user_id@16044",
@@ -288949,7 +288949,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -288993,7 +288993,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@15338",
@@ -289011,7 +289011,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -289055,7 +289055,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@14435",
@@ -289071,7 +289071,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -289115,7 +289115,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:to_bool@14462",
@@ -289124,7 +289124,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -289168,7 +289168,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@14510",
@@ -289176,7 +289176,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -289220,7 +289220,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@14483",
@@ -289228,7 +289228,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -289322,7 +289322,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:to_bool@14535",
@@ -289355,7 +289355,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -289399,7 +289399,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@14525",
@@ -289407,7 +289407,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -289451,7 +289451,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_user_id@17677",
@@ -289459,7 +289459,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -289503,7 +289503,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_sticker_input_file@17632",
@@ -289512,7 +289512,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -289556,7 +289556,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_sticker_input_file@17641",
@@ -289564,7 +289564,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -289608,7 +289608,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_sticker_input_file@17668",
@@ -289616,7 +289616,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -289660,7 +289660,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_sticker_input_file@17615",
@@ -289668,7 +289668,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -289763,7 +289763,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17570",
@@ -289771,7 +289771,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -289815,7 +289815,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_user_id@16701",
@@ -289824,7 +289824,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -289915,7 +289915,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_integer_arg@15411",
@@ -289939,7 +289939,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=or name=Message; observed response_serializers=[\"Message\"]",
@@ -290011,7 +290011,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@15001",
@@ -290028,7 +290028,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=Poll; observed response_serializers=[\"Poll\"]",
@@ -290072,7 +290072,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16562",
@@ -290080,7 +290080,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -290139,7 +290139,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16685",
@@ -290149,7 +290149,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -290193,7 +290193,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17341",
@@ -290210,7 +290210,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -290408,7 +290408,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17398",
@@ -290423,7 +290423,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -290621,7 +290621,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17082",
@@ -290635,7 +290635,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -290694,7 +290694,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16877",
@@ -290708,7 +290708,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -290761,7 +290761,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17028",
@@ -290776,7 +290776,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -290829,7 +290829,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@17092",
@@ -290843,7 +290843,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -290896,7 +290896,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16846",
@@ -290912,7 +290912,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -290971,7 +290971,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16669",
@@ -290982,7 +290982,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -291078,7 +291078,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:direct-query-arg@16077",
@@ -291096,7 +291096,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
@@ -291140,7 +291140,7 @@
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
           "evidence": {
-            "class": "proven",
+            "class": "heuristic",
             "refs": [
               "attestation:closed",
               "read:get_user_id@16063",
@@ -291151,7 +291151,7 @@
             ],
             "rule": "multipart.negative-attested"
           },
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
