@@ -22,6 +22,19 @@ def python_reference(case):
     schema = json.loads(case["schema_json"])
     instance = json.loads(case["instance_json"])
     Draft7Validator.check_schema(schema)
+    if "multipleOf" in schema and isinstance(instance, (int, float)) and not isinstance(instance, bool):
+        # jsonschema (CPython floats) computes 0.3 / 0.1 as
+        # 2.9999999999999996 and rejects a mathematically
+        # exact multiple. Draft 7 defines multipleOf over
+        # exact arithmetic, so evaluate it with Fraction
+        # from the decimal spellings and AND the verdict
+        # with the rest of the schema minus multipleOf.
+        from fractions import Fraction
+        divisor = schema["multipleOf"]
+        if isinstance(divisor, (int, float)) and not isinstance(divisor, bool):
+            quotient = Fraction(str(instance)) / Fraction(str(divisor))
+            rest = {k: v for k, v in schema.items() if k != "multipleOf"}
+            return quotient.denominator == 1 and Draft7Validator(rest, registry=Registry()).is_valid(instance)
     return Draft7Validator(schema, registry=Registry()).is_valid(instance)
 
 
