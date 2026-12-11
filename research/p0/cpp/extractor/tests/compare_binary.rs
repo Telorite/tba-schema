@@ -184,7 +184,11 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             {"name": "fakePrimary", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("chat_id", json!({"kind": "or", "items": [{"kind": "integer"}, {"kind": "string"}]}))]},
             {"name": "fakeRename", "hasMultipart": false, "return_type": {"kind": "bool"},
-             "args": [arg("user_id", int_ty.clone())]}
+             "args": [arg("user_id", int_ty.clone())]},
+            {"name": "fakeConverted", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("file_id", json!({"kind": "string"}))]},
+            {"name": "fakeUnconverted", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("file_id", json!({"kind": "string"}))]}
         ],
         "objects": []
     });
@@ -208,6 +212,11 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
         let mut m = om(reg, json!([]), json!([]));
         m["downstream_arg_reads"] = json!([{"field": "chat_id", "helper": "direct-query-arg",
             "args": [], "line": 7, "via": "do_send_message->check_chat"}]);
+        m
+    };
+    let fake_converted = {
+        let mut m = om("fakeconverted", json!([]), json!([]));
+        m["converted_fields"] = json!(["file_id"]);
         m
     };
     let fake_rename = {
@@ -243,7 +252,9 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             om_with_read("fakeordelegategate", json!(["check_chat"])),
             om("fakefold", json!([]), json!(["formattedText", "inputMessageForwarded"])),
             fake_primary,
-            fake_rename
+            fake_rename,
+            fake_converted,
+            om("fakeunconverted", json!([]), json!([]))
         ],
         "serializers": [],
         "tl_constructors": [
@@ -257,7 +268,9 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
                 {"name": "message_id", "ty": "int53"}])),
             ctor("getChat", json!([{"name": "chat_id", "ty": "int53"}])),
             ctor("banFake", json!([{"name": "chat_id", "ty": "int53"}, {"name": "until_date", "ty": "int32"}])),
-            ctor("fakeRename", json!([{"name": "bot_user_id", "ty": "int53"}, {"name": "revoke", "ty": "Bool"}]))
+            ctor("fakeRename", json!([{"name": "bot_user_id", "ty": "int53"}, {"name": "revoke", "ty": "Bool"}])),
+            ctor("fakeConverted", json!([{"name": "file_id", "ty": "int32"}])),
+            ctor("fakeUnconverted", json!([{"name": "file_id", "ty": "int32"}]))
         ],
         "diagnostics": [], "consts": {}, "source": {}
     });
@@ -290,5 +303,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakePrimary", "tl_schema"), "Equal", "primary tier breaks direct overlap tie (schema)");
     assert_eq!(verdict("fakeRename", "tl_field_types"), "Equal", "positional rename user_id->bot_user_id");
     assert_eq!(verdict("fakeRename", "tl_schema"), "Equal", "positional rename counts as present (schema)");
+    assert_eq!(verdict("fakeConverted", "tl_field_types"), "Equal", "idconv field with conversion evidence counts");
+    assert_eq!(verdict("fakeUnconverted", "tl_field_types"), "Unknown", "idconv field without conversion evidence stays skipped");
     let _ = std::fs::remove_dir_all(&dir);
 }

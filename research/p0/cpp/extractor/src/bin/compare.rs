@@ -622,7 +622,33 @@ fn main() {
                                         .or_else(|| pos_map.get(&norm_name(&aname)).and_then(|tf| tl_map.get(tf)));
                                     if let Some(tl_ty) = tl_ty_opt {
                                         let tl_base = tl_ty.trim_start_matches("vector<").trim_end_matches('>');
+                                        // Conversion evidence recorded by the
+                                        // extractor: this field's raw value is
+                                        // converted in-handler (gate resolution,
+                                        // to_integer parsing, TRY_RESULT get_*
+                                        // converter binding). Such fields count
+                                        // as compared-compatible at skip points
+                                        // below instead of being skipped.
+                                        let conversion_evidenced = arr(o, "converted_fields")
+                                            .iter()
+                                            .any(|v| v.as_str() == Some(aname.as_str()))
+                                            || arr(o, "gate_fields")
+                                                .iter()
+                                                .any(|v| v.as_str() == Some(aname.as_str()));
                                         if enum_like.contains(&norm_name(tl_base)) {
+                                            // Also credit converter reads whose
+                                            // helper name embeds this field
+                                            // (get_sticker_input_file for sticker).
+                                            let named_converter = arr(o, "arg_reads")
+                                                .iter()
+                                                .chain(arr(o, "downstream_arg_reads").iter())
+                                                .any(|r| {
+                                                    s(r, "field") == aname
+                                                        && s(r, "helper").contains(&aname)
+                                                });
+                                            if conversion_evidenced || named_converter {
+                                                any_compared = true;
+                                            }
                                             continue;
                                         }
                                         let doc_kind = a["type"].get("kind").and_then(|v| v.as_str()).unwrap_or("");
@@ -633,6 +659,9 @@ fn main() {
                                             && aname.ends_with("_id")
                                             && (tl_ty.starts_with("int") || tl_ty == "long");
                                         if id_conversion {
+                                            if conversion_evidenced {
+                                                any_compared = true;
+                                            }
                                             continue;
                                         }
                                         // Reference fields compare only on exact
@@ -688,7 +717,9 @@ fn main() {
                                                         let string_id_elem = elem_kind == "string"
                                                             && (inner_ty.starts_with("int")
                                                                 || inner_ty == "long");
-                                                        if !matches!(elem_kind, "reference" | "or")
+                                                        if string_id_elem && conversion_evidenced {
+                                                            any_compared = true;
+                                                        } else if !matches!(elem_kind, "reference" | "or")
                                                             && !string_id_elem
                                                             && !has_converter_read
                                                         {

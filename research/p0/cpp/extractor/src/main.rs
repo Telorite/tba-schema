@@ -452,6 +452,7 @@ struct MethodFact {
     primary_request_types: Vec<String>,
     primary_constructions: Vec<PrimaryConstruction>,
     gate_fields: Vec<String>,
+    converted_fields: Vec<String>,
     direct_request_types: Vec<String>,
     registered_name: String,
     handler: String,
@@ -929,6 +930,7 @@ struct HandlerFacts {
     primary_request_types: Vec<String>,
     primary_constructions: Vec<PrimaryConstruction>,
     gate_fields: Vec<String>,
+    converted_fields: Vec<String>,
 }
 
 fn handler_facts_from_objs(
@@ -1037,11 +1039,37 @@ fn handler_facts_from_objs(
             }
             None
         };
+        let mut converter_bound: BTreeSet<String> = BTreeSet::new();
         for n in &nodes {
             if kind(n) == "VarDecl" {
                 if let Some(vname) = n.get("name").and_then(|v| v.as_str()) {
                     if let Some(lit) = arg_literal(n) {
                         var_field.insert(vname.to_string(), lit);
+                    } else {
+                        // TRY_RESULT-style converter binding:
+                        // varname is conventionally the documented
+                        // field (photo = get_input_chat_photo(...),
+                        // result = get_inline_query_result(...)).
+                        let mut sub = Vec::new();
+                        walk(n, &mut sub);
+                        let stem = vname
+                            .strip_prefix("r_")
+                            .unwrap_or(vname)
+                            .trim_end_matches(|c: char| c.is_ascii_digit());
+                        let converter_hit = sub.iter().any(|x| {
+                            callee_name(x).is_some_and(|c| c.starts_with("get_") && c.contains(stem))
+                        });
+                        if converter_hit {
+                            // TRY_RESULT temp vars are named
+                            // r_<field><line>; normalize to the field.
+                            let field = vname
+                                .strip_prefix("r_")
+                                .unwrap_or(vname)
+                                .trim_end_matches(|c: char| c.is_ascii_digit())
+                                .to_string();
+                            var_field.insert(vname.to_string(), field.clone());
+                            converter_bound.insert(field);
+                        }
                     }
                 }
             } else if kind(n) == "BinaryOperator"
@@ -1383,8 +1411,8 @@ fn handler_facts_from_objs(
     // (check_chat/check_chat_no_fail/check_message/check_messages
     // take td::Slice at position 0 and resolve it inside), or the
     // arg() call inlined at the gate call site.
-    let gate_fields: Vec<String> = {
-        const GATE_DELEGATES: &[&str] = &["check_chat", "check_chat_no_fail", "check_message", "check_messages"];
+    let (gate_fields, converted_fields): (Vec<String>, Vec<String>) = {
+        const GATE_DELEGATES: &[&str] = &["check_chat", "check_chat_no_fail", "check_message", "check_messages", "check_remote_file_id"];
         let mut fields_set: BTreeSet<String> = BTreeSet::new();
         for n in &nodes {
             if !matches!(kind(n), "CallExpr" | "CXXMemberCallExpr") {
@@ -1425,7 +1453,37 @@ fn handler_facts_from_objs(
                 fields_set.insert(f);
             }
         }
-        fields_set.into_iter().collect()
+        // Inline numeric conversions: to_integer*(query->arg("f"))
+        // or to_integer*(bound_var) - the documented string form is
+        // parsed to the TL integer type at this site.
+        let mut converted_set: BTreeSet<String> = fields_set.iter().cloned().collect();
+        converted_set.extend(converter_bound.iter().cloned());
+        for n in &nodes {
+            if !matches!(kind(n), "CallExpr" | "CXXMemberCallExpr") {
+                continue;
+            }
+            let Some(callee) = callee_name(n) else { continue };
+            if !callee.contains("to_integer") {
+                continue;
+            }
+            let Some(arg0) = n.get("inner").and_then(|i| i.as_array()).and_then(|a| a.get(1)) else { continue };
+            if let Some(lit) = arg_literal(arg0) {
+                converted_set.insert(lit);
+                continue;
+            }
+            let mut sub = Vec::new();
+            walk(arg0, &mut sub);
+            for x in &sub {
+                if kind(x) == "DeclRefExpr" {
+                    if let Some(rname) = decl_ref_name(x) {
+                        if let Some(f) = var_field.get(&rname) {
+                            converted_set.insert(f.clone());
+                        }
+                    }
+                }
+            }
+        }
+        (fields_set.into_iter().collect::<Vec<String>>(), converted_set.into_iter().collect::<Vec<String>>())
     };
 
     let mut dependencies = Vec::new();
@@ -1535,6 +1593,7 @@ fn handler_facts_from_objs(
         primary_request_types: primary_request_types.into_iter().collect(),
         primary_constructions,
         gate_fields,
+        converted_fields,
     }
 }
 
@@ -1739,6 +1798,7 @@ fn handler_facts(
                 primary_request_types: vec![],
                 primary_constructions: vec![],
                 gate_fields: vec![],
+                converted_fields: vec![],
             },
             vec![format!("handler {handler}: dump failed: {e}")],
         ),
@@ -2420,6 +2480,7 @@ fn main() {
                 primary_request_types: facts.primary_request_types.clone(),
                 primary_constructions: facts.primary_constructions.clone(),
                 gate_fields: facts.gate_fields.clone(),
+                converted_fields: facts.converted_fields.clone(),
                 registered_name: reg_name.clone(),
                 handler: handler.clone(),
                 provenance_line: *line,
@@ -2439,7 +2500,7 @@ fn main() {
     // reachable from each handler, attributed via the chain.
     {
         use std::collections::HashMap as StdMap;
-        let mut fn_cache: StdMap<String, (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>)> = StdMap::new();
+        let mut fn_cache: StdMap<String, (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>)> = StdMap::new();
         let collect_delegates = |methods: &[MethodFact]| -> Vec<String> {
             let mut set = BTreeSet::new();
             for m in methods {
@@ -2466,16 +2527,16 @@ fn main() {
             frontier.clear();
             let results = parallel_map(wanted, 8, |callee| {
                 let (facts, diags) = handler_facts(&ctx, callee, &helper_kind, &consts);
-                (callee.clone(), facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, facts.gate_fields, diags)
+                (callee.clone(), facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, facts.gate_fields, facts.converted_fields, diags)
             });
-            for (callee, reads, dels, reqs, sers, cbs, aks, gfs, diags) in results {
+            for (callee, reads, dels, reqs, sers, cbs, aks, gfs, cfs, diags) in results {
                 diagnostics.extend(diags);
                 for d in &dels {
                     if !fn_cache.contains_key(d) {
                         frontier.insert(d.clone());
                     }
                 }
-                fn_cache.insert(callee, (reads, dels, reqs, sers, cbs, aks, gfs));
+                fn_cache.insert(callee, (reads, dels, reqs, sers, cbs, aks, gfs, cfs));
             }
         }
         if !frontier.is_empty() {
@@ -2495,7 +2556,7 @@ fn main() {
                 if !visited.insert(callee.clone()) {
                     continue;
                 }
-                if let Some((reads, dels, reqs, sers, cbs, aks, gfs)) = fn_cache.get(&callee) {
+                if let Some((reads, dels, reqs, sers, cbs, aks, gfs, cfs)) = fn_cache.get(&callee) {
                     // Delegate-reachable callbacks (e.g. copyMessage
                     // -> do_send_message -> TdOnSendMessageCallback)
                     // seed the callback BFS below.
@@ -2515,6 +2576,11 @@ fn main() {
                     for gf in gfs {
                         if !m.gate_fields.contains(gf) {
                             m.gate_fields.push(gf.clone());
+                        }
+                    }
+                    for cf in cfs {
+                        if !m.converted_fields.contains(cf) {
+                            m.converted_fields.push(cf.clone());
                         }
                     }
                     for r in reqs {
@@ -3442,6 +3508,35 @@ void Client::answer_only(PromisedQueryPtr query) {
         assert!(facts.gate_fields.contains(&"actor_chat_id".to_string()), "assignment binding must gate: {:?}", facts.gate_fields);
         assert!(facts.gate_fields.contains(&"sender_chat_id".to_string()), "operator= assignment binding must gate: {:?}", facts.gate_fields);
         assert_eq!(facts.gate_fields.len(), 4, "unbound var must not gate: {:?}", facts.gate_fields);
+    }
+
+    #[test]
+    fn converted_fields_from_to_integer_and_tryresult() {
+        let fixture = vec![json!({"kind": "CXXMethodDecl", "name": "process_x", "inner": [
+            {"kind": "CompoundStmt", "inner": [
+                // auto query_id = td::to_integer<int64>(query->arg("chat_join_request_query_id"));
+                {"kind": "DeclStmt", "inner": [
+                    {"kind": "VarDecl", "name": "query_id", "inner": [
+                        call("to_integer", vec![call("arg", vec![strlit("chat_join_request_query_id")])])
+                    ]}
+                ]},
+                // TRY_RESULT(photo, get_input_chat_photo(query.get()));
+                {"kind": "DeclStmt", "inner": [
+                    {"kind": "VarDecl", "name": "photo", "inner": [
+                        call("get_input_chat_photo", vec![declref("query")])
+                    ]}
+                ]},
+                // Bare var passthrough to to_integer: bound var from arg().
+                {"kind": "DeclStmt", "inner": [
+                    {"kind": "VarDecl", "name": "qid2", "inner": [call("arg", vec![strlit("guest_query_id")])]}
+                ]},
+                call("to_integer_safe", vec![declref("qid2")])
+            ]}
+        ]})];
+        let facts = handler_facts_from_objs(&fixture, &HashMap::new(), &BTreeMap::new(), &|_| None);
+        assert!(facts.converted_fields.contains(&"chat_join_request_query_id".to_string()), "{:?}", facts.converted_fields);
+        assert!(facts.converted_fields.contains(&"photo".to_string()), "{:?}", facts.converted_fields);
+        assert!(facts.converted_fields.contains(&"guest_query_id".to_string()), "{:?}", facts.converted_fields);
     }
 
     #[test]

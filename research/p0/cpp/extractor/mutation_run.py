@@ -90,11 +90,14 @@ MUTANTS = [
      '"send_request" | "do_send_request" | "do_send_message"',
      '"send_request_never" | "do_send_request" | "do_send_message"', 1),
     ("M24-gate-delegates-disabled", "src/main.rs",
-     'const GATE_DELEGATES: &[&str] = &["check_chat", "check_chat_no_fail", "check_message", "check_messages"];',
-     'const GATE_DELEGATES: &[&str] = &["check_chat_never", "check_chat_no_fail", "check_message", "check_messages"];', 1),
+     'const GATE_DELEGATES: &[&str] = &["check_chat", "check_chat_no_fail", "check_message", "check_messages", "check_remote_file_id"];',
+     'const GATE_DELEGATES: &[&str] = &["check_chat_never", "check_chat_no_fail", "check_message", "check_messages", "check_remote_file_id"];', 1),
     ("M25-positional-trace-disabled", "src/main.rs",
      'return Some(f.clone());',
      'return Some("never_field".to_string());', 1),
+    ("M26-to-integer-conversion-disabled", "src/main.rs",
+     'if !callee.contains("to_integer") {',
+     'if !callee.contains("to_integer_never") {', 1),
 ]
 
 
