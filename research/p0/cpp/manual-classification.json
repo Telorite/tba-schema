@@ -7104,236 +7104,6 @@
   "evidence": "serializer writes can_send_gift (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "Message|animation": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field animation not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|audio": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field audio not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|author_signature": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field author_signature not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|boost_added": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field boost_added not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|business_connection_id": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field business_connection_id not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|channel_chat_created": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field channel_chat_created not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|chat": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field chat not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|chat_background_set": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field chat_background_set not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|chat_owner_changed": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field chat_owner_changed not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|chat_owner_left": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field chat_owner_left not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|chat_shared": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field chat_shared not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|checklist": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field checklist not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|checklist_tasks_added": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field checklist_tasks_added not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|checklist_tasks_done": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field checklist_tasks_done not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|community_chat_added": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field community_chat_added not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|community_chat_joined": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field community_chat_joined not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|community_chat_removed": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field community_chat_removed not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|connected_website": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field connected_website not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|contact": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field contact not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|date": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field date not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|delete_chat_photo": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field delete_chat_photo not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|dice": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field dice not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|direct_message_price_changed": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field direct_message_price_changed not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|direct_messages_topic": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field direct_messages_topic not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|document": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field document not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|edit_date": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field edit_date not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|effect_id": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field effect_id not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|entities": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field entities not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|ephemeral_message_id": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field ephemeral_message_id not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|external_reply": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field external_reply not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|forum_topic_closed": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field forum_topic_closed not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|forum_topic_created": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field forum_topic_created not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|forum_topic_edited": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field forum_topic_edited not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|forum_topic_reopened": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field forum_topic_reopened not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|forward_origin": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field forward_origin not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|from": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field from not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|game": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field game not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|general_forum_topic_hidden": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field general_forum_topic_hidden not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|general_forum_topic_unhidden": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field general_forum_topic_unhidden not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|gift": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field gift not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|gift_upgrade_sent": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field gift_upgrade_sent not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|giveaway": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field giveaway not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|giveaway_completed": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field giveaway_completed not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|giveaway_created": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field giveaway_created not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|giveaway_winners": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field giveaway_winners not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|group_chat_created": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field group_chat_created not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
  "Message|guest_bot_caller_chat": {
   "classification": "insufficient-evidence",
   "evidence": "documented field guest_bot_caller_chat not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
@@ -7344,359 +7114,79 @@
   "evidence": "documented field guest_bot_caller_user not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
   "source": "manual-review"
  },
- "Message|guest_query_id": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field guest_query_id not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|has_protected_content": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field has_protected_content not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|invoice": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field invoice not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|is_automatic_forward": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field is_automatic_forward not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|is_from_offline": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field is_from_offline not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|is_paid_post": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field is_paid_post not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|is_topic_message": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field is_topic_message not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|left_chat_member": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field left_chat_member not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|link_preview_options": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field link_preview_options not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|live_photo": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field live_photo not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|location": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field location not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|managed_bot_created": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field managed_bot_created not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|media_group_id": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field media_group_id not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|message_auto_delete_timer_changed": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field message_auto_delete_timer_changed not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|message_id": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field message_id not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|message_thread_id": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field message_thread_id not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|migrate_from_chat_id": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field migrate_from_chat_id not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|migrate_to_chat_id": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field migrate_to_chat_id not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|new_chat_members": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field new_chat_members not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|new_chat_photo": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field new_chat_photo not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|new_chat_title": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field new_chat_title not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|paid_media": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field paid_media not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|paid_message_price_changed": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field paid_message_price_changed not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|paid_messages_waived": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field paid_messages_waived not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|paid_star_count": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field paid_star_count not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|passport_data": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field passport_data not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|photo": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field photo not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|pinned_message": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field pinned_message not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|poll": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field poll not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|poll_option_added": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field poll_option_added not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|poll_option_deleted": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field poll_option_deleted not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|proximity_alert_triggered": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field proximity_alert_triggered not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|quote": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field quote not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
  "Message|receiver_user": {
   "classification": "insufficient-evidence",
   "evidence": "documented field receiver_user not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
   "source": "manual-review"
  },
- "Message|refunded_payment": {
+ "Message|forward_date": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field refunded_payment not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes forward_date (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "Message|reply_markup": {
+ "Message|forward_from": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field reply_markup not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes forward_from (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "Message|reply_to_checklist_task_id": {
+ "Message|forward_from_chat": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field reply_to_checklist_task_id not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes forward_from_chat (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "Message|reply_to_message": {
+ "Message|forward_from_message_id": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field reply_to_message not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes forward_from_message_id (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "Message|reply_to_poll_option_id": {
+ "Message|forward_sender_name": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field reply_to_poll_option_id not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes forward_sender_name (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "Message|reply_to_story": {
+ "Message|forward_signature": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field reply_to_story not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes forward_signature (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "Message|rich_message": {
+ "Message|left_chat_participant": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field rich_message not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes left_chat_participant (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "Message|sender_boost_count": {
+ "Message|new_chat_member": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field sender_boost_count not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes new_chat_member (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "Message|sender_business_bot": {
+ "Message|new_chat_participant": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field sender_business_bot not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes new_chat_participant (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "Message|sender_chat": {
+ "Message|user_shared": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field sender_chat not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes user_shared (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "Message|sender_tag": {
+ "Message|voice_chat_ended": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field sender_tag not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes voice_chat_ended (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "Message|sticker": {
+ "Message|voice_chat_participants_invited": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field sticker not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes voice_chat_participants_invited (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "Message|story": {
+ "Message|voice_chat_scheduled": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field story not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes voice_chat_scheduled (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "Message|successful_payment": {
+ "Message|voice_chat_started": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field successful_payment not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|suggested_post_approval_failed": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field suggested_post_approval_failed not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|suggested_post_approved": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field suggested_post_approved not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|suggested_post_declined": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field suggested_post_declined not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|suggested_post_info": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field suggested_post_info not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|suggested_post_paid": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field suggested_post_paid not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|suggested_post_refunded": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field suggested_post_refunded not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|supergroup_chat_created": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field supergroup_chat_created not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|text": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field text not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|ton_wallet_transfer": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field ton_wallet_transfer not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|unique_gift": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field unique_gift not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|users_shared": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field users_shared not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|venue": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field venue not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|via_bot": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field via_bot not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|video": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field video not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|video_chat_ended": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field video_chat_ended not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|video_chat_participants_invited": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field video_chat_participants_invited not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|video_chat_scheduled": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field video_chat_scheduled not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|video_chat_started": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field video_chat_started not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|video_note": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field video_note not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|voice": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field voice not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|web_app_data": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field web_app_data not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|widget": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field widget not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "Message|write_access_allowed": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field write_access_allowed not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes voice_chat_started (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
  "MaybeInaccessibleMessage": {
@@ -8224,41 +7714,6 @@
   "evidence": "serializer writes can_send_media_messages (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "TonNft|address": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field address not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "TonNft|attributes": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field attributes not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "TonNft|collection_address": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field collection_address not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "TonNft|description": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field description not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "TonNft|gift": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field gift not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "TonNft|index": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field index not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "TonNft|name": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field name not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
  "EmojiType": {
   "classification": "insufficient-evidence",
   "evidence": "documented union/unknown object without field list; per-field comparison not applicable (subtypes mapped via base serializer where present)",
@@ -8639,59 +8094,44 @@
   "evidence": "request-side object decoded by C++ helper get_input_rich_message_media; no serializer exists by design (request-side object; decoded by C++ helper get_input_rich_message_media (no serializer by design))",
   "source": "manual-review"
  },
- "RichMessageButton|callback_data": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field callback_data not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "RichMessageButton|copy_text": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field copy_text not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
- "RichMessageButton|disabled": {
-  "classification": "insufficient-evidence",
-  "evidence": "documented field disabled not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
-  "source": "manual-review"
- },
  "RichMessageButton|login_url": {
   "classification": "insufficient-evidence",
   "evidence": "documented field login_url not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
   "source": "manual-review"
  },
- "RichMessageButton|style": {
+ "RichMessageButton|allow_bot_chats": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field style not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes allow_bot_chats (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "RichMessageButton|switch_inline_query": {
+ "RichMessageButton|allow_channel_chats": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field switch_inline_query not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes allow_channel_chats (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "RichMessageButton|switch_inline_query_chosen_chat": {
+ "RichMessageButton|allow_group_chats": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field switch_inline_query_chosen_chat not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes allow_group_chats (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "RichMessageButton|switch_inline_query_current_chat": {
+ "RichMessageButton|allow_user_chats": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field switch_inline_query_current_chat not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes allow_user_chats (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "RichMessageButton|text": {
+ "RichMessageButton|callback_game": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field text not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes callback_game (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "RichMessageButton|url": {
+ "RichMessageButton|pay": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field url not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes pay (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
- "RichMessageButton|web_app": {
+ "RichMessageButton|query": {
   "classification": "insufficient-evidence",
-  "evidence": "documented field web_app not written by matched serializer store() walk; may be written by nested/json_store_* helpers or conditionally via paths the walk did not attribute",
+  "evidence": "serializer writes query (envelope/nested mapping may misalign class-to-object correspondence); requires per-object manual mapping review",
   "source": "manual-review"
  },
  "RichText": {

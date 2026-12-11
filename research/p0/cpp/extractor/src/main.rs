@@ -1649,16 +1649,74 @@ fn serializer_fields_from_objs(
     match target {
         Some(record) => {
             collect_object_writes(&record, &mut Vec::new(), &mut out, line_of, "");
+            // Out-of-line store definitions write fields the
+            // record subtree never contains (JsonRichBlock align,
+            // JsonRichMessageButton text, ...).
+            for def in out_of_line_store_defs(objs, class) {
+                collect_object_writes(&def, &mut Vec::new(), &mut out, line_of, "");
+            }
             (out, true, store_kind)
         }
         None => (out, false, store_kind),
     }
 }
 
-/// json_store_* callees inside the target serializer record ONLY.
-/// Whole-dump collection leaks sibling nested-class stores
-/// (e.g. JsonUniqueGiftModel's json_store_rarity flattening
-/// rarity fields into JsonUniqueGift's field set).
+/// Out-of-line `store` definitions belonging to `class`:
+/// top-level CXXMethodDecl roots whose previousDecl id or
+/// mangledName matches the in-record store declaration
+/// (JsonRichMessageButton/JsonRichBlock define store outside
+/// the record; scoping to the record alone drops their fields).
+fn out_of_line_store_defs(objs: &[Value], class: &str) -> Vec<Value> {
+    let mut all_nodes: Vec<&Value> = Vec::new();
+    for o in objs {
+        walk(o, &mut all_nodes);
+    }
+    let target = all_nodes.iter().find(|n| {
+        kind(n) == "CXXRecordDecl"
+            && n.get("name").and_then(|v| v.as_str()) == Some(class)
+            && n.get("inner")
+                .and_then(|i| i.as_array())
+                .is_some_and(|a| !a.is_empty())
+    });
+    let Some(target) = target else { return Vec::new() };
+    let mut scoped = Vec::new();
+    walk(target, &mut scoped);
+    let decl = scoped.iter().find(|n| {
+        kind(n) == "CXXMethodDecl"
+            && n.get("name").and_then(|v| v.as_str()) == Some("store")
+    });
+    let (decl_id, decl_mangled): (Option<String>, Option<String>) = match decl {
+        Some(d) => (
+            d.get("id").and_then(|v| v.as_str()).map(|s| s.to_string()),
+            d.get("mangledName").and_then(|v| v.as_str()).map(|s| s.to_string()),
+        ),
+        None => (None, None),
+    };
+    if decl_id.is_none() && decl_mangled.is_none() {
+        return Vec::new();
+    }
+    objs.iter()
+        .filter(|o| {
+            kind(o) == "CXXMethodDecl"
+                && o.get("name").and_then(|v| v.as_str()) == Some("store")
+                && o.get("inner")
+                    .and_then(|i| i.as_array())
+                    .is_some_and(|a| a.iter().any(|c| kind(c) == "CompoundStmt"))
+                && ((decl_id.is_some()
+                    && o.get("previousDecl").and_then(|v| v.as_str()) == decl_id.as_deref())
+                    || (decl_mangled.is_some()
+                        && o.get("mangledName").and_then(|v| v.as_str())
+                            == decl_mangled.as_deref()))
+        })
+        .cloned()
+        .collect()
+}
+
+/// json_store_* callees inside the target serializer record and
+/// its out-of-line store definition ONLY. Whole-dump collection
+/// leaks sibling nested-class stores (e.g.
+/// JsonUniqueGiftModel's json_store_rarity flattening rarity
+/// fields into JsonUniqueGift's field set).
 fn json_store_delegates_in(objs: &[Value], class: &str) -> Vec<String> {
     let mut all_nodes: Vec<&Value> = Vec::new();
     for o in objs {
@@ -1674,6 +1732,10 @@ fn json_store_delegates_in(objs: &[Value], class: &str) -> Vec<String> {
     let Some(target) = target else { return Vec::new() };
     let mut scoped = Vec::new();
     walk(target, &mut scoped);
+    let ool_defs = out_of_line_store_defs(objs, class);
+    for def in &ool_defs {
+        walk(def, &mut scoped);
+    }
     let mut out: Vec<String> = Vec::new();
     for n in scoped {
         if matches!(kind(n), "CallExpr" | "CXXMemberCallExpr" | "CXXOperatorCallExpr") {
@@ -2761,7 +2823,7 @@ void Client::answer_only(PromisedQueryPtr query) {
         // Sibling nested class in the same dump calls json_store_rarity;
         // the target class calls only json_store_string. Collection
         // must not leak the sibling's delegate into the target.
-        let fixture = vec![
+        let mut fixture = vec![
             json!({"kind": "CXXRecordDecl", "name": "JsonTarget", "inner": [
                 {"kind": "CXXMethodDecl", "name": "store", "inner": [
                     {"kind": "CompoundStmt", "inner": [
@@ -2778,6 +2840,30 @@ void Client::answer_only(PromisedQueryPtr query) {
                 ]}
             ]}),
         ];
+        // Out-of-line store definition for JsonTarget (previousDecl
+        // links to the in-record declaration id "0xTGT"): its
+        // json_store_rarity call belongs to the target. A sibling
+        // out-of-line store (previousDecl "0xOTHER") must not leak.
+        let mut fixture2 = fixture.clone();
+        fixture[0]["inner"][0]["id"] = json!("0xTGT");
+        fixture2[0]["inner"][0]["id"] = json!("0xTGT");
+        fixture2.push(json!({"kind": "CXXMethodDecl", "name": "store", "id": "0xDEF", "previousDecl": "0xTGT", "inner": [
+            {"kind": "ParmVarDecl", "name": "scope"},
+            {"kind": "CompoundStmt", "inner": [
+                call("json_store_rarity", vec![declref("value")])
+            ]}
+        ]}));
+        fixture2.push(json!({"kind": "CXXMethodDecl", "name": "store", "id": "0xDEF2", "previousDecl": "0xOTHER", "inner": [
+            {"kind": "ParmVarDecl", "name": "scope"},
+            {"kind": "CompoundStmt", "inner": [
+                call("json_store_permissions", vec![declref("value")])
+            ]}
+        ]}));
+        let delegates2 = json_store_delegates_in(&fixture2, "JsonTarget");
+        assert!(delegates2.contains(&"json_store_string".to_string()), "{delegates2:?}");
+        assert!(delegates2.contains(&"json_store_rarity".to_string()), "out-of-line store delegates must be included: {delegates2:?}");
+        assert!(!delegates2.contains(&"json_store_permissions".to_string()), "sibling out-of-line store must not leak: {delegates2:?}");
+
         let delegates = json_store_delegates_in(&fixture, "JsonTarget");
         assert_eq!(delegates, vec!["json_store_string".to_string()], "{delegates:?}");
         let sibling = json_store_delegates_in(&fixture, "JsonSibling");

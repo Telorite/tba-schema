@@ -40628,7 +40628,45 @@
     {
       "class": "JsonChatShareTheme",
       "store_kind": "other",
-      "fields": []
+      "fields": [
+        {
+          "key": "type",
+          "line": 2214,
+          "conditions": [],
+          "const_value": "emoji",
+          "via": ""
+        },
+        {
+          "key": "emojis",
+          "line": 2215,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "background_backdrop_id",
+          "line": 2218,
+          "conditions": [
+            2217
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 2224,
+          "conditions": [],
+          "const_value": "unique_gift",
+          "via": ""
+        },
+        {
+          "key": "gift",
+          "line": 2225,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        }
+      ]
     },
     {
       "class": "JsonChatShareThemeBackdrop",
@@ -43350,6 +43388,1159 @@
           ],
           "const_value": "true",
           "via": ""
+        },
+        {
+          "key": "business_connection_id",
+          "line": 5055,
+          "conditions": [
+            5054
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "sender_business_bot",
+          "line": 5057,
+          "conditions": [
+            5054,
+            5056
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "message_id",
+          "line": 5060,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "ephemeral_message_id",
+          "line": 5062,
+          "conditions": [
+            5061
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "from",
+          "line": 5065,
+          "conditions": [
+            5064
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "author_signature",
+          "line": 5068,
+          "conditions": [
+            5067
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "sender_chat",
+          "line": 5071,
+          "conditions": [
+            5070
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "chat",
+          "line": 5073,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "date",
+          "line": 5074,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "edit_date",
+          "line": 5076,
+          "conditions": [
+            5075
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "message_thread_id",
+          "line": 5080,
+          "conditions": [
+            5079
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "forward_origin",
+          "line": 5087,
+          "conditions": [
+            5085
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "is_automatic_forward",
+          "line": 5089,
+          "conditions": [
+            5085,
+            5088
+          ],
+          "const_value": "true",
+          "via": ""
+        },
+        {
+          "key": "forward_from",
+          "line": 5095,
+          "conditions": [
+            5085
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "forward_from_chat",
+          "line": 5100,
+          "conditions": [
+            5085
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "forward_signature",
+          "line": 5102,
+          "conditions": [
+            5085,
+            5101
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "forward_sender_name",
+          "line": 5109,
+          "conditions": [
+            5085,
+            5108
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "forward_from_chat",
+          "line": 5115,
+          "conditions": [
+            5085
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "forward_from_message_id",
+          "line": 5116,
+          "conditions": [
+            5085
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "forward_signature",
+          "line": 5118,
+          "conditions": [
+            5085,
+            5117
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "forward_date",
+          "line": 5125,
+          "conditions": [
+            5085
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "reply_to_message",
+          "line": 5133,
+          "conditions": [
+            5127,
+            5129,
+            5132
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "external_reply",
+          "line": 5141,
+          "conditions": [
+            5140
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "quote",
+          "line": 5144,
+          "conditions": [
+            5143
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "reply_to_checklist_task_id",
+          "line": 5147,
+          "conditions": [
+            5146
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "reply_to_poll_option_id",
+          "line": 5150,
+          "conditions": [
+            5149
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "reply_to_story",
+          "line": 5153,
+          "conditions": [
+            5152
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "media_group_id",
+          "line": 5157,
+          "conditions": [
+            5156
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "guest_query_id",
+          "line": 5160,
+          "conditions": [
+            5159
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "text",
+          "line": 5165,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "entities",
+          "line": 5167,
+          "conditions": [
+            5166
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "link_preview_options",
+          "line": 5170,
+          "conditions": [
+            5169
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "animation",
+          "line": 5176,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "document",
+          "line": 5177,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "audio",
+          "line": 5184,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "document",
+          "line": 5190,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "paid_media",
+          "line": 5196,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "live_photo",
+          "line": 5204,
+          "conditions": [
+            5203
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "photo",
+          "line": 5206,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "sticker",
+          "line": 5213,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "video",
+          "line": 5218,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "video_note",
+          "line": 5226,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "voice",
+          "line": 5231,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "contact",
+          "line": 5237,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "dice",
+          "line": 5242,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "game",
+          "line": 5247,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "invoice",
+          "line": 5252,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "location",
+          "line": 5257,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "location",
+          "line": 5262,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "dice",
+          "line": 5267,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "location",
+          "line": 5272,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "venue",
+          "line": 5273,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "poll",
+          "line": 5278,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "new_chat_participant",
+          "line": 5285,
+          "conditions": [
+            5284
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "new_chat_member",
+          "line": 5286,
+          "conditions": [
+            5284
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "new_chat_members",
+          "line": 5287,
+          "conditions": [
+            5284
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "new_chat_participant",
+          "line": 5295,
+          "conditions": [
+            5294
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "new_chat_member",
+          "line": 5296,
+          "conditions": [
+            5294
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "new_chat_members",
+          "line": 5297,
+          "conditions": [
+            5294
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "new_chat_participant",
+          "line": 5303,
+          "conditions": [
+            5302
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "new_chat_member",
+          "line": 5304,
+          "conditions": [
+            5302
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "new_chat_members",
+          "line": 5305,
+          "conditions": [
+            5302
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "left_chat_participant",
+          "line": 5312,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "left_chat_member",
+          "line": 5313,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "new_chat_title",
+          "line": 5318,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "new_chat_photo",
+          "line": 5324,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "delete_chat_photo",
+          "line": 5328,
+          "conditions": [],
+          "const_value": "true",
+          "via": ""
+        },
+        {
+          "key": "group_chat_created",
+          "line": 5331,
+          "conditions": [],
+          "const_value": "true",
+          "via": ""
+        },
+        {
+          "key": "supergroup_chat_created",
+          "line": 5342,
+          "conditions": [
+            5341
+          ],
+          "const_value": "true",
+          "via": ""
+        },
+        {
+          "key": "channel_chat_created",
+          "line": 5344,
+          "conditions": [
+            5341
+          ],
+          "const_value": "true",
+          "via": ""
+        },
+        {
+          "key": "migrate_to_chat_id",
+          "line": 5351,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "migrate_from_chat_id",
+          "line": 5357,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "forum_topic_created",
+          "line": 5362,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "forum_topic_edited",
+          "line": 5367,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "forum_topic_closed",
+          "line": 5373,
+          "conditions": [
+            5372
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "forum_topic_reopened",
+          "line": 5375,
+          "conditions": [
+            5372
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "general_forum_topic_hidden",
+          "line": 5382,
+          "conditions": [
+            5381
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "general_forum_topic_unhidden",
+          "line": 5384,
+          "conditions": [
+            5381
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "pinned_message",
+          "line": 5394,
+          "conditions": [
+            5391,
+            5393
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "pinned_message",
+          "line": 5397,
+          "conditions": [
+            5391,
+            5393,
+            5395
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "successful_payment",
+          "line": 5408,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "message_auto_delete_timer_changed",
+          "line": 5417,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "passport_data",
+          "line": 5443,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "proximity_alert_triggered",
+          "line": 5448,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "video_chat_scheduled",
+          "line": 5453,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "voice_chat_scheduled",
+          "line": 5454,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "video_chat_started",
+          "line": 5458,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "voice_chat_started",
+          "line": 5459,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "video_chat_ended",
+          "line": 5463,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "voice_chat_ended",
+          "line": 5464,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "video_chat_participants_invited",
+          "line": 5469,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "voice_chat_participants_invited",
+          "line": 5470,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "web_app_data",
+          "line": 5477,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "connected_website",
+          "line": 5494,
+          "conditions": [
+            5491,
+            5493
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "write_access_allowed",
+          "line": 5497,
+          "conditions": [
+            5491
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "user_shared",
+          "line": 5504,
+          "conditions": [
+            5503
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "users_shared",
+          "line": 5506,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "chat_shared",
+          "line": 5511,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "story",
+          "line": 5516,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "chat_background_set",
+          "line": 5521,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "giveaway_created",
+          "line": 5528,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "giveaway",
+          "line": 5533,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "giveaway_winners",
+          "line": 5538,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "giveaway_completed",
+          "line": 5543,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "boost_added",
+          "line": 5548,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "refunded_payment",
+          "line": 5553,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "gift_upgrade_sent",
+          "line": 5563,
+          "conditions": [
+            5562
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "gift",
+          "line": 5565,
+          "conditions": [
+            5562
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "unique_gift",
+          "line": 5571,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "gift",
+          "line": 5576,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "paid_message_price_changed",
+          "line": 5583,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "direct_message_price_changed",
+          "line": 5590,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "checklist",
+          "line": 5595,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "checklist_tasks_done",
+          "line": 5600,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "checklist_tasks_added",
+          "line": 5605,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "suggested_post_approval_failed",
+          "line": 5612,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "suggested_post_approved",
+          "line": 5617,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "suggested_post_declined",
+          "line": 5622,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "suggested_post_paid",
+          "line": 5627,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "suggested_post_refunded",
+          "line": 5632,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "chat_owner_left",
+          "line": 5643,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "chat_owner_changed",
+          "line": 5648,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "poll_option_added",
+          "line": 5657,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "poll_option_deleted",
+          "line": 5662,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "managed_bot_created",
+          "line": 5667,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "rich_message",
+          "line": 5672,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "community_chat_added",
+          "line": 5677,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "community_chat_removed",
+          "line": 5681,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "community_chat_joined",
+          "line": 5685,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "ton_wallet_transfer",
+          "line": 5690,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "widget",
+          "line": 5697,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "paid_messages_waived",
+          "line": 5702,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "write_access_allowed",
+          "line": 5706,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "reply_markup",
+          "line": 5715,
+          "conditions": [
+            5714
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "via_bot",
+          "line": 5718,
+          "conditions": [
+            5717
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "has_protected_content",
+          "line": 5725,
+          "conditions": [
+            5724
+          ],
+          "const_value": "true",
+          "via": ""
+        },
+        {
+          "key": "is_topic_message",
+          "line": 5728,
+          "conditions": [
+            5727
+          ],
+          "const_value": "true",
+          "via": ""
+        },
+        {
+          "key": "direct_messages_topic",
+          "line": 5737,
+          "conditions": [
+            5730,
+            5734
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "is_from_offline",
+          "line": 5741,
+          "conditions": [
+            5740
+          ],
+          "const_value": "true",
+          "via": ""
+        },
+        {
+          "key": "effect_id",
+          "line": 5744,
+          "conditions": [
+            5743
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "sender_boost_count",
+          "line": 5747,
+          "conditions": [
+            5746
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "sender_tag",
+          "line": 5750,
+          "conditions": [
+            5749
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "paid_star_count",
+          "line": 5753,
+          "conditions": [
+            5752
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "is_paid_post",
+          "line": 5756,
+          "conditions": [
+            5755
+          ],
+          "const_value": "true",
+          "via": ""
+        },
+        {
+          "key": "suggested_post_info",
+          "line": 5759,
+          "conditions": [
+            5758
+          ],
+          "const_value": null,
+          "via": ""
         }
       ]
     },
@@ -44839,7 +46030,627 @@
     {
       "class": "JsonRichBlock",
       "store_kind": "other",
-      "fields": []
+      "fields": [
+        {
+          "key": "type",
+          "line": 4808,
+          "conditions": [],
+          "const_value": "heading",
+          "via": ""
+        },
+        {
+          "key": "text",
+          "line": 4809,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "size",
+          "line": 4810,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 4815,
+          "conditions": [],
+          "const_value": "paragraph",
+          "via": ""
+        },
+        {
+          "key": "text",
+          "line": 4816,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 4821,
+          "conditions": [],
+          "const_value": "pre",
+          "via": ""
+        },
+        {
+          "key": "text",
+          "line": 4822,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "language",
+          "line": 4824,
+          "conditions": [
+            4823
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 4830,
+          "conditions": [],
+          "const_value": "footer",
+          "via": ""
+        },
+        {
+          "key": "text",
+          "line": 4831,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 4835,
+          "conditions": [],
+          "const_value": "divider",
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 4839,
+          "conditions": [],
+          "const_value": "mathematical_expression",
+          "via": ""
+        },
+        {
+          "key": "expression",
+          "line": 4840,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 4845,
+          "conditions": [],
+          "const_value": "anchor",
+          "via": ""
+        },
+        {
+          "key": "name",
+          "line": 4846,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 4851,
+          "conditions": [],
+          "const_value": "list",
+          "via": ""
+        },
+        {
+          "key": "items",
+          "line": 4852,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 4859,
+          "conditions": [],
+          "const_value": "blockquote",
+          "via": ""
+        },
+        {
+          "key": "blocks",
+          "line": 4860,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "credit",
+          "line": 4862,
+          "conditions": [
+            4861
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 4868,
+          "conditions": [],
+          "const_value": "expandable_blockquote",
+          "via": ""
+        },
+        {
+          "key": "blocks",
+          "line": 4869,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "text",
+          "line": 4872,
+          "conditions": [
+            4870
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "text",
+          "line": 4874,
+          "conditions": [
+            4870
+          ],
+          "const_value": "",
+          "via": ""
+        },
+        {
+          "key": "credit",
+          "line": 4877,
+          "conditions": [
+            4876
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 4883,
+          "conditions": [],
+          "const_value": "pullquote",
+          "via": ""
+        },
+        {
+          "key": "text",
+          "line": 4884,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "credit",
+          "line": 4886,
+          "conditions": [
+            4885
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 4892,
+          "conditions": [],
+          "const_value": "collage",
+          "via": ""
+        },
+        {
+          "key": "blocks",
+          "line": 4893,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "caption",
+          "line": 4895,
+          "conditions": [
+            4894
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 4901,
+          "conditions": [],
+          "const_value": "slideshow",
+          "via": ""
+        },
+        {
+          "key": "blocks",
+          "line": 4902,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "caption",
+          "line": 4904,
+          "conditions": [
+            4903
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 4910,
+          "conditions": [],
+          "const_value": "table",
+          "via": ""
+        },
+        {
+          "key": "cells",
+          "line": 4911,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "caption",
+          "line": 4914,
+          "conditions": [
+            4913
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "is_bordered",
+          "line": 4917,
+          "conditions": [
+            4916
+          ],
+          "const_value": "true",
+          "via": ""
+        },
+        {
+          "key": "is_striped",
+          "line": 4920,
+          "conditions": [
+            4919
+          ],
+          "const_value": "true",
+          "via": ""
+        },
+        {
+          "key": "is_compact",
+          "line": 4923,
+          "conditions": [
+            4922
+          ],
+          "const_value": "true",
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 4929,
+          "conditions": [],
+          "const_value": "details",
+          "via": ""
+        },
+        {
+          "key": "summary",
+          "line": 4930,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "blocks",
+          "line": 4931,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "is_open",
+          "line": 4933,
+          "conditions": [
+            4932
+          ],
+          "const_value": "true",
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 4939,
+          "conditions": [],
+          "const_value": "map",
+          "via": ""
+        },
+        {
+          "key": "location",
+          "line": 4940,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "zoom",
+          "line": 4941,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "width",
+          "line": 4942,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "height",
+          "line": 4943,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "caption",
+          "line": 4945,
+          "conditions": [
+            4944
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 4951,
+          "conditions": [],
+          "const_value": "buttons",
+          "via": ""
+        },
+        {
+          "key": "buttons",
+          "line": 4952,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 4965,
+          "conditions": [],
+          "const_value": "animation",
+          "via": ""
+        },
+        {
+          "key": "animation",
+          "line": 4966,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "caption",
+          "line": 4968,
+          "conditions": [
+            4967
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "need_autoplay",
+          "line": 4971,
+          "conditions": [
+            4970
+          ],
+          "const_value": "true",
+          "via": ""
+        },
+        {
+          "key": "has_spoiler",
+          "line": 4974,
+          "conditions": [
+            4973
+          ],
+          "const_value": "true",
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 4980,
+          "conditions": [],
+          "const_value": "audio",
+          "via": ""
+        },
+        {
+          "key": "audio",
+          "line": 4981,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "caption",
+          "line": 4983,
+          "conditions": [
+            4982
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 4989,
+          "conditions": [],
+          "const_value": "document",
+          "via": ""
+        },
+        {
+          "key": "document",
+          "line": 4990,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "caption",
+          "line": 4992,
+          "conditions": [
+            4991
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 5001,
+          "conditions": [],
+          "const_value": "photo",
+          "via": ""
+        },
+        {
+          "key": "photo",
+          "line": 5002,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "caption",
+          "line": 5004,
+          "conditions": [
+            5003
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "has_spoiler",
+          "line": 5007,
+          "conditions": [
+            5006
+          ],
+          "const_value": "true",
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 5016,
+          "conditions": [],
+          "const_value": "video",
+          "via": ""
+        },
+        {
+          "key": "video",
+          "line": 5017,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "caption",
+          "line": 5019,
+          "conditions": [
+            5018
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "need_autoplay",
+          "line": 5022,
+          "conditions": [
+            5021
+          ],
+          "const_value": "true",
+          "via": ""
+        },
+        {
+          "key": "is_looped",
+          "line": 5025,
+          "conditions": [
+            5024
+          ],
+          "const_value": "true",
+          "via": ""
+        },
+        {
+          "key": "has_spoiler",
+          "line": 5028,
+          "conditions": [
+            5027
+          ],
+          "const_value": "true",
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 5034,
+          "conditions": [],
+          "const_value": "voice_note",
+          "via": ""
+        },
+        {
+          "key": "voice_note",
+          "line": 5035,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "caption",
+          "line": 5037,
+          "conditions": [
+            5036
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 5042,
+          "conditions": [],
+          "const_value": "unsupported",
+          "via": ""
+        },
+        {
+          "key": "type",
+          "line": 5048,
+          "conditions": [],
+          "const_value": "unknown",
+          "via": ""
+        },
+        {
+          "key": "align",
+          "line": 19005,
+          "conditions": [],
+          "const_value": "left",
+          "via": "json_store_horizontal_alignment"
+        },
+        {
+          "key": "align",
+          "line": 19008,
+          "conditions": [],
+          "const_value": "center",
+          "via": "json_store_horizontal_alignment"
+        },
+        {
+          "key": "align",
+          "line": 19011,
+          "conditions": [],
+          "const_value": "right",
+          "via": "json_store_horizontal_alignment"
+        }
+      ]
     },
     {
       "class": "JsonRichBlockCaption",
@@ -44950,7 +46761,189 @@
     {
       "class": "JsonRichMessageButton",
       "store_kind": "other",
-      "fields": []
+      "fields": [
+        {
+          "key": "text",
+          "line": 952,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "style",
+          "line": 18892,
+          "conditions": [],
+          "const_value": "primary",
+          "via": "json_store_style"
+        },
+        {
+          "key": "style",
+          "line": 18895,
+          "conditions": [],
+          "const_value": "danger",
+          "via": "json_store_style"
+        },
+        {
+          "key": "style",
+          "line": 18898,
+          "conditions": [],
+          "const_value": "success",
+          "via": "json_store_style"
+        },
+        {
+          "key": "style",
+          "line": 18902,
+          "conditions": [
+            18901
+          ],
+          "const_value": "link",
+          "via": "json_store_style"
+        },
+        {
+          "key": "url",
+          "line": 18919,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_inline_keyboard_button_type"
+        },
+        {
+          "key": "url",
+          "line": 18924,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_inline_keyboard_button_type"
+        },
+        {
+          "key": "callback_data",
+          "line": 18931,
+          "conditions": [
+            18930
+          ],
+          "const_value": "INVALID",
+          "via": "json_store_inline_keyboard_button_type"
+        },
+        {
+          "key": "callback_data",
+          "line": 18933,
+          "conditions": [
+            18930
+          ],
+          "const_value": null,
+          "via": "json_store_inline_keyboard_button_type"
+        },
+        {
+          "key": "callback_game",
+          "line": 18941,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_inline_keyboard_button_type"
+        },
+        {
+          "key": "switch_inline_query_current_chat",
+          "line": 18947,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_inline_keyboard_button_type"
+        },
+        {
+          "key": "switch_inline_query",
+          "line": 18953,
+          "conditions": [
+            18951
+          ],
+          "const_value": null,
+          "via": "json_store_inline_keyboard_button_type"
+        },
+        {
+          "key": "switch_inline_query_chosen_chat",
+          "line": 18955,
+          "conditions": [
+            18951
+          ],
+          "const_value": null,
+          "via": "json_store_inline_keyboard_button_type"
+        },
+        {
+          "key": "query",
+          "line": 18956,
+          "conditions": [
+            18951
+          ],
+          "const_value": null,
+          "via": "json_store_inline_keyboard_button_type"
+        },
+        {
+          "key": "allow_user_chats",
+          "line": 18957,
+          "conditions": [
+            18951
+          ],
+          "const_value": null,
+          "via": "json_store_inline_keyboard_button_type"
+        },
+        {
+          "key": "allow_bot_chats",
+          "line": 18958,
+          "conditions": [
+            18951
+          ],
+          "const_value": null,
+          "via": "json_store_inline_keyboard_button_type"
+        },
+        {
+          "key": "allow_group_chats",
+          "line": 18959,
+          "conditions": [
+            18951
+          ],
+          "const_value": null,
+          "via": "json_store_inline_keyboard_button_type"
+        },
+        {
+          "key": "allow_channel_chats",
+          "line": 18960,
+          "conditions": [
+            18951
+          ],
+          "const_value": null,
+          "via": "json_store_inline_keyboard_button_type"
+        },
+        {
+          "key": "pay",
+          "line": 18974,
+          "conditions": [],
+          "const_value": "true",
+          "via": "json_store_inline_keyboard_button_type"
+        },
+        {
+          "key": "url",
+          "line": 18978,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_inline_keyboard_button_type"
+        },
+        {
+          "key": "web_app",
+          "line": 18983,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_inline_keyboard_button_type"
+        },
+        {
+          "key": "copy_text",
+          "line": 18988,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_inline_keyboard_button_type"
+        },
+        {
+          "key": "disabled",
+          "line": 18992,
+          "conditions": [],
+          "const_value": null,
+          "via": "json_store_inline_keyboard_button_type"
+        }
+      ]
     },
     {
       "class": "JsonRichTableCell",
@@ -46703,7 +48696,63 @@
     {
       "class": "JsonTonNft",
       "store_kind": "other",
-      "fields": []
+      "fields": [
+        {
+          "key": "address",
+          "line": 2531,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "collection_address",
+          "line": 2533,
+          "conditions": [
+            2532
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "index",
+          "line": 2535,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "name",
+          "line": 2536,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "description",
+          "line": 2537,
+          "conditions": [],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "attributes",
+          "line": 2539,
+          "conditions": [
+            2538
+          ],
+          "const_value": null,
+          "via": ""
+        },
+        {
+          "key": "gift",
+          "line": 2543,
+          "conditions": [
+            2542
+          ],
+          "const_value": null,
+          "via": ""
+        }
+      ]
     },
     {
       "class": "JsonTonNftAttribute",

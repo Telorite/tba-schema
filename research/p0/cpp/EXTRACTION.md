@@ -142,7 +142,7 @@ target/debug/compare \
   field lists. Residual no-serializer: 0. Serializer coverage
   includes zero-field classes, WebhookActor JsonUpdate, and
   json_store_* delegate expansion (1338 fields over 220 classes).
-- All 2,486 non-agree entries (legacy status and v2 overall definitions) carry a manual classification with
+- All 2,374 non-agree entries (legacy status and v2 overall definitions) carry a manual classification with
   source evidence; comparator reproducibility and manual samples
   were re-verified by independent subagent review (6/6 PASS).
 - Stage-2 fact coverage (extractor v3): td_api request types for
@@ -200,9 +200,16 @@ target/debug/compare \
   into JsonUniqueGift, permissions into JsonChat, button
   fields into JsonInlineKeyboard - into parent field sets;
   delegates are now collected scoped to the target record,
-  removing 78 spurious object diffs: 637 -> 559, manual
-  layer 2,564 -> 2,486 entries, object partition unchanged
-  at 170+116+101+39=426.)
+  removing 78 spurious object diffs: 637 -> 559. Scoping
+  initially dropped out-of-line store definitions
+  (JsonRichMessageButton, JsonRichBlock) and missed others
+  wholesale (JsonMessage had 4 of 134 fields); out-of-line
+  stores are now attributed by previousDecl/mangledName
+  linkage to the in-record declaration, restoring those
+  field sets (Message doc-missing diffs 119 -> 3, the rest
+  being variable-key delegate writes the extractor cannot
+  name). Object diffs now 447, manual layer 2,374 entries,
+  object partition unchanged at 170+116+101+39=426.)
   TL schema
   property: Equal 80 / Unknown 114 (presence subset); per-field
   TL type compatibility Equal 100 / Different 2 / Unknown 92
@@ -268,7 +275,7 @@ target/debug/compare \
   coverage metrics, not diff entries; they carry no
   manual_classification by design. Manual coverage applies to
   all diff entries under both legacy-status and v2-overall
-  definitions (2,486 manual keys).
+  definitions (2,374 manual keys).
 
 - Static extraction only: downstream validation inside TDLib is
   marked insufficient-evidence, never assumed.
