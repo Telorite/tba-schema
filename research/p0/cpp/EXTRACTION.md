@@ -256,7 +256,7 @@ target/debug/compare \
   (repostStory from_story_id - draft 001;
   getChatAdministrators return_bots, read only inside
   its callback handler)); per-field
-  TL type compatibility Equal 146 / Different 0 / Unknown 36 /
+  TL type compatibility Equal 106 / Different 0 / Unknown 76 /
   (Unknowns are partial comparisons: compared fields exist
   but some present-on-both-sides fields were skipped
   unevidenced - enum-like/reference/or-kind without gate;
@@ -380,7 +380,7 @@ target/debug/compare \
   evidence: downstream-only presence, weak-reject required,
   doc-null bounds and string/bool defaults are Unknown by
   construction. Method assessments: multipart (Equal 177 /
-  Different 6 / Unknown 11; evidence = Query::file() upload
+  Different 0 / Unknown 17; evidence = Query::file() upload
   reads for documented args or get_input_file helper reads -
   get_sticker_input_file, which reads a file_id string only,
   no longer counts), return_type
@@ -400,7 +400,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 58/58 compiled mutants detected (incl.
+- Mutation campaign: 62/62 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
@@ -430,7 +430,10 @@ target/debug/compare \
   mutant M54, local-forwarding-check mutant M55,
   ser-array-global-leak mutant M56,
   local-NA direct-gate mutant M57, ser-array stem mutant
-  M58, local-NA arity-gate mutant M59)
+  M58, local-NA arity-block mutant M60,
+  enumlike-credit mutant M61, scalar-converter mutant
+  M62, type-family mutant M63, multipart-substring
+  mutant M64)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/

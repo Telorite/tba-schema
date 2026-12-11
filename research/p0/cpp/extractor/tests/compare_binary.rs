@@ -1,6 +1,7 @@
 //! Binary-level comparator test: downstream-only reads must not be
 //! reported as missing, and must not claim full-strength agree.
 
+#![recursion_limit = "256"]
 use serde_json::json;
 use std::path::Path;
 use std::process::Command;
@@ -267,6 +268,18 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
              "args": [arg("mode_flag", json!({"kind": "bool"}))]},
             {"name": "fakeLocalUnread", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("mode_flag", json!({"kind": "bool"}))]},
+            {"name": "fakeEnumConv", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("sticker", json!({"kind": "reference", "name": "FakeEnum"}))]},
+            {"name": "fakeIdConv", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("user_id", json!({"kind": "string"}))]},
+            {"name": "fakeScalarConv", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("count", int_ty.clone())]},
+            {"name": "fakeArrayStrId", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("ids", json!({"kind": "array", "items": {"kind": "string"}}))]},
+            {"name": "fakeTypeFam", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("amount", int_ty.clone())]},
+            {"name": "fakeMpSubstring", "hasMultipart": true, "return_type": {"kind": "bool"},
+             "args": [arg("photo", json!({"kind": "string"}))]},
             {"name": "fakeGuardTie", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("latitude", json!({"kind": "float"})), arg("live_period", int_ty.clone())]},
             {"name": "fakeGuardTieBoth", "hasMultipart": false, "return_type": {"kind": "bool"},
@@ -387,6 +400,52 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
         // Zero-field ctor: direct [] trace is a complete trace.
         m["primary_constructions"] = json!([
             {"ctor": "fakeZeroCtor", "line": 4, "direct": true, "sig": [], "fields": []}]);
+        m
+    };
+    let fake_enum_conv = {
+        let mut m = om("fakeenumconv", json!([]), json!([]));
+        m["primary_request_types"] = json!(["fakeEnumInfo"]);
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeEnumInfo", "line": 4, "direct": true, "sig": [], "fields": ["sticker"]}]);
+        m["arg_reads"] = json!([{"field": "sticker", "helper": "get_sticker_input_file",
+            "args": ["ref:query", "str:sticker"], "line": 3, "via": ""}]);
+        m
+    };
+    let fake_id_conv = {
+        let mut m = om("fakeidconv", json!([]), json!([]));
+        m["primary_request_types"] = json!(["fakeIdInfo"]);
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeIdInfo", "line": 4, "direct": true, "sig": [], "fields": ["user_id"]}]);
+        m["converted_fields"] = json!(["user_id"]);
+        m
+    };
+    let fake_scalar_conv = {
+        let mut m = om("fakescalarconv", json!([]), json!([]));
+        m["primary_request_types"] = json!(["fakeCountInfo"]);
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeCountInfo", "line": 4, "direct": true, "sig": [], "fields": ["count"]}]);
+        m["arg_reads"] = json!([{"field": "count", "helper": "get_count_text",
+            "args": ["ref:query", "str:count"], "line": 3, "via": ""}]);
+        m
+    };
+    let fake_array_str_id = {
+        let mut m = om("fakearraystrid", json!([]), json!([]));
+        m["primary_request_types"] = json!(["fakeIdsInfo"]);
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeIdsInfo", "line": 4, "direct": true, "sig": [], "fields": ["ids"]}]);
+        m["converted_fields"] = json!(["ids"]);
+        m
+    };
+    let fake_type_fam = {
+        let mut m = om("faketypefam", json!([]), json!([]));
+        m["arg_reads"] = json!([{"field": "amount", "helper": "get_integer_arg",
+            "args": ["ref:query", "str:amount"], "line": 3, "via": ""}]);
+        m
+    };
+    let fake_mp_substring = {
+        let mut m = om("fakempsubstring", json!([]), json!([]));
+        m["arg_reads"] = json!([{"field": "certificate", "helper": "get_input_file",
+            "args": ["ref:query", "str:certificate"], "line": 3, "via": ""}]);
         m
     };
     let fake_local_short_trace = {
@@ -634,6 +693,12 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             fake_local_empty_fields,
             fake_local_short_trace,
             fake_local_short_companion,
+            fake_enum_conv,
+            fake_id_conv,
+            fake_scalar_conv,
+            fake_array_str_id,
+            fake_type_fam,
+            fake_mp_substring,
             fake_local_arity_zero,
             fake_local_down_blocks,
             fake_stem_tl,
@@ -642,6 +707,12 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
         "serializers": [{"class": "JsonFakeThings", "store_kind": "array", "fields": []}, {"class": "JsonMessages", "store_kind": "array", "fields": []}],
         "tl_constructors": [
             ctor("fakeZeroCtor", json!([])),
+            ctor("fakeEnumInfo", json!([{"name": "sticker", "ty": "FakeEnum"}])),
+            {"name": "FakeEnumA", "result": "FakeEnum", "fields": [{"name": "a", "ty": "int53"}]},
+            {"name": "FakeEnumB", "result": "FakeEnum", "fields": [{"name": "b", "ty": "int53"}]},
+            ctor("fakeIdInfo", json!([{"name": "user_id", "ty": "int53"}])),
+            ctor("fakeCountInfo", json!([{"name": "count", "ty": "string"}])),
+            ctor("fakeIdsInfo", json!([{"name": "ids", "ty": "vector<int53>"}])),
             ctor("fakeArr", json!([{"name": "ids", "ty": "vector<int53>"}])),
             ctor("fakeOrGate", json!([{"name": "chat_id", "ty": "int53"}])),
             ctor("fakeOrNoGate", json!([{"name": "chat_id", "ty": "int53"}])),
@@ -708,7 +779,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakePrimary", "tl_schema"), "Equal", "primary tier breaks direct overlap tie (schema)");
     assert_eq!(verdict("fakeRename", "tl_field_types"), "Equal", "positional rename user_id->bot_user_id");
     assert_eq!(verdict("fakeRename", "tl_schema"), "Equal", "positional rename counts as present (schema)");
-    assert_eq!(verdict("fakeConverted", "tl_field_types"), "Equal", "idconv field with conversion evidence counts");
+    assert_eq!(verdict("fakeConverted", "tl_field_types"), "Unknown", "idconv heuristic credit downgraded (Stage 1.2)");
     assert_eq!(verdict("fakeUnconverted", "tl_field_types"), "Unknown", "idconv field without conversion evidence stays skipped");
     assert_eq!(verdict("fakeNested", "tl_field_types"), "Equal", "depth-2 nested positional latitude/longitude");
     assert_eq!(verdict("fakeNested", "tl_schema"), "Equal", "depth-2 nested positional presence (schema)");
@@ -734,6 +805,22 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeLocalShortTrace", "tl_field_types"), "Unknown", "short construction trace (len<arity) must not mint NA");
     assert_eq!(verdict("fakeLocalShortCompanion", "tl_field_types"), "Unknown", "short companion construction must block local-consumption NA");
     assert_eq!(verdict("fakeLocalArityZero", "tl_field_types"), "NotApplicable", "zero-field ctor with complete direct empty trace mints NA");
+    // Stage 1.2 heuristic downgrades: name/flat-list evidence
+    // must not count as compared-compatible.
+    assert_eq!(verdict("fakeEnumConv", "tl_field_types"), "Unknown", "named-converter substring must not credit enum-like field");
+    assert_eq!(verdict("fakeIdConv", "tl_field_types"), "Unknown", "converted_fields membership must not credit id conversion");
+    assert_eq!(verdict("fakeScalarConv", "tl_field_types"), "Unknown", "any-get_* read must not credit scalar mismatch");
+    assert_eq!(verdict("fakeArrayStrId", "tl_field_types"), "Unknown", "string-id array elem credit downgraded");
+    {
+        let arg_verdict = |name: &str, field: &str, prop: &str| {
+            diff["method_arg_diffs"].as_array().unwrap()
+                .iter().find(|a| a["method"] == name && a["field"] == field)
+                .map(|a| a["properties"][prop]["verdict"].as_str().unwrap_or("?").to_string())
+                .unwrap_or_else(|| "missing".into())
+        };
+        assert_eq!(arg_verdict("fakeTypeFam", "amount", "type"), "Unknown", "helper-family name match is heuristic, not Equal");
+    }
+    assert_eq!(verdict("fakeMpSubstring", "multipart"), "Unknown", "get_input_file substring without documented field must not credit");
     assert_eq!(verdict("fakeLocalDownBlocks", "tl_field_types"), "Unknown", "downstream forwarded trace blocks local-consumption NA even with direct proven construction");
     assert_eq!(verdict("fakeStemTl", "return_type"), "Unknown", "vector<FakeThing> must not credit array[FakeThingId] via TL stem rule");
     assert_eq!(verdict("fakeLocalWrongSigProven", "tl_field_types"), "Unknown", "wrong-sig downstream construction (direct=false) must not mint local-consumption NA");

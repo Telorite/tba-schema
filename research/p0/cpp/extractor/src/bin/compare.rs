@@ -410,7 +410,11 @@ fn main() {
                         .any(|r| {
                             let h = s(r, "helper");
                             (h == "query-file-arg" && doc_arg_names.contains(&s(r, "field")))
-                                || h.contains("get_input_file")
+                                // Substring helper matches without a
+                                // documented field are heuristic and
+                                // no longer credit multipart alone.
+                                || (h.contains("get_input_file")
+                                    && doc_arg_names.contains(&s(r, "field")))
                         });
                     // Dynamic Query::file(field_name) reads (from
                     // get_input_file's body, @11359) prove an upload
@@ -423,6 +427,18 @@ fn main() {
                         .chain(arr(o, "downstream_arg_reads").iter())
                         .any(|r| s(r, "helper") == "query-file-arg" && s(r, "field") == "<dynamic>");
                     let file_evidence = file_evidence || (doc_mp && dynamic_file_evidence);
+                    // Heuristic-only file evidence (get_input_file
+                    // substring without a documented field) proves
+                    // neither acceptance nor refusal: it blocks
+                    // the negative Equal below into Unknown.
+                    let heuristic_file_evidence = arr(o, "arg_reads")
+                        .iter()
+                        .chain(arr(o, "downstream_arg_reads").iter())
+                        .any(|r| {
+                            let h = s(r, "helper");
+                            h.contains("get_input_file")
+                                && !doc_arg_names.contains(&s(r, "field"))
+                        });
                     let mp_verdict = match (doc_mp, file_evidence) {
                         (true, true) => "Equal",
                         (true, false) => "Unknown",
@@ -432,7 +448,8 @@ fn main() {
                         // exist); an untraced method cannot prove
                         // non-acceptance of multipart uploads.
                         (false, false) => {
-                            if (arr(o, "arg_reads").is_empty() && arr(o, "downstream_arg_reads").is_empty())
+                            if heuristic_file_evidence
+                                || (arr(o, "arg_reads").is_empty() && arr(o, "downstream_arg_reads").is_empty())
                                 || !traversal_complete
                             {
                                 "Unknown"
@@ -1170,6 +1187,13 @@ fn main() {
                                         // converter binding). Such fields count
                                         // as compared-compatible at skip points
                                         // below instead of being skipped.
+                                        // NOTE (Stage 1.2): converted_fields/
+                                        // gate_fields membership and
+                                        // helper-name substrings are
+                                        // heuristic evidence, not proof:
+                                        // they no longer count as
+                                        // compared-compatible. The field
+                                        // stays skipped_unknown (Unknown).
                                         let conversion_evidenced = arr(o, "converted_fields")
                                             .iter()
                                             .any(|v| v.as_str() == Some(aname.as_str()))
@@ -1187,11 +1211,8 @@ fn main() {
                                                     s(r, "field") == aname
                                                         && s(r, "helper").contains(&aname)
                                                 });
-                                            if conversion_evidenced || named_converter {
-                                                compared_count += 1;
-                                            } else {
-                                                skipped_unknown += 1;
-                                            }
+                                            let _ = (conversion_evidenced, named_converter);
+                                            skipped_unknown += 1;
                                             continue;
                                         }
                                         let doc_kind = a["type"].get("kind").and_then(|v| v.as_str()).unwrap_or("");
@@ -1202,11 +1223,10 @@ fn main() {
                                             && aname.ends_with("_id")
                                             && (tl_ty.starts_with("int") || tl_ty == "long");
                                         if id_conversion {
-                                            if conversion_evidenced {
-                                                compared_count += 1;
-                                            } else {
-                                                skipped_unknown += 1;
-                                            }
+                                            // String->int ID conversion is
+                                            // plausible but heuristic without
+                                            // typed conversion evidence.
+                                            skipped_unknown += 1;
                                             continue;
                                         }
                                         // Reference fields compare only on exact
@@ -1264,8 +1284,11 @@ fn main() {
                                                         let string_id_elem = elem_kind == "string"
                                                             && (inner_ty.starts_with("int")
                                                                 || inner_ty == "long");
-                                                        if string_id_elem && (conversion_evidenced || has_converter_read) {
-                                                            compared_count += 1;
+                                                        if string_id_elem {
+                                                            // Unevidenced numeric-id
+                                                            // transformation: skip,
+                                                            // never credit/diff.
+                                                            skipped_unknown += 1;
                                                         } else if !matches!(elem_kind, "reference" | "or")
                                                             && !string_id_elem
                                                             && !has_converter_read
@@ -1296,10 +1319,11 @@ fn main() {
                                             _ => {}
                                         }
                                         if compat(&a["type"], tl_ty) == Some(false) && has_converter_read {
-                                            // Converter-read evidence
-                                            // makes the mismatch a
-                                            // proven transformation.
-                                            compared_count += 1;
+                                            // A get_* read is heuristic
+                                            // transformation evidence,
+                                            // not proof: skip (Unknown),
+                                            // never compared-compatible.
+                                            skipped_unknown += 1;
                                             continue;
                                         }
                                         match compat(&a["type"], tl_ty) {
@@ -1980,7 +2004,10 @@ fn arg_properties(
                 verdict = "Different";
                 detail = format!("conflicting helper families {:?} vs documented {}", fams, dkind);
             } else {
-                verdict = "Equal";
+                // Helper-family name table is heuristic evidence:
+                // a matching family alone does not prove the type.
+                verdict = "Unknown";
+                detail = format!("heuristic helper-family match {:?} vs documented {} (typed evidence pending)", fams, dkind);
             }
         } else if fams.iter().any(|f| f.is_some()) {
             verdict = "Different";
@@ -2425,7 +2452,10 @@ mod tests {
         assert_eq!(e["status"], "agree", "{e}");
         let (props, overall) = arg_properties(Some(&darg), &[&oarg], &hk, &[], &[], &[], true);
         assert_eq!(props["required"]["verdict"], "Equal");
-        assert_eq!(overall, "Equal");
+        // Stage 1.2: helper-family type match is heuristic, so
+        // overall is Unknown even though required is proven.
+        assert_eq!(props["type"]["verdict"], "Unknown");
+        assert_eq!(overall, "Unknown");
     }
 
     #[test]
