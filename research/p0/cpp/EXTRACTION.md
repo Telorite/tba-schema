@@ -218,8 +218,11 @@ target/debug/compare \
   object diffs now 429, manual layer 2,356 entries, object
   partition unchanged at 170+116+101+39=426.)
   TL schema
-  property: Equal 112 / Unknown 82 (presence subset); per-field
-  TL type compatibility Equal 178 / Different 0 / Unknown 16.
+  property: Equal 113 / Unknown 81 (presence subset); per-field
+  TL type compatibility Equal 179 / Different 0 / Unknown 15.
+  A by-name ctor with zero documented-arg overlap does not
+  preempt tiered selection (getStickerSet const-branch ctor
+  must not block the dispatched searchStickerSet).
   Gate-resolved member/param tracing (business_connection->
   id_, supergroup_id, delegate ParmVarDecl named after its
   documented field) resolves remaining renamed foldings
@@ -333,7 +336,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 32/32 compiled mutants detected (incl.
+- Mutation campaign: 33/33 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
@@ -345,7 +348,8 @@ target/debug/compare \
   primary-request extraction mutant M23, depth-1 sig-family
   mutant M30, guard-tie-selection mutant M31,
   supergroup-member-trace mutant M32,
-  business-connection-member-trace mutant M33)
+  business-connection-member-trace mutant M33,
+  byname-zero-overlap mutant M34)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/
@@ -380,20 +384,20 @@ target/debug/compare \
   pinned corpus every observed case is the gate resolution of
   that same documented field, but the mechanism does not
   distinguish shadowed scopes.
-- Remaining tl_field_types Unknowns (16/194) were censused
+- Remaining tl_field_types Unknowns (15/194) were censused
   individually: 8 zero-arg/vacuous (close, logOut, getMe, ...),
   4 with no TL constructor matched (server-local webhook
   methods, getUpdates downstream tie), 1 guard-selected ctor
   with zero compared fields (setMyDefaultAdministratorRights:
   for_channels absent from TL ctor, rights nested untraced),
-  and 3 zero-overlap foldings where the dispatched ctor
+  and 2 zero-overlap foldings where the dispatched ctor
   shares no documented arg names and no traced positional
   path exists (sendRichMessage whole-object conversion,
-  getStickerSet const-branch ctor, one remaining delegate
-  folding). Depth-2/3 nested positional stitching is
-  implemented (unanimous-mapping rule, subtype frontier,
-  branch-guard tie selection, gate-resolved member tracing
-  for supergroup_id -> chat_id and business_connection->id_,
+  getMyDefaultAdministratorRights rights folding).
+  Depth-2/3 nested positional stitching is implemented
+  (unanimous-mapping rule, subtype frontier, branch-guard
+  tie selection, gate-resolved member tracing for
+  supergroup_id -> chat_id and business_connection->id_,
   delegate param-name tracing).
 - Branch guards are polarity-blind branch markers (the
   comparator uses only non-emptiness): negated conditions

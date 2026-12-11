@@ -422,9 +422,27 @@ fn main() {
                     // handler-body constructions, then downstream
                     // closure; ties yield no match (Unknown).
                     let matched_ctor: Option<&Value> = {
-                        let by_method = tl_by_name.get(&norm_name(&doc_name));
-                        if by_method.is_some() {
-                            by_method.copied()
+                        let by_method = tl_by_name.get(&norm_name(&doc_name)).copied();
+                        // By-name ctor preempts only with real
+                        // documented-arg overlap; a zero-overlap
+                        // by-name match (const-branch ctor
+                        // getStickerSet{set_id}) must not block the
+                        // dispatched primary that actually carries
+                        // the documented fields (searchStickerSet).
+                        let by_name_ov: usize = by_method
+                            .map(|c| {
+                                let fields: BTreeSet<String> = arr(c, "fields")
+                                    .iter()
+                                    .map(|f| norm_name(&s(f, "name")))
+                                    .collect();
+                                arr(d, "args")
+                                    .iter()
+                                    .filter(|a| fields.contains(&norm_name(&s(a, "name"))))
+                                    .count()
+                            })
+                            .unwrap_or(0);
+                        let picked: Option<&Value> = if by_name_ov > 0 {
+                            by_method
                         } else {
                             // Fallback tiers: constructions in the
                             // handler's own body first (direct), then
@@ -520,7 +538,8 @@ fn main() {
                                 }
                                 _ => None,
                             }
-                        }
+                        };
+                        picked.or(by_method)
                     };
                     // Shared signature-family evidence for
                     // positional credit at every depth.

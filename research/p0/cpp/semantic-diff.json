@@ -63,10 +63,10 @@
     "prop:serialization_condition=NotApplicable": 2039,
     "prop:string_bounds=NotApplicable": 1985,
     "prop:string_bounds=Unknown": 54,
-    "prop:tl_field_types=Equal": 178,
-    "prop:tl_field_types=Unknown": 16,
-    "prop:tl_schema=Equal": 112,
-    "prop:tl_schema=Unknown": 82,
+    "prop:tl_field_types=Equal": 179,
+    "prop:tl_field_types=Unknown": 15,
+    "prop:tl_schema=Equal": 113,
+    "prop:tl_schema=Unknown": 81,
     "prop:type=Different": 14,
     "prop:type=Equal": 371,
     "prop:type=NotApplicable": 1042,
@@ -165876,11 +165876,11 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor getStickerSet: [\"name\"] (Bot-layer transformation or optional-folding unevidenced)",
-          "verdict": "Unknown"
+          "detail": "all documented args present in TL constructor searchStickerSet",
+          "verdict": "Equal"
         }
       }
     },
@@ -167433,7 +167433,7 @@
           "verdict": "Equal"
         },
         "tl_schema": {
-          "detail": "documented args not in TL constructor setManagedBotAccessSettings: [\"added_user_ids\"] (Bot-layer transformation or optional-folding unevidenced)",
+          "detail": "documented args not in TL constructor botAccessSettings: [\"user_id\"] (Bot-layer transformation or optional-folding unevidenced)",
           "verdict": "Unknown"
         }
       }

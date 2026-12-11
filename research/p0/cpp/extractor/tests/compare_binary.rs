@@ -199,6 +199,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
              "args": [arg("latitude", json!({"kind": "float"})), arg("title", json!({"kind": "string"}))]},
             {"name": "fakeWrongSig", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("latitude", json!({"kind": "float"}))]},
+            {"name": "fakeBranch", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("name", json!({"kind": "string"}))]},
             {"name": "fakeGuardTie", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("latitude", json!({"kind": "float"})), arg("live_period", int_ty.clone())]},
             {"name": "fakeGuardTieBoth", "hasMultipart": false, "return_type": {"kind": "bool"},
@@ -294,6 +296,15 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
         ]);
         m
     };
+    let fake_branch = {
+        let mut m = om("fakebranch", json!([]), json!([]));
+        m["primary_request_types"] = json!(["fakeBranch", "fakeSearch"]);
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeBranch", "line": 3, "direct": true, "sig": [], "fields": [null]},
+            {"ctor": "fakeSearch", "line": 4, "direct": true, "sig": [], "fields": ["name", null]}
+        ]);
+        m
+    };
     let fake_converted = {
         let mut m = om("fakeconverted", json!([]), json!([]));
         m["converted_fields"] = json!(["file_id"]);
@@ -341,7 +352,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             fake_rename_down,
             fake_rename_down_ok,
             fake_guard_tie,
-            fake_guard_tie_both
+            fake_guard_tie_both,
+            fake_branch
         ],
         "serializers": [],
         "tl_constructors": [
@@ -368,7 +380,9 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             ctor("fakeVenue2", json!([{"name": "location", "ty": "fakeLocation2"}, {"name": "title", "ty": "string"}])),
             ctor("fakeLocation2", json!([{"name": "latitude", "ty": "double"}])),
             ctor("fakeEnvelope3", json!([{"name": "venue", "ty": "fakeVenue3"}])),
-            ctor("fakeVenue3", json!([{"name": "latitude", "ty": "double"}]))
+            ctor("fakeVenue3", json!([{"name": "latitude", "ty": "double"}])),
+            ctor("fakeBranch", json!([{"name": "set_id", "ty": "int64"}])),
+            ctor("fakeSearch", json!([{"name": "name", "ty": "string"}, {"name": "exclude_archived", "ty": "Bool"}]))
         ],
         "diagnostics": [], "consts": {}, "source": {}
     });
@@ -408,6 +422,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeDeep", "tl_field_types"), "Equal", "depth-3 nested positional latitude via location");
     assert_eq!(verdict("fakeDeep", "tl_schema"), "Equal", "depth-3 nested positional presence (schema)");
     assert_eq!(verdict("fakeWrongSig", "tl_field_types"), "Unknown", "wrong-overload downstream construction must not credit");
+    assert_eq!(verdict("fakeBranch", "tl_field_types"), "Equal", "zero-overlap by-name ctor must not block primary search ctor");
+    assert_eq!(verdict("fakeBranch", "tl_schema"), "Equal", "zero-overlap by-name ctor must not block primary (schema)");
     assert_eq!(verdict("fakeRenameDown", "tl_field_types"), "Unknown", "depth-1 downstream wrong-sig construction must not credit");
     assert_eq!(verdict("fakeRenameDownOk", "tl_field_types"), "Equal", "depth-1 downstream Query-sig construction credits via call-site match");
     assert_eq!(verdict("fakeGuardTie", "tl_field_types"), "Equal", "guard-selected primary on overlap tie");

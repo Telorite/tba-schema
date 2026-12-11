@@ -119,6 +119,9 @@ MUTANTS = [
     ("M33-business-connection-member-trace-disabled", "src/main.rs",
      'member_name == "id_"',
      'member_name == "id_never"', 1),
+    ("M34-byname-zero-overlap-preempt-disabled", "src/bin/compare.rs",
+     'if by_name_ov > 0 {',
+     'if by_name_ov >= 0 {', 1),
 ]
 
 
