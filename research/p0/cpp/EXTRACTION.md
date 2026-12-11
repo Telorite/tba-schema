@@ -135,6 +135,15 @@ target/debug/compare \
     (alias of `can_manage_video_chats`).
   - Undocumented accepted args: `message_effect_id` on
     copy/forwardMessages, `until_date` on banChatSenderChat.
+  - Manual-layer adjudications (pinned-verified): 12 former
+    `doc-vs-impl-divergence` entries reclassified - sendPoll
+    `is_anonymous` (impl defaults true via has_arg guard,
+    matching docs), copy/forward `from_chat_id` (string read
+    feeds numeric-or-@username resolution), invoice `prices`
+    and `custom_emoji_ids` (JSON-string form encoding parsed
+    downstream), `message_ids` arrays (downstream-validated).
+    Remaining genuine divergence classes are the systemic
+    lenient-default/clamp patterns and repostStory.
 - Objects: all 426 documented objects have an evidence-based
   mapping status: 170 matched a Json* serializer (directly or
   via alias map), 116 input-only decoders, 101 union subtypes

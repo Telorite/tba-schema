@@ -10799,8 +10799,8 @@
       "field": "from_chat_id",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'type': 'Different'}; reads: [('get_required_string_arg', 'direct', 15068)]",
+        "classification": "cpp-extractor-error",
+        "evidence": "get_required_string_arg(query,\"from_chat_id\") at Client.cpp:15068 feeds check_message/check_chat Slice resolution, which parses numeric id or @username - both documented Integer-or-String union forms (form encoding carries both as strings); comparator type rule flags union-vs-string-read",
         "source": "manual-review"
       },
       "method": "copyMessage",
@@ -12750,8 +12750,8 @@
       "field": "from_chat_id",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'type': 'Different'}; reads: [('get_required_string_arg', 'direct', 15095)]",
+        "classification": "cpp-extractor-error",
+        "evidence": "get_required_string_arg(query,\"from_chat_id\") at Client.cpp:15095 feeds check_message/check_chat Slice resolution, which parses numeric id or @username - both documented Integer-or-String union forms (form encoding carries both as strings); comparator type rule flags union-vs-string-read",
         "source": "manual-review"
       },
       "method": "copyMessages",
@@ -12906,8 +12906,8 @@
       "field": "message_ids",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Different'}; reads: [('get_message_ids', 'direct', 15096)]",
+        "classification": "insufficient-evidence-downstream-validation",
+        "evidence": "get_message_ids(query.get(),100) at Client.cpp:15096 (body @14103) parses the documented Array of Integer from its JSON string + enforces max 100 / non-empty downstream (copyMessages rejects empty @15098); comparator required/type rules do not credit downstream validation or string-encoded arrays",
         "source": "manual-review"
       },
       "method": "copyMessages",
@@ -17914,8 +17914,8 @@
       "field": "prices",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Different'}; reads: [('get_required_string_arg', 'downstream', 13711)]",
+        "classification": "cpp-extractor-error",
+        "evidence": "get_required_string_arg(query,\"prices\") at Client.cpp:13711 then json_decode + get_labeled_price_parts parses the documented Array of LabeledPrice from its form-encoded JSON string; comparator type rule flags doc-array vs string read",
         "source": "manual-review"
       },
       "method": "createInvoiceLink",
@@ -22381,8 +22381,8 @@
       "field": "message_ids",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Different'}; reads: [('get_message_ids', 'direct', 16461)]",
+        "classification": "insufficient-evidence-downstream-validation",
+        "evidence": "get_message_ids(query.get(),100) at Client.cpp:16461 (body @14103) parses the documented Array of Integer from its JSON string + enforces max 100 / non-empty downstream (copyMessages rejects empty @15098); comparator required/type rules do not credit downstream validation or string-encoded arrays",
         "source": "manual-review"
       },
       "method": "deleteBusinessMessages",
@@ -27104,8 +27104,8 @@
       "field": "message_ids",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Different'}; reads: [('get_message_ids', 'direct', 15740)]",
+        "classification": "insufficient-evidence-downstream-validation",
+        "evidence": "get_message_ids(query.get(),100) at Client.cpp:15740 (body @14103) parses the documented Array of Integer from its JSON string + enforces max 100 / non-empty downstream (copyMessages rejects empty @15098); comparator required/type rules do not credit downstream validation or string-encoded arrays",
         "source": "manual-review"
       },
       "method": "deleteMessages",
@@ -48553,8 +48553,8 @@
       "field": "from_chat_id",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'type': 'Different'}; reads: [('get_required_string_arg', 'direct', 15143)]",
+        "classification": "cpp-extractor-error",
+        "evidence": "get_required_string_arg(query,\"from_chat_id\") at Client.cpp:15143 feeds check_message/check_chat Slice resolution, which parses numeric id or @username - both documented Integer-or-String union forms (form encoding carries both as strings); comparator type rule flags union-vs-string-read",
         "source": "manual-review"
       },
       "method": "forwardMessage",
@@ -50308,8 +50308,8 @@
       "field": "from_chat_id",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'type': 'Different'}; reads: [('get_required_string_arg', 'direct', 15162)]",
+        "classification": "cpp-extractor-error",
+        "evidence": "get_required_string_arg(query,\"from_chat_id\") at Client.cpp:15162 feeds check_message/check_chat Slice resolution, which parses numeric id or @username - both documented Integer-or-String union forms (form encoding carries both as strings); comparator type rule flags union-vs-string-read",
         "source": "manual-review"
       },
       "method": "forwardMessages",
@@ -50464,8 +50464,8 @@
       "field": "message_ids",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Different'}; reads: [('get_message_ids', 'direct', 15163)]",
+        "classification": "insufficient-evidence-downstream-validation",
+        "evidence": "get_message_ids(query.get(),100) at Client.cpp:15163 (body @14103) parses the documented Array of Integer from its JSON string + enforces max 100 / non-empty downstream (copyMessages rejects empty @15098); comparator required/type rules do not credit downstream validation or string-encoded arrays",
         "source": "manual-review"
       },
       "method": "forwardMessages",
@@ -56236,8 +56236,8 @@
       "field": "custom_emoji_ids",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'type': 'Different'}; reads: [('get_required_string_arg', 'direct', 17466)]",
+        "classification": "cpp-extractor-error",
+        "evidence": "get_required_string_arg(query,\"custom_emoji_ids\") at Client.cpp:17466 then json_decode with Array type check (400 otherwise) parses the documented Array of Integer from its form-encoded JSON string",
         "source": "manual-review"
       },
       "method": "getCustomEmojiStickers",
@@ -95886,8 +95886,8 @@
       "field": "prices",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Different'}; reads: [('get_required_string_arg', 'downstream', 13711)]",
+        "classification": "cpp-extractor-error",
+        "evidence": "get_required_string_arg(query,\"prices\") at Client.cpp:13711 then json_decode + get_labeled_price_parts parses the documented Array of LabeledPrice from its form-encoded JSON string; comparator type rule flags doc-array vs string read",
         "source": "manual-review"
       },
       "method": "sendInvoice",
@@ -115278,8 +115278,8 @@
       "field": "is_anonymous",
       "legacy_status": "agree",
       "manual_classification": {
-        "classification": "doc-vs-impl-divergence",
-        "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'default': 'Different', 'dependencies': 'Unknown'}; reads: [('to_bool', 'direct', 14937), ('direct-query-arg', 'direct', 14937)]",
+        "classification": "cpp-extractor-error",
+        "evidence": "impl matches documented default true: bool is_anonymous=true; if (query->has_arg(\"is_anonymous\")) is_anonymous=to_bool(...) at Client.cpp:14937-14940; comparator default rule does not track has_arg-guarded defaults",
         "source": "manual-review"
       },
       "method": "sendPoll",

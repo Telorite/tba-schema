@@ -8694,6 +8694,66 @@
   "evidence": "documented union/unknown object without field list; per-field comparison not applicable (subtypes mapped via base serializer where present)",
   "source": "manual-review"
  },
+ "sendPoll|is_anonymous": {
+  "classification": "cpp-extractor-error",
+  "evidence": "impl matches documented default true: bool is_anonymous=true; if (query->has_arg(\"is_anonymous\")) is_anonymous=to_bool(...) at Client.cpp:14937-14940; comparator default rule does not track has_arg-guarded defaults",
+  "source": "manual-review"
+ },
+ "copyMessage|from_chat_id": {
+  "classification": "cpp-extractor-error",
+  "evidence": "get_required_string_arg(query,\"from_chat_id\") at Client.cpp:15068 feeds check_message/check_chat Slice resolution, which parses numeric id or @username - both documented Integer-or-String union forms (form encoding carries both as strings); comparator type rule flags union-vs-string-read",
+  "source": "manual-review"
+ },
+ "copyMessages|from_chat_id": {
+  "classification": "cpp-extractor-error",
+  "evidence": "get_required_string_arg(query,\"from_chat_id\") at Client.cpp:15095 feeds check_message/check_chat Slice resolution, which parses numeric id or @username - both documented Integer-or-String union forms (form encoding carries both as strings); comparator type rule flags union-vs-string-read",
+  "source": "manual-review"
+ },
+ "forwardMessage|from_chat_id": {
+  "classification": "cpp-extractor-error",
+  "evidence": "get_required_string_arg(query,\"from_chat_id\") at Client.cpp:15143 feeds check_message/check_chat Slice resolution, which parses numeric id or @username - both documented Integer-or-String union forms (form encoding carries both as strings); comparator type rule flags union-vs-string-read",
+  "source": "manual-review"
+ },
+ "forwardMessages|from_chat_id": {
+  "classification": "cpp-extractor-error",
+  "evidence": "get_required_string_arg(query,\"from_chat_id\") at Client.cpp:15162 feeds check_message/check_chat Slice resolution, which parses numeric id or @username - both documented Integer-or-String union forms (form encoding carries both as strings); comparator type rule flags union-vs-string-read",
+  "source": "manual-review"
+ },
+ "createInvoiceLink|prices": {
+  "classification": "cpp-extractor-error",
+  "evidence": "get_required_string_arg(query,\"prices\") at Client.cpp:13711 then json_decode + get_labeled_price_parts parses the documented Array of LabeledPrice from its form-encoded JSON string; comparator type rule flags doc-array vs string read",
+  "source": "manual-review"
+ },
+ "sendInvoice|prices": {
+  "classification": "cpp-extractor-error",
+  "evidence": "get_required_string_arg(query,\"prices\") at Client.cpp:13711 then json_decode + get_labeled_price_parts parses the documented Array of LabeledPrice from its form-encoded JSON string; comparator type rule flags doc-array vs string read",
+  "source": "manual-review"
+ },
+ "getCustomEmojiStickers|custom_emoji_ids": {
+  "classification": "cpp-extractor-error",
+  "evidence": "get_required_string_arg(query,\"custom_emoji_ids\") at Client.cpp:17466 then json_decode with Array type check (400 otherwise) parses the documented Array of Integer from its form-encoded JSON string",
+  "source": "manual-review"
+ },
+ "copyMessages|message_ids": {
+  "classification": "insufficient-evidence-downstream-validation",
+  "evidence": "get_message_ids(query.get(),100) at Client.cpp:15096 (body @14103) parses the documented Array of Integer from its JSON string + enforces max 100 / non-empty downstream (copyMessages rejects empty @15098); comparator required/type rules do not credit downstream validation or string-encoded arrays",
+  "source": "manual-review"
+ },
+ "forwardMessages|message_ids": {
+  "classification": "insufficient-evidence-downstream-validation",
+  "evidence": "get_message_ids(query.get(),100) at Client.cpp:15163 (body @14103) parses the documented Array of Integer from its JSON string + enforces max 100 / non-empty downstream (copyMessages rejects empty @15098); comparator required/type rules do not credit downstream validation or string-encoded arrays",
+  "source": "manual-review"
+ },
+ "deleteMessages|message_ids": {
+  "classification": "insufficient-evidence-downstream-validation",
+  "evidence": "get_message_ids(query.get(),100) at Client.cpp:15740 (body @14103) parses the documented Array of Integer from its JSON string + enforces max 100 / non-empty downstream (copyMessages rejects empty @15098); comparator required/type rules do not credit downstream validation or string-encoded arrays",
+  "source": "manual-review"
+ },
+ "deleteBusinessMessages|message_ids": {
+  "classification": "insufficient-evidence-downstream-validation",
+  "evidence": "get_message_ids(query.get(),100) at Client.cpp:16461 (body @14103) parses the documented Array of Integer from its JSON string + enforces max 100 / non-empty downstream (copyMessages rejects empty @15098); comparator required/type rules do not credit downstream validation or string-encoded arrays",
+  "source": "manual-review"
+ },
  "addStickerToSet|user_id": {
   "classification": "insufficient-evidence",
   "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 17541)]",
@@ -8769,11 +8829,6 @@
   "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
   "source": "manual-review"
  },
- "copyMessage|from_chat_id": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'type': 'Different'}; reads: [('get_required_string_arg', 'direct', 15068)]",
-  "source": "manual-review"
- },
  "copyMessage|message_effect_id": {
   "classification": "insufficient-evidence",
   "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
@@ -8817,16 +8872,6 @@
  "copyMessages|direct_messages_topic_id": {
   "classification": "insufficient-evidence",
   "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15103)]",
-  "source": "manual-review"
- },
- "copyMessages|from_chat_id": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'type': 'Different'}; reads: [('get_required_string_arg', 'direct', 15095)]",
-  "source": "manual-review"
- },
- "copyMessages|message_ids": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Different'}; reads: [('get_message_ids', 'direct', 15096)]",
   "source": "manual-review"
  },
  "copyMessages|message_thread_id": {
@@ -8929,11 +8974,6 @@
   "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown', 'presence': 'Unknown'}; reads: [('get_integer_arg', 'downstream', 13744)]",
   "source": "manual-review"
  },
- "createInvoiceLink|prices": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Different'}; reads: [('get_required_string_arg', 'downstream', 13711)]",
-  "source": "manual-review"
- },
  "createInvoiceLink|provider_data": {
   "classification": "insufficient-evidence",
   "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 13707)]",
@@ -8994,11 +9034,6 @@
   "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'operational': 'Unknown', 'required': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15798), ('get_user_id', 'direct', 15799)]",
   "source": "manual-review"
  },
- "deleteBusinessMessages|message_ids": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Different'}; reads: [('get_message_ids', 'direct', 16461)]",
-  "source": "manual-review"
- },
  "deleteEphemeralMessage|receiver_user_id": {
   "classification": "insufficient-evidence",
   "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 15751)]",
@@ -9012,11 +9047,6 @@
  "deleteMessageReaction|user_id": {
   "classification": "insufficient-evidence",
   "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'operational': 'Unknown', 'required': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15767), ('get_user_id', 'direct', 15768)]",
-  "source": "manual-review"
- },
- "deleteMessages|message_ids": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Different'}; reads: [('get_message_ids', 'direct', 15740)]",
   "source": "manual-review"
  },
  "deleteMyCommands|language_code": {
@@ -9339,11 +9369,6 @@
   "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18151)]",
   "source": "manual-review"
  },
- "forwardMessage|from_chat_id": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'type': 'Different'}; reads: [('get_required_string_arg', 'direct', 15143)]",
-  "source": "manual-review"
- },
  "forwardMessage|message_effect_id": {
   "classification": "insufficient-evidence",
   "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'downstream', 18153)]",
@@ -9374,16 +9399,6 @@
   "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 15170)]",
   "source": "manual-review"
  },
- "forwardMessages|from_chat_id": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'type': 'Different'}; reads: [('get_required_string_arg', 'direct', 15162)]",
-  "source": "manual-review"
- },
- "forwardMessages|message_ids": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Different'}; reads: [('get_message_ids', 'direct', 15163)]",
-  "source": "manual-review"
- },
  "forwardMessages|message_thread_id": {
   "classification": "insufficient-evidence",
   "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'type': 'Unknown'}; reads: [('get_forum_topic_id/2:query', 'direct', 15161)]",
@@ -9402,11 +9417,6 @@
  "getChatMember|user_id": {
   "classification": "insufficient-evidence",
   "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'bounds': 'Unknown', 'required': 'Unknown'}; reads: [('get_user_id', 'direct', 17103)]",
-  "source": "manual-review"
- },
- "getCustomEmojiStickers|custom_emoji_ids": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'type': 'Different'}; reads: [('get_required_string_arg', 'direct', 17466)]",
   "source": "manual-review"
  },
  "getGameHighScores|chat_id": {
@@ -10179,11 +10189,6 @@
   "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'bounds': 'Unknown', 'default': 'Unknown', 'presence': 'Unknown'}; reads: [('get_integer_arg', 'downstream', 13744)]",
   "source": "manual-review"
  },
- "sendInvoice|prices": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Different'}; reads: [('get_required_string_arg', 'downstream', 13711)]",
-  "source": "manual-review"
- },
  "sendInvoice|protect_content": {
   "classification": "insufficient-evidence",
   "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown'}; reads: [('to_bool', 'downstream', 18135)]",
@@ -10702,11 +10707,6 @@
  "sendPoll|explanation_parse_mode": {
   "classification": "insufficient-evidence",
   "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 14944)]",
-  "source": "manual-review"
- },
- "sendPoll|is_anonymous": {
-  "classification": "doc-vs-impl-divergence",
-  "evidence": "v2 overall=Different (legacy status agree); non-equal properties: {'default': 'Different', 'dependencies': 'Unknown'}; reads: [('to_bool', 'direct', 14937), ('direct-query-arg', 'direct', 14937)]",
   "source": "manual-review"
  },
  "sendPoll|media": {
