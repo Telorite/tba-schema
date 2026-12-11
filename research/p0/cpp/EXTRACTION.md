@@ -189,7 +189,7 @@ target/debug/compare \
   on_message_send_succeeded answers JsonMessageId for
   copymessage and encodes JsonMessageId elements for
   forwardmessages/copymessages - Client.cpp:14261-14282):
-  return_type Equal 146 / Different 0 / Unknown 48
+  return_type Equal 119 / Different 0 / Unknown 75
   (copyMessages/forwardMessages array[MessageId]: TL
   vector<message> is wrong-element evidence, downgraded
   by the stem-removal fix; ser-side JsonMessageId exact
@@ -378,7 +378,7 @@ target/debug/compare \
   reads for documented args or get_input_file helper reads -
   get_sticker_input_file, which reads a file_id string only,
   no longer counts), return_type
-  (Equal 146 / Different 0 / Unknown 48 of 194; name/field-set-only
+  (Equal 119 / Different 0 / Unknown 75 of 194; name/field-set-only
   matches are heuristic and stay Unknown, Stage 1.2).
 - Extractor: call-graph fixpoint downstream expansion (106 delegate
   functions cached, closure reached, budget not exhausted); td_api request
@@ -466,9 +466,15 @@ provider output over frozen Bot API 10.5 HTML
   (operational.contradiction) are Unknown/heuristic
   until per-method evidence exists (Stage 1.3/1.4). Method-assessment
   properties (tl_field_types/tl_schema/return_type/multipart)
-  do not carry evidence objects yet - follow-up in the same
-  layer. Bounds min/max sub-verdicts likewise share the
-  top-level bounds evidence only.
+  carry evidence objects since the assessments pass:
+  multipart predicates and scalar/array-tl return predicates
+  are checker-verified; tl_schema/tl_field_types carry
+  matrix+refs only (selection/compat semantics deferred to
+  S1.5 dispatch-bound facts - recorded limitation, never
+  described as fully checked proven). The any-true superset
+  return path is Unknown/heuristic (26 verdicts) until
+  dispatch-bound provenance exists. Bounds min/max
+  sub-verdicts are checker-derived independently.
 
 - `method_assessments` (multipart/return_type per method) are
   coverage metrics, not diff entries; they carry no

@@ -133,6 +133,32 @@ fn matrix(prop: &str, rule: &str) -> Option<&'static [(&'static str, &'static st
         ("serialization_condition", "sercond.arg-level") => &[("NotApplicable", "proven")],
         ("dependencies", "deps.none-unevidenced") => &[("Unknown", "unknown")],
         ("dependencies", "deps.present") => &[("Unknown", "unknown")],
+        ("multipart", "multipart.file-evidence") => &[("Equal", "proven"), ("Different", "proven")],
+        ("multipart", "multipart.no-evidence") => &[("Unknown", "unknown")],
+        ("multipart", "multipart.heuristic-only") => &[("Unknown", "heuristic")],
+        ("multipart", "multipart.negative-attested") => &[("Equal", "proven")],
+        ("multipart", "multipart.untraced") => &[("Unknown", "unknown")],
+        ("multipart", "multipart.incomplete") => &[("Unknown", "unknown")],
+        ("return_type", "return.scalar-answer") => &[("Equal", "proven")],
+        ("return_type", "return.scalar-unevidenced") => &[("Unknown", "unknown")],
+        ("return_type", "return.anytrue-superset") => &[("Unknown", "heuristic")],
+        ("return_type", "return.field-set-only") => &[("Unknown", "heuristic")],
+        ("return_type", "return.disjoint-fields") => &[("Different", "proven")],
+        ("return_type", "return.unevidenced") => &[("Unknown", "unknown")],
+        ("return_type", "return.array-tl-vector") => &[("Equal", "proven")],
+        ("return_type", "return.array-ser-shape") => &[("Unknown", "heuristic")],
+        ("return_type", "return.array-unevidenced") => &[("Unknown", "unknown")],
+        ("return_type", "return.or-accounted") => &[("Equal", "proven")],
+        ("return_type", "return.or-unaccounted") => &[("Unknown", "unknown")],
+        ("tl_schema", "tl-schema.covered") => &[("Equal", "proven")],
+        ("tl_schema", "tl-schema.uncovered") => &[("Unknown", "unknown")],
+        ("tl_schema", "tl-schema.na-no-candidate") => &[("NotApplicable", "proven")],
+        ("tl_field_types", "tl-fields.compared") => &[("Equal", "proven")],
+        ("tl_field_types", "tl-fields.mismatch") => &[("Different", "proven")],
+        ("tl_field_types", "tl-fields.partial") => &[("Unknown", "unknown")],
+        ("tl_field_types", "tl-fields.na-local-consumed") => &[("NotApplicable", "proven")],
+        ("tl_field_types", "tl-fields.na-no-candidate") => &[("NotApplicable", "proven")],
+        ("tl_field_types", "tl-fields.na-zero-args") => &[("NotApplicable", "proven")],
         ("required", "na.no-documented-arg")
         | ("type", "na.no-documented-arg")
         | ("default", "na.no-documented-arg")
@@ -155,6 +181,9 @@ const DEFINITIONAL_RULES: &[&str] = &[
     "string-bounds.na",
     "sentinel.na",
     "sercond.arg-level",
+    "tl-schema.na-no-candidate",
+    "tl-fields.na-no-candidate",
+    "tl-fields.na-zero-args",
 ];
 
 /// Provenance-only tdlib facts (duplicated from comparator
@@ -191,6 +220,17 @@ const PROVENANCE_ONLY_CTORS: &[&str] = &[
 /// does not entail the verdict even if it resolves.
 fn allowed_ref_prefixes(rule: &str) -> &'static [&'static str] {
     match rule {
+        "multipart.negative-attested" => &["read:", "attestation:"],
+        "multipart.incomplete" => &["attestation:"],
+        "multipart.no-evidence" | "multipart.untraced" => &[],
+        "return.scalar-answer" | "return.scalar-unevidenced" => &["answer:"],
+        "return.anytrue-superset" | "return.field-set-only" | "return.disjoint-fields"
+        | "return.array-ser-shape" => &["ser:"],
+        "return.array-tl-vector" => &["tlctor:"],
+        "return.or-accounted" => &["answer:", "tlctor:"],
+        "return.unevidenced" | "return.array-unevidenced" | "return.or-unaccounted" => &[],
+        "tl-schema.covered" | "tl-schema.uncovered" | "tl-fields.compared"
+        | "tl-fields.mismatch" | "tl-fields.partial" | "tl-fields.na-local-consumed" => &["ctor:"],
         "operational.tdlib-dialog" | "operational.tdlib-amount" => &["tdlib:"],
         "deps.present" => &["dep:"],
         "required.complete-absence" | "operational.complete-absence" => &["read:", "attestation:"],
@@ -884,6 +924,288 @@ fn main() {
                     }
                 } else {
                     violations.push(format!("{lbl}: unrecognized ref prefix {rt:?}"));
+                }
+            }
+        }
+    }
+    // ---- Method assessments (multipart/return_type/tl_schema/tl_field_types) ----
+    // Semantic predicates are enforced for multipart and scalar/
+    // array-tl return rules; tl_schema/tl_field_types carry
+    // matrix + ref-existence only (selection/compat semantics
+    // deferred to S1.5 dispatch-bound facts - recorded limitation).
+    let assessments = diff
+        .get("method_assessments")
+        .and_then(|v| v.as_array())
+        .cloned()
+        .unwrap_or_default();
+    {
+        let mut assessed: BTreeMap<String, usize> = BTreeMap::new();
+        for a in &assessments {
+            *assessed.entry(norm_name(&s(a, "method"))).or_default() += 1;
+        }
+        let both: BTreeSet<String> = doc_methods
+            .keys()
+            .filter(|k| obs_methods.contains_key(*k))
+            .cloned()
+            .collect();
+        for key in &both {
+            match assessed.get(key) {
+                None => violations.push(format!("assessments: missing assessment for {key}")),
+                Some(1) => {}
+                Some(n) => violations.push(format!("assessments: method {key} assessed {n}x")),
+            }
+        }
+        for key in assessed.keys() {
+            if !both.contains(key) {
+                violations.push(format!("assessments: unexpected assessment for {key}"));
+            }
+        }
+        // Observed indexes for assessment refs.
+        let tl_by_norm: BTreeMap<String, Value> = observed
+            .get("tl_constructors")
+            .and_then(|v| v.as_array())
+            .map(|a| {
+                a.iter()
+                    .map(|c| (norm_name(&s(c, "name")), c.clone()))
+                    .collect()
+            })
+            .unwrap_or_default();
+        let tl_by_result: BTreeMap<String, Value> = observed
+            .get("tl_constructors")
+            .and_then(|v| v.as_array())
+            .map(|a| {
+                a.iter()
+                    .map(|c| (norm_name(&s(c, "result")), c.clone()))
+                    .collect()
+            })
+            .unwrap_or_default();
+        for a in &assessments {
+            let method = s(a, "method");
+            let mkey = norm_name(&method);
+            let Some(props) = a.get("properties").and_then(|v| v.as_object()) else {
+                violations.push(format!("{method}: assessment without properties"));
+                continue;
+            };
+            let om = obs_methods.get(&mkey);
+            let dm = doc_methods.get(&mkey);
+            for (pname, pval) in props {
+                if !matches!(pname.as_str(), "multipart" | "return_type" | "tl_schema" | "tl_field_types") {
+                    violations.push(format!("{method}:{pname}: unknown assessment property"));
+                    continue;
+                }
+                checked += 1;
+                let verdict = s(pval, "verdict");
+                let lbl = format!("{method}:{pname}={verdict}");
+                if !matches!(verdict.as_str(), "Equal" | "Unknown" | "Different" | "NotApplicable") {
+                    violations.push(format!("{lbl}: invalid verdict {verdict:?}"));
+                    continue;
+                }
+                let Some(ev) = pval.get("evidence") else {
+                    violations.push(format!("{lbl}: missing evidence"));
+                    continue;
+                };
+                let rule = s(ev, "rule");
+                let class = s(ev, "class");
+                match matrix(pname, &rule) {
+                    None => violations.push(format!("{lbl}: rule {rule:?} not allowed for property {pname}")),
+                    Some(allowed) => {
+                        if !allowed.contains(&(verdict.as_str(), class.as_str())) {
+                            violations.push(format!("{lbl}: (verdict={verdict}, class={class}) not reachable for rule {rule}"));
+                        }
+                    }
+                }
+                let definitional = DEFINITIONAL_RULES.contains(&rule.as_str());
+                if definitional && verdict != "NotApplicable" {
+                    violations.push(format!("{lbl}: definitional rule {rule} on non-NotApplicable verdict {verdict}"));
+                }
+                let refs = ev.get("refs").and_then(|v| v.as_array()).cloned().unwrap_or_default();
+                let mut ref_strs: Vec<String> = Vec::new();
+                for r in &refs {
+                    match r.as_str() {
+                        Some(rt) => ref_strs.push(rt.to_string()),
+                        None => violations.push(format!("{lbl}: non-string ref {r}")),
+                    }
+                }
+                let proven_required = matches!(verdict.as_str(), "Equal" | "Different" | "NotApplicable");
+                if proven_required && !definitional && ref_strs.is_empty() {
+                    violations.push(format!("{lbl}: proven verdict with empty refs (rule={rule})"));
+                }
+                if definitional && !ref_strs.is_empty() {
+                    violations.push(format!("{lbl}: definitional rule {rule} carries refs (must be empty)"));
+                }
+                let allowed_prefixes = allowed_ref_prefixes(&rule);
+                for rt in &ref_strs {
+                    if !allowed_prefixes.iter().any(|px| rt.starts_with(px)) {
+                        violations.push(format!("{lbl}: ref kind {rt:?} not allowed for rule {rule}"));
+                    }
+                }
+                // Assessment-specific predicates.
+                let doc_ret_kind = dm
+                    .and_then(|m| m.get("return_type"))
+                    .and_then(|t| t.get("kind"))
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("")
+                    .to_string();
+                match (pname.as_str(), rule.as_str()) {
+                    ("multipart", "multipart.file-evidence") => {
+                        // At least one cited read must be a file read:
+                        // query-file-arg (documented or dynamic field)
+                        // or get_input_file on a documented field.
+                        let doc_fields: BTreeSet<String> = dm
+                            .and_then(|m| m.get("args"))
+                            .and_then(|v| v.as_array())
+                            .map(|arr2| arr2.iter().map(|x| s(x, "name")).collect())
+                            .unwrap_or_default();
+                        let ok = ref_strs.iter().any(|rt| {
+                            let Some(rest) = rt.strip_prefix("read:") else { return false };
+                            let Some((helper, line_s)) = rest.split_once('@') else { return false };
+                            let Ok(line) = line_s.parse::<u64>() else { return false };
+                            om.map_or(false, |m| {
+                                ["arg_reads", "downstream_arg_reads"].iter().any(|layer| {
+                                    m.get(*layer)
+                                        .and_then(|v| v.as_array())
+                                        .map(|arr2| {
+                                            arr2.iter().any(|r| {
+                                                s(r, "helper") == helper
+                                                    && r.get("line").and_then(|v| v.as_u64()) == Some(line)
+                                                    && ((helper == "query-file-arg"
+                                                        && (doc_fields.contains(&s(r, "field"))
+                                                            || s(r, "field") == "<dynamic>"))
+                                                        || (helper.contains("get_input_file")
+                                                            && doc_fields.contains(&s(r, "field"))))
+                                            })
+                                        })
+                                        .unwrap_or(false)
+                                })
+                            })
+                        });
+                        if !ok {
+                            violations.push(format!("{lbl}: multipart.file-evidence predicate does not hold"));
+                        }
+                    }
+                    ("return_type", "return.scalar-answer") => {
+                        let mapped = match doc_ret_kind.as_str() {
+                            "bool" => "true",
+                            "string" => "string",
+                            "integer" => "int",
+                            _ => "",
+                        };
+                        let aks: Vec<String> = om
+                            .and_then(|m| m.get("answer_kinds"))
+                            .and_then(|v| v.as_array())
+                            .map(|a| a.iter().filter_map(|x| x.as_str().map(|y| y.to_string())).collect())
+                            .unwrap_or_default();
+                        if mapped.is_empty() || !aks.iter().any(|k| k == mapped) {
+                            violations.push(format!("{lbl}: scalar-answer kind mismatch (doc kind {doc_ret_kind})"));
+                        }
+                    }
+                    ("return_type", "return.array-tl-vector") => {
+                        let elem = dm
+                            .and_then(|m| m.get("return_type"))
+                            .and_then(|t| t.get("items"))
+                            .and_then(|it| it.get("name"))
+                            .and_then(|v| v.as_str())
+                            .map(norm_name)
+                            .unwrap_or_default();
+                        let primaries: BTreeSet<String> = om
+                            .and_then(|m| m.get("primary_request_types"))
+                            .and_then(|v| v.as_array())
+                            .map(|a| a.iter().filter_map(|x| x.as_str().map(norm_name)).collect())
+                            .unwrap_or_default();
+                        let ok = !elem.is_empty()
+                            && ref_strs.iter().any(|rt| {
+                                let Some(rn) = rt.strip_prefix("tlctor:") else { return false };
+                                tl_by_norm.get(rn).is_some_and(|t| {
+                                    t.get("fields")
+                                        .and_then(|v| v.as_array())
+                                        .map(|fa| {
+                                            fa.iter().any(|f| {
+                                                norm_name(&s(f, "ty")) == format!("vector{elem}")
+                                            })
+                                        })
+                                        .unwrap_or(false)
+                                }) && tl_by_result.get(rn).is_some_and(|t| {
+                                    // dispatched: some primary ctor's result is rn
+                                    primaries.iter().any(|pn| {
+                                        tl_by_norm.get(pn).map(|c| norm_name(&s(c, "result")) == *rn).unwrap_or(false)
+                                    }) || {
+                                        let _ = t;
+                                        false
+                                    }
+                                })
+                            });
+                        if !ok {
+                            violations.push(format!("{lbl}: array-tl-vector predicate does not hold"));
+                        }
+                    }
+                    ("return_type", "return.anytrue-superset") => {
+                        let full: BTreeSet<String> = om
+                            .and_then(|m| m.get("full_mode_serializers"))
+                            .and_then(|v| v.as_array())
+                            .map(|a| a.iter().filter_map(|x| x.as_str().map(|y| y.to_string())).collect())
+                            .unwrap_or_default();
+                        let ok = ref_strs.iter().any(|rt| {
+                            rt.strip_prefix("ser:")
+                                .map(|ser| full.contains(&format!("Json{ser}")))
+                                .unwrap_or(false)
+                        });
+                        if !ok {
+                            violations.push(format!("{lbl}: anytrue-superset ser not in full_mode_serializers"));
+                        }
+                    }
+                    _ => {}
+                }
+                // Ref resolution (assessment kinds).
+                for rt in &ref_strs {
+                    if let Some(rest) = rt.strip_prefix("read:") {
+                        let Some((helper, line_s)) = rest.split_once('@') else {
+                            violations.push(format!("{lbl}: read ref without @line {rt:?}"));
+                            continue;
+                        };
+                        let Ok(line) = line_s.parse::<u64>() else {
+                            violations.push(format!("{lbl}: read ref with unparseable line {rt:?}"));
+                            continue;
+                        };
+                        let mset = obs_reads.get(&mkey);
+                        let in_obs = mset.map(|set| set.contains(&(helper.to_string(), line))).unwrap_or(false);
+                        if !in_obs {
+                            violations.push(format!("{lbl}: read ref not in observed IR {rt:?}"));
+                        }
+                    } else if rt == "attestation:closed" {
+                        if !ctx.closed {
+                            violations.push(format!("{lbl}: attestation:closed but observed IR not closed"));
+                        }
+                    } else if rt == "attestation:incomplete" {
+                        if ctx.closed {
+                            violations.push(format!("{lbl}: attestation:incomplete but observed IR is closed"));
+                        }
+                    } else if let Some(kind) = rt.strip_prefix("answer:") {
+                        let aks: Vec<String> = om
+                            .and_then(|m| m.get("answer_kinds"))
+                            .and_then(|v| v.as_array())
+                            .map(|a| a.iter().filter_map(|x| x.as_str().map(|y| y.to_string())).collect())
+                            .unwrap_or_default();
+                        if !aks.iter().any(|k| k == kind) {
+                            violations.push(format!("{lbl}: answer ref not in observed answer_kinds {rt:?}"));
+                        }
+                    } else if let Some(ser) = rt.strip_prefix("ser:") {
+                        let sers: Vec<String> = om
+                            .and_then(|m| m.get("response_serializers"))
+                            .and_then(|v| v.as_array())
+                            .map(|a| a.iter().filter_map(|x| x.as_str().map(|y| y.to_string())).collect())
+                            .unwrap_or_default();
+                        if !sers.iter().any(|x| x == &format!("Json{ser}")) {
+                            violations.push(format!("{lbl}: ser ref not in observed response_serializers {rt:?}"));
+                        }
+                    } else if let Some(rn) = rt.strip_prefix("tlctor:") {
+                        if !tl_by_result.contains_key(rn) {
+                            violations.push(format!("{lbl}: tlctor ref not an observed TL result {rt:?}"));
+                        }
+                    } else if let Some(cn) = rt.strip_prefix("ctor:") {
+                        if !tl_by_norm.contains_key(&norm_name(cn)) {
+                            violations.push(format!("{lbl}: ctor ref not an observed TL ctor {rt:?}"));
+                        }
+                    }
                 }
             }
         }

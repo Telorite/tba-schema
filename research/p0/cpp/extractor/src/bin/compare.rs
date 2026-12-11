@@ -451,6 +451,33 @@ fn main() {
                             h.contains("get_input_file")
                                 && !doc_arg_names.contains(&s(r, "field"))
                         });
+                    let mp_read_ref = |r: &Value| -> String {
+                        let h = s(r, "helper");
+                        match r.get("line").and_then(|v| v.as_u64()) {
+                            Some(ln) => format!("read:{h}@{ln}"),
+                            None => format!("read:{h}"),
+                        }
+                    };
+                    let mp_file_refs: Vec<String> = arr(o, "arg_reads")
+                        .iter()
+                        .chain(arr(o, "downstream_arg_reads").iter())
+                        .filter(|r| {
+                            let h = s(r, "helper");
+                            (h == "query-file-arg" && doc_arg_names.contains(&s(r, "field")))
+                                || (h.contains("get_input_file") && doc_arg_names.contains(&s(r, "field")))
+                                || (doc_mp && h == "query-file-arg" && s(r, "field") == "<dynamic>")
+                        })
+                        .map(|r| mp_read_ref(r))
+                        .collect();
+                    let mp_heuristic_refs: Vec<String> = arr(o, "arg_reads")
+                        .iter()
+                        .chain(arr(o, "downstream_arg_reads").iter())
+                        .filter(|r| {
+                            let h = s(r, "helper");
+                            h.contains("get_input_file") && !doc_arg_names.contains(&s(r, "field"))
+                        })
+                        .map(|r| mp_read_ref(r))
+                        .collect();
                     let mp_verdict = match (doc_mp, file_evidence) {
                         (true, true) => "Equal",
                         (true, false) => "Unknown",
@@ -558,52 +585,6 @@ fn main() {
                     // plurality): a dispatched primary TL result type whose
                     // definition carries a vector<Elem> field, or
                     // a serializer whose store() writes an array.
-                    let tl_array_structural = |r: &str| {
-                        // Exact element only: vector<Message> does
-                        // NOT prove array[MessageId] (stem rule was
-                        // a wrong-element credit, review A).
-                        let elem = norm_name(r);
-                        // Dispatched primaries ONLY: closure-gathered
-                        // names and callback result types leaked
-                        // array credit from undispatched ctors.
-                        let result_names: Vec<String> = arr(o, "primary_request_types")
-                            .iter()
-                            .filter_map(|v| v.as_str())
-                            .filter_map(|rn| tl_by_name.get(&norm_name(rn)))
-                            .map(|c| norm_name(&s(c, "result")))
-                            .collect();
-                        result_names.iter().any(|rn| {
-                            tl_by_name.get(rn).is_some_and(|t| {
-                                arr(t, "fields").iter().any(|f| {
-                                    let ty = norm_name(&s(f, "ty"));
-                                    ty == format!("vector{elem}")
-                                })
-                            })
-                        })
-                    };
-                    // Per-method only: the serializer must be in
-                    // THIS method's response_serializers (a global
-                    // writes-array set would leak evidence across
-                    // methods - e.g. JsonUpdates crediting any
-                    // array return).
-                    let ser_array_match = |r: &str| {
-                        // Serializer name must match the element
-                        // (or its plural) exactly. The old stem
-                        // rule (MessageId -> messages) credited
-                        // JsonMessages for array[MessageId] - a
-                        // wrong-element false Equal (review B).
-                        let elem = norm_name(r);
-                        sers.iter().any(|ser| {
-                            let n = norm_name(ser);
-                            ser_writes_array.contains(&n)
-                                && (n == elem || n == format!("{elem}s"))
-                        })
-                    };
-                    // Per-reference evidence predicates. Name or
-                    // single-branch matches are NOT sufficient for
-                    // array/or documented returns: array-ness needs
-                    // the TL result type, union branches each need
-                    // their own evidence.
                     // Retained (dead in production paths) as the
                     // M67 mutant anchor: reverting the Stage 1.2
                     // name downgrade reintroduces this predicate.
@@ -614,19 +595,59 @@ fn main() {
                         // documented reference return.
                         sers.iter().any(|ser| norm_name(ser) == norm_name(r))
                     };
-                    let ret_verdict = if ret_refs.is_empty() {
+                    // TL vector<Elem> result-type names that
+                    // structurally credit an array return for r
+                    // (dispatched primaries only).
+                    let tl_vector_hits = |r: &str| -> Vec<String> {
+                        let elem = norm_name(r);
+                        arr(o, "primary_request_types")
+                            .iter()
+                            .filter_map(|v| v.as_str())
+                            .filter_map(|rn| tl_by_name.get(&norm_name(rn)))
+                            .map(|c| norm_name(&s(c, "result")))
+                            .filter(|rn| {
+                                tl_by_name.get(rn).is_some_and(|t| {
+                                    arr(t, "fields").iter().any(|f| {
+                                        norm_name(&s(f, "ty")) == format!("vector{elem}")
+                                    })
+                                })
+                            })
+                            .collect()
+                    };
+                    let (ret_verdict, ret_evidence): (&str, Value) = if ret_refs.is_empty() {
                         // Scalar documented returns: server-side
                         // answer_query scalar constructions are
                         // direct evidence; TL-only mapping stays
                         // Unknown.
-                        if scalar_match { "Equal" } else { "Unknown" }
+                        if scalar_match {
+                            let mapped = match ret_kind.as_str() {
+                                "bool" => "true",
+                                "string" => "string",
+                                "integer" => "int",
+                                _ => "",
+                            };
+                            (
+                                "Equal",
+                                ev("return.scalar-answer", "proven", vec![format!("answer:{mapped}")]),
+                            )
+                        } else {
+                            (
+                                "Unknown",
+                                ev(
+                                    "return.scalar-unevidenced",
+                                    "unknown",
+                                    answer_kinds.iter().map(|k| format!("answer:{k}")).collect(),
+                                ),
+                            )
+                        }
                     } else if ret_kind == "reference" {
                         // Stage 1.2: name-only evidence (serializer
                         // name == ref name, callback result name,
                         // TL result name) and field-set-only matches
                         // are heuristic: they block Different but
-                        // never prove Equal. Equal requires the
-                        // any-true superset path (see below) until
+                        // never prove Equal. The any-true superset
+                        // path is likewise heuristic provenance
+                        // (see below) and stays Unknown until
                         // dispatched-chain evidence exists (S1.5).
                         // Any-true superset evidence: doc fields
                         // subset of the serializer's fields, that
@@ -664,7 +685,8 @@ fn main() {
                             })
                         });
                         // Different requires positive disjoint
-                        // field evidence (both field sets known);
+                        // field evidence (both field sets known,
+                        // every known-field serializer disjoint);
                         // unknown fields stay Unknown.
                         let disjoint_evidence = ret_refs.iter().any(|r| {
                             doc_obj_fields.get(&norm_name(r)).is_some_and(|df| {
@@ -681,28 +703,85 @@ fn main() {
                             })
                         });
                         if full_mode_superset {
-                            "Equal"
+                            (
+                                "Unknown",
+                                ev(
+                                    "return.anytrue-superset",
+                                    "heuristic",
+                                    known_field_sers.iter().map(|ser| format!("ser:{ser}")).collect(),
+                                ),
+                            )
                         } else if field_exact_match || field_superset {
-                            "Unknown"
+                            let mut srefs: Vec<String> = Vec::new();
+                            for r in &ret_refs {
+                                if let Some(df) = doc_obj_fields.get(&norm_name(r)) {
+                                    for ser in &sers {
+                                        if let Some(sf) = ser_fields.get(&norm_name(ser)) {
+                                            if *sf == *df || df.is_subset(sf) {
+                                                srefs.push(format!("ser:{ser}"));
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            ("Unknown", ev("return.field-set-only", "heuristic", srefs))
                         } else if disjoint_evidence {
-                            "Different"
+                            (
+                                "Different",
+                                ev(
+                                    "return.disjoint-fields",
+                                    "proven",
+                                    known_field_sers.iter().map(|ser| format!("ser:{ser}")).collect(),
+                                ),
+                            )
                         } else {
-                            "Unknown"
+                            ("Unknown", ev("return.unevidenced", "unknown", vec![]))
                         }
                     } else if ret_kind == "array" {
                         // Array-ness is structural, not nominal:
                         // a dispatched primary TL result type carrying a
                         // vector<Elem> field, or a serializer whose
                         // store() writes a JSON array. Element
-                        // name/callback-plural matches alone are
-                        // heuristics and stay Unknown.
-                        if ret_refs
-                            .iter()
-                            .any(|r| tl_array_structural(r) || ser_array_match(r))
-                        {
-                            "Equal"
+                        // attribution for the serializer path is
+                        // name-bound (heuristic); the TL vector path
+                        // is structural. Name/plural matches alone
+                        // stay Unknown.
+                        let mut tl_hits: Vec<String> = Vec::new();
+                        for r in &ret_refs {
+                            for rn in tl_vector_hits(r) {
+                                if !tl_hits.contains(&rn) {
+                                    tl_hits.push(rn);
+                                }
+                            }
+                        }
+                        let mut ser_hits: Vec<String> = Vec::new();
+                        for r in &ret_refs {
+                            let elem = norm_name(r);
+                            for ser in &sers {
+                                let n = norm_name(ser);
+                                if ser_writes_array.contains(&n)
+                                    && (n == elem || n == format!("{elem}s"))
+                                {
+                                    let sr = format!("ser:{ser}");
+                                    if !ser_hits.contains(&sr) {
+                                        ser_hits.push(sr);
+                                    }
+                                }
+                            }
+                        }
+                        if !tl_hits.is_empty() {
+                            (
+                                "Equal",
+                                ev(
+                                    "return.array-tl-vector",
+                                    "proven",
+                                    tl_hits.iter().map(|rn| format!("tlctor:{rn}")).collect(),
+                                ),
+                            )
+                        } else if !ser_hits.is_empty() {
+                            ("Unknown", ev("return.array-ser-shape", "heuristic", ser_hits))
                         } else {
-                            "Unknown"
+                            ("Unknown", ev("return.array-unevidenced", "unknown", vec![]))
                         }
                     } else if ret_kind == "or" {
                         // Every union branch needs its own evidence.
@@ -712,6 +791,7 @@ fn main() {
                         // branches by answer kinds, array branches by
                         // dispatched-primary TL/serializer shapes.
                         let items = arr(&ret, "items");
+                        let mut or_refs: Vec<String> = Vec::new();
                         let all_accounted = !items.is_empty()
                             && items.iter().all(|it| {
                                 match it.get("kind").and_then(|v| v.as_str()).unwrap_or("") {
@@ -724,20 +804,44 @@ fn main() {
                                         let _rn = it.get("name").and_then(|v| v.as_str()).unwrap_or("");
                                         false
                                     }
-                                    "bool" => answer_kinds.contains(&"true"),
-                                    "string" => answer_kinds.contains(&"string"),
-                                    "integer" => answer_kinds.contains(&"int"),
+                                    "bool" => {
+                                        let ok = answer_kinds.contains(&"true");
+                                        if ok { or_refs.push("answer:true".to_string()); }
+                                        ok
+                                    }
+                                    "string" => {
+                                        let ok = answer_kinds.contains(&"string");
+                                        if ok { or_refs.push("answer:string".to_string()); }
+                                        ok
+                                    }
+                                    "integer" => {
+                                        let ok = answer_kinds.contains(&"int");
+                                        if ok { or_refs.push("answer:int".to_string()); }
+                                        ok
+                                    }
                                     "array" => {
                                         let mut item_refs: Vec<String> = Vec::new();
                                         collect_refs(it, &mut item_refs);
-                                        item_refs.iter().any(|r| tl_array_structural(r) || ser_array_match(r))
+                                        let mut hits: Vec<String> = Vec::new();
+                                        for r in &item_refs {
+                                            for rn in tl_vector_hits(r) {
+                                                hits.push(format!("tlctor:{rn}"));
+                                            }
+                                        }
+                                        let ok = !hits.is_empty();
+                                        if ok { or_refs.extend(hits); }
+                                        ok
                                     }
                                     _ => false,
                                 }
                             });
-                        if all_accounted { "Equal" } else { "Unknown" }
+                        if all_accounted {
+                            ("Equal", ev("return.or-accounted", "proven", or_refs))
+                        } else {
+                            ("Unknown", ev("return.or-unaccounted", "unknown", vec![]))
+                        }
                     } else {
-                        "Unknown"
+                        ("Unknown", ev("return.unevidenced", "unknown", vec![]))
                     };
                     let ret_ref = ret_refs.join("|");
                     // Matched TL constructor (shared by tl_schema and
@@ -1482,15 +1586,62 @@ fn main() {
                     // vacuous NotApplicable rather than Unknown.
                     let tl_field_types_verdict = if arr(d, "args").is_empty() { "NotApplicable" } else { tl_field_types_verdict };
                     let _unused_tl_block_never = ();
+                    let tl_ctor_ref: Vec<String> = matched_ctor
+                        .map(|c| vec![format!("ctor:{}", s(c, "name"))])
+                        .unwrap_or_default();
+                    let tl_schema_evidence = match tl_verdict.0 {
+                        "Equal" => ev("tl-schema.covered", "proven", tl_ctor_ref.clone()),
+                        "NotApplicable" => ev("tl-schema.na-no-candidate", "proven", vec![]),
+                        _ => ev("tl-schema.uncovered", "unknown", tl_ctor_ref.clone()),
+                    };
+                    let tl_fields_evidence = match tl_field_types_verdict {
+                        "Equal" => ev("tl-fields.compared", "proven", tl_ctor_ref.clone()),
+                        "Different" => ev("tl-fields.mismatch", "proven", tl_ctor_ref.clone()),
+                        "NotApplicable" if arr(d, "args").is_empty() => {
+                            ev("tl-fields.na-zero-args", "proven", vec![])
+                        }
+                        "NotApplicable" if matched_ctor.is_none() => {
+                            ev("tl-fields.na-no-candidate", "proven", vec![])
+                        }
+                        "NotApplicable" => ev("tl-fields.na-local-consumed", "proven", tl_ctor_ref.clone()),
+                        _ => ev("tl-fields.partial", "unknown", tl_ctor_ref.clone()),
+                    };
                     bump(&mut counts_v2, &format!("prop:tl_schema={}", tl_verdict.0));
                     bump(&mut counts_v2, &format!("prop:tl_field_types={}", tl_field_types_verdict));
+                    let mp_evidence = match (doc_mp, file_evidence, mp_verdict) {
+                        (true, true, "Equal") | (false, true, "Different") => {
+                            ev("multipart.file-evidence", "proven", mp_file_refs.clone())
+                        }
+                        (false, false, "Equal") => {
+                            let mut v = vec!["attestation:closed".to_string()];
+                            v.extend(
+                                arr(o, "arg_reads")
+                                    .iter()
+                                    .chain(arr(o, "downstream_arg_reads").iter())
+                                    .map(|r| mp_read_ref(r)),
+                            );
+                            ev("multipart.negative-attested", "proven", v)
+                        }
+                        (_, _, "Unknown") if heuristic_file_evidence => {
+                            ev("multipart.heuristic-only", "heuristic", mp_heuristic_refs.clone())
+                        }
+                        (_, _, "Unknown") if !traversal_complete => {
+                            ev("multipart.incomplete", "unknown", vec!["attestation:incomplete".to_string()])
+                        }
+                        (_, _, "Unknown") if arr(o, "arg_reads").is_empty()
+                            && arr(o, "downstream_arg_reads").is_empty() =>
+                        {
+                            ev("multipart.untraced", "unknown", vec![])
+                        }
+                        _ => ev("multipart.no-evidence", "unknown", vec![]),
+                    };
                     method_assessments.push(json!({
                         "method": doc_name,
                         "properties": {
-                            "multipart": {"verdict": mp_verdict, "detail": format!("documented hasMultipart={doc_mp}; C++ file-arg evidence={file_evidence}")},
-                            "return_type": {"verdict": ret_verdict, "detail": format!("documented return kind={ret_kind} name={ret_ref}; observed response_serializers={sers:?}")},
-                            "tl_schema": {"verdict": tl_verdict.0, "detail": tl_verdict.1},
-                            "tl_field_types": {"verdict": tl_field_types_verdict, "detail": if tl_counts_detail.is_empty() { "per-field TL type compatibility over fields present on both sides".to_string() } else { tl_counts_detail.clone() }}
+                            "multipart": {"verdict": mp_verdict, "detail": format!("documented hasMultipart={doc_mp}; C++ file-arg evidence={file_evidence}"), "evidence": mp_evidence},
+                            "return_type": {"verdict": ret_verdict, "detail": format!("documented return kind={ret_kind} name={ret_ref}; observed response_serializers={sers:?}"), "evidence": ret_evidence},
+                            "tl_schema": {"verdict": tl_verdict.0, "detail": tl_verdict.1, "evidence": tl_schema_evidence},
+                            "tl_field_types": {"verdict": tl_field_types_verdict, "detail": if tl_counts_detail.is_empty() { "per-field TL type compatibility over fields present on both sides".to_string() } else { tl_counts_detail.clone() }, "evidence": tl_fields_evidence}
                         },
                         "tdlib_validation": o.get("tdlib_validation").cloned().unwrap_or(json!([]))
                     }));

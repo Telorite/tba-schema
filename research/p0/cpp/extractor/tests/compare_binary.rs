@@ -200,7 +200,18 @@ fn field_exact_serializer_match_and_superset_guard() {
     assert_eq!(verdict("fakeExact"), "Unknown", "field-set-only match blocks Different but does not prove Equal (Stage 1.2)");
     assert_eq!(verdict("fakeSuperset"), "Unknown", "superset serializer must not claim Different");
     assert_eq!(verdict("fakeDisjoint"), "Different", "disjoint serializer is a name-level signal");
-    assert_eq!(verdict("fakeFull"), "Equal", "full-mode superset serializer credits");
+    assert_eq!(verdict("fakeFull"), "Unknown", "any-true superset is heuristic provenance - Unknown until dispatch-bound (S1.5)");
+    {
+        let ev_rule = |name: &str| {
+            diff["method_assessments"].as_array().unwrap()
+                .iter().find(|a| a["method"] == name)
+                .and_then(|a| a["properties"]["return_type"]["evidence"]["rule"].as_str())
+                .unwrap_or("missing").to_string()
+        };
+        assert_eq!(ev_rule("fakeFull"), "return.anytrue-superset", "full-mode evidence rule must be anytrue-superset");
+        assert_eq!(ev_rule("fakeExact"), "return.field-set-only");
+        assert_eq!(ev_rule("fakeNameOnly"), "return.unevidenced", "name-only match must not credit any evidence rule");
+    }
     assert_eq!(verdict("fakeFullWrongSer"), "Unknown", "full-mode superset beside exact-field serializer must not credit");
     assert_eq!(verdict("fakeFullOff"), "Unknown", "superset without full-mode evidence stays Unknown");
     assert_eq!(verdict("fakeNameOnly"), "Unknown", "serializer name match alone must not prove reference return");
@@ -899,6 +910,16 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeStemTl", "return_type"), "Unknown", "vector<FakeThing> must not credit array[FakeThingId] via TL stem rule");
     assert_eq!(verdict("fakeLocalWrongSigProven", "tl_field_types"), "Unknown", "wrong-sig downstream construction (direct=false) must not mint local-consumption NA");
     assert_eq!(verdict("fakeStemArray", "return_type"), "Unknown", "JsonMessages must not credit array[MessageId] via stem rule");
+    {
+        let ev_rule = |name: &str, prop: &str| {
+            diff["method_assessments"].as_array().unwrap()
+                .iter().find(|a| a["method"] == name)
+                .and_then(|a| a["properties"][prop]["evidence"]["rule"].as_str())
+                .unwrap_or("missing").to_string()
+        };
+        assert_eq!(ev_rule("fakeStemArray", "return_type"), "return.array-unevidenced", "stem rule must not credit array element");
+        assert_eq!(ev_rule("fakeArrayGlobalLeak", "return_type"), "return.array-unevidenced", "global ser leak must not credit");
+    }
     let detail = |name: &str, prop: &str| {
         diff["method_assessments"].as_array().unwrap()
             .iter().find(|a| a["method"] == name)
