@@ -487,10 +487,6 @@ fn main() {
                         .iter()
                         .filter_map(|v| v.as_str().map(|x| x.strip_prefix("Json").unwrap_or(x).to_string()))
                         .collect();
-                    let cb_result_match = arr(o, "callback_result_types")
-                        .iter()
-                        .filter_map(|v| v.as_str())
-                        .any(|rt| ret_refs.iter().any(|r| norm_name(rt) == norm_name(r)));
                     // Field-level evidence (reference returns only):
                     // a response serializer whose field set exactly
                     // equals the documented return object's fields
@@ -546,24 +542,8 @@ fn main() {
                     // first found ctor misses the dispatched one
                     // (sendMediaGroup -> sendMessageAlbum behind
                     // other types).
-                    let mut tl_candidates: Vec<&Value> = Vec::new();
-                    if let Some(c) = tl_by_name.get(&norm_name(&doc_name)) {
-                        tl_candidates.push(c);
-                    }
-                    for rt in arr(o, "request_types") {
-                        if let Some(rn) = rt.as_str() {
-                            if let Some(c) = tl_by_name.get(&norm_name(rn)) {
-                                tl_candidates.push(c);
-                            }
-                        }
-                    }
-                    let tl_ref_match = |r: &str| {
-                        tl_candidates
-                            .iter()
-                            .any(|c| norm_name(r) == norm_name(&s(c, "result")))
-                    };
                     // Structural array evidence (not name
-                    // plurality): a TL result/callback type whose
+                    // plurality): a dispatched primary TL result type whose
                     // definition carries a vector<Elem> field, or
                     // a serializer whose store() writes an array.
                     let tl_array_structural = |r: &str| {
@@ -571,15 +551,15 @@ fn main() {
                         // NOT prove array[MessageId] (stem rule was
                         // a wrong-element credit, review A).
                         let elem = norm_name(r);
-                        let mut result_names: Vec<String> = tl_candidates
+                        // Dispatched primaries ONLY: closure-gathered
+                        // names and callback result types leaked
+                        // array credit from undispatched ctors.
+                        let result_names: Vec<String> = arr(o, "primary_request_types")
                             .iter()
+                            .filter_map(|v| v.as_str())
+                            .filter_map(|rn| tl_by_name.get(&norm_name(rn)))
                             .map(|c| norm_name(&s(c, "result")))
                             .collect();
-                        result_names.extend(
-                            arr(o, "callback_result_types")
-                                .iter()
-                                .filter_map(|v| v.as_str().map(norm_name)),
-                        );
                         result_names.iter().any(|rn| {
                             tl_by_name.get(rn).is_some_and(|t| {
                                 arr(t, "fields").iter().any(|f| {
@@ -607,31 +587,20 @@ fn main() {
                                 && (n == elem || n == format!("{elem}s"))
                         })
                     };
-                    let tl_result_match = ret_refs.iter().any(|r| tl_ref_match(r));
                     // Per-reference evidence predicates. Name or
                     // single-branch matches are NOT sufficient for
                     // array/or documented returns: array-ness needs
                     // the TL result type, union branches each need
                     // their own evidence.
+                    // Retained (dead in production paths) as the
+                    // M67 mutant anchor: reverting the Stage 1.2
+                    // name downgrade reintroduces this predicate.
+                    #[allow(unused_variables)]
                     let ref_name_match = |r: &str| {
                         // Exact name only: a plural serializer
                         // (JsonMessages) does not prove a singular
                         // documented reference return.
                         sers.iter().any(|ser| norm_name(ser) == norm_name(r))
-                    };
-                    let ref_field_exact = |r: &str| {
-                        doc_obj_fields.get(&norm_name(r)).is_some_and(|df| {
-                            !df.is_empty()
-                                && sers.iter().any(|ser| {
-                                    ser_fields.get(&norm_name(ser)).is_some_and(|sf| sf == df)
-                                })
-                        })
-                    };
-                    let ref_cb_match = |r: &str| {
-                        arr(o, "callback_result_types")
-                            .iter()
-                            .filter_map(|v| v.as_str())
-                            .any(|rt| norm_name(rt) == norm_name(r))
                     };
                     let ret_verdict = if ret_refs.is_empty() {
                         // Scalar documented returns: server-side
@@ -640,48 +609,77 @@ fn main() {
                         // Unknown.
                         if scalar_match { "Equal" } else { "Unknown" }
                     } else if ret_kind == "reference" {
-                        if ret_refs.iter().any(|r| ref_name_match(r)) {
-                            "Equal"
-                        } else if field_exact_match {
-                            "Equal"
-                        } else if cb_result_match {
-                            // Callback on_result receives exactly the
-                            // documented result type from TDLib.
-                            "Equal"
-                        } else if tl_result_match {
-                            "Equal"
-                        } else if !sers.is_empty() {
-                            // Full-mode superset: a serializer recorded
-                            // with a literal true mode argument at this
-                            // call chain emits its full-mode union here
-                            // (JsonChat is_full=true via
-                            // return_chat_full_info) - documented fields
-                            // subset + mode evidence = Equal.
-                            let full_mode_superset = ret_refs.iter().any(|r| {
-                                doc_obj_fields.get(&norm_name(r)).is_some_and(|df| {
-                                    sers.iter().any(|ser| {
-                                        ser_fields
-                                            .get(&norm_name(ser))
-                                            .is_some_and(|sf| df.is_subset(sf))
-                                            && arr(o, "full_mode_serializers").iter().any(|v| {
-                                                v.as_str() == Some(format!("Json{ser}").as_str())
-                                            })
-                                    })
+                        // Stage 1.2: name-only evidence (serializer
+                        // name == ref name, callback result name,
+                        // TL result name) and field-set-only matches
+                        // are heuristic: they block Different but
+                        // never prove Equal. Equal requires the
+                        // any-true superset path (see below) until
+                        // dispatched-chain evidence exists (S1.5).
+                        // Any-true superset evidence: doc fields
+                        // subset of the serializer's fields, that
+                        // serializer was recorded with a literal
+                        // true somewhere in this method's closure
+                        // (extractor heuristic - the true may be a
+                        // non-mode bool such as JsonMessage
+                        // need_reply; carried as Stage 1.5
+                        // dispatch-binding debt, honestly labeled,
+                        // never "mode proof"), AND it is the only
+                        // serializer with known fields (a second
+                        // exact-field serializer - e.g. copyMessage's
+                        // JsonMessageId beside JsonMessage - means
+                        // the any-true superset is not the dispatched
+                        // answer shape).
+                        let known_field_sers: Vec<&String> = sers
+                            .iter()
+                            .filter(|ser| {
+                                ser_fields
+                                    .get(&norm_name(ser))
+                                    .is_some_and(|sf| !sf.is_empty())
+                            })
+                            .collect();
+                        let full_mode_superset = known_field_sers.len() == 1
+                            && ret_refs.iter().any(|r| {
+                            doc_obj_fields.get(&norm_name(r)).is_some_and(|df| {
+                                sers.iter().any(|ser| {
+                                    ser_fields
+                                        .get(&norm_name(ser))
+                                        .is_some_and(|sf| df.is_subset(sf))
+                                        && arr(o, "full_mode_serializers").iter().any(|v| {
+                                            v.as_str() == Some(format!("Json{ser}").as_str())
+                                        })
                                 })
-                            });
-                            if full_mode_superset {
-                                "Equal"
-                            } else if field_superset {
-                                "Unknown"
-                            } else {
-                                "Different"
-                            }
+                            })
+                        });
+                        // Different requires positive disjoint
+                        // field evidence (both field sets known);
+                        // unknown fields stay Unknown.
+                        let disjoint_evidence = ret_refs.iter().any(|r| {
+                            doc_obj_fields.get(&norm_name(r)).is_some_and(|df| {
+                                if df.is_empty() {
+                                    return false;
+                                }
+                                let known: Vec<&BTreeSet<String>> = sers
+                                    .iter()
+                                    .filter_map(|ser| ser_fields.get(&norm_name(ser)))
+                                    .filter(|sf| !sf.is_empty())
+                                    .collect();
+                                !known.is_empty()
+                                    && known.iter().all(|sf| sf.is_disjoint(df))
+                            })
+                        });
+                        if full_mode_superset {
+                            "Equal"
+                        } else if field_exact_match || field_superset {
+                            "Unknown"
+                        } else if disjoint_evidence {
+                            "Different"
                         } else {
                             "Unknown"
                         }
                     } else if ret_kind == "array" {
                         // Array-ness is structural, not nominal:
-                        // a TL result/callback type carrying a
+                        // a dispatched primary TL result type carrying a
                         // vector<Elem> field, or a serializer whose
                         // store() writes a JSON array. Element
                         // name/callback-plural matches alone are
@@ -703,9 +701,13 @@ fn main() {
                             && items.iter().all(|it| {
                                 match it.get("kind").and_then(|v| v.as_str()).unwrap_or("") {
                                     "reference" => {
-                                        let rn = it.get("name").and_then(|v| v.as_str()).unwrap_or("");
-                                        ref_name_match(rn) || ref_field_exact(rn)
-                                            || ref_cb_match(rn) || tl_ref_match(rn)
+                                        // Reference branches have no
+                                        // structural evidence yet
+                                        // (name/field-set matches are
+                                        // heuristic, Stage 1.2): the
+                                        // union is not accounted.
+                                        let _rn = it.get("name").and_then(|v| v.as_str()).unwrap_or("");
+                                        false
                                     }
                                     "bool" => answer_kinds.contains(&"true"),
                                     "string" => answer_kinds.contains(&"string"),

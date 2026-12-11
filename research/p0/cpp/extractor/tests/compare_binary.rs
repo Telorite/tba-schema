@@ -109,7 +109,9 @@ fn field_exact_serializer_match_and_superset_guard() {
             "return_type": {"kind": "reference", "name": ret}, "args": []})
     };
     let documented = json!({
-        "methods": [m("fakeExact", "OwnedFake"), m("fakeSuperset", "OwnedFake"), m("fakeDisjoint", "OwnedFake"), m("fakeFull", "FullFakeInfo"), m("fakeFullOff", "FullFakeInfo")],
+        "methods": [m("fakeFullWrongSer", "OwnedFake"), m("fakeExact", "OwnedFake"), m("fakeSuperset", "OwnedFake"), m("fakeDisjoint", "OwnedFake"), m("fakeFull", "FullFakeInfo"), m("fakeFullOff", "FullFakeInfo"), m("fakeNameOnly", "OwnedFake"), m("fakeCbOnly", "OwnedFake"), m("fakeTlOnly", "OwnedFake"),
+            {"name": "fakeOrRefName", "hasMultipart": false,
+             "return_type": {"kind": "or", "items": [{"kind": "reference", "name": "OwnedFake"}, {"kind": "bool"}]}, "args": []}],
         "objects": [{"name": "OwnedFake", "data": {"fields": [
             {"name": "total_count"}, {"name": "gifts"}]}},
             {"name": "FullFakeInfo", "data": {"fields": [
@@ -126,9 +128,31 @@ fn field_exact_serializer_match_and_superset_guard() {
             "dependencies": [], "answer_kinds": [], "callbacks": [],
             "callback_result_types": []})
     };
+    let fake_full_wrong_ser = {
+        // copyMessage shape: any-true superset ser beside the
+        // exact-field dispatched serializer -> no credit.
+        let mut m = om("fakefullwrongser", json!(["JsonBigFake", "JsonReceivedFake"]));
+        m["full_mode_serializers"] = json!(["JsonBigFake"]);
+        m
+    };
+    let fake_cb_only = {
+        let mut m = om("fakecbonly", json!([]));
+        m["callback_result_types"] = json!(["OwnedFake"]);
+        m
+    };
+    let fake_tl_only = {
+        let mut m = om("faketlonly", json!([]));
+        m["request_types"] = json!(["fakeTlOnly"]);
+        m
+    };
+    let fake_or_ref_name = {
+        let mut m = om("fakeorrefname", json!(["JsonOwnedFake"]));
+        m["answer_kinds"] = json!(["true"]);
+        m
+    };
     let fake_full = {
-        let mut m = om("fakefull", json!(["JsonFullFake"]));
-        m["full_mode_serializers"] = json!(["JsonFullFake"]);
+        let mut m = om("fakefull", json!(["JsonFullFakeInfo"]));
+        m["full_mode_serializers"] = json!(["JsonFullFakeInfo"]);
         m
     };
     let observed = json!({
@@ -138,13 +162,19 @@ fn field_exact_serializer_match_and_superset_guard() {
             om("fakesuperset", json!(["JsonBigFake"])),
             om("fakedisjoint", json!(["JsonOtherFake"])),
             fake_full,
-            om("fakefulloff", json!(["JsonFullFake"]))
+            fake_full_wrong_ser,
+            fake_cb_only,
+            fake_tl_only,
+            fake_or_ref_name,
+            om("fakefulloff", json!(["JsonFullFakeInfo"])),
+            om("fakenameonly", json!(["JsonOwnedFake"]))
         ],
+        "tl_constructors": [{"name": "fakeTlOnly", "result": "OwnedFake", "fields": [{"name": "x", "ty": "int53"}]}],
         "serializers": [
             ser("JsonReceivedFake", &["total_count", "gifts"]),
             ser("JsonBigFake", &["total_count", "gifts", "extra_full_only"]),
             ser("JsonOtherFake", &["unrelated"]),
-            ser("JsonFullFake", &["id", "name", "extra_full"])
+            ser("JsonFullFakeInfo", &["id", "name", "extra_full"])
         ],
         "diagnostics": [], "consts": {}, "source": {"analysis_attestation": "{\"downstream_fixpoint\": \"closed\", \"callback_bfs\": \"closed\", \"pins_verified\": true}"}
     });
@@ -167,11 +197,16 @@ fn field_exact_serializer_match_and_superset_guard() {
             .map(|a| a["properties"]["return_type"]["verdict"].as_str().unwrap_or("?").to_string())
             .unwrap_or_else(|| "missing".into())
     };
-    assert_eq!(verdict("fakeExact"), "Equal", "exact field-set match under wrapper name");
+    assert_eq!(verdict("fakeExact"), "Unknown", "field-set-only match blocks Different but does not prove Equal (Stage 1.2)");
     assert_eq!(verdict("fakeSuperset"), "Unknown", "superset serializer must not claim Different");
     assert_eq!(verdict("fakeDisjoint"), "Different", "disjoint serializer is a name-level signal");
     assert_eq!(verdict("fakeFull"), "Equal", "full-mode superset serializer credits");
+    assert_eq!(verdict("fakeFullWrongSer"), "Unknown", "full-mode superset beside exact-field serializer must not credit");
     assert_eq!(verdict("fakeFullOff"), "Unknown", "superset without full-mode evidence stays Unknown");
+    assert_eq!(verdict("fakeNameOnly"), "Unknown", "serializer name match alone must not prove reference return");
+    assert_eq!(verdict("fakeCbOnly"), "Unknown", "callback result name alone must not prove reference return");
+    assert_eq!(verdict("fakeTlOnly"), "Unknown", "TL result name alone must not prove reference return");
+    assert_eq!(verdict("fakeOrRefName"), "Unknown", "or reference branch by name alone must not account the union");
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -274,6 +309,9 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
              "args": [arg("user_id", json!({"kind": "string"}))]},
             {"name": "fakeScalarConv", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("count", int_ty.clone())]},
+            {"name": "fakeTlClosureLeak", "hasMultipart": false,
+             "return_type": {"kind": "array", "items": {"kind": "reference", "name": "FakeThing"}},
+             "args": []},
             {"name": "fakeArrayOr", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("values", json!({"kind": "array", "items": {"kind": "or", "items": [{"kind": "integer"}, {"kind": "string"}]}}))]},
             {"name": "fakeArrayStrId", "hasMultipart": false, "return_type": {"kind": "bool"},
@@ -347,6 +385,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     };
     let fake_array_plural = {
         let mut m = om("fakearrayplural", json!([]), json!(["fakeArrayPlural"]));
+        m["primary_request_types"] = json!(["fakeArrayPlural"]);
         m["response_serializers"] = json!(["JsonFakeThing"]);
         m
     };
@@ -430,6 +469,13 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             {"ctor": "fakeCountInfo", "line": 4, "direct": true, "sig": [], "fields": ["count"]}]);
         m["arg_reads"] = json!([{"field": "count", "helper": "get_count_text",
             "args": ["ref:query", "str:count"], "line": 3, "via": ""}]);
+        m
+    };
+    let fake_tl_closure_leak = {
+        let mut m = om("faketlclosureleak", json!([]), json!(["fakeArrSingular2", "fakeListHolder"]));
+        m["primary_request_types"] = json!(["fakeArrSingular2"]);
+        m["response_serializers"] = json!([]);
+        m["answer_kinds"] = json!([]);
         m
     };
     let fake_array_or = {
@@ -718,6 +764,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             fake_scalar_conv,
             fake_array_str_id,
             fake_array_or,
+            fake_tl_closure_leak,
             fake_type_fam,
             fake_type_conflict,
             fake_mp_substring,
@@ -729,6 +776,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
         "serializers": [{"class": "JsonFakeThings", "store_kind": "array", "fields": []}, {"class": "JsonMessages", "store_kind": "array", "fields": []}],
         "tl_constructors": [
             ctor("fakeZeroCtor", json!([])),
+            {"name": "fakeArrSingular2", "result": "FakeThing", "fields": [{"name": "id", "ty": "int53"}]},
+            {"name": "fakeListHolder", "result": "FakeThings", "fields": [{"name": "items", "ty": "vector<FakeThing>"}]},
             ctor("fakeEnumInfo", json!([{"name": "sticker", "ty": "FakeEnum"}])),
             {"name": "FakeEnumA", "result": "FakeEnum", "fields": [{"name": "a", "ty": "int53"}]},
             {"name": "FakeEnumB", "result": "FakeEnum", "fields": [{"name": "b", "ty": "int53"}]},
@@ -834,6 +883,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeScalarConv", "tl_field_types"), "Unknown", "any-get_* read must not credit scalar mismatch");
     assert_eq!(verdict("fakeArrayStrId", "tl_field_types"), "Unknown", "string-id array elem credit downgraded");
     assert_eq!(verdict("fakeArrayOr", "tl_field_types"), "Unknown", "or-kind array element must not credit via compat recursion");
+    assert_eq!(verdict("fakeTlClosureLeak", "return_type"), "Unknown", "closure ctor vector field must not credit undispatched array return");
     {
         let arg_verdict = |name: &str, field: &str, prop: &str| {
             diff["method_arg_diffs"].as_array().unwrap()

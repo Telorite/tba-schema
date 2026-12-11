@@ -189,7 +189,7 @@ target/debug/compare \
   on_message_send_succeeded answers JsonMessageId for
   copymessage and encodes JsonMessageId elements for
   forwardmessages/copymessages - Client.cpp:14261-14282):
-  return_type Equal 190 / Different 2 / Unknown 2
+  return_type Equal 146 / Different 0 / Unknown 48
   (copyMessages/forwardMessages array[MessageId]: TL
   vector<message> is wrong-element evidence, downgraded
   by the stem-removal fix; ser-side JsonMessageId exact
@@ -198,27 +198,21 @@ target/debug/compare \
   credit is structural only: TL vector field or own
   serializer with store_kind=array; getUpdates credits
   via its own JsonUpdates array serializer). Wrapper
-  renames are evidenced at field level: a response serializer
-  whose field-name set exactly equals the documented return
-  object's fields proves the emitted shape (OwnedGifts vs
-  JsonReceivedGifts, Gifts vs JsonGifts, BotDescription vs
-  JsonBotInfoDescription, SentGuestMessage/
-  SentWebAppMessage vs JsonInlineMessageId, ...); a strict
-  superset serializer (JsonChat/JsonUser full-mode unions vs
-  ChatFullInfo/BotFullInfo) blocks Different and stays
-  Unknown unless the superset serializer is recorded with
-  full-mode evidence (literal true mode argument at a traced
-  construction in the method's callback chain:
-  JsonChat is_full=true via return_chat_full_info,
-  JsonUser bot-mode union for getMe) - with that evidence
-  the superset credits Equal (extras are conditional
-  fields already surfaced as object-level diffs). The 2
-  Different are name-level signals: createForumTopic diverges
-  at field level (documented ForumTopic has is_name_implicit,
-  JsonForumTopicInfo does not); getChatMenuButton's documented
-  MenuButton is a union with no single field set, so its
-  Different is conservative ("union not evaluated"), not a
-  proven divergence. (An earlier whole-dump json_store_*
+  renames at field level (exact field-name set, superset
+  serializer) block Different but stay Unknown since
+  Stage 1.2: a field-name set alone does not prove the
+  emitted shape. The one remaining reference Equal path
+  is the any-true superset: doc fields subset of the sole
+  known-field serializer recorded with a literal true
+  somewhere in the method's closure (JsonChat is_full via
+  return_chat_full_info, JsonUser bot-mode for getMe are
+  genuine mode bools; other trues may be non-mode bools
+  such as JsonMessage need_reply - extractor provenance
+  is heuristic, carried as Stage 1.5 dispatch-binding
+  debt, never described as mode proof). createForumTopic
+  and getChatMenuButton were formerly Different on
+  name-level signals; both fields intersect (not
+  disjoint), so Unknown since the disjoint-evidence gate. (An earlier whole-dump json_store_*
   collection over-merged nested serializer fields - rarity
   into JsonUniqueGift, permissions into JsonChat, button
   fields into JsonInlineKeyboard - into parent field sets;
@@ -384,7 +378,8 @@ target/debug/compare \
   reads for documented args or get_input_file helper reads -
   get_sticker_input_file, which reads a file_id string only,
   no longer counts), return_type
-  (Equal 190 / Different 2 / Unknown 2 of 194; see above).
+  (Equal 146 / Different 0 / Unknown 48 of 194; name/field-set-only
+  matches are heuristic and stay Unknown, Stage 1.2).
 - Extractor: call-graph fixpoint downstream expansion (106 delegate
   functions cached, closure reached, budget not exhausted); td_api request
   types from make_object return types (191 methods, junk-free);
@@ -402,7 +397,7 @@ target/debug/compare \
   line resolution, lambda reads, delegate chains).
 - Mutation campaign: 63/63 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
-  attribution mutant M17, field-level rule mutant M18,
+  attribution mutant M17,
   json_store delegate scoping mutant M19, variable-key
   substitution mutant M20,   gate-delegate extraction mutant M24, positional-trace
   mutant M25, to_integer-conversion mutant M26,
@@ -425,7 +420,7 @@ target/debug/compare \
   tlschema-unread-classification mutant M49,
   td-amount-operational mutant M50, tdapi-unqualified
   fallback mutant M51, tlfield-skipped-gate mutant M52,
-  or-tl-global-credit mutant M53, completeness-gate
+  completeness-gate
   mutant M54, local-forwarding-check mutant M55,
   ser-array-global-leak mutant M56,
   local-NA direct-gate mutant M57, ser-array stem mutant
@@ -433,7 +428,8 @@ target/debug/compare \
   enumlike-credit mutant M61, scalar-converter mutant
   M62, type-family mutant M63, multipart-substring
   mutant M64, or-gate credit mutant M65,
-  array-or credit mutant M66)
+  array-or credit mutant M66,
+  ref-name mutant M67, field-exact mutant M68)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/
@@ -618,11 +614,16 @@ target/debug/compare \
   from outside Client.cpp, std::function chains with no
   syntactic call site in traced dumps) remain a diagnosed
   boundary - lambda bodies present in dumps are walked.
-- Full-mode evidence is generic: any literal `true` bool arg
-  in a Json* construction subtree marks that serializer
-  full-mode for the method (JsonMessage's unrelated true
-  flags included - inert, since name-match preempts and the
-  superset+reference-kind conditions still gate credit).
+- Any-true superset evidence is generic: any literal `true`
+  bool arg in a Json* construction subtree marks that
+  serializer any-true for the method. Since Stage 1.2 there
+  is no name-match credit path, so these trues are the sole
+  Equal evidence for 26 return verdicts (24 via JsonMessage
+  need_reply=true, plus getChat/getMe genuine mode bools) -
+  NOT inert. The credit additionally requires the serializer
+  to be the method's only known-field serializer. This is
+  an explicit Stage 1.5 exception pending dispatch-bound
+  full-mode provenance from the extractor.
   The return_* text scan likewise credits any `return_*`
   token in a callback class body (brace counting ignores
   strings/comments); on this corpus all credited tokens are
