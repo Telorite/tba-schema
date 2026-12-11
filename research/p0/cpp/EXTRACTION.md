@@ -412,7 +412,7 @@ target/debug/compare \
   coverage metrics, not diff entries; they carry no
   manual_classification by design. Manual coverage applies to
   all diff entries under both legacy-status and v2-overall
-  definitions (2,344 manual keys).
+  definitions (2,345 manual keys).
 - Typesig-tier overload selection caveats (re-verified at
   14b82cb): the no-family-match fallback merges all named
   overloads where the previous rule excluded them (strictly
@@ -515,7 +515,12 @@ target/debug/compare \
   pools empty). Query-first Client-method callees now
   register as delegates (client-method set from
   Client.cpp), closing the update_allowed_update_types
-  expansion gap.
+  expansion gap. Note the Query-first test is a substring
+  match on the rendered first argument, so a Client callee
+  whose first argument merely mentions a query variable
+  (send_request with a callback_query_id argument) also
+  registers - inert on this corpus (its merged facts carry
+  no arg reads), recorded here as a known imprecision.
   Depth-2/3 nested positional stitching is implemented
   (unanimous-mapping rule, subtype frontier, branch-guard
   tie selection, gate-resolved member tracing for
