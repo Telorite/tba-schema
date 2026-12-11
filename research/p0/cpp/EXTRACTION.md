@@ -447,7 +447,7 @@ target/debug/compare \
   coverage metrics, not diff entries; they carry no
   manual_classification by design. Manual coverage applies to
   all diff entries under both legacy-status and v2-overall
-  definitions (2,345 manual keys).
+  definitions (2,462 manual keys).
 - Typesig-tier overload selection caveats (re-verified at
   14b82cb): the no-family-match fallback merges all named
   overloads where the previous rule excluded them (strictly
