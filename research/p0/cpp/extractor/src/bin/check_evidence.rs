@@ -159,7 +159,7 @@ fn main() {
     // Observed cross-resolution indexes.
     let mut obs_reads: HashMap<String, HashSet<(String, u64)>> = HashMap::new();
     let mut obs_td_rejects: HashMap<String, HashSet<String>> = HashMap::new();
-    let mut collect_td = |m: &Value, out: &mut HashSet<String>| {
+    let collect_td = |m: &Value, out: &mut HashSet<String>| {
         for f in m.get("tdlib_validation").and_then(|v| v.as_array()).map(|a| a.iter()).into_iter().flatten() {
             for r in f.get("rejects").and_then(|v| v.as_array()).map(|a| a.iter()).into_iter().flatten() {
                 let msg = s(r, "message");
@@ -173,6 +173,8 @@ fn main() {
             }
         }
     };
+    let mut obs_reads_by_field: HashMap<(String, String), HashSet<(String, u64)>> = HashMap::new();
+    let mut obs_dep_texts: HashMap<String, Vec<String>> = HashMap::new();
     for m in observed.get("methods").and_then(|v| v.as_array()).map(|a| a.iter()).into_iter().flatten() {
         let key = norm_name(&s(m, "registered_name"));
         let mut set: HashSet<(String, u64)> = HashSet::new();
@@ -180,10 +182,38 @@ fn main() {
             for r in m.get(field).and_then(|v| v.as_array()).map(|a| a.iter()).into_iter().flatten() {
                 if let Some(ln) = r.get("line").and_then(|v| v.as_u64()) {
                     set.insert((s(r, "helper"), ln));
+                    obs_reads_by_field
+                        .entry((key.clone(), s(r, "field")))
+                        .or_default()
+                        .insert((s(r, "helper"), ln));
                 }
             }
         }
         obs_reads.insert(key.clone(), set);
+        // Rebuild the comparator's dependency note strings from
+        // the observed facts independently (same format):
+        // "condition on {condition_field} via {condition_kind}
+        //  guards {conditioned_fields.join(",")}"
+        let dep_texts: Vec<String> = m
+            .get("dependencies")
+            .and_then(|v| v.as_array())
+            .map(|a| {
+                a.iter()
+                    .map(|d2| {
+                        format!(
+                            "condition on {} via {} guards {}",
+                            s(d2, "condition_field"),
+                            s(d2, "condition_kind"),
+                            d2.get("conditioned_fields")
+                                .and_then(|v| v.as_array())
+                                .map(|arr2| arr2.iter().filter_map(|f| f.as_str()).collect::<Vec<_>>().join(","))
+                                .unwrap_or_default()
+                        )
+                    })
+                    .collect()
+            })
+            .unwrap_or_default();
+        obs_dep_texts.insert(key.clone(), dep_texts);
         let mut tds = HashSet::new();
         collect_td(m, &mut tds);
         obs_td_rejects.insert(key, tds);
@@ -212,6 +242,22 @@ fn main() {
         if props.is_empty() && !field.is_empty() {
             violations.push(format!("{ctx0}: empty properties object"));
             continue;
+        }
+        if !field.is_empty() {
+            const EXPECTED_PROPS: &[&str] = &[
+                "presence", "required", "type", "default", "bounds", "string_bounds",
+                "sentinel", "operational", "serialization_condition", "dependencies",
+            ];
+            for expected in EXPECTED_PROPS {
+                if !props.contains_key(*expected) {
+                    violations.push(format!("{ctx0}: missing property {expected}"));
+                }
+            }
+            for pname in props.keys() {
+                if !EXPECTED_PROPS.contains(&pname.as_str()) {
+                    violations.push(format!("{ctx0}: unknown property {pname}"));
+                }
+            }
         }
         let reads: Vec<(String, Option<u64>)> = e
             .get("reads")
@@ -253,6 +299,9 @@ fn main() {
             if !rule_allowed_for(pname, &rule) {
                 violations.push(format!("{ctx}: rule {rule:?} not allowed for property {pname}"));
             }
+            if definitional.contains(rule.as_str()) && verdict != "NotApplicable" {
+                violations.push(format!("{ctx}: definitional rule {rule} on non-NotApplicable verdict {verdict}"));
+            }
             let proven_required = matches!(verdict.as_str(), "Equal" | "Different" | "NotApplicable");
             if proven_required && class != "proven" {
                 violations.push(format!("{ctx}: verdict requires proven evidence, got class={class} rule={rule}"));
@@ -287,11 +336,19 @@ fn main() {
                     };
                     let in_diff = reads.iter().any(|(h, ln)| h == helper && *ln == Some(line));
                     let in_obs = o_set.contains(&(helper.to_string(), line));
+                    let fkey = (mkey.clone(), field.clone());
+                    let in_obs_field = obs_reads_by_field
+                        .get(&fkey)
+                        .map(|set| set.contains(&(helper.to_string(), line)))
+                        .unwrap_or(false);
                     if !in_diff {
                         violations.push(format!("{ctx}: read ref not in diff reads {rt:?}"));
                     }
                     if !in_obs {
                         violations.push(format!("{ctx}: read ref not in observed IR {rt:?}"));
+                    }
+                    if !in_obs_field {
+                        violations.push(format!("{ctx}: read ref not observed for this field {rt:?}"));
                     }
                 } else if rt == "attestation:closed" {
                     if !closed {
@@ -306,8 +363,16 @@ fn main() {
                         violations.push(format!("{ctx}: tdlib ref not in observed tdlib_validation {rt:?}"));
                     }
                 } else if let Some(text) = rt.strip_prefix("dep:") {
-                    if !detail.contains(text) {
+                    let in_detail = detail.contains(text);
+                    let in_obs = obs_dep_texts
+                        .get(&mkey)
+                        .map(|texts| texts.iter().any(|t| t == text))
+                        .unwrap_or(false);
+                    if !in_detail {
                         violations.push(format!("{ctx}: dep ref not in detail {rt:?}"));
+                    }
+                    if !in_obs {
+                        violations.push(format!("{ctx}: dep ref not in observed dependencies {rt:?}"));
                     }
                 } else {
                     violations.push(format!("{ctx}: unrecognized ref prefix {rt:?}"));

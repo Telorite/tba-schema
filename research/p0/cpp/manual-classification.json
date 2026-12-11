@@ -201,7 +201,7 @@
  },
  "answerPreCheckoutQuery|error_message": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_required_string_arg at Client.cpp:16343; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (!ok) { | TRY_RESULT_ASSIGN(error_message, get_required_string_arg(query.get(), \"error_mes | } Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_required_string_arg at Client.cpp:16343; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (!ok) { | TRY_RESULT_ASSIGN(error_message, get_required_string_arg(query.get(), \"error_mes | } Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "answerPreCheckoutQuery|ok": {
@@ -216,7 +216,7 @@
  },
  "answerShippingQuery|error_message": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_required_string_arg at Client.cpp:16330; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: } else { | TRY_RESULT_ASSIGN(error_message, get_required_string_arg(query.get(), \"error_mes | } Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_required_string_arg at Client.cpp:16330; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: } else { | TRY_RESULT_ASSIGN(error_message, get_required_string_arg(query.get(), \"error_mes | } Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "answerShippingQuery|ok": {
@@ -226,7 +226,7 @@
  },
  "answerShippingQuery|shipping_options": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_required_string_arg at Client.cpp:11267; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td::vector<td_api::object_ptr<td_api::shippingOption>>> Client::get_s | TRY_RESULT(shipping_options, get_required_string_arg(query, \"shipping_options\")) |  Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_required_string_arg at Client.cpp:11267; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td::vector<td_api::object_ptr<td_api::shippingOption>>> Client::get_s | TRY_RESULT(shipping_options, get_required_string_arg(query, \"shipping_options\")) |  Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "answerShippingQuery|shipping_query_id": {
@@ -361,7 +361,7 @@
  },
  "approveSuggestedPost|message_id": {
   "classification": "insufficient-evidence-downstream-validation",
-  "evidence": "get_message_id returns 0 when absent (Client.cpp:16888); downstream delegates check_message, get_message_id validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_message_id returns 0 when absent (Client.cpp:16888); downstream delegates check_message, get_message_id validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "approveSuggestedPost|permissions": {
@@ -496,7 +496,7 @@
  },
  "closeForumTopic|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "helper get_forum_topic_id/2:query at Client.cpp:16993 does not reject absent; documented required=true Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "helper get_forum_topic_id/2:query at Client.cpp:16993 does not reject absent; documented required=true Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "closeForumTopic|permissions": {
@@ -601,7 +601,7 @@
  },
  "copyMessage|caption": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "copyMessage|chat_id": {
@@ -616,7 +616,7 @@
  },
  "copyMessage|message_id": {
   "classification": "insufficient-evidence-downstream-validation",
-  "evidence": "get_message_id returns 0 when absent (Client.cpp:15069); downstream delegates check_message, do_send_message, get_caption validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_message_id returns 0 when absent (Client.cpp:15069); downstream delegates check_message, do_send_message, get_caption validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "copyMessage|permissions": {
@@ -781,12 +781,12 @@
  },
  "createChatSubscriptionInviteLink|subscription_period": {
   "classification": "doc-vs-impl-divergence-lenient-default",
-  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:16381: auto subscription_period = get_integer_arg(query.get(), \"subscription_period\", 0); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:16381: auto subscription_period = get_integer_arg(query.get(), \"subscription_period\", 0); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "createChatSubscriptionInviteLink|subscription_price": {
   "classification": "doc-vs-impl-divergence-lenient-default",
-  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:16382: auto subscription_price = get_integer_arg(query.get(), \"subscription_price\", 0, ); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:16382: auto subscription_price = get_integer_arg(query.get(), \"subscription_price\", 0, ); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "createForumTopic|action": {
@@ -1011,7 +1011,7 @@
  },
  "declineSuggestedPost|message_id": {
   "classification": "insufficient-evidence-downstream-validation",
-  "evidence": "get_message_id returns 0 when absent (Client.cpp:16901); downstream delegates check_message, get_message_id validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_message_id returns 0 when absent (Client.cpp:16901); downstream delegates check_message, get_message_id validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "declineSuggestedPost|permissions": {
@@ -1191,7 +1191,7 @@
  },
  "deleteEphemeralMessage|ephemeral_message_id": {
   "classification": "doc-vs-impl-divergence-lenient-default",
-  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:15752: auto ephemeral_message_id = get_integer_arg(query.get(), \"ephemeral_message_id\",); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:15752: auto ephemeral_message_id = get_integer_arg(query.get(), \"ephemeral_message_id\",); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "deleteEphemeralMessage|permissions": {
@@ -1236,7 +1236,7 @@
  },
  "deleteForumTopic|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "helper get_forum_topic_id/2:query at Client.cpp:17017 does not reject absent; documented required=true Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "helper get_forum_topic_id/2:query at Client.cpp:17017 does not reject absent; documented required=true Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "deleteForumTopic|permissions": {
@@ -1281,7 +1281,7 @@
  },
  "deleteMessage|message_id": {
   "classification": "insufficient-evidence-downstream-validation",
-  "evidence": "get_message_id returns 0 when absent (Client.cpp:15729); downstream delegates check_message, get_message_id validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_message_id returns 0 when absent (Client.cpp:15729); downstream delegates check_message, get_message_id validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "deleteMessage|permissions": {
@@ -1326,7 +1326,7 @@
  },
  "deleteMessageReaction|message_id": {
   "classification": "insufficient-evidence-downstream-validation",
-  "evidence": "get_message_id returns 0 when absent (Client.cpp:15764); downstream delegates check_chat_no_fail, check_message, check_user_no_fail validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_message_id returns 0 when absent (Client.cpp:15764); downstream delegates check_chat_no_fail, check_message, check_user_no_fail validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "deleteMessageReaction|permissions": {
@@ -1426,7 +1426,7 @@
  },
  "deleteStory|story_id": {
   "classification": "doc-vs-impl-divergence-lenient-default",
-  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:15891: auto story_id = get_integer_arg(query.get(), \"story_id\", 0, 0, 1000000000);); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:15891: auto story_id = get_integer_arg(query.get(), \"story_id\", 0, 0, 1000000000);); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "deleteWebhook|allowed_updates": {
@@ -1581,7 +1581,7 @@
  },
  "editEphemeralMessageCaption|caption": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "editEphemeralMessageCaption|chat_id": {
@@ -1591,7 +1591,7 @@
  },
  "editEphemeralMessageCaption|ephemeral_message_id": {
   "classification": "doc-vs-impl-divergence-lenient-default",
-  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:15703: auto ephemeral_message_id = get_integer_arg(query.get(), \"ephemeral_message_id\",); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:15703: auto ephemeral_message_id = get_integer_arg(query.get(), \"ephemeral_message_id\",); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "editEphemeralMessageCaption|permissions": {
@@ -1636,7 +1636,7 @@
  },
  "editEphemeralMessageMedia|ephemeral_message_id": {
   "classification": "doc-vs-impl-divergence-lenient-default",
-  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:18280: auto ephemeral_message_id = get_integer_arg(query.get(), \"ephemeral_message_id\",); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:18280: auto ephemeral_message_id = get_integer_arg(query.get(), \"ephemeral_message_id\",); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "editEphemeralMessageMedia|live_photo": {
@@ -1696,7 +1696,7 @@
  },
  "editEphemeralMessageReplyMarkup|ephemeral_message_id": {
   "classification": "doc-vs-impl-divergence-lenient-default",
-  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:18280: auto ephemeral_message_id = get_integer_arg(query.get(), \"ephemeral_message_id\",); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:18280: auto ephemeral_message_id = get_integer_arg(query.get(), \"ephemeral_message_id\",); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "editEphemeralMessageReplyMarkup|permissions": {
@@ -1751,7 +1751,7 @@
  },
  "editEphemeralMessageText|ephemeral_message_id": {
   "classification": "doc-vs-impl-divergence-lenient-default",
-  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:18280: auto ephemeral_message_id = get_integer_arg(query.get(), \"ephemeral_message_id\",); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:18280: auto ephemeral_message_id = get_integer_arg(query.get(), \"ephemeral_message_id\",); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "editEphemeralMessageText|live_photo": {
@@ -1776,7 +1776,7 @@
  },
  "editEphemeralMessageText|text": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_input_message_text/4:other at Client.cpp:12636; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(link_preview_options, get_link_preview_options(query)); | return get_input_message_text(query->arg(\"text\").str(), std::move(link_preview_o | query->arg(\"parse_mode\").str(), get_input_entities(query, \"entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_input_message_text/4:other at Client.cpp:12636; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(link_preview_options, get_link_preview_options(query)); | return get_input_message_text(query->arg(\"text\").str(), std::move(link_preview_o | query->arg(\"parse_mode\").str(), get_input_entities(query, \"entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "editEphemeralMessageText|thumb": {
@@ -1821,7 +1821,7 @@
  },
  "editForumTopic|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "helper get_forum_topic_id/2:query at Client.cpp:16976 does not reject absent; documented required=true Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "helper get_forum_topic_id/2:query at Client.cpp:16976 does not reject absent; documented required=true Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "editForumTopic|permissions": {
@@ -1906,12 +1906,12 @@
  },
  "editMessageCaption|caption": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "editMessageCaption|inline_message_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15524; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | resolve_reply_markup_bot_usernames( Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15524; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | resolve_reply_markup_bot_usernames( Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "editMessageCaption|permissions": {
@@ -1961,7 +1961,7 @@
  },
  "editMessageChecklist|message_id": {
   "classification": "insufficient-evidence-downstream-validation",
-  "evidence": "get_message_id returns 0 when absent (Client.cpp:15569); downstream delegates check_business_connection_chat_id, check_message, get_input_checklist validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_message_id returns 0 when absent (Client.cpp:15569); downstream delegates check_business_connection_chat_id, check_message, get_input_checklist validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "editMessageChecklist|permissions": {
@@ -2006,7 +2006,7 @@
  },
  "editMessageLiveLocation|inline_message_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15425; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | resolve_reply_markup_bot_usernames( Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15425; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | resolve_reply_markup_bot_usernames( Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "editMessageLiveLocation|latitude": {
@@ -2061,7 +2061,7 @@
  },
  "editMessageMedia|inline_message_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15473; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | resolve_reply_markup_bot_usernames( Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15473; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | resolve_reply_markup_bot_usernames( Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "editMessageMedia|live_photo": {
@@ -2116,7 +2116,7 @@
  },
  "editMessageReplyMarkup|inline_message_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15645; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | resolve_reply_markup_bot_usernames( Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15645; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | resolve_reply_markup_bot_usernames( Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "editMessageReplyMarkup|permissions": {
@@ -2166,7 +2166,7 @@
  },
  "editMessageText|inline_message_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15367; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | resolve_reply_markup_bot_usernames( Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15367; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | resolve_reply_markup_bot_usernames( Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "editMessageText|live_photo": {
@@ -2191,7 +2191,7 @@
  },
  "editMessageText|text": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_input_message_text/4:other at Client.cpp:12636; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(link_preview_options, get_link_preview_options(query)); | return get_input_message_text(query->arg(\"text\").str(), std::move(link_preview_o | query->arg(\"parse_mode\").str(), get_input_entities(query, \"entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_input_message_text/4:other at Client.cpp:12636; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(link_preview_options, get_link_preview_options(query)); | return get_input_message_text(query->arg(\"text\").str(), std::move(link_preview_o | query->arg(\"parse_mode\").str(), get_input_entities(query, \"entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "editMessageText|thumb": {
@@ -2231,7 +2231,7 @@
  },
  "editMessageWidgetData|inline_message_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15611; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | auto request = make_object<td_api::editInlineMessageWidgetData>( Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15611; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | auto request = make_object<td_api::editInlineMessageWidgetData>( Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "editMessageWidgetData|permissions": {
@@ -2266,7 +2266,7 @@
  },
  "editStory|caption": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "editStory|content": {
@@ -2276,7 +2276,7 @@
  },
  "editStory|story_id": {
   "classification": "doc-vs-impl-divergence-lenient-default",
-  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:15878: auto story_id = get_integer_arg(query.get(), \"story_id\", 0, 0, 1000000000);); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:15878: auto story_id = get_integer_arg(query.get(), \"story_id\", 0, 0, 1000000000);); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "editUserStarSubscription|is_canceled": {
@@ -2386,7 +2386,7 @@
  },
  "forwardMessage|message_id": {
   "classification": "insufficient-evidence-downstream-validation",
-  "evidence": "get_message_id returns 0 when absent (Client.cpp:15144); downstream delegates check_message, do_send_message, get_integer_arg validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_message_id returns 0 when absent (Client.cpp:15144); downstream delegates check_message, do_send_message, get_integer_arg validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "forwardMessage|permissions": {
@@ -2701,7 +2701,7 @@
  },
  "getChatMenuButton|chat_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_user_id at Client.cpp:14604; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (query->has_arg(\"chat_id\")) { | TRY_RESULT(user_id, get_user_id(query.get(), \"chat_id\")); | check_user(user_id, std::move(query), [this, user_id](PromisedQueryPtr query) {",
+  "evidence": "documented optional but read via get_user_id at Client.cpp:14604; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (query->has_arg(\"chat_id\")) { | TRY_RESULT(user_id, get_user_id(query.get(), \"chat_id\")); | check_user(user_id, std::move(query), [this, user_id](PromisedQueryPtr query) { Stage 1.2 evidence downgrade: operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "getFile|file_id": {
@@ -2736,7 +2736,7 @@
  },
  "getGameHighScores|inline_message_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:16153; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | check_user_no_fail(user_id, std::move(query), Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:16153; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | check_user_no_fail(user_id, std::move(query), Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "getGameHighScores|permissions": {
@@ -2836,12 +2836,12 @@
  },
  "getUserPersonalChatMessages|limit": {
   "classification": "doc-vs-impl-divergence-lenient-default",
-  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:16744: auto limit = get_integer_arg(query.get(), \"limit\", 0, 0, 20);); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:16744: auto limit = get_integer_arg(query.get(), \"limit\", 0, 0, 20);); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "giftPremiumSubscription|month_count": {
   "classification": "doc-vs-impl-divergence-lenient-default",
-  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:16004: auto month_count = get_integer_arg(query.get(), \"month_count\", 0, 0, 1000);); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:16004: auto month_count = get_integer_arg(query.get(), \"month_count\", 0, 0, 1000);); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "giftPremiumSubscription|star_count": {
@@ -2966,7 +2966,7 @@
  },
  "pinChatMessage|message_id": {
   "classification": "insufficient-evidence-downstream-validation",
-  "evidence": "get_message_id returns 0 when absent (Client.cpp:16824); downstream delegates check_business_connection_chat_id, check_message, get_message_id validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_message_id returns 0 when absent (Client.cpp:16824); downstream delegates check_business_connection_chat_id, check_message, get_message_id validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "pinChatMessage|permissions": {
@@ -2981,7 +2981,7 @@
  },
  "postStory|active_period": {
   "classification": "doc-vs-impl-divergence-lenient-default",
-  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:15832: auto active_period = get_integer_arg(query.get(), \"active_period\", 0, 0, 1000000); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:15832: auto active_period = get_integer_arg(query.get(), \"active_period\", 0, 0, 1000000); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "postStory|business_connection_id": {
@@ -2991,7 +2991,7 @@
  },
  "postStory|caption": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "postStory|content": {
@@ -3056,7 +3056,7 @@
  },
  "readBusinessMessage|message_id": {
   "classification": "insufficient-evidence-downstream-validation",
-  "evidence": "get_message_id returns 0 when absent (Client.cpp:16449); downstream delegates check_business_connection_chat_id, get_message_id validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_message_id returns 0 when absent (Client.cpp:16449); downstream delegates check_business_connection_chat_id, get_message_id validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "removeBusinessAccountProfilePhoto|business_connection_id": {
@@ -3136,7 +3136,7 @@
  },
  "reopenForumTopic|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "helper get_forum_topic_id/2:query at Client.cpp:17005 does not reject absent; documented required=true Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "helper get_forum_topic_id/2:query at Client.cpp:17005 does not reject absent; documented required=true Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "reopenForumTopic|permissions": {
@@ -3246,7 +3246,7 @@
  },
  "repostStory|active_period": {
   "classification": "doc-vs-impl-divergence-lenient-default",
-  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:15855: auto active_period = get_integer_arg(query.get(), \"active_period\", 0, 0, 1000000); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:15855: auto active_period = get_integer_arg(query.get(), \"active_period\", 0, 0, 1000000); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "repostStory|business_connection_id": {
@@ -3471,7 +3471,7 @@
  },
  "sendAnimation|caption": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendAnimation|permissions": {
@@ -3541,7 +3541,7 @@
  },
  "sendAudio|caption": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendAudio|permissions": {
@@ -3881,7 +3881,7 @@
  },
  "sendDocument|caption": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendDocument|permissions": {
@@ -4041,7 +4041,7 @@
  },
  "sendGift|user_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_user_id at Client.cpp:15990; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: } else { | TRY_RESULT(user_id, get_user_id(query.get())); | check_user(user_id, std::move(query),",
+  "evidence": "documented optional but read via get_user_id at Client.cpp:15990; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: } else { | TRY_RESULT(user_id, get_user_id(query.get())); | check_user(user_id, std::move(query), Stage 1.2 evidence downgrade: operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendInvoice|action": {
@@ -4206,7 +4206,7 @@
  },
  "sendLivePhoto|caption": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendLivePhoto|permissions": {
@@ -4536,7 +4536,7 @@
  },
  "sendPaidMedia|caption": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendPaidMedia|chat_id": {
@@ -4591,7 +4591,7 @@
  },
  "sendPaidMedia|star_count": {
   "classification": "doc-vs-impl-divergence-lenient-default",
-  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:14848: int32 star_count = get_integer_arg(query.get(), \"star_count\", 0, 0, 1000000000);); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:14848: int32 star_count = get_integer_arg(query.get(), \"star_count\", 0, 0, 1000000000);); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendPaidMedia|thumb": {
@@ -4641,7 +4641,7 @@
  },
  "sendPhoto|caption": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendPhoto|permissions": {
@@ -4721,7 +4721,7 @@
  },
  "sendPoll|country_codes": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_strings at Client.cpp:14990; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: auto members_only = to_bool(query->arg(\"members_only\")); | TRY_RESULT(country_codes, get_strings(query.get(), 12, \"country_codes\")); | TRY_RESULT(media, get_input_poll_media(query.get(), \"media\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_strings at Client.cpp:14990; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: auto members_only = to_bool(query->arg(\"members_only\")); | TRY_RESULT(country_codes, get_strings(query.get(), 12, \"country_codes\")); | TRY_RESULT(media, get_input_poll_media(query.get(), \"media\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendPoll|description": {
@@ -5006,7 +5006,7 @@
  },
  "sendSharedWidget|caption": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendSharedWidget|chat_id": {
@@ -5241,7 +5241,7 @@
  },
  "sendVideo|caption": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendVideo|permissions": {
@@ -5376,7 +5376,7 @@
  },
  "sendVoice|caption": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendVoice|permissions": {
@@ -5446,7 +5446,7 @@
  },
  "sendWidget|caption": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_formatted_text at Client.cpp:12463; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: td::Result<td_api::object_ptr<td_api::formattedText>> Client::get_caption(const  | return get_formatted_text(query->arg(\"caption\").str(), query->arg(\"parse_mode\"). | get_input_entities(query, \"caption_entities\")); Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendWidget|chat_id": {
@@ -5666,7 +5666,7 @@
  },
  "setChatMenuButton|chat_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_user_id at Client.cpp:14618; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (query->has_arg(\"chat_id\")) { | TRY_RESULT(user_id, get_user_id(query.get(), \"chat_id\")); | check_user(user_id, std::move(query),",
+  "evidence": "documented optional but read via get_user_id at Client.cpp:14618; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (query->has_arg(\"chat_id\")) { | TRY_RESULT(user_id, get_user_id(query.get(), \"chat_id\")); | check_user(user_id, std::move(query), Stage 1.2 evidence downgrade: operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "setChatPermissions|action": {
@@ -5876,7 +5876,7 @@
  },
  "setGameScore|inline_message_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:16124; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | check_user_no_fail( Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:16124; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | check_user_no_fail( Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "setGameScore|permissions": {
@@ -5896,7 +5896,7 @@
  },
  "setManagedBotAccessSettings|added_user_ids": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_user_ids at Client.cpp:16048; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (is_restricted && query->has_arg(\"added_user_ids\")) { | TRY_RESULT_ASSIGN(added_user_ids, get_user_ids(query.get(), 10u, \"added_user_ids | }",
+  "evidence": "documented optional but read via get_user_ids at Client.cpp:16048; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (is_restricted && query->has_arg(\"added_user_ids\")) { | TRY_RESULT_ASSIGN(added_user_ids, get_user_ids(query.get(), 10u, \"added_user_ids | } Stage 1.2 evidence downgrade: operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "setManagedBotAccessSettings|is_access_restricted": {
@@ -5936,7 +5936,7 @@
  },
  "setMessageReaction|message_id": {
   "classification": "insufficient-evidence-downstream-validation",
-  "evidence": "get_message_id returns 0 when absent (Client.cpp:15339); downstream delegates check_message, get_message_id, get_reaction_types validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_message_id returns 0 when absent (Client.cpp:15339); downstream delegates check_message, get_message_id, get_reaction_types validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "setMessageReaction|permissions": {
@@ -6001,12 +6001,12 @@
  },
  "setStickerMaskPosition|mask_position": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_mask_position/2:query at Client.cpp:17669; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(input_file, get_sticker_input_file(query.get())); | TRY_RESULT(mask_position, get_mask_position(query.get(), \"mask_position\")); |  Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_mask_position/2:query at Client.cpp:17669; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: TRY_RESULT(input_file, get_sticker_input_file(query.get())); | TRY_RESULT(mask_position, get_mask_position(query.get(), \"mask_position\")); |  Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "setStickerPositionInSet|position": {
   "classification": "doc-vs-impl-divergence-lenient-default",
-  "evidence": "get_integer_arg applies default int:-1 when arg absent (Client.cpp:17616: int32 position = get_integer_arg(query.get(), \"position\", -1);); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_integer_arg applies default int:-1 when arg absent (Client.cpp:17616: int32 position = get_integer_arg(query.get(), \"position\", -1);); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "setStickerSetThumbnail|format": {
@@ -6081,7 +6081,7 @@
  },
  "stopMessageLiveLocation|inline_message_id": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15425; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | resolve_reply_markup_bot_usernames( Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_inline_message_id at Client.cpp:15425; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: if (chat_id.empty() && message_id == 0) { | TRY_RESULT(inline_message_id, get_inline_message_id(query.get())); | resolve_reply_markup_bot_usernames( Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "stopMessageLiveLocation|latitude": {
@@ -6146,7 +6146,7 @@
  },
  "stopPoll|message_id": {
   "classification": "insufficient-evidence-downstream-validation",
-  "evidence": "get_message_id returns 0 when absent (Client.cpp:15003); downstream delegates check_business_connection_chat_id, check_message, get_message_id validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_message_id returns 0 when absent (Client.cpp:15003); downstream delegates check_business_connection_chat_id, check_message, get_message_id validate message ids (0 sentinel rejected downstream in sampled handlers e.g. deleteMessage check_message) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "stopPoll|permissions": {
@@ -6166,7 +6166,7 @@
  },
  "transferBusinessAccountStars|star_count": {
   "classification": "doc-vs-impl-divergence-lenient-default",
-  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:16563: auto star_count = get_integer_arg(query.get(), \"star_count\", 0, 0, 1000000000);); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "get_integer_arg applies default int:0 when arg absent (Client.cpp:16563: auto star_count = get_integer_arg(query.get(), \"star_count\", 0, 0, 1000000000);); documented required=true - server accepts absence (downstream may still reject sentinel 0 values) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "transferGift|business_connection_id": {
@@ -6381,7 +6381,7 @@
  },
  "unpinAllForumTopicMessages|message_thread_id": {
   "classification": "insufficient-evidence",
-  "evidence": "helper get_forum_topic_id/2:query at Client.cpp:17029 does not reject absent; documented required=true Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "helper get_forum_topic_id/2:query at Client.cpp:17029 does not reject absent; documented required=true Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Different->Unknown(operational.contradiction), required:Different->Unknown(required.lenient-only) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "unpinAllForumTopicMessages|permissions": {

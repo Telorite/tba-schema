@@ -2008,7 +2008,19 @@ fn arg_properties(
             put(&mut props, extra, "NotApplicable", "no documented arg".into(), ev("na.no-documented-arg", "proven", vec![]));
         }
         put(&mut props, "dependencies", if dep_notes.is_empty() { "Unknown" } else { "Unknown" }, if dep_notes.is_empty() { "no inter-field dependency observed by pattern scan (absence unproven)".to_string() } else { dep_notes.join("; ") }, if dep_notes.is_empty() { ev("deps.none-unevidenced", "unknown", vec![]) } else { ev("deps.present", "unknown", dep_notes.iter().map(|n| format!("dep:{n}")).collect()) });
-        return (Value::Object(props), "Different".to_string());
+        let obj = Value::Object(props);
+        let verdicts: Vec<&str> = obj
+            .as_object()
+            .unwrap()
+            .values()
+            .filter_map(|v| v.get("verdict").and_then(|x| x.as_str()))
+            .collect();
+        let overall = verdict3(
+            verdicts.contains(&"Different"),
+            verdicts.contains(&"Unknown"),
+        )
+        .to_string();
+        return (obj, overall);
     }
     let d = da.unwrap();
     let doc_required = d.get("required").and_then(|v| v.as_bool()).unwrap_or(false);
@@ -2030,7 +2042,11 @@ fn arg_properties(
         } else if any_reject {
             put(&mut props, "required", "Unknown", format!("reject-kind reads present but none is the strong get_required_string_arg form: {:?}", helpers), ev("required.reject-kind", "unknown", refs_where(&|r| matches!(helper_kind.get(&s(r, "helper")).map(|k| k.as_str()), Some("reject") | Some("reject-if-empty")))));
         } else if all_lenient {
-            put(&mut props, "required", "Different", format!("only lenient reads {:?}; absent arg is defaulted/coerced server-side", helpers), ev("required.lenient-only", "proven", all_read_refs.clone()));
+            // Lenient-only reads do not prove divergence: the
+            // defaulted value may still be rejected downstream
+            // (manual layer: 16/32 such entries are
+            // insufficient-evidence). Heuristic Unknown.
+            put(&mut props, "required", "Unknown", format!("only lenient reads {:?}; absent arg is defaulted/coerced server-side (downstream rejection unevidenced)", helpers), ev("required.lenient-only", "heuristic", all_read_refs.clone()));
         } else {
             put(&mut props, "required", "Unknown", format!("no rejecting read among {:?}; validation may occur downstream (unevidenced here)", helpers), ev("required.no-reject-read", "unknown", all_read_refs.clone()));
         }
@@ -2289,14 +2305,19 @@ fn arg_properties(
             if any_reject {
                 "Equal"
             } else if all_lenient {
-                "Different"
+                // Lenient-only reads: downstream validation of
+                // the defaulted value is unevidenced here.
+                "Unknown"
             } else if td_dialog_validated || td_amount_validated {
                 "Equal"
             } else {
                 "Unknown"
             }
         } else if any_reject && kinds.iter().all(|k| k == "reject" || k == "reject-if-empty") {
-            "Different"
+            // Rejecting reads may be conditional (manual layer:
+            // all 35 such branch-A entries are
+            // conditional-call-either-or): heuristic Unknown.
+            "Unknown"
         } else if any_reject {
             "Unknown"
         } else if reads.is_empty() {
@@ -2319,8 +2340,10 @@ fn arg_properties(
                 ("operational.reject-present", "proven", refs_where(&|r| matches!(helper_kind.get(&s(r, "helper")).map(|k| k.as_str()), Some("reject") | Some("reject-if-empty"))))
             } else if verdict == "Unknown" && !expected_reject && !reads.is_empty() && traversal_complete && !any_reject {
                 ("operational.complete-absence", "heuristic", { let mut v = attestation_refs.clone(); v.extend(all_read_refs.iter().cloned()); v })
+            } else if verdict == "Unknown" && (all_lenient || (any_reject && !expected_reject)) {
+                ("operational.contradiction", "heuristic", all_read_refs.clone())
             } else if verdict == "Different" {
-                ("operational.contradiction", "proven", all_read_refs.clone())
+                ("operational.contradiction", "heuristic", all_read_refs.clone())
             } else {
                 ("operational.unevidenced", "unknown", all_read_refs.clone())
             };

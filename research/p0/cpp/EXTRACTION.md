@@ -453,9 +453,12 @@ target/debug/compare \
   verdict allowlist, parseable @line refs and a
   rule-by-property matrix. Rules resting on global
   attestation (complete-absence x2 props), pattern-scan
-  absence (deps.none) or downstream-only attribution
-  (presence.undocumented) are Unknown/heuristic until
-  per-method evidence exists (Stage 1.3/1.4). Method-assessment
+  absence (deps.none), downstream-only attribution
+  (presence.undocumented), lenient-only reads without
+  downstream sentinel evidence (required.lenient-only)
+  or potentially-conditional rejecting reads
+  (operational.contradiction) are Unknown/heuristic
+  until per-method evidence exists (Stage 1.3/1.4). Method-assessment
   properties (tl_field_types/tl_schema/return_type/multipart)
   do not carry evidence objects yet - follow-up in the same
   layer. Bounds min/max sub-verdicts likewise share the
