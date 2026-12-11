@@ -243,6 +243,10 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
              "args": [arg("mode_flag", json!({"kind": "bool"}))]},
             {"name": "fakeLocalForwardedDown", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("mode_flag", json!({"kind": "bool"}))]},
+            {"name": "fakeLocalShortCompanion", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("mode_flag", json!({"kind": "bool"}))]},
+            {"name": "fakeLocalArityZero", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("mode_flag", json!({"kind": "bool"}))]},
             {"name": "fakeLocalShortTrace", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("mode_flag", json!({"kind": "bool"}))]},
             {"name": "fakeLocalDownBlocks", "hasMultipart": false, "return_type": {"kind": "bool"},
@@ -359,6 +363,30 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     let fake_stem_array = {
         let mut m = om("fakestemarray", json!([]), json!([]));
         m["response_serializers"] = json!(["JsonMessages"]);
+        m
+    };
+    let fake_local_short_companion = {
+        let mut m = om("fakelocalshortcompanion", json!([]), json!([]));
+        m["arg_reads"] = json!([{"field": "mode_flag", "helper": "to_bool",
+            "args": ["ref:query", "str:mode_flag"], "line": 3, "via": ""}]);
+        m["primary_request_types"] = json!(["fakeLocalInfo"]);
+        // Full direct proven construction PLUS a downstream
+        // short (empty-trace) companion of the same ctor:
+        // incomplete trace blocks the mint (M60 discriminator).
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeLocalInfo", "line": 4, "direct": true, "sig": [], "fields": [""]},
+            {"ctor": "fakeLocalInfo", "line": 5, "direct": false, "sig": ["JsonObject&"], "fields": []}]);
+        m["call_sigs"] = json!([{"callee": "get_fakeLocalInfo", "arg0_type": "Query*"}]);
+        m
+    };
+    let fake_local_arity_zero = {
+        let mut m = om("fakelocalarityzero", json!([]), json!([]));
+        m["arg_reads"] = json!([{"field": "mode_flag", "helper": "to_bool",
+            "args": ["ref:query", "str:mode_flag"], "line": 3, "via": ""}]);
+        m["primary_request_types"] = json!(["fakeZeroCtor"]);
+        // Zero-field ctor: direct [] trace is a complete trace.
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeZeroCtor", "line": 4, "direct": true, "sig": [], "fields": []}]);
         m
     };
     let fake_local_short_trace = {
@@ -605,12 +633,15 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             fake_local_forwarded_direct,
             fake_local_empty_fields,
             fake_local_short_trace,
+            fake_local_short_companion,
+            fake_local_arity_zero,
             fake_local_down_blocks,
             fake_stem_tl,
             fake_stem_array
         ],
         "serializers": [{"class": "JsonFakeThings", "store_kind": "array", "fields": []}, {"class": "JsonMessages", "store_kind": "array", "fields": []}],
         "tl_constructors": [
+            ctor("fakeZeroCtor", json!([])),
             ctor("fakeArr", json!([{"name": "ids", "ty": "vector<int53>"}])),
             ctor("fakeOrGate", json!([{"name": "chat_id", "ty": "int53"}])),
             ctor("fakeOrNoGate", json!([{"name": "chat_id", "ty": "int53"}])),
@@ -701,6 +732,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeLocalForwardedDirect", "tl_field_types"), "Unknown", "direct construction with named-origin field blocks local-consumption NA");
     assert_eq!(verdict("fakeLocalEmptyFields", "tl_field_types"), "Unknown", "empty construction trace must not mint vacuous NA");
     assert_eq!(verdict("fakeLocalShortTrace", "tl_field_types"), "Unknown", "short construction trace (len<arity) must not mint NA");
+    assert_eq!(verdict("fakeLocalShortCompanion", "tl_field_types"), "Unknown", "short companion construction must block local-consumption NA");
+    assert_eq!(verdict("fakeLocalArityZero", "tl_field_types"), "NotApplicable", "zero-field ctor with complete direct empty trace mints NA");
     assert_eq!(verdict("fakeLocalDownBlocks", "tl_field_types"), "Unknown", "downstream forwarded trace blocks local-consumption NA even with direct proven construction");
     assert_eq!(verdict("fakeStemTl", "return_type"), "Unknown", "vector<FakeThing> must not credit array[FakeThingId] via TL stem rule");
     assert_eq!(verdict("fakeLocalWrongSigProven", "tl_field_types"), "Unknown", "wrong-sig downstream construction (direct=false) must not mint local-consumption NA");

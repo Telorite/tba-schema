@@ -1366,6 +1366,16 @@ fn main() {
                                             continue;
                                         }
                                         let fields = arr(pc, "fields");
+                                        // Incomplete traces prove
+                                        // nothing in either direction:
+                                        // a same-ctor construction
+                                        // whose trace does not cover
+                                        // the full ctor arity could
+                                        // hide forwarding in untraced
+                                        // positions, so it blocks.
+                                        if fields.len() != ctor_arity {
+                                            no_forwarded_trace = false;
+                                        }
                                         for f in &fields {
                                             if f.as_str() != Some("") {
                                                 no_forwarded_trace = false;
@@ -1376,7 +1386,6 @@ fn main() {
                                             .and_then(|v| v.as_bool())
                                             == Some(true);
                                         if direct
-                                            && !fields.is_empty()
                                             && fields.len() == ctor_arity
                                             && fields.iter().all(|f| f.as_str() == Some(""))
                                         {

@@ -2508,8 +2508,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -2545,13 +2545,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {
@@ -26032,13 +26032,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:14384:11)",
-          "families": "slice+other+other"
-        },
-        {
-          "callee": "create_actor",
-          "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:14391:42)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -26292,12 +26286,6 @@
           "arg0_type": "Slice",
           "typesig": "Slice",
           "families": "slice"
-        },
-        {
-          "callee": "create_actor",
-          "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
-          "families": "slice+other+other"
         },
         {
           "callee": "get_closing_error",
@@ -31612,8 +31600,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -32243,7 +32231,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -32309,20 +32297,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -32332,8 +32308,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -34031,8 +34007,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:15109:21)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:15109:21)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -34596,7 +34572,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -34662,20 +34638,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -34709,8 +34673,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -41809,8 +41773,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -41846,13 +41810,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {
@@ -104602,8 +104566,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -105449,7 +105413,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -105515,20 +105479,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -105538,8 +105490,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -107183,8 +107135,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:15175:21)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:15175:21)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -107748,7 +107700,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -107814,20 +107766,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -107861,8 +107801,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -116860,8 +116800,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -116897,13 +116837,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {
@@ -120245,8 +120185,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -120282,13 +120222,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {
@@ -121055,8 +120995,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -121092,13 +121032,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {
@@ -126338,8 +126278,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -126375,13 +126315,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {
@@ -127298,8 +127238,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -127335,13 +127275,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {
@@ -128147,8 +128087,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -128184,13 +128124,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {
@@ -129007,8 +128947,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -129044,13 +128984,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {
@@ -130462,8 +130402,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -130493,13 +130433,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {
@@ -134354,13 +134294,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:14384:11)",
-          "families": "slice+other+other"
-        },
-        {
-          "callee": "create_actor",
-          "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:14391:42)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -134614,12 +134548,6 @@
           "arg0_type": "Slice",
           "typesig": "Slice",
           "families": "slice"
-        },
-        {
-          "callee": "create_actor",
-          "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
-          "families": "slice+other+other"
         },
         {
           "callee": "get_closing_error",
@@ -145775,8 +145703,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -145812,13 +145740,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {
@@ -147106,8 +147034,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -147143,13 +147071,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {
@@ -160843,8 +160771,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -161498,7 +161426,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -161564,20 +161492,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -161587,8 +161503,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -165486,8 +165402,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -166153,7 +166069,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -166219,20 +166135,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -166242,8 +166146,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -171390,8 +171294,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -172075,7 +171979,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -172141,20 +172045,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -172164,8 +172056,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -175200,8 +175092,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -176407,7 +176299,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -176473,20 +176365,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -176496,8 +176376,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -179671,8 +179551,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -180902,7 +180782,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -180968,20 +180848,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -180991,8 +180859,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -184713,8 +184581,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -185374,7 +185242,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -185440,20 +185308,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -185463,8 +185319,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -188570,8 +188426,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -189777,7 +189633,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -189843,20 +189699,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -189866,8 +189710,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -192250,8 +192094,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -192281,13 +192125,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {
@@ -196038,8 +195882,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -196669,7 +196513,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -196735,20 +196579,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -196758,8 +196590,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -200776,8 +200608,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -201437,7 +201269,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -201503,20 +201335,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -201526,8 +201346,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -204756,8 +204576,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -205963,7 +205783,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -206029,20 +205849,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -206052,8 +205860,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -209178,8 +208986,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:15246:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:15246:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -210517,7 +210325,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -210583,20 +210391,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -210606,8 +210402,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -214269,7 +214065,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -214388,8 +214184,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -215097,20 +214893,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -215120,8 +214904,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -220951,8 +220735,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -221594,7 +221378,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -221660,20 +221444,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -221683,8 +221455,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -225517,8 +225289,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -226178,7 +225950,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -226244,20 +226016,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -226267,8 +226027,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -230928,8 +230688,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -231523,7 +231283,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -231589,20 +231349,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -231612,8 +231360,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -237332,7 +237080,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -237451,8 +237199,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -237932,20 +237680,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -237955,8 +237691,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -246144,8 +245880,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -246817,7 +246553,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -246883,20 +246619,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -246906,8 +246630,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -250100,8 +249824,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -251301,7 +251025,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -251367,20 +251091,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -251390,8 +251102,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -254495,8 +254207,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -255702,7 +255414,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -255768,20 +255480,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -255791,8 +255491,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -259630,8 +259330,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -260285,7 +259985,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -260351,20 +260051,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -260374,8 +260062,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -263786,8 +263474,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -264963,7 +264651,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -265029,20 +264717,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -265052,8 +264728,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -268834,8 +268510,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -269501,7 +269177,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -269567,20 +269243,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -269590,8 +269254,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -273254,8 +272918,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18185:27)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -273927,7 +273591,7 @@
         {
           "callee": "create_actor",
           "arg0_type": "Slice",
-          "typesig": "Slice+double+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:18337:77)",
+          "typesig": "Slice+double+",
           "families": "slice+other+other"
         },
         {
@@ -273993,20 +273657,8 @@
         {
           "callee": "make_unique",
           "arg0_type": "telegram_bot_api::Client*",
-          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "typesig": "telegram_bot_api::Client*+int64+int64+bool+char[22]+typenamestd::remove_reference<std::unique_ptr<telegram_bot_api::Query,telegram_bot_api::PromiseDeleter>>::type+typenamestd::remove_reference<>::type",
           "families": "other+other+other+other+other+query+other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)",
-          "families": "other"
-        },
-        {
-          "callee": "move",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9728:39)",
-          "families": "other"
         },
         {
           "callee": "move",
@@ -274016,8 +273668,8 @@
         },
         {
           "callee": "move",
-          "arg0_type": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
-          "typesig": "typenamestd::remove_reference<(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9701:13)>::type",
+          "arg0_type": "typenamestd::remove_reference<>::type",
+          "typesig": "typenamestd::remove_reference<>::type",
           "families": "other"
         },
         {
@@ -281602,8 +281254,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -281639,13 +281291,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {
@@ -288453,8 +288105,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -288496,13 +288148,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {
@@ -294415,8 +294067,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -294452,13 +294104,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {
@@ -297133,8 +296785,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -297170,13 +296822,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {
@@ -298174,8 +297826,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -298211,13 +297863,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {
@@ -299174,8 +298826,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -299211,13 +298863,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {
@@ -316094,8 +315746,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -316131,13 +315783,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {
@@ -319349,8 +319001,8 @@
         },
         {
           "callee": "lambda",
-          "arg0_type": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
-          "typesig": "(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9321:34)",
+          "arg0_type": "",
+          "typesig": "",
           "families": "other"
         },
         {
@@ -319380,13 +319032,13 @@
         {
           "callee": "remove_if",
           "arg0_type": "td::vector<int64>",
-          "typesig": "td::vector<int64>+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9311:27)",
+          "typesig": "td::vector<int64>+",
           "families": "other+other"
         },
         {
           "callee": "send_lambda",
           "arg0_type": "ActorRef",
-          "typesig": "ActorRef+(lambdaat/tmp/opencode/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp:9323:35)",
+          "typesig": "ActorRef+",
           "families": "other+other"
         },
         {

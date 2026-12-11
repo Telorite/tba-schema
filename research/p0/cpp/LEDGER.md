@@ -96,7 +96,7 @@ pre-recorded so they are not later "fixed back":
 
 | # | Task | Acceptance | Status |
 |---|------|-----------|--------|
-| S1.1 | Regenerate IR/diff in commit; per-method `ser_array_match`; corpus dedupe; remove dead run.py defs | Verifier FAIL items closed; 0 unjustified flips | implemented, awaiting re-verification |
+| S1.1 | Regenerate IR/diff in commit; per-method `ser_array_match`; corpus dedupe; remove dead run.py defs | Verifier FAIL items closed; 0 unjustified flips | done (e621612..c5a53ec, re-review in progress) |
 | S1.2 | Typed Evidence/Proof layer + independent checker: every Equal/NA carries a checkable evidence object (proven/heuristic/unknown separated) | evidence types in comparator; heuristic matches never produce Equal; checker validates evidence objects independently of verdict logic | plan review pending |
 | S1.3 | Positive completeness attestation per method/property/branch (not global boolean): unknown helper, missing definition, unresolved call/origin block the corresponding proofs | attestation fields in IR; gates consume them; synthetics for blocked cases | plan review pending |
 | S1.4 | ValueOrigin soundness: ProvenIndependent only with assignment-level proof (member access alone is NOT proof); Unknown blocks non-forwarding | extractor emits origin enum; comparator NA requires ProvenIndependent for every field | plan review pending |

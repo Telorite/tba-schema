@@ -1056,7 +1056,23 @@ fn td_api_type_names(qt: &str) -> Vec<String> {
 }
 
 fn normalize_type_sig(qt: &str) -> String {
-    qt.replace("const ", "")
+    // Strip Clang lambda location annotations
+    // ("(lambda at /checkout/path/File.cpp:LL:CC)") so
+    // type signatures never embed checkout paths (the IR
+    // must be reproducible across checkout locations).
+    let mut s = qt.to_string();
+    while let Some(pos) = s.find("(lambda") {
+        match s[pos..].find(')') {
+            Some(off) => {
+                s.replace_range(pos..=pos + off, "");
+            }
+            None => {
+                s.truncate(pos);
+                break;
+            }
+        }
+    }
+    s.replace("const ", "")
         .replace('&', "")
         .split_whitespace()
         .collect::<Vec<_>>()
@@ -1492,7 +1508,7 @@ fn handler_facts_from_objs_cm(
         // composite initializers (make_object<...> aggregating
         // several fields) bind NOTHING - their sub-args belong to
         // sub-objects, not to the variable being bound.
-        let arg_literal = |node: &Value| -> Option<String> {
+        let arg_literal_inner = |node: &Value| -> Option<String> {
             fn unwrap_shallow<'a>(mut v: &'a Value) -> &'a Value {
                 loop {
                     match kind(v) {
@@ -1661,6 +1677,15 @@ fn handler_facts_from_objs_cm(
                 return None;
             }
             None
+        };
+        // Choke point: an empty string literal (arg("")) is
+        // NEVER a field-name binding. Some("") is reserved
+        // for the ProvenIndependent sentinel in trace results;
+        // letting arg_literal mint it would make unresolved
+        // origins indistinguishable from proven-independent
+        // ones (review A probes: .str()/inline/to_double paths).
+        let arg_literal = |node: &Value| -> Option<String> {
+            arg_literal_inner(node).filter(|x| !x.is_empty())
         };
         let mut converter_bound: BTreeSet<String> = BTreeSet::new();
         for n in &nodes {
@@ -2009,7 +2034,9 @@ fn handler_facts_from_objs_cm(
                             if kind(x) == "DeclRefExpr" {
                                 if let Some(rname) = decl_ref_name(x) {
                                     if let Some(f) = var_field.get(&rname) {
-                                        return Some(f.clone());
+                                        if !f.is_empty() {
+                                            return Some(f.clone());
+                                        }
                                     }
                                 }
                             }
@@ -2149,7 +2176,7 @@ fn handler_facts_from_objs_cm(
                     if kind(x) == "DeclRefExpr" {
                         if let Some(rname) = decl_ref_name(x) {
                             if let Some(f) = var_field.get(&rname) {
-                                if !out.contains(f) {
+                                if !f.is_empty() && !out.contains(f) {
                                     out.push(f.clone());
                                 }
                             }
@@ -5593,6 +5620,49 @@ void Client::answer_only(PromisedQueryPtr query) {
         assert!(live.guards.contains(&"live_period".to_string()), "then-branch guards: {:?}", live.guards);
         let plain = facts.primary_constructions.iter().find(|c| c.ctor == "inputMessageLocation").expect("plain construction");
         assert!(plain.guards.is_empty(), "else-branch has no positive guard: {:?}", plain.guards);
+    }
+
+    #[test]
+    fn empty_string_literal_never_mints_proven_independent() {
+        // arg("") must never produce the ProvenIndependent
+        // sentinel Some("") in construction fields (review A
+        // execution probes: .str() branch, inline arg, and
+        // to_double recursion all minted it pre-fix).
+        let send = |ctor: &str, arg: Value| {
+            call("send_request", vec![
+                json!({"kind": "CallExpr", "type": {"qualType": format!("td::object_ptr<td::td_api::{ctor}>")}, "inner": [
+                    {"kind": "DeclRefExpr", "referencedDecl": {"name": "make_object"}},
+                    arg
+                ]}),
+                declref("cb")
+            ])
+        };
+        let fixture = vec![json!({"kind": "CXXMethodDecl", "name": "process_x", "inner": [
+            {"kind": "ParmVarDecl", "name": "query", "type": {"qualType": "Query *"}},
+            {"kind": "CompoundStmt", "inner": [
+                // v bound via arg("") empty literal
+                {"kind": "DeclStmt", "inner": [
+                    {"kind": "VarDecl", "name": "v", "inner": [
+                        call("arg", vec![declref("query"), strlit("")])
+                    ]}
+                ]},
+                // inline arg("")
+                send("getSentinelInline", call("arg", vec![declref("query"), strlit("")])),
+                // to_double(arg(""))
+                send("getSentinelDouble", call("to_double", vec![call("arg", vec![declref("query"), strlit("")])])),
+                // .str() on the empty-bound var
+                send("getSentinelStr", call("str", vec![declref("v")])),
+                // control: literal 1 stays ProvenIndependent
+                send("getSentinelLit", intlit("1"))
+            ]}
+        ]})];
+        let facts = handler_facts_from_objs(&fixture, &HashMap::new(), &BTreeMap::new(), &|_| None);
+        let field = |ctor: &str| facts.primary_constructions.iter().find(|c| c.ctor == ctor)
+            .map(|c| c.fields.first().cloned()).unwrap_or_else(|| panic!("missing {ctor}"));
+        assert_eq!(field("getSentinelInline"), Some(None), "inline arg(\"\") must stay Unknown");
+        assert_eq!(field("getSentinelDouble"), Some(None), "to_double(arg(\"\")) must stay Unknown");
+        assert_eq!(field("getSentinelStr"), Some(None), ".str() on empty-bound var must stay Unknown");
+        assert_eq!(field("getSentinelLit"), Some(Some("".to_string())), "integer literal stays ProvenIndependent");
     }
 
     #[test]
