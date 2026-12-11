@@ -218,13 +218,16 @@ target/debug/compare \
   object diffs now 429, manual layer 2,356 entries, object
   partition unchanged at 170+116+101+39=426.)
   TL schema
-  property: Equal 83 / Unknown 111 (presence subset); per-field
+  property: Equal 82 / Unknown 112 (presence subset); per-field
   TL type compatibility Equal 153 / Different 0 / Unknown 41.
   The matched ctor is chosen by documented-arg overlap with
   tiered preference for primary constructions actually
   dispatched via send_request/do_send_request/do_send_message
-  (primary_request_types, merged through downstream
-  delegates), then td_api types referenced by call/construct
+  (primary_request_types: outermost make_object in the
+  handler body only - nested payload constructions and
+  downstream gate-lookup/envelope dispatches are excluded,
+  after an audit found both polluting the tier), then td_api
+  types referenced by call/construct
   nodes in the handler's own body (direct_request_types -
   includes delegate call return types such as get_caption's
   formattedText, which simply lose the overlap vote),

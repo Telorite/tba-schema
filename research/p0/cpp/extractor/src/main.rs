@@ -1002,11 +1002,28 @@ fn handler_facts_from_objs(
             continue;
         }
         let Some(first_arg) = n.get("inner").and_then(|i| i.as_array()).and_then(|a| a.get(1)) else { continue };
-        let mut sub = Vec::new();
-        walk(first_arg, &mut sub);
-        for x in sub {
-            if callee_name(x).as_deref() == Some("make_object") {
-                let qt = x
+        // Only the OUTERMOST make_object is the dispatched request;
+        // nested constructions (messageSenderChat arguments etc.)
+        // are payloads, not primaries. Conditional branches may
+        // yield several outermost candidates at the same depth.
+        fn collect_outermost_make_object(v: &Value, depth: usize, best: &mut Option<usize>, out: &mut Vec<String>) {
+            // Genuine make_object CALLS only: wrapper exprs
+            // (MaterializeTemporary/CXXBind/ImplicitCast) also
+            // yield callee_name=="make_object" via their subtree
+            // and poison the depth comparison with Function-typed
+            // conversion wrappers.
+            let is_make = matches!(kind(v), "CallExpr" | "CXXMemberCallExpr")
+                && callee_name(v).as_deref() == Some("make_object");
+            if is_make {
+                match best {
+                    Some(b) if depth > *b => return,
+                    Some(b) if depth == *b => {}
+                    _ => {
+                        *best = Some(depth);
+                        out.clear();
+                    }
+                }
+                let qt = v
                     .get("type")
                     .and_then(|t| t.get("qualType"))
                     .and_then(|q| q.as_str())
@@ -1018,10 +1035,30 @@ fn handler_facts_from_objs(
                         .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
                         .collect();
                     if !name.is_empty() && name != "Function" && name != "Object" && name != "object_ptr" {
-                        primary_request_types.insert(name);
+                        out.push(name);
                     }
                 }
+                return;
             }
+            match v {
+                Value::Object(m) => {
+                    for x in m.values() {
+                        collect_outermost_make_object(x, depth + 1, best, out);
+                    }
+                }
+                Value::Array(a) => {
+                    for x in a {
+                        collect_outermost_make_object(x, depth + 1, best, out);
+                    }
+                }
+                _ => {}
+            }
+        }
+        let mut best_depth: Option<usize> = None;
+        let mut outermost: Vec<String> = Vec::new();
+        collect_outermost_make_object(first_arg, 0, &mut best_depth, &mut outermost);
+        for name in outermost {
+            primary_request_types.insert(name);
         }
     }
 
@@ -2169,7 +2206,7 @@ fn main() {
     // reachable from each handler, attributed via the chain.
     {
         use std::collections::HashMap as StdMap;
-        let mut fn_cache: StdMap<String, (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>)> = StdMap::new();
+        let mut fn_cache: StdMap<String, (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>)> = StdMap::new();
         let collect_delegates = |methods: &[MethodFact]| -> Vec<String> {
             let mut set = BTreeSet::new();
             for m in methods {
@@ -2196,16 +2233,16 @@ fn main() {
             frontier.clear();
             let results = parallel_map(wanted, 8, |callee| {
                 let (facts, diags) = handler_facts(&ctx, callee, &helper_kind, &consts);
-                (callee.clone(), facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, facts.primary_request_types, diags)
+                (callee.clone(), facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, diags)
             });
-            for (callee, reads, dels, reqs, sers, cbs, aks, prs, diags) in results {
+            for (callee, reads, dels, reqs, sers, cbs, aks, diags) in results {
                 diagnostics.extend(diags);
                 for d in &dels {
                     if !fn_cache.contains_key(d) {
                         frontier.insert(d.clone());
                     }
                 }
-                fn_cache.insert(callee, (reads, dels, reqs, sers, cbs, aks, prs));
+                fn_cache.insert(callee, (reads, dels, reqs, sers, cbs, aks));
             }
         }
         if !frontier.is_empty() {
@@ -2225,7 +2262,7 @@ fn main() {
                 if !visited.insert(callee.clone()) {
                     continue;
                 }
-                if let Some((reads, dels, reqs, sers, cbs, aks, prs)) = fn_cache.get(&callee) {
+                if let Some((reads, dels, reqs, sers, cbs, aks)) = fn_cache.get(&callee) {
                     // Delegate-reachable callbacks (e.g. copyMessage
                     // -> do_send_message -> TdOnSendMessageCallback)
                     // seed the callback BFS below.
@@ -2237,11 +2274,6 @@ fn main() {
                     for ak in aks {
                         if !m.answer_kinds.contains(ak) {
                             m.answer_kinds.push(ak.clone());
-                        }
-                    }
-                    for pr in prs {
-                        if !m.primary_request_types.contains(pr) {
-                            m.primary_request_types.push(pr.clone());
                         }
                     }
                     for r in reqs {
@@ -3086,8 +3118,14 @@ void Client::answer_only(PromisedQueryPtr query) {
         };
         let fixture = vec![json!({"kind": "CXXMethodDecl", "name": "process_x", "inner": [
             {"kind": "CompoundStmt", "inner": [
+                // Nested make_object (messageSenderChat payload) must
+                // NOT become primary; only the outermost dispatched
+                // construction (banChatMember) counts.
                 call("send_request", vec![
-                    make_obj("td::object_ptr<td::td_api::banChatMember>"),
+                    json!({"kind": "CallExpr", "type": {"qualType": "td::object_ptr<td::td_api::banChatMember>"}, "inner": [
+                        {"kind": "DeclRefExpr", "referencedDecl": {"name": "make_object"}},
+                        make_obj("td::object_ptr<td::td_api::messageSenderChat>")
+                    ]}),
                     declref("callback")
                 ]),
                 call("do_send_message", vec![
@@ -3100,6 +3138,7 @@ void Client::answer_only(PromisedQueryPtr query) {
         ]})];
         let facts = handler_facts_from_objs(&fixture, &HashMap::new(), &BTreeMap::new(), &|_| None);
         assert!(facts.primary_request_types.contains(&"banChatMember".to_string()), "{:?}", facts.primary_request_types);
+        assert!(!facts.primary_request_types.contains(&"messageSenderChat".to_string()), "nested payload construction must not be primary: {:?}", facts.primary_request_types);
         assert!(facts.primary_request_types.contains(&"inputMessageText".to_string()), "{:?}", facts.primary_request_types);
         assert!(!facts.primary_request_types.contains(&"formattedText".to_string()), "undispatched construction must not be primary: {:?}", facts.primary_request_types);
     }

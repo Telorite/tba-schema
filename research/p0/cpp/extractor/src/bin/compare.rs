@@ -51,7 +51,8 @@ fn observed_int(repr: &str) -> Option<i64> {
 
 /// Select the ctor with the unique maximum documented-arg
 /// overlap; ties are ambiguous selection and yield None.
-fn pick_unique_max_ctor<'x>(pool: &[&'x Value], doc_arg_names: &[String]) -> Option<&'x Value> {
+/// Returns (ctor, overlap).
+fn pick_unique_max_ctor<'x>(pool: &[&'x Value], doc_arg_names: &[String]) -> Option<(&'x Value, usize)> {
     let mut best: Option<(&Value, usize)> = None;
     let mut tied = false;
     for &c in pool {
@@ -73,7 +74,7 @@ fn pick_unique_max_ctor<'x>(pool: &[&'x Value], doc_arg_names: &[String]) -> Opt
     if tied {
         None
     } else {
-        best.map(|(c, _)| c)
+        best
     }
 }
 
@@ -445,23 +446,31 @@ fn main() {
                             // Tier 0: primary constructions actually
                             // dispatched via send_request/do_send_*
                             // (extractor evidence, breaks overlap ties
-                            // among referenced types). Tie there falls
-                            // through to the direct tier.
+                            // among referenced types). The primary
+                            // pick wins overlap ties against the
+                            // direct tier, but a zero-overlap primary
+                            // (envelope input* wrapper) does not block
+                            // a direct ctor with real overlap.
                             let primary = ctors_of("primary_request_types");
                             let primary_pick = if primary.is_empty() {
                                 None
                             } else {
                                 pick_unique_max_ctor(&primary, &doc_arg_names)
                             };
-                            if primary_pick.is_some() {
-                                primary_pick
+                            let direct = ctors_of("direct_request_types");
+                            let direct_pick = if direct.is_empty() {
+                                None
                             } else {
-                                let direct = ctors_of("direct_request_types");
-                                if !direct.is_empty() {
-                                    pick_unique_max_ctor(&direct, &doc_arg_names)
-                                } else {
+                                pick_unique_max_ctor(&direct, &doc_arg_names)
+                            };
+                            match (primary_pick, direct_pick) {
+                                (Some((pc, pov)), Some((_, dov))) if pov >= dov => Some(pc),
+                                (Some((pc, _)), None) => Some(pc),
+                                (_, Some((dc, _))) => Some(dc),
+                                (Some((pc, _)), None) => Some(pc),
+                                _ => {
                                     let pool = ctors_of("request_types");
-                                    pick_unique_max_ctor(&pool, &doc_arg_names)
+                                    pick_unique_max_ctor(&pool, &doc_arg_names).map(|(c, _)| c)
                                 }
                             }
                         }
