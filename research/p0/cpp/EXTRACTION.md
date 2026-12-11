@@ -477,7 +477,18 @@ target/debug/compare \
   provenance-only by construction (their sole literal
   reject validates only_for_self mode, excluded from
   credit by ctor), while forum rights rejects credit
-  chat_id operational for the forum methods. The
+  chat_id operational for the forum methods. Invite-link
+  constructors (`createChatInviteLink`/
+  `createChatSubscriptionInviteLink`/
+  `replacePrimaryChatInviteLink` -> export_dialog_invite_link
+  (+impl hop with no literal rejects),
+  `editChatInviteLink`/`editChatSubscriptionInviteLink` ->
+  edit_dialog_invite_link, `revokeChatInviteLink` ->
+  revoke_dialog_invite_link) are provenance-only like pin:
+  their literal rejects validate pricing/member-limit/
+  link text, dialog validation is the non-literal
+  can_manage_dialog_invite_links check, so no credit
+  fires. The
   trace extends deeper along the Channel paths:
   set_channel_participant_status, then its impl and
   restrict_channel_participant (recorded under `deeper`,

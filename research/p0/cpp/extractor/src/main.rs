@@ -596,6 +596,8 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
     let ftm_text = std::fs::read_to_string(server.join(ftm_rel)).unwrap_or_default();
     let dm_rel = "td/td/telegram/DialogManager.cpp";
     let dm_text = std::fs::read_to_string(server.join(dm_rel)).unwrap_or_default();
+    let dil_rel = "td/td/telegram/DialogInviteLinkManager.cpp";
+    let dil_text = std::fs::read_to_string(server.join(dil_rel)).unwrap_or_default();
     // (tl_ctor, td_function, Requests anchor, source text, is_ban_class)
     // (tl_ctor, td_function, Requests anchor, source file,
     // with_deeper) - deeper hops are traced for the ban class
@@ -605,7 +607,7 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
     // edit paths go through other actors (Requests.cpp
     // EditMessageChecklistRequest, WidgetManager) and are
     // outside this bounded class.
-    let classes: [(&str, &str, &str, &str, bool); 25] = [
+    let classes: [(&str, &str, &str, &str, bool); 31] = [
         ("banChatMember", "DialogParticipantManager::ban_dialog_participant", "const td_api::banChatMember &request", dpm_rel, true),
         ("setChatMemberStatus", "DialogParticipantManager::set_dialog_participant_status", "td_api::setChatMemberStatus &request", dpm_rel, true),
         ("sendMessage", "MessagesManager::send_message", "td_api::sendMessage &request", mm_rel, false),
@@ -631,6 +633,12 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
         ("setChatDescription", "DialogManager::set_dialog_description", "td_api::setChatDescription &request", dm_rel, false),
         ("setChatPermissions", "DialogManager::set_dialog_permissions", "const td_api::setChatPermissions &request", dm_rel, false),
         ("leaveChat", "DialogParticipantManager::set_dialog_participant_status", "const td_api::leaveChat &request", dpm_rel, true),
+        ("createChatInviteLink", "DialogInviteLinkManager::export_dialog_invite_link", "td_api::createChatInviteLink &request", dil_rel, false),
+        ("createChatSubscriptionInviteLink", "DialogInviteLinkManager::export_dialog_invite_link", "td_api::createChatSubscriptionInviteLink &request", dil_rel, false),
+        ("replacePrimaryChatInviteLink", "DialogInviteLinkManager::export_dialog_invite_link", "const td_api::replacePrimaryChatInviteLink &request", dil_rel, false),
+        ("editChatInviteLink", "DialogInviteLinkManager::edit_dialog_invite_link", "td_api::editChatInviteLink &request", dil_rel, false),
+        ("editChatSubscriptionInviteLink", "DialogInviteLinkManager::edit_dialog_invite_link", "td_api::editChatSubscriptionInviteLink &request", dil_rel, false),
+        ("revokeChatInviteLink", "DialogInviteLinkManager::revoke_dialog_invite_link", "td_api::revokeChatInviteLink &request", dil_rel, false),
     ];
     fn scan_rejects(text: &str, func: &str) -> Option<Vec<TdReject>> {
         let fpos = text.find(&format!("{func}("))?;
@@ -741,18 +749,34 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
             &ftm_text
         } else if file_rel == dm_rel {
             &dm_text
+        } else if file_rel == dil_rel {
+            &dil_text
         } else {
             &dpm_text
         };
         let Some(rejects) = scan_rejects(text, func) else { continue };
         let requests_line = requests_text.find(req_anchor).map(|pos| line_of(&requests_text, pos));
+        let class_deeper = if with_deeper {
+            deeper.clone()
+        } else if matches!(ctor, "createChatInviteLink" | "createChatSubscriptionInviteLink" | "replacePrimaryChatInviteLink") {
+            match scan_rejects(&dil_text, "DialogInviteLinkManager::export_dialog_invite_link_impl") {
+                Some(irejects) => vec![TdDeeperFact {
+                    td_function: "DialogInviteLinkManager::export_dialog_invite_link_impl".to_string(),
+                    source_file: dil_rel.to_string(),
+                    rejects: irejects,
+                }],
+                None => Vec::new(),
+            }
+        } else {
+            Vec::new()
+        };
         out.push(TdValidationFact {
             tl_ctor: ctor.to_string(),
             td_function: func.to_string(),
             source_file: file_rel.to_string(),
             requests_line,
             rejects,
-            deeper: if with_deeper { deeper.clone() } else { Vec::new() },
+            deeper: class_deeper,
         });
     }
     out
@@ -4448,12 +4472,17 @@ mod tests {
         )
         .unwrap();
         std::fs::write(
+            tele.join("DialogInviteLinkManager.cpp"),
+            "void DialogInviteLinkManager::export_dialog_invite_link(DialogId dialog_id) {\n  if (creates_join_request && usage_limit > 0) {\n    return promise.set_error(400, \"Member limit can't be specified for links requiring administrator approval\");\n  }\n}\nvoid DialogInviteLinkManager::export_dialog_invite_link_impl(DialogId dialog_id) {\n  TRY_STATUS_PROMISE(promise, can_manage_dialog_invite_links(dialog_id));\n}\nvoid DialogInviteLinkManager::edit_dialog_invite_link(DialogId dialog_id) {\n  if (invite_link.empty()) {\n    return promise.set_error(400, \"Invite link must be non-empty\");\n  }\n}\nvoid DialogInviteLinkManager::revoke_dialog_invite_link(DialogId dialog_id) {\n  if (invite_link.empty()) {\n    return promise.set_error(400, \"Invite link must be non-empty\");\n  }\n}\n",
+        )
+        .unwrap();
+        std::fs::write(
             tele.join("Requests.cpp"),
             "void Requests::on_request(uint64 id, const td_api::banChatMember &request) {}\nvoid Requests::on_request(uint64 id, td_api::setChatMemberStatus &request) {}\n",
         )
         .unwrap();
         let facts = td_validation_facts(&root);
-        assert_eq!(facts.len(), 12, "{facts:?}");
+        assert_eq!(facts.len(), 18, "{facts:?}");
         let ban = facts.iter().find(|f| f.tl_ctor == "banChatMember").expect("ban class");
         assert_eq!(ban.td_function, "DialogParticipantManager::ban_dialog_participant");
         assert_eq!(ban.requests_line, Some(1));
@@ -4524,6 +4553,15 @@ mod tests {
         let leave = facts.iter().find(|f| f.tl_ctor == "leaveChat").expect("leave class");
         assert_eq!(leave.td_function, "DialogParticipantManager::set_dialog_participant_status");
         assert_eq!(leave.deeper.len(), 5, "leaveChat shares set-status deeper hops");
+        let invite = facts.iter().find(|f| f.tl_ctor == "createChatInviteLink").expect("invite class");
+        assert_eq!(invite.rejects.len(), 1);
+        assert!(invite.rejects[0].message.contains("Member limit"));
+        assert_eq!(invite.deeper.len(), 1, "impl hop attached");
+        assert_eq!(invite.deeper[0].td_function, "DialogInviteLinkManager::export_dialog_invite_link_impl");
+        assert!(invite.deeper[0].rejects.is_empty(), "impl has no literal rejects");
+        let revoke = facts.iter().find(|f| f.tl_ctor == "revokeChatInviteLink").expect("revoke class");
+        assert_eq!(revoke.rejects[0].message, "Invite link must be non-empty");
+        assert!(revoke.deeper.is_empty());
         let _ = std::fs::remove_dir_all(&root);
     }
 

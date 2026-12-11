@@ -163294,7 +163294,33 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [
+            {
+              "rejects": [],
+              "source_file": "td/td/telegram/DialogInviteLinkManager.cpp",
+              "td_function": "DialogInviteLinkManager::export_dialog_invite_link_impl"
+            }
+          ],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 959,
+              "message": "Invalid subscription pricing specified"
+            },
+            {
+              "code": 400,
+              "line": 966,
+              "message": "Member limit can't be specified for links requiring administrator approval"
+            }
+          ],
+          "requests_line": 6492,
+          "source_file": "td/td/telegram/DialogInviteLinkManager.cpp",
+          "td_function": "DialogInviteLinkManager::export_dialog_invite_link",
+          "tl_ctor": "createChatInviteLink"
+        }
+      ]
     },
     {
       "method": "createChatSubscriptionInviteLink",
@@ -163316,7 +163342,33 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [
+            {
+              "rejects": [],
+              "source_file": "td/td/telegram/DialogInviteLinkManager.cpp",
+              "td_function": "DialogInviteLinkManager::export_dialog_invite_link_impl"
+            }
+          ],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 959,
+              "message": "Invalid subscription pricing specified"
+            },
+            {
+              "code": 400,
+              "line": 966,
+              "message": "Member limit can't be specified for links requiring administrator approval"
+            }
+          ],
+          "requests_line": 6500,
+          "source_file": "td/td/telegram/DialogInviteLinkManager.cpp",
+          "td_function": "DialogInviteLinkManager::export_dialog_invite_link",
+          "tl_ctor": "createChatSubscriptionInviteLink"
+        }
+      ]
     },
     {
       "method": "createForumTopic",
@@ -163908,7 +163960,27 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 1000,
+              "message": "Member limit can't be specified for links requiring administrator approval"
+            },
+            {
+              "code": 400,
+              "line": 1004,
+              "message": "Invite link must be non-empty"
+            }
+          ],
+          "requests_line": 6508,
+          "source_file": "td/td/telegram/DialogInviteLinkManager.cpp",
+          "td_function": "DialogInviteLinkManager::edit_dialog_invite_link",
+          "tl_ctor": "editChatInviteLink"
+        }
+      ]
     },
     {
       "method": "editChatSubscriptionInviteLink",
@@ -163930,7 +164002,27 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 1000,
+              "message": "Member limit can't be specified for links requiring administrator approval"
+            },
+            {
+              "code": 400,
+              "line": 1004,
+              "message": "Invite link must be non-empty"
+            }
+          ],
+          "requests_line": 6517,
+          "source_file": "td/td/telegram/DialogInviteLinkManager.cpp",
+          "td_function": "DialogInviteLinkManager::edit_dialog_invite_link",
+          "tl_ctor": "editChatSubscriptionInviteLink"
+        }
+      ]
     },
     {
       "method": "editEphemeralMessageCaption",
@@ -164494,7 +164586,33 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [
+            {
+              "rejects": [],
+              "source_file": "td/td/telegram/DialogInviteLinkManager.cpp",
+              "td_function": "DialogInviteLinkManager::export_dialog_invite_link_impl"
+            }
+          ],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 959,
+              "message": "Invalid subscription pricing specified"
+            },
+            {
+              "code": 400,
+              "line": 966,
+              "message": "Member limit can't be specified for links requiring administrator approval"
+            }
+          ],
+          "requests_line": 6486,
+          "source_file": "td/td/telegram/DialogInviteLinkManager.cpp",
+          "td_function": "DialogInviteLinkManager::export_dialog_invite_link",
+          "tl_ctor": "replacePrimaryChatInviteLink"
+        }
+      ]
     },
     {
       "method": "forwardMessage",
@@ -166288,7 +166406,22 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 1075,
+              "message": "Invite link must be non-empty"
+            }
+          ],
+          "requests_line": 6602,
+          "source_file": "td/td/telegram/DialogInviteLinkManager.cpp",
+          "td_function": "DialogInviteLinkManager::revoke_dialog_invite_link",
+          "tl_ctor": "revokeChatInviteLink"
+        }
+      ]
     },
     {
       "method": "savePreparedInlineMessage",

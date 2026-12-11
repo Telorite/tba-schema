@@ -265,12 +265,17 @@ fn main() {
                         // pin_dialog_message's sole literal
                         // reject validates only_for_self mode,
                         // not dialog existence/type.
-                        let pin_class_fact = |f: &Value| {
-                            matches!(s(f, "tl_ctor").as_str(), "pinChatMessage" | "unpinChatMessage" | "unpinAllChatMessages" | "unpinAllForumTopicMessages")
+                        // Provenance-only facts (pin class:
+                        // reject validates only_for_self mode;
+                        // invite-link class: rejects validate
+                        // pricing/member-limit/link text, dialog
+                        // validation is non-literal) never credit.
+                        let provenance_only_fact = |f: &Value| {
+                            matches!(s(f, "tl_ctor").as_str(), "pinChatMessage" | "unpinChatMessage" | "unpinAllChatMessages" | "unpinAllForumTopicMessages" | "createChatInviteLink" | "createChatSubscriptionInviteLink" | "replacePrimaryChatInviteLink" | "editChatInviteLink" | "editChatSubscriptionInviteLink" | "revokeChatInviteLink")
                         };
                         let mut td_rejects: Vec<String> = Vec::new();
                         for f in arr(o, "tdlib_validation") {
-                            if pin_class_fact(f) {
+                            if provenance_only_fact(f) {
                                 continue;
                             }
                             for r in arr(f, "rejects") {
