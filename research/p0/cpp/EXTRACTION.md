@@ -395,7 +395,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 63/63 compiled mutants detected (incl.
+- Mutation campaign: 62/62 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17,
   json_store delegate scoping mutant M19, variable-key

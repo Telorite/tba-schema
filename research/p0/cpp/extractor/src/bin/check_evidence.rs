@@ -128,8 +128,8 @@ fn matrix(prop: &str, rule: &str) -> Option<&'static [(&'static str, &'static st
         ("operational", "operational.complete-absence") => &[("Unknown", "heuristic")],
         ("operational", "operational.contradiction") => &[("Unknown", "heuristic")],
         ("operational", "operational.unevidenced") => &[("Unknown", "unknown")],
-        ("operational", "operational.tdlib-dialog") => &[("Equal", "proven")],
-        ("operational", "operational.tdlib-amount") => &[("Equal", "proven")],
+        ("operational", "operational.tdlib-dialog") => &[("Unknown", "heuristic")],
+        ("operational", "operational.tdlib-amount") => &[("Unknown", "heuristic")],
         ("serialization_condition", "sercond.arg-level") => &[("NotApplicable", "proven")],
         ("dependencies", "deps.none-unevidenced") => &[("Unknown", "unknown")],
         ("dependencies", "deps.present") => &[("Unknown", "unknown")],
@@ -186,6 +186,20 @@ const PROVENANCE_ONLY_CTORS: &[&str] = &[
     "readBusinessMessage",
     "deleteBusinessMessages",
 ];
+
+/// Ref kinds each rule may cite. A witness of the wrong kind
+/// does not entail the verdict even if it resolves.
+fn allowed_ref_prefixes(rule: &str) -> &'static [&'static str] {
+    match rule {
+        "operational.tdlib-dialog" | "operational.tdlib-amount" => &["tdlib:"],
+        "deps.present" => &["dep:"],
+        "required.complete-absence" | "operational.complete-absence" => &["read:", "attestation:"],
+        "required.incomplete-traversal" => &["attestation:"],
+        "presence.absent" | "required.no-read" | "deps.none-unevidenced" => &[],
+        _ if DEFINITIONAL_RULES.contains(&rule) => &[],
+        _ => &["read:"],
+    }
+}
 
 fn dialog_relevant(m: &str) -> bool {
     let l = m.to_ascii_lowercase();
@@ -528,7 +542,16 @@ fn main() {
     }
     let mut helper_kind: BTreeMap<String, String> = BTreeMap::new();
     for h in observed.get("helpers").and_then(|v| v.as_array()).map(|a| a.iter()).into_iter().flatten() {
-        helper_kind.insert(s(h, "name"), s(h, "kind"));
+        let name = s(h, "name");
+        let kind = s(h, "kind");
+        if let Some(prev) = helper_kind.insert(name.clone(), kind.clone()) {
+            if prev != kind {
+                // Same helper name, different kinds: overload
+                // identity is lost by name-keyed classification
+                // (S1.4 package: signature-keyed helper kinds).
+                violations.push(format!("helper overload kind collision: {name} ({prev} vs {kind})"));
+            }
+        }
     }
     let ctx = Ctx {
         doc_methods: doc_methods.clone(),
@@ -621,6 +644,11 @@ fn main() {
     let mut all_norms: BTreeSet<String> = BTreeSet::new();
     all_norms.extend(doc_methods.keys().cloned());
     all_norms.extend(obs_methods.keys().cloned());
+    for key in propertyless.keys() {
+        if !all_norms.contains(key) {
+            violations.push(format!("inventory: property-less entry for unknown method-norm {key}"));
+        }
+    }
     for key in &all_norms {
         let in_doc = doc_methods.contains_key(key);
         let in_obs = obs_methods.contains_key(key);
@@ -646,6 +674,9 @@ fn main() {
         let mkey = norm_name(&method);
         let ctx0 = format!("{method}|{field}");
         let Some(props) = e.get("properties").and_then(|v| v.as_object()) else {
+            if !field.is_empty() {
+                violations.push(format!("{ctx0}: field-bearing entry without properties object"));
+            }
             continue; // property-less entries handled by inventory
         };
         if !field.is_empty() {
@@ -704,7 +735,19 @@ fn main() {
                 .and_then(|v| v.as_array())
                 .cloned()
                 .unwrap_or_default();
-            let ref_strs: Vec<String> = refs.iter().filter_map(|r| r.as_str().map(|x| x.to_string())).collect();
+            let mut ref_strs: Vec<String> = Vec::new();
+            for r in &refs {
+                match r.as_str() {
+                    Some(rt) => ref_strs.push(rt.to_string()),
+                    None => violations.push(format!("{lbl}: non-string ref {r}")),
+                }
+            }
+            let allowed_prefixes = allowed_ref_prefixes(&rule);
+            for rt in &ref_strs {
+                if !allowed_prefixes.iter().any(|p| rt.starts_with(p)) {
+                    violations.push(format!("{lbl}: ref kind {rt:?} not allowed for rule {rule}"));
+                }
+            }
             let proven_required = matches!(verdict.as_str(), "Equal" | "Different" | "NotApplicable");
             if proven_required && !definitional && ref_strs.is_empty() {
                 violations.push(format!("{lbl}: proven verdict with empty refs (rule={rule})"));

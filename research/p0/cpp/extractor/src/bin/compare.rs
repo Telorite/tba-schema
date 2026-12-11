@@ -2343,10 +2343,13 @@ fn arg_properties(
             // Global attestation only - heuristic (see put below).
             "Unknown"
         };
+        // TDLib reject messages are text-matched facts, not
+        // dataflow proof of argument->dispatch->guard binding:
+        // heuristic Unknown until provenance binding exists (S1.4).
         if td_amount_validated && verdict == "Equal" && !any_reject && !td_dialog_validated {
-            put(&mut props, "operational", verdict, format!("expected_reject={} observed_kinds={:?}; tdlib check_payment_amount rejects prove downstream amount validation: {:?}", expected_reject, kinds, td_amount_rejects), ev("operational.tdlib-amount", "proven", td_amount_rejects.iter().map(|t| format!("tdlib:{t}")).collect()));
+            put(&mut props, "operational", "Unknown", format!("expected_reject={} observed_kinds={:?}; tdlib check_payment_amount rejects prove downstream amount validation: {:?}", expected_reject, kinds, td_amount_rejects), ev("operational.tdlib-amount", "heuristic", td_amount_rejects.iter().map(|t| format!("tdlib:{t}")).collect()));
         } else if td_dialog_validated && verdict == "Equal" && !any_reject {
-            put(&mut props, "operational", verdict, format!("expected_reject={} observed_kinds={:?}; tdlib rejects prove downstream dialog validation: {:?}", expected_reject, kinds, td_rejects), ev("operational.tdlib-dialog", "proven", td_rejects.iter().map(|t| format!("tdlib:{t}")).collect()));
+            put(&mut props, "operational", "Unknown", format!("expected_reject={} observed_kinds={:?}; tdlib rejects prove downstream dialog validation: {:?}", expected_reject, kinds, td_rejects), ev("operational.tdlib-dialog", "heuristic", td_rejects.iter().map(|t| format!("tdlib:{t}")).collect()));
         } else {
             let (op_rule, op_class, op_refs): (&str, &str, Vec<String>) = if verdict == "Equal" && expected_reject {
                 ("operational.reject-present", "proven", refs_where(&|r| matches!(helper_kind.get(&s(r, "helper")).map(|k| k.as_str()), Some("reject") | Some("reject-if-empty"))))
@@ -2627,16 +2630,16 @@ mod tests {
     #[test]
     fn tdlib_dialog_rejects_credit_operational_not_required() {
         // Ban-class integration: tdlib DialogParticipantManager
-        // rejects prove downstream dialog validation for
-        // required chat_id (operational Equal), but do not
-        // credit required-ness of the argument itself, and
-        // do not credit non-dialog args (user_id).
+        // rejects are text-matched facts, not dataflow proof of
+        // argument->dispatch->guard binding: heuristic Unknown
+        // for operational (S1.4 pending), and never required.
         let hk: BTreeMap<String, String> = BTreeMap::new();
         let td = vec!["Chat not found".to_string(), "Can't ban members in private chats".to_string()];
         let read = json!({"field":"chat_id","helper":"direct-query-arg","args":["ref:query","str:chat_id"]});
         let darg = json!({"name":"chat_id","required":true,"type":{"kind":"or","items":[{"kind":"integer"},{"kind":"string"}]}});
         let (props, _overall) = arg_properties(Some(&darg), &[&read], &hk, &[], &td, &[], true);
-        assert_eq!(props["operational"]["verdict"], "Equal", "{props}");
+        assert_eq!(props["operational"]["verdict"], "Unknown", "{props}");
+        assert_eq!(props["operational"]["evidence"]["class"], "heuristic", "{props}");
         assert_eq!(props["required"]["verdict"], "Unknown", "tdlib rejects do not prove strong-form requiredness: {props}");
         let darg2 = json!({"name":"user_id","required":true,"type":{"kind":"integer"}});
         let read2 = json!({"field":"user_id","helper":"direct-query-arg","args":["ref:query","str:user_id"]});
@@ -2651,7 +2654,7 @@ mod tests {
         let read3 = json!({"field":"star_count","helper":"direct-query-arg","args":["ref:query","str:star_count"]});
         let amt = vec!["Invalid amount of the currency specified".to_string()];
         let (props4, _o4) = arg_properties(Some(&darg3), &[&read3], &hk, &[], &[], &amt, true);
-        assert_eq!(props4["operational"]["verdict"], "Equal", "amount rejects credit star_count: {props4}");
+        assert_eq!(props4["operational"]["verdict"], "Unknown", "amount rejects are heuristic until dataflow-bound: {props4}");
         assert_eq!(props4["required"]["verdict"], "Unknown", "required still not credited: {props4}");
         let (props5, _o5) = arg_properties(Some(&darg3), &[&read3], &hk, &[], &[], &[], true);
         assert_eq!(props5["operational"]["verdict"], "Unknown", "no amount rejects: {props5}");

@@ -401,7 +401,7 @@
  },
  "banChatMember|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:17282 (td::Status Client::process_ban_chat_member_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | TRY_RESULT(user_id, get_user_id(query.get()));); recorded downstream callees: check_chat, check_user_no_fail, get_integer_arg, get_user_id - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:17282 (td::Status Client::process_ban_chat_member_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | TRY_RESULT(user_id, get_user_id(query.get()));); recorded downstream callees: check_chat, check_user_no_fail, get_integer_arg, get_user_id - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "banChatMember|permissions": {
@@ -441,7 +441,7 @@
  },
  "banChatSenderChat|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:17380 (td::Status Client::process_ban_chat_sender_chat_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto sender_chat_id = query->arg(\"sender_chat_id\");); recorded downstream callees: check_chat, check_chat_no_fail, get_integer_arg - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:17380 (td::Status Client::process_ban_chat_sender_chat_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto sender_chat_id = query->arg(\"sender_chat_id\");); recorded downstream callees: check_chat, check_chat_no_fail, get_integer_arg - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "banChatSenderChat|permissions": {
@@ -456,7 +456,7 @@
  },
  "banChatSenderChat|sender_chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:17381 (auto chat_id = query->arg(\"chat_id\"); | auto sender_chat_id = query->arg(\"sender_chat_id\"); | int32 until_date = get_integer_arg(query.get(), \"until_date\", 0);); recorded downstream callees: check_chat, check_chat_no_fail, get_integer_arg - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:17381 (auto chat_id = query->arg(\"chat_id\"); | auto sender_chat_id = query->arg(\"sender_chat_id\"); | int32 until_date = get_integer_arg(query.get(), \"until_date\", 0);); recorded downstream callees: check_chat, check_chat_no_fail, get_integer_arg - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "banChatSenderChat|until_date": {
@@ -491,7 +491,7 @@
  },
  "closeForumTopic|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:16992 (td::Status Client::process_close_forum_topic_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: check_chat, get_forum_topic_id - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:16992 (td::Status Client::process_close_forum_topic_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: check_chat, get_forum_topic_id - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "closeForumTopic|message_thread_id": {
@@ -536,7 +536,7 @@
  },
  "closeGeneralForumTopic|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:17052 (td::Status Client::process_close_general_forum_topic_query(PromisedQueryPtr &que | auto chat_id = query->arg(\"chat_id\"); | ); recorded downstream callees: check_chat - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:17052 (td::Status Client::process_close_general_forum_topic_query(PromisedQueryPtr &que | auto chat_id = query->arg(\"chat_id\"); | ); recorded downstream callees: check_chat - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "closeGeneralForumTopic|permissions": {
@@ -606,7 +606,7 @@
  },
  "copyMessage|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: check_message, do_send_message, get_caption, get_integer_arg - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: check_message, do_send_message, get_caption, get_integer_arg - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "copyMessage|ephemeral_message_parameters": {
@@ -816,7 +816,7 @@
  },
  "createForumTopic|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:16959 (td::Status Client::process_create_forum_topic_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto name = query->arg(\"name\");); recorded downstream callees: check_chat, get_integer_arg - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:16959 (td::Status Client::process_create_forum_topic_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto name = query->arg(\"name\");); recorded downstream callees: check_chat, get_integer_arg - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "createForumTopic|name": {
@@ -1106,7 +1106,7 @@
  },
  "deleteChatPhoto|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:16773 (td::Status Client::process_delete_chat_photo_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | ); recorded downstream callees: check_chat - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:16773 (td::Status Client::process_delete_chat_photo_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | ); recorded downstream callees: check_chat - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "deleteChatPhoto|permissions": {
@@ -1231,7 +1231,7 @@
  },
  "deleteForumTopic|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:17016 (td::Status Client::process_delete_forum_topic_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: check_chat, get_forum_topic_id - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:17016 (td::Status Client::process_delete_forum_topic_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: check_chat, get_forum_topic_id - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "deleteForumTopic|message_thread_id": {
@@ -1816,7 +1816,7 @@
  },
  "editForumTopic|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:16975 (td::Status Client::process_edit_forum_topic_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: check_chat, get_forum_topic_id - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:16975 (td::Status Client::process_edit_forum_topic_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: check_chat, get_forum_topic_id - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "editForumTopic|message_thread_id": {
@@ -1861,7 +1861,7 @@
  },
  "editGeneralForumTopic|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:17040 (td::Status Client::process_edit_general_forum_topic_query(PromisedQueryPtr &quer | auto chat_id = query->arg(\"chat_id\"); | auto name = query->arg(\"name\");); recorded downstream callees: check_chat - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:17040 (td::Status Client::process_edit_general_forum_topic_query(PromisedQueryPtr &quer | auto chat_id = query->arg(\"chat_id\"); | auto name = query->arg(\"name\");); recorded downstream callees: check_chat - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "editGeneralForumTopic|name": {
@@ -2376,7 +2376,7 @@
  },
  "forwardMessage|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: check_message, do_send_message, get_integer_arg, get_message_id - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: check_message, do_send_message, get_integer_arg, get_message_id - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "forwardMessage|ephemeral_message_parameters": {
@@ -2846,7 +2846,7 @@
  },
  "giftPremiumSubscription|star_count": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:16003 (TRY_RESULT(user_id, get_user_id(query.get())); | auto star_count = td::to_integer<int64>(query->arg(\"star_count\")); | auto month_count = get_integer_arg(query.get(), \"month_count\", 0, 0, 1000);); recorded downstream callees: check_user, get_formatted_text, get_input_entities, get_integer_arg - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:16003 (TRY_RESULT(user_id, get_user_id(query.get())); | auto star_count = td::to_integer<int64>(query->arg(\"star_count\")); | auto month_count = get_integer_arg(query.get(), \"month_count\", 0, 0, 1000);); recorded downstream callees: check_user, get_formatted_text, get_input_entities, get_integer_arg - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-amount) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "giftPremiumSubscription|text": {
@@ -2881,7 +2881,7 @@
  },
  "hideGeneralForumTopic|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:17072 (td::Status Client::process_hide_general_forum_topic_query(PromisedQueryPtr &quer | auto chat_id = query->arg(\"chat_id\"); | ); recorded downstream callees: check_chat - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:17072 (td::Status Client::process_hide_general_forum_topic_query(PromisedQueryPtr &quer | auto chat_id = query->arg(\"chat_id\"); | ); recorded downstream callees: check_chat - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "hideGeneralForumTopic|permissions": {
@@ -2921,7 +2921,7 @@
  },
  "leaveChat|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:17167 (td::Status Client::process_leave_chat_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | ); recorded downstream callees: check_chat - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:17167 (td::Status Client::process_leave_chat_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | ); recorded downstream callees: check_chat - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "leaveChat|permissions": {
@@ -3031,7 +3031,7 @@
  },
  "promoteChatMember|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:17176 (td::Status Client::process_promote_chat_member_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | TRY_RESULT(user_id, get_user_id(query.get()));); recorded downstream callees: check_chat, get_chat, get_supergroup_info, get_user_id - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:17176 (td::Status Client::process_promote_chat_member_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | TRY_RESULT(user_id, get_user_id(query.get()));); recorded downstream callees: check_chat, get_chat, get_supergroup_info, get_user_id - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "promoteChatMember|permissions": {
@@ -3131,7 +3131,7 @@
  },
  "reopenForumTopic|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:17004 (td::Status Client::process_reopen_forum_topic_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: check_chat, get_forum_topic_id - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:17004 (td::Status Client::process_reopen_forum_topic_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: check_chat, get_forum_topic_id - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "reopenForumTopic|message_thread_id": {
@@ -3176,7 +3176,7 @@
  },
  "reopenGeneralForumTopic|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:17062 (td::Status Client::process_reopen_general_forum_topic_query(PromisedQueryPtr &qu | auto chat_id = query->arg(\"chat_id\"); | ); recorded downstream callees: check_chat - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:17062 (td::Status Client::process_reopen_general_forum_topic_query(PromisedQueryPtr &qu | auto chat_id = query->arg(\"chat_id\"); | ); recorded downstream callees: check_chat - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "reopenGeneralForumTopic|permissions": {
@@ -3326,7 +3326,7 @@
  },
  "restrictChatMember|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:17301 (td::Status Client::process_restrict_chat_member_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | TRY_RESULT(user_id, get_user_id(query.get()));); recorded downstream callees: check_chat, get_chat_member, get_chat_permissions, get_chat_type - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:17301 (td::Status Client::process_restrict_chat_member_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | TRY_RESULT(user_id, get_user_id(query.get()));); recorded downstream callees: check_chat, get_chat_member, get_chat_permissions, get_chat_type - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "restrictChatMember|permissions": {
@@ -3666,7 +3666,7 @@
  },
  "sendChecklist|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: do_send_message, get_input_checklist - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: do_send_message, get_input_checklist - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendChecklist|direct_messages_topic_id": {
@@ -3811,7 +3811,7 @@
  },
  "sendDice|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: do_send_message - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: do_send_message - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendDice|ephemeral_message_parameters": {
@@ -3951,7 +3951,7 @@
  },
  "sendGame|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: do_send_message, get_required_string_arg - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: do_send_message, get_required_string_arg - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendGame|direct_messages_topic_id": {
@@ -4086,7 +4086,7 @@
  },
  "sendInvoice|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: do_send_message, get_input_message_invoice - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: do_send_message, get_input_message_invoice - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendInvoice|cover": {
@@ -4346,7 +4346,7 @@
  },
  "sendMediaGroup|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:15208 (td::Status Client::process_send_media_group_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: check_business_connection_chat_id, check_reply_parameters, fail_query_flood_limit_exceeded, get_forum_topic_id - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:15208 (td::Status Client::process_send_media_group_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: check_business_connection_chat_id, check_reply_parameters, fail_query_flood_limit_exceeded, get_forum_topic_id - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendMediaGroup|live_photo": {
@@ -4541,7 +4541,7 @@
  },
  "sendPaidMedia|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: do_send_message, get_caption, get_integer_arg, get_paid_media - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: do_send_message, get_caption, get_integer_arg, get_paid_media - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendPaidMedia|cover": {
@@ -4706,7 +4706,7 @@
  },
  "sendPoll|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: do_send_message, get_array, get_formatted_text, get_input_entities - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: do_send_message, get_array, get_formatted_text, get_input_entities - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendPoll|close_date": {
@@ -5011,7 +5011,7 @@
  },
  "sendSharedWidget|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: do_send_message, get_caption, to_bool - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: do_send_message, get_caption, to_bool - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendSharedWidget|direct_messages_topic_id": {
@@ -5451,7 +5451,7 @@
  },
  "sendWidget|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: do_send_message, get_caption, get_integer_arg, get_required_string_arg - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:18127 (bool force) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: do_send_message, get_caption, get_integer_arg, get_required_string_arg - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "sendWidget|direct_messages_topic_id": {
@@ -5611,7 +5611,7 @@
  },
  "setChatDescription|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:16810 (td::Status Client::process_set_chat_description_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto description = query->arg(\"description\");); recorded downstream callees: check_chat - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:16810 (td::Status Client::process_set_chat_description_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto description = query->arg(\"description\");); recorded downstream callees: check_chat - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "setChatDescription|permissions": {
@@ -5696,7 +5696,7 @@
  },
  "setChatPermissions|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:16795 (td::Status Client::process_set_chat_permissions_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | bool allow_legacy = false;); recorded downstream callees: check_chat, get_chat_permissions, process_check_error, to_bool - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:16795 (td::Status Client::process_set_chat_permissions_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | bool allow_legacy = false;); recorded downstream callees: check_chat, get_chat_permissions, process_check_error, to_bool - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "setChatPermissions|permissions": {
@@ -5736,7 +5736,7 @@
  },
  "setChatPhoto|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:16754 (td::Status Client::process_set_chat_photo_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto photo = get_input_file(query.get(), \"photo\", true);); recorded downstream callees: check_chat, get_input_file - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:16754 (td::Status Client::process_set_chat_photo_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto photo = get_input_file(query.get(), \"photo\", true);); recorded downstream callees: check_chat, get_input_file - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "setChatPhoto|permissions": {
@@ -5821,7 +5821,7 @@
  },
  "setChatTitle|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:16783 (td::Status Client::process_set_chat_title_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto title = query->arg(\"title\");); recorded downstream callees: check_chat - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:16783 (td::Status Client::process_set_chat_title_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto title = query->arg(\"title\");); recorded downstream callees: check_chat - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "setChatTitle|permissions": {
@@ -6211,7 +6211,7 @@
  },
  "unbanChatMember|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:17341 (td::Status Client::process_unban_chat_member_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | TRY_RESULT(user_id, get_user_id(query.get()));); recorded downstream callees: check_chat, check_user_no_fail, get_chat, get_chat_member - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:17341 (td::Status Client::process_unban_chat_member_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | TRY_RESULT(user_id, get_user_id(query.get()));); recorded downstream callees: check_chat, check_user_no_fail, get_chat, get_chat_member - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "unbanChatMember|permissions": {
@@ -6251,7 +6251,7 @@
  },
  "unbanChatSenderChat|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:17398 (td::Status Client::process_unban_chat_sender_chat_query(PromisedQueryPtr &query) | auto chat_id = query->arg(\"chat_id\"); | auto sender_chat_id = query->arg(\"sender_chat_id\");); recorded downstream callees: check_chat, check_chat_no_fail - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:17398 (td::Status Client::process_unban_chat_sender_chat_query(PromisedQueryPtr &query) | auto chat_id = query->arg(\"chat_id\"); | auto sender_chat_id = query->arg(\"sender_chat_id\");); recorded downstream callees: check_chat, check_chat_no_fail - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "unbanChatSenderChat|permissions": {
@@ -6266,7 +6266,7 @@
  },
  "unbanChatSenderChat|sender_chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:17399 (auto chat_id = query->arg(\"chat_id\"); | auto sender_chat_id = query->arg(\"sender_chat_id\"); | ); recorded downstream callees: check_chat, check_chat_no_fail - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:17399 (auto chat_id = query->arg(\"chat_id\"); | auto sender_chat_id = query->arg(\"sender_chat_id\"); | ); recorded downstream callees: check_chat, check_chat_no_fail - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "unhideGeneralForumTopic|action": {
@@ -6296,7 +6296,7 @@
  },
  "unhideGeneralForumTopic|chat_id": {
   "classification": "insufficient-evidence",
-  "evidence": "raw query->arg read at Client.cpp:17082 (td::Status Client::process_unhide_general_forum_topic_query(PromisedQueryPtr &qu | auto chat_id = query->arg(\"chat_id\"); | ); recorded downstream callees: check_chat - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "raw query->arg read at Client.cpp:17082 (td::Status Client::process_unhide_general_forum_topic_query(PromisedQueryPtr &qu | auto chat_id = query->arg(\"chat_id\"); | ); recorded downstream callees: check_chat - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here) Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced), operational:Equal->Unknown(operational.tdlib-dialog) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "unhideGeneralForumTopic|permissions": {

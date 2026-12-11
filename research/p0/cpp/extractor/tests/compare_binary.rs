@@ -1059,6 +1059,36 @@ fn evidence_checker_validates_and_rejects_mutations() {
     let p8 = dir.join("diff-m8.json");
     std::fs::write(&p8, serde_json::to_string(&m8).unwrap()).unwrap();
     assert!(!run_checker(&p8).success(), "deleted arg entry must fail inventory");
+    // Mutation 9: delete properties from exactly one field-bearing entry.
+    let mut m9 = diff.clone();
+    for e in m9["method_arg_diffs"].as_array_mut().unwrap() {
+        if e["field"] == "caption" {
+            e.as_object_mut().unwrap().remove("properties");
+        }
+    }
+    let p9 = dir.join("diff-m9.json");
+    std::fs::write(&p9, serde_json::to_string(&m9).unwrap()).unwrap();
+    assert!(!run_checker(&p9).success(), "single-entry properties omission must fail checker");
+    // Mutation 10: non-string ref.
+    let mut m10 = diff.clone();
+    for e in m10["method_arg_diffs"].as_array_mut().unwrap() {
+        if e["field"] == "caption" {
+            e["properties"]["required"]["evidence"]["refs"] = json!([42]);
+        }
+    }
+    let p10 = dir.join("diff-m10.json");
+    std::fs::write(&p10, serde_json::to_string(&m10).unwrap()).unwrap();
+    assert!(!run_checker(&p10).success(), "non-string ref must fail checker");
+    // Mutation 11: wrong-kind ref for the rule (attestation ref on presence.direct).
+    let mut m11 = diff.clone();
+    for e in m11["method_arg_diffs"].as_array_mut().unwrap() {
+        if e["field"] == "caption" {
+            e["properties"]["presence"]["evidence"]["refs"] = json!(["attestation:closed"]);
+        }
+    }
+    let p11 = dir.join("diff-m11.json");
+    std::fs::write(&p11, serde_json::to_string(&m11).unwrap()).unwrap();
+    assert!(!run_checker(&p11).success(), "wrong-kind ref for rule must fail checker");
     let _ = first_arg(&diff);
     let _ = std::fs::remove_dir_all(&dir);
 }
