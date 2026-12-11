@@ -130736,7 +130736,24 @@
           "source_file": "td/td/telegram/Premium.cpp",
           "requests_line": 9754,
           "rejects": [],
-          "deeper": []
+          "deeper": [
+            {
+              "td_function": "check_payment_amount",
+              "source_file": "td/td/telegram/Premium.cpp",
+              "rejects": [
+                {
+                  "line": 186,
+                  "code": 400,
+                  "message": "Invalid amount of the currency specified"
+                },
+                {
+                  "line": 189,
+                  "code": 400,
+                  "message": "Strings must be encoded in UTF-8"
+                }
+              ]
+            }
+          ]
         }
       ]
     },

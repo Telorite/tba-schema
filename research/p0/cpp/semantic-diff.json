@@ -45,9 +45,9 @@
     "prop:multipart=Equal": 186,
     "prop:multipart=Unknown": 2,
     "prop:operational=Different": 67,
-    "prop:operational=Equal": 754,
+    "prop:operational=Equal": 755,
     "prop:operational=NotApplicable": 1031,
-    "prop:operational=Unknown": 176,
+    "prop:operational=Unknown": 175,
     "prop:presence=Different": 1031,
     "prop:presence=Equal": 572,
     "prop:presence=Unknown": 425,
@@ -61703,8 +61703,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib check_payment_amount rejects prove downstream amount validation: [\"Invalid amount of the currency specified\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented and directly observed",
@@ -165573,7 +165573,24 @@
       },
       "tdlib_validation": [
         {
-          "deeper": [],
+          "deeper": [
+            {
+              "rejects": [
+                {
+                  "code": 400,
+                  "line": 186,
+                  "message": "Invalid amount of the currency specified"
+                },
+                {
+                  "code": 400,
+                  "line": 189,
+                  "message": "Strings must be encoded in UTF-8"
+                }
+              ],
+              "source_file": "td/td/telegram/Premium.cpp",
+              "td_function": "check_payment_amount"
+            }
+          ],
           "rejects": [],
           "requests_line": 9754,
           "source_file": "td/td/telegram/Premium.cpp",

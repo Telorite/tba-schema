@@ -804,6 +804,17 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
         let requests_line = requests_text.find(req_anchor).map(|pos| line_of(&requests_text, pos));
         let class_deeper = if with_deeper {
             deeper.clone()
+        } else if ctor == "giftPremiumWithStars" {
+            // Deeper hop: check_payment_amount validates the
+            // star amount (literal rejects in Premium.cpp).
+            match scan_rejects(&prem_text, "check_payment_amount") {
+                Some(arejects) => vec![TdDeeperFact {
+                    td_function: "check_payment_amount".to_string(),
+                    source_file: prem_rel.to_string(),
+                    rejects: arejects,
+                }],
+                None => Vec::new(),
+            }
         } else if matches!(ctor, "createChatInviteLink" | "createChatSubscriptionInviteLink" | "replacePrimaryChatInviteLink") {
             match scan_rejects(&dil_text, "DialogInviteLinkManager::export_dialog_invite_link_impl") {
                 Some(irejects) => vec![TdDeeperFact {
@@ -4554,7 +4565,7 @@ mod tests {
         .unwrap();
         std::fs::write(
             tele.join("Premium.cpp"),
-            "void gift_premium_with_stars(Td *td, UserId user_id, int64 star_count) {\n  TRY_STATUS_PROMISE(promise, check_payment_amount(currency, star_count));\n}\n",
+            "void gift_premium_with_stars(Td *td, UserId user_id, int64 star_count) {\n  TRY_STATUS_PROMISE(promise, check_payment_amount(currency, star_count));\n}\nStatus check_payment_amount(string &currency, int64 amount) {\n  if (amount <= 0) {\n    return Status::Error(400, \"Invalid amount of the currency specified\");\n  }\n  return Status::OK();\n}\n",
         )
         .unwrap();
         std::fs::write(
@@ -4670,6 +4681,11 @@ mod tests {
         let transfer = facts.iter().find(|f| f.tl_ctor == "transferBusinessAccountStars").expect("transfer class");
         assert_eq!(transfer.rejects.len(), 1);
         assert!(transfer.rejects[0].message.contains("Telegram Stars"));
+        let gprem2 = facts.iter().find(|f| f.tl_ctor == "giftPremiumWithStars").expect("gift premium class rev");
+        assert_eq!(gprem2.deeper.len(), 1, "check_payment_amount hop attached: {:?}", gprem2.deeper);
+        assert_eq!(gprem2.deeper[0].td_function, "check_payment_amount");
+        assert_eq!(gprem2.deeper[0].rejects.len(), 1);
+        assert_eq!(gprem2.deeper[0].rejects[0].message, "Invalid amount of the currency specified");
         let _ = std::fs::remove_dir_all(&root);
     }
 

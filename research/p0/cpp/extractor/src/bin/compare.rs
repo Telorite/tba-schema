@@ -296,7 +296,21 @@ fn main() {
                                 }
                             }
                         }
-                        let (props, overall) = arg_properties(da.copied(), &all_reads, &helper_kind, &dep_notes, &td_rejects);
+                        let mut td_amount_rejects: Vec<String> = Vec::new();
+                        for f in arr(o, "tdlib_validation") {
+                            if s(f, "tl_ctor") != "giftPremiumWithStars" {
+                                continue;
+                            }
+                            for d2 in arr(f, "deeper") {
+                                for r in arr(d2, "rejects") {
+                                    let m = s(r, "message");
+                                    if m.to_ascii_lowercase().contains("amount") {
+                                        td_amount_rejects.push(m);
+                                    }
+                                }
+                            }
+                        }
+                        let (props, overall) = arg_properties(da.copied(), &all_reads, &helper_kind, &dep_notes, &td_rejects, &td_amount_rejects);
                         entry["properties"] = props;
                         entry["overall"] = json!(overall);
                         bump(&mut counts_v2, &format!("overall:{overall}"));
@@ -1652,6 +1666,7 @@ fn arg_properties(
     helper_kind: &BTreeMap<String, String>,
     dep_notes: &[String],
     td_rejects: &[String],
+    td_amount_rejects: &[String],
 ) -> (Value, String) {
     let mut props = serde_json::Map::new();
     let mut put = |props: &mut serde_json::Map<String, Value>, name: &str, verdict: &str, detail: String| {
@@ -1896,12 +1911,18 @@ fn arg_properties(
         let td_dialog_validated = expected_reject
             && !td_rejects.is_empty()
             && matches!(aname.as_str(), "chat_id" | "sender_chat_id");
+        // Amount validation via check_payment_amount deeper
+        // hop (giftPremiumWithStars only, by construction of
+        // td_amount_rejects at the callsite).
+        let td_amount_validated = expected_reject
+            && aname == "star_count"
+            && !td_amount_rejects.is_empty();
         let verdict = if expected_reject {
             if any_reject {
                 "Equal"
             } else if all_lenient {
                 "Different"
-            } else if td_dialog_validated {
+            } else if td_dialog_validated || td_amount_validated {
                 "Equal"
             } else {
                 "Unknown"
@@ -1913,7 +1934,9 @@ fn arg_properties(
         } else {
             "Equal"
         };
-        if td_dialog_validated && verdict == "Equal" && !any_reject {
+        if td_amount_validated && verdict == "Equal" && !any_reject && !td_dialog_validated {
+            put(&mut props, "operational", verdict, format!("expected_reject={} observed_kinds={:?}; tdlib check_payment_amount rejects prove downstream amount validation: {:?}", expected_reject, kinds, td_amount_rejects));
+        } else if td_dialog_validated && verdict == "Equal" && !any_reject {
             put(&mut props, "operational", verdict, format!("expected_reject={} observed_kinds={:?}; tdlib rejects prove downstream dialog validation: {:?}", expected_reject, kinds, td_rejects));
         } else {
             put(&mut props, "operational", verdict, format!("expected_reject={} observed_kinds={:?}", expected_reject, kinds));
@@ -2135,7 +2158,7 @@ mod tests {
         let r2 = json!({"field":"limit","helper":"get_integer_arg","args":["ref:query","str:limit","int:20","int:1","int:100"]});
         let e = compare_arg("limit", Some(&d["args"][1]), Some(&[&r1, &r2]), &hk);
         assert_eq!(e["status"], "agree", "legacy scalar compare uses first read: {e}");
-        let (_props, overall) = arg_properties(Some(&d["args"][1]), &[&r1, &r2], &hk, &[], &[]);
+        let (_props, overall) = arg_properties(Some(&d["args"][1]), &[&r1, &r2], &hk, &[], &[], &[]);
         assert_eq!(overall, "Different", "v2 properties must catch inconsistent defaults");
     }
 
@@ -2146,7 +2169,7 @@ mod tests {
         let oarg = json!({"field":"caption","helper":"get_required_string_arg","args":["ref:query","str:caption"]});
         let e = compare_arg("caption", Some(&darg), Some(&[&oarg]), &hk);
         assert_eq!(e["status"], "agree", "{e}");
-        let (props, overall) = arg_properties(Some(&darg), &[&oarg], &hk, &[], &[]);
+        let (props, overall) = arg_properties(Some(&darg), &[&oarg], &hk, &[], &[], &[]);
         assert_eq!(props["required"]["verdict"], "Equal");
         assert_eq!(overall, "Equal");
     }
@@ -2162,16 +2185,26 @@ mod tests {
         let td = vec!["Chat not found".to_string(), "Can't ban members in private chats".to_string()];
         let read = json!({"field":"chat_id","helper":"direct-query-arg","args":["ref:query","str:chat_id"]});
         let darg = json!({"name":"chat_id","required":true,"type":{"kind":"or","items":[{"kind":"integer"},{"kind":"string"}]}});
-        let (props, _overall) = arg_properties(Some(&darg), &[&read], &hk, &[], &td);
+        let (props, _overall) = arg_properties(Some(&darg), &[&read], &hk, &[], &td, &[]);
         assert_eq!(props["operational"]["verdict"], "Equal", "{props}");
         assert_eq!(props["required"]["verdict"], "Unknown", "tdlib rejects do not prove strong-form requiredness: {props}");
         let darg2 = json!({"name":"user_id","required":true,"type":{"kind":"integer"}});
         let read2 = json!({"field":"user_id","helper":"direct-query-arg","args":["ref:query","str:user_id"]});
-        let (props2, _o2) = arg_properties(Some(&darg2), &[&read2], &hk, &[], &td);
+        let (props2, _o2) = arg_properties(Some(&darg2), &[&read2], &hk, &[], &td, &[]);
         assert_eq!(props2["operational"]["verdict"], "Unknown", "non-dialog arg not credited: {props2}");
         // No td rejects: operational stays Unknown for chat_id.
-        let (props3, _o3) = arg_properties(Some(&darg), &[&read], &hk, &[], &[]);
+        let (props3, _o3) = arg_properties(Some(&darg), &[&read], &hk, &[], &[], &[]);
         assert_eq!(props3["operational"]["verdict"], "Unknown", "{props3}");
+        // Amount validation: star_count credited only via
+        // check_payment_amount deeper-hop rejects.
+        let darg3 = json!({"name":"star_count","required":true,"type":{"kind":"integer"}});
+        let read3 = json!({"field":"star_count","helper":"direct-query-arg","args":["ref:query","str:star_count"]});
+        let amt = vec!["Invalid amount of the currency specified".to_string()];
+        let (props4, _o4) = arg_properties(Some(&darg3), &[&read3], &hk, &[], &[], &amt);
+        assert_eq!(props4["operational"]["verdict"], "Equal", "amount rejects credit star_count: {props4}");
+        assert_eq!(props4["required"]["verdict"], "Unknown", "required still not credited: {props4}");
+        let (props5, _o5) = arg_properties(Some(&darg3), &[&read3], &hk, &[], &[], &[]);
+        assert_eq!(props5["operational"]["verdict"], "Unknown", "no amount rejects: {props5}");
     }
 
     #[test]
@@ -2179,7 +2212,7 @@ mod tests {
         let hk: BTreeMap<String, String> = BTreeMap::from([("get_integer_arg".to_string(), "clamp".to_string())]);
         let darg = json!({"name":"limit","required":false,"type":{"kind":"integer","default":100,"min":1,"max":100}});
         let oarg = json!({"field":"limit","helper":"get_integer_arg","args":["ref:query","str:limit","int:100","int:1","int:100"],"via":"do_x","line":42});
-        let (props, overall) = arg_properties(Some(&darg), &[&oarg], &hk, &[], &[]);
+        let (props, overall) = arg_properties(Some(&darg), &[&oarg], &hk, &[], &[], &[]);
         assert_eq!(props["presence"]["verdict"], "Unknown", "{props}");
         assert_eq!(overall, "Unknown", "{props}");
     }
