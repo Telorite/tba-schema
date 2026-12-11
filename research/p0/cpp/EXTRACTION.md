@@ -436,12 +436,12 @@ target/debug/compare \
   rejects into per-method `tdlib_validation` IR facts
   (text-scanned, brace-counted) surfaced in method
   assessments; no verdict is derived from them yet. The
-  trace extends one hop deeper: both classes' Channel
-  branches reach set_channel_participant_status (recorded
-  under `deeper`, literal-code rejects only - error
-  forwarding excluded); validation beyond that hop
-  (set_channel_participant_status_impl onward) remains
-  analysis-only.
+  trace extends deeper along the Channel paths:
+  set_channel_participant_status, then its impl and
+  restrict_channel_participant (recorded under `deeper`,
+  literal-code rejects only - error forwarding excluded,
+  multiline calls parsed); validation beyond
+  restrict_channel_participant remains analysis-only.
 - Downstream expansion is a memoized call-graph fixpoint over
   Client methods (budget 800 functions / 32 waves; exhaustion is
   a diagnostic, never silent). Delegate facts are split per

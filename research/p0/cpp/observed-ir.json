@@ -25415,6 +25415,103 @@
                   "message": "Other chats can only be banned or unbanned"
                 }
               ]
+            },
+            {
+              "td_function": "DialogParticipantManager::set_channel_participant_status_impl",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2845,
+                  "code": 400,
+                  "message": "Can't edit chat owner"
+                },
+                {
+                  "line": 2848,
+                  "code": 400,
+                  "message": "Can't add another owner to the chat"
+                },
+                {
+                  "line": 2851,
+                  "code": 400,
+                  "message": "Can't remove chat owner"
+                },
+                {
+                  "line": 2855,
+                  "code": 400,
+                  "message": "Not enough rights to edit chat owner rights"
+                },
+                {
+                  "line": 2903,
+                  "code": 400,
+                  "message": "Can't promote chats to chat administrators"
+                },
+                {
+                  "line": 2913,
+                  "code": 400,
+                  "message": "Can't add chats as chat members"
+                }
+              ]
+            },
+            {
+              "td_function": "DialogParticipantManager::restrict_channel_participant",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2959,
+                  "code": 400,
+                  "message": "Chat info not found"
+                },
+                {
+                  "line": 2965,
+                  "code": 400,
+                  "message": "Can't unrestrict self"
+                },
+                {
+                  "line": 2969,
+                  "code": 400,
+                  "message": "Not in the chat"
+                },
+                {
+                  "line": 2974,
+                  "code": 400,
+                  "message": "Member not found"
+                },
+                {
+                  "line": 2979,
+                  "code": 400,
+                  "message": "Can't restrict self"
+                },
+                {
+                  "line": 2982,
+                  "code": 400,
+                  "message": "Can't unrestrict self"
+                },
+                {
+                  "line": 2985,
+                  "code": 400,
+                  "message": "Can't leave channel direct messages chats; leave the parent chat instead"
+                },
+                {
+                  "line": 3000,
+                  "code": 400,
+                  "message": "Other chats can only be banned or unbanned"
+                },
+                {
+                  "line": 3004,
+                  "code": 400,
+                  "message": "Can't restrict the chat"
+                },
+                {
+                  "line": 3011,
+                  "code": 400,
+                  "message": "Can't restrict members in the chat; users must be banned in the corresponding channel chat"
+                },
+                {
+                  "line": 3015,
+                  "code": 400,
+                  "message": "Not enough rights to restrict/unrestrict chat member"
+                }
+              ]
             }
           ]
         }
@@ -26476,6 +26573,103 @@
                   "line": 2803,
                   "code": 400,
                   "message": "Other chats can only be banned or unbanned"
+                }
+              ]
+            },
+            {
+              "td_function": "DialogParticipantManager::set_channel_participant_status_impl",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2845,
+                  "code": 400,
+                  "message": "Can't edit chat owner"
+                },
+                {
+                  "line": 2848,
+                  "code": 400,
+                  "message": "Can't add another owner to the chat"
+                },
+                {
+                  "line": 2851,
+                  "code": 400,
+                  "message": "Can't remove chat owner"
+                },
+                {
+                  "line": 2855,
+                  "code": 400,
+                  "message": "Not enough rights to edit chat owner rights"
+                },
+                {
+                  "line": 2903,
+                  "code": 400,
+                  "message": "Can't promote chats to chat administrators"
+                },
+                {
+                  "line": 2913,
+                  "code": 400,
+                  "message": "Can't add chats as chat members"
+                }
+              ]
+            },
+            {
+              "td_function": "DialogParticipantManager::restrict_channel_participant",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2959,
+                  "code": 400,
+                  "message": "Chat info not found"
+                },
+                {
+                  "line": 2965,
+                  "code": 400,
+                  "message": "Can't unrestrict self"
+                },
+                {
+                  "line": 2969,
+                  "code": 400,
+                  "message": "Not in the chat"
+                },
+                {
+                  "line": 2974,
+                  "code": 400,
+                  "message": "Member not found"
+                },
+                {
+                  "line": 2979,
+                  "code": 400,
+                  "message": "Can't restrict self"
+                },
+                {
+                  "line": 2982,
+                  "code": 400,
+                  "message": "Can't unrestrict self"
+                },
+                {
+                  "line": 2985,
+                  "code": 400,
+                  "message": "Can't leave channel direct messages chats; leave the parent chat instead"
+                },
+                {
+                  "line": 3000,
+                  "code": 400,
+                  "message": "Other chats can only be banned or unbanned"
+                },
+                {
+                  "line": 3004,
+                  "code": 400,
+                  "message": "Can't restrict the chat"
+                },
+                {
+                  "line": 3011,
+                  "code": 400,
+                  "message": "Can't restrict members in the chat; users must be banned in the corresponding channel chat"
+                },
+                {
+                  "line": 3015,
+                  "code": 400,
+                  "message": "Not enough rights to restrict/unrestrict chat member"
                 }
               ]
             }
@@ -133120,6 +133314,103 @@
                   "message": "Other chats can only be banned or unbanned"
                 }
               ]
+            },
+            {
+              "td_function": "DialogParticipantManager::set_channel_participant_status_impl",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2845,
+                  "code": 400,
+                  "message": "Can't edit chat owner"
+                },
+                {
+                  "line": 2848,
+                  "code": 400,
+                  "message": "Can't add another owner to the chat"
+                },
+                {
+                  "line": 2851,
+                  "code": 400,
+                  "message": "Can't remove chat owner"
+                },
+                {
+                  "line": 2855,
+                  "code": 400,
+                  "message": "Not enough rights to edit chat owner rights"
+                },
+                {
+                  "line": 2903,
+                  "code": 400,
+                  "message": "Can't promote chats to chat administrators"
+                },
+                {
+                  "line": 2913,
+                  "code": 400,
+                  "message": "Can't add chats as chat members"
+                }
+              ]
+            },
+            {
+              "td_function": "DialogParticipantManager::restrict_channel_participant",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2959,
+                  "code": 400,
+                  "message": "Chat info not found"
+                },
+                {
+                  "line": 2965,
+                  "code": 400,
+                  "message": "Can't unrestrict self"
+                },
+                {
+                  "line": 2969,
+                  "code": 400,
+                  "message": "Not in the chat"
+                },
+                {
+                  "line": 2974,
+                  "code": 400,
+                  "message": "Member not found"
+                },
+                {
+                  "line": 2979,
+                  "code": 400,
+                  "message": "Can't restrict self"
+                },
+                {
+                  "line": 2982,
+                  "code": 400,
+                  "message": "Can't unrestrict self"
+                },
+                {
+                  "line": 2985,
+                  "code": 400,
+                  "message": "Can't leave channel direct messages chats; leave the parent chat instead"
+                },
+                {
+                  "line": 3000,
+                  "code": 400,
+                  "message": "Other chats can only be banned or unbanned"
+                },
+                {
+                  "line": 3004,
+                  "code": 400,
+                  "message": "Can't restrict the chat"
+                },
+                {
+                  "line": 3011,
+                  "code": 400,
+                  "message": "Can't restrict members in the chat; users must be banned in the corresponding channel chat"
+                },
+                {
+                  "line": 3015,
+                  "code": 400,
+                  "message": "Not enough rights to restrict/unrestrict chat member"
+                }
+              ]
             }
           ]
         }
@@ -139611,6 +139902,103 @@
                   "line": 2803,
                   "code": 400,
                   "message": "Other chats can only be banned or unbanned"
+                }
+              ]
+            },
+            {
+              "td_function": "DialogParticipantManager::set_channel_participant_status_impl",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2845,
+                  "code": 400,
+                  "message": "Can't edit chat owner"
+                },
+                {
+                  "line": 2848,
+                  "code": 400,
+                  "message": "Can't add another owner to the chat"
+                },
+                {
+                  "line": 2851,
+                  "code": 400,
+                  "message": "Can't remove chat owner"
+                },
+                {
+                  "line": 2855,
+                  "code": 400,
+                  "message": "Not enough rights to edit chat owner rights"
+                },
+                {
+                  "line": 2903,
+                  "code": 400,
+                  "message": "Can't promote chats to chat administrators"
+                },
+                {
+                  "line": 2913,
+                  "code": 400,
+                  "message": "Can't add chats as chat members"
+                }
+              ]
+            },
+            {
+              "td_function": "DialogParticipantManager::restrict_channel_participant",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2959,
+                  "code": 400,
+                  "message": "Chat info not found"
+                },
+                {
+                  "line": 2965,
+                  "code": 400,
+                  "message": "Can't unrestrict self"
+                },
+                {
+                  "line": 2969,
+                  "code": 400,
+                  "message": "Not in the chat"
+                },
+                {
+                  "line": 2974,
+                  "code": 400,
+                  "message": "Member not found"
+                },
+                {
+                  "line": 2979,
+                  "code": 400,
+                  "message": "Can't restrict self"
+                },
+                {
+                  "line": 2982,
+                  "code": 400,
+                  "message": "Can't unrestrict self"
+                },
+                {
+                  "line": 2985,
+                  "code": 400,
+                  "message": "Can't leave channel direct messages chats; leave the parent chat instead"
+                },
+                {
+                  "line": 3000,
+                  "code": 400,
+                  "message": "Other chats can only be banned or unbanned"
+                },
+                {
+                  "line": 3004,
+                  "code": 400,
+                  "message": "Can't restrict the chat"
+                },
+                {
+                  "line": 3011,
+                  "code": 400,
+                  "message": "Can't restrict members in the chat; users must be banned in the corresponding channel chat"
+                },
+                {
+                  "line": 3015,
+                  "code": 400,
+                  "message": "Not enough rights to restrict/unrestrict chat member"
                 }
               ]
             }
@@ -149862,6 +150250,103 @@
                   "line": 2803,
                   "code": 400,
                   "message": "Other chats can only be banned or unbanned"
+                }
+              ]
+            },
+            {
+              "td_function": "DialogParticipantManager::set_channel_participant_status_impl",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2845,
+                  "code": 400,
+                  "message": "Can't edit chat owner"
+                },
+                {
+                  "line": 2848,
+                  "code": 400,
+                  "message": "Can't add another owner to the chat"
+                },
+                {
+                  "line": 2851,
+                  "code": 400,
+                  "message": "Can't remove chat owner"
+                },
+                {
+                  "line": 2855,
+                  "code": 400,
+                  "message": "Not enough rights to edit chat owner rights"
+                },
+                {
+                  "line": 2903,
+                  "code": 400,
+                  "message": "Can't promote chats to chat administrators"
+                },
+                {
+                  "line": 2913,
+                  "code": 400,
+                  "message": "Can't add chats as chat members"
+                }
+              ]
+            },
+            {
+              "td_function": "DialogParticipantManager::restrict_channel_participant",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2959,
+                  "code": 400,
+                  "message": "Chat info not found"
+                },
+                {
+                  "line": 2965,
+                  "code": 400,
+                  "message": "Can't unrestrict self"
+                },
+                {
+                  "line": 2969,
+                  "code": 400,
+                  "message": "Not in the chat"
+                },
+                {
+                  "line": 2974,
+                  "code": 400,
+                  "message": "Member not found"
+                },
+                {
+                  "line": 2979,
+                  "code": 400,
+                  "message": "Can't restrict self"
+                },
+                {
+                  "line": 2982,
+                  "code": 400,
+                  "message": "Can't unrestrict self"
+                },
+                {
+                  "line": 2985,
+                  "code": 400,
+                  "message": "Can't leave channel direct messages chats; leave the parent chat instead"
+                },
+                {
+                  "line": 3000,
+                  "code": 400,
+                  "message": "Other chats can only be banned or unbanned"
+                },
+                {
+                  "line": 3004,
+                  "code": 400,
+                  "message": "Can't restrict the chat"
+                },
+                {
+                  "line": 3011,
+                  "code": 400,
+                  "message": "Can't restrict members in the chat; users must be banned in the corresponding channel chat"
+                },
+                {
+                  "line": 3015,
+                  "code": 400,
+                  "message": "Not enough rights to restrict/unrestrict chat member"
                 }
               ]
             }
@@ -308322,6 +308807,103 @@
                   "message": "Other chats can only be banned or unbanned"
                 }
               ]
+            },
+            {
+              "td_function": "DialogParticipantManager::set_channel_participant_status_impl",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2845,
+                  "code": 400,
+                  "message": "Can't edit chat owner"
+                },
+                {
+                  "line": 2848,
+                  "code": 400,
+                  "message": "Can't add another owner to the chat"
+                },
+                {
+                  "line": 2851,
+                  "code": 400,
+                  "message": "Can't remove chat owner"
+                },
+                {
+                  "line": 2855,
+                  "code": 400,
+                  "message": "Not enough rights to edit chat owner rights"
+                },
+                {
+                  "line": 2903,
+                  "code": 400,
+                  "message": "Can't promote chats to chat administrators"
+                },
+                {
+                  "line": 2913,
+                  "code": 400,
+                  "message": "Can't add chats as chat members"
+                }
+              ]
+            },
+            {
+              "td_function": "DialogParticipantManager::restrict_channel_participant",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2959,
+                  "code": 400,
+                  "message": "Chat info not found"
+                },
+                {
+                  "line": 2965,
+                  "code": 400,
+                  "message": "Can't unrestrict self"
+                },
+                {
+                  "line": 2969,
+                  "code": 400,
+                  "message": "Not in the chat"
+                },
+                {
+                  "line": 2974,
+                  "code": 400,
+                  "message": "Member not found"
+                },
+                {
+                  "line": 2979,
+                  "code": 400,
+                  "message": "Can't restrict self"
+                },
+                {
+                  "line": 2982,
+                  "code": 400,
+                  "message": "Can't unrestrict self"
+                },
+                {
+                  "line": 2985,
+                  "code": 400,
+                  "message": "Can't leave channel direct messages chats; leave the parent chat instead"
+                },
+                {
+                  "line": 3000,
+                  "code": 400,
+                  "message": "Other chats can only be banned or unbanned"
+                },
+                {
+                  "line": 3004,
+                  "code": 400,
+                  "message": "Can't restrict the chat"
+                },
+                {
+                  "line": 3011,
+                  "code": 400,
+                  "message": "Can't restrict members in the chat; users must be banned in the corresponding channel chat"
+                },
+                {
+                  "line": 3015,
+                  "code": 400,
+                  "message": "Not enough rights to restrict/unrestrict chat member"
+                }
+              ]
             }
           ]
         }
@@ -309362,6 +309944,103 @@
                   "line": 2803,
                   "code": 400,
                   "message": "Other chats can only be banned or unbanned"
+                }
+              ]
+            },
+            {
+              "td_function": "DialogParticipantManager::set_channel_participant_status_impl",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2845,
+                  "code": 400,
+                  "message": "Can't edit chat owner"
+                },
+                {
+                  "line": 2848,
+                  "code": 400,
+                  "message": "Can't add another owner to the chat"
+                },
+                {
+                  "line": 2851,
+                  "code": 400,
+                  "message": "Can't remove chat owner"
+                },
+                {
+                  "line": 2855,
+                  "code": 400,
+                  "message": "Not enough rights to edit chat owner rights"
+                },
+                {
+                  "line": 2903,
+                  "code": 400,
+                  "message": "Can't promote chats to chat administrators"
+                },
+                {
+                  "line": 2913,
+                  "code": 400,
+                  "message": "Can't add chats as chat members"
+                }
+              ]
+            },
+            {
+              "td_function": "DialogParticipantManager::restrict_channel_participant",
+              "source_file": "td/td/telegram/DialogParticipantManager.cpp",
+              "rejects": [
+                {
+                  "line": 2959,
+                  "code": 400,
+                  "message": "Chat info not found"
+                },
+                {
+                  "line": 2965,
+                  "code": 400,
+                  "message": "Can't unrestrict self"
+                },
+                {
+                  "line": 2969,
+                  "code": 400,
+                  "message": "Not in the chat"
+                },
+                {
+                  "line": 2974,
+                  "code": 400,
+                  "message": "Member not found"
+                },
+                {
+                  "line": 2979,
+                  "code": 400,
+                  "message": "Can't restrict self"
+                },
+                {
+                  "line": 2982,
+                  "code": 400,
+                  "message": "Can't unrestrict self"
+                },
+                {
+                  "line": 2985,
+                  "code": 400,
+                  "message": "Can't leave channel direct messages chats; leave the parent chat instead"
+                },
+                {
+                  "line": 3000,
+                  "code": 400,
+                  "message": "Other chats can only be banned or unbanned"
+                },
+                {
+                  "line": 3004,
+                  "code": 400,
+                  "message": "Can't restrict the chat"
+                },
+                {
+                  "line": 3011,
+                  "code": 400,
+                  "message": "Can't restrict members in the chat; users must be banned in the corresponding channel chat"
+                },
+                {
+                  "line": 3015,
+                  "code": 400,
+                  "message": "Not enough rights to restrict/unrestrict chat member"
                 }
               ]
             }

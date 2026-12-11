@@ -625,14 +625,23 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
         }
         Some(rejects)
     }
-    let deeper: Vec<TdDeeperFact> = match scan_rejects(&dpm_text, "DialogParticipantManager::set_channel_participant_status") {
-        Some(rejects) => vec![TdDeeperFact {
-            td_function: "DialogParticipantManager::set_channel_participant_status".to_string(),
+    // Deeper hops reached from both classes' Channel
+    // branches: set_channel_participant_status (direct),
+    // then its impl and restrict_channel_participant.
+    let deeper: Vec<TdDeeperFact> = [
+        "DialogParticipantManager::set_channel_participant_status",
+        "DialogParticipantManager::set_channel_participant_status_impl",
+        "DialogParticipantManager::restrict_channel_participant",
+    ]
+    .iter()
+    .filter_map(|func| {
+        scan_rejects(&dpm_text, func).map(|rejects| TdDeeperFact {
+            td_function: func.to_string(),
             source_file: dpm_rel.to_string(),
             rejects,
-        }],
-        None => Vec::new(),
-    };
+        })
+    })
+    .collect();
     let mut out = Vec::new();
     for (ctor, func, req_anchor) in classes {
         let Some(rejects) = scan_rejects(&dpm_text, func) else { continue };
@@ -4161,7 +4170,7 @@ mod tests {
         std::fs::write(
             tele.join("DialogParticipantManager.cpp"),
             format!(
-                "void DialogParticipantManager::ban_dialog_participant( /*x*/ ) {{\n  if (!have) {{\n    return {needle}400, \"Chat not found\");\n  }}\n  switch (x) {{\n    case 1: return {needle}403, \"Private\");\n  }}\n}}\nvoid DialogParticipantManager::set_dialog_participant_status( /*x*/ ) {{\n  return {needle}400, \"Chat member status can't be changed in private chats\");\n}}\nvoid DialogParticipantManager::set_channel_participant_status( /*x*/ ) {{\n  if (!have_channel) {{\n    return {needle}400, \"Chat info not found\");\n  }}\n  return {needle}other_error);\n}}\nvoid Other::untraced() {{\n  return {needle}500, \"ignored\");\n}}\n"
+                "void DialogParticipantManager::ban_dialog_participant( /*x*/ ) {{\n  if (!have) {{\n    return {needle}400, \"Chat not found\");\n  }}\n  switch (x) {{\n    case 1: return {needle}403, \"Private\");\n  }}\n}}\nvoid DialogParticipantManager::set_dialog_participant_status( /*x*/ ) {{\n  return {needle}400, \"Chat member status can't be changed in private chats\");\n}}\nvoid DialogParticipantManager::set_channel_participant_status( /*x*/ ) {{\n  if (!have_channel) {{\n    return {needle}400, \"Chat info not found\");\n  }}\n  return {needle}other_error);\n}}\nvoid DialogParticipantManager::set_channel_participant_status_impl( /*x*/ ) {{\n  return {needle}400, \"Can't promote self\");\n}}\nvoid DialogParticipantManager::restrict_channel_participant( /*x*/ ) {{\n  return {needle}\n        400, \"Can't restrict self\");\n}}\nvoid Other::untraced() {{\n  return {needle}500, \"ignored\");\n}}\n"
             ),
         )
         .unwrap();
@@ -4188,11 +4197,16 @@ mod tests {
         // attached to both classes; error-forwarding calls
         // (non-literal code) are not recorded as rejects.
         for f in &facts {
-            assert_eq!(f.deeper.len(), 1, "deeper level attached to {}", f.tl_ctor);
+            assert_eq!(f.deeper.len(), 3, "deeper hops attached to {}", f.tl_ctor);
             let deep = &f.deeper[0];
             assert_eq!(deep.td_function, "DialogParticipantManager::set_channel_participant_status");
             assert_eq!(deep.rejects.len(), 1, "forwarding call excluded: {:?}", deep.rejects);
             assert_eq!(deep.rejects[0].message, "Chat info not found");
+            assert_eq!(f.deeper[1].td_function, "DialogParticipantManager::set_channel_participant_status_impl");
+            assert_eq!(f.deeper[1].rejects[0].message, "Can't promote self");
+            assert_eq!(f.deeper[2].td_function, "DialogParticipantManager::restrict_channel_participant");
+            assert_eq!(f.deeper[2].rejects[0].code, Some(400), "multiline set_error code parsed");
+            assert_eq!(f.deeper[2].rejects[0].message, "Can't restrict self");
         }
         let _ = std::fs::remove_dir_all(&root);
     }
