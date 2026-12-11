@@ -590,18 +590,27 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
     let requests_rel = "td/td/telegram/Requests.cpp";
     let dpm_text = std::fs::read_to_string(server.join(dpm_rel)).unwrap_or_default();
     let requests_text = std::fs::read_to_string(server.join(requests_rel)).unwrap_or_default();
-    let classes: [(&str, &str, &str); 2] = [
-        ("banChatMember", "DialogParticipantManager::ban_dialog_participant", "const td_api::banChatMember &request"),
-        ("setChatMemberStatus", "DialogParticipantManager::set_dialog_participant_status", "td_api::setChatMemberStatus &request"),
+    let mm_rel = "td/td/telegram/MessagesManager.cpp";
+    let mm_text = std::fs::read_to_string(server.join(mm_rel)).unwrap_or_default();
+    // (tl_ctor, td_function, Requests anchor, source text, is_ban_class)
+    let classes: [(&str, &str, &str, &str, bool); 4] = [
+        ("banChatMember", "DialogParticipantManager::ban_dialog_participant", "const td_api::banChatMember &request", dpm_rel, true),
+        ("setChatMemberStatus", "DialogParticipantManager::set_dialog_participant_status", "td_api::setChatMemberStatus &request", dpm_rel, true),
+        ("sendMessage", "MessagesManager::send_message", "td_api::sendMessage &request", mm_rel, false),
+        ("sendMessageAlbum", "MessagesManager::send_message_group", "td_api::sendMessageAlbum &request", mm_rel, false),
     ];
     fn scan_rejects(text: &str, func: &str) -> Option<Vec<TdReject>> {
-        let fpos = text.find(&format!("void {func}("))?;
+        let fpos = text.find(&format!("{func}("))?;
         let end = brace_span(text, fpos);
         let body = &text[fpos..end];
-        let needle = ".set_error(";
+        let needles = [".set_error(", "Status::Error("];
         let mut rejects = Vec::new();
         let mut search = 0usize;
-        while let Some(rel) = body[search..].find(needle) {
+        while let Some((rel, needle)) = needles
+            .iter()
+            .filter_map(|n| body[search..].find(n).map(|r| (r, *n)))
+            .min_by_key(|(r, _)| *r)
+        {
             let abs = fpos + search + rel;
             let rest = &text[abs + needle.len()..];
             let mut code: Option<i64> = None;
@@ -692,16 +701,17 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
         }
     }
     let mut out = Vec::new();
-    for (ctor, func, req_anchor) in classes {
-        let Some(rejects) = scan_rejects(&dpm_text, func) else { continue };
+    for (ctor, func, req_anchor, file_rel, is_ban) in classes {
+        let text = if file_rel == mm_rel { &mm_text } else { &dpm_text };
+        let Some(rejects) = scan_rejects(text, func) else { continue };
         let requests_line = requests_text.find(req_anchor).map(|pos| line_of(&requests_text, pos));
         out.push(TdValidationFact {
             tl_ctor: ctor.to_string(),
             td_function: func.to_string(),
-            source_file: dpm_rel.to_string(),
+            source_file: file_rel.to_string(),
             requests_line,
             rejects,
-            deeper: deeper.clone(),
+            deeper: if is_ban { deeper.clone() } else { Vec::new() },
         });
     }
     out
@@ -4169,7 +4179,18 @@ fn main() {
         let by_ctor: std::collections::HashMap<&str, &TdValidationFact> =
             facts.iter().map(|f| (f.tl_ctor.as_str(), f)).collect();
         for m in &mut methods {
+            let mut attached: Vec<&std::string::String> = Vec::new();
             for ct in &m.primary_request_types {
+                if by_ctor.contains_key(ct.as_str()) && !attached.contains(&ct) {
+                    attached.push(ct);
+                }
+            }
+            for c in &m.primary_constructions {
+                if by_ctor.contains_key(c.ctor.as_str()) && !attached.iter().any(|x| *x == &c.ctor) {
+                    attached.push(&c.ctor);
+                }
+            }
+            for ct in attached {
                 if let Some(f) = by_ctor.get(ct.as_str()) {
                     m.tdlib_validation.push((*f).clone());
                 }
@@ -4371,12 +4392,17 @@ mod tests {
         )
         .unwrap();
         std::fs::write(
+            tele.join("MessagesManager.cpp"),
+            "Result<td_api::object_ptr<td_api::message>> MessagesManager::send_message(DialogId dialog_id) {\n  if (content.empty()) {\n    return Status::Error(400, \"Can't send message without content\");\n  }\n  if (!have_dialog) {\n    return Status::Error(400, \"Chat not found\");\n  }\n  return send_closure_result(other_error);\n}\nResult<td_api::object_ptr<td_api::messages>> MessagesManager::send_message_group(DialogId dialog_id) {\n  return Status::Error(400, \"There are no messages to send\");\n}\n",
+        )
+        .unwrap();
+        std::fs::write(
             tele.join("Requests.cpp"),
             "void Requests::on_request(uint64 id, const td_api::banChatMember &request) {}\nvoid Requests::on_request(uint64 id, td_api::setChatMemberStatus &request) {}\n",
         )
         .unwrap();
         let facts = td_validation_facts(&root);
-        assert_eq!(facts.len(), 2, "{facts:?}");
+        assert_eq!(facts.len(), 4, "{facts:?}");
         let ban = facts.iter().find(|f| f.tl_ctor == "banChatMember").expect("ban class");
         assert_eq!(ban.td_function, "DialogParticipantManager::ban_dialog_participant");
         assert_eq!(ban.requests_line, Some(1));
@@ -4392,7 +4418,7 @@ mod tests {
         // One hop deeper: set_channel_participant_status is
         // attached to both classes; error-forwarding calls
         // (non-literal code) are not recorded as rejects.
-        for f in &facts {
+        for f in facts.iter().filter(|f| matches!(f.tl_ctor.as_str(), "banChatMember" | "setChatMemberStatus")) {
             assert_eq!(f.deeper.len(), 5, "deeper hops attached to {}", f.tl_ctor);
             let deep = &f.deeper[0];
             assert_eq!(deep.td_function, "DialogParticipantManager::set_channel_participant_status");
@@ -4409,6 +4435,18 @@ mod tests {
             assert_eq!(f.deeper[4].td_function, "EditChannelBannedQuery::send");
             assert!(f.deeper[4].rejects.is_empty(), "terminal dispatch without literal rejects: {:?}", f.deeper[4].rejects);
         }
+        // Send-message class: Status::Error rejects scanned in
+        // MessagesManager.cpp; no deeper hops for this class.
+        let send = facts.iter().find(|f| f.tl_ctor == "sendMessage").expect("send class");
+        assert_eq!(send.td_function, "MessagesManager::send_message");
+        assert_eq!(send.source_file, "td/td/telegram/MessagesManager.cpp");
+        assert_eq!(send.rejects.len(), 2, "{:?}", send.rejects);
+        assert_eq!(send.rejects[0].message, "Can't send message without content");
+        assert_eq!(send.rejects[1].message, "Chat not found");
+        assert!(send.deeper.is_empty(), "no deeper hops for send class");
+        let album = facts.iter().find(|f| f.tl_ctor == "sendMessageAlbum").expect("album class");
+        assert_eq!(album.rejects.len(), 1);
+        assert_eq!(album.rejects[0].message, "There are no messages to send");
         let _ = std::fs::remove_dir_all(&root);
     }
 

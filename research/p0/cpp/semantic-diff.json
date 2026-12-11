@@ -45,9 +45,9 @@
     "prop:multipart=Equal": 186,
     "prop:multipart=Unknown": 2,
     "prop:operational=Different": 67,
-    "prop:operational=Equal": 727,
+    "prop:operational=Equal": 738,
     "prop:operational=NotApplicable": 1031,
-    "prop:operational=Unknown": 203,
+    "prop:operational=Unknown": 192,
     "prop:presence=Different": 1031,
     "prop:presence=Equal": 572,
     "prop:presence=Unknown": 425,
@@ -10493,8 +10493,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Can't send message without content\", \"Chat not found\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented; observed only via downstream delegates (shared-parser attribution)",
@@ -48350,8 +48350,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Can't send message without content\", \"Chat not found\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented; observed only via downstream delegates (shared-parser attribution)",
@@ -82107,8 +82107,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Can't send message without content\", \"Chat not found\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented; observed only via downstream delegates (shared-parser attribution)",
@@ -86271,8 +86271,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Can't send message without content\", \"Chat not found\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented; observed only via downstream delegates (shared-parser attribution)",
@@ -90745,8 +90745,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Can't send message without content\", \"Chat not found\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented; observed only via downstream delegates (shared-parser attribution)",
@@ -93790,8 +93790,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Can't send message without content\", \"Chat not found\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented; observed only via downstream delegates (shared-parser attribution)",
@@ -103144,8 +103144,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Chat not found\", \"There are no messages to send\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented and directly observed",
@@ -108763,8 +108763,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Can't send message without content\", \"Chat not found\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented; observed only via downstream delegates (shared-parser attribution)",
@@ -114077,8 +114077,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Can't send message without content\", \"Chat not found\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented; observed only via downstream delegates (shared-parser attribution)",
@@ -122270,8 +122270,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Can't send message without content\", \"Chat not found\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented; observed only via downstream delegates (shared-parser attribution)",
@@ -137298,8 +137298,8 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\"]",
-          "verdict": "Unknown"
+          "detail": "expected_reject=true observed_kinds=[\"\"]; tdlib DialogParticipantManager rejects prove downstream dialog validation: [\"Can't send message without content\", \"Chat not found\"]",
+          "verdict": "Equal"
         },
         "presence": {
           "detail": "documented; observed only via downstream delegates (shared-parser attribution)",
@@ -163180,7 +163180,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "copyMessages",
@@ -164126,7 +164146,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "forwardMessages",
@@ -165710,7 +165750,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendAudio",
@@ -165732,7 +165792,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendChatAction",
@@ -165798,7 +165878,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendContact",
@@ -165820,7 +165920,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendDice",
@@ -165842,7 +165962,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendDocument",
@@ -165864,7 +166004,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendGame",
@@ -165886,7 +166046,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendGift",
@@ -165930,7 +166110,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendLivePhoto",
@@ -165952,7 +166152,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendLocation",
@@ -165974,7 +166194,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendMediaGroup",
@@ -165996,7 +166236,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21975,
+              "message": "Chat not found"
+            },
+            {
+              "code": 400,
+              "line": 21979,
+              "message": "There are no messages to send"
+            }
+          ],
+          "requests_line": 4402,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message_group",
+          "tl_ctor": "sendMessageAlbum"
+        }
+      ]
     },
     {
       "method": "sendMessage",
@@ -166018,7 +166278,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendMessageDraft",
@@ -166062,7 +166342,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendPhoto",
@@ -166084,7 +166384,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendPoll",
@@ -166106,7 +166426,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendRichMessage",
@@ -166128,7 +166468,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendRichMessageDraft",
@@ -166172,7 +166532,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendSticker",
@@ -166194,7 +166574,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendVenue",
@@ -166216,7 +166616,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendVideo",
@@ -166238,7 +166658,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendVideoNote",
@@ -166260,7 +166700,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendVoice",
@@ -166282,7 +166742,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "sendWidget",
@@ -166304,7 +166784,27 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 21798,
+              "message": "Can't send message without content"
+            },
+            {
+              "code": 400,
+              "line": 21810,
+              "message": "Chat not found"
+            }
+          ],
+          "requests_line": 4391,
+          "source_file": "td/td/telegram/MessagesManager.cpp",
+          "td_function": "MessagesManager::send_message",
+          "tl_ctor": "sendMessage"
+        }
+      ]
     },
     {
       "method": "setBusinessAccountBio",

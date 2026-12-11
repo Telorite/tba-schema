@@ -429,22 +429,23 @@ target/debug/compare \
   arity:family as before.
 
 - Static extraction only: downstream validation inside TDLib is
-  marked insufficient-evidence, never assumed. One bounded
-  exception records provenance without verdicts: the
-  chat-member ban class (`banChatMember`,
-  `setChatMemberStatus` TL constructors) traces
-  DialogParticipantManager::ban_dialog_participant /
-  set_dialog_participant_status explicit `promise.set_error`
-  rejects into per-method `tdlib_validation` IR facts
-  (text-scanned, brace-counted) surfaced in method
+  marked insufficient-evidence, never assumed. Bounded
+  exceptions record provenance: the chat-member ban class
+  (`banChatMember`, `setChatMemberStatus`) traces
+  DialogParticipantManager rejects, and the send class
+  (`sendMessage`, `sendMessageAlbum`) traces
+  MessagesManager::send_message/send_message_group
+  Status::Error rejects, into per-method `tdlib_validation`
+  IR facts (text-scanned, brace-counted) surfaced in method
   assessments. Verdict integration is confined to the
   `operational` property: for required dialog arguments
-  (chat_id/sender_chat_id) of ban-class methods, recorded
-  DialogParticipantManager rejects credit operational
-  Equal (downstream dialog validation proven); the
-  `required` property is deliberately not credited -
-  tdlib rejects do not prove argument presence-requiredness.
-  The
+  (chat_id/sender_chat_id), recorded rejects credit
+  operational Equal (downstream dialog validation proven;
+  sender_chat_id participant-existence is branch-dependent
+  - basic-group unban path skips it, type validation holds
+  in all branches); the `required` property is deliberately
+  not credited - tdlib rejects do not prove argument
+  presence-requiredness. The
   trace extends deeper along the Channel paths:
   set_channel_participant_status, then its impl and
   restrict_channel_participant (recorded under `deeper`,
