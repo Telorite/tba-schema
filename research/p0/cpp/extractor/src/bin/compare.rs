@@ -693,9 +693,12 @@ fn main() {
                             "Unknown"
                         }
                     } else if ret_kind == "or" {
-                        // Every union branch needs its own evidence:
-                        // reference branches by name/field/callback,
-                        // scalar branches by answer kinds.
+                        // Every union branch needs its own evidence.
+                        // Reference branches currently have none
+                        // structural (name/field/callback matches are
+                        // heuristic, Stage 1.2): not accounted. Scalar
+                        // branches by answer kinds, array branches by
+                        // dispatched-primary TL/serializer shapes.
                         let items = arr(&ret, "items");
                         let all_accounted = !items.is_empty()
                             && items.iter().all(|it| {
