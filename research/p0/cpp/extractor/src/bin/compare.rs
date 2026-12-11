@@ -27,6 +27,33 @@ fn s(v: &Value, key: &str) -> String {
     v.get(key).and_then(|x| x.as_str()).unwrap_or("").to_string()
 }
 
+/// A TL candidate blocks NotApplicable when it could be the
+/// method's delegation target: any primary/direct pool ctor,
+/// or any downstream pool ctor whose field names overlap the
+/// documented args. Downstream-only notification ctors with
+/// zero overlap (setBotUpdatesStatus for getUpdates,
+/// setOption synced by update_allowed_update_types for
+/// setWebhook) do not block: their values are
+/// server-internal, not forwarded documented args.
+fn pool_has_candidate(o: &Value, d: &Value, tl_by_name: &BTreeMap<String, &Value>) -> bool {
+    let primary_or_direct = ["primary_request_types", "direct_request_types"]
+        .iter()
+        .any(|k| {
+            arr(o, k).iter().any(|v| {
+                v.as_str().is_some_and(|rn| tl_by_name.contains_key(&norm_name(rn)))
+            })
+        });
+    if primary_or_direct {
+        return true;
+    }
+    let doc_args: BTreeSet<String> = arr(d, "args").iter().map(|a| norm_name(&s(a, "name"))).collect();
+    arr(o, "request_types").iter().any(|v| {
+        let Some(rn) = v.as_str() else { return false };
+        let Some(c) = tl_by_name.get(&norm_name(rn)) else { return false };
+        arr(c, "fields").iter().any(|f| doc_args.contains(&norm_name(&s(f, "name"))))
+    })
+}
+
 /// Extract integer literal from documented default / observed arg repr.
 fn as_int(v: &Value) -> Option<i64> {
     match v {
@@ -798,14 +825,7 @@ fn main() {
                                 // tl_field_types. A tied-but-existing
                                 // candidate pool (getUpdates) stays
                                 // Unknown (ambiguous selection).
-                                let any_tl_candidate_schema = ["primary_request_types", "direct_request_types", "request_types"]
-                                    .iter()
-                                    .any(|k| {
-                                        arr(o, k).iter().any(|v| {
-                                            v.as_str().is_some_and(|rn| tl_by_name.contains_key(&norm_name(rn)))
-                                        })
-                                    });
-                                if any_tl_candidate_schema {
+                                if pool_has_candidate(o, d, &tl_by_name) {
                                     ("Unknown", "no TL constructor matched by method name or request types".to_string())
                                 } else {
                                     ("NotApplicable", "no TL constructor exists anywhere for this method (server-local handler)".to_string())
@@ -1049,14 +1069,7 @@ fn main() {
                                 // family) -> NotApplicable, not Unknown.
                                 // A tied-but-existing candidate pool
                                 // stays Unknown (ambiguous selection).
-                                let any_tl_candidate = ["primary_request_types", "direct_request_types", "request_types"]
-                                    .iter()
-                                    .any(|k| {
-                                        arr(o, k).iter().any(|v| {
-                                            v.as_str().is_some_and(|rn| tl_by_name.contains_key(&norm_name(rn)))
-                                        })
-                                    });
-                                if any_tl_candidate { "Unknown" } else { "NotApplicable" }
+                                if pool_has_candidate(o, d, &tl_by_name) { "Unknown" } else { "NotApplicable" }
                             }
                         }
                     };
@@ -2043,4 +2056,29 @@ mod tests {
         assert_eq!(observed_int("50/*LONG_POLL_MAX_TIMEOUT*/"), Some(50));
         assert_eq!(observed_int("unbounded-min"), None);
     }
+    #[test]
+    fn pool_candidate_overlap_rules() {
+        let ctors = json!([
+            {"name": "setBotUpdatesStatus", "fields": [{"name": "pending_update_count"}, {"name": "error_message"}]},
+            {"name": "getThing", "fields": [{"name": "offset"}]}
+        ]);
+        let mut tl_by_name: BTreeMap<String, &Value> = BTreeMap::new();
+        for c in ctors.as_array().unwrap() {
+            tl_by_name.insert(norm_name(&s(c, "name")), c);
+        }
+        let d = json!({"args": [{"name": "offset"}, {"name": "limit"}]});
+        // Downstream notification ctor with zero overlap: no candidate.
+        let o1 = json!({"primary_request_types": [], "direct_request_types": [], "request_types": ["setBotUpdatesStatus", "error"]});
+        assert!(!pool_has_candidate(&o1, &d, &tl_by_name), "zero-overlap downstream must not block NA");
+        // Downstream ctor overlapping a documented arg: candidate.
+        let o2 = json!({"primary_request_types": [], "direct_request_types": [], "request_types": ["getThing"]});
+        assert!(pool_has_candidate(&o2, &d, &tl_by_name), "overlapping downstream ctor blocks NA");
+        // Primary pool membership blocks regardless of overlap.
+        let o3 = json!({"primary_request_types": ["setBotUpdatesStatus"], "direct_request_types": [], "request_types": []});
+        assert!(pool_has_candidate(&o3, &d, &tl_by_name), "primary pool blocks NA");
+        // Empty pools: no candidate.
+        let o4 = json!({"primary_request_types": [], "direct_request_types": [], "request_types": []});
+        assert!(!pool_has_candidate(&o4, &d, &tl_by_name));
+    }
+
 }

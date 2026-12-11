@@ -152,6 +152,9 @@ MUTANTS = [
     ("M44-td-validation-needle-disabled", "src/main.rs",
      'let needle = "promise.set_error(";',
      'let needle = "promise.set_never(";', 1),
+    ("M45-pool-candidate-overlap-inverted", "src/bin/compare.rs",
+     'arr(c, "fields").iter().any(|f| doc_args.contains(&norm_name(&s(f, "name"))))',
+     'arr(c, "fields").iter().any(|f| !doc_args.contains(&norm_name(&s(f, "name"))))', 1),
 ]
 
 

@@ -239,14 +239,19 @@ target/debug/compare \
   object diffs now 429, manual layer 2,356 entries, object
   partition unchanged at 170+116+101+39=426.)
   TL schema
-  property: Equal 115 / Unknown 76 / NotApplicable 3 (webhook
-  handlers with no TL ctor anywhere; the 76 Unknowns are
+  property: Equal 115 / Unknown 75 / NotApplicable 4 (webhook
+  handlers with no TL ctor anywhere plus getUpdates under
+  the same zero-overlap downstream rule; the 75 Unknowns are
   Bot-layer transformations - documented args consumed by the
   server layer rather than forwarded); per-field
-  TL type compatibility Equal 181 / Different 0 / Unknown 2 /
-  NotApplicable 11 (zero documented args, or no TL ctor exists
-  anywhere for the method - server-local webhook handlers and
-  getUpdates' downstream tie excluded from NA).
+  TL type compatibility Equal 181 / Different 0 / Unknown 1 /
+  NotApplicable 12 (zero documented args, or no TL candidate
+  can be the delegation target: primary/direct pools empty
+  and downstream ctors have zero field-name overlap with the
+  documented args - server-local webhook handlers and
+  getUpdates, whose args are consumed by the long-poll
+  handler while setBotUpdatesStatus carries only
+  server-internal counts).
   Reference positional credit also accepts the Bot
   input-object naming convention (RichMessage ->
   inputRichMessage) when the field is traced positionally
@@ -373,7 +378,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 43/43 compiled mutants detected (incl.
+- Mutation campaign: 44/44 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
@@ -393,7 +398,7 @@ target/debug/compare \
   tlschema-notapplicable mutant M40, query-file-evidence
   mutant M41, helper-delegate-registration mutant M42,
   overload-exact-tier mutant M43, td-validation-needle
-  mutant M44)
+  mutant M44, pool-candidate-overlap mutant M45)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/
@@ -496,14 +501,21 @@ target/debug/compare \
   pinned corpus every observed case is the gate resolution of
   that same documented field, but the mechanism does not
   distinguish shadowed scopes.
-- Remaining tl_field_types Unknowns (2/194: getUpdates
-  downstream tie at overlap 0 with existing TL candidates;
+- Remaining tl_field_types Unknown (1/194:
   getMyDefaultAdministratorRights zero-overlap folding -
   matched getUserFullInfo ctor lacks the sole documented
-  for_channels arg). The other 11
+  for_channels arg). The other 12
   former Unknowns are NotApplicable by pinned evidence:
-  8 zero documented args (vacuous) and 3 server-local webhook
-  methods with no TL ctor anywhere in td_api.tl.
+  8 zero documented args (vacuous), 3 server-local webhook
+  methods with no TL ctor anywhere in td_api.tl, and
+  getUpdates (handler consumes offset/limit/timeout/
+  allowed_updates locally in the long-poll path @17704;
+  downstream setBotUpdatesStatus carries server-internal
+  pending_update_count only - zero overlap, primary/direct
+  pools empty). Query-first Client-method callees now
+  register as delegates (client-method set from
+  Client.cpp), closing the update_allowed_update_types
+  expansion gap.
   Depth-2/3 nested positional stitching is implemented
   (unanimous-mapping rule, subtype frontier, branch-guard
   tie selection, gate-resolved member tracing for

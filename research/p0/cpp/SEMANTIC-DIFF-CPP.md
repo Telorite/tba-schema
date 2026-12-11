@@ -7,11 +7,11 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 | Status | Count |
 |---|---|
 | agree | 363 |
-| agree-downstream | 359 |
+| agree-downstream | 361 |
 | cpp-only-arg | 20 |
-| cpp-only-arg-downstream | 1010 |
+| cpp-only-arg-downstream | 1011 |
 | default-mismatch | 1 |
-| doc-arg-not-observed-in-handler | 4 |
+| doc-arg-not-observed-in-handler | 2 |
 | method-both | 194 |
 | method-cpp-only | 5 |
 | object-doc-field-missing-in-serializer | 48 |
@@ -342,6 +342,7 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `deleteStickerSet` field `name`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `deleteStory` field `business_connection_id`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `deleteStory` field `story_id`: "required-mismatch" — documented required=true but C++ helper get_integer_arg (clamp) does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
+- `deleteWebhook` field `allowed_updates`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: get_allowed_update_types) (insufficient-evidence-shared-delegate)
 - `deleteWebhook` field `certificate`: "cpp-only-arg" — C++ reads arg not in documented args (helpers: direct-query-arg) (legacy-or-undocumented)
 - `deleteWebhook` field `ip_address`: "cpp-only-arg" — C++ reads arg not in documented args (helpers: direct-query-arg) (legacy-or-undocumented)
 - `deleteWebhook` field `max_connections`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: get_integer_arg) (insufficient-evidence-shared-delegate)
@@ -651,7 +652,7 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `getMyCommands` field `scope`: "agree-downstream" —  (agree)
 - `getStickerSet` field `name`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `getUniqueGift` field `name`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
-- `getUpdates` field `allowed_updates`: "doc-arg-not-observed-in-handler" — documented arg not read in handler body (may be read downstream via do_*/get_input_* delegation) (insufficient-evidence)
+- `getUpdates` field `allowed_updates`: "agree-downstream" —  (agree)
 - `getUserChatBoosts` field `action`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: direct-query-arg) (insufficient-evidence-shared-delegate)
 - `getUserChatBoosts` field `can_add_web_page_previews`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: to_bool) (insufficient-evidence-shared-delegate)
 - `getUserChatBoosts` field `can_send_media_messages`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: to_bool) (insufficient-evidence-shared-delegate)
@@ -1591,7 +1592,7 @@ Full machine-readable diff: `research/p0/cpp/semantic-diff.json` (no truncation)
 - `setStickerSetThumbnail` field `thumb`: "cpp-only-arg" — C++ reads arg not in documented args (helpers: get_input_file/3:query) (legacy-or-undocumented)
 - `setStickerSetTitle` field `name`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `setStickerSetTitle` field `title`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
-- `setWebhook` field `allowed_updates`: "doc-arg-not-observed-in-handler" — documented arg not read in handler body (may be read downstream via do_*/get_input_* delegation) (insufficient-evidence)
+- `setWebhook` field `allowed_updates`: "agree-downstream" —  (agree)
 - `setWebhook` field `max_connections`: "range-mismatch" — documented range [Some(1),Some(100)] vs C++ clamp [Some(1),None] (value-mismatch)
 - `setWebhook` field `url`: "required-mismatch" — documented required=true but C++ helper direct-query-arg () does not reject absent (doc-required-vs-cpp-optional-or-unobserved)
 - `stopMessageLiveLocation` field `action`: "cpp-only-arg-downstream" — C++ reads arg not in documented args (helpers: direct-query-arg) (insufficient-evidence-shared-delegate)

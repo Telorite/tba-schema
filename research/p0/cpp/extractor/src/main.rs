@@ -171,6 +171,28 @@ struct Ctx {
     entry_args: Vec<String>,
     refresh: bool,
     line_starts: Vec<usize>,
+    /// Names defined as Client:: members in pinned Client.cpp
+    /// (text scan), for delegate registration of Query-first
+    /// Client-method callees outside the helper/do_/process_
+    /// prefixes (e.g. update_allowed_update_types).
+    client_methods: BTreeSet<String>,
+}
+
+/// Scan Client.cpp text for `Client::<name>` occurrences and
+/// collect the identifier following each.
+fn scan_client_method_names(text: &str) -> BTreeSet<String> {
+    let mut out = BTreeSet::new();
+    let mut search = 0usize;
+    while let Some(rel) = text[search..].find("Client::") {
+        let start = search + rel + "Client::".len();
+        let rest = &text[start..];
+        let name: String = rest.chars().take_while(|c| c.is_ascii_alphanumeric() || *c == '_').collect();
+        if !name.is_empty() && name.chars().next().is_some_and(|c| c.is_ascii_lowercase()) {
+            out.insert(name);
+        }
+        search = start;
+    }
+    out
 }
 
 impl Ctx {
@@ -1071,6 +1093,16 @@ fn handler_facts_from_objs(
     helpers: &HashMap<String, String>,
     consts: &BTreeMap<String, i64>,
     line_of: &dyn Fn(&Value) -> Option<u64>,
+) -> HandlerFacts {
+    handler_facts_from_objs_cm(objs, helpers, consts, line_of, &BTreeSet::new())
+}
+
+fn handler_facts_from_objs_cm(
+    objs: &[Value],
+    helpers: &HashMap<String, String>,
+    consts: &BTreeMap<String, i64>,
+    line_of: &dyn Fn(&Value) -> Option<u64>,
+    client_methods: &BTreeSet<String>,
 ) -> HandlerFacts {
     let arr = Value::Array(objs.to_vec());
     let mut nodes = Vec::new();
@@ -2043,7 +2075,7 @@ fn handler_facts_from_objs(
             }
             continue;
         }
-        if callee.starts_with("do_") || callee.starts_with("process_") {
+        if callee.starts_with("do_") || callee.starts_with("process_") || (first_is_query && client_methods.contains(&callee)) {
             delegates.insert(callee.clone());
             continue;
         }
@@ -2671,17 +2703,17 @@ fn handler_facts_overloads(
         Ok(objs) => {
             let groups = overload_groups(&objs);
             if groups.is_empty() {
-                vec![(((String::new(), String::new(), String::new())), handler_facts_from_objs(&objs, helpers, consts, &|v| ctx.line_at(v)), Vec::new())]
+                vec![(((String::new(), String::new(), String::new())), handler_facts_from_objs_cm(&objs, helpers, consts, &|v| ctx.line_at(v), &ctx.client_methods), Vec::new())]
             } else {
                 groups
                     .into_iter()
                     .map(|(key, decls)| {
-                        (key, handler_facts_from_objs(&decls, helpers, consts, &|v| ctx.line_at(v)), Vec::new())
+                        (key, handler_facts_from_objs_cm(&decls, helpers, consts, &|v| ctx.line_at(v), &ctx.client_methods), Vec::new())
                     })
                     .collect()
             }
         }
-        Err(_) => vec![(((String::new(), String::new(), String::new())), handler_facts_from_objs(&[], helpers, consts, &|v| ctx.line_at(v)), Vec::new())],
+        Err(_) => vec![(((String::new(), String::new(), String::new())), handler_facts_from_objs_cm(&[], helpers, consts, &|v| ctx.line_at(v), &ctx.client_methods), Vec::new())],
     }
 }
 
@@ -2700,7 +2732,7 @@ fn handler_facts(
     };
     match ctx.dump(&filter) {
         Ok(objs) => (
-            handler_facts_from_objs(&objs, helpers, consts, &|v| ctx.line_at(v)),
+            handler_facts_from_objs_cm(&objs, helpers, consts, &|v| ctx.line_at(v), &ctx.client_methods),
             Vec::new(),
         ),
         Err(e) => (
@@ -3383,6 +3415,7 @@ fn main() {
             line_starts.push(i + 1);
         }
     }
+    let client_methods = scan_client_method_names(&std::fs::read_to_string(&client_cpp).unwrap_or_default());
     let ctx = Ctx {
         root: root.clone(),
         dump_dir: root.join("cpp-extract-dumps"),
@@ -3390,6 +3423,7 @@ fn main() {
         entry_args: compile_arguments(&entry),
         refresh,
         line_starts,
+        client_methods,
     };
 
     let consts = const_table(&client_h, &client_cpp);
@@ -4057,6 +4091,29 @@ mod tests {
         assert!(facts.dependencies[0].conditioned_fields.contains(&"caption".to_string()));
         let mutant = handler_facts_from_objs(&handler_fixture(false), &helpers, &consts, &|_| None);
         assert!(mutant.reads.iter().all(|f| f.field != "limit"), "limit fact must depend on the clamp call");
+    }
+
+    #[test]
+    fn client_method_callees_register_as_delegates() {
+        // Query-first Client:: callees outside helper/do_/
+        // process_ prefixes (update_allowed_update_types)
+        // register as delegates when in the client-method set.
+        let helpers: HashMap<String, String> = HashMap::new();
+        let consts: BTreeMap<String, i64> = BTreeMap::new();
+        let objs = vec![json!({"kind": "CXXMethodDecl", "name": "process_x_query", "inner": [
+            {"kind": "CompoundStmt", "inner": [
+                call("update_allowed_update_types", vec![declref("query")]),
+                call("some_td_function", vec![declref("query")])
+            ]}
+        ]})];
+        let client_methods: BTreeSet<String> = ["update_allowed_update_types".to_string()].into_iter().collect();
+        let facts = handler_facts_from_objs_cm(&objs, &helpers, &consts, &|_| None, &client_methods);
+        assert!(facts.delegates.iter().any(|d| d == "update_allowed_update_types"), "{:?}", facts.delegates);
+        assert!(!facts.delegates.iter().any(|d| d == "some_td_function"), "non-Client callees not registered: {:?}", facts.delegates);
+        // Name scanner collects Client:: definition spellings.
+        let names = scan_client_method_names("td::Status Client::process_get_updates_query(PromisedQueryPtr &q) { Client::TdOnOkCallback x; }");
+        assert!(names.contains("process_get_updates_query"));
+        assert!(!names.iter().any(|n| n.starts_with('T')), "nested class names excluded: {names:?}");
     }
 
     #[test]
@@ -5154,6 +5211,7 @@ void Client::answer_only(PromisedQueryPtr query) {
             entry_args: vec![],
             refresh: false,
             line_starts: vec![0, 100, 200, 300],
+            client_methods: BTreeSet::new(),
         };
         let node = json!({"kind": "CallExpr", "range": {
             "begin": {"col": 5, "line": 15, "offset": 100},

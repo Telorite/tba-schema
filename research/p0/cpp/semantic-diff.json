@@ -1,11 +1,11 @@
 {
   "counts": {
     "agree": 363,
-    "agree-downstream": 359,
+    "agree-downstream": 361,
     "cpp-only-arg": 20,
-    "cpp-only-arg-downstream": 1010,
+    "cpp-only-arg-downstream": 1011,
     "default-mismatch": 1,
-    "doc-arg-not-observed-in-handler": 4,
+    "doc-arg-not-observed-in-handler": 2,
     "method-both": 194,
     "method-cpp-only": 5,
     "object-doc-field-missing-in-serializer": 48,
@@ -20,7 +20,7 @@
     "type-family-mismatch": 1
   },
   "counts_v2": {
-    "overall:Different": 1121,
+    "overall:Different": 1122,
     "overall:Equal": 117,
     "overall:Unknown": 789,
     "prop:bounds.max=Different": 13,
@@ -33,44 +33,44 @@
     "prop:bounds.min=Unknown": 179,
     "prop:bounds=Different": 15,
     "prop:bounds=Equal": 21,
-    "prop:bounds=NotApplicable": 1812,
+    "prop:bounds=NotApplicable": 1813,
     "prop:bounds=Unknown": 179,
     "prop:default=Different": 3,
     "prop:default=Equal": 12,
-    "prop:default=NotApplicable": 1948,
+    "prop:default=NotApplicable": 1949,
     "prop:default=Unknown": 64,
-    "prop:dependencies=NotApplicable": 1998,
+    "prop:dependencies=NotApplicable": 1999,
     "prop:dependencies=Unknown": 29,
     "prop:multipart=Different": 6,
     "prop:multipart=Equal": 186,
     "prop:multipart=Unknown": 2,
     "prop:operational=Different": 67,
     "prop:operational=Equal": 719,
-    "prop:operational=NotApplicable": 1030,
+    "prop:operational=NotApplicable": 1031,
     "prop:operational=Unknown": 211,
-    "prop:presence=Different": 1030,
+    "prop:presence=Different": 1031,
     "prop:presence=Equal": 572,
     "prop:presence=Unknown": 425,
     "prop:required=Different": 32,
     "prop:required=Equal": 665,
-    "prop:required=NotApplicable": 1030,
+    "prop:required=NotApplicable": 1031,
     "prop:required=Unknown": 300,
     "prop:return_type=Different": 2,
     "prop:return_type=Equal": 192,
-    "prop:sentinel=NotApplicable": 2026,
+    "prop:sentinel=NotApplicable": 2027,
     "prop:sentinel=Unknown": 1,
-    "prop:serialization_condition=NotApplicable": 2027,
-    "prop:string_bounds=NotApplicable": 1973,
+    "prop:serialization_condition=NotApplicable": 2028,
+    "prop:string_bounds=NotApplicable": 1974,
     "prop:string_bounds=Unknown": 54,
     "prop:tl_field_types=Equal": 181,
-    "prop:tl_field_types=NotApplicable": 11,
-    "prop:tl_field_types=Unknown": 2,
+    "prop:tl_field_types=NotApplicable": 12,
+    "prop:tl_field_types=Unknown": 1,
     "prop:tl_schema=Equal": 115,
-    "prop:tl_schema=NotApplicable": 3,
-    "prop:tl_schema=Unknown": 76,
+    "prop:tl_schema=NotApplicable": 4,
+    "prop:tl_schema=Unknown": 75,
     "prop:type=Different": 14,
     "prop:type=Equal": 371,
-    "prop:type=NotApplicable": 1030,
+    "prop:type=NotApplicable": 1031,
     "prop:type=Unknown": 612
   },
   "documented_source": "/tmp/opencode/cpp-work/documented-ir.json",
@@ -1035,7 +1035,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "raw query->arg read at Client.cpp:16302 (td::Status Client::process_answer_callback_query_query(PromisedQueryPtr &query)  | auto callback_query_id = td::to_integer<int64>(query->arg(\"callback_query_id\")); | td::string text = query->arg(\"text\").str();); recorded downstream callees: get_integer_arg, to_bool - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+        "evidence": "raw query->arg read at Client.cpp:16302 (td::Status Client::process_answer_callback_query_query(PromisedQueryPtr &query)  | auto callback_query_id = td::to_integer<int64>(query->arg(\"callback_query_id\")); | td::string text = query->arg(\"text\").str();); recorded downstream callees: get_integer_arg, send_request, to_bool - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
         "source": "manual-review"
       },
       "method": "answerCallbackQuery",
@@ -1372,7 +1372,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "raw query->arg read at Client.cpp:16234 (td::Status Client::process_answer_chat_join_request_query_query(PromisedQueryPtr | auto query_id = td::to_integer<int64>(query->arg(\"chat_join_request_query_id\")); | auto result_str = td::to_lower(td::trim(query->arg(\"result\")));); recorded downstream callees: none - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+        "evidence": "raw query->arg read at Client.cpp:16234 (td::Status Client::process_answer_chat_join_request_query_query(PromisedQueryPtr | auto query_id = td::to_integer<int64>(query->arg(\"chat_join_request_query_id\")); | auto result_str = td::to_lower(td::trim(query->arg(\"result\")));); recorded downstream callees: send_request - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
         "source": "manual-review"
       },
       "method": "answerChatJoinRequestQuery",
@@ -1455,7 +1455,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "raw query->arg read at Client.cpp:16235 (auto query_id = td::to_integer<int64>(query->arg(\"chat_join_request_query_id\")); | auto result_str = td::to_lower(td::trim(query->arg(\"result\"))); | object_ptr<td_api::ChatJoinRequestResult> result;); recorded downstream callees: none - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+        "evidence": "raw query->arg read at Client.cpp:16235 (auto query_id = td::to_integer<int64>(query->arg(\"chat_join_request_query_id\")); | auto result_str = td::to_lower(td::trim(query->arg(\"result\"))); | object_ptr<td_api::ChatJoinRequestResult> result;); recorded downstream callees: send_request - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
         "source": "manual-review"
       },
       "method": "answerChatJoinRequestQuery",
@@ -1719,7 +1719,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "raw query->arg read at Client.cpp:16191 (td::Status Client::process_answer_guest_query_query(PromisedQueryPtr &query) { | auto guest_query_id = td::to_integer<int64>(query->arg(\"guest_query_id\")); | TRY_RESULT(result, get_inline_query_result(query.get(), bot_user_ids_));); recorded downstream callees: get_inline_query_result, process_check_error - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+        "evidence": "raw query->arg read at Client.cpp:16191 (td::Status Client::process_answer_guest_query_query(PromisedQueryPtr &query) { | auto guest_query_id = td::to_integer<int64>(query->arg(\"guest_query_id\")); | TRY_RESULT(result, get_inline_query_result(query.get(), bot_user_ids_));); recorded downstream callees: get_inline_query_result, process_check_error, send_request - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
         "source": "manual-review"
       },
       "method": "answerGuestQuery",
@@ -2022,7 +2022,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "raw query->arg read at Client.cpp:11610 (const Query *query, BotUserIds &bot_user_ids) const { | auto result_encoded = query->arg(\"result\"); | if (result_encoded.empty()) {); recorded downstream callees: get_inline_query_result, process_check_error - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+        "evidence": "raw query->arg read at Client.cpp:11610 (const Query *query, BotUserIds &bot_user_ids) const { | auto result_encoded = query->arg(\"result\"); | if (result_encoded.empty()) {); recorded downstream callees: get_inline_query_result, process_check_error, send_request - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
         "source": "manual-review"
       },
       "method": "answerGuestQuery",
@@ -2690,7 +2690,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "raw query->arg read at Client.cpp:16207 (td::Status Client::process_answer_inline_query_query(PromisedQueryPtr &query) { | auto inline_query_id = td::to_integer<int64>(query->arg(\"inline_query_id\")); | auto is_personal = to_bool(query->arg(\"is_personal\"));); recorded downstream callees: get_inline_query_results, get_inline_query_results_button, get_integer_arg, to_bool - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+        "evidence": "raw query->arg read at Client.cpp:16207 (td::Status Client::process_answer_inline_query_query(PromisedQueryPtr &query) { | auto inline_query_id = td::to_integer<int64>(query->arg(\"inline_query_id\")); | auto is_personal = to_bool(query->arg(\"is_personal\"));); recorded downstream callees: get_inline_query_results, get_inline_query_results_button, get_integer_arg, send_request - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
         "source": "manual-review"
       },
       "method": "answerInlineQuery",
@@ -3164,7 +3164,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "raw query->arg read at Client.cpp:11591 (const Query *query, BotUserIds &bot_user_ids) const { | auto results_encoded = query->arg(\"results\"); | if (results_encoded.empty()) {); recorded downstream callees: get_inline_query_results, get_inline_query_results_button, get_integer_arg, to_bool - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+        "evidence": "raw query->arg read at Client.cpp:11591 (const Query *query, BotUserIds &bot_user_ids) const { | auto results_encoded = query->arg(\"results\"); | if (results_encoded.empty()) {); recorded downstream callees: get_inline_query_results, get_inline_query_results_button, get_integer_arg, send_request - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
         "source": "manual-review"
       },
       "method": "answerInlineQuery",
@@ -3728,7 +3728,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "raw query->arg read at Client.cpp:16339 (td::Status Client::process_answer_pre_checkout_query_query(PromisedQueryPtr &que | auto pre_checkout_query_id = td::to_integer<int64>(query->arg(\"pre_checkout_quer | auto ok = to_bool(query->arg(\"ok\"));); recorded downstream callees: get_required_string_arg, to_bool - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+        "evidence": "raw query->arg read at Client.cpp:16339 (td::Status Client::process_answer_pre_checkout_query_query(PromisedQueryPtr &que | auto pre_checkout_query_id = td::to_integer<int64>(query->arg(\"pre_checkout_quer | auto ok = to_bool(query->arg(\"ok\"));); recorded downstream callees: get_required_string_arg, send_request, to_bool - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
         "source": "manual-review"
       },
       "method": "answerPreCheckoutQuery",
@@ -4075,7 +4075,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "raw query->arg read at Client.cpp:16323 (td::Status Client::process_answer_shipping_query_query(PromisedQueryPtr &query)  | auto shipping_query_id = td::to_integer<int64>(query->arg(\"shipping_query_id\")); | auto ok = to_bool(query->arg(\"ok\"));); recorded downstream callees: get_required_string_arg, get_shipping_options, to_bool - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+        "evidence": "raw query->arg read at Client.cpp:16323 (td::Status Client::process_answer_shipping_query_query(PromisedQueryPtr &query)  | auto shipping_query_id = td::to_integer<int64>(query->arg(\"shipping_query_id\")); | auto ok = to_bool(query->arg(\"ok\"));); recorded downstream callees: get_required_string_arg, get_shipping_options, send_request, to_bool - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
         "source": "manual-review"
       },
       "method": "answerShippingQuery",
@@ -4547,7 +4547,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "raw query->arg read at Client.cpp:11610 (const Query *query, BotUserIds &bot_user_ids) const { | auto result_encoded = query->arg(\"result\"); | if (result_encoded.empty()) {); recorded downstream callees: get_inline_query_result, process_check_error - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+        "evidence": "raw query->arg read at Client.cpp:11610 (const Query *query, BotUserIds &bot_user_ids) const { | auto result_encoded = query->arg(\"result\"); | if (result_encoded.empty()) {); recorded downstream callees: get_inline_query_result, process_check_error, send_request - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
         "source": "manual-review"
       },
       "method": "answerWebAppQuery",
@@ -4853,7 +4853,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "raw query->arg read at Client.cpp:16173 (td::Status Client::process_answer_web_app_query_query(PromisedQueryPtr &query) { | auto web_app_query_id = query->arg(\"web_app_query_id\"); | ); recorded downstream callees: get_inline_query_result, process_check_error - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+        "evidence": "raw query->arg read at Client.cpp:16173 (td::Status Client::process_answer_web_app_query_query(PromisedQueryPtr &query) { | auto web_app_query_id = query->arg(\"web_app_query_id\"); | ); recorded downstream callees: get_inline_query_result, process_check_error, send_request - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
         "source": "manual-review"
       },
       "method": "answerWebAppQuery",
@@ -5019,7 +5019,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "raw query->arg read at Client.cpp:16314 (td::Status Client::process_answer_widget_query_query(PromisedQueryPtr &query) { | auto widget_query_id = td::to_integer<int64>(query->arg(\"widget_query_id\")); | auto data = query->arg(\"data\").str();); recorded downstream callees: none - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+        "evidence": "raw query->arg read at Client.cpp:16314 (td::Status Client::process_answer_widget_query_query(PromisedQueryPtr &query) { | auto widget_query_id = td::to_integer<int64>(query->arg(\"widget_query_id\")); | auto data = query->arg(\"data\").str();); recorded downstream callees: send_request - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
         "source": "manual-review"
       },
       "method": "answerWidgetQuery",
@@ -12488,7 +12488,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "raw query->arg read at Client.cpp:15093 (td::Status Client::process_copy_messages_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: check_messages, check_reply_parameters, get_forum_topic_id, get_input_suggested_post_info - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+        "evidence": "raw query->arg read at Client.cpp:15093 (td::Status Client::process_copy_messages_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: check_messages, check_reply_parameters, fail_query_flood_limit_exceeded, get_forum_topic_id - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
         "source": "manual-review"
       },
       "method": "copyMessages",
@@ -28345,6 +28345,79 @@
       "status": "required-mismatch"
     },
     {
+      "classification": "insufficient-evidence-shared-delegate",
+      "detail": "C++ reads arg not in documented args (helpers: get_allowed_update_types)",
+      "field": "allowed_updates",
+      "legacy_status": "cpp-only-arg",
+      "manual_classification": {
+        "classification": "cpp-extractor-error",
+        "evidence": "extractor attribution artifact: read only via shared downstream delegate chain update_allowed_update_types (Client.cpp:19154); shared parsers read supersets of fields - attribution to this method is not proof of acceptance",
+        "source": "manual-review"
+      },
+      "method": "deleteWebhook",
+      "observed_helpers": [
+        "get_allowed_update_types"
+      ],
+      "overall": "Different",
+      "properties": {
+        "bounds": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "default": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "dependencies": {
+          "detail": "",
+          "verdict": "NotApplicable"
+        },
+        "operational": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "presence": {
+          "detail": "observed in C++ but not documented",
+          "verdict": "Different"
+        },
+        "required": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "sentinel": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "serialization_condition": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "string_bounds": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        },
+        "type": {
+          "detail": "no documented arg",
+          "verdict": "NotApplicable"
+        }
+      },
+      "reads": [
+        {
+          "args": [
+            "ref:query+str:allowed_updates",
+            "ref:query"
+          ],
+          "helper": "get_allowed_update_types",
+          "helper_kind": "default-if-empty",
+          "layer": "downstream",
+          "line": 19154,
+          "via": "update_allowed_update_types"
+        }
+      ],
+      "status": "cpp-only-arg-downstream",
+      "via_downstream": true
+    },
+    {
       "classification": "legacy-or-undocumented",
       "detail": "C++ reads arg not in documented args (helpers: direct-query-arg)",
       "field": "certificate",
@@ -28610,6 +28683,16 @@
           "layer": "downstream",
           "line": 18006,
           "via": "get_webhook_fix_ip_address"
+        },
+        {
+          "args": [
+            "str:ip_address"
+          ],
+          "helper": "direct-query-arg",
+          "helper_kind": "",
+          "layer": "downstream",
+          "line": 18092,
+          "via": "do_set_webhook->finish_set_webhook"
         }
       ],
       "status": "cpp-only-arg"
@@ -28767,6 +28850,16 @@
           "layer": "downstream",
           "line": 18026,
           "via": "do_set_webhook"
+        },
+        {
+          "args": [
+            "str:secret_token"
+          ],
+          "helper": "direct-query-arg",
+          "helper_kind": "",
+          "layer": "downstream",
+          "line": 18091,
+          "via": "do_set_webhook->finish_set_webhook"
         }
       ],
       "status": "cpp-only-arg"
@@ -28848,6 +28941,16 @@
           "layer": "downstream",
           "line": 18019,
           "via": "do_set_webhook"
+        },
+        {
+          "args": [
+            "str:url"
+          ],
+          "helper": "direct-query-arg",
+          "helper_kind": "",
+          "layer": "downstream",
+          "line": 18086,
+          "via": "do_set_webhook->finish_set_webhook"
         }
       ],
       "status": "cpp-only-arg"
@@ -50046,7 +50149,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "raw query->arg read at Client.cpp:15160 (td::Status Client::process_forward_messages_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: check_messages, check_reply_parameters, get_forum_topic_id, get_input_suggested_post_info - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+        "evidence": "raw query->arg read at Client.cpp:15160 (td::Status Client::process_forward_messages_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: check_messages, check_reply_parameters, fail_query_flood_limit_exceeded, get_forum_topic_id - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
         "source": "manual-review"
       },
       "method": "forwardMessages",
@@ -58818,16 +58921,32 @@
       "status": "required-mismatch"
     },
     {
-      "classification": "insufficient-evidence",
-      "detail": "documented arg not read in handler body (may be read downstream via do_*/get_input_* delegation)",
+      "classification": "agree",
+      "detail": "",
+      "documented": {
+        "default": null,
+        "kind": "array",
+        "max": null,
+        "min": null,
+        "required": false
+      },
       "field": "allowed_updates",
-      "legacy_status": "doc-arg-not-observed-in-handler",
+      "legacy_status": "agree",
       "manual_classification": {
-        "classification": "cpp-extractor-error",
-        "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [19154] inside update_allowed_update_types beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
+        "classification": "insufficient-evidence",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_allowed_update_types', 'downstream', 19154)]",
         "source": "manual-review"
       },
       "method": "getUpdates",
+      "observed": {
+        "args": [
+          "ref:query+str:allowed_updates",
+          "ref:query"
+        ],
+        "helper": "get_allowed_update_types",
+        "helper_kind": "default-if-empty",
+        "reads": 1
+      },
       "overall": "Unknown",
       "properties": {
         "bounds": {
@@ -58843,11 +58962,11 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=false observed_kinds=[]",
+          "detail": "expected_reject=false observed_kinds=[\"default-if-empty\"]",
           "verdict": "Equal"
         },
         "presence": {
-          "detail": "documented; no observed read (absence of evidence is not evidence of absence)",
+          "detail": "documented; observed only via downstream delegates (shared-parser attribution)",
           "verdict": "Unknown"
         },
         "required": {
@@ -58867,12 +58986,25 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [] vs documented kind array",
+          "detail": "helper families [None] vs documented kind array",
           "verdict": "Unknown"
         }
       },
-      "reads": [],
-      "status": "doc-arg-not-observed-in-handler"
+      "reads": [
+        {
+          "args": [
+            "ref:query+str:allowed_updates",
+            "ref:query"
+          ],
+          "helper": "get_allowed_update_types",
+          "helper_kind": "default-if-empty",
+          "layer": "downstream",
+          "line": 19154,
+          "via": "update_allowed_update_types"
+        }
+      ],
+      "status": "agree-downstream",
+      "via_downstream": true
     },
     {
       "classification": "agree",
@@ -81116,7 +81248,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "raw query->arg read at Client.cpp:16253 (td::Status Client::process_send_chat_join_request_web_app_query(PromisedQueryPtr | auto query_id = td::to_integer<int64>(query->arg(\"chat_join_request_query_id\")); | TRY_RESULT(web_app_url, get_required_string_arg(query.get(), \"web_app_url\"));); recorded downstream callees: get_required_string_arg - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+        "evidence": "raw query->arg read at Client.cpp:16253 (td::Status Client::process_send_chat_join_request_web_app_query(PromisedQueryPtr | auto query_id = td::to_integer<int64>(query->arg(\"chat_join_request_query_id\")); | TRY_RESULT(web_app_url, get_required_string_arg(query.get(), \"web_app_url\"));); recorded downstream callees: get_required_string_arg, send_request - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
         "source": "manual-review"
       },
       "method": "sendChatJoinRequestWebApp",
@@ -102986,7 +103118,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "raw query->arg read at Client.cpp:15208 (td::Status Client::process_send_media_group_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: check_business_connection_chat_id, check_reply_parameters, get_forum_topic_id, get_input_message_contents - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+        "evidence": "raw query->arg read at Client.cpp:15208 (td::Status Client::process_send_media_group_query(PromisedQueryPtr &query) { | auto chat_id = query->arg(\"chat_id\"); | auto forum_topic_id = get_forum_topic_id(query.get(), \"message_thread_id\");); recorded downstream callees: check_business_connection_chat_id, check_reply_parameters, fail_query_flood_limit_exceeded, get_forum_topic_id - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
         "source": "manual-review"
       },
       "method": "sendMediaGroup",
@@ -119357,7 +119489,7 @@
       "legacy_status": "required-mismatch",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "raw query->arg read at Client.cpp:13050 (td::Result<td_api::object_ptr<td_api::inputRichMessage>> Client::get_input_rich_ | auto rich_message = query->arg(\"rich_message\"); | if (rich_message.empty()) {); recorded downstream callees: do_send_message, get_input_rich_message - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
+        "evidence": "raw query->arg read at Client.cpp:13050 (td::Result<td_api::object_ptr<td_api::inputRichMessage>> Client::get_input_rich_ | auto rich_message = query->arg(\"rich_message\"); | if (rich_message.empty()) {); recorded downstream callees: do_send_message, fail_query_flood_limit_exceeded, get_input_rich_message - validation of absent/zero values is not evidenced in the pinned Bot API server source at the read site (may occur in TDLib request handling, unevidenced here)",
         "source": "manual-review"
       },
       "method": "sendRichMessage",
@@ -152312,16 +152444,32 @@
       "status": "agree"
     },
     {
-      "classification": "insufficient-evidence",
-      "detail": "documented arg not read in handler body (may be read downstream via do_*/get_input_* delegation)",
+      "classification": "agree",
+      "detail": "",
+      "documented": {
+        "default": null,
+        "kind": "array",
+        "max": null,
+        "min": null,
+        "required": false
+      },
       "field": "allowed_updates",
-      "legacy_status": "doc-arg-not-observed-in-handler",
+      "legacy_status": "agree",
       "manual_classification": {
-        "classification": "cpp-extractor-error",
-        "evidence": "extractor depth limit: field is read via arg/get_* patterns in Client.cpp at lines [19154] inside update_allowed_update_types beyond downstream depth 2 (deeper delegation or JSON-object parsing)",
+        "classification": "insufficient-evidence",
+        "evidence": "v2 overall=Unknown (legacy status agree-downstream); non-equal properties: {'presence': 'Unknown', 'type': 'Unknown'}; reads: [('get_allowed_update_types', 'downstream', 19154)]",
         "source": "manual-review"
       },
       "method": "setWebhook",
+      "observed": {
+        "args": [
+          "ref:query+str:allowed_updates",
+          "ref:query"
+        ],
+        "helper": "get_allowed_update_types",
+        "helper_kind": "default-if-empty",
+        "reads": 1
+      },
       "overall": "Unknown",
       "properties": {
         "bounds": {
@@ -152337,11 +152485,11 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=false observed_kinds=[]",
+          "detail": "expected_reject=false observed_kinds=[\"default-if-empty\"]",
           "verdict": "Equal"
         },
         "presence": {
-          "detail": "documented; no observed read (absence of evidence is not evidence of absence)",
+          "detail": "documented; observed only via downstream delegates (shared-parser attribution)",
           "verdict": "Unknown"
         },
         "required": {
@@ -152361,12 +152509,25 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [] vs documented kind array",
+          "detail": "helper families [None] vs documented kind array",
           "verdict": "Unknown"
         }
       },
-      "reads": [],
-      "status": "doc-arg-not-observed-in-handler"
+      "reads": [
+        {
+          "args": [
+            "ref:query+str:allowed_updates",
+            "ref:query"
+          ],
+          "helper": "get_allowed_update_types",
+          "helper_kind": "default-if-empty",
+          "layer": "downstream",
+          "line": 19154,
+          "via": "update_allowed_update_types"
+        }
+      ],
+      "status": "agree-downstream",
+      "via_downstream": true
     },
     {
       "classification": "agree",
@@ -152583,7 +152744,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 17752), ('direct-query-arg', 'downstream', 18006)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 17752), ('direct-query-arg', 'downstream', 18006), ('direct-query-arg', 'downstream', 18092)]",
         "source": "manual-review"
       },
       "method": "setWebhook",
@@ -152610,7 +152771,7 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=false observed_kinds=[\"\", \"\"]",
+          "detail": "expected_reject=false observed_kinds=[\"\", \"\", \"\"]",
           "verdict": "Equal"
         },
         "presence": {
@@ -152634,7 +152795,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [None, None] vs documented kind string",
+          "detail": "helper families [None, None, None] vs documented kind string",
           "verdict": "Unknown"
         }
       },
@@ -152658,6 +152819,16 @@
           "layer": "downstream",
           "line": 18006,
           "via": "get_webhook_fix_ip_address"
+        },
+        {
+          "args": [
+            "str:ip_address"
+          ],
+          "helper": "direct-query-arg",
+          "helper_kind": "",
+          "layer": "downstream",
+          "line": 18092,
+          "via": "do_set_webhook->finish_set_webhook"
         }
       ],
       "status": "agree"
@@ -152777,7 +152948,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 17754), ('direct-query-arg', 'downstream', 18026)]",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'string_bounds': 'Unknown', 'type': 'Unknown'}; reads: [('direct-query-arg', 'direct', 17754), ('direct-query-arg', 'downstream', 18026), ('direct-query-arg', 'downstream', 18091)]",
         "source": "manual-review"
       },
       "method": "setWebhook",
@@ -152804,7 +152975,7 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=false observed_kinds=[\"\", \"\"]",
+          "detail": "expected_reject=false observed_kinds=[\"\", \"\", \"\"]",
           "verdict": "Equal"
         },
         "presence": {
@@ -152828,7 +152999,7 @@
           "verdict": "Unknown"
         },
         "type": {
-          "detail": "helper families [None, None] vs documented kind string",
+          "detail": "helper families [None, None, None] vs documented kind string",
           "verdict": "Unknown"
         }
       },
@@ -152852,6 +153023,16 @@
           "layer": "downstream",
           "line": 18026,
           "via": "do_set_webhook"
+        },
+        {
+          "args": [
+            "str:secret_token"
+          ],
+          "helper": "direct-query-arg",
+          "helper_kind": "",
+          "layer": "downstream",
+          "line": 18091,
+          "via": "do_set_webhook->finish_set_webhook"
         }
       ],
       "status": "agree"
@@ -152897,7 +153078,7 @@
           "verdict": "NotApplicable"
         },
         "operational": {
-          "detail": "expected_reject=true observed_kinds=[\"\", \"\"]",
+          "detail": "expected_reject=true observed_kinds=[\"\", \"\", \"\"]",
           "verdict": "Unknown"
         },
         "presence": {
@@ -152905,7 +153086,7 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "no rejecting read among [\"direct-query-arg\", \"direct-query-arg\"]; validation may occur downstream (unevidenced here)",
+          "detail": "no rejecting read among [\"direct-query-arg\", \"direct-query-arg\", \"direct-query-arg\"]; validation may occur downstream (unevidenced here)",
           "verdict": "Unknown"
         },
         "sentinel": {
@@ -152921,7 +153102,7 @@
           "verdict": "NotApplicable"
         },
         "type": {
-          "detail": "helper families [None, None] vs documented kind string",
+          "detail": "helper families [None, None, None] vs documented kind string",
           "verdict": "Unknown"
         }
       },
@@ -152945,6 +153126,16 @@
           "layer": "downstream",
           "line": 18019,
           "via": "do_set_webhook"
+        },
+        {
+          "args": [
+            "str:url"
+          ],
+          "helper": "direct-query-arg",
+          "helper_kind": "",
+          "layer": "downstream",
+          "line": 18086,
+          "via": "do_set_webhook->finish_set_webhook"
         }
       ],
       "status": "required-mismatch"
@@ -164317,11 +164508,11 @@
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Unknown"
+          "verdict": "NotApplicable"
         },
         "tl_schema": {
-          "detail": "no TL constructor matched by method name or request types",
-          "verdict": "Unknown"
+          "detail": "no TL constructor exists anywhere for this method (server-local handler)",
+          "verdict": "NotApplicable"
         }
       },
       "tdlib_validation": []
