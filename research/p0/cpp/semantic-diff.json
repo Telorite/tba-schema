@@ -162520,7 +162520,16 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [],
+          "requests_line": 8947,
+          "source_file": "td/td/telegram/CallbackQueriesManager.cpp",
+          "td_function": "CallbackQueriesManager::answer_callback_query",
+          "tl_ctor": "answerCallbackQuery"
+        }
+      ]
     },
     {
       "method": "answerChatJoinRequestQuery",
@@ -162608,7 +162617,16 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [],
+          "requests_line": 8971,
+          "source_file": "td/td/telegram/Payments.cpp",
+          "td_function": "answer_pre_checkout_query",
+          "tl_ctor": "answerPreCheckoutQuery"
+        }
+      ]
     },
     {
       "method": "answerShippingQuery",
@@ -162630,7 +162648,37 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 969,
+              "message": "Shipping option must be non-empty"
+            },
+            {
+              "code": 400,
+              "line": 972,
+              "message": "Shipping option identifier must be encoded in UTF-8"
+            },
+            {
+              "code": 400,
+              "line": 975,
+              "message": "Shipping option title must be encoded in UTF-8"
+            },
+            {
+              "code": 400,
+              "line": 985,
+              "message": "There must be at least one shipping option"
+            }
+          ],
+          "requests_line": 8963,
+          "source_file": "td/td/telegram/Payments.cpp",
+          "td_function": "answer_shipping_query",
+          "tl_ctor": "answerShippingQuery"
+        }
+      ]
     },
     {
       "method": "answerWebAppQuery",

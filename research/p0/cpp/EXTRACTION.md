@@ -488,7 +488,15 @@ target/debug/compare \
   their literal rejects validate pricing/member-limit/
   link text, dialog validation is the non-literal
   can_manage_dialog_invite_links check, so no credit
-  fires. The
+  fires. The answer-query class (`answerCallbackQuery` ->
+  CallbackQueriesManager::answer_callback_query (dispatch
+  only, zero literal rejects), `answerShippingQuery` ->
+  answer_shipping_query (rejects validate shipping
+  options; that arg's operational stays Different via
+  server lenient reads, precedence preserved),
+  `answerPreCheckoutQuery` -> answer_pre_checkout_query
+  (dispatch only)) is likewise provenance-only: query-id
+  validation is backend-side, no credit fires. The
   trace extends deeper along the Channel paths:
   set_channel_participant_status, then its impl and
   restrict_channel_participant (recorded under `deeper`,

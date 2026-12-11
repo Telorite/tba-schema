@@ -269,9 +269,12 @@ fn main() {
                         // reject validates only_for_self mode;
                         // invite-link class: rejects validate
                         // pricing/member-limit/link text, dialog
-                        // validation is non-literal) never credit.
+                        // validation is non-literal; answer-query
+                        // class: rejects validate shipping
+                        // options / dispatch-only, query-id
+                        // validation is backend-side) never credit.
                         let provenance_only_fact = |f: &Value| {
-                            matches!(s(f, "tl_ctor").as_str(), "pinChatMessage" | "unpinChatMessage" | "unpinAllChatMessages" | "unpinAllForumTopicMessages" | "createChatInviteLink" | "createChatSubscriptionInviteLink" | "replacePrimaryChatInviteLink" | "editChatInviteLink" | "editChatSubscriptionInviteLink" | "revokeChatInviteLink")
+                            matches!(s(f, "tl_ctor").as_str(), "pinChatMessage" | "unpinChatMessage" | "unpinAllChatMessages" | "unpinAllForumTopicMessages" | "createChatInviteLink" | "createChatSubscriptionInviteLink" | "replacePrimaryChatInviteLink" | "editChatInviteLink" | "editChatSubscriptionInviteLink" | "revokeChatInviteLink" | "answerCallbackQuery" | "answerShippingQuery" | "answerPreCheckoutQuery")
                         };
                         let mut td_rejects: Vec<String> = Vec::new();
                         for f in arr(o, "tdlib_validation") {

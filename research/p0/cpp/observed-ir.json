@@ -3025,7 +3025,16 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "answerCallbackQuery",
+          "td_function": "CallbackQueriesManager::answer_callback_query",
+          "source_file": "td/td/telegram/CallbackQueriesManager.cpp",
+          "requests_line": 8947,
+          "rejects": [],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -14330,7 +14339,16 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "answerPreCheckoutQuery",
+          "td_function": "answer_pre_checkout_query",
+          "source_file": "td/td/telegram/Payments.cpp",
+          "requests_line": 8971,
+          "rejects": [],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -14903,7 +14921,37 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "answerShippingQuery",
+          "td_function": "answer_shipping_query",
+          "source_file": "td/td/telegram/Payments.cpp",
+          "requests_line": 8963,
+          "rejects": [
+            {
+              "line": 969,
+              "code": 400,
+              "message": "Shipping option must be non-empty"
+            },
+            {
+              "line": 972,
+              "code": 400,
+              "message": "Shipping option identifier must be encoded in UTF-8"
+            },
+            {
+              "line": 975,
+              "code": 400,
+              "message": "Shipping option title must be encoded in UTF-8"
+            },
+            {
+              "line": 985,
+              "code": 400,
+              "message": "There must be at least one shipping option"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [

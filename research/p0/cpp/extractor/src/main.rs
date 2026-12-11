@@ -598,6 +598,10 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
     let dm_text = std::fs::read_to_string(server.join(dm_rel)).unwrap_or_default();
     let dil_rel = "td/td/telegram/DialogInviteLinkManager.cpp";
     let dil_text = std::fs::read_to_string(server.join(dil_rel)).unwrap_or_default();
+    let pay_rel = "td/td/telegram/Payments.cpp";
+    let pay_text = std::fs::read_to_string(server.join(pay_rel)).unwrap_or_default();
+    let cq_rel = "td/td/telegram/CallbackQueriesManager.cpp";
+    let cq_text = std::fs::read_to_string(server.join(cq_rel)).unwrap_or_default();
     // (tl_ctor, td_function, Requests anchor, source text, is_ban_class)
     // (tl_ctor, td_function, Requests anchor, source file,
     // with_deeper) - deeper hops are traced for the ban class
@@ -607,7 +611,7 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
     // edit paths go through other actors (Requests.cpp
     // EditMessageChecklistRequest, WidgetManager) and are
     // outside this bounded class.
-    let classes: [(&str, &str, &str, &str, bool); 31] = [
+    let classes: [(&str, &str, &str, &str, bool); 34] = [
         ("banChatMember", "DialogParticipantManager::ban_dialog_participant", "const td_api::banChatMember &request", dpm_rel, true),
         ("setChatMemberStatus", "DialogParticipantManager::set_dialog_participant_status", "td_api::setChatMemberStatus &request", dpm_rel, true),
         ("sendMessage", "MessagesManager::send_message", "td_api::sendMessage &request", mm_rel, false),
@@ -639,6 +643,9 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
         ("editChatInviteLink", "DialogInviteLinkManager::edit_dialog_invite_link", "td_api::editChatInviteLink &request", dil_rel, false),
         ("editChatSubscriptionInviteLink", "DialogInviteLinkManager::edit_dialog_invite_link", "td_api::editChatSubscriptionInviteLink &request", dil_rel, false),
         ("revokeChatInviteLink", "DialogInviteLinkManager::revoke_dialog_invite_link", "td_api::revokeChatInviteLink &request", dil_rel, false),
+        ("answerCallbackQuery", "CallbackQueriesManager::answer_callback_query", "td_api::answerCallbackQuery &request", cq_rel, false),
+        ("answerShippingQuery", "answer_shipping_query", "td_api::answerShippingQuery &request", pay_rel, false),
+        ("answerPreCheckoutQuery", "answer_pre_checkout_query", "td_api::answerPreCheckoutQuery &request", pay_rel, false),
     ];
     fn scan_rejects(text: &str, func: &str) -> Option<Vec<TdReject>> {
         let fpos = text.find(&format!("{func}("))?;
@@ -751,6 +758,10 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
             &dm_text
         } else if file_rel == dil_rel {
             &dil_text
+        } else if file_rel == pay_rel {
+            &pay_text
+        } else if file_rel == cq_rel {
+            &cq_text
         } else {
             &dpm_text
         };
@@ -4477,12 +4488,22 @@ mod tests {
         )
         .unwrap();
         std::fs::write(
+            tele.join("CallbackQueriesManager.cpp"),
+            "void CallbackQueriesManager::answer_callback_query(int64 callback_query_id) {\n  td_->create_handler<SetBotCallbackAnswerQuery>(std::move(promise))\n      ->send(callback_query_id);\n}\n",
+        )
+        .unwrap();
+        std::fs::write(
+            tele.join("Payments.cpp"),
+            "void answer_shipping_query(Td *td, int64 shipping_query_id) {\n  if (options.empty()) {\n    return promise.set_error(400, \"There must be at least one shipping option\");\n  }\n}\nvoid answer_pre_checkout_query(Td *td, int64 pre_checkout_query_id) {\n  td->create_handler<SetBotPreCheckoutAnswerQuery>(std::move(promise))->send(pre_checkout_query_id);\n}\n",
+        )
+        .unwrap();
+        std::fs::write(
             tele.join("Requests.cpp"),
             "void Requests::on_request(uint64 id, const td_api::banChatMember &request) {}\nvoid Requests::on_request(uint64 id, td_api::setChatMemberStatus &request) {}\n",
         )
         .unwrap();
         let facts = td_validation_facts(&root);
-        assert_eq!(facts.len(), 18, "{facts:?}");
+        assert_eq!(facts.len(), 21, "{facts:?}");
         let ban = facts.iter().find(|f| f.tl_ctor == "banChatMember").expect("ban class");
         assert_eq!(ban.td_function, "DialogParticipantManager::ban_dialog_participant");
         assert_eq!(ban.requests_line, Some(1));
@@ -4562,6 +4583,14 @@ mod tests {
         let revoke = facts.iter().find(|f| f.tl_ctor == "revokeChatInviteLink").expect("revoke class");
         assert_eq!(revoke.rejects[0].message, "Invite link must be non-empty");
         assert!(revoke.deeper.is_empty());
+        let ship = facts.iter().find(|f| f.tl_ctor == "answerShippingQuery").expect("shipping class");
+        assert_eq!(ship.source_file, "td/td/telegram/Payments.cpp");
+        assert_eq!(ship.rejects.len(), 1);
+        assert_eq!(ship.rejects[0].message, "There must be at least one shipping option");
+        let cb = facts.iter().find(|f| f.tl_ctor == "answerCallbackQuery").expect("callback class");
+        assert!(cb.rejects.is_empty(), "dispatch-only: {:?}", cb.rejects);
+        let pre = facts.iter().find(|f| f.tl_ctor == "answerPreCheckoutQuery").expect("precheckout class");
+        assert!(pre.rejects.is_empty());
         let _ = std::fs::remove_dir_all(&root);
     }
 
