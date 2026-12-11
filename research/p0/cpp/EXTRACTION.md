@@ -222,7 +222,10 @@ target/debug/compare \
   TL type compatibility Equal 181 / Different 0 / Unknown 13.
   Reference positional credit also accepts the Bot
   input-object naming convention (RichMessage ->
-  inputRichMessage) when the field is traced positionally.
+  inputRichMessage) when the field is traced positionally
+  (no current verdict rests solely on the prefix disjunct:
+  sendRichMessage rides exact-match after the second
+  copy-propagation pass traces its rich_message var).
   A by-name ctor with zero documented-arg overlap does not
   preempt tiered selection (getStickerSet const-branch ctor
   must not block the dispatched searchStickerSet).
