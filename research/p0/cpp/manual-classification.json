@@ -8696,7 +8696,7 @@
  },
  "sendPoll|is_anonymous": {
   "classification": "cpp-extractor-error",
-  "evidence": "impl matches documented default true: bool is_anonymous=true; if (query->has_arg(\"is_anonymous\")) is_anonymous=to_bool(...) at Client.cpp:14937-14940; comparator default rule does not track has_arg-guarded defaults",
+  "evidence": "impl matches documented default true: bool is_anonymous=true @14935; if (query->has_arg(\"is_anonymous\")) is_anonymous=to_bool(...) @14936-14937; comparator default rule does not track has_arg-guarded defaults",
   "source": "manual-review"
  },
  "copyMessage|from_chat_id": {
@@ -8736,22 +8736,22 @@
  },
  "copyMessages|message_ids": {
   "classification": "insufficient-evidence-downstream-validation",
-  "evidence": "get_message_ids(query.get(),100) at Client.cpp:15096 (body @14103) parses the documented Array of Integer from its JSON string + enforces max 100 / non-empty downstream (copyMessages rejects empty @15098); comparator required/type rules do not credit downstream validation or string-encoded arrays",
+  "evidence": "get_message_ids(query.get(),100) at Client.cpp:15096 (body @14103) parses the documented Array of Integer from its JSON string, enforces max 100, empty rejected downstream @15097-15099 (forwardMessages @15164-15166); comparator required/type rules do not credit downstream validation or string-encoded arrays",
   "source": "manual-review"
  },
  "forwardMessages|message_ids": {
   "classification": "insufficient-evidence-downstream-validation",
-  "evidence": "get_message_ids(query.get(),100) at Client.cpp:15163 (body @14103) parses the documented Array of Integer from its JSON string + enforces max 100 / non-empty downstream (copyMessages rejects empty @15098); comparator required/type rules do not credit downstream validation or string-encoded arrays",
+  "evidence": "get_message_ids(query.get(),100) at Client.cpp:15163 (body @14103) parses the documented Array of Integer from its JSON string, enforces max 100, empty rejected downstream @15097-15099 (forwardMessages @15164-15166); comparator required/type rules do not credit downstream validation or string-encoded arrays",
   "source": "manual-review"
  },
  "deleteMessages|message_ids": {
   "classification": "insufficient-evidence-downstream-validation",
-  "evidence": "get_message_ids(query.get(),100) at Client.cpp:15740 (body @14103) parses the documented Array of Integer from its JSON string + enforces max 100 / non-empty downstream (copyMessages rejects empty @15098); comparator required/type rules do not credit downstream validation or string-encoded arrays",
+  "evidence": "get_message_ids(query.get(),100) at Client.cpp:15740 (body @14103) parses the documented Array of Integer from its JSON string and enforces max 100 / element checks, but this handler has no caller-side empty check - an empty array reaches TDLib unchecked at this layer, so required-ness beyond the helper is unevidenced",
   "source": "manual-review"
  },
  "deleteBusinessMessages|message_ids": {
   "classification": "insufficient-evidence-downstream-validation",
-  "evidence": "get_message_ids(query.get(),100) at Client.cpp:16461 (body @14103) parses the documented Array of Integer from its JSON string + enforces max 100 / non-empty downstream (copyMessages rejects empty @15098); comparator required/type rules do not credit downstream validation or string-encoded arrays",
+  "evidence": "get_message_ids(query.get(),100) at Client.cpp:16461 (body @14103) parses the documented Array of Integer from its JSON string and enforces max 100 / element checks, but this handler has no caller-side empty check - an empty array reaches TDLib unchecked at this layer, so required-ness beyond the helper is unevidenced",
   "source": "manual-review"
  },
  "addStickerToSet|user_id": {
