@@ -391,6 +391,16 @@ target/debug/compare \
   dispatches on `method() == "name"` comparisons (branch
   attribution); other indirect flows (lambda registrations,
   std::function chains) remain a diagnosed boundary.
+- Full-mode evidence is generic: any literal `true` bool arg
+  in a Json* construction subtree marks that serializer
+  full-mode for the method (JsonMessage's unrelated true
+  flags included - inert, since name-match preempts and the
+  superset+reference-kind conditions still gate credit).
+  The return_* text scan likewise credits any `return_*`
+  token in a callback class body (brace counting ignores
+  strings/comments); on this corpus all credited tokens are
+  genuine send_closure/direct calls, with two spurious
+  trailing-underscore members dumping empty.
 - Var bindings for gate/positional tracing are keyed by
   variable NAME (scope-blind): a lambda parameter sharing the
   outer variable's name inherits its field binding. On the
