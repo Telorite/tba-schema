@@ -378,6 +378,10 @@ target/debug/compare \
   and no tl_field_types flips on this corpus, because
   venue/location delegates pass prebuilt objects whose inner
   arguments remain untraced.
+- Depth-2 traced constructions include inert `object`-named
+  traces from delegate JsonObject receivers (no documented
+  arg is named `object` on this corpus; verifier-swept, no
+  verdict impact, unanimity rule drops conflicts).
 - Downstream-unioned converted_fields carry no per-entry
   provenance and include delegate-internal names that never
   collide with documented args on this corpus (verified by
