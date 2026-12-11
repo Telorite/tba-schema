@@ -570,12 +570,21 @@ fn main() {
                             })
                         })
                     };
+                    // Per-method only: the serializer must be in
+                    // THIS method's response_serializers (a global
+                    // writes-array set would leak evidence across
+                    // methods - e.g. JsonUpdates crediting any
+                    // array return).
                     let ser_array_match = |r: &str| {
                         let elem = norm_name(r);
                         let stem = elem.strip_suffix("id").unwrap_or(&elem).to_string();
-                        ser_writes_array.contains(&elem)
-                            || ser_writes_array.contains(&format!("{elem}s"))
-                            || ser_writes_array.contains(&format!("{stem}s"))
+                        sers.iter().any(|ser| {
+                            let n = norm_name(ser);
+                            ser_writes_array.contains(&n)
+                                && (n == elem
+                                    || n == format!("{elem}s")
+                                    || n == format!("{stem}s"))
+                        })
                     };
                     let tl_result_match = ret_refs.iter().any(|r| tl_ref_match(r));
                     // Per-reference evidence predicates. Name or

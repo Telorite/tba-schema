@@ -175,27 +175,6 @@
     "rationale": "Nested exact multiple (quotient 3)"
   },
   {
-    "id": "nested-min",
-    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"x\":{\"type\":\"integer\",\"minimum\":-9223372036854775808}},\"required\":[\"x\"]}",
-    "instance_json": "{\"x\":-9223372036854775809}",
-    "expected": false,
-    "rationale": "Nested integer below i64 minimum bound (exact i128 comparison)"
-  },
-  {
-    "id": "exponent-multiple",
-    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"multipleOf\":0.001}",
-    "instance_json": "3e-3",
-    "expected": true,
-    "rationale": "Exponential-notation instance is an exact multiple (quotient 3)"
-  },
-  {
-    "id": "nested-multiple",
-    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"price\":{\"multipleOf\":0.1}}}",
-    "instance_json": "{\"price\":0.3}",
-    "expected": true,
-    "rationale": "Nested exact multiple (quotient 3)"
-  },
-  {
     "id": "pattern-additional",
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"patternProperties\":{\"^x\":{}},\"additionalProperties\":{\"minimum\":10}}",
     "instance_json": "{\"x\":1}",

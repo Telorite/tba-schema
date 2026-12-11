@@ -56,8 +56,7 @@
     "prop:required=NotApplicable": 1031,
     "prop:required=Unknown": 301,
     "prop:return_type=Different": 2,
-    "prop:return_type=Equal": 191,
-    "prop:return_type=Unknown": 1,
+    "prop:return_type=Equal": 192,
     "prop:sentinel=NotApplicable": 2027,
     "prop:sentinel=Unknown": 1,
     "prop:serialization_condition=NotApplicable": 2028,
@@ -165408,7 +165407,7 @@
         },
         "return_type": {
           "detail": "documented return kind=array name=Update; observed response_serializers=[\"Updates\"]",
-          "verdict": "Unknown"
+          "verdict": "Equal"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",

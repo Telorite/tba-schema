@@ -233,6 +233,9 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             {"name": "fakeArraySingular", "hasMultipart": false,
              "return_type": {"kind": "array", "items": {"kind": "reference", "name": "FakeThing"}},
              "args": []},
+            {"name": "fakeArrayGlobalLeak", "hasMultipart": false,
+             "return_type": {"kind": "array", "items": {"kind": "reference", "name": "FakeThing"}},
+             "args": []},
             {"name": "fakeArrayPlural", "hasMultipart": false,
              "return_type": {"kind": "array", "items": {"kind": "reference", "name": "FakeThing"}},
              "args": []},
@@ -297,6 +300,11 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     };
     let fake_array_singular = {
         let mut m = om("fakearraysingular", json!([]), json!(["fakeArraySingular"]));
+        m["response_serializers"] = json!(["JsonFakeThing"]);
+        m
+    };
+    let fake_array_global_leak = {
+        let mut m = om("fakearraygloballeak", json!([]), json!([]));
         m["response_serializers"] = json!(["JsonFakeThing"]);
         m
     };
@@ -502,10 +510,11 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             fake_union_tl,
             fake_array_singular,
             fake_array_plural,
+            fake_array_global_leak,
             fake_local_forwarded,
             fake_local_forwarded_down
         ],
-        "serializers": [],
+        "serializers": [{"class": "JsonFakeThings", "store_kind": "array", "fields": []}],
         "tl_constructors": [
             ctor("fakeArr", json!([{"name": "ids", "ty": "vector<int53>"}])),
             ctor("fakeOrGate", json!([{"name": "chat_id", "ty": "int53"}])),
@@ -588,6 +597,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeUnionTl", "return_type"), "Unknown", "TL result for branch A must not credit branch B");
     assert_eq!(verdict("fakeArraySingular", "return_type"), "Unknown", "singular TL result does not prove array return");
     assert_eq!(verdict("fakeArrayPlural", "return_type"), "Equal", "plural TL result proves array return");
+    assert_eq!(verdict("fakeArrayGlobalLeak", "return_type"), "Unknown", "another method's array serializer must not credit this method");
     // Forwarded trace maps mode_flag onto user_id (bool vs int53):
     // a real comparison happens (and mismatches) - the vacuous
     // local-consumption NA must not fire for forwarded args.

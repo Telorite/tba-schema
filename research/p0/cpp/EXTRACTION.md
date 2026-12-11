@@ -189,9 +189,10 @@ target/debug/compare \
   on_message_send_succeeded answers JsonMessageId for
   copymessage and encodes JsonMessageId elements for
   forwardmessages/copymessages - Client.cpp:14261-14282):
-  return_type Equal 191 / Different 2 / Unknown 1 (getUpdates:
-  array evidence requires TL result type; server-local
-  long-poll has none, serializer name alone insufficient). Wrapper
+  return_type Equal 192 / Different 2 / Unknown 0 (array
+  credit is structural only: TL vector field or own
+  serializer with store_kind=array; getUpdates credits
+  via its own JsonUpdates array serializer). Wrapper
   renames are evidenced at field level: a response serializer
   whose field-name set exactly equals the documented return
   object's fields proves the emitted shape (OwnedGifts vs
@@ -374,7 +375,7 @@ target/debug/compare \
   reads for documented args or get_input_file helper reads -
   get_sticker_input_file, which reads a file_id string only,
   no longer counts), return_type
-  (Equal 191 / Different 2 / Unknown 1 of 194; see above).
+  (Equal 192 / Different 2 / Unknown 0 of 194; see above).
 - Extractor: call-graph fixpoint downstream expansion (106 delegate
   functions cached, closure reached, budget not exhausted); td_api request
   types from make_object return types (191 methods, junk-free);
@@ -390,7 +391,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 54/54 compiled mutants detected (incl.
+- Mutation campaign: 55/55 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
@@ -417,7 +418,8 @@ target/debug/compare \
   td-amount-operational mutant M50, tdapi-unqualified
   fallback mutant M51, tlfield-skipped-gate mutant M52,
   or-tl-global-credit mutant M53, completeness-gate
-  mutant M54, local-forwarding-check mutant M55)
+  mutant M54, local-forwarding-check mutant M55,
+  ser-array-global-leak mutant M56)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/
