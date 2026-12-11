@@ -2329,6 +2329,89 @@ fn dispatch_answers_from_objs(objs: &[Value]) -> BTreeMap<String, BTreeSet<Strin
     out
 }
 
+/// First-parameter type family used for overload selection
+/// (mirrors the helper-signature grouping): distinguishes
+/// Query* / JsonValue / JsonObject / Slice overloads.
+fn first_param_family(qt: &str) -> &'static str {
+    if qt.contains("JsonValue") {
+        "jsonvalue"
+    } else if qt.contains("JsonObject") {
+        "jsonobject"
+    } else if qt.contains("Query") {
+        "query"
+    } else if qt.contains("Slice") {
+        "slice"
+    } else {
+        "other"
+    }
+}
+
+/// Split a delegate dump into per-overload body definitions,
+/// grouped by (arity, first-param family, normalized typesig).
+/// Returns (family, decls) groups; empty when no definition
+/// with a body exists for `name` (caller falls back to merged
+/// facts, preserving prior behavior).
+fn overload_groups(objs: &[Value]) -> Vec<((String, String), Vec<Value>)> {
+    let mut by_sig: BTreeMap<(String, usize, String, String), Vec<Value>> = BTreeMap::new();
+    for n in objs {
+        let Some(decl_name) = n.get("name").and_then(|v| v.as_str()) else { continue };
+        let Some(inner) = n.get("inner").and_then(|i| i.as_array()) else { continue };
+        if !inner.iter().any(|c| kind(c) == "CompoundStmt") {
+            continue;
+        }
+        let arity = inner.iter().filter(|c| kind(c) == "ParmVarDecl").count();
+        let family = inner
+            .iter()
+            .find(|c| kind(c) == "ParmVarDecl")
+            .and_then(|pp| pp.get("type"))
+            .and_then(|t| t.get("qualType"))
+            .and_then(|q| q.as_str())
+            .map(|q| first_param_family(q).to_string())
+            .unwrap_or_else(|| "none".to_string());
+        let typesig: String = inner
+            .iter()
+            .filter(|c| kind(c) == "ParmVarDecl")
+            .filter_map(|pp| pp.get("type").and_then(|t| t.get("qualType")).and_then(|q| q.as_str()))
+            .map(normalize_type_sig)
+            .collect::<Vec<_>>()
+            .join("+");
+        by_sig.entry((decl_name.to_string(), arity, family, typesig)).or_default().push(n.clone());
+    }
+    by_sig
+        .into_iter()
+        .map(|((decl_name, _arity, family, _ts), decls)| ((decl_name, family), decls))
+        .collect()
+}
+
+/// Per-overload facts for a delegate: overloads of the same
+/// name (e.g. Query* vs JsonValue&& parsers) must not merge
+/// their arg reads/gates/constructions; the merge site selects
+/// the overloads matching the call sites' first-arg families.
+fn handler_facts_overloads(
+    ctx: &Ctx,
+    handler: &str,
+    helpers: &HashMap<String, String>,
+    consts: &BTreeMap<String, i64>,
+) -> Vec<((String, String), HandlerFacts, Vec<String>)> {
+    let filter = format!("Client::{handler}");
+    match ctx.dump(&filter) {
+        Ok(objs) => {
+            let groups = overload_groups(&objs);
+            if groups.is_empty() {
+                vec![(((String::new(), String::new())), handler_facts_from_objs(&objs, helpers, consts, &|v| ctx.line_at(v)), Vec::new())]
+            } else {
+                groups
+                    .into_iter()
+                    .map(|(key, decls)| {
+                        (key, handler_facts_from_objs(&decls, helpers, consts, &|v| ctx.line_at(v)), Vec::new())
+                    })
+                    .collect()
+            }
+        }
+        Err(_) => vec![(((String::new(), String::new())), handler_facts_from_objs(&[], helpers, consts, &|v| ctx.line_at(v)), Vec::new())],
+    }
+}
+
 fn handler_facts(
     ctx: &Ctx,
     handler: &str,
@@ -3135,7 +3218,10 @@ fn main() {
     // reachable from each handler, attributed via the chain.
     {
         use std::collections::HashMap as StdMap;
-        let mut fn_cache: StdMap<String, (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<PrimaryConstruction>, Vec<CallSig>, Vec<String>)> = StdMap::new();
+        // (first-param family, facts tuple) per overload: same-name
+        // overloads (Query* vs JsonValue&&) never merge facts.
+        type FactsTuple = (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<PrimaryConstruction>, Vec<CallSig>, Vec<String>);
+        let mut fn_cache: StdMap<String, Vec<((String, String), FactsTuple)>> = StdMap::new();
         let collect_delegates = |methods: &[MethodFact]| -> Vec<String> {
             let mut set = BTreeSet::new();
             for m in methods {
@@ -3161,17 +3247,25 @@ fn main() {
             let wanted: Vec<String> = frontier.iter().cloned().collect();
             frontier.clear();
             let results = parallel_map(wanted, 8, |callee| {
-                let (facts, diags) = handler_facts(&ctx, callee, &helper_kind, &consts);
-                (callee.clone(), facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, facts.gate_fields, facts.converted_fields, facts.primary_constructions, facts.call_sigs, facts.full_mode_serializers, diags)
+                let overloads = handler_facts_overloads(&ctx, callee, &helper_kind, &consts);
+                let mut all_diags: Vec<String> = Vec::new();
+                let mut entries: Vec<((String, String), FactsTuple)> = Vec::new();
+                for (key, facts, diags) in overloads {
+                    all_diags.extend(diags);
+                    entries.push((key, (facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, facts.gate_fields, facts.converted_fields, facts.primary_constructions, facts.call_sigs, facts.full_mode_serializers)));
+                }
+                (callee.clone(), entries, all_diags)
             });
-            for (callee, reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs, css, fms, diags) in results {
+            for (callee, entries, diags) in results {
                 diagnostics.extend(diags);
-                for d in &dels {
-                    if !fn_cache.contains_key(d) {
-                        frontier.insert(d.clone());
+                for (_key, (_reads, dels, _reqs, _sers, _cbs, _aks, _gfs, _cfs, _pcs, _css, _fms)) in &entries {
+                    for d in dels {
+                        if !fn_cache.contains_key(d) {
+                            frontier.insert(d.clone());
+                        }
                     }
                 }
-                fn_cache.insert(callee, (reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs, css, fms));
+                fn_cache.insert(callee, entries);
             }
         }
         if !frontier.is_empty() {
@@ -3185,13 +3279,73 @@ fn main() {
         for m in &mut methods {
             let mut downstream: Vec<Fact> = Vec::new();
             let mut seen_keys: BTreeSet<String> = m.arg_reads.iter().map(|f| f.field.clone()).collect();
+            // Pass 1: complete the method's call_sigs with every
+            // call site reachable through delegate names (union
+            // over overloads, discovery only), so overload
+            // selection below sees all first-arg families instead
+            // of whichever sites happened to merge first.
+            {
+                let mut name_queue: Vec<String> = m.delegates.clone();
+                let mut name_visited: BTreeSet<String> = BTreeSet::new();
+                while let Some(n) = name_queue.pop() {
+                    if !name_visited.insert(n.clone()) {
+                        continue;
+                    }
+                    if let Some(entries) = fn_cache.get(&n) {
+                        for (_fam, t) in entries {
+                            for cs in &t.9 {
+                                if !m.call_sigs.contains(cs) {
+                                    m.call_sigs.push(cs.clone());
+                                }
+                            }
+                            for d in &t.1 {
+                                name_queue.push(d.clone());
+                            }
+                        }
+                    }
+                }
+            }
             let mut queue: Vec<(String, String)> = m.delegates.iter().map(|d| (d.clone(), d.clone())).collect();
             let mut visited: BTreeSet<String> = BTreeSet::new();
             while let Some((callee, via)) = queue.pop() {
                 if !visited.insert(callee.clone()) {
                     continue;
                 }
-                if let Some((reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs, css, fms)) = fn_cache.get(&callee) {
+                // Overload selection: merge only the overloads whose
+                // first-param family matches a recorded call site
+                // of this callee in the current method; fall back
+                // to all overloads when no call site discriminates
+                // (never narrower than the previous by-name merge).
+                let selected_facts: Vec<&FactsTuple> = match fn_cache.get(&callee) {
+                    Some(entries) => {
+                        let fams: BTreeSet<String> = m
+                            .call_sigs
+                            .iter()
+                            .filter(|cs| cs.callee == callee)
+                            .map(|cs| first_param_family(&cs.arg0_type).to_string())
+                            .collect();
+                        let has_named = entries.iter().any(|((decl_name, _), _)| decl_name == &callee);
+                        // Sibling declarations swept into the dump
+                        // by the fuzzy name filter keep their
+                        // historical merged attribution; only true
+                        // overloads of the callee itself are
+                        // selected by call-site first-arg family.
+                        let matching: Vec<&FactsTuple> = entries
+                            .iter()
+                            .filter(|((decl_name, fam), _)| {
+                                decl_name != &callee || !has_named || fams.is_empty() || fams.contains(fam)
+                            })
+                            .map(|(_, t)| t)
+                            .collect();
+                        if matching.is_empty() {
+                            entries.iter().map(|(_, t)| t).collect()
+                        } else {
+                            matching
+                        }
+                    }
+                    None => Vec::new(),
+                };
+                for (reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs, css, fms) in selected_facts {
                     // Delegate-reachable callbacks (e.g. copyMessage
                     // -> do_send_message -> TdOnSendMessageCallback)
                     // seed the callback BFS below.
@@ -4413,6 +4567,39 @@ void Client::answer_only(PromisedQueryPtr query) {
         assert!(pred(&fixture), "minimized fixture must still exhibit the read");
         let after = count_nodes(&fixture);
         assert!(after * 2 < before, "minimizer must shrink substantially: {before} -> {after}");
+    }
+
+    #[test]
+    fn overload_groups_split_by_first_param_family() {
+        fn decl_with_body(param_types: &[&str]) -> Value {
+            let mut inner: Vec<Value> = param_types
+                .iter()
+                .map(|qt| json!({"kind": "ParmVarDecl", "name": "p", "type": {"qualType": qt}}))
+                .collect();
+            inner.push(json!({"kind": "CompoundStmt", "inner": []}));
+            json!({"kind": "CXXMethodDecl", "name": "get_input_thing", "inner": inner})
+        }
+        let objs = vec![
+            decl_with_body(&["const Query *"]),
+            decl_with_body(&["td::JsonValue &&"]),
+            decl_with_body(&["const Query *"]), // same sig: same group
+            json!({"kind": "CXXMethodDecl", "name": "get_input_thing", "inner": [
+                {"kind": "ParmVarDecl", "name": "p", "type": {"qualType": "const Query *"}}
+            ]}), // declaration without body: excluded
+            json!({"kind": "CXXMethodDecl", "name": "other", "inner": [
+                {"kind": "ParmVarDecl", "name": "p", "type": {"qualType": "const Query *"}},
+                {"kind": "CompoundStmt", "inner": []}
+            ]}),
+        ];
+        let groups = overload_groups(&objs);
+        assert_eq!(groups.len(), 3, "query/jsonvalue overloads + sibling split: {:?}", groups.iter().map(|(k, d)| (k.clone(), d.len())).collect::<Vec<_>>());
+        let mine: Vec<&((String, String), Vec<Value>)> = groups.iter().filter(|((n, _), _)| n == "get_input_thing").collect();
+        assert_eq!(mine.len(), 2, "sibling decls grouped under their own names");
+        let fams: Vec<&str> = mine.iter().map(|((_n, f), _)| f.as_str()).collect();
+        assert!(fams.contains(&"query") && fams.contains(&"jsonvalue"), "families: {fams:?}");
+        let query_group = mine.iter().find(|((_n, f), _)| f == "query").expect("query group");
+        assert_eq!(query_group.1.len(), 2, "identical sigs dedupe into one group");
+        assert!(groups.iter().any(|((n, _), _)| n == "other"), "sibling name present in groups");
     }
 
     #[test]

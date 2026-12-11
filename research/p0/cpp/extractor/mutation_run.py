@@ -134,6 +134,9 @@ MUTANTS = [
     ("M38-variable-key-conditions-dropped", "src/main.rs",
      'out.push(SerializerField { key: lit, line: line_of(n), conditions: conds.clone(), const_value: None, via: dname.to_string() });',
      'out.push(SerializerField { key: lit, line: line_of(n), conditions: Vec::new(), const_value: None, via: dname.to_string() });', 1),
+    ("M39-overload-family-merge", "src/main.rs",
+     'by_sig.entry((decl_name.to_string(), arity, family, typesig)).or_default().push(n.clone());',
+     'by_sig.entry((decl_name.to_string(), arity, String::new(), typesig)).or_default().push(n.clone());', 1),
 ]
 
 
