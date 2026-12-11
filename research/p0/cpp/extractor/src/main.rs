@@ -598,7 +598,7 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
         let fpos = text.find(&format!("void {func}("))?;
         let end = brace_span(text, fpos);
         let body = &text[fpos..end];
-        let needle = "promise.set_error(";
+        let needle = ".set_error(";
         let mut rejects = Vec::new();
         let mut search = 0usize;
         while let Some(rel) = body[search..].find(needle) {
@@ -625,6 +625,45 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
         }
         Some(rejects)
     }
+    /// Scan a nested ResultHandler class's send() method for
+    /// literal rejects. These handlers are the terminal RPC
+    /// dispatch for the ban class (channels_editAdmin /
+    /// channels_editBanned): pinned bodies contain no
+    /// literal set_error - errors arrive via on_error
+    /// forwarding - so the trace terminates here with an
+    /// empty reject list, recorded as proven boundary.
+    fn scan_nested_send(text: &str, class: &str) -> Option<Vec<TdReject>> {
+        let cpos = text.find(&format!("class {class}"))?;
+        let cend = brace_span(text, cpos);
+        let class_body = &text[cpos..cend];
+        let spos_rel = class_body.find("void send(")?;
+        let spos = cpos + spos_rel;
+        let send_end = brace_span(text, spos);
+        let body = &text[spos..send_end];
+        let needle = ".set_error(";
+        let mut rejects = Vec::new();
+        let mut search = 0usize;
+        while let Some(rel) = body[search..].find(needle) {
+            let abs = spos + search + rel;
+            let rest = &text[abs + needle.len()..];
+            let mut code: Option<i64> = None;
+            let mut message = String::new();
+            if let Some(comma) = rest.find(',') {
+                code = rest[..comma].trim().parse::<i64>().ok();
+                let after = rest[comma + 1..].trim_start();
+                if let Some(q1) = after.find('"') {
+                    if let Some(q2) = after[q1 + 1..].find('"') {
+                        message = after[q1 + 1..q1 + 1 + q2].to_string();
+                    }
+                }
+            }
+            if code.is_some() {
+                rejects.push(TdReject { line: line_of(text, abs), code, message });
+            }
+            search += rel + needle.len();
+        }
+        Some(rejects)
+    }
     // Deeper hops reached from both classes' Channel
     // branches: set_channel_participant_status (direct),
     // then its impl and restrict_channel_participant.
@@ -642,6 +681,16 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
         })
     })
     .collect();
+    let mut deeper = deeper;
+    for cls in ["EditChannelAdminQuery", "EditChannelBannedQuery"] {
+        if let Some(rejects) = scan_nested_send(&dpm_text, cls) {
+            deeper.push(TdDeeperFact {
+                td_function: format!("{cls}::send"),
+                source_file: dpm_rel.to_string(),
+                rejects,
+            });
+        }
+    }
     let mut out = Vec::new();
     for (ctor, func, req_anchor) in classes {
         let Some(rejects) = scan_rejects(&dpm_text, func) else { continue };
@@ -4170,7 +4219,7 @@ mod tests {
         std::fs::write(
             tele.join("DialogParticipantManager.cpp"),
             format!(
-                "void DialogParticipantManager::ban_dialog_participant( /*x*/ ) {{\n  if (!have) {{\n    return {needle}400, \"Chat not found\");\n  }}\n  switch (x) {{\n    case 1: return {needle}403, \"Private\");\n  }}\n}}\nvoid DialogParticipantManager::set_dialog_participant_status( /*x*/ ) {{\n  return {needle}400, \"Chat member status can't be changed in private chats\");\n}}\nvoid DialogParticipantManager::set_channel_participant_status( /*x*/ ) {{\n  if (!have_channel) {{\n    return {needle}400, \"Chat info not found\");\n  }}\n  return {needle}other_error);\n}}\nvoid DialogParticipantManager::set_channel_participant_status_impl( /*x*/ ) {{\n  return {needle}400, \"Can't promote self\");\n}}\nvoid DialogParticipantManager::restrict_channel_participant( /*x*/ ) {{\n  return {needle}\n        400, \"Can't restrict self\");\n}}\nvoid Other::untraced() {{\n  return {needle}500, \"ignored\");\n}}\n"
+                "void DialogParticipantManager::ban_dialog_participant( /*x*/ ) {{\n  if (!have) {{\n    return {needle}400, \"Chat not found\");\n  }}\n  switch (x) {{\n    case 1: return {needle}403, \"Private\");\n  }}\n}}\nvoid DialogParticipantManager::set_dialog_participant_status( /*x*/ ) {{\n  return {needle}400, \"Chat member status can't be changed in private chats\");\n}}\nvoid DialogParticipantManager::set_channel_participant_status( /*x*/ ) {{\n  if (!have_channel) {{\n    return {needle}400, \"Chat info not found\");\n  }}\n  return {needle}other_error);\n}}\nvoid DialogParticipantManager::set_channel_participant_status_impl( /*x*/ ) {{\n  return {needle}400, \"Can't promote self\");\n}}\nvoid DialogParticipantManager::restrict_channel_participant( /*x*/ ) {{\n  return {needle}\n        400, \"Can't restrict self\");\n}}\nclass EditChannelAdminQuery final : public Td::ResultHandler {{\n public:\n  void send(int x) {{\n    return promise_.set_error(400, \"nested dispatch reject\");\n  }}\n  void on_error(int st) {{\n    promise_.set_error(st);\n  }}\n}};\nclass EditChannelBannedQuery final : public Td::ResultHandler {{\n public:\n  void send(int x) {{\n    CHECK(x);\n  }}\n}};\nvoid Other::untraced() {{\n  return {needle}500, \"ignored\");\n}}\n"
             ),
         )
         .unwrap();
@@ -4197,7 +4246,7 @@ mod tests {
         // attached to both classes; error-forwarding calls
         // (non-literal code) are not recorded as rejects.
         for f in &facts {
-            assert_eq!(f.deeper.len(), 3, "deeper hops attached to {}", f.tl_ctor);
+            assert_eq!(f.deeper.len(), 5, "deeper hops attached to {}", f.tl_ctor);
             let deep = &f.deeper[0];
             assert_eq!(deep.td_function, "DialogParticipantManager::set_channel_participant_status");
             assert_eq!(deep.rejects.len(), 1, "forwarding call excluded: {:?}", deep.rejects);
@@ -4207,6 +4256,11 @@ mod tests {
             assert_eq!(f.deeper[2].td_function, "DialogParticipantManager::restrict_channel_participant");
             assert_eq!(f.deeper[2].rejects[0].code, Some(400), "multiline set_error code parsed");
             assert_eq!(f.deeper[2].rejects[0].message, "Can't restrict self");
+            assert_eq!(f.deeper[3].td_function, "EditChannelAdminQuery::send");
+            assert_eq!(f.deeper[3].rejects.len(), 1, "nested literal reject via promise_ member: {:?}", f.deeper[3].rejects);
+            assert_eq!(f.deeper[3].rejects[0].message, "nested dispatch reject");
+            assert_eq!(f.deeper[4].td_function, "EditChannelBannedQuery::send");
+            assert!(f.deeper[4].rejects.is_empty(), "terminal dispatch without literal rejects: {:?}", f.deeper[4].rejects);
         }
         let _ = std::fs::remove_dir_all(&root);
     }

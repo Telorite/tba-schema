@@ -440,8 +440,11 @@ target/debug/compare \
   set_channel_participant_status, then its impl and
   restrict_channel_participant (recorded under `deeper`,
   literal-code rejects only - error forwarding excluded,
-  multiline calls parsed); validation beyond
-  restrict_channel_participant remains analysis-only.
+  multiline calls parsed), terminating at the nested
+  EditChannelAdminQuery/EditChannelBannedQuery RPC
+  dispatchers whose send() bodies contain no literal
+  rejects (errors arrive via on_error forwarding from the
+  Telegram backend - the proven trace boundary).
 - Downstream expansion is a memoized call-graph fixpoint over
   Client methods (budget 800 functions / 32 waves; exhaustion is
   a diagnostic, never silent). Delegate facts are split per
