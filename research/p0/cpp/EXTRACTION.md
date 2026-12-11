@@ -446,7 +446,16 @@ target/debug/compare \
   class=proven, and the independent `check_evidence` binary
   re-validates class invariants, rule allowlist and ref
   resolution against the diff's own reads and the observed
-  attestation (20,280 corpus properties pass). Method-assessment
+  attestation (20,280 corpus properties pass). The checker
+  also cross-resolves read refs against the observed IR,
+  tdlib refs against observed rejects and dep refs against
+  details, requires properties on field-bearing entries, a
+  verdict allowlist, parseable @line refs and a
+  rule-by-property matrix. Rules resting on global
+  attestation (complete-absence x2 props), pattern-scan
+  absence (deps.none) or downstream-only attribution
+  (presence.undocumented) are Unknown/heuristic until
+  per-method evidence exists (Stage 1.3/1.4). Method-assessment
   properties (tl_field_types/tl_schema/return_type/multipart)
   do not carry evidence objects yet - follow-up in the same
   layer. Bounds min/max sub-verdicts likewise share the

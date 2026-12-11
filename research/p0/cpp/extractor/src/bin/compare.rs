@@ -1994,13 +1994,20 @@ fn arg_properties(
     } else if doc_present {
         put(&mut props, "presence", "Unknown", "documented; no observed read (absence of evidence is not evidence of absence)".into(), ev("presence.absent", "unknown", vec![]));
     } else {
-        put(&mut props, "presence", "Different", "observed in C++ but not documented".into(), ev("presence.undocumented", "proven", all_read_refs.clone()));
+        if has_direct {
+            put(&mut props, "presence", "Different", "observed in C++ but not documented".into(), ev("presence.undocumented", "proven", refs_where(&|r| s(r, "via").is_empty())));
+        } else {
+            // Downstream-only attribution cannot prove an
+            // undocumented presence either (mirrors the
+            // documented-arg side: Unknown).
+            put(&mut props, "presence", "Unknown", "observed only via downstream delegates; undocumented presence unproven".into(), ev("presence.undocumented-downstream", "unknown", all_read_refs.clone()));
+        }
     }
     if !doc_present {
         for extra in ["required", "type", "default", "bounds", "string_bounds", "sentinel", "operational", "serialization_condition"] {
             put(&mut props, extra, "NotApplicable", "no documented arg".into(), ev("na.no-documented-arg", "proven", vec![]));
         }
-        put(&mut props, "dependencies", if dep_notes.is_empty() { "NotApplicable" } else { "Unknown" }, dep_notes.join("; "), if dep_notes.is_empty() { ev("deps.none", "proven", vec![]) } else { ev("deps.present", "unknown", dep_notes.iter().map(|n| format!("dep:{n}")).collect()) });
+        put(&mut props, "dependencies", if dep_notes.is_empty() { "Unknown" } else { "Unknown" }, if dep_notes.is_empty() { "no inter-field dependency observed by pattern scan (absence unproven)".to_string() } else { dep_notes.join("; ") }, if dep_notes.is_empty() { ev("deps.none-unevidenced", "unknown", vec![]) } else { ev("deps.present", "unknown", dep_notes.iter().map(|n| format!("dep:{n}")).collect()) });
         return (Value::Object(props), "Different".to_string());
     }
     let d = da.unwrap();
@@ -2038,7 +2045,10 @@ fn arg_properties(
         } else if !traversal_complete {
             put(&mut props, "required", "Unknown", "extractor traversal incomplete (budget/pin diagnostics); absence of rejecting read is not proof".into(), ev("required.incomplete-traversal", "unknown", attestation_refs.clone()));
         } else {
-            put(&mut props, "required", "Equal", "no rejecting read observed in complete traversal".into(), ev("required.complete-absence", "proven", { let mut v = attestation_refs.clone(); v.extend(all_read_refs.iter().cloned()); v }));
+            // Global attestation is not per-method closure proof
+            // (Stage 1.3 will supply per-method attestation):
+            // absence claims stay heuristic Unknown for now.
+            put(&mut props, "required", "Unknown", "no rejecting read observed; global attestation only (per-method closure unproven)".into(), ev("required.complete-absence", "heuristic", { let mut v = attestation_refs.clone(); v.extend(all_read_refs.iter().cloned()); v }));
         }
     }
     // type
@@ -2094,6 +2104,9 @@ fn arg_properties(
                 } else if cpp_defaults.iter().all(|c| *c == doc_d) && !cpp_defaults.is_empty() {
                     verdict = "Equal";
                     detail = format!("defaults match {:?}", doc_d);
+                } else if cpp_defaults.iter().any(|c| c.is_none()) {
+                    verdict = "Unknown";
+                    detail = format!("documented default {:?}; unparseable C++ default operand(s) {:?}", doc_d, cpp_defaults);
                 } else if cpp_defaults.iter().any(|c| *c != doc_d) {
                     verdict = "Different";
                     detail = format!("documented default {:?} vs C++ defaults {:?}", doc_d, cpp_defaults);
@@ -2107,9 +2120,11 @@ fn arg_properties(
             let has_bool_read = helpers.iter().any(|h| h == "to_bool");
             if let Some(dd) = doc_d {
                 if has_bool_read {
-                    // to_bool coercion: absent -> false
-                    if dd { verdict = "Different"; detail = "documented default true but to_bool(absent)=false".into(); }
-                    else { verdict = "Equal"; detail = "documented default false matches to_bool(absent)=false".into(); }
+                    // to_bool coercion semantics are hardcoded
+                    // from pinned source, not recorded evidence:
+                    // heuristic outcome (Unknown) either way.
+                    if dd { verdict = "Unknown"; detail = "documented default true; to_bool read observed (absent-value semantics heuristic)".into(); }
+                    else { verdict = "Unknown"; detail = "documented default false matches to_bool(absent)=false heuristically".into(); }
                 } else {
                     verdict = "Unknown";
                     detail = "no bool read observed".into();
@@ -2120,10 +2135,10 @@ fn arg_properties(
             detail = format!("documented string default {:?}; extractor does not record string-literal defaults of downstream parsers", ddefault);
         }
         let default_ev = match verdict {
-            "Equal" => ev(if dkind == "bool" { "default.bool-to-bool" } else { "default.integer-match" }, "proven", all_read_refs.clone()),
-            "Different" => ev(if dkind == "bool" { "default.bool-to-bool" } else { "default.integer-mismatch" }, "proven", all_read_refs.clone()),
+            "Equal" => ev("default.integer-match", "proven", all_read_refs.clone()),
+            "Different" => ev("default.integer-mismatch", "proven", all_read_refs.clone()),
             "NotApplicable" => ev("default.na", "proven", vec![]),
-            _ => ev("default.unevidenced", "unknown", all_read_refs.clone()),
+            _ => ev(if dkind == "bool" && verdict == "Unknown" && dtype.get("default").and_then(|v| v.as_bool()).is_some() { "default.bool-to-bool" } else { "default.unevidenced" }, if dkind == "bool" { "heuristic" } else { "unknown" }, all_read_refs.clone()),
         };
         put(&mut props, "default", verdict, detail, default_ev);
     }
@@ -2132,35 +2147,55 @@ fn arg_properties(
         let dmin = as_int(&dtype.get("min").cloned().unwrap_or(Value::Null));
         let dmax = as_int(&dtype.get("max").cloned().unwrap_or(Value::Null));
         if dkind == "integer" {
-            let mut pairs: Vec<(Option<i64>, Option<i64>)> = Vec::new();
+            // Tri-state operands: unparseable refs (ref:...) must
+            // not conflate with proven-unbounded (unbounded-*).
+            #[derive(PartialEq, Clone, Copy, Debug)]
+            enum Op { Finite(i64), Unbounded, Unknown }
+            fn operand(repr: &str) -> Op {
+                if repr.starts_with("unbounded") {
+                    Op::Unbounded
+                } else if let Some(v) = observed_int(repr) {
+                    Op::Finite(v)
+                } else {
+                    Op::Unknown
+                }
+            }
+            let mut pairs: Vec<(Op, Op)> = Vec::new();
             for r in reads {
                 if s(r, "helper") == "get_integer_arg" {
                     let a = arr(r, "args");
                     if a.len() > 4 {
-                        pairs.push((a[3].as_str().and_then(observed_int), a[4].as_str().and_then(observed_int)));
+                        pairs.push((
+                            a[3].as_str().map(operand).unwrap_or(Op::Unknown),
+                            a[4].as_str().map(operand).unwrap_or(Op::Unknown),
+                        ));
                     }
                 }
             }
-            let bound_verdict = |doc_b: Option<i64>, cpp_bs: Vec<Option<i64>>| -> (&'static str, String) {
+            let bound_verdict = |doc_b: Option<i64>, cpp_bs: Vec<Op>| -> (&'static str, String) {
                 if cpp_bs.is_empty() {
                     return ("Unknown", "no clamp read observed".into());
                 }
-                if doc_b.is_none() && cpp_bs.iter().all(|b| b.is_none()) {
+                if cpp_bs.iter().any(|b| *b == Op::Unknown) {
+                    return ("Unknown", format!("unparseable clamp operand(s) in {:?}", cpp_bs.iter().map(|b| format!("{b:?}")).collect::<Vec<_>>()));
+                }
+                if doc_b.is_none() && cpp_bs.iter().all(|b| *b == Op::Unbounded) {
                     return ("NotApplicable", "neither side asserts a finite bound".into());
                 }
                 if doc_b.is_none() {
-                    return ("Unknown", format!("undocumented finite C++ bound(s) {:?}; documented bound absent (may be stated only in description text)", cpp_bs));
+                    return ("Unknown", format!("undocumented finite C++ bound(s) {:?}; documented bound absent (may be stated only in description text)", cpp_bs.iter().map(|b| format!("{b:?}")).collect::<Vec<_>>()));
                 }
-                if cpp_bs.iter().all(|b| *b == doc_b) {
+                let doc = doc_b.unwrap();
+                if cpp_bs.iter().all(|b| *b == Op::Finite(doc)) {
                     return ("Equal", format!("bound matches {:?}", doc_b));
                 }
-                if cpp_bs.iter().any(|b| b.is_none()) && cpp_bs.iter().all(|b| *b == doc_b || b.is_none()) {
-                    return ("Different", format!("documented bound {:?} but some C++ reads are unbounded {:?}", doc_b, cpp_bs));
+                if cpp_bs.iter().any(|b| *b == Op::Unbounded) && cpp_bs.iter().all(|b| *b == Op::Unbounded || *b == Op::Finite(doc)) {
+                    return ("Different", format!("documented bound {:?} but some C++ reads are unbounded {:?}", doc_b, cpp_bs.iter().map(|b| format!("{b:?}")).collect::<Vec<_>>()));
                 }
-                ("Different", format!("documented bound {:?} vs C++ bounds {:?}", doc_b, cpp_bs))
+                ("Different", format!("documented bound {:?} vs C++ bounds {:?}", doc_b, cpp_bs.iter().map(|b| format!("{b:?}")).collect::<Vec<_>>()))
             };
-            let mins: Vec<Option<i64>> = pairs.iter().map(|p| p.0).collect();
-            let maxs: Vec<Option<i64>> = pairs.iter().map(|p| p.1).collect();
+            let mins: Vec<Op> = pairs.iter().map(|p| p.0).collect();
+            let maxs: Vec<Op> = pairs.iter().map(|p| p.1).collect();
             let (vmin, dmin_detail) = bound_verdict(dmin, mins);
             let (vmax, dmax_detail) = bound_verdict(dmax, maxs);
             let overall_b = verdict3(vmin == "Different" || vmax == "Different", vmin == "Unknown" || vmax == "Unknown");
@@ -2201,20 +2236,21 @@ fn arg_properties(
         let one_of = arr(&dtype, "one_of");
         let ints: Vec<i64> = one_of.iter().filter_map(|v| as_int(v)).collect();
         if dkind == "integer" && ints.contains(&0) {
+            // Only clamp-free parseable get_integer_arg defaults
+            // count: clamp operands (a[3]/a[4]) change the absent
+            // value, and default-if-empty kind is an empty-check
+            // pattern, not a sentinel record.
             let mut sentinels: Vec<i64> = Vec::new();
             for r in reads {
                 if s(r, "helper") == "get_integer_arg" {
                     let a = arr(r, "args");
-                    if a.len() > 2 {
+                    if a.len() == 3 {
                         if let Some(t) = a[2].as_str() {
                             if let Some(v) = observed_int(t) {
                                 sentinels.push(v);
                             }
                         }
                     }
-                }
-                if helper_kind.get(&s(r, "helper")).map(|k| k.as_str()) == Some("default-if-empty") {
-                    sentinels.push(0);
                 }
             }
             if !doc_required && !sentinels.is_empty() && sentinels.iter().all(|v| ints.contains(v)) {
@@ -2271,7 +2307,8 @@ fn arg_properties(
         } else if !traversal_complete {
             "Unknown"
         } else {
-            "Equal"
+            // Global attestation only - heuristic (see put below).
+            "Unknown"
         };
         if td_amount_validated && verdict == "Equal" && !any_reject && !td_dialog_validated {
             put(&mut props, "operational", verdict, format!("expected_reject={} observed_kinds={:?}; tdlib check_payment_amount rejects prove downstream amount validation: {:?}", expected_reject, kinds, td_amount_rejects), ev("operational.tdlib-amount", "proven", td_amount_rejects.iter().map(|t| format!("tdlib:{t}")).collect()));
@@ -2280,8 +2317,8 @@ fn arg_properties(
         } else {
             let (op_rule, op_class, op_refs): (&str, &str, Vec<String>) = if verdict == "Equal" && expected_reject {
                 ("operational.reject-present", "proven", refs_where(&|r| matches!(helper_kind.get(&s(r, "helper")).map(|k| k.as_str()), Some("reject") | Some("reject-if-empty"))))
-            } else if verdict == "Equal" {
-                ("operational.complete-absence", "proven", { let mut v = attestation_refs.clone(); v.extend(all_read_refs.iter().cloned()); v })
+            } else if verdict == "Unknown" && !expected_reject && !reads.is_empty() && traversal_complete && !any_reject {
+                ("operational.complete-absence", "heuristic", { let mut v = attestation_refs.clone(); v.extend(all_read_refs.iter().cloned()); v })
             } else if verdict == "Different" {
                 ("operational.contradiction", "proven", all_read_refs.clone())
             } else {
@@ -2293,7 +2330,7 @@ fn arg_properties(
     put(&mut props, "serialization_condition", "NotApplicable", "argument-level property (see object entries)".into(), ev("sercond.arg-level", "proven", vec![]));
     // dependencies
     if dep_notes.is_empty() {
-        put(&mut props, "dependencies", "NotApplicable", "no inter-field dependency observed".into(), ev("deps.none", "proven", vec![]));
+        put(&mut props, "dependencies", "Unknown", "no inter-field dependency observed by pattern scan (absence unproven)".into(), ev("deps.none-unevidenced", "unknown", vec![]));
     } else {
         put(&mut props, "dependencies", "Unknown", dep_notes.join("; "), ev("deps.present", "unknown", dep_notes.iter().map(|n| format!("dep:{n}")).collect()));
     }
@@ -2526,6 +2563,15 @@ mod tests {
     }
 
     #[test]
+    fn undocumented_downstream_only_presence_is_unknown_not_different() {
+        let hk: BTreeMap<String, String> = BTreeMap::new();
+        let read = json!({"field":"ghost","helper":"get_integer_arg","args":["ref:query","str:ghost"],"line":5,"via":"do_send_message"});
+        let (props, _) = arg_properties(None, &[&read], &hk, &[], &[], &[], true);
+        assert_eq!(props["presence"]["verdict"], "Unknown", "{props}");
+        assert_eq!(props["presence"]["evidence"]["rule"], "presence.undocumented-downstream");
+    }
+
+    #[test]
     fn incomplete_traversal_blocks_negative_equal() {
         // Non-required arg with reads but incomplete traversal:
         // absence of rejecting reads is not proof of acceptance.
@@ -2536,8 +2582,11 @@ mod tests {
         assert_eq!(props["required"]["verdict"], "Unknown", "{props}");
         assert_eq!(props["operational"]["verdict"], "Unknown", "{props}");
         let (props2, _o2) = arg_properties(Some(&darg), &[&read], &hk, &[], &[], &[], true);
-        assert_eq!(props2["required"]["verdict"], "Equal", "{props2}");
-        assert_eq!(props2["operational"]["verdict"], "Equal", "{props2}");
+        // Global attestation alone is heuristic (per-method
+        // closure is Stage 1.3): complete-absence stays Unknown.
+        assert_eq!(props2["required"]["verdict"], "Unknown", "{props2}");
+        assert_eq!(props2["required"]["evidence"]["class"], "heuristic", "{props2}");
+        assert_eq!(props2["operational"]["verdict"], "Unknown", "{props2}");
     }
 
     #[test]

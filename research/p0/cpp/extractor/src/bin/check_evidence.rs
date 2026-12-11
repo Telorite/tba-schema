@@ -3,30 +3,45 @@
 //!
 //! Re-validates the typed evidence attached by the comparator to
 //! every argument property verdict, WITHOUT sharing comparator
-//! logic: the rule allowlist and class invariant are duplicated
-//! here on purpose, so a comparator bug that mints Equal on
-//! heuristic evidence is caught by an independent reader.
+//! logic: the rule allowlist, rule-by-property matrix and class
+//! invariant are duplicated here on purpose, so a comparator bug
+//! that mints Equal on heuristic evidence is caught by an
+//! independent reader.
 //!
 //! Invariants checked per property entry:
-//! - evidence {rule, class, refs} present;
+//! - evidence {rule, class, refs} present; verdict in the known
+//!   set; evidence present on every field-bearing entry;
 //! - verdict in {Equal, Different, NotApplicable} => class=proven;
 //!   verdict Unknown => class in {heuristic, unknown};
-//! - rule is in the known allowlist;
-//! - refs "read:<helper>@<line>" resolve against the diff entry's
-//!   own reads; "attestation:closed/incomplete" resolve against
-//!   the observed IR's analysis_attestation.
+//! - rule is in the known allowlist AND allowed for this property;
+//! - refs "read:<helper>@<line>" resolve against BOTH the diff
+//!   entry's reads and the observed IR's reads for the method
+//!   (fabricated-but-consistent reads are caught);
+//! - "attestation:closed/incomplete" resolve against the
+//!   observed IR's analysis_attestation;
+//! - "tdlib:<text>" equals a rejects[].message in the method's
+//!   observed tdlib_validation; "dep:<text>" appears in the
+//!   property detail;
+//! - Equal/Different require non-empty refs; NotApplicable may
+//!   have empty refs only for definitional rules.
 //!
-//! Scope: argument properties only (method assessments gain
-//! evidence in a follow-up; entries without evidence in
-//! assessments are ignored here, never silently passed as arg
-//! evidence).
+//! Scope: argument properties only (method assessments do not
+//! carry evidence yet; bounds min/max sub-verdicts share the
+//! top-level bounds evidence and are not separately checked).
 
 use serde_json::Value;
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::process::exit;
 
 fn s(v: &Value, k: &str) -> String {
     v.get(k).and_then(|x| x.as_str()).unwrap_or("").to_string()
+}
+
+fn norm_name(s: &str) -> String {
+    s.chars()
+        .filter(|c| c.is_ascii_alphanumeric())
+        .map(|c| c.to_ascii_lowercase())
+        .collect()
 }
 
 const ARG_RULES: &[&str] = &[
@@ -34,8 +49,9 @@ const ARG_RULES: &[&str] = &[
     "presence.downstream-only",
     "presence.absent",
     "presence.undocumented",
+    "presence.undocumented-downstream",
     "na.no-documented-arg",
-    "deps.none",
+    "deps.none-unevidenced",
     "deps.present",
     "required.strong-reject",
     "required.reject-kind",
@@ -70,6 +86,37 @@ const ARG_RULES: &[&str] = &[
     "operational.tdlib-amount",
     "sercond.arg-level",
 ];
+
+/// Rules allowed to carry empty refs with a proven verdict
+/// (definitional NotApplicable only).
+const DEFINITIONAL_RULES: &[&str] = &[
+    "na.no-documented-arg",
+    "default.na",
+    "bounds.na-kind",
+    "string-bounds.na",
+    "sentinel.na",
+    "sercond.arg-level",
+];
+
+fn rule_allowed_for(prop: &str, rule: &str) -> bool {
+    if rule == "na.no-documented-arg" {
+        return prop != "presence" && prop != "dependencies";
+    }
+    let prefix = match prop {
+        "presence" => "presence.",
+        "required" => "required.",
+        "type" => "type.",
+        "default" => "default.",
+        "bounds" => "bounds.",
+        "string_bounds" => "string-bounds.",
+        "sentinel" => "sentinel.",
+        "operational" => "operational.",
+        "dependencies" => "deps.",
+        "serialization_condition" => "sercond.",
+        _ => return false,
+    };
+    rule.starts_with(prefix)
+}
 
 fn attestation_closed(observed: &Value) -> bool {
     let att = observed
@@ -107,16 +154,65 @@ fn main() {
             .expect("parse diff");
     let closed = attestation_closed(&observed);
     let rules: HashSet<&str> = ARG_RULES.iter().copied().collect();
+    let definitional: HashSet<&str> = DEFINITIONAL_RULES.iter().copied().collect();
+
+    // Observed cross-resolution indexes.
+    let mut obs_reads: HashMap<String, HashSet<(String, u64)>> = HashMap::new();
+    let mut obs_td_rejects: HashMap<String, HashSet<String>> = HashMap::new();
+    let mut collect_td = |m: &Value, out: &mut HashSet<String>| {
+        for f in m.get("tdlib_validation").and_then(|v| v.as_array()).map(|a| a.iter()).into_iter().flatten() {
+            for r in f.get("rejects").and_then(|v| v.as_array()).map(|a| a.iter()).into_iter().flatten() {
+                let msg = s(r, "message");
+                if !msg.is_empty() { out.insert(msg); }
+            }
+            for d2 in f.get("deeper").and_then(|v| v.as_array()).map(|a| a.iter()).into_iter().flatten() {
+                for r in d2.get("rejects").and_then(|v| v.as_array()).map(|a| a.iter()).into_iter().flatten() {
+                    let msg = s(r, "message");
+                    if !msg.is_empty() { out.insert(msg); }
+                }
+            }
+        }
+    };
+    for m in observed.get("methods").and_then(|v| v.as_array()).map(|a| a.iter()).into_iter().flatten() {
+        let key = norm_name(&s(m, "registered_name"));
+        let mut set: HashSet<(String, u64)> = HashSet::new();
+        for field in ["arg_reads", "downstream_arg_reads"] {
+            for r in m.get(field).and_then(|v| v.as_array()).map(|a| a.iter()).into_iter().flatten() {
+                if let Some(ln) = r.get("line").and_then(|v| v.as_u64()) {
+                    set.insert((s(r, "helper"), ln));
+                }
+            }
+        }
+        obs_reads.insert(key.clone(), set);
+        let mut tds = HashSet::new();
+        collect_td(m, &mut tds);
+        obs_td_rejects.insert(key, tds);
+    }
+
     let mut violations: Vec<String> = Vec::new();
     let mut checked = 0usize;
-    let entries = diff
-        .get("method_arg_diffs")
-        .and_then(|v| v.as_array())
-        .cloned()
-        .unwrap_or_default();
-    for e in &entries {
+    let Some(entries) = diff.get("method_arg_diffs").and_then(|v| v.as_array()) else {
+        eprintln!("evidence-check FAILED: diff has no method_arg_diffs");
+        exit(1);
+    };
+    if entries.is_empty() {
+        eprintln!("evidence-check FAILED: method_arg_diffs empty");
+        exit(1);
+    }
+    for e in entries {
         let method = s(e, "method");
         let field = s(e, "field");
+        let ctx0 = format!("{method}|{field}");
+        let Some(props) = e.get("properties").and_then(|v| v.as_object()) else {
+            if !field.is_empty() {
+                violations.push(format!("{ctx0}: field-bearing entry without properties"));
+            }
+            continue;
+        };
+        if props.is_empty() && !field.is_empty() {
+            violations.push(format!("{ctx0}: empty properties object"));
+            continue;
+        }
         let reads: Vec<(String, Option<u64>)> = e
             .get("reads")
             .and_then(|v| v.as_array())
@@ -131,21 +227,31 @@ fn main() {
                     .collect()
             })
             .unwrap_or_default();
-        let Some(props) = e.get("properties").and_then(|v| v.as_object()) else {
-            continue;
-        };
+        let mkey = norm_name(&method);
+        let empty_set: HashSet<(String, u64)> = HashSet::new();
+        let o_set = obs_reads.get(&mkey).unwrap_or(&empty_set);
+        let empty_td: HashSet<String> = HashSet::new();
+        let td_set = obs_td_rejects.get(&mkey).unwrap_or(&empty_td);
         for (pname, pval) in props {
             checked += 1;
             let verdict = s(pval, "verdict");
             let ctx = format!("{method}|{field}:{pname}={verdict}");
+            if !matches!(verdict.as_str(), "Equal" | "Unknown" | "Different" | "NotApplicable") {
+                violations.push(format!("{ctx}: invalid verdict {verdict:?}"));
+                continue;
+            }
             let Some(ev) = pval.get("evidence") else {
                 violations.push(format!("{ctx}: missing evidence"));
                 continue;
             };
             let rule = s(ev, "rule");
             let class = s(ev, "class");
+            let detail = s(pval, "detail");
             if !rules.contains(rule.as_str()) {
                 violations.push(format!("{ctx}: unknown rule {rule:?}"));
+            }
+            if !rule_allowed_for(pname, &rule) {
+                violations.push(format!("{ctx}: rule {rule:?} not allowed for property {pname}"));
             }
             let proven_required = matches!(verdict.as_str(), "Equal" | "Different" | "NotApplicable");
             if proven_required && class != "proven" {
@@ -162,21 +268,30 @@ fn main() {
                 .and_then(|v| v.as_array())
                 .cloned()
                 .unwrap_or_default();
+            if refs.is_empty() && proven_required && !definitional.contains(rule.as_str()) {
+                violations.push(format!("{ctx}: proven verdict with empty refs (rule={rule})"));
+            }
             for r in &refs {
                 let Some(rt) = r.as_str() else {
                     violations.push(format!("{ctx}: non-string ref"));
                     continue;
                 };
                 if let Some(rest) = rt.strip_prefix("read:") {
-                    let (helper, line) = match rest.split_once('@') {
-                        Some((h, l)) => (h, l.parse::<u64>().ok()),
-                        None => (rest, None),
+                    let Some((helper, line_s)) = rest.split_once('@') else {
+                        violations.push(format!("{ctx}: read ref without @line {rt:?}"));
+                        continue;
                     };
-                    let ok = reads.iter().any(|(h, ln)| {
-                        h == helper && (line.is_none() || *ln == line)
-                    });
-                    if !ok {
-                        violations.push(format!("{ctx}: unresolved ref {rt:?}"));
+                    let Ok(line) = line_s.parse::<u64>() else {
+                        violations.push(format!("{ctx}: read ref with unparseable line {rt:?}"));
+                        continue;
+                    };
+                    let in_diff = reads.iter().any(|(h, ln)| h == helper && *ln == Some(line));
+                    let in_obs = o_set.contains(&(helper.to_string(), line));
+                    if !in_diff {
+                        violations.push(format!("{ctx}: read ref not in diff reads {rt:?}"));
+                    }
+                    if !in_obs {
+                        violations.push(format!("{ctx}: read ref not in observed IR {rt:?}"));
                     }
                 } else if rt == "attestation:closed" {
                     if !closed {
@@ -186,10 +301,22 @@ fn main() {
                     if closed {
                         violations.push(format!("{ctx}: attestation:incomplete but observed IR is closed"));
                     }
+                } else if let Some(text) = rt.strip_prefix("tdlib:") {
+                    if !td_set.contains(text) {
+                        violations.push(format!("{ctx}: tdlib ref not in observed tdlib_validation {rt:?}"));
+                    }
+                } else if let Some(text) = rt.strip_prefix("dep:") {
+                    if !detail.contains(text) {
+                        violations.push(format!("{ctx}: dep ref not in detail {rt:?}"));
+                    }
+                } else {
+                    violations.push(format!("{ctx}: unrecognized ref prefix {rt:?}"));
                 }
-                // other prefixes (tdlib:, dep:) are free-form annotations
             }
         }
+    }
+    if checked == 0 {
+        violations.push("no argument properties checked (evasion by omission?)".into());
     }
     if violations.is_empty() {
         println!("evidence OK: {checked} argument properties checked");

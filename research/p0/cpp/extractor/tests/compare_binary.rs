@@ -995,6 +995,34 @@ fn evidence_checker_validates_and_rejects_mutations() {
     let p3 = dir.join("diff-m3.json");
     std::fs::write(&p3, serde_json::to_string(&m3).unwrap()).unwrap();
     assert!(!run_checker(&p3).success(), "unknown rule must fail checker");
+    // Mutation 4: verdict outside the known set.
+    let mut m4 = diff.clone();
+    for e in m4["method_arg_diffs"].as_array_mut().unwrap() {
+        if e["properties"]["required"]["verdict"] == "Equal" {
+            e["properties"]["required"]["verdict"] = json!("Banana");
+        }
+    }
+    let p4 = dir.join("diff-m4.json");
+    std::fs::write(&p4, serde_json::to_string(&m4).unwrap()).unwrap();
+    assert!(!run_checker(&p4).success(), "invalid verdict must fail checker");
+    // Mutation 5: delete properties object from a field-bearing entry.
+    let mut m5 = diff.clone();
+    for e in m5["method_arg_diffs"].as_array_mut().unwrap() {
+        e.as_object_mut().unwrap().remove("properties");
+    }
+    let p5 = dir.join("diff-m5.json");
+    std::fs::write(&p5, serde_json::to_string(&m5).unwrap()).unwrap();
+    assert!(!run_checker(&p5).success(), "omitted properties must fail checker");
+    // Mutation 6: malformed @line in a read ref.
+    let mut m6 = diff.clone();
+    for e in m6["method_arg_diffs"].as_array_mut().unwrap() {
+        if e["properties"]["required"]["verdict"] == "Equal" {
+            e["properties"]["required"]["evidence"]["refs"] = json!(["read:get_required_string_arg@garbage"]);
+        }
+    }
+    let p6 = dir.join("diff-m6.json");
+    std::fs::write(&p6, serde_json::to_string(&m6).unwrap()).unwrap();
+    assert!(!run_checker(&p6).success(), "unparseable @line must fail checker");
     let _ = first_arg(&diff);
     let _ = std::fs::remove_dir_all(&dir);
 }
