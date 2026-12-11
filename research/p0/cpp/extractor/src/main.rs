@@ -3942,6 +3942,31 @@ mod tests {
     }
 
     #[test]
+    fn lambda_body_callees_are_walked_for_reads_and_delegates() {
+        // Continuations inside handler/delegate lambdas
+        // (PromiseCreator::lambda, get_array_generic parser
+        // lambdas) are present in filtered dumps and walked:
+        // helper reads and delegate registrations inside
+        // LambdaExpr bodies must surface like direct calls.
+        let helpers: HashMap<String, String> =
+            HashMap::from([("get_integer_arg".into(), "clamp".into())]);
+        let consts: BTreeMap<String, i64> = BTreeMap::new();
+        let objs = vec![json!({"kind": "CXXMethodDecl", "name": "process_x_query", "inner": [
+            {"kind": "CompoundStmt", "inner": [
+                {"kind": "LambdaExpr", "inner": [
+                    {"kind": "CompoundStmt", "inner": [
+                        call("get_integer_arg", vec![declref("query"), strlit("limit"), intlit("100")])
+                    ]}
+                ]}
+            ]}
+        ]})];
+        let facts = handler_facts_from_objs(&objs, &helpers, &consts, &|_| None);
+        let read = facts.reads.iter().find(|f| f.field == "limit").expect("lambda-body helper read");
+        assert_eq!(read.helper, "get_integer_arg");
+        assert!(facts.delegates.iter().any(|d| d == "get_integer_arg"), "lambda-body delegate registered: {:?}", facts.delegates);
+    }
+
+    #[test]
     fn query_file_calls_record_multipart_evidence() {
         let helpers: HashMap<String, String> = HashMap::new();
         let consts: BTreeMap<String, i64> = BTreeMap::new();

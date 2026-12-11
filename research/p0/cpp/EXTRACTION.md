@@ -440,16 +440,24 @@ target/debug/compare \
   tier requiring full call-site coverage, plus sibling
   self-delegation closure));
   parser lambdas passed to get_array_generic are walked when
-  present in dumps, but std::function/lambda-registered
-  update-dispatch flows remain outside the traced graph.
+  present in dumps (census at 14b82cb: 227 LambdaExpr in
+  handler dumps, every lambda-body Client callee already in
+  IR call_sigs/delegates - only operator callees absent; all
+  6 PromiseCreator::lambda callback classes have their
+  lambdas in dumps). Remaining opaque flows are continuations
+  invoked from outside Client.cpp (TD-core PromiseCreator
+  invocation, WebhookActor) with no syntactic call site in
+  traced dumps.
 - JSON-object field reads inside get_input_* parsers are counted
   as downstream reads of the handler, not attributed per-field
   to the top-level method.
 - Pending-query answer flows reached only through TDLib update
   registration are traced only where the answering function
   dispatches on `method() == "name"` comparisons (branch
-  attribution); other indirect flows (lambda registrations,
-  std::function chains) remain a diagnosed boundary.
+  attribution); other indirect flows (continuations invoked
+  from outside Client.cpp, std::function chains with no
+  syntactic call site in traced dumps) remain a diagnosed
+  boundary - lambda bodies present in dumps are walked.
 - Full-mode evidence is generic: any literal `true` bool arg
   in a Json* construction subtree marks that serializer
   full-mode for the method (JsonMessage's unrelated true
