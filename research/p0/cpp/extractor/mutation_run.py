@@ -161,6 +161,9 @@ MUTANTS = [
     ("M47-sig-family-substring-revert", "src/bin/compare.rs",
      'if is_query_token {',
      'if sig0.contains("Query") {', 1),
+    ("M48-td-dialog-operational-credit-disabled", "src/bin/compare.rs",
+     'matches!(aname.as_str(), "chat_id" | "sender_chat_id")',
+     'matches!(aname.as_str(), "chat_id_never" | "sender_chat_id_never")', 1),
 ]
 
 

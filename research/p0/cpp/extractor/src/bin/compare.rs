@@ -252,7 +252,24 @@ fn main() {
                             })
                             .map(|dep| format!("condition on {} via {} guards {}", s(dep, "condition_field"), s(dep, "condition_kind"), arr(dep, "conditioned_fields").iter().filter_map(|f| f.as_str()).collect::<Vec<_>>().join(",")))
                             .collect();
-                        let (props, overall) = arg_properties(da.copied(), &all_reads, &helper_kind, &dep_notes);
+                        let mut td_rejects: Vec<String> = Vec::new();
+                        for f in arr(o, "tdlib_validation") {
+                            for r in arr(f, "rejects") {
+                                let m = s(r, "message");
+                                if !m.is_empty() {
+                                    td_rejects.push(m);
+                                }
+                            }
+                            for d2 in arr(f, "deeper") {
+                                for r in arr(d2, "rejects") {
+                                    let m = s(r, "message");
+                                    if !m.is_empty() {
+                                        td_rejects.push(m);
+                                    }
+                                }
+                            }
+                        }
+                        let (props, overall) = arg_properties(da.copied(), &all_reads, &helper_kind, &dep_notes, &td_rejects);
                         entry["properties"] = props;
                         entry["overall"] = json!(overall);
                         bump(&mut counts_v2, &format!("overall:{overall}"));
@@ -1590,6 +1607,7 @@ fn arg_properties(
     reads: &[&Value],
     helper_kind: &BTreeMap<String, String>,
     dep_notes: &[String],
+    td_rejects: &[String],
 ) -> (Value, String) {
     let mut props = serde_json::Map::new();
     let mut put = |props: &mut serde_json::Map<String, Value>, name: &str, verdict: &str, detail: String| {
@@ -1822,8 +1840,28 @@ fn arg_properties(
     // operational semantics
     {
         let expected_reject = doc_required;
+        // Bounded TDLib integration (ban class only): when
+        // the method's tdlib_validation facts record literal
+        // DialogParticipantManager rejects, dialog arguments
+        // (chat_id/sender_chat_id) are proven validated
+        // downstream (existence/type checks), crediting the
+        // operational property. The `required` property is
+        // NOT credited: tdlib rejects do not prove
+        // presence-requiredness of the argument itself.
+        let aname = s(d, "name");
+        let td_dialog_validated = expected_reject
+            && !td_rejects.is_empty()
+            && matches!(aname.as_str(), "chat_id" | "sender_chat_id");
         let verdict = if expected_reject {
-            if any_reject { "Equal" } else if all_lenient { "Different" } else { "Unknown" }
+            if any_reject {
+                "Equal"
+            } else if all_lenient {
+                "Different"
+            } else if td_dialog_validated {
+                "Equal"
+            } else {
+                "Unknown"
+            }
         } else if any_reject && kinds.iter().all(|k| k == "reject" || k == "reject-if-empty") {
             "Different"
         } else if any_reject {
@@ -1831,7 +1869,11 @@ fn arg_properties(
         } else {
             "Equal"
         };
-        put(&mut props, "operational", verdict, format!("expected_reject={} observed_kinds={:?}", expected_reject, kinds));
+        if td_dialog_validated && verdict == "Equal" && !any_reject {
+            put(&mut props, "operational", verdict, format!("expected_reject={} observed_kinds={:?}; tdlib DialogParticipantManager rejects prove downstream dialog validation: {:?}", expected_reject, kinds, td_rejects));
+        } else {
+            put(&mut props, "operational", verdict, format!("expected_reject={} observed_kinds={:?}", expected_reject, kinds));
+        }
     }
     put(&mut props, "serialization_condition", "NotApplicable", "argument-level property (see object entries)".into());
     // dependencies
@@ -2049,7 +2091,7 @@ mod tests {
         let r2 = json!({"field":"limit","helper":"get_integer_arg","args":["ref:query","str:limit","int:20","int:1","int:100"]});
         let e = compare_arg("limit", Some(&d["args"][1]), Some(&[&r1, &r2]), &hk);
         assert_eq!(e["status"], "agree", "legacy scalar compare uses first read: {e}");
-        let (_props, overall) = arg_properties(Some(&d["args"][1]), &[&r1, &r2], &hk, &[]);
+        let (_props, overall) = arg_properties(Some(&d["args"][1]), &[&r1, &r2], &hk, &[], &[]);
         assert_eq!(overall, "Different", "v2 properties must catch inconsistent defaults");
     }
 
@@ -2060,9 +2102,32 @@ mod tests {
         let oarg = json!({"field":"caption","helper":"get_required_string_arg","args":["ref:query","str:caption"]});
         let e = compare_arg("caption", Some(&darg), Some(&[&oarg]), &hk);
         assert_eq!(e["status"], "agree", "{e}");
-        let (props, overall) = arg_properties(Some(&darg), &[&oarg], &hk, &[]);
+        let (props, overall) = arg_properties(Some(&darg), &[&oarg], &hk, &[], &[]);
         assert_eq!(props["required"]["verdict"], "Equal");
         assert_eq!(overall, "Equal");
+    }
+
+    #[test]
+    fn tdlib_dialog_rejects_credit_operational_not_required() {
+        // Ban-class integration: tdlib DialogParticipantManager
+        // rejects prove downstream dialog validation for
+        // required chat_id (operational Equal), but do not
+        // credit required-ness of the argument itself, and
+        // do not credit non-dialog args (user_id).
+        let hk: BTreeMap<String, String> = BTreeMap::new();
+        let td = vec!["Chat not found".to_string(), "Can't ban members in private chats".to_string()];
+        let read = json!({"field":"chat_id","helper":"direct-query-arg","args":["ref:query","str:chat_id"]});
+        let darg = json!({"name":"chat_id","required":true,"type":{"kind":"or","items":[{"kind":"integer"},{"kind":"string"}]}});
+        let (props, _overall) = arg_properties(Some(&darg), &[&read], &hk, &[], &td);
+        assert_eq!(props["operational"]["verdict"], "Equal", "{props}");
+        assert_eq!(props["required"]["verdict"], "Unknown", "tdlib rejects do not prove strong-form requiredness: {props}");
+        let darg2 = json!({"name":"user_id","required":true,"type":{"kind":"integer"}});
+        let read2 = json!({"field":"user_id","helper":"direct-query-arg","args":["ref:query","str:user_id"]});
+        let (props2, _o2) = arg_properties(Some(&darg2), &[&read2], &hk, &[], &td);
+        assert_eq!(props2["operational"]["verdict"], "Unknown", "non-dialog arg not credited: {props2}");
+        // No td rejects: operational stays Unknown for chat_id.
+        let (props3, _o3) = arg_properties(Some(&darg), &[&read], &hk, &[], &[]);
+        assert_eq!(props3["operational"]["verdict"], "Unknown", "{props3}");
     }
 
     #[test]
@@ -2070,7 +2135,7 @@ mod tests {
         let hk: BTreeMap<String, String> = BTreeMap::from([("get_integer_arg".to_string(), "clamp".to_string())]);
         let darg = json!({"name":"limit","required":false,"type":{"kind":"integer","default":100,"min":1,"max":100}});
         let oarg = json!({"field":"limit","helper":"get_integer_arg","args":["ref:query","str:limit","int:100","int:1","int:100"],"via":"do_x","line":42});
-        let (props, overall) = arg_properties(Some(&darg), &[&oarg], &hk, &[]);
+        let (props, overall) = arg_properties(Some(&darg), &[&oarg], &hk, &[], &[]);
         assert_eq!(props["presence"]["verdict"], "Unknown", "{props}");
         assert_eq!(overall, "Unknown", "{props}");
     }

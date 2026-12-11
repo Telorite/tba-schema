@@ -380,7 +380,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 46/46 compiled mutants detected (incl.
+- Mutation campaign: 47/47 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
@@ -402,7 +402,7 @@ target/debug/compare \
   overload-exact-tier mutant M43, td-validation-needle
   mutant M44, pool-candidate-overlap mutant M45,
   first-arg-query-test mutant M46, sig-family-substring
-  mutant M47)
+  mutant M47, td-dialog-operational mutant M48)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/
@@ -437,7 +437,14 @@ target/debug/compare \
   set_dialog_participant_status explicit `promise.set_error`
   rejects into per-method `tdlib_validation` IR facts
   (text-scanned, brace-counted) surfaced in method
-  assessments; no verdict is derived from them yet. The
+  assessments. Verdict integration is confined to the
+  `operational` property: for required dialog arguments
+  (chat_id/sender_chat_id) of ban-class methods, recorded
+  DialogParticipantManager rejects credit operational
+  Equal (downstream dialog validation proven); the
+  `required` property is deliberately not credited -
+  tdlib rejects do not prove argument presence-requiredness.
+  The
   trace extends deeper along the Channel paths:
   set_channel_participant_status, then its impl and
   restrict_channel_participant (recorded under `deeper`,
