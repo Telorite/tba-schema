@@ -35,3 +35,13 @@ No duplicate found: GitHub issue search `"message_effect_id"` in this
 repo returns 0 results. Related: #714 (copy/forward return schema,
 open) and #741 (copyMessages reply_parameters, closed as inapplicable
 to plural calls) - different parameters.
+
+## Master re-verification (2026-12-11)
+
+Fresh shallow clone of master: HEAD ==
+`5df614c91dab8662cfbb24a501ec89949fdcfebb` (the pinned commit is
+still the remote head). All pinned line evidence above re-checked
+verbatim on this checkout; nothing changed.
+
+Duplicate re-check (2026-12-11): `"message_effect_id"` search
+re-run, still 0 results in tdlib/telegram-bot-api.

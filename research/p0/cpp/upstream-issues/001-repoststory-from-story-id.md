@@ -49,3 +49,14 @@ No duplicate found: GitHub issue search `repo:tdlib/telegram-bot-api
 "repostStory"` and `"from_story_id"` return 0 results; bugs.telegram.org
 has no repostStory issue. Related but distinct: #452 (stories feature
 request, 2023) and #588 (story publishing request, 2024).
+
+## Master re-verification (2026-12-11)
+
+Fresh shallow clone of master: HEAD ==
+`5df614c91dab8662cfbb24a501ec89949fdcfebb` (the pinned commit is
+still the remote head). All pinned line evidence above re-checked
+verbatim on this checkout; nothing changed.
+
+Duplicate re-check (2026-12-11): GitHub issue searches
+`"repostStory"`, `"from_story_id repostStory"`, `"story_id"` in
+tdlib/telegram-bot-api all return 0 results.

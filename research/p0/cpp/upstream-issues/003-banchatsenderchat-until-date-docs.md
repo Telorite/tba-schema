@@ -41,3 +41,17 @@ end-to-end in the server stack; the open question is documentation.
 Suggested filing framing: reference #207 and ask to either document
 `until_date` for `banChatSenderChat` or stop reading it, citing the
 code path above. No exact duplicate of this framing was found.
+
+## Master re-verification (2026-12-11)
+
+Fresh shallow clone of master: HEAD ==
+`5df614c91dab8662cfbb24a501ec89949fdcfebb` (the pinned commit is
+still the remote head). All pinned line evidence above re-checked
+verbatim on this checkout; nothing changed.
+
+Duplicate re-check (2026-12-11): `"until_date banChatSenderChat"`
+search still 0 results; #207 remains the only related thread.
+On master the handler is unchanged:
+`process_ban_chat_sender_chat_query` at
+https://github.com/tdlib/telegram-bot-api/blob/5df614c91dab8662cfbb24a501ec89949fdcfebb/telegram-bot-api/Client.cpp#L17379
+with the `until_date` read at L17382.
