@@ -8,7 +8,7 @@
 The Bot API documentation for `setWebhook` states `max_connections`
 is an Integer in range 1-100, default 40. That matches the hosted
 server behavior, but a local-mode (self-hosted) server silently
-different: the default is 100 and values up to 100000 are accepted
+differs: the default is 100 and values up to 100000 are accepted
 (clamped instead of rejected). The documentation does not mention
 the mode-dependent behavior or the `--max-webhook-connections`
 option that also overrides the default.
@@ -55,5 +55,5 @@ covers the local-mode range/default divergence.
 
 This may be intentional local-mode relaxation. The ask is narrow:
 either document the mode-dependent range/default (and the server
-option) or apply the documented bounds in local mode too. Filed
-as documentation clarification, not a behavior bug.
+option) or apply the documented bounds in local mode too.
+Proposed framing: documentation clarification, not a behavior bug.
