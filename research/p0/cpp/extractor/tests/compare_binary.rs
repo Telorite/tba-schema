@@ -461,6 +461,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeWrongSig", "tl_field_types"), "Unknown", "wrong-overload downstream construction must not credit");
     assert_eq!(verdict("fakeZeroArg", "tl_field_types"), "NotApplicable", "zero documented args: vacuous");
     assert_eq!(verdict("fakeNoCtor", "tl_field_types"), "NotApplicable", "no TL ctor exists anywhere: server-local");
+    assert_eq!(verdict("fakeNoCtor", "tl_schema"), "NotApplicable", "no TL ctor exists anywhere: schema NA too");
     assert_eq!(verdict("fakeBranch", "tl_field_types"), "Equal", "zero-overlap by-name ctor must not block primary search ctor");
     assert_eq!(verdict("fakeBranch", "tl_schema"), "Equal", "zero-overlap by-name ctor must not block primary (schema)");
     assert_eq!(verdict("fakeRich", "tl_field_types"), "Equal", "positional RichMessage->inputRichMessage reference credit");

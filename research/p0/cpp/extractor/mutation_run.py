@@ -137,6 +137,9 @@ MUTANTS = [
     ("M39-overload-family-merge", "src/main.rs",
      'by_sig.entry((decl_name.to_string(), arity, family, typesig)).or_default().push(n.clone());',
      'by_sig.entry((decl_name.to_string(), arity, String::new(), typesig)).or_default().push(n.clone());', 1),
+    ("M40-tlschema-notapplicable-disabled", "src/bin/compare.rs",
+     '("NotApplicable", "no TL constructor exists anywhere for this method (server-local handler)".to_string())',
+     '("Unknown", "no TL constructor exists anywhere for this method (server-local handler)".to_string())', 1),
 ]
 
 

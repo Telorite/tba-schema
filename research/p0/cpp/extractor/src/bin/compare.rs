@@ -756,7 +756,26 @@ fn main() {
                                     ("Unknown", format!("documented args not in TL constructor {}: {:?} (Bot-layer transformation or optional-folding unevidenced)", s(c, "name"), missing))
                                 }
                             }
-                            None => ("Unknown", "no TL constructor matched by method name or request types".to_string()),
+                            None => {
+                                // No TL ctor exists anywhere (server-
+                                // local webhook handlers): schema
+                                // presence is NotApplicable, mirroring
+                                // tl_field_types. A tied-but-existing
+                                // candidate pool (getUpdates) stays
+                                // Unknown (ambiguous selection).
+                                let any_tl_candidate_schema = ["primary_request_types", "direct_request_types", "request_types"]
+                                    .iter()
+                                    .any(|k| {
+                                        arr(o, k).iter().any(|v| {
+                                            v.as_str().is_some_and(|rn| tl_by_name.contains_key(&norm_name(rn)))
+                                        })
+                                    });
+                                if any_tl_candidate_schema {
+                                    ("Unknown", "no TL constructor matched by method name or request types".to_string())
+                                } else {
+                                    ("NotApplicable", "no TL constructor exists anywhere for this method (server-local handler)".to_string())
+                                }
+                            }
                         }
                     };
                     // Per-field TL type compatibility over fields

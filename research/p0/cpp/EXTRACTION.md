@@ -230,7 +230,10 @@ target/debug/compare \
   object diffs now 429, manual layer 2,356 entries, object
   partition unchanged at 170+116+101+39=426.)
   TL schema
-  property: Equal 115 / Unknown 79 (presence subset); per-field
+  property: Equal 115 / Unknown 76 / NotApplicable 3 (webhook
+  handlers with no TL ctor anywhere; the 76 Unknowns are
+  Bot-layer transformations - documented args consumed by the
+  server layer rather than forwarded); per-field
   TL type compatibility Equal 181 / Different 0 / Unknown 2 /
   NotApplicable 11 (zero documented args, or no TL ctor exists
   anywhere for the method - server-local webhook handlers and
@@ -357,7 +360,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 38/38 compiled mutants detected (incl.
+- Mutation campaign: 39/39 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
@@ -373,7 +376,8 @@ target/debug/compare \
   byname-zero-overlap mutant M34, input-prefix-reference
   mutant M35, fullmode-superset mutant M36,
   zero-arg-notapplicable mutant M37, var-key-conditions
-  mutant M38, overload-family-merge mutant M39)
+  mutant M38, overload-family-merge mutant M39,
+  tlschema-notapplicable mutant M40)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/
@@ -401,7 +405,9 @@ target/debug/compare \
   declarations in the same dump keep their historical merged
   attribution. Wrong-overload reads (e.g. get_location's
   JsonObject parser attributed to answerInlineQuery) no
-  longer surface as method arg diffs.
+  longer surface as method arg diffs. Same-family overloads
+  (e.g. get_input_thumbnail Query* 1-arg vs 3-arg) both merge -
+  family-only selection is conservative there.
 - JSON-object field reads inside get_input_* parsers are counted
   as downstream reads of the handler, not attributed per-field
   to the top-level method.

@@ -66,7 +66,8 @@
     "prop:tl_field_types=NotApplicable": 11,
     "prop:tl_field_types=Unknown": 2,
     "prop:tl_schema=Equal": 115,
-    "prop:tl_schema=Unknown": 79,
+    "prop:tl_schema=NotApplicable": 3,
+    "prop:tl_schema=Unknown": 76,
     "prop:type=Different": 14,
     "prop:type=Equal": 371,
     "prop:type=NotApplicable": 1013,
@@ -161633,8 +161634,8 @@
           "verdict": "NotApplicable"
         },
         "tl_schema": {
-          "detail": "no TL constructor matched by method name or request types",
-          "verdict": "Unknown"
+          "detail": "no TL constructor exists anywhere for this method (server-local handler)",
+          "verdict": "NotApplicable"
         }
       }
     },
@@ -162788,8 +162789,8 @@
           "verdict": "NotApplicable"
         },
         "tl_schema": {
-          "detail": "no TL constructor matched by method name or request types",
-          "verdict": "Unknown"
+          "detail": "no TL constructor exists anywhere for this method (server-local handler)",
+          "verdict": "NotApplicable"
         }
       }
     },
@@ -164531,8 +164532,8 @@
           "verdict": "NotApplicable"
         },
         "tl_schema": {
-          "detail": "no TL constructor matched by method name or request types",
-          "verdict": "Unknown"
+          "detail": "no TL constructor exists anywhere for this method (server-local handler)",
+          "verdict": "NotApplicable"
         }
       }
     },
