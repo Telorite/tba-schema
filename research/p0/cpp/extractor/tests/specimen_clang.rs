@@ -3,8 +3,9 @@
 //! against hand-written expectations derived independently by
 //! reading the specimen source (never from extractor output).
 //!
-//! Skipped visibly when no clang++ is available (CI without clang
-//! stays green; set TBA_CPP_SKIP_CLANG_SPECIMENS=1 to skip too).
+//! Skipped visibly when no clang++ is available (local
+//! development); set TBA_CPP_SKIP_CLANG_SPECIMENS=1 to skip too,
+//! or TBA_CPP_REQUIRE_CLANG=1 in CI to fail loudly instead.
 
 use serde_json::Value;
 use std::path::{Path, PathBuf};
@@ -12,6 +13,16 @@ use std::process::Command;
 use std::sync::OnceLock;
 
 fn clang() -> Option<PathBuf> {
+    if std::env::var_os("TBA_CPP_REQUIRE_CLANG").is_some() {
+        // CI gate mode: a missing clang must fail loudly
+        // instead of silently skipping the specimen checks.
+        let found = std::env::var_os("CLANGXX")
+            .map(PathBuf::from)
+            .filter(|p| p.exists())
+            .or_else(|| PathBuf::from("/usr/bin/clang++").exists().then(|| PathBuf::from("/usr/bin/clang++")));
+        assert!(found.is_some(), "TBA_CPP_REQUIRE_CLANG set but no clang++ found (CLANGXX or /usr/bin/clang++)");
+        return found;
+    }
     if std::env::var_os("TBA_CPP_SKIP_CLANG_SPECIMENS").is_some() {
         return None;
     }

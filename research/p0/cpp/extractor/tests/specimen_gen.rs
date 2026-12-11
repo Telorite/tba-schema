@@ -196,6 +196,10 @@ fn generative_specimen_round_trip() {
         .filter(|p| p.exists())
         .or_else(|| PathBuf::from("/usr/bin/clang++").exists().then(|| PathBuf::from("/usr/bin/clang++")));
     let Some(clang) = clang else {
+        assert!(
+            std::env::var_os("TBA_CPP_REQUIRE_CLANG").is_none(),
+            "TBA_CPP_REQUIRE_CLANG set but no clang++ found (CLANGXX or /usr/bin/clang++)"
+        );
         if std::env::var_os("TBA_CPP_SKIP_CLANG_SPECIMENS").is_some() {
             eprintln!("skipping generative specimen: disabled by env");
             return;

@@ -42,28 +42,30 @@
     "prop:dependencies=NotApplicable": 1999,
     "prop:dependencies=Unknown": 29,
     "prop:multipart=Different": 6,
-    "prop:multipart=Equal": 186,
-    "prop:multipart=Unknown": 2,
+    "prop:multipart=Equal": 177,
+    "prop:multipart=Unknown": 11,
     "prop:operational=Different": 67,
-    "prop:operational=Equal": 755,
+    "prop:operational=Equal": 754,
     "prop:operational=NotApplicable": 1031,
-    "prop:operational=Unknown": 175,
+    "prop:operational=Unknown": 176,
     "prop:presence=Different": 1031,
     "prop:presence=Equal": 572,
     "prop:presence=Unknown": 425,
     "prop:required=Different": 32,
-    "prop:required=Equal": 665,
+    "prop:required=Equal": 664,
     "prop:required=NotApplicable": 1031,
-    "prop:required=Unknown": 300,
+    "prop:required=Unknown": 301,
     "prop:return_type=Different": 2,
-    "prop:return_type=Equal": 192,
+    "prop:return_type=Equal": 191,
+    "prop:return_type=Unknown": 1,
     "prop:sentinel=NotApplicable": 2027,
     "prop:sentinel=Unknown": 1,
     "prop:serialization_condition=NotApplicable": 2028,
     "prop:string_bounds=NotApplicable": 1974,
     "prop:string_bounds=Unknown": 54,
-    "prop:tl_field_types=Equal": 181,
+    "prop:tl_field_types=Equal": 146,
     "prop:tl_field_types=NotApplicable": 13,
+    "prop:tl_field_types=Unknown": 35,
     "prop:tl_schema=Equal": 115,
     "prop:tl_schema=NotApplicable": 4,
     "prop:tl_schema=Unknown": 75,
@@ -53380,15 +53382,15 @@
         },
         "operational": {
           "detail": "expected_reject=false observed_kinds=[]",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "presence": {
           "detail": "documented; no observed read (absence of evidence is not evidence of absence)",
           "verdict": "Unknown"
         },
         "required": {
-          "detail": "no rejecting read observed",
-          "verdict": "Equal"
+          "detail": "no observed read; downstream validation unevidenced",
+          "verdict": "Unknown"
         },
         "sentinel": {
           "detail": "no documented 0 sentinel",
@@ -162490,8 +162492,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor addStickerToSet",
@@ -162512,7 +162514,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=5 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -162543,8 +162545,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor answerChatJoinRequestQuery",
@@ -162565,7 +162567,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -162587,7 +162589,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=6 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -162609,7 +162611,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -162640,7 +162642,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -162692,7 +162694,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -162714,7 +162716,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -162736,7 +162738,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -162758,7 +162760,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -162780,7 +162782,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -162956,7 +162958,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163125,14 +163127,14 @@
       "properties": {
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=0)",
           "verdict": "NotApplicable"
         },
         "tl_schema": {
@@ -163154,7 +163156,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163191,7 +163193,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163228,7 +163230,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163250,7 +163252,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163292,8 +163294,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor forwardMessages: [\"message_thread_id\", \"disable_notification\", \"protect_content\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -163334,7 +163336,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=5 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163382,7 +163384,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163430,7 +163432,7 @@
           "verdict": "Different"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163477,7 +163479,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=19 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163499,8 +163501,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=5 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor createNewStickerSet",
@@ -163521,7 +163523,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163543,7 +163545,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163565,7 +163567,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163587,7 +163589,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163609,7 +163611,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163646,7 +163648,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163708,7 +163710,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163730,7 +163732,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163752,7 +163754,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163789,7 +163791,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163836,7 +163838,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163858,7 +163860,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163905,7 +163907,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163927,7 +163929,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163949,7 +163951,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -163971,7 +163973,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -164024,7 +164026,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=6 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -164066,7 +164068,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -164108,8 +164110,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=5 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editEphemeralMessageCaption: [\"parse_mode\", \"caption_entities\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -164130,8 +164132,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editEphemeralMessage: [\"media\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -164152,8 +164154,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor editEphemeralMessage",
@@ -164174,7 +164176,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -164196,7 +164198,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -164238,7 +164240,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -164280,8 +164282,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editMessageCaption: [\"business_connection_id\", \"inline_message_id\", \"parse_mode\", \"caption_entities\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -164327,8 +164329,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editMessageChecklist: [\"business_connection_id\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -164349,8 +164351,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=8 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editMessageLiveLocation: [\"business_connection_id\", \"inline_message_id\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -164401,8 +164403,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editMessageMedia: [\"business_connection_id\", \"inline_message_id\", \"media\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -164463,8 +164465,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editMessageReplyMarkup: [\"business_connection_id\", \"inline_message_id\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -164505,8 +164507,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editMessageText: [\"business_connection_id\", \"inline_message_id\", \"text\", \"parse_mode\", \"entities\", \"link_preview_options\", \"rich_message\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -164562,7 +164564,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -164584,7 +164586,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -164606,8 +164608,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editStory: [\"business_connection_id\", \"parse_mode\", \"caption_entities\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -164643,7 +164645,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -164674,7 +164676,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -164722,7 +164724,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -164764,8 +164766,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor forwardMessages: [\"message_thread_id\", \"disable_notification\", \"protect_content\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -164799,14 +164801,14 @@
       "properties": {
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=Gifts; observed response_serializers=[\"Gifts\"]",
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=0)",
           "verdict": "NotApplicable"
         },
         "tl_schema": {
@@ -164828,7 +164830,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=11 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -164850,7 +164852,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -164881,7 +164883,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -164903,7 +164905,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -164925,7 +164927,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -164947,7 +164949,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=11 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -164969,7 +164971,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -164991,7 +164993,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165013,7 +165015,7 @@
           "verdict": "Different"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165028,14 +165030,14 @@
       "properties": {
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=ChatShareThemeBackdrops; observed response_serializers=[\"ChatShareThemeBackdrops\"]",
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=0)",
           "verdict": "NotApplicable"
         },
         "tl_schema": {
@@ -165057,7 +165059,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165079,7 +165081,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165094,14 +165096,14 @@
       "properties": {
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=array name=Sticker; observed response_serializers=[\"Stickers\"]",
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=0)",
           "verdict": "NotApplicable"
         },
         "tl_schema": {
@@ -165123,7 +165125,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165145,7 +165147,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165167,7 +165169,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165182,14 +165184,14 @@
       "properties": {
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=BotFullInfo; observed response_serializers=[\"User\"]",
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=0)",
           "verdict": "NotApplicable"
         },
         "tl_schema": {
@@ -165211,7 +165213,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165233,7 +165235,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=0)",
           "verdict": "NotApplicable"
         },
         "tl_schema": {
@@ -165255,7 +165257,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165277,7 +165279,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165299,7 +165301,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165314,14 +165316,14 @@
       "properties": {
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=StarAmount; observed response_serializers=[\"StarAmount\"]",
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=0)",
           "verdict": "NotApplicable"
         },
         "tl_schema": {
@@ -165343,7 +165345,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165365,7 +165367,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165387,7 +165389,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165406,7 +165408,7 @@
         },
         "return_type": {
           "detail": "documented return kind=array name=Update; observed response_serializers=[\"Updates\"]",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "tl_field_types": {
           "detail": "per-field TL type compatibility over fields present on both sides",
@@ -165431,7 +165433,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165453,7 +165455,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=9 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165475,7 +165477,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165497,7 +165499,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165519,7 +165521,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165534,7 +165536,7 @@
       "properties": {
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=reference name=WebhookInfo; observed response_serializers=[\"WebhookInfo\"]",
@@ -165563,7 +165565,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165611,7 +165613,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165648,7 +165650,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165817,14 +165819,14 @@
       "properties": {
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=0)",
           "verdict": "NotApplicable"
         },
         "tl_schema": {
@@ -165846,7 +165848,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -165883,8 +165885,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=5 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor postStory: [\"business_connection_id\", \"parse_mode\", \"caption_entities\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -165945,7 +165947,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=18 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166121,7 +166123,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166152,7 +166154,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166183,7 +166185,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166205,7 +166207,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166220,14 +166222,14 @@
       "properties": {
         "multipart": {
           "detail": "documented hasMultipart=false; C++ file-arg evidence=false",
-          "verdict": "Equal"
+          "verdict": "Unknown"
         },
         "return_type": {
           "detail": "documented return kind=bool name=; observed response_serializers=[]",
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=0 different=0 skipped_unknown=0)",
           "verdict": "NotApplicable"
         },
         "tl_schema": {
@@ -166249,7 +166251,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166271,7 +166273,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166308,7 +166310,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166345,7 +166347,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166367,8 +166369,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=2)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor replaceStickerInSet",
@@ -166389,7 +166391,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166451,7 +166453,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166627,7 +166629,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166664,7 +166666,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=6 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166686,7 +166688,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166708,8 +166710,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=2)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputAnimation: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"caption\", \"parse_mode\", \"caption_entities\", \"show_caption_above_media\", \"has_spoiler\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -166750,8 +166752,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=2)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputAudio: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"caption\", \"parse_mode\", \"caption_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -166792,7 +166794,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166814,7 +166816,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166836,7 +166838,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166878,7 +166880,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166920,7 +166922,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -166962,8 +166964,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=2)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputDocument: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"caption\", \"parse_mode\", \"caption_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -167004,7 +167006,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -167046,7 +167048,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=5 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -167093,7 +167095,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=18 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -167135,8 +167137,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputMessagePhoto: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"live_photo\", \"parse_mode\", \"caption_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -167177,7 +167179,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=6 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -167219,8 +167221,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor sendBusinessMessageAlbum: [\"message_thread_id\", \"direct_messages_topic_id\", \"media\", \"allow_paid_broadcast\", \"reply_parameters\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -167261,8 +167263,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor sendMessage: [\"business_connection_id\", \"message_thread_id\", \"ephemeral_message_parameters\", \"text\", \"parse_mode\", \"entities\", \"link_preview_options\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -167303,7 +167305,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=5 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -167325,7 +167327,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -167367,8 +167369,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputMessagePhoto: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"parse_mode\", \"caption_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -167409,8 +167411,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=13 different=0 skipped_unknown=4)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputMessagePoll: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"question_parse_mode\", \"question_entities\", \"correct_option_ids\", \"explanation_parse_mode\", \"explanation_entities\", \"explanation_media\", \"description_parse_mode\", \"description_entities\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"reply_parameters\", \"reply_markup\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -167451,7 +167453,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -167493,7 +167495,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=5 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -167515,7 +167517,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -167557,8 +167559,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputMessageSticker: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -167599,7 +167601,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -167641,8 +167643,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=5 different=0 skipped_unknown=3)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputVideo: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"caption\", \"parse_mode\", \"caption_entities\", \"show_caption_above_media\", \"has_spoiler\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -167683,8 +167685,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=2)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor inputVideoNote: [\"business_connection_id\", \"chat_id\", \"message_thread_id\", \"direct_messages_topic_id\", \"ephemeral_message_parameters\", \"disable_notification\", \"protect_content\", \"allow_paid_broadcast\", \"message_effect_id\", \"suggested_post_parameters\", \"reply_parameters\", \"reply_markup\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -167725,7 +167727,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -167767,7 +167769,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=9 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -167809,7 +167811,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -167840,7 +167842,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -167871,7 +167873,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -167902,7 +167904,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -167924,7 +167926,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -167961,7 +167963,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -167983,7 +167985,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168030,7 +168032,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168052,7 +168054,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168074,7 +168076,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168131,8 +168133,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setChatPhoto",
@@ -168193,7 +168195,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168215,7 +168217,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168277,7 +168279,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168299,7 +168301,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=5 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168321,7 +168323,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168343,7 +168345,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168365,7 +168367,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168387,7 +168389,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168409,7 +168411,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168431,7 +168433,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168453,7 +168455,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168475,7 +168477,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=14 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168497,7 +168499,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168519,7 +168521,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168541,7 +168543,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168563,7 +168565,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168585,7 +168587,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168607,7 +168609,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168629,8 +168631,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=2)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor setStickerSetThumbnail",
@@ -168651,7 +168653,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168673,7 +168675,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168717,8 +168719,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor editBusinessMessageLiveLocation: [\"inline_message_id\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -168769,8 +168771,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor stopPoll: [\"business_connection_id\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -168791,7 +168793,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168828,7 +168830,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=3 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -168850,7 +168852,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -169026,7 +169028,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -169202,7 +169204,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -169239,7 +169241,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -169270,7 +169272,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -169301,7 +169303,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -169332,7 +169334,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -169369,7 +169371,7 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=4 different=0 skipped_unknown=0)",
           "verdict": "Equal"
         },
         "tl_schema": {
@@ -169391,8 +169393,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=2 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "all documented args present in TL constructor uploadStickerFile",
@@ -169413,8 +169415,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor setMessageSenderBotVerification: [\"custom_description_parse_mode\", \"custom_description_entities\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",
@@ -169435,8 +169437,8 @@
           "verdict": "Equal"
         },
         "tl_field_types": {
-          "detail": "per-field TL type compatibility over fields present on both sides",
-          "verdict": "Equal"
+          "detail": "per-field TL type compatibility over fields present on both sides (compared=1 different=0 skipped_unknown=1)",
+          "verdict": "Unknown"
         },
         "tl_schema": {
           "detail": "documented args not in TL constructor setMessageSenderBotVerification: [\"custom_description_parse_mode\", \"custom_description_entities\"] (all missing args read by Bot layer - transformation evidenced, ctor presence unproven)",

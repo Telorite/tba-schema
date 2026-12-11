@@ -402,7 +402,17 @@ fn main() {
                         (true, true) => "Equal",
                         (true, false) => "Unknown",
                         (false, true) => "Different",
-                        (false, false) => "Equal",
+                        // Absence of file evidence counts only when
+                        // the method was actually traced (reads
+                        // exist); an untraced method cannot prove
+                        // non-acceptance of multipart uploads.
+                        (false, false) => {
+                            if arr(o, "arg_reads").is_empty() && arr(o, "downstream_arg_reads").is_empty() {
+                                "Unknown"
+                            } else {
+                                "Equal"
+                            }
+                        }
                     };
                     let ret = d.get("return_type").cloned().unwrap_or(json!({}));
                     fn collect_refs(t: &Value, out: &mut Vec<String>) {
@@ -478,54 +488,77 @@ fn main() {
                         "integer" => answer_kinds.contains(&"int"),
                         _ => false,
                     };
+                    // TL constructor result as secondary evidence:
+                    // exact result-name match is real evidence;
+                    // absence/mismatch stays Unknown (subclass
+                    // transformations are unevidenced).
+                    let tl_result_match = {
+                        // Search every candidate ctor (by-name
+                        // first, then all request_types): stopping
+                        // at the first found ctor misses the
+                        // dispatched one (sendMediaGroup ->
+                        // sendMessageAlbum behind other types).
+                        let mut candidates: Vec<&Value> = Vec::new();
+                        if let Some(c) = tl_by_name.get(&norm_name(&doc_name)) {
+                            candidates.push(c);
+                        }
+                        for rt in arr(o, "request_types") {
+                            if let Some(rn) = rt.as_str() {
+                                if let Some(c) = tl_by_name.get(&norm_name(rn)) {
+                                    candidates.push(c);
+                                }
+                            }
+                        }
+                        candidates.iter().any(|c| {
+                            let res = s(c, "result");
+                            ret_refs.iter().any(|r| {
+                                norm_name(r) == norm_name(&res)
+                                    || (ret_kind == "array"
+                                        && norm_name(&res) == format!("{}s", norm_name(r)))
+                            })
+                        })
+                    };
+                    // Per-reference evidence predicates. Name or
+                    // single-branch matches are NOT sufficient for
+                    // array/or documented returns: array-ness needs
+                    // the TL result type, union branches each need
+                    // their own evidence.
+                    let ref_name_match = |r: &str| {
+                        sers.iter().any(|ser| {
+                            norm_name(ser) == norm_name(r)
+                                || norm_name(ser) == format!("{}s", norm_name(r))
+                        })
+                    };
+                    let ref_field_exact = |r: &str| {
+                        doc_obj_fields.get(&norm_name(r)).is_some_and(|df| {
+                            !df.is_empty()
+                                && sers.iter().any(|ser| {
+                                    ser_fields.get(&norm_name(ser)).is_some_and(|sf| sf == df)
+                                })
+                        })
+                    };
+                    let ref_cb_match = |r: &str| {
+                        arr(o, "callback_result_types")
+                            .iter()
+                            .filter_map(|v| v.as_str())
+                            .any(|rt| norm_name(rt) == norm_name(r))
+                    };
                     let ret_verdict = if ret_refs.is_empty() {
                         // Scalar documented returns: server-side
                         // answer_query scalar constructions are
                         // direct evidence; TL-only mapping stays
                         // Unknown.
                         if scalar_match { "Equal" } else { "Unknown" }
-                    } else if sers.iter().any(|ser| {
-                        ret_refs.iter().any(|r| {
-                            norm_name(ser) == norm_name(r)
-                                || norm_name(ser) == format!("{}s", norm_name(r))
-                        })
-                    }) {
-                        "Equal"
-                    } else if field_exact_match {
-                        "Equal"
-                    } else if cb_result_match {
-                        // Callback on_result receives exactly the
-                        // documented result type from TDLib.
-                        "Equal"
-                    } else if !ret_refs.is_empty() {
-                        // TL constructor result as secondary evidence:
-                        // exact result-name match is real evidence;
-                        // absence/mismatch stays Unknown (subclass
-                        // transformations are unevidenced).
-                        let tl_result_match = {
-                            let mut found = false;
-                            let mut m = tl_by_name.get(&norm_name(&doc_name));
-                            if m.is_none() {
-                                for rt in arr(o, "request_types") {
-                                    if let Some(rn) = rt.as_str() {
-                                        if let Some(c) = tl_by_name.get(&norm_name(rn)) {
-                                            m = Some(c);
-                                            break;
-                                        }
-                                    }
-                                }
-                            }
-                            if let Some(c) = m {
-                                let res = s(c, "result");
-                                found = ret_refs.iter().any(|r| {
-                                    norm_name(r) == norm_name(&res)
-                                        || (ret_kind == "array"
-                                            && norm_name(&res) == format!("{}s", norm_name(r)))
-                                });
-                            }
-                            found
-                        };
-                        if tl_result_match {
+                    } else if ret_kind == "reference" {
+                        if ret_refs.iter().any(|r| ref_name_match(r)) {
+                            "Equal"
+                        } else if field_exact_match {
+                            "Equal"
+                        } else if cb_result_match {
+                            // Callback on_result receives exactly the
+                            // documented result type from TDLib.
+                            "Equal"
+                        } else if tl_result_match {
                             "Equal"
                         } else if !sers.is_empty() {
                             // Full-mode superset: a serializer recorded
@@ -534,19 +567,18 @@ fn main() {
                             // (JsonChat is_full=true via
                             // return_chat_full_info) - documented fields
                             // subset + mode evidence = Equal.
-                            let full_mode_superset = ret_kind == "reference"
-                                && ret_refs.iter().any(|r| {
-                                    doc_obj_fields.get(&norm_name(r)).is_some_and(|df| {
-                                        sers.iter().any(|ser| {
-                                            ser_fields
-                                                .get(&norm_name(ser))
-                                                .is_some_and(|sf| df.is_subset(sf))
-                                                && arr(o, "full_mode_serializers").iter().any(|v| {
-                                                    v.as_str() == Some(format!("Json{ser}").as_str())
-                                                })
-                                        })
+                            let full_mode_superset = ret_refs.iter().any(|r| {
+                                doc_obj_fields.get(&norm_name(r)).is_some_and(|df| {
+                                    sers.iter().any(|ser| {
+                                        ser_fields
+                                            .get(&norm_name(ser))
+                                            .is_some_and(|sf| df.is_subset(sf))
+                                            && arr(o, "full_mode_serializers").iter().any(|v| {
+                                                v.as_str() == Some(format!("Json{ser}").as_str())
+                                            })
                                     })
-                                });
+                                })
+                            });
                             if full_mode_superset {
                                 "Equal"
                             } else if field_superset {
@@ -557,6 +589,53 @@ fn main() {
                         } else {
                             "Unknown"
                         }
+                    } else if ret_kind == "array" {
+                        // Element name/callback matches alone do not
+                        // prove the server returns an array; the TL
+                        // result type (plural element) is the
+                        // structural array evidence. Callback
+                        // result types in plural form (messages for
+                        // MessageId elements extracted from them)
+                        // plus a matching element serializer also
+                        // evidence the array shape.
+                        let elem_name_match = ret_refs.iter().any(|r| ref_name_match(r));
+                        let cb_plural_match = ret_refs.iter().any(|r| {
+                            let base = norm_name(r);
+                            let stem = base.strip_suffix("id").unwrap_or(&base).to_string();
+                            arr(o, "callback_result_types")
+                                .iter()
+                                .filter_map(|v| v.as_str())
+                                .any(|rt| {
+                                    let n = norm_name(rt);
+                                    n == format!("{stem}s") || n == format!("{base}s")
+                                })
+                        });
+                        if tl_result_match || (elem_name_match && cb_plural_match) {
+                            "Equal"
+                        } else {
+                            "Unknown"
+                        }
+                    } else if ret_kind == "or" {
+                        // Every union branch needs its own evidence:
+                        // reference branches by name/field/callback,
+                        // scalar branches by answer kinds.
+                        let items = arr(&ret, "items");
+                        let all_accounted = !items.is_empty()
+                            && items.iter().all(|it| {
+                                match it.get("kind").and_then(|v| v.as_str()).unwrap_or("") {
+                                    "reference" => {
+                                        let rn = it.get("name").and_then(|v| v.as_str()).unwrap_or("");
+                                        ref_name_match(rn) || ref_field_exact(rn)
+                                            || ref_cb_match(rn) || tl_result_match
+                                    }
+                                    "bool" => answer_kinds.contains(&"true"),
+                                    "string" => answer_kinds.contains(&"string"),
+                                    "integer" => answer_kinds.contains(&"int"),
+                                    "array" => tl_result_match,
+                                    _ => false,
+                                }
+                            });
+                        if all_accounted { "Equal" } else { "Unknown" }
                     } else {
                         "Unknown"
                     };
@@ -918,6 +997,7 @@ fn main() {
                     };
                     // Per-field TL type compatibility over fields
                     // present on both sides (presence handled above).
+                    let mut tl_counts_detail = String::new();
                     let tl_field_types_verdict = {
                         fn compat(doc_ty: &Value, tl_ty: &str) -> Option<bool> {
                             let kind = doc_ty.get("kind").and_then(|v| v.as_str()).unwrap_or("");
@@ -999,8 +1079,16 @@ fn main() {
                             Some(c) => {
                                 let tl_map: BTreeMap<String, String> = arr(c, "fields").iter()
                                     .map(|f| (norm_name(&s(f, "name")), s(f, "ty"))).collect();
-                                let mut any_compared = false;
-                                let mut any_diff = false;
+                                let mut compared_count = 0usize;
+                                let mut diff_count = 0usize;
+                                // Fields present on both sides but
+                                // not actually compared (enum-like
+                                // without conversion evidence,
+                                // reference mismatch, or-kind without
+                                // gate, compat undecidable): these
+                                // block Equal - partial comparison
+                                // is not full compatibility.
+                                let mut skipped_unknown = 0usize;
                                 for a in arr(d, "args") {
                                     let aname = s(a, "name");
                                     let tl_ty_opt = tl_map
@@ -1034,7 +1122,9 @@ fn main() {
                                                         && s(r, "helper").contains(&aname)
                                                 });
                                             if conversion_evidenced || named_converter {
-                                                any_compared = true;
+                                                compared_count += 1;
+                                            } else {
+                                                skipped_unknown += 1;
                                             }
                                             continue;
                                         }
@@ -1047,7 +1137,9 @@ fn main() {
                                             && (tl_ty.starts_with("int") || tl_ty == "long");
                                         if id_conversion {
                                             if conversion_evidenced {
-                                                any_compared = true;
+                                                compared_count += 1;
+                                            } else {
+                                                skipped_unknown += 1;
                                             }
                                             continue;
                                         }
@@ -1077,7 +1169,9 @@ fn main() {
                                         match doc_kind {
                                             "reference" => {
                                                 if compat(&a["type"], tl_ty) == Some(true) {
-                                                    any_compared = true;
+                                                    compared_count += 1;
+                                                } else {
+                                                    skipped_unknown += 1;
                                                 }
                                                 continue;
                                             }
@@ -1091,7 +1185,7 @@ fn main() {
                                                     .and_then(|v| v.as_str())
                                                     .unwrap_or("");
                                                 match elem.and_then(|it| compat(it, inner_ty)) {
-                                                    Some(true) => any_compared = true,
+                                                    Some(true) => compared_count += 1,
                                                     Some(false) => {
                                                         // Reference/or elements: name
                                                         // mismatch is a wrapper rename
@@ -1105,16 +1199,20 @@ fn main() {
                                                             && (inner_ty.starts_with("int")
                                                                 || inner_ty == "long");
                                                         if string_id_elem && (conversion_evidenced || has_converter_read) {
-                                                            any_compared = true;
+                                                            compared_count += 1;
                                                         } else if !matches!(elem_kind, "reference" | "or")
                                                             && !string_id_elem
                                                             && !has_converter_read
                                                         {
-                                                            any_compared = true;
-                                                            any_diff = true;
+                                                            compared_count += 1;
+                                                            diff_count += 1;
+                                                        } else {
+                                                            skipped_unknown += 1;
                                                         }
                                                     }
-                                                    None => {}
+                                                    None => {
+                                                        skipped_unknown += 1;
+                                                    }
                                                 }
                                                 continue;
                                             }
@@ -1123,18 +1221,32 @@ fn main() {
                                                     .iter()
                                                     .any(|it| compat(it, tl_ty) == Some(true));
                                                 if any_true && gate_for(&aname) {
-                                                    any_compared = true;
+                                                    compared_count += 1;
+                                                } else {
+                                                    skipped_unknown += 1;
                                                 }
                                                 continue;
                                             }
                                             _ => {}
                                         }
                                         if compat(&a["type"], tl_ty) == Some(false) && has_converter_read {
+                                            // Converter-read evidence
+                                            // makes the mismatch a
+                                            // proven transformation.
+                                            compared_count += 1;
                                             continue;
                                         }
-                                        any_compared = true;
-                                        if compat(&a["type"], tl_ty) == Some(false) {
-                                            any_diff = true;
+                                        match compat(&a["type"], tl_ty) {
+                                            Some(true) => {
+                                                compared_count += 1;
+                                            }
+                                            Some(false) => {
+                                                compared_count += 1;
+                                                diff_count += 1;
+                                            }
+                                            None => {
+                                                skipped_unknown += 1;
+                                            }
                                         }
                                     }
                                 }
@@ -1167,9 +1279,15 @@ fn main() {
                                             .iter()
                                             .all(|n| obs_args.contains_key(n) || downstream_args.contains_key(n))
                                 };
-                                if any_diff {
+                                tl_counts_detail = format!(
+                                    "per-field TL type compatibility over fields present on both sides (compared={} different={} skipped_unknown={})",
+                                    compared_count, diff_count, skipped_unknown
+                                );
+                                if diff_count > 0 {
                                     "Different"
-                                } else if any_compared {
+                                } else if skipped_unknown > 0 {
+                                    "Unknown"
+                                } else if compared_count > 0 {
                                     "Equal"
                                 } else if all_locally_consumed {
                                     "NotApplicable"
@@ -1199,7 +1317,7 @@ fn main() {
                             "multipart": {"verdict": mp_verdict, "detail": format!("documented hasMultipart={doc_mp}; C++ file-arg evidence={file_evidence}")},
                             "return_type": {"verdict": ret_verdict, "detail": format!("documented return kind={ret_kind} name={ret_ref}; observed response_serializers={sers:?}")},
                             "tl_schema": {"verdict": tl_verdict.0, "detail": tl_verdict.1},
-                            "tl_field_types": {"verdict": tl_field_types_verdict, "detail": "per-field TL type compatibility over fields present on both sides"}
+                            "tl_field_types": {"verdict": tl_field_types_verdict, "detail": if tl_counts_detail.is_empty() { "per-field TL type compatibility over fields present on both sides".to_string() } else { tl_counts_detail.clone() }}
                         },
                         "tdlib_validation": o.get("tdlib_validation").cloned().unwrap_or(json!([]))
                     }));
@@ -1719,6 +1837,11 @@ fn arg_properties(
     } else {
         if any_reject {
             put(&mut props, "required", "Unknown", format!("mixed reads {:?}; rejecting reads may be conditional", helpers));
+        } else if reads.is_empty() {
+            // Absence of evidence is not evidence of absence:
+            // with no observed read we cannot claim the arg
+            // is accepted without rejection downstream.
+            put(&mut props, "required", "Unknown", "no observed read; downstream validation unevidenced".into());
         } else {
             put(&mut props, "required", "Equal", "no rejecting read observed".into());
         }
@@ -1930,6 +2053,11 @@ fn arg_properties(
         } else if any_reject && kinds.iter().all(|k| k == "reject" || k == "reject-if-empty") {
             "Different"
         } else if any_reject {
+            "Unknown"
+        } else if reads.is_empty() {
+            // No observed read: absence of rejecting evidence
+            // is not proof of acceptance (extractor traversal
+            // completeness is diagnosed, not proven).
             "Unknown"
         } else {
             "Equal"
