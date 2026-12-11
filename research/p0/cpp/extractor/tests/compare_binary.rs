@@ -198,7 +198,11 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             {"name": "fakeDeep", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("latitude", json!({"kind": "float"})), arg("title", json!({"kind": "string"}))]},
             {"name": "fakeWrongSig", "hasMultipart": false, "return_type": {"kind": "bool"},
-             "args": [arg("latitude", json!({"kind": "float"}))]}
+             "args": [arg("latitude", json!({"kind": "float"}))]},
+            {"name": "fakeGuardTie", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("latitude", json!({"kind": "float"})), arg("live_period", int_ty.clone())]},
+            {"name": "fakeGuardTieBoth", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("latitude", json!({"kind": "float"})), arg("live_period", int_ty.clone())]}
         ],
         "objects": []
     });
@@ -272,6 +276,24 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
         m["call_sigs"] = json!([{"callee": "get_fakeRename3", "arg0_type": "Query*"}]);
         m
     };
+    let fake_guard_tie = {
+        let mut m = om("fakeguardtie", json!([]), json!([]));
+        m["primary_request_types"] = json!(["fakeLocA", "fakeLocB"]);
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeLocA", "line": 3, "direct": true, "sig": [], "guards": [], "fields": ["latitude"]},
+            {"ctor": "fakeLocB", "line": 4, "direct": true, "sig": [], "guards": ["live_period"], "fields": ["live_period"]}
+        ]);
+        m
+    };
+    let fake_guard_tie_both = {
+        let mut m = om("fakeguardtieboth", json!([]), json!([]));
+        m["primary_request_types"] = json!(["fakeLocA", "fakeLocB"]);
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeLocA", "line": 3, "direct": true, "sig": [], "guards": ["latitude"], "fields": ["latitude"]},
+            {"ctor": "fakeLocB", "line": 4, "direct": true, "sig": [], "guards": ["live_period"], "fields": ["live_period"]}
+        ]);
+        m
+    };
     let fake_converted = {
         let mut m = om("fakeconverted", json!([]), json!([]));
         m["converted_fields"] = json!(["file_id"]);
@@ -317,7 +339,9 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             fake_deep,
             fake_wrong_sig,
             fake_rename_down,
-            fake_rename_down_ok
+            fake_rename_down_ok,
+            fake_guard_tie,
+            fake_guard_tie_both
         ],
         "serializers": [],
         "tl_constructors": [
@@ -336,6 +360,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             ctor("fakeUnconverted", json!([{"name": "file_id", "ty": "int32"}])),
             ctor("fakeRename2", json!([{"name": "bot_user_id", "ty": "int53"}, {"name": "revoke", "ty": "Bool"}])),
             ctor("fakeRename3", json!([{"name": "bot_user_id", "ty": "int53"}, {"name": "revoke", "ty": "Bool"}])),
+            ctor("fakeLocA", json!([{"name": "latitude", "ty": "double"}])),
+            ctor("fakeLocB", json!([{"name": "live_period", "ty": "int32"}])),
             ctor("fakeEnvelope", json!([{"name": "venue", "ty": "fakeVenue"}])),
             ctor("fakeVenue", json!([{"name": "latitude", "ty": "double"}, {"name": "longitude", "ty": "double"}, {"name": "title", "ty": "string"}])),
             ctor("fakeEnvelope2", json!([{"name": "venue", "ty": "fakeVenue2"}])),
@@ -384,5 +410,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeWrongSig", "tl_field_types"), "Unknown", "wrong-overload downstream construction must not credit");
     assert_eq!(verdict("fakeRenameDown", "tl_field_types"), "Unknown", "depth-1 downstream wrong-sig construction must not credit");
     assert_eq!(verdict("fakeRenameDownOk", "tl_field_types"), "Equal", "depth-1 downstream Query-sig construction credits via call-site match");
+    assert_eq!(verdict("fakeGuardTie", "tl_field_types"), "Equal", "guard-selected primary on overlap tie");
+    assert_eq!(verdict("fakeGuardTieBoth", "tl_field_types"), "Unknown", "both tied primaries guarded: ambiguous");
     let _ = std::fs::remove_dir_all(&dir);
 }

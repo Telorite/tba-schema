@@ -219,7 +219,11 @@ target/debug/compare \
   partition unchanged at 170+116+101+39=426.)
   TL schema
   property: Equal 106 / Unknown 88 (presence subset); per-field
-  TL type compatibility Equal 172 / Different 0 / Unknown 22.
+  TL type compatibility Equal 173 / Different 0 / Unknown 21.
+  Primary overlap ties resolve by branch guards when exactly
+  one tied ctor's constructions are guarded by traced
+  documented fields (live_period -> inputMessageLiveLocation
+  for sendLocation; the unguarded else branch is not selected).
   Nested credit also traverses TL subtypes of abstract field
   types (messageSenderUser/Chat for MessageSender fields,
   botSetting* for settings), and the depth-1 positional map
@@ -324,7 +328,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 29/29 compiled mutants detected (incl.
+- Mutation campaign: 30/30 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
@@ -334,7 +338,7 @@ target/debug/compare \
   depth-2 posmap mutant M27, depth-3 level mutant M28,
   sig-family match mutant M29,
   primary-request extraction mutant M23, depth-1 sig-family
-  mutant M30)
+  mutant M30, guard-tie-selection mutant M31)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/
@@ -369,7 +373,7 @@ target/debug/compare \
   pinned corpus every observed case is the gate resolution of
   that same documented field, but the mechanism does not
   distinguish shadowed scopes.
-- Remaining tl_field_types Unknowns (22/194) were censused
+- Remaining tl_field_types Unknowns (21/194) were censused
   individually: 8 zero-arg/vacuous (close, logOut, getMe, ...),
   3 with no TL constructor (server-local webhook methods),
   2 primary-tie methods with no matched ctor (sendLocation,

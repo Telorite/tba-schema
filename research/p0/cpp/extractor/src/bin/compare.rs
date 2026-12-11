@@ -454,8 +454,49 @@ fn main() {
                             let primary = ctors_of("primary_request_types");
                             let primary_pick = if primary.is_empty() {
                                 None
+                            } else if let Some(pick) = pick_unique_max_ctor(&primary, &doc_arg_names) {
+                                Some(pick)
                             } else {
-                                pick_unique_max_ctor(&primary, &doc_arg_names)
+                                // Overlap tie: branch-guard selection.
+                                // If exactly one tied ctor has
+                                // constructions guarded by traced
+                                // documented fields (live_period ->
+                                // liveLocation branch), select it.
+                                let overlaps: Vec<(usize, &Value)> = primary
+                                    .iter()
+                                    .map(|c| {
+                                        let fields: BTreeSet<String> = arr(c, "fields")
+                                            .iter()
+                                            .map(|f| norm_name(&s(f, "name")))
+                                            .collect();
+                                        (
+                                            doc_arg_names.iter().filter(|n| fields.contains(*n)).count(),
+                                            *c,
+                                        )
+                                    })
+                                    .collect();
+                                let max_ov = overlaps.iter().map(|(v, _)| *v).max().unwrap_or(0);
+                                let tied_ctors: Vec<&Value> = overlaps
+                                    .iter()
+                                    .filter(|(v, _)| *v == max_ov)
+                                    .map(|(_, c)| *c)
+                                    .collect();
+                                let guarded: Vec<&Value> = tied_ctors
+                                    .iter()
+                                    .filter(|c| {
+                                        let cn = norm_name(&s(c, "name"));
+                                        arr(o, "primary_constructions").iter().any(|pc| {
+                                            norm_name(&s(pc, "ctor")) == cn
+                                                && !arr(pc, "guards").is_empty()
+                                        })
+                                    })
+                                    .copied()
+                                    .collect();
+                                if guarded.len() == 1 {
+                                    Some((guarded[0], max_ov))
+                                } else {
+                                    None
+                                }
                             };
                             let direct = ctors_of("direct_request_types");
                             let direct_pick = if direct.is_empty() {

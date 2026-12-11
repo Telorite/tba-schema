@@ -110,6 +110,9 @@ MUTANTS = [
     ("M30-depth1-sig-family-disabled", "src/bin/compare.rs",
      'let pc_fam = sig_family(pc_sig0);',
      'let pc_fam = "never_family".to_string();', 1),
+    ("M31-guard-tie-selection-disabled", "src/bin/compare.rs",
+     'if guarded.len() == 1 {',
+     'if guarded.len() == 999 {', 1),
 ]
 
 

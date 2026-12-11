@@ -458,6 +458,9 @@ struct PrimaryConstruction {
     /// True when recorded from the method's own handler facts
     /// (false when merged in from a downstream delegate).
     direct: bool,
+    /// Documented fields traced in enclosing IfStmt conditions
+    /// (branch guards, e.g. live_period -> liveLocation branch).
+    guards: Vec<String>,
     fields: Vec<Option<String>>,
 }
 
@@ -1533,27 +1536,97 @@ fn handler_facts_from_objs(
                 })
                 .unwrap_or_default();
             let sig_key = sig.join(",");
-            let mut sub = Vec::new();
-            walk(fdef, &mut sub);
-            for n in sub {
-                if !matches!(kind(n), "CallExpr" | "CXXMemberCallExpr") {
-                    continue;
+            // Guard-aware traversal: constructions inside an
+            // IfStmt then-branch record the cond's traced fields
+            // as branch guards (live_period -> liveLocation).
+            fn cond_fields(
+                cond: &Value,
+                var_field: &HashMap<String, String>,
+                arg_literal: &dyn Fn(&Value) -> Option<String>,
+            ) -> Vec<String> {
+                let mut sub = Vec::new();
+                walk(cond, &mut sub);
+                let mut out: Vec<String> = Vec::new();
+                for x in &sub {
+                    if kind(x) == "DeclRefExpr" {
+                        if let Some(rname) = decl_ref_name(x) {
+                            if let Some(f) = var_field.get(&rname) {
+                                if !out.contains(f) {
+                                    out.push(f.clone());
+                                }
+                            }
+                        }
+                    }
+                    if matches!(kind(x), "CallExpr" | "CXXMemberCallExpr") {
+                        if let Some(lit) = arg_literal(x) {
+                            if !out.contains(&lit) {
+                                out.push(lit);
+                            }
+                        }
+                    }
                 }
-                if callee_name(n).as_deref() != Some("make_object") {
-                    continue;
-                }
-                let Some(ctor) = make_object_ctor(n) else { continue };
-                let line = line_of(n);
-                if !seen.insert((ctor.clone(), line, sig_key.clone())) {
-                    continue;
-                }
-                let fields: Vec<Option<String>> = n
-                    .get("inner")
-                    .and_then(|i| i.as_array())
-                    .map(|a| a.iter().skip(1).map(|arg| trace_arg(arg)).collect())
-                    .unwrap_or_default();
-                primary_constructions.push(PrimaryConstruction { ctor, line, sig: sig.clone(), direct: true, fields });
+                out
             }
+            fn visit_constructions(
+                v: &Value,
+                conds: &[String],
+                sig: &[String],
+                sig_key: &str,
+                var_field: &HashMap<String, String>,
+                arg_literal: &dyn Fn(&Value) -> Option<String>,
+                trace_arg: &dyn Fn(&Value) -> Option<String>,
+                make_object_ctor: &dyn Fn(&Value) -> Option<String>,
+                line_of: &dyn Fn(&Value) -> Option<u64>,
+                seen: &mut std::collections::HashSet<(String, Option<u64>, String)>,
+                out: &mut Vec<PrimaryConstruction>,
+            ) {
+                if kind(v) == "IfStmt" {
+                    let inner: Vec<&Value> = v.get("inner").and_then(|i| i.as_array()).map(|a| a.iter().collect()).unwrap_or_default();
+                    if let (Some(cond), Some(then_b)) = (inner.first(), inner.get(1)) {
+                        let mut then_conds: Vec<String> = conds.to_vec();
+                        for f in cond_fields(cond, var_field, arg_literal) {
+                            if !then_conds.contains(&f) {
+                                then_conds.push(f);
+                            }
+                        }
+                        visit_constructions(cond, conds, sig, sig_key, var_field, arg_literal, trace_arg, make_object_ctor, line_of, seen, out);
+                        visit_constructions(then_b, &then_conds, sig, sig_key, var_field, arg_literal, trace_arg, make_object_ctor, line_of, seen, out);
+                        if let Some(else_b) = inner.get(2) {
+                            visit_constructions(else_b, conds, sig, sig_key, var_field, arg_literal, trace_arg, make_object_ctor, line_of, seen, out);
+                        }
+                        return;
+                    }
+                }
+                if matches!(kind(v), "CallExpr" | "CXXMemberCallExpr")
+                    && callee_name(v).as_deref() == Some("make_object")
+                {
+                    if let Some(ctor) = make_object_ctor(v) {
+                        let line = line_of(v);
+                        if seen.insert((ctor.clone(), line, sig_key.to_string())) {
+                            let fields: Vec<Option<String>> = v
+                                .get("inner")
+                                .and_then(|i| i.as_array())
+                                .map(|a| a.iter().skip(1).map(|arg| trace_arg(arg)).collect())
+                                .unwrap_or_default();
+                            out.push(PrimaryConstruction { ctor, line, sig: sig.to_vec(), direct: true, guards: conds.to_vec(), fields });
+                        }
+                    }
+                }
+                match v {
+                    Value::Object(m) => {
+                        for x in m.values() {
+                            visit_constructions(x, conds, sig, sig_key, var_field, arg_literal, trace_arg, make_object_ctor, line_of, seen, out);
+                        }
+                    }
+                    Value::Array(a) => {
+                        for x in a {
+                            visit_constructions(x, conds, sig, sig_key, var_field, arg_literal, trace_arg, make_object_ctor, line_of, seen, out);
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            visit_constructions(fdef, &[], &sig, &sig_key, &var_field, &arg_literal, &trace_arg, &make_object_ctor, line_of, &mut seen, &mut primary_constructions);
         }
     }
     // Call-site signatures for overload matching: (callee,
@@ -3883,6 +3956,43 @@ void Client::answer_only(PromisedQueryPtr query) {
         assert!(facts.converted_fields.contains(&"chat_join_request_query_id".to_string()), "{:?}", facts.converted_fields);
         assert!(facts.converted_fields.contains(&"photo".to_string()), "{:?}", facts.converted_fields);
         assert!(facts.converted_fields.contains(&"guest_query_id".to_string()), "{:?}", facts.converted_fields);
+    }
+
+    #[test]
+    fn construction_guards_from_ifstmt_conditions() {
+        let fixture = vec![json!({"kind": "CXXMethodDecl", "name": "process_x", "inner": [
+            {"kind": "CompoundStmt", "inner": [
+                {"kind": "DeclStmt", "inner": [
+                    {"kind": "VarDecl", "name": "live_period", "inner": [call("arg", vec![strlit("live_period")])]}
+                ]},
+                {"kind": "IfStmt", "inner": [
+                    {"kind": "BinaryOperator", "opcode": "!=", "inner": [declref("live_period"), intlit("0")]},
+                    {"kind": "CompoundStmt", "inner": [
+                        call("send_request", vec![
+                            json!({"kind": "CallExpr", "type": {"qualType": "td::object_ptr<td::td_api::inputMessageLiveLocation>"}, "inner": [
+                                {"kind": "DeclRefExpr", "referencedDecl": {"name": "make_object"}},
+                                declref("live_period")
+                            ]}),
+                            declref("cb")
+                        ])
+                    ]},
+                    {"kind": "CompoundStmt", "inner": [
+                        call("send_request", vec![
+                            json!({"kind": "CallExpr", "type": {"qualType": "td::object_ptr<td::td_api::inputMessageLocation>"}, "inner": [
+                                {"kind": "DeclRefExpr", "referencedDecl": {"name": "make_object"}},
+                                declref("other")
+                            ]}),
+                            declref("cb")
+                        ])
+                    ]}
+                ]}
+            ]}
+        ]})];
+        let facts = handler_facts_from_objs(&fixture, &HashMap::new(), &BTreeMap::new(), &|_| None);
+        let live = facts.primary_constructions.iter().find(|c| c.ctor == "inputMessageLiveLocation").expect("live construction");
+        assert!(live.guards.contains(&"live_period".to_string()), "then-branch guards: {:?}", live.guards);
+        let plain = facts.primary_constructions.iter().find(|c| c.ctor == "inputMessageLocation").expect("plain construction");
+        assert!(plain.guards.is_empty(), "else-branch has no positive guard: {:?}", plain.guards);
     }
 
     #[test]
