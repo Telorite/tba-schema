@@ -244,7 +244,7 @@ target/debug/compare \
   doc-missing diffs reach 0
   (receiver_user/guest_bot_caller_* emitted at Client.cpp:5083/
   5721), 15 serializers gain their parameter-keyed fields,
-  object diffs now 429, manual layer 2,356 entries, object
+  object diffs now 429, manual layer 2,462 entries, object
   partition unchanged at 170+116+101+39=426.)
   TL schema
   property: Equal 115 / Unknown 75 / NotApplicable 4 (webhook
@@ -400,7 +400,7 @@ target/debug/compare \
 - Specimen round-trip: synthetic fake-Client TU through real
   Clang -> extractor -> hand-written oracle (9 cases incl. macro
   line resolution, lambda reads, delegate chains).
-- Mutation campaign: 62/62 compiled mutants detected (incl.
+- Mutation campaign: 63/63 compiled mutants detected (incl.
   scalar-answer evidence mutants M15/M16, dispatch
   attribution mutant M17, field-level rule mutant M18,
   json_store delegate scoping mutant M19, variable-key
@@ -432,7 +432,8 @@ target/debug/compare \
   M58, local-NA arity-block mutant M60,
   enumlike-credit mutant M61, scalar-converter mutant
   M62, type-family mutant M63, multipart-substring
-  mutant M64, or-gate credit mutant M65)
+  mutant M64, or-gate credit mutant M65,
+  array-or credit mutant M66)
   (extractor + comparator), baseline PASS.
 - DOM provider fixes from independent HTML audit: fallback range
   extraction (bare/between/from-to/at-least/up-to-characters/

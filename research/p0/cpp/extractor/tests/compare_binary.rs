@@ -274,6 +274,8 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
              "args": [arg("user_id", json!({"kind": "string"}))]},
             {"name": "fakeScalarConv", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("count", int_ty.clone())]},
+            {"name": "fakeArrayOr", "hasMultipart": false, "return_type": {"kind": "bool"},
+             "args": [arg("values", json!({"kind": "array", "items": {"kind": "or", "items": [{"kind": "integer"}, {"kind": "string"}]}}))]},
             {"name": "fakeArrayStrId", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [arg("ids", json!({"kind": "array", "items": {"kind": "string"}}))]},
             {"name": "fakeTypeConflict", "hasMultipart": false, "return_type": {"kind": "bool"},
@@ -428,6 +430,13 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             {"ctor": "fakeCountInfo", "line": 4, "direct": true, "sig": [], "fields": ["count"]}]);
         m["arg_reads"] = json!([{"field": "count", "helper": "get_count_text",
             "args": ["ref:query", "str:count"], "line": 3, "via": ""}]);
+        m
+    };
+    let fake_array_or = {
+        let mut m = om("fakearrayor", json!([]), json!([]));
+        m["primary_request_types"] = json!(["fakeIdsInfo"]);
+        m["primary_constructions"] = json!([
+            {"ctor": "fakeIdsInfo", "line": 4, "direct": true, "sig": [], "fields": ["values"]}]);
         m
     };
     let fake_array_str_id = {
@@ -708,6 +717,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
             fake_id_conv,
             fake_scalar_conv,
             fake_array_str_id,
+            fake_array_or,
             fake_type_fam,
             fake_type_conflict,
             fake_mp_substring,
@@ -823,6 +833,7 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeIdConv", "tl_field_types"), "Unknown", "converted_fields membership must not credit id conversion");
     assert_eq!(verdict("fakeScalarConv", "tl_field_types"), "Unknown", "any-get_* read must not credit scalar mismatch");
     assert_eq!(verdict("fakeArrayStrId", "tl_field_types"), "Unknown", "string-id array elem credit downgraded");
+    assert_eq!(verdict("fakeArrayOr", "tl_field_types"), "Unknown", "or-kind array element must not credit via compat recursion");
     {
         let arg_verdict = |name: &str, field: &str, prop: &str| {
             diff["method_arg_diffs"].as_array().unwrap()

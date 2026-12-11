@@ -1235,10 +1235,11 @@ fn main() {
                                         // handled by field-level return rules,
                                         // not here). Array fields compare via
                                         // element compatibility against the
-                                        // vector inner type. Or-fields compare
-                                        // when some admitted form is compatible
-                                        // AND a resolving gate evidences the
-                                        // Bot-layer conversion of the others.
+                                        // vector inner type. Or-fields (and
+                                        // or-kind array elements) never credit:
+                                        // a compatible admitted form plus a
+                                        // resolving-gate read is heuristic
+                                        // transformation evidence (Stage 1.2).
                                         // Converter-read evidence: this arg is
                                         // read through a get_* converter helper
                                         // (get_caption -> formattedText,
@@ -1270,6 +1271,15 @@ fn main() {
                                                     .and_then(|it| it.get("kind"))
                                                     .and_then(|v| v.as_str())
                                                     .unwrap_or("");
+                                                // Or-kind elements never
+                                                // credit via compat recursion
+                                                // (same class as top-level or:
+                                                // a compatible branch is not
+                                                // proof of the transformation).
+                                                if elem_kind == "or" {
+                                                    skipped_unknown += 1;
+                                                    continue;
+                                                }
                                                 match elem.and_then(|it| compat(it, inner_ty)) {
                                                     Some(true) => compared_count += 1,
                                                     Some(false) => {
