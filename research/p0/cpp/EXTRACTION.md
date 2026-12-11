@@ -501,7 +501,15 @@ target/debug/compare \
   StoryManager::edit_business_story, `deleteBusinessStory`
   -> BusinessConnectionManager::delete_business_story
   (zero literal rejects, non-literal checks)) is
-  provenance-only. The answer-query class (`answerCallbackQuery` ->
+  provenance-only. The stars/gifts class (`sendGift` ->
+  StarGiftManager::send_gift (rejects validate gift
+  existence for non-bot senders only - the price-map check
+  is skipped for bots, so no gift_id credit),
+  `refundStarPayment`/`editUserStarSubscription` ->
+  StarManager (zero literal rejects, non-literal user
+  checks), `giftPremiumWithStars` -> gift_premium_with_stars
+  (zero literal rejects)) is likewise provenance-only.
+  The answer-query class (`answerCallbackQuery` ->
   CallbackQueriesManager::answer_callback_query (dispatch
   only, zero literal rejects), `answerShippingQuery` ->
   answer_shipping_query (rejects validate shipping

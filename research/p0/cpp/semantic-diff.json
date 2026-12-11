@@ -164636,7 +164636,16 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [],
+          "requests_line": 9814,
+          "source_file": "td/td/telegram/StarManager.cpp",
+          "td_function": "StarManager::edit_user_star_subscription",
+          "tl_ctor": "editUserStarSubscription"
+        }
+      ]
     },
     {
       "method": "exportChatInviteLink",
@@ -165538,7 +165547,16 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [],
+          "requests_line": 9754,
+          "source_file": "td/td/telegram/Premium.cpp",
+          "td_function": "gift_premium_with_stars",
+          "tl_ctor": "giftPremiumWithStars"
+        }
+      ]
     },
     {
       "method": "hideGeneralForumTopic",
@@ -166092,7 +166110,16 @@
           "verdict": "Equal"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [],
+          "requests_line": 9433,
+          "source_file": "td/td/telegram/StarManager.cpp",
+          "td_function": "StarManager::refund_star_payment",
+          "tl_ctor": "refundStarPayment"
+        }
+      ]
     },
     {
       "method": "removeBusinessAccountProfilePhoto",
@@ -166977,7 +167004,32 @@
           "verdict": "Unknown"
         }
       },
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "deeper": [],
+          "rejects": [
+            {
+              "code": 400,
+              "line": 2762,
+              "message": "Gift not found"
+            },
+            {
+              "code": 400,
+              "line": 2769,
+              "message": "Have not enough Telegram Stars"
+            },
+            {
+              "code": 400,
+              "line": 2775,
+              "message": "Have no access to the gift receiver"
+            }
+          ],
+          "requests_line": 9056,
+          "source_file": "td/td/telegram/StarGiftManager.cpp",
+          "td_function": "StarGiftManager::send_gift",
+          "tl_ctor": "sendGift"
+        }
+      ]
     },
     {
       "method": "sendInvoice",

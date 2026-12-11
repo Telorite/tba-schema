@@ -100935,7 +100935,16 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "editUserStarSubscription",
+          "td_function": "StarManager::edit_user_star_subscription",
+          "source_file": "td/td/telegram/StarManager.cpp",
+          "requests_line": 9814,
+          "rejects": [],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -130696,7 +130705,16 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "giftPremiumWithStars",
+          "td_function": "gift_premium_with_stars",
+          "source_file": "td/td/telegram/Premium.cpp",
+          "requests_line": 9754,
+          "rejects": [],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -141285,7 +141303,16 @@
       ],
       "response_serializers": [],
       "dependencies": [],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "refundStarPayment",
+          "td_function": "StarManager::refund_star_payment",
+          "source_file": "td/td/telegram/StarManager.cpp",
+          "requests_line": 9433,
+          "rejects": [],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [
@@ -192740,7 +192767,32 @@
           ]
         }
       ],
-      "tdlib_validation": []
+      "tdlib_validation": [
+        {
+          "tl_ctor": "sendGift",
+          "td_function": "StarGiftManager::send_gift",
+          "source_file": "td/td/telegram/StarGiftManager.cpp",
+          "requests_line": 9056,
+          "rejects": [
+            {
+              "line": 2762,
+              "code": 400,
+              "message": "Gift not found"
+            },
+            {
+              "line": 2769,
+              "code": 400,
+              "message": "Have not enough Telegram Stars"
+            },
+            {
+              "line": 2775,
+              "code": 400,
+              "message": "Have no access to the gift receiver"
+            }
+          ],
+          "deeper": []
+        }
+      ]
     },
     {
       "callbacks": [

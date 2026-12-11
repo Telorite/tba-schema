@@ -606,6 +606,12 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
     let sm_text = std::fs::read_to_string(server.join(sm_rel)).unwrap_or_default();
     let bc_rel = "td/td/telegram/BusinessConnectionManager.cpp";
     let bc_text = std::fs::read_to_string(server.join(bc_rel)).unwrap_or_default();
+    let sg_rel = "td/td/telegram/StarGiftManager.cpp";
+    let sg_text = std::fs::read_to_string(server.join(sg_rel)).unwrap_or_default();
+    let stm_rel = "td/td/telegram/StarManager.cpp";
+    let stm_text = std::fs::read_to_string(server.join(stm_rel)).unwrap_or_default();
+    let prem_rel = "td/td/telegram/Premium.cpp";
+    let prem_text = std::fs::read_to_string(server.join(prem_rel)).unwrap_or_default();
     // (tl_ctor, td_function, Requests anchor, source text, is_ban_class)
     // (tl_ctor, td_function, Requests anchor, source file,
     // with_deeper) - deeper hops are traced for the ban class
@@ -615,7 +621,7 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
     // edit paths go through other actors (Requests.cpp
     // EditMessageChecklistRequest, WidgetManager) and are
     // outside this bounded class.
-    let classes: [(&str, &str, &str, &str, bool); 37] = [
+    let classes: [(&str, &str, &str, &str, bool); 41] = [
         ("banChatMember", "DialogParticipantManager::ban_dialog_participant", "const td_api::banChatMember &request", dpm_rel, true),
         ("setChatMemberStatus", "DialogParticipantManager::set_dialog_participant_status", "td_api::setChatMemberStatus &request", dpm_rel, true),
         ("sendMessage", "MessagesManager::send_message", "td_api::sendMessage &request", mm_rel, false),
@@ -653,6 +659,10 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
         ("postStory", "StoryManager::send_story", "td_api::postStory &request", sm_rel, false),
         ("editBusinessStory", "StoryManager::edit_business_story", "td_api::editBusinessStory &request", sm_rel, false),
         ("deleteBusinessStory", "BusinessConnectionManager::delete_business_story", "td_api::deleteBusinessStory &request", bc_rel, false),
+        ("sendGift", "StarGiftManager::send_gift", "td_api::sendGift &request", sg_rel, false),
+        ("refundStarPayment", "StarManager::refund_star_payment", "td_api::refundStarPayment &request", stm_rel, false),
+        ("editUserStarSubscription", "StarManager::edit_user_star_subscription", "td_api::editUserStarSubscription &request", stm_rel, false),
+        ("giftPremiumWithStars", "gift_premium_with_stars", "td_api::giftPremiumWithStars &request", prem_rel, false),
     ];
     fn scan_rejects(text: &str, func: &str) -> Option<Vec<TdReject>> {
         let fpos = text.find(&format!("{func}("))?;
@@ -773,6 +783,12 @@ fn td_validation_facts(server: &Path) -> Vec<TdValidationFact> {
             &sm_text
         } else if file_rel == bc_rel {
             &bc_text
+        } else if file_rel == sg_rel {
+            &sg_text
+        } else if file_rel == stm_rel {
+            &stm_text
+        } else if file_rel == prem_rel {
+            &prem_text
         } else {
             &dpm_text
         };
@@ -4519,12 +4535,27 @@ mod tests {
         )
         .unwrap();
         std::fs::write(
+            tele.join("StarGiftManager.cpp"),
+            "void StarGiftManager::send_gift(int64 gift_id, DialogId dialog_id) {\n  if (it == gift_prices_.end()) {\n    return promise.set_error(400, \"Gift not found\");\n  }\n}\n",
+        )
+        .unwrap();
+        std::fs::write(
+            tele.join("StarManager.cpp"),
+            "void StarManager::refund_star_payment(UserId user_id) {\n  TRY_RESULT_PROMISE(promise, input_user, td_->user_manager_->get_input_user(user_id));\n}\nvoid StarManager::edit_user_star_subscription(UserId user_id) {\n  TRY_RESULT_PROMISE(promise, input_user, td_->user_manager_->get_input_user(user_id));\n}\n",
+        )
+        .unwrap();
+        std::fs::write(
+            tele.join("Premium.cpp"),
+            "void gift_premium_with_stars(Td *td, UserId user_id, int64 star_count) {\n  TRY_STATUS_PROMISE(promise, check_payment_amount(currency, star_count));\n}\n",
+        )
+        .unwrap();
+        std::fs::write(
             tele.join("Requests.cpp"),
             "void Requests::on_request(uint64 id, const td_api::banChatMember &request) {}\nvoid Requests::on_request(uint64 id, td_api::setChatMemberStatus &request) {}\n",
         )
         .unwrap();
         let facts = td_validation_facts(&root);
-        assert_eq!(facts.len(), 24, "{facts:?}");
+        assert_eq!(facts.len(), 28, "{facts:?}");
         let ban = facts.iter().find(|f| f.tl_ctor == "banChatMember").expect("ban class");
         assert_eq!(ban.td_function, "DialogParticipantManager::ban_dialog_participant");
         assert_eq!(ban.requests_line, Some(1));
@@ -4618,6 +4649,14 @@ mod tests {
         assert_eq!(story.rejects[0].message, "Chat not found");
         let delbiz = facts.iter().find(|f| f.tl_ctor == "deleteBusinessStory").expect("delete business story class");
         assert!(delbiz.rejects.is_empty(), "non-literal checks only: {:?}", delbiz.rejects);
+        let gift = facts.iter().find(|f| f.tl_ctor == "sendGift").expect("sendGift class");
+        assert_eq!(gift.rejects.len(), 1);
+        assert_eq!(gift.rejects[0].message, "Gift not found");
+        assert_eq!(gift.source_file, "td/td/telegram/StarGiftManager.cpp");
+        let refund = facts.iter().find(|f| f.tl_ctor == "refundStarPayment").expect("refund class");
+        assert!(refund.rejects.is_empty(), "non-literal checks only: {:?}", refund.rejects);
+        let gprem = facts.iter().find(|f| f.tl_ctor == "giftPremiumWithStars").expect("gift premium class");
+        assert!(gprem.rejects.is_empty());
         let _ = std::fs::remove_dir_all(&root);
     }
 
