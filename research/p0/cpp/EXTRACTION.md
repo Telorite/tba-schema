@@ -376,14 +376,25 @@ target/debug/compare \
 - Remaining tl_field_types Unknowns (21/194) were censused
   individually: 8 zero-arg/vacuous (close, logOut, getMe, ...),
   3 with no TL constructor (server-local webhook methods),
-  2 primary-tie methods with no matched ctor (sendLocation,
-  setMyDefaultAdministratorRights), and 9 zero-overlap
-  foldings where the dispatched ctor shares no documented
-  arg names (renames inside delegates, e.g. chat_id ->
-  supergroup_id via lambda params; nested content ctors
-  whose inner arguments remain untraced through delegate
-  boundaries). Depth-2/3 nested positional stitching is
-  implemented (unanimous-mapping rule, subtype frontier).
+  1 primary-tie method with guard-selected ctor but zero
+  compared fields (setMyDefaultAdministratorRights), and
+  9 zero-overlap foldings where the dispatched ctor shares
+  no documented arg names (renames inside delegates,
+  e.g. chat_id -> supergroup_id via lambda params; nested
+  content ctors whose inner arguments remain untraced
+  through delegate boundaries). Depth-2/3 nested positional
+  stitching is implemented (unanimous-mapping rule, subtype
+  frontier, branch-guard tie selection).
+- Branch guards are polarity-blind branch markers (the
+  comparator uses only non-emptiness): negated conditions
+  (`button==nullptr`, `!business_connection_id.empty()`)
+  record the field the same as positive ones. Downstream-
+  merged constructions may also carry delegate-local guards
+  (`object`, `supergroup_info`) that are not host documented
+  fields; guard selection accepts any non-empty guard -
+  inert on this corpus (matched ctor changed only for
+  sendLocation/setMyDefaultAdministratorRights), recorded
+  as a latent residual.
 - Depth-2 traced constructions include inert `object`-named
   traces from delegate JsonObject receivers (no documented
   arg is named `object` on this corpus; verifier-swept, no
