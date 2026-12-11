@@ -1937,6 +1937,16 @@ fn verdict3(has_diff: bool, has_unknown: bool) -> &'static str {
     }
 }
 
+/// Typed evidence attached to every property verdict (Stage 1.2):
+/// {rule, class: proven|heuristic|unknown, refs}. Invariant:
+/// Equal/Different/NotApplicable require class=proven;
+/// Unknown requires class!=proven. An independent checker binary
+/// (check_evidence) re-validates this and resolves refs against
+/// the diff's own reads and the observed IR attestation.
+fn ev(rule: &str, class: &str, refs: Vec<String>) -> Value {
+    json!({"rule": rule, "class": class, "refs": refs})
+}
+
 /// Per-property verdicts for one arg. `reads` = ALL observed reads
 /// (direct + downstream). No property is Equal without evidence.
 fn arg_properties(
@@ -1949,27 +1959,48 @@ fn arg_properties(
     traversal_complete: bool,
 ) -> (Value, String) {
     let mut props = serde_json::Map::new();
-    let mut put = |props: &mut serde_json::Map<String, Value>, name: &str, verdict: &str, detail: String| {
-        props.insert(name.to_string(), json!({"verdict": verdict, "detail": detail}));
+    let mut put = |props: &mut serde_json::Map<String, Value>, name: &str, verdict: &str, detail: String, evidence: Value| {
+        let class = evidence.get("class").and_then(|v| v.as_str()).unwrap_or("");
+        assert!(
+            (verdict == "Unknown") == (class != "proven"),
+            "evidence class invariant violated: {name} verdict={verdict} class={class}"
+        );
+        props.insert(name.to_string(), json!({"verdict": verdict, "detail": detail, "evidence": evidence}));
+    };
+    let read_ref = |r: &Value| -> String {
+        let h = s(r, "helper");
+        match r.get("line").and_then(|v| v.as_u64()) {
+            Some(ln) => format!("read:{h}@{ln}"),
+            None => format!("read:{h}"),
+        }
+    };
+    let refs_where = |pred: &dyn Fn(&Value) -> bool| -> Vec<String> {
+        reads.iter().filter(|r| pred(r)).map(|r| read_ref(r)).collect()
+    };
+    let all_read_refs: Vec<String> = reads.iter().map(|r| read_ref(r)).collect();
+    let attestation_refs: Vec<String> = if traversal_complete {
+        vec!["attestation:closed".to_string()]
+    } else {
+        vec!["attestation:incomplete".to_string()]
     };
     let doc_present = da.is_some();
     // presence: direct reads prove presence; downstream-only reads
     // are shared-delegate attributions (weaker evidence).
     let has_direct = reads.iter().any(|r| s(r, "via").is_empty());
     if doc_present && has_direct {
-        put(&mut props, "presence", "Equal", "documented and directly observed".into());
+        put(&mut props, "presence", "Equal", "documented and directly observed".into(), ev("presence.direct", "proven", refs_where(&|r| s(r, "via").is_empty())));
     } else if doc_present && !reads.is_empty() {
-        put(&mut props, "presence", "Unknown", "documented; observed only via downstream delegates (shared-parser attribution)".into());
+        put(&mut props, "presence", "Unknown", "documented; observed only via downstream delegates (shared-parser attribution)".into(), ev("presence.downstream-only", "unknown", all_read_refs.clone()));
     } else if doc_present {
-        put(&mut props, "presence", "Unknown", "documented; no observed read (absence of evidence is not evidence of absence)".into());
+        put(&mut props, "presence", "Unknown", "documented; no observed read (absence of evidence is not evidence of absence)".into(), ev("presence.absent", "unknown", vec![]));
     } else {
-        put(&mut props, "presence", "Different", "observed in C++ but not documented".into());
+        put(&mut props, "presence", "Different", "observed in C++ but not documented".into(), ev("presence.undocumented", "proven", all_read_refs.clone()));
     }
     if !doc_present {
         for extra in ["required", "type", "default", "bounds", "string_bounds", "sentinel", "operational", "serialization_condition"] {
-            put(&mut props, extra, "NotApplicable", "no documented arg".into());
+            put(&mut props, extra, "NotApplicable", "no documented arg".into(), ev("na.no-documented-arg", "proven", vec![]));
         }
-        put(&mut props, "dependencies", if dep_notes.is_empty() { "NotApplicable" } else { "Unknown" }, dep_notes.join("; "));
+        put(&mut props, "dependencies", if dep_notes.is_empty() { "NotApplicable" } else { "Unknown" }, dep_notes.join("; "), if dep_notes.is_empty() { ev("deps.none", "proven", vec![]) } else { ev("deps.present", "unknown", dep_notes.iter().map(|n| format!("dep:{n}")).collect()) });
         return (Value::Object(props), "Different".to_string());
     }
     let d = da.unwrap();
@@ -1988,26 +2019,26 @@ fn arg_properties(
     let any_strong_reject = helpers.iter().any(|h| h == "get_required_string_arg");
     if doc_required {
         if any_strong_reject {
-            put(&mut props, "required", "Equal", format!("strong reject-if-absent read present: {:?}", helpers));
+            put(&mut props, "required", "Equal", format!("strong reject-if-absent read present: {:?}", helpers), ev("required.strong-reject", "proven", refs_where(&|r| s(r, "helper") == "get_required_string_arg")));
         } else if any_reject {
-            put(&mut props, "required", "Unknown", format!("reject-kind reads present but none is the strong get_required_string_arg form: {:?}", helpers));
+            put(&mut props, "required", "Unknown", format!("reject-kind reads present but none is the strong get_required_string_arg form: {:?}", helpers), ev("required.reject-kind", "unknown", refs_where(&|r| matches!(helper_kind.get(&s(r, "helper")).map(|k| k.as_str()), Some("reject") | Some("reject-if-empty")))));
         } else if all_lenient {
-            put(&mut props, "required", "Different", format!("only lenient reads {:?}; absent arg is defaulted/coerced server-side", helpers));
+            put(&mut props, "required", "Different", format!("only lenient reads {:?}; absent arg is defaulted/coerced server-side", helpers), ev("required.lenient-only", "proven", all_read_refs.clone()));
         } else {
-            put(&mut props, "required", "Unknown", format!("no rejecting read among {:?}; validation may occur downstream (unevidenced here)", helpers));
+            put(&mut props, "required", "Unknown", format!("no rejecting read among {:?}; validation may occur downstream (unevidenced here)", helpers), ev("required.no-reject-read", "unknown", all_read_refs.clone()));
         }
     } else {
         if any_reject {
-            put(&mut props, "required", "Unknown", format!("mixed reads {:?}; rejecting reads may be conditional", helpers));
+            put(&mut props, "required", "Unknown", format!("mixed reads {:?}; rejecting reads may be conditional", helpers), ev("required.mixed", "unknown", all_read_refs.clone()));
         } else if reads.is_empty() {
             // Absence of evidence is not evidence of absence:
             // with no observed read we cannot claim the arg
             // is accepted without rejection downstream.
-            put(&mut props, "required", "Unknown", "no observed read; downstream validation unevidenced".into());
+            put(&mut props, "required", "Unknown", "no observed read; downstream validation unevidenced".into(), ev("required.no-read", "unknown", vec![]));
         } else if !traversal_complete {
-            put(&mut props, "required", "Unknown", "extractor traversal incomplete (budget/pin diagnostics); absence of rejecting read is not proof".into());
+            put(&mut props, "required", "Unknown", "extractor traversal incomplete (budget/pin diagnostics); absence of rejecting read is not proof".into(), ev("required.incomplete-traversal", "unknown", attestation_refs.clone()));
         } else {
-            put(&mut props, "required", "Equal", "no rejecting read observed in complete traversal".into());
+            put(&mut props, "required", "Equal", "no rejecting read observed in complete traversal".into(), ev("required.complete-absence", "proven", { let mut v = attestation_refs.clone(); v.extend(all_read_refs.iter().cloned()); v }));
         }
     }
     // type
@@ -2027,7 +2058,7 @@ fn arg_properties(
             verdict = "Unknown";
             detail = format!("heuristic helper-family evidence {:?} vs documented {} (typed evidence pending)", fams, dkind);
         }
-        put(&mut props, "type", verdict, detail);
+        put(&mut props, "type", verdict, detail, if fams.iter().any(|f| f.is_some()) { ev("type.heuristic-family", "heuristic", all_read_refs.clone()) } else { ev("type.no-family", "unknown", all_read_refs.clone()) });
     }
     // default (integer/bool/string)
     {
@@ -2088,7 +2119,13 @@ fn arg_properties(
             verdict = "Unknown";
             detail = format!("documented string default {:?}; extractor does not record string-literal defaults of downstream parsers", ddefault);
         }
-        put(&mut props, "default", verdict, detail);
+        let default_ev = match verdict {
+            "Equal" => ev(if dkind == "bool" { "default.bool-to-bool" } else { "default.integer-match" }, "proven", all_read_refs.clone()),
+            "Different" => ev(if dkind == "bool" { "default.bool-to-bool" } else { "default.integer-mismatch" }, "proven", all_read_refs.clone()),
+            "NotApplicable" => ev("default.na", "proven", vec![]),
+            _ => ev("default.unevidenced", "unknown", all_read_refs.clone()),
+        };
+        put(&mut props, "default", verdict, detail, default_ev);
     }
     // bounds (integer min/max, per-bound verdicts)
     {
@@ -2127,13 +2164,19 @@ fn arg_properties(
             let (vmin, dmin_detail) = bound_verdict(dmin, mins);
             let (vmax, dmax_detail) = bound_verdict(dmax, maxs);
             let overall_b = verdict3(vmin == "Different" || vmax == "Different", vmin == "Unknown" || vmax == "Unknown");
+            let bounds_ev = if overall_b == "Unknown" {
+                ev("bounds.unevidenced", "unknown", all_read_refs.clone())
+            } else {
+                ev("bounds.compared", "proven", refs_where(&|r| s(r, "helper") == "get_integer_arg"))
+            };
             props.insert("bounds".to_string(), json!({
                 "verdict": overall_b,
+                "evidence": bounds_ev,
                 "min": {"verdict": vmin, "doc": dmin, "detail": dmin_detail},
                 "max": {"verdict": vmax, "doc": dmax, "detail": dmax_detail},
             }));
         } else {
-            put(&mut props, "bounds", "NotApplicable", "non-integer kind".into());
+            put(&mut props, "bounds", "NotApplicable", "non-integer kind".into(), ev("bounds.na-kind", "proven", vec![]));
         }
     }
     // string_bounds
@@ -2143,14 +2186,14 @@ fn arg_properties(
         if dkind == "string" && (dminlen.is_some() || dmaxlen.is_some()) {
             let strong_reject = helpers.iter().any(|h| h == "get_required_string_arg");
             if dminlen == Some(1) && strong_reject && dmaxlen.is_none() {
-                put(&mut props, "string_bounds", "Equal", "min_len=1 operationally matches reject-if-empty read".into());
+                put(&mut props, "string_bounds", "Equal", "min_len=1 operationally matches reject-if-empty read".into(), ev("string-bounds.reject-if-empty", "proven", refs_where(&|r| s(r, "helper") == "get_required_string_arg")));
             } else if dminlen == Some(0) && strong_reject {
-                put(&mut props, "string_bounds", "Different", "documented min_len=0 (empty allowed) but strong reject-if-empty read rejects empty".into());
+                put(&mut props, "string_bounds", "Different", "documented min_len=0 (empty allowed) but strong reject-if-empty read rejects empty".into(), ev("string-bounds.reject-if-empty", "proven", refs_where(&|r| s(r, "helper") == "get_required_string_arg")));
             } else {
-                put(&mut props, "string_bounds", "Unknown", format!("documented length bounds [{:?},{:?}]; extractor does not yet extract downstream length validation", dminlen, dmaxlen));
+                put(&mut props, "string_bounds", "Unknown", format!("documented length bounds [{:?},{:?}]; extractor does not yet extract downstream length validation", dminlen, dmaxlen), ev("string-bounds.unevidenced", "unknown", all_read_refs.clone()));
             }
         } else {
-            put(&mut props, "string_bounds", "NotApplicable", "no documented length bounds".into());
+            put(&mut props, "string_bounds", "NotApplicable", "no documented length bounds".into(), ev("string-bounds.na", "proven", vec![]));
         }
     }
     // sentinel
@@ -2175,14 +2218,14 @@ fn arg_properties(
                 }
             }
             if !doc_required && !sentinels.is_empty() && sentinels.iter().all(|v| ints.contains(v)) {
-                put(&mut props, "sentinel", "Equal", format!("absent converts to documented sentinel(s) {:?}", sentinels));
+                put(&mut props, "sentinel", "Equal", format!("absent converts to documented sentinel(s) {:?}", sentinels), ev("sentinel.convert-to-documented", "proven", all_read_refs.clone()));
             } else if !doc_required && !sentinels.is_empty() {
-                put(&mut props, "sentinel", "Different", format!("absent converts to {:?} outside documented one_of {:?}", sentinels, ints));
+                put(&mut props, "sentinel", "Different", format!("absent converts to {:?} outside documented one_of {:?}", sentinels, ints), ev("sentinel.convert-outside", "proven", all_read_refs.clone()));
             } else {
-                put(&mut props, "sentinel", "Unknown", "documented one_of contains 0; sentinel rejection downstream unevidenced".into());
+                put(&mut props, "sentinel", "Unknown", "documented one_of contains 0; sentinel rejection downstream unevidenced".into(), ev("sentinel.unevidenced", "unknown", all_read_refs.clone()));
             }
         } else {
-            put(&mut props, "sentinel", "NotApplicable", "no documented 0 sentinel".into());
+            put(&mut props, "sentinel", "NotApplicable", "no documented 0 sentinel".into(), ev("sentinel.na", "proven", vec![]));
         }
     }
     // operational semantics
@@ -2231,19 +2274,28 @@ fn arg_properties(
             "Equal"
         };
         if td_amount_validated && verdict == "Equal" && !any_reject && !td_dialog_validated {
-            put(&mut props, "operational", verdict, format!("expected_reject={} observed_kinds={:?}; tdlib check_payment_amount rejects prove downstream amount validation: {:?}", expected_reject, kinds, td_amount_rejects));
+            put(&mut props, "operational", verdict, format!("expected_reject={} observed_kinds={:?}; tdlib check_payment_amount rejects prove downstream amount validation: {:?}", expected_reject, kinds, td_amount_rejects), ev("operational.tdlib-amount", "proven", td_amount_rejects.iter().map(|t| format!("tdlib:{t}")).collect()));
         } else if td_dialog_validated && verdict == "Equal" && !any_reject {
-            put(&mut props, "operational", verdict, format!("expected_reject={} observed_kinds={:?}; tdlib rejects prove downstream dialog validation: {:?}", expected_reject, kinds, td_rejects));
+            put(&mut props, "operational", verdict, format!("expected_reject={} observed_kinds={:?}; tdlib rejects prove downstream dialog validation: {:?}", expected_reject, kinds, td_rejects), ev("operational.tdlib-dialog", "proven", td_rejects.iter().map(|t| format!("tdlib:{t}")).collect()));
         } else {
-            put(&mut props, "operational", verdict, format!("expected_reject={} observed_kinds={:?}", expected_reject, kinds));
+            let (op_rule, op_class, op_refs): (&str, &str, Vec<String>) = if verdict == "Equal" && expected_reject {
+                ("operational.reject-present", "proven", refs_where(&|r| matches!(helper_kind.get(&s(r, "helper")).map(|k| k.as_str()), Some("reject") | Some("reject-if-empty"))))
+            } else if verdict == "Equal" {
+                ("operational.complete-absence", "proven", { let mut v = attestation_refs.clone(); v.extend(all_read_refs.iter().cloned()); v })
+            } else if verdict == "Different" {
+                ("operational.contradiction", "proven", all_read_refs.clone())
+            } else {
+                ("operational.unevidenced", "unknown", all_read_refs.clone())
+            };
+            put(&mut props, "operational", verdict, format!("expected_reject={} observed_kinds={:?}", expected_reject, kinds), ev(op_rule, op_class, op_refs));
         }
     }
-    put(&mut props, "serialization_condition", "NotApplicable", "argument-level property (see object entries)".into());
+    put(&mut props, "serialization_condition", "NotApplicable", "argument-level property (see object entries)".into(), ev("sercond.arg-level", "proven", vec![]));
     // dependencies
     if dep_notes.is_empty() {
-        put(&mut props, "dependencies", "NotApplicable", "no inter-field dependency observed".into());
+        put(&mut props, "dependencies", "NotApplicable", "no inter-field dependency observed".into(), ev("deps.none", "proven", vec![]));
     } else {
-        put(&mut props, "dependencies", "Unknown", dep_notes.join("; "));
+        put(&mut props, "dependencies", "Unknown", dep_notes.join("; "), ev("deps.present", "unknown", dep_notes.iter().map(|n| format!("dep:{n}")).collect()));
     }
     let obj = Value::Object(props);
     let verdicts: Vec<&str> = obj

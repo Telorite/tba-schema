@@ -920,3 +920,81 @@ fn tl_field_types_array_or_gate_and_ctor_selection() {
     assert_eq!(verdict("fakeGuardTieBoth", "tl_field_types"), "Unknown", "both tied primaries guarded: ambiguous");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn evidence_checker_validates_and_rejects_mutations() {
+    let manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let dir = manifest.join(format!("target/test-tmp/compare-evidence-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let documented = json!({
+        "methods": [{"name": "fakeEv", "hasMultipart": false, "return_type": {"kind": "bool"},
+            "args": [{"name": "caption", "required": true, "type": {"kind": "string"}}]}],
+        "objects": []
+    });
+    let observed = json!({
+        "helpers": [{"name": "process_fake_ev_query", "kind": "reject-if-empty"}],
+        "methods": [{"registered_name": "fakeev", "handler": "process_fake_ev_query",
+            "arg_reads": [{"field": "caption", "helper": "get_required_string_arg",
+                "args": ["ref:query", "str:caption"], "line": 7, "via": ""}],
+            "downstream_arg_reads": [], "rejects": [], "delegates": [],
+            "request_types": [], "response_serializers": [], "dependencies": [],
+            "answer_kinds": [], "callbacks": [], "callback_result_types": []}],
+        "serializers": [], "diagnostics": [], "consts": {},
+        "source": {"analysis_attestation": "{\"downstream_fixpoint\": \"closed\", \"callback_bfs\": \"closed\", \"pins_verified\": true}"}
+    });
+    let doc_path = dir.join("documented.json");
+    let obs_path = dir.join("observed.json");
+    let out_path = dir.join("diff.json");
+    std::fs::write(&doc_path, serde_json::to_string(&documented).unwrap()).unwrap();
+    std::fs::write(&obs_path, serde_json::to_string(&observed).unwrap()).unwrap();
+    let st = Command::new(env!("CARGO_BIN_EXE_compare"))
+        .args(["--documented", &doc_path.to_string_lossy(), "--observed", &obs_path.to_string_lossy(),
+               "--out", &out_path.to_string_lossy(), "--out-md", &dir.join("diff.md").to_string_lossy()])
+        .status().expect("run compare");
+    assert!(st.success());
+    let run_checker = |diff: &std::path::Path| {
+        Command::new(env!("CARGO_BIN_EXE_check_evidence"))
+            .args(["--observed", &obs_path.to_string_lossy(), "--diff", &diff.to_string_lossy()])
+            .status().expect("run check_evidence")
+    };
+    // Valid diff passes (required=Equal on proven strong-reject evidence).
+    assert!(run_checker(&out_path).success(), "valid evidence diff must pass checker");
+    let diff: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&out_path).unwrap()).unwrap();
+    let first_arg = |d: &serde_json::Value| {
+        d["method_arg_diffs"].as_array().unwrap().iter()
+            .find(|e| e["properties"]["required"]["verdict"] == "Equal")
+            .expect("an Equal required entry").clone()
+    };
+    // Mutation 1: downgrade class proven->heuristic on an Equal verdict.
+    let mut m1 = diff.clone();
+    for e in m1["method_arg_diffs"].as_array_mut().unwrap() {
+        if e["properties"]["required"]["verdict"] == "Equal" {
+            e["properties"]["required"]["evidence"]["class"] = json!("heuristic");
+        }
+    }
+    let p1 = dir.join("diff-m1.json");
+    std::fs::write(&p1, serde_json::to_string(&m1).unwrap()).unwrap();
+    assert!(!run_checker(&p1).success(), "heuristic class on Equal must fail checker");
+    // Mutation 2: delete a read ref from an Equal entry.
+    let mut m2 = diff.clone();
+    for e in m2["method_arg_diffs"].as_array_mut().unwrap() {
+        if e["properties"]["required"]["verdict"] == "Equal" {
+            e["properties"]["required"]["evidence"]["refs"] = json!(["read:get_required_string_arg@99999"]);
+        }
+    }
+    let p2 = dir.join("diff-m2.json");
+    std::fs::write(&p2, serde_json::to_string(&m2).unwrap()).unwrap();
+    assert!(!run_checker(&p2).success(), "unresolvable ref must fail checker");
+    // Mutation 3: unknown rule id.
+    let mut m3 = diff.clone();
+    for e in m3["method_arg_diffs"].as_array_mut().unwrap() {
+        if e["properties"]["required"]["verdict"] == "Equal" {
+            e["properties"]["required"]["evidence"]["rule"] = json!("required.fake-rule");
+        }
+    }
+    let p3 = dir.join("diff-m3.json");
+    std::fs::write(&p3, serde_json::to_string(&m3).unwrap()).unwrap();
+    assert!(!run_checker(&p3).success(), "unknown rule must fail checker");
+    let _ = first_arg(&diff);
+    let _ = std::fs::remove_dir_all(&dir);
+}

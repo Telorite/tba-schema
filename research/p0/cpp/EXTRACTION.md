@@ -439,6 +439,19 @@ target/debug/compare \
 
 ## Limitations
 
+- Typed evidence (Stage 1.2, partial): every argument-property
+  verdict in the diff carries an evidence object
+  `{rule, class: proven|heuristic|unknown, refs}`; the
+  comparator asserts Equal/Different/NotApplicable only with
+  class=proven, and the independent `check_evidence` binary
+  re-validates class invariants, rule allowlist and ref
+  resolution against the diff's own reads and the observed
+  attestation (20,280 corpus properties pass). Method-assessment
+  properties (tl_field_types/tl_schema/return_type/multipart)
+  do not carry evidence objects yet - follow-up in the same
+  layer. Bounds min/max sub-verdicts likewise share the
+  top-level bounds evidence only.
+
 - `method_assessments` (multipart/return_type per method) are
   coverage metrics, not diff entries; they carry no
   manual_classification by design. Manual coverage applies to
