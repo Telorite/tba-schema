@@ -56,6 +56,44 @@ ours to modify.
 
 ## Stage 1 — extractor + IR + evidence layer (active)
 
+Plan reviewed independently (2026-12-11) before implementation.
+Key findings incorporated below; verdict drops expected and
+pre-recorded so they are not later "fixed back":
+- Heuristic credits currently counted as compared in
+  tl_field_types (named_converter substring, any-get_*
+  converter read, id_conversion, enum-like) must become
+  Heuristic evidence and cannot alone yield Equal.
+- return_type Equal must require per-branch structural
+  evidence; name/callback/TL-name matches are Heuristic.
+  Expected: return Equal 192 -> ~60-110 retained under
+  dispatched-chain proof (112 scalar credits depend on
+  answer_kinds binding clarity).
+- IR already flattens provenance (gate_fields,
+  converted_fields, full_mode_serializers, answer_kinds
+  are bare name lists; downstream union discards origin).
+  Comparator-only evidence cannot re-derive what the IR
+  discarded -> extractor IR enrichment is required and
+  must batch with S1.3/S1.4 in ONE regeneration.
+- Order: (1) comparator evidence skeleton + heuristic
+  downgrades, (2) extractor batch (typed ValueOrigin with
+  member-store tracing, per-method attestation struct,
+  dump-failure diagnostics, dispatch_edges/
+  callback_answers/serializer-element facts) + one regen,
+  (3) structural proofs on new edges, (4) numeric
+  Unsupported protocol (oracle + both runners), (5)
+  official Draft7 suite verbatim subset, (6) property/
+  metamorphic tests of evidence rules, (7) independence
+  matrix.
+- Accepted cost: getMyDefaultAdministratorRights NA likely
+  becomes Unknown once member-origin proof is sound
+  (my_id_ store census is cross-dump). That is correct.
+- Checker must be a separate binary re-deriving from raw
+  IR facts (no shared comparator helpers); evidence
+  objects reference IR facts, never comparator conclusions.
+  Legacy `status` (agree/agree-downstream) must be
+  evidence-gated or deprecated in the same pass.
+
+
 | # | Task | Acceptance | Status |
 |---|------|-----------|--------|
 | S1.1 | Regenerate IR/diff in commit; per-method `ser_array_match`; corpus dedupe; remove dead run.py defs | Verifier FAIL items closed; 0 unjustified flips | implemented, awaiting re-verification |
