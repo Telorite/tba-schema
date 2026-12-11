@@ -355,6 +355,13 @@ target/debug/compare \
   pinned corpus every observed case is the gate resolution of
   that same documented field, but the mechanism does not
   distinguish shadowed scopes.
+- Downstream-unioned converted_fields carry no per-entry
+  provenance and include delegate-internal names that never
+  collide with documented args on this corpus (verified by
+  adversarial sweep: every credited instance has a pinned
+  conversion producing the claimed TL type). A coinciding
+  junk name on a future corpus could false-credit a skip
+  point; handler-local conversions are provenance-exact.
 - Object correspondence uses serializer class-name matching;
   nested/generic serialization paths appear as
   insufficient-evidence.
