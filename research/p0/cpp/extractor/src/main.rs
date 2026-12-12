@@ -1732,19 +1732,6 @@ fn classify_from_objs(objs: &[Value], name: &str) -> Vec<HelperFact> {
     // overloads distinguished by the first parameter's type
     // (Query* vs JsonValue&& vs Slice vs JsonObject&) are
     // distinct contracts and must not merge.
-    fn param_family(qt: &str) -> &'static str {
-        if qt.contains("JsonValue") {
-            "jsonvalue"
-        } else if qt.contains("JsonObject") {
-            "jsonobject"
-        } else if is_query_type(qt) {
-            "query"
-        } else if qt.contains("Slice") {
-            "slice"
-        } else {
-            "other"
-        }
-    }
     let mut by_sig: BTreeMap<(usize, String, String), Vec<&Value>> = BTreeMap::new();
     for n in &all_nodes {
         if kind(n) == "CXXMethodDecl"
@@ -1764,7 +1751,7 @@ fn classify_from_objs(objs: &[Value], name: &str) -> Vec<HelperFact> {
                         .and_then(|p| p.get("type"))
                         .and_then(|t| t.get("qualType"))
                         .and_then(|q| q.as_str())
-                        .map(|q| param_family(q).to_string())
+                        .map(|q| first_param_family(q).to_string())
                 })
                 .unwrap_or_else(|| "none".to_string());
             let typesig: String = inner
@@ -3584,17 +3571,7 @@ fn handler_facts_from_objs_cm(
                 .and_then(|t| t.get("qualType"))
                 .and_then(|q| q.as_str())
                 .unwrap_or("");
-            let fam = if fam_src.contains("JsonValue") {
-                "jsonvalue"
-            } else if fam_src.contains("JsonObject") {
-                "jsonobject"
-            } else if is_query_type(&fam_src) {
-                "query"
-            } else if fam_src.contains("Slice") {
-                "slice"
-            } else {
-                "other"
-            };
+            let fam = first_param_family(fam_src);
             // Full normalized type signature from actual arg types
             // (ImplicitCastExpr qualTypes carry target types in real
             // Clang dumps); distinguishes same-arity+same-family
@@ -6163,6 +6140,31 @@ mod tests {
         assert_eq!(first_param_family("MyJsonValueWrapper"), "other", "substring must not claim jsonvalue family");
         assert_eq!(first_param_family("ByteSliceParser"), "other", "substring must not claim slice family");
         assert_eq!(first_param_family("int64"), "other");
+    }
+
+    #[test]
+    fn classify_slice_and_mutable_slice_overloads_split_by_token_family() {
+        // Classify and resolver share first_param_family: a Slice
+        // overload keeps the slice family, a MutableSlice overload
+        // must not claim it by substring.
+        let parm = |ty: &str| {
+            json!({"kind": "ParmVarDecl", "name": "v", "type": {"qualType": ty}})
+        };
+        let decl_slice = json!({"kind": "CXXMethodDecl", "name": "get_thing_ms", "inner": [
+            parm("td::Slice"),
+            {"kind": "CompoundStmt", "inner": [
+                json!({"kind": "MemberExpr", "name": "empty", "inner": []}),
+                call("Error", vec![intlit("400")])
+            ]}
+        ]});
+        let decl_ms = json!({"kind": "CXXMethodDecl", "name": "get_thing_ms", "inner": [
+            parm("td::MutableSlice"),
+            {"kind": "CompoundStmt", "inner": [call("clamp", vec![declref("value")])]}
+        ]});
+        let facts = classify_from_objs(&[decl_slice, decl_ms], "get_thing_ms");
+        let names: Vec<&str> = facts.iter().map(|f| f.name.as_str()).collect();
+        assert_eq!(kind_of(&facts, "get_thing_ms/1:slice"), "reject-if-empty", "{names:?}");
+        assert_eq!(kind_of(&facts, "get_thing_ms/1:other"), "clamp", "{names:?}");
     }
 
     #[test]

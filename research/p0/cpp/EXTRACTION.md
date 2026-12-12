@@ -197,12 +197,11 @@ target/debug/compare \
   literals are not constants; ternary joins with `|`), and
   delegate-parser classification for JSON-parsing get_input_*
   helpers (197 helpers classified by signature
-  name/arity/first-param-family (the classify/resolver family
-  assignment remains substring-paired for MutableSlice/CSlice
-  overloads; the recorded call-site `call_sigs` families from
-  `first_param_family` are token-aware, so `MutableSlice`/`CSlice`/
-  `JsonValueType` no longer claim slice/jsonvalue in call_sigs by
-  substring) — plus full normalized type
+  name/arity/first-param-family (classify, call-site resolver and
+  recorded `call_sigs` families all share the token-aware
+  `first_param_family`, so `MutableSlice`/`CSlice`/`JsonValueType`
+  claim no slice/jsonvalue family by substring on any path) — plus
+  full normalized type
   signatures for the two same-arity+same-family overload sets
   get_input_checklist/get_input_paid_media - whose JsonValue
   and Slice overloads genuinely differ, e.g. paid-media

@@ -146,7 +146,7 @@
  },
  "answerInlineQuery|button": {
   "classification": "conditional-call-either-or",
-  "evidence": "documented optional but read via get_inline_query_results_button/1:slice at Client.cpp:16211; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: auto next_offset = query->arg(\"next_offset\"); | TRY_RESULT(button, get_inline_query_results_button(query->arg(\"button\"))); | if (button == nullptr) { Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "documented optional but read via get_inline_query_results_button/1:other at Client.cpp:16211; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: auto next_offset = query->arg(\"next_offset\"); | TRY_RESULT(button, get_inline_query_results_button(query->arg(\"button\"))); | if (button == nullptr) { Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "answerInlineQuery|disable_web_page_preview": {
@@ -12131,7 +12131,7 @@
  },
  "setStickerEmojiList|emoji_list": {
   "classification": "insufficient-evidence",
-  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_sticker_emojis/1:slice', 'direct', 17633), ('direct-query-arg', 'direct', 17633)] Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+  "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_sticker_emojis/1:other', 'direct', 17633), ('direct-query-arg', 'direct', 17633)] Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
   "source": "manual-review"
  },
  "setStickerEmojiList|sticker": {

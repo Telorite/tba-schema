@@ -496,7 +496,7 @@
       ]
     },
     {
-      "name": "get_inline_query_results_button/1:slice",
+      "name": "get_inline_query_results_button/1:other",
       "kind": "reject-if-empty",
       "patterns": [
         "status-error",
@@ -1230,7 +1230,7 @@
       ]
     },
     {
-      "name": "get_sticker_emojis/1:slice",
+      "name": "get_sticker_emojis/1:other",
       "kind": "reject",
       "patterns": [
         "status-error",
@@ -13870,7 +13870,7 @@
         },
         {
           "field": "button",
-          "helper": "get_inline_query_results_button/1:slice",
+          "helper": "get_inline_query_results_button/1:other",
           "args": [
             "ref:operator->+ref:query+str:button"
           ],
@@ -301497,7 +301497,7 @@
         },
         {
           "field": "emoji_list",
-          "helper": "get_sticker_emojis/1:slice",
+          "helper": "get_sticker_emojis/1:other",
           "args": [
             "ref:operator->+ref:query+str:emoji_list"
           ],

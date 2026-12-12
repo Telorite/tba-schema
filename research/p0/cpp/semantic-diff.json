@@ -4018,7 +4018,7 @@
     },
     {
       "classification": "insufficient-evidence",
-      "detail": "documented required=false but C++ helper get_inline_query_results_button/1:slice (reject-if-empty) rejects absent; may be conditional call",
+      "detail": "documented required=false but C++ helper get_inline_query_results_button/1:other (reject-if-empty) rejects absent; may be conditional call",
       "documented": {
         "default": null,
         "kind": "reference",
@@ -4030,7 +4030,7 @@
       "legacy_status": "optional-vs-reject-helper",
       "manual_classification": {
         "classification": "conditional-call-either-or",
-        "evidence": "documented optional but read via get_inline_query_results_button/1:slice at Client.cpp:16211; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: auto next_offset = query->arg(\"next_offset\"); | TRY_RESULT(button, get_inline_query_results_button(query->arg(\"button\"))); | if (button == nullptr) { Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+        "evidence": "documented optional but read via get_inline_query_results_button/1:other at Client.cpp:16211; call is in a conditional branch (either-or parameter pairs / ok=false error_message pattern) - sampled handlers: editMessageCaption message_id vs inline_message_id either-or; evidence ctx: auto next_offset = query->arg(\"next_offset\"); | TRY_RESULT(button, get_inline_query_results_button(query->arg(\"button\"))); | if (button == nullptr) { Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
         "source": "manual-review"
       },
       "method": "answerInlineQuery",
@@ -4038,7 +4038,7 @@
         "args": [
           "ref:operator->+ref:query+str:button"
         ],
-        "helper": "get_inline_query_results_button/1:slice",
+        "helper": "get_inline_query_results_button/1:other",
         "helper_kind": "reject-if-empty",
         "reads": 2
       },
@@ -4076,7 +4076,7 @@
           "evidence": {
             "class": "heuristic",
             "refs": [
-              "read:get_inline_query_results_button/1:slice@16211",
+              "read:get_inline_query_results_button/1:other@16211",
               "read:direct-query-arg@16211"
             ],
             "rule": "operational.contradiction"
@@ -4088,7 +4088,7 @@
           "evidence": {
             "class": "proven",
             "refs": [
-              "read:get_inline_query_results_button/1:slice@16211",
+              "read:get_inline_query_results_button/1:other@16211",
               "read:direct-query-arg@16211"
             ],
             "rule": "presence.direct"
@@ -4096,11 +4096,11 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "mixed reads [\"get_inline_query_results_button/1:slice\", \"direct-query-arg\"]; rejecting reads may be conditional",
+          "detail": "mixed reads [\"get_inline_query_results_button/1:other\", \"direct-query-arg\"]; rejecting reads may be conditional",
           "evidence": {
             "class": "unknown",
             "refs": [
-              "read:get_inline_query_results_button/1:slice@16211",
+              "read:get_inline_query_results_button/1:other@16211",
               "read:direct-query-arg@16211"
             ],
             "rule": "required.mixed"
@@ -4139,7 +4139,7 @@
           "evidence": {
             "class": "unknown",
             "refs": [
-              "read:get_inline_query_results_button/1:slice@16211",
+              "read:get_inline_query_results_button/1:other@16211",
               "read:direct-query-arg@16211"
             ],
             "rule": "type.no-family"
@@ -4152,7 +4152,7 @@
           "args": [
             "ref:operator->+ref:query+str:button"
           ],
-          "helper": "get_inline_query_results_button/1:slice",
+          "helper": "get_inline_query_results_button/1:other",
           "helper_kind": "reject-if-empty",
           "layer": "direct",
           "line": 16211,
@@ -257686,7 +257686,7 @@
       "legacy_status": "agree",
       "manual_classification": {
         "classification": "insufficient-evidence",
-        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_sticker_emojis/1:slice', 'direct', 17633), ('direct-query-arg', 'direct', 17633)] Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
+        "evidence": "v2 overall=Unknown (legacy status agree); non-equal properties: {'required': 'Unknown', 'type': 'Unknown'}; reads: [('get_sticker_emojis/1:other', 'direct', 17633), ('direct-query-arg', 'direct', 17633)] Stage 1.2 evidence downgrade: dependencies:NotApplicable->Unknown(deps.none-unevidenced) (see evidence objects in diff).",
         "source": "manual-review"
       },
       "method": "setStickerEmojiList",
@@ -257694,7 +257694,7 @@
         "args": [
           "ref:operator->+ref:query+str:emoji_list"
         ],
-        "helper": "get_sticker_emojis/1:slice",
+        "helper": "get_sticker_emojis/1:other",
         "helper_kind": "reject",
         "reads": 2
       },
@@ -257732,7 +257732,7 @@
           "evidence": {
             "class": "proven",
             "refs": [
-              "read:get_sticker_emojis/1:slice@17633"
+              "read:get_sticker_emojis/1:other@17633"
             ],
             "rule": "operational.reject-present"
           },
@@ -257743,7 +257743,7 @@
           "evidence": {
             "class": "proven",
             "refs": [
-              "read:get_sticker_emojis/1:slice@17633",
+              "read:get_sticker_emojis/1:other@17633",
               "read:direct-query-arg@17633"
             ],
             "rule": "presence.direct"
@@ -257751,11 +257751,11 @@
           "verdict": "Equal"
         },
         "required": {
-          "detail": "reject-kind reads present but none is the strong get_required_string_arg form: [\"get_sticker_emojis/1:slice\", \"direct-query-arg\"]",
+          "detail": "reject-kind reads present but none is the strong get_required_string_arg form: [\"get_sticker_emojis/1:other\", \"direct-query-arg\"]",
           "evidence": {
             "class": "unknown",
             "refs": [
-              "read:get_sticker_emojis/1:slice@17633"
+              "read:get_sticker_emojis/1:other@17633"
             ],
             "rule": "required.reject-kind"
           },
@@ -257793,7 +257793,7 @@
           "evidence": {
             "class": "unknown",
             "refs": [
-              "read:get_sticker_emojis/1:slice@17633",
+              "read:get_sticker_emojis/1:other@17633",
               "read:direct-query-arg@17633"
             ],
             "rule": "type.no-family"
@@ -257806,7 +257806,7 @@
           "args": [
             "ref:operator->+ref:query+str:emoji_list"
           ],
-          "helper": "get_sticker_emojis/1:slice",
+          "helper": "get_sticker_emojis/1:other",
           "helper_kind": "reject",
           "layer": "direct",
           "line": 17633,
@@ -289517,7 +289517,7 @@
             "refs": [
               "attestation:method-closed",
               "read:get_sticker_input_file@17632",
-              "read:get_sticker_emojis/1:slice@17633",
+              "read:get_sticker_emojis/1:other@17633",
               "read:direct-query-arg@17633"
             ],
             "rule": "multipart.negative-attested"
