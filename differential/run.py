@@ -94,34 +94,40 @@ _I128_MAX = 2**127 - 1
 _FLOAT_BAND = Decimal(2**127 - 2**75)
 
 
-def _walk_keys(v, bound_float=None):
-    """Yield (has_ref, has_float_bound, has_bound) over parsed schema."""
-    has_ref = has_float_bound = has_bound = False
+def _walk_keys(v):
+    """Yield (has_ref, has_float_bound, has_bound, has_multiple) over parsed schema."""
+    has_ref = has_float_bound = has_bound = has_multiple = False
     if isinstance(v, dict):
         for k, val in v.items():
             if k == "$ref":
                 has_ref = True
-            if k in BOUND_KEYS or k == "multipleOf":
+            if k in BOUND_KEYS:
                 has_bound = True
                 if isinstance(val, float):
                     has_float_bound = True
-            r, f, b = _walk_keys(val)
+            if k == "multipleOf":
+                has_multiple = True
+                if isinstance(val, float):
+                    has_float_bound = True
+            r, f, b, mu = _walk_keys(val)
             has_ref |= r
             has_float_bound |= f
             has_bound |= b
+            has_multiple |= mu
     elif isinstance(v, list):
         for x in v:
-            r, f, b = _walk_keys(x)
+            r, f, b, mu = _walk_keys(x)
             has_ref |= r
             has_float_bound |= f
             has_bound |= b
-    return has_ref, has_float_bound, has_bound
+            has_multiple |= mu
+    return has_ref, has_float_bound, has_bound, has_multiple
 
 
 def _scan_tokens(text):
     """String-aware numeric token scan. Returns
     (int_out_of_range, has_float_form, band_or_underflow)."""
-    int_oob = has_float = band = False
+    int_oob = has_float = band = big_int = False
     i, n = 0, len(text)
     in_str = False
     esc = False
@@ -174,7 +180,9 @@ def _scan_tokens(text):
             v = int(tok)
             if v < _I128_MIN or v > _I128_MAX:
                 int_oob = True
-    return int_oob, has_float, band
+            if v >= 2**53 or v <= -(2**53):
+                big_int = True
+    return int_oob, has_float, band, big_int
 
 
 def _unsupported(case):
@@ -187,14 +195,16 @@ def _unsupported(case):
         schema = json.loads(case["schema_json"])
     except Exception:
         return True
-    has_ref, has_float_bound, has_bound = _walk_keys(schema)
+    has_ref, has_float_bound, has_bound, has_multiple = _walk_keys(schema)
     if has_ref or has_float_bound:
         return True
-    s_int, _s_float, s_band = _scan_tokens(case["schema_json"])
-    i_int, i_float, i_band = _scan_tokens(case["instance_json"])
+    s_int, _s_float, s_band, _s_big = _scan_tokens(case["schema_json"])
+    i_int, i_float, i_band, i_big = _scan_tokens(case["instance_json"])
     if s_int or i_int or s_band or i_band:
         return True
-    return bool(has_bound and i_float)
+    if has_multiple and i_big:
+        return True
+    return bool((has_bound or has_multiple) and i_float)
 
 
 def python_reference(case):

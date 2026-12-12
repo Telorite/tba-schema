@@ -26,6 +26,81 @@ fn int128_of(v: &serde_json::Value) -> Option<i128> {
 /// true only when an integral instance definitively
 /// violates an integral bound - sound short-circuit to
 /// `false`. Non-integral bounds/instances delegate.
+/// Exact i128 multipleOf guard over conjunctive positions
+/// (mirrors bound_violated traversal): integer instance and
+/// integer nonzero divisor outside => definitely violated.
+fn multiple_violated(schema: &serde_json::Value, inst: &serde_json::Value) -> bool {
+    if let (Some(i), Some(d)) = (int128_of(inst), schema.get("multipleOf").and_then(int128_of)) {
+        if d != 0 && i % d != 0 {
+            return true;
+        }
+    }
+    let Some(obj) = schema.as_object() else {
+        return false;
+    };
+    if let Some(props) = obj.get("properties").and_then(|v| v.as_object()) {
+        if let Some(inst_obj) = inst.as_object() {
+            for (k, sub) in props {
+                if let Some(v) = inst_obj.get(k) {
+                    if multiple_violated(sub, v) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    if let Some(items) = obj.get("items") {
+        if let Some(arr) = inst.as_array() {
+            match items {
+                serde_json::Value::Array(tuple) => {
+                    for (sub, v) in tuple.iter().zip(arr.iter()) {
+                        if multiple_violated(sub, v) {
+                            return true;
+                        }
+                    }
+                }
+                sub => {
+                    for v in arr {
+                        if multiple_violated(sub, v) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    let has_patterns = obj
+        .get("patternProperties")
+        .and_then(|v| v.as_object())
+        .is_some_and(|p| !p.is_empty());
+    if !has_patterns {
+        if let Some(additional) = obj.get("additionalProperties") {
+            if additional.is_object() {
+                if let Some(inst_obj) = inst.as_object() {
+                    let known: std::collections::HashSet<&String> = obj
+                        .get("properties")
+                        .and_then(|v| v.as_object())
+                        .map(|p| p.keys().collect())
+                        .unwrap_or_default();
+                    for (k, v) in inst_obj {
+                        if !known.contains(k) && multiple_violated(additional, v) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if let Some(all) = obj.get("allOf").and_then(|v| v.as_array()) {
+        for sub in all {
+            if multiple_violated(sub, inst) {
+                return true;
+            }
+        }
+    }
+    false
+}
+
 fn bound_violated(schema: &serde_json::Value, inst: &serde_json::Value) -> bool {
     if let Some(i) = int128_of(inst) {
         let le = |key: &str| {
@@ -141,8 +216,8 @@ fn bound_violated(schema: &serde_json::Value, inst: &serde_json::Value) -> bool 
 ///   underflowing f64 to zero, or
 /// - the schema has bound keywords and the instance carries
 ///   a float-form token (f64 round-trip could flip a bound).
-/// MultipleOf float tokens stay decidable (exact Fraction /
-/// crate arithmetic); everything else delegates as before.
+/// Float-form multipleOf divisors are Unsupported (see
+/// numeric_unsupported policy); everything else delegates.
 const BOUND_KEYS: &[&str] = &["minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum"];
 /// 2^127 - 2^75 as decimal digits (f64 ulp band below 2^127).
 const FLOAT_BAND_THRESHOLD: &str = "170141183460469193952755440758722396160";
@@ -179,13 +254,25 @@ fn walk_has_ref_or_float_bound(v: &serde_json::Value) -> (bool, bool) {
     (has_ref, has_float_bound)
 }
 
-fn schema_has_bound_keys(v: &serde_json::Value) -> bool {
+fn schema_has_multiple_keys(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Object(m) => {
-            m.keys().any(|k| BOUND_KEYS.contains(&k.as_str()))
-                || m.values().any(schema_has_bound_keys)
+            m.keys().any(|k| k == "multipleOf")
+                || m.values().any(schema_has_multiple_keys)
         }
-        serde_json::Value::Array(a) => a.iter().any(schema_has_bound_keys),
+        serde_json::Value::Array(a) => a.iter().any(schema_has_multiple_keys),
+        _ => false,
+    }
+}
+
+fn schema_has_bound_or_multiple_keys(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Object(m) => {
+            m.keys()
+                .any(|k| BOUND_KEYS.contains(&k.as_str()) || k == "multipleOf")
+                || m.values().any(schema_has_bound_or_multiple_keys)
+        }
+        serde_json::Value::Array(a) => a.iter().any(schema_has_bound_or_multiple_keys),
         _ => false,
     }
 }
@@ -235,11 +322,12 @@ fn decimal_abs_ge_threshold(tok: &str, threshold_digits: &str) -> bool {
 
 /// String-aware numeric token scan over raw JSON text: returns
 /// (any_out_of_range_int, any_float_form, any_underflow_or_band).
-fn scan_numeric_tokens(text: &str) -> (bool, bool, bool) {
+fn scan_numeric_tokens(text: &str) -> (bool, bool, bool, bool) {
     let b = text.as_bytes();
     let mut out_int = false;
     let mut out_float = false;
     let mut out_band = false;
+    let mut out_bigint = false;
     let mut i = 0usize;
     let mut in_str = false;
     let mut escaped = false;
@@ -306,11 +394,20 @@ fn scan_numeric_tokens(text: &str) -> (bool, bool, bool) {
             if decimal_abs_ge_threshold(tok, FLOAT_BAND_THRESHOLD) {
                 out_band = true;
             }
-        } else if tok.parse::<i128>().is_err() {
-            out_int = true;
+        } else {
+            match tok.parse::<i128>() {
+                Ok(v) => {
+                    if v >= (1i128 << 53) || v <= -(1i128 << 53) {
+                        out_bigint = true;
+                    }
+                }
+                Err(_) => {
+                    out_int = true;
+                }
+            }
         }
     }
-    (out_int, out_float, out_band)
+    (out_int, out_float, out_band, out_bigint)
 }
 
 fn numeric_unsupported(schema: &serde_json::Value, schema_line: &str, instance_line: &str) -> bool {
@@ -318,14 +415,19 @@ fn numeric_unsupported(schema: &serde_json::Value, schema_line: &str, instance_l
     if has_ref || has_float_bound {
         return true;
     }
-    let (s_int, _s_float, s_band) = scan_numeric_tokens(schema_line);
-    let (i_int, i_float, i_band) = scan_numeric_tokens(instance_line);
+    let (s_int, _s_float, s_band, _s_big) = scan_numeric_tokens(schema_line);
+    let (i_int, i_float, i_band, i_big) = scan_numeric_tokens(instance_line);
     if s_int || i_int || s_band || i_band {
         return true;
     }
-    // Bound keywords + float-form instance token: f64 bound
-    // comparison could round across the boundary.
-    schema_has_bound_keys(schema) && i_float
+    // Bound keywords or multipleOf + float-form instance
+    // token: f64 comparison could round across the boundary
+    // (integer multipleOf/exact guards cover int instances).
+    (schema_has_bound_or_multiple_keys(schema) && i_float)
+        // Large integer instance + multipleOf: the f64 validator
+        // can misjudge the satisfied direction at >=2^53 even
+        // though the i128 guard decides the violated direction.
+        || (schema_has_multiple_keys(schema) && i_big)
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -347,7 +449,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Guard integral bounds in i128 space (arbitrary
     // precision raw tokens) over conjunctive schema
     // positions before delegating to jsonschema.
-    if bound_violated(&schema, &instance) {
+    if bound_violated(&schema, &instance) || multiple_violated(&schema, &instance) {
         println!("false");
         return Ok(());
     }
