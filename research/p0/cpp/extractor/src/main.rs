@@ -544,36 +544,402 @@ fn eval_int_expr(expr: &str, consts: &BTreeMap<String, i64>, depth: usize) -> Op
     consts.get(t).copied()
 }
 
+fn strip_cpp_comments(text: &str) -> String {
+    // Replace // and /* */ comments with spaces (newlines preserved),
+    // string/char literals untouched. Constants minted from commented-out
+    // code are unsound, so scanning must never see comment interiors.
+    #[derive(PartialEq)]
+    enum Mode {
+        Normal,
+        Line,
+        Block,
+        Str,
+        Chr,
+        Raw,
+    }
+    let chars: Vec<char> = text.chars().collect();
+    let mut out: Vec<char> = Vec::with_capacity(chars.len());
+    let mut mode = Mode::Normal;
+    let mut raw_delim = String::new();
+    let mut i = 0;
+    while i < chars.len() {
+        let c = chars[i];
+        let next = chars.get(i + 1).copied();
+        match mode {
+            Mode::Normal => {
+                if c == '/' && next == Some('/') {
+                    mode = Mode::Line;
+                    out.push(' ');
+                    out.push(' ');
+                    i += 2;
+                } else if c == '/' && next == Some('*') {
+                    mode = Mode::Block;
+                    out.push(' ');
+                    out.push(' ');
+                    i += 2;
+                } else if c == 'R' && next == Some('"') {
+                    // Raw string R"delim( ... )delim": copy verbatim until
+                    // the exact terminator; interiors are never code.
+                    let mut j = i + 2;
+                    let mut delim = String::new();
+                    while j < chars.len()
+                        && chars[j] != '('
+                        && j - (i + 2) <= 16
+                        && !matches!(chars[j], ')' | '"' | '\\' | ' ' | '\t')
+                    {
+                        delim.push(chars[j]);
+                        j += 1;
+                    }
+                    if j < chars.len() && chars[j] == '(' {
+                        raw_delim = delim;
+                        mode = Mode::Raw;
+                        for k in i..=j {
+                            out.push(chars[k]);
+                        }
+                        i = j + 1;
+                    } else {
+                        out.push(c);
+                        i += 1;
+                    }
+                } else {
+                    if c == '"' {
+                        mode = Mode::Str;
+                    } else if c == '\''
+                        && !(i > 0 && chars[i - 1].is_ascii_alphanumeric())
+                    {
+                        // A `'` right after an alphanumeric is a digit
+                        // separator (1'000), not a char-literal opener.
+                        mode = Mode::Chr;
+                    }
+                    out.push(c);
+                    i += 1;
+                }
+            }
+            Mode::Line => {
+                if c == '\\' && next == Some('\n') {
+                    // Line splicing happens before comment removal in
+                    // C++: a spliced // comment continues on the next line.
+                    out.push(' ');
+                    out.push('\n');
+                    i += 2;
+                    continue;
+                }
+                if c == '\\'
+                    && next == Some('\r')
+                    && chars.get(i + 2).copied() == Some('\n')
+                {
+                    // CRLF line splice: same continuation, both bytes blanked.
+                    out.push(' ');
+                    out.push(' ');
+                    out.push('\n');
+                    i += 3;
+                    continue;
+                }
+                if c == '\n' {
+                    mode = Mode::Normal;
+                    out.push(c);
+                } else {
+                    out.push(' ');
+                }
+                i += 1;
+            }
+            Mode::Raw => {
+                if c == ')' {
+                    let closing: String = format!("){}\"", raw_delim);
+                    let have: String = chars[i..]
+                        .iter()
+                        .take(closing.chars().count())
+                        .collect();
+                    if have == closing {
+                        for ch in have.chars() {
+                            out.push(ch);
+                        }
+                        i += closing.chars().count();
+                        mode = Mode::Normal;
+                        continue;
+                    }
+                }
+                out.push(c);
+                i += 1;
+            }
+            Mode::Block => {
+                if c == '\n' {
+                    out.push(c);
+                    i += 1;
+                } else if c == '*' && next == Some('/') {
+                    mode = Mode::Normal;
+                    out.push(' ');
+                    out.push(' ');
+                    i += 2;
+                } else {
+                    out.push(' ');
+                    i += 1;
+                }
+            }
+            Mode::Str | Mode::Chr => {
+                out.push(c);
+                if c == '\\' && next.is_some() {
+                    out.push(next.unwrap());
+                    i += 2;
+                    continue;
+                }
+                if (mode == Mode::Str && c == '"') || (mode == Mode::Chr && c == '\'') {
+                    mode = Mode::Normal;
+                }
+                i += 1;
+            }
+        }
+    }
+    out.into_iter().collect()
+}
+
+fn is_identifier(s: &str) -> bool {
+    let mut chars = s.chars();
+    match chars.next() {
+        Some(first) => {
+            (first.is_ascii_alphabetic() || first == '_')
+                && chars.all(|c| c.is_ascii_alphanumeric() || c == '_')
+        }
+        None => false,
+    }
+}
+
+fn mask_literals(chars: &[char]) -> Vec<char> {
+    // Blank string/char/raw-string literal contents (quotes included) to
+    // spaces, preserving char indices and newlines. Digit-separator `'`
+    // after an alphanumeric does not open a char literal.
+    #[derive(PartialEq)]
+    enum M {
+        Normal,
+        Str,
+        Chr,
+        Raw,
+    }
+    let mut mode = M::Normal;
+    let mut raw_delim = String::new();
+    let mut out: Vec<char> = Vec::with_capacity(chars.len());
+    let mut i = 0;
+    while i < chars.len() {
+        let c = chars[i];
+        let next = chars.get(i + 1).copied();
+        match mode {
+            M::Normal => {
+                if c == 'R' && next == Some('"') {
+                    let mut j = i + 2;
+                    let mut delim = String::new();
+                    while j < chars.len()
+                        && chars[j] != '('
+                        && j - (i + 2) <= 16
+                        && !matches!(chars[j], ')' | '"' | '\\' | ' ' | '\t')
+                    {
+                        delim.push(chars[j]);
+                        j += 1;
+                    }
+                    if j < chars.len() && chars[j] == '(' {
+                        raw_delim = delim;
+                        mode = M::Raw;
+                        for _ in i..=j {
+                            out.push(' ');
+                        }
+                        i = j + 1;
+                        continue;
+                    }
+                    out.push(c);
+                    i += 1;
+                } else if c == '"' {
+                    mode = M::Str;
+                    out.push(' ');
+                    i += 1;
+                } else if c == '\'' && !(i > 0 && chars[i - 1].is_ascii_alphanumeric()) {
+                    mode = M::Chr;
+                    out.push(' ');
+                    i += 1;
+                } else {
+                    out.push(c);
+                    i += 1;
+                }
+            }
+            M::Str | M::Chr => {
+                if c == '\\' && next.is_some() {
+                    out.push(' ');
+                    out.push(if next.unwrap() == '\n' { '\n' } else { ' ' });
+                    i += 2;
+                    continue;
+                }
+                out.push(if c == '\n' { '\n' } else { ' ' });
+                if (mode == M::Str && c == '"') || (mode == M::Chr && c == '\'') {
+                    mode = M::Normal;
+                }
+                i += 1;
+            }
+            M::Raw => {
+                if c == ')' {
+                    let closing: String = format!("){}\"", raw_delim);
+                    let have: String = chars[i..]
+                        .iter()
+                        .take(closing.chars().count())
+                        .collect();
+                    if have == closing {
+                        for _ in have.chars() {
+                            out.push(' ');
+                        }
+                        i += closing.chars().count();
+                        mode = M::Normal;
+                        continue;
+                    }
+                }
+                out.push(if c == '\n' { '\n' } else { ' ' });
+                i += 1;
+            }
+        }
+    }
+    out
+}
+
+fn brace_positions(chars: &[char]) -> (i32, i32, Option<usize>, Option<usize>) {
+    // Count braces outside string/char/raw literals; returns (opens,
+    // closes, first-open index, last-close index) in char indices.
+    let masked = mask_literals(chars);
+    let mut opens = 0i32;
+    let mut closes = 0i32;
+    let mut first_open = None;
+    let mut last_close = None;
+    for (idx, c) in masked.iter().enumerate() {
+        match c {
+            '{' => {
+                opens += 1;
+                if first_open.is_none() {
+                    first_open = Some(idx);
+                }
+            }
+            '}' => {
+                closes += 1;
+                last_close = Some(idx);
+            }
+            _ => {}
+        }
+    }
+    (opens, closes, first_open, last_close)
+}
+
 fn const_table(client_h: &Path, client_cpp: &Path) -> BTreeMap<String, i64> {
     let mut consts = BTreeMap::new();
     for path in [client_h, client_cpp] {
-        let Ok(text) = std::fs::read_to_string(path) else { continue };
-        for line in text.lines() {
-            let line = line.split("//").next().unwrap_or(line).trim();
+        let Ok(raw_text) = std::fs::read_to_string(path) else { continue };
+        // Comments stripped first, then literal interiors masked: scanning
+        // (including multi-line raw strings) only ever sees real code.
+        let stripped = strip_cpp_comments(&raw_text);
+        let text: String = mask_literals(&stripped.chars().collect::<Vec<_>>())
+            .into_iter()
+            .collect();
+        // Enum-block state: entries are minted only inside an actual enum
+        // body. Assignment statements and other uppercase lines in function
+        // bodies are never enum entries.
+        let mut in_enum = false;
+        let mut pending_enum = false;
+        let mut enum_depth: i32 = 0;
+        fn process_entries(segment: &str, consts: &mut BTreeMap<String, i64>) {
+            // Preserve the historical minting domain (explicit ALL-CAPS
+            // entries only) but scope it to actual enum bodies: implicit
+            // enumerators and mixed-case names stay symbolic rather than
+            // expanding the pinned const table/IR by accident.
+            for entry in segment.split(',') {
+                let entry = entry.trim().trim_end_matches(';').trim();
+                if entry.is_empty() {
+                    continue;
+                }
+                let Some((name, expr)) = entry.split_once('=') else {
+                    continue;
+                };
+                let name = name.trim();
+                let all_caps = !name.is_empty()
+                    && name.chars().next().is_some_and(|c| c.is_ascii_uppercase() || c == '_')
+                    && name
+                        .chars()
+                        .all(|c| c.is_ascii_uppercase() || c.is_ascii_digit() || c == '_');
+                if !all_caps {
+                    continue;
+                }
+                if let Some(v) = eval_int_expr(expr, consts, 0) {
+                    consts.insert(name.to_string(), v);
+                }
+            }
+        }
+        for raw_line in text.lines() {
+            let line = raw_line.trim();
             // static constexpr <type> NAME = EXPR;
             if let Some(rest) = line.strip_prefix("static constexpr") {
                 if let Some(eq) = rest.find('=') {
                     let lhs: Vec<&str> = rest[..eq].split_whitespace().collect();
                     if let Some(name) = lhs.last() {
-                        if let Some(v) = eval_int_expr(&rest[eq + 1..], &consts, 0) {
-                            consts.insert(name.to_string(), v);
+                        if is_identifier(name) {
+                            if let Some(v) = eval_int_expr(&rest[eq + 1..], &consts, 0) {
+                                consts.insert(name.to_string(), v);
+                            }
                         }
                     }
                 }
+                continue;
             }
-            // enum entry: NAME = EXPR,
-            if line.starts_with(|c: char| c.is_ascii_uppercase() || c == '_') {
-                let cleaned = line.trim_end_matches(',');
-                if let Some((name, expr)) = cleaned.split_once('=') {
-                    let name = name.trim();
-                    if !name.is_empty()
-                        && name.chars().all(|c| c.is_ascii_uppercase() || c.is_ascii_digit() || c == '_')
-                    {
-                        if let Some(v) = eval_int_expr(expr, &consts, 0) {
-                            consts.insert(name.to_string(), v);
-                        }
-                    }
+            if in_enum {
+                let line_chars: Vec<char> = raw_line.chars().collect();
+                let (opens, closes, _first, last_close) = brace_positions(&line_chars);
+                let entry_end = if closes > 0 {
+                    last_close.unwrap_or(line_chars.len())
+                } else {
+                    line_chars.len()
+                };
+                let entry_text: String = line_chars[..entry_end].iter().collect();
+                process_entries(&entry_text, &mut consts);
+                enum_depth += opens - closes;
+                if enum_depth <= 0 {
+                    in_enum = false;
+                    enum_depth = 0;
                 }
+                continue;
+            }
+            if pending_enum
+                || line.starts_with("enum ")
+                || line.starts_with("enum\t")
+                || line == "enum"
+            {
+                let line_chars: Vec<char> = raw_line.chars().collect();
+                let (_opens, _closes, first_open, _last) = brace_positions(&line_chars);
+                // A '(' before the first '{' is a function declarator
+                // (`enum Mode get_mode() {`), not an enum body.
+                let first_paren = mask_literals(&line_chars)
+                    .iter()
+                    .position(|c| *c == '(');
+                if first_paren.is_some_and(|p| first_open.map_or(true, |o| p < o)) {
+                    pending_enum = false;
+                    continue;
+                }
+                if let Some(open) = first_open {
+                    pending_enum = false;
+                    let segment: Vec<char> = line_chars[open + 1..].to_vec();
+                    let (opens, closes, _fo, last_close) = brace_positions(&segment);
+                    let entry_end = if closes > 0 {
+                        last_close.unwrap_or(segment.len())
+                    } else {
+                        segment.len()
+                    };
+                    let entry_text: String = segment[..entry_end].iter().collect();
+                    process_entries(&entry_text, &mut consts);
+                    if closes > opens {
+                        in_enum = false;
+                        enum_depth = 0;
+                    } else {
+                        in_enum = true;
+                        enum_depth = opens - closes + 1;
+                    }
+                } else if line.contains(';') {
+                    // Opaque declaration (`enum class E : int;`) or a
+                    // terminated header: never consume a later brace line.
+                    pending_enum = false;
+                } else {
+                    pending_enum = true;
+                }
+                continue;
             }
         }
     }
@@ -5277,6 +5643,108 @@ mod tests {
             Some(i64::MIN),
             "i64::MIN literal"
         );
+    }
+
+    #[test]
+    fn const_table_ignores_comments_and_assignments() {
+        // Minimized counterexamples: commented-out constants and ordinary
+        // assignments must never be minted into the const table, while
+        // real static constexpr and explicit enum entries must resolve
+        // with C++ semantics (implicit enumerators stay symbolic).
+        let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("target/test-tmp")
+            .join(format!("consttable-{}", std::process::id()));
+        std::fs::create_dir_all(&root).unwrap();
+        let client_h = root.join("Client.h");
+        let client_cpp = root.join("Client.cpp");
+        std::fs::write(
+            &client_h,
+            r#"
+            // static constexpr int32_t LINE_FAKE = 0777;
+            /* static constexpr int32_t BLOCK_FAKE = 0777;
+               enum Fake { FAKE_ENUM = 5 }; */
+            static constexpr int32_t REAL_OCTAL = 0777;
+            static constexpr int32_t REAL_EXPR = REAL_OCTAL + 1;
+            enum class Mode : int {
+              MODE_A = 10,
+              MODE_B,
+              MODE_C = MODE_A + 5,
+              MODE_D
+            };
+            enum Single { SINGLE_A = 3, SINGLE_B };
+            enum class Opaque : int;
+            enum Delayed
+            { DELAYED_A = 7 };
+            enum E2 {
+              BRACE_OPEN = '{',
+              BRACE_B = 2
+            };
+            LEAK_FAKE = 777;
+            static constexpr int32_t SEP = 1'000; /*
+            static constexpr int32_t SEP_FAKE = 1;
+            */
+            static constexpr int32_t SEP_AFTER = 2;
+            static constexpr const char *NOTE = "/* not a comment */";
+            static constexpr int32_t AFTER_STRING = 42;
+            enum Mode2 { MODE_X = 1 };
+            enum Mode2 get_mode() {
+              RET_ASSIGN = 55;
+              return MODE_X;
+            }
+            static constexpr const char *RAW3 = R"(
+            static constexpr int32_t RAW_FAKE = 13;
+            )";
+            static constexpr int32_t RAW_AFTER = 5;
+            // static constexpr int32_t CONT_FAKE = 1; \
+            static constexpr int32_t CONT_FAKE2 = 2;
+            "#,
+        )
+        .unwrap();
+        std::fs::write(
+            &client_cpp,
+            r#"
+            void f() {
+              SOME_VAR = 123;
+              UPPER_ASSIGN = 0777;
+              OPAQUE_FAKE = 99;
+              STALE_FAKE = 55;
+            }
+            enum InCpp { CPP_ENUM = 7, CPP_NEXT };
+            static constexpr int32_t CPP_REAL = 9;
+            "#,
+        )
+        .unwrap();
+        let consts = const_table(&client_h, &client_cpp);
+        for fake in [
+            "LINE_FAKE", "BLOCK_FAKE", "FAKE_ENUM", "SOME_VAR", "UPPER_ASSIGN",
+            "OPAQUE_FAKE", "STALE_FAKE", "LEAK_FAKE", "SEP_FAKE", "BRACE_OPEN",
+            "RET_ASSIGN", "RAW_FAKE", "CONT_FAKE", "CONT_FAKE2",
+        ] {
+            assert!(!consts.contains_key(fake), "{fake} must not be minted: {consts:?}");
+        }
+        assert_eq!(consts.get("REAL_OCTAL"), Some(&511));
+        assert_eq!(consts.get("REAL_EXPR"), Some(&512));
+        assert_eq!(consts.get("MODE_A"), Some(&10));
+        assert_eq!(consts.get("MODE_C"), Some(&15), "explicit enum referencing earlier const");
+        assert_eq!(consts.get("SINGLE_A"), Some(&3));
+        assert_eq!(consts.get("CPP_ENUM"), Some(&7));
+        // Implicit enumerators stay symbolic (historical domain): they
+        // must not be minted with invented sequence values in this slice.
+        for implicit in ["MODE_B", "MODE_D", "SINGLE_B", "CPP_NEXT"] {
+            assert!(!consts.contains_key(implicit), "{implicit} implicit entry must stay symbolic");
+        }
+        assert_eq!(consts.get("CPP_REAL"), Some(&9));
+        assert_eq!(consts.get("AFTER_STRING"), Some(&42), "string literal must not start a comment");
+        assert_eq!(consts.get("DELAYED_A"), Some(&7), "split-header enum entry");
+        assert_eq!(consts.get("BRACE_B"), Some(&2), "enum survives brace char literal");
+        assert_eq!(consts.get("SEP"), Some(&1000), "digit separator is not a char literal");
+        assert_eq!(consts.get("SEP_AFTER"), Some(&2), "block comment after separator still stripped");
+        assert_eq!(consts.get("MODE_X"), Some(&1), "real enum before function definition");
+        assert_eq!(consts.get("RAW_AFTER"), Some(&5), "raw string interior is not code");
+        // CRLF-spliced // comment: continuation line stays commented.
+        let stripped = strip_cpp_comments("// fake \\\r\nCRLF_FAKE = 1;\nKEEP = 2;");
+        assert!(!stripped.contains("CRLF_FAKE"), "CRLF splice must continue comment: {stripped:?}");
+        assert!(stripped.contains("KEEP = 2"), "line after CRLF splice is code: {stripped:?}");
     }
 
     #[test]

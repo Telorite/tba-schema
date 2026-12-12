@@ -46,7 +46,11 @@ identical between the Python prototype and the Rust extractor).
    pointer casts fail closed rather than discarding the cast type);
    overflow, invalid shifts and division by zero fail closed to `None`
    instead of wrapping or panicking.
-   Unresolvable expressions stay symbolic in facts.
+   Scanning is comment-aware (line/block comments stripped outside
+   string/char literals), and enum entries are minted only inside
+   actual enum bodies (explicit ALL-CAPS entries; implicit enumerators
+   stay symbolic) — commented-out code and ordinary assignments never
+   enter the table. Unresolvable expressions stay symbolic in facts.
 3. **Helper classification**: every `Client::get_*`/`check_*`
    static (declaration lines in Client.h) is dumped and classified
    from body patterns: `clamp` -> Clamp, empty+Error400 ->
