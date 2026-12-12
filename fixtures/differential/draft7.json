@@ -143,8 +143,8 @@
     "id": "multiple-decimal",
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"multipleOf\":0.1}",
     "instance_json": "0.3",
-    "expected": true,
-    "rationale": "Mathematical quotient equals integer 3"
+    "expected": "unsupported",
+    "rationale": "Float-form multipleOf divisor is outside the exact-guard domain (Stage 1.6 unanimous policy)"
   },
   {
     "id": "additional-property",
@@ -164,15 +164,15 @@
     "id": "exponent-multiple",
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"multipleOf\":0.001}",
     "instance_json": "3e-3",
-    "expected": true,
-    "rationale": "Exponential-notation instance is an exact multiple (quotient 3)"
+    "expected": "unsupported",
+    "rationale": "Float-form multipleOf divisor is outside the exact-guard domain (Stage 1.6 unanimous policy)"
   },
   {
     "id": "nested-multiple",
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"price\":{\"multipleOf\":0.1}}}",
     "instance_json": "{\"price\":0.3}",
-    "expected": true,
-    "rationale": "Nested exact multiple (quotient 3)"
+    "expected": "unsupported",
+    "rationale": "Float-form multipleOf divisor is outside the exact-guard domain (Stage 1.6 unanimous policy)"
   },
   {
     "id": "pattern-additional",
@@ -185,8 +185,8 @@
     "id": "long-divisor-multiple",
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"multipleOf\":0.123456789012345678901234567890}",
     "instance_json": "0.123456789012345678901234567890",
-    "expected": true,
-    "rationale": "Long decimal divisor parsed exactly (no float round-trip); quotient is exactly 1"
+    "expected": "unsupported",
+    "rationale": "Float-form multipleOf divisor is outside the exact-guard domain (Stage 1.6 unanimous policy); integer-divisor exactness covered by huge-quotient-multiple"
   },
   {
     "id": "huge-quotient-multiple",

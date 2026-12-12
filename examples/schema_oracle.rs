@@ -157,7 +157,7 @@ fn walk_has_ref_or_float_bound(v: &serde_json::Value) -> (bool, bool) {
                     if k == "$ref" {
                         *has_ref = true;
                     }
-                    if BOUND_KEYS.contains(&k.as_str()) {
+                    if BOUND_KEYS.contains(&k.as_str()) || k == "multipleOf" {
                         if let serde_json::Value::Number(n) = val {
                             if n.is_f64() {
                                 *has_float_bound = true;
@@ -295,8 +295,10 @@ fn scan_numeric_tokens(text: &str) -> (bool, bool, bool) {
         let tok = &text[start..i];
         if is_float {
             out_float = true;
-            // Underflow: nonzero token collapsing to f64 zero.
-            let nonzero = tok.chars().any(|ch| ch.is_ascii_digit() && ch != '0');
+            // Underflow: nonzero MANTISSA collapsing to f64 zero
+            // (exponent digits alone do not make a token nonzero).
+            let mantissa_end = tok.find(['e', 'E']).unwrap_or(tok.len());
+            let nonzero = tok[..mantissa_end].chars().any(|ch| ch.is_ascii_digit() && ch != '0');
             let fval: f64 = tok.parse().unwrap_or(0.0);
             if nonzero && fval == 0.0 {
                 out_band = true;
@@ -316,7 +318,7 @@ fn numeric_unsupported(schema: &serde_json::Value, schema_line: &str, instance_l
     if has_ref || has_float_bound {
         return true;
     }
-    let (s_int, s_float, s_band) = scan_numeric_tokens(schema_line);
+    let (s_int, _s_float, s_band) = scan_numeric_tokens(schema_line);
     let (i_int, i_float, i_band) = scan_numeric_tokens(instance_line);
     if s_int || i_int || s_band || i_band {
         return true;

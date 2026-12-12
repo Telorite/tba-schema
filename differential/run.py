@@ -101,7 +101,7 @@ def _walk_keys(v, bound_float=None):
         for k, val in v.items():
             if k == "$ref":
                 has_ref = True
-            if k in BOUND_KEYS:
+            if k in BOUND_KEYS or k == "multipleOf":
                 has_bound = True
                 if isinstance(val, float):
                     has_float_bound = True
@@ -168,7 +168,7 @@ def _scan_tokens(text):
             dec = Decimal(tok)
             if dec != 0 and float(tok) == 0.0:
                 band = True
-            if abs(dec) >= _FLOAT_BAND:
+            if dec.copy_abs() >= _FLOAT_BAND:
                 band = True
         else:
             v = int(tok)

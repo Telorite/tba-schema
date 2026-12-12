@@ -710,9 +710,11 @@ provider output over frozen Bot API 10.5 HTML
   keywords, numeric tokens outside the i128 range, float
   magnitudes in the f64 ulp band below 2^127, float tokens
   underflowing to zero, or bound keywords combined with a
-  float-form instance token are Unsupported in every lane
-  (Stage 1.6 sentinel, never a rounded bool; scans are
-  string-aware and identical across lanes). Non-conjunctive
+  float-form instance token and float-form multipleOf
+  divisors are Unsupported in every lane (Stage 1.6
+  sentinel, never a rounded bool; scans are string-aware
+  and identical across lanes, with exact decimal band
+  comparison). Non-conjunctive
   anyOf/oneOf/not positions with plain integer bounds still
   delegate to f64 lanes (documented residual). Query-first Client-method callees now
   register as delegates (client-method set from
