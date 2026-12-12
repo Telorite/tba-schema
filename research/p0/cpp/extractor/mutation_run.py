@@ -189,7 +189,7 @@ MUTANTS = [
      'if full_mode_superset {',
      'if ret_refs.iter().any(|r| ref_name_match(r)) || full_mode_superset {', 1),
     ("M69-member-census-lookup-disabled", "src/main.rs",
-     'return member_census_lookup(member_stores, member_name);',
+     'return member_census_lookup(&member_census.stores, &member_census.poisoned, member_name);',
      'return None;', 1),
     ("M68-field-exact-credit-revert", "src/bin/compare.rs",
      '} else if field_exact_match || field_superset {',

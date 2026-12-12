@@ -1926,10 +1926,25 @@ fn handler_facts_from_objs_cm(
     // Composite subtrees (nested make_object payloads, delegate
     // calls) trace to None - their first variable is a
     // sub-component, not the positional field identity.
+    /// Dump-local member assignment census (S1.4).
+    /// `stores`: unconditional `this`-receiver assignments by
+    /// member name (traced origins). `poisoned`: member names
+    /// with any non-proving store form in the dump (other
+    /// receiver, compound assignment, conditional branch,
+    /// non-`operator=` operator call) - reads stay Unknown.
+    struct MemberCensus {
+        stores: HashMap<String, Vec<Option<String>>>,
+        poisoned: std::collections::HashSet<String>,
+    }
+
     fn member_census_lookup(
         stores: &HashMap<String, Vec<Option<String>>>,
+        poisoned: &std::collections::HashSet<String>,
         member: &str,
     ) -> Option<String> {
+        if poisoned.contains(member) {
+            return None;
+        }
         // Assignment-aware ValueOrigin for member reads: proven
         // only when the dump contains at least one store to this
         // member and every store is proven-independent (literal)
@@ -1972,7 +1987,7 @@ fn handler_facts_from_objs_cm(
         arg: &Value,
         var_field: &HashMap<String, String>,
         arg_literal: &dyn Fn(&Value) -> Option<String>,
-        member_stores: &HashMap<String, Vec<Option<String>>>,
+        member_census: &MemberCensus,
     ) -> Option<String> {
         fn unwrap<'a>(mut v: &'a Value) -> &'a Value {
             loop {
@@ -2042,7 +2057,22 @@ fn handler_facts_from_objs_cm(
             // independence. Dump-local assignment census
             // (member_stores) can prove or forward a member
             // only when every in-dump store agrees.
-            return member_census_lookup(member_stores, member_name);
+            // Only `this`-receiver reads resolve through the
+            // census; other-object member reads stay Unknown.
+            let recv_is_this = root
+                .get("inner")
+                .and_then(|i| i.as_array())
+                .and_then(|a| a.first())
+                .map(|obj| {
+                    let mut sub = Vec::new();
+                    walk(obj, &mut sub);
+                    sub.iter().any(|x| kind(x) == "CXXThisExpr")
+                })
+                .unwrap_or(false);
+            if !recv_is_this {
+                return None;
+            }
+            return member_census_lookup(&member_census.stores, &member_census.poisoned, member_name);
         }
         if kind(root) == "DeclRefExpr" {
             if let Some(rname) = decl_ref_name(root) {
@@ -2075,7 +2105,7 @@ fn handler_facts_from_objs_cm(
                     .and_then(|k| k.as_str())
                     == Some("FieldDecl");
                 if is_field {
-                    return member_census_lookup(member_stores, &rname);
+                    return member_census_lookup(&member_census.stores, &member_census.poisoned, &rname);
                 }
             }
             return None;
@@ -2088,7 +2118,7 @@ fn handler_facts_from_objs_cm(
             if let Some(cn) = callee_name(root) {
                 if cn.contains("to_double") || cn.contains("to_integer") || cn == "move" {
                     if let Some(inner_arg) = root.get("inner").and_then(|i| i.as_array()).and_then(|a| a.get(1)) {
-                        return trace_arg_rec(inner_arg, var_field, arg_literal, member_stores);
+                        return trace_arg_rec(inner_arg, var_field, arg_literal, member_census);
                     }
                 }
                 // Member .str() on a bound var: trace the object var.
@@ -2114,14 +2144,28 @@ fn handler_facts_from_objs_cm(
         }
         None
     }
-    // Member-store census (S1.4): every assignment to a member
-    // field in this dump, keyed by member name, with the RHS
-    // traced through var_field/arg_literal only (member reads
-    // inside RHS stay Unknown - one-level census, conservative).
-    let member_stores: HashMap<String, Vec<Option<String>>> = {
-        let empty_stores: HashMap<String, Vec<Option<String>>> = HashMap::new();
+    // Member-store census (S1.4): assignments to member fields
+    // in this dump, classified by receiver (only implicit/explicit
+    // `this` counts), conditionality (stores under if/loops/
+    // conditional expressions poison the member), and store form
+    // (plain `=`/ctor-init record; compound assignments,
+    // non-assignment operator calls and other-receiver stores
+    // poison). RHS origins traced through var_field/arg_literal
+    // only (member reads inside RHS stay Unknown - conservative).
+    let member_census: MemberCensus = {
         let mut stores: HashMap<String, Vec<Option<String>>> = HashMap::new();
-        let member_name_of = |lhs: &Value| -> Option<String> {
+        let mut poisoned: std::collections::HashSet<String> = std::collections::HashSet::new();
+        let empty_census = MemberCensus {
+            stores: HashMap::new(),
+            poisoned: std::collections::HashSet::new(),
+        };
+        fn subtree_has_this(v: &Value) -> bool {
+            let mut sub = Vec::new();
+            walk(v, &mut sub);
+            sub.iter().any(|x| kind(x) == "CXXThisExpr")
+        }
+        // Classify an LHS: Some((member_name, is_this_receiver)).
+        fn lhs_class(lhs: &Value) -> Option<(String, bool)> {
             let mut cur = lhs;
             loop {
                 match kind(cur) {
@@ -2141,65 +2185,186 @@ fn handler_facts_from_objs_cm(
                                     .and_then(|v| v.as_str())
                             })
                             .unwrap_or("");
-                        return if n.is_empty() { None } else { Some(n.to_string()) };
+                        if n.is_empty() {
+                            return None;
+                        }
+                        let is_this = cur
+                            .get("inner")
+                            .and_then(|i| i.as_array())
+                            .and_then(|a| a.first())
+                            .map(subtree_has_this)
+                            .unwrap_or(false);
+                        return Some((n.to_string(), is_this));
+                    }
+                    "DeclRefExpr" => {
+                        let is_field = cur
+                            .get("referencedDecl")
+                            .and_then(|r| r.get("kind"))
+                            .and_then(|k| k.as_str())
+                            == Some("FieldDecl");
+                        if !is_field {
+                            return None;
+                        }
+                        let n = decl_ref_name(cur)?;
+                        return Some((n, true));
                     }
                     _ => return None,
                 }
             }
-        };
-        for n in &nodes {
-            match kind(n) {
-                "BinaryOperator"
-                    if n.get("opcode").and_then(|v| v.as_str()) == Some("=") =>
-                {
-                    let inner = n.get("inner").and_then(|i| i.as_array());
-                    if let (Some(lhs), Some(rhs)) = (
-                        inner.and_then(|a| a.first()),
-                        inner.and_then(|a| a.last()),
-                    ) {
-                        if let Some(member) = member_name_of(lhs) {
-                            stores
-                                .entry(member)
-                                .or_default()
-                                .push(trace_arg_rec(rhs, &var_field, &arg_literal, &empty_stores));
-                        }
-                    }
+        }
+        fn record(
+            stores: &mut HashMap<String, Vec<Option<String>>>,
+            poisoned: &mut std::collections::HashSet<String>,
+            lhs: &Value,
+            rhs: &Value,
+            conditional: bool,
+            var_field: &HashMap<String, String>,
+            arg_literal: &dyn Fn(&Value) -> Option<String>,
+            empty_census: &MemberCensus,
+        ) {
+            if let Some((name, is_this)) = lhs_class(lhs) {
+                if conditional || !is_this {
+                    poisoned.insert(name);
+                } else {
+                    stores
+                        .entry(name)
+                        .or_default()
+                        .push(trace_arg_rec(rhs, var_field, arg_literal, empty_census));
                 }
-                "CXXOperatorCallExpr" => {
-                    let inner = n.get("inner").and_then(|i| i.as_array());
-                    if let Some(parts) = inner {
-                        if parts.len() >= 3 {
-                            if let Some(member) = member_name_of(&parts[1]) {
-                                stores
-                                    .entry(member)
-                                    .or_default()
-                                    .push(trace_arg_rec(&parts[2], &var_field, &arg_literal, &empty_stores));
+            }
+        }
+        fn census_walk(
+            v: &Value,
+            conditional: bool,
+            stores: &mut HashMap<String, Vec<Option<String>>>,
+            poisoned: &mut std::collections::HashSet<String>,
+            var_field: &HashMap<String, String>,
+            arg_literal: &dyn Fn(&Value) -> Option<String>,
+            empty_census: &MemberCensus,
+        ) {
+            match v {
+                Value::Object(_) => {
+                    let k = kind(v);
+                    let inner: Vec<&Value> = v
+                        .get("inner")
+                        .and_then(|i| i.as_array())
+                        .map(|a| a.iter().collect())
+                        .unwrap_or_default();
+                    // Store forms.
+                    match k {
+                        "BinaryOperator" => {
+                            let op = v.get("opcode").and_then(|o| o.as_str()).unwrap_or("");
+                            if op == "=" {
+                                if let (Some(lhs), Some(rhs)) = (inner.first(), inner.last()) {
+                                    record(stores, poisoned, lhs, rhs, conditional, var_field, arg_literal, empty_census);
+                                }
+                            } else if op.ends_with('=') {
+                                if let Some(lhs) = inner.first() {
+                                    if let Some((name, _)) = lhs_class(lhs) {
+                                        poisoned.insert(name);
+                                    }
+                                }
+                            }
+                        }
+                        "UnaryOperator" => {
+                            let op = v.get("opcode").and_then(|o| o.as_str()).unwrap_or("");
+                            if op == "++" || op == "--" {
+                                if let Some(operand) = inner.first() {
+                                    if let Some((name, _)) = lhs_class(operand) {
+                                        poisoned.insert(name);
+                                    }
+                                }
+                            }
+                        }
+                        "CXXOperatorCallExpr" => {
+                            let is_assign = inner.first().is_some_and(|cal| {
+                                let mut csub = Vec::new();
+                                walk(cal, &mut csub);
+                                csub.iter().any(|x| {
+                                    kind(x) == "DeclRefExpr"
+                                        && decl_ref_name(x).as_deref() == Some("operator=")
+                                })
+                            });
+                            if is_assign {
+                                if let (Some(lhs), Some(rhs)) = (inner.get(1), inner.get(2)) {
+                                    record(stores, poisoned, lhs, rhs, conditional, var_field, arg_literal, empty_census);
+                                }
+                            } else if let Some(lhs) = inner.get(1) {
+                                if let Some((name, _)) = lhs_class(lhs) {
+                                    poisoned.insert(name);
+                                }
+                            }
+                        }
+                        "CXXCtorInitializer" => {
+                            let name = v
+                                .get("anyInit")
+                                .and_then(|a| a.get("name"))
+                                .and_then(|x| x.as_str())
+                                .unwrap_or("");
+                            if !name.is_empty() && !conditional {
+                                if let Some(init) = inner.first() {
+                                    stores
+                                        .entry(name.to_string())
+                                        .or_default()
+                                        .push(trace_arg_rec(init, var_field, arg_literal, empty_census));
+                                }
+                            } else if !name.is_empty() {
+                                poisoned.insert(name.to_string());
+                            }
+                        }
+                        _ => {}
+                    }
+                    // Recurse with conditional context.
+                    let child_conditional = |idx: usize, k: &str| -> bool {
+                        match k {
+                            "IfStmt" => idx >= 1,
+                            "ConditionalOperator" => idx >= 1,
+                            "WhileStmt" => idx >= 1,
+                            "DoStmt" => idx == 0,
+                            "ForStmt" => idx >= 1,
+                            "SwitchStmt" => idx >= 1,
+                            _ => false,
+                        }
+                    };
+                    if let Value::Object(m) = v {
+                        for (key, child) in m.iter() {
+                            if key == "inner" {
+                                if let Value::Array(a) = child {
+                                    for (idx, item) in a.iter().enumerate() {
+                                        census_walk(
+                                            item,
+                                            conditional || child_conditional(idx, k),
+                                            stores,
+                                            poisoned,
+                                            var_field,
+                                            arg_literal,
+                                            empty_census,
+                                        );
+                                    }
+                                } else {
+                                    census_walk(child, conditional, stores, poisoned, var_field, arg_literal, empty_census);
+                                }
+                            } else {
+                                census_walk(child, conditional, stores, poisoned, var_field, arg_literal, empty_census);
                             }
                         }
                     }
                 }
-                "CXXCtorInitializer" => {
-                    let name = n
-                        .get("anyInit")
-                        .and_then(|a| a.get("name"))
-                        .and_then(|v| v.as_str())
-                        .unwrap_or("");
-                    if !name.is_empty() {
-                        if let Some(init) = n.get("inner").and_then(|i| i.as_array()).and_then(|a| a.first()) {
-                            stores
-                                .entry(name.to_string())
-                                .or_default()
-                                .push(trace_arg_rec(init, &var_field, &arg_literal, &empty_stores));
-                        }
+                Value::Array(a) => {
+                    for item in a {
+                        census_walk(item, conditional, stores, poisoned, var_field, arg_literal, empty_census);
                     }
                 }
                 _ => {}
             }
         }
-        stores
+        for obj in objs {
+            census_walk(obj, false, &mut stores, &mut poisoned, &var_field, &arg_literal, &empty_census);
+        }
+        MemberCensus { stores, poisoned }
     };
     let trace_arg = |arg: &Value| -> Option<String> {
-        trace_arg_rec(arg, &var_field, &arg_literal, &member_stores)
+        trace_arg_rec(arg, &var_field, &arg_literal, &member_census)
     };
     let make_object_ctor = |v: &Value| -> Option<String> {
         let qt = v
@@ -5860,7 +6025,7 @@ void Client::answer_only(PromisedQueryPtr query) {
         // assignment census: literal stores prove independence,
         // arg stores forward, mixed/no stores stay Unknown.
         let member = |name: &str| {
-            json!({"kind": "MemberExpr", "name": name, "inner": [declref("this_obj")]})
+            json!({"kind": "MemberExpr", "name": name, "inner": [{"kind": "CXXThisExpr"}]})
         };
         let store = |name: &str, rhs: Value| {
             json!({"kind": "BinaryOperator", "opcode": "=", "inner": [member(name), rhs]})
@@ -5894,6 +6059,32 @@ void Client::answer_only(PromisedQueryPtr query) {
         assert_eq!(field("getArgField"), Some(Some("url".to_string())), "arg store forwards the documented arg");
         assert_eq!(field("getMixedField"), Some(None), "mixed stores stay Unknown");
         assert_eq!(field("getNoStoreField"), Some(None), "no in-dump store stays Unknown");
+        // Receiver identity: a literal store to ANOTHER object's
+        // same-name member must not prove this-> member.
+        let other_member = |name: &str| {
+            json!({"kind": "MemberExpr", "name": name, "inner": [declref("other_obj")]})
+        };
+        let fixture2 = vec![json!({"kind": "CXXMethodDecl", "name": "process_y", "inner": [
+            {"kind": "ParmVarDecl", "name": "query", "type": {"qualType": "Query *"}},
+            {"kind": "CompoundStmt", "inner": [
+                json!({"kind": "BinaryOperator", "opcode": "=", "inner": [other_member("recv_lit_"), intlit("7")]}),
+                json!({"kind": "BinaryOperator", "opcode": "+=", "inner": [member("comp_"), call("arg", vec![declref("query"), strlit("url")])]}),
+                store("comp_", intlit("1")),
+                json!({"kind": "IfStmt", "inner": [
+                    call("arg", vec![declref("query"), strlit("flag")]),
+                    json!({"kind": "CompoundStmt", "inner": [store("cond_", intlit("3"))]})
+                ]}),
+                send("getRecvLit", member("recv_lit_")),
+                send("getComp", member("comp_")),
+                send("getCond", member("cond_"))
+            ]}
+        ]})];
+        let facts2 = handler_facts_from_objs(&fixture2, &HashMap::new(), &BTreeMap::new(), &|_| None);
+        let field2 = |ctor: &str| facts2.primary_constructions.iter().find(|c| c.ctor == ctor)
+            .map(|c| c.fields.first().cloned()).unwrap_or_else(|| panic!("missing {ctor}"));
+        assert_eq!(field2("getRecvLit"), Some(None), "other-receiver store must not prove this member");
+        assert_eq!(field2("getComp"), Some(None), "compound-assignment store poisons the census");
+        assert_eq!(field2("getCond"), Some(None), "conditional-only store poisons the census");
     }
 
     #[test]

@@ -396,6 +396,10 @@ fn predicate_holds(ctx: &Ctx, method_norm: &str, field: &str, prop: &str, rule: 
                 && ctx.obs_methods.get(method_norm).is_some_and(|m| {
                     m.get("closure_closed").and_then(|v| v.as_bool()) == Some(true)
                         && m.get("handler_dump_ok").and_then(|v| v.as_bool()) == Some(true)
+                        && m.get("unresolved_delegates")
+                            .and_then(|v| v.as_array())
+                            .map(|a| a.is_empty())
+                            .unwrap_or(true)
                 })
                 && refs.iter().any(|r| r == "attestation:method-closed")
         }
@@ -927,6 +931,10 @@ fn main() {
                     let ok = obs_methods.get(&mkey).is_some_and(|m| {
                         m.get("closure_closed").and_then(|v| v.as_bool()) == Some(true)
                             && m.get("handler_dump_ok").and_then(|v| v.as_bool()) == Some(true)
+                            && m.get("unresolved_delegates")
+                                .and_then(|v| v.as_array())
+                                .map(|a| a.is_empty())
+                                .unwrap_or(true)
                     });
                     if !ok {
                         violations.push(format!("{lbl}: attestation:method-closed but method closure not attested in observed IR"));

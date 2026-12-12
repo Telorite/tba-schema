@@ -2167,11 +2167,6 @@ fn arg_properties(
     } else {
         vec!["attestation:incomplete".to_string()]
     };
-    let method_attestation_refs: Vec<String> = if method_complete {
-        vec!["attestation:method-closed".to_string()]
-    } else {
-        attestation_refs.clone()
-    };
     let doc_present = da.is_some();
     // presence: direct reads prove presence; downstream-only reads
     // are shared-delegate attributions (weaker evidence).
