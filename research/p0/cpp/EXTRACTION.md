@@ -36,6 +36,16 @@ identical between the Python prototype and the Rust extractor).
    comparator's manual layer, not the table walk.
 2. **Const table**: `static constexpr` int constants in Client.h
    with a small evaluator (arithmetic, shifts, earlier consts).
+   The evaluator preserves C++ integer-literal semantics: leading-zero
+   octal (`0777` = 511, never decimal 777; `08` invalid), `0b`/`0x`
+   forms, valid `l`/`ll` suffixes (unsigned-suffixed literals and
+   invalid suffix grammar fail closed in this signed evaluator), digit
+   separators between digits, unary-sign const refs, and only
+   value-preserving casts (guaranteed-64-bit signed family by identity,
+   `int`/`int32_t` range-checked; narrowing/unsigned/bool/floating/
+   pointer casts fail closed rather than discarding the cast type);
+   overflow, invalid shifts and division by zero fail closed to `None`
+   instead of wrapping or panicking.
    Unresolvable expressions stay symbolic in facts.
 3. **Helper classification**: every `Client::get_*`/`check_*`
    static (declaration lines in Client.h) is dumped and classified

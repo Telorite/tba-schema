@@ -297,6 +297,82 @@ impl Ctx {
 
 // ---------- const table (Client.h textual, evaluated) ----------
 
+fn parse_int_literal(t: &str) -> Option<i64> {
+    // C++ integer-literal semantics: suffixes (u/l/ll, any case), digit
+    // separators ('), binary (0b), hex (0x), and octal (leading 0) forms.
+    // A leading-zero token containing 8/9 is invalid C++, never decimal.
+    let (neg, rest) = match t.strip_prefix('-') {
+        Some(r) => (true, r),
+        None => (false, t.strip_prefix('+').unwrap_or(t)),
+    };
+    if rest.is_empty() || !rest.as_bytes()[0].is_ascii_digit() {
+        return None;
+    }
+    // Digit separators must sit between digits of the literal's base
+    // (reject `100'`, `1''000`, and separator-before-suffix `100'u`).
+    let is_hex = rest.starts_with("0x") || rest.starts_with("0X");
+    let digit_ok = |c: char| {
+        if is_hex { c.is_ascii_hexdigit() } else { c.is_ascii_digit() }
+    };
+    let rest_chars: Vec<char> = rest.chars().collect();
+    for (idx, ch) in rest_chars.iter().enumerate() {
+        if *ch == '\'' {
+            let prev_ok = idx > 0 && digit_ok(rest_chars[idx - 1]);
+            let next_ok = idx + 1 < rest_chars.len() && digit_ok(rest_chars[idx + 1]);
+            if !prev_ok || !next_ok {
+                return None;
+            }
+        }
+    }
+    // Suffix grammar: [u](l|ll) | (l|ll)[u], case-insensitive letters.
+    // Unsigned-suffixed literals fail closed (None): this evaluator is
+    // signed-i64 only, and unsigned wrap semantics (e.g. `-1u`, `1u-2`)
+    // must never be silently reinterpreted as signed values.
+    let suffix_start = rest
+        .char_indices()
+        .rev()
+        .find(|(_idx, c)| !matches!(c, 'u' | 'U' | 'l' | 'L'))
+        .map(|(idx, c)| idx + c.len_utf8())
+        .unwrap_or(0);
+    let suffix = &rest[suffix_start..];
+    let suffix_lower = suffix.to_ascii_lowercase();
+    if !suffix.is_empty() {
+        if !matches!(suffix_lower.as_str(), "u" | "l" | "ll" | "ul" | "lu" | "ull" | "llu") {
+            return None;
+        }
+        if suffix_lower.contains('u') {
+            return None;
+        }
+    }
+    let cleaned: String = rest[..suffix_start]
+        .chars()
+        .filter(|c| *c != '\'')
+        .collect();
+    if cleaned.is_empty() {
+        return None;
+    }
+    let magnitude: i128 = if let Some(hex) = cleaned
+        .strip_prefix("0x")
+        .or_else(|| cleaned.strip_prefix("0X"))
+    {
+        i128::from_str_radix(hex, 16).ok()?
+    } else if let Some(bin) = cleaned
+        .strip_prefix("0b")
+        .or_else(|| cleaned.strip_prefix("0B"))
+    {
+        i128::from_str_radix(bin, 2).ok()?
+    } else if cleaned.len() > 1 && cleaned.starts_with('0') {
+        if !cleaned.bytes().all(|b| (b'0'..=b'7').contains(&b)) {
+            return None;
+        }
+        i128::from_str_radix(&cleaned, 8).ok()?
+    } else {
+        cleaned.parse::<i128>().ok()?
+    };
+    let signed = if neg { -magnitude } else { magnitude };
+    i64::try_from(signed).ok()
+}
+
 fn eval_int_expr(expr: &str, consts: &BTreeMap<String, i64>, depth: usize) -> Option<i64> {
     if depth > 8 {
         return None;
@@ -312,22 +388,46 @@ fn eval_int_expr(expr: &str, consts: &BTreeMap<String, i64>, depth: usize) -> Op
             match bytes[i] {
                 '(' => parens += 1,
                 ')' => parens -= 1,
-                '<' | '>' if parens == 0 && bytes[i] == bytes[i + 1] => {
+                '<' | '>' if parens == 0 && i + 1 < bytes.len() && bytes[i] == bytes[i + 1] => {
                     let l: String = bytes[..i].iter().collect();
                     let r: String = bytes[i + 2..].iter().collect();
-                    if let (Some(a), Some(b)) = (
-                        eval_int_expr(&l, consts, depth + 1),
-                        eval_int_expr(&r, consts, depth + 1),
-                    ) {
-                        return Some(if bytes[i] == '<' { a << b } else { a >> b });
+                    let (a, b) = (
+                        eval_int_expr(&l, consts, depth + 1)?,
+                        eval_int_expr(&r, consts, depth + 1)?,
+                    );
+                    let shift = u32::try_from(b).ok()?;
+                    if shift >= 64 {
+                        return None;
                     }
-                    return None;
+                    return if bytes[i] == '<' {
+                        // checked_shl only validates the amount; go through
+                        // i128 so left-shift value overflow fails closed.
+                        (a as i128)
+                            .checked_shl(shift)
+                            .and_then(|v| i64::try_from(v).ok())
+                    } else {
+                        a.checked_shr(shift)
+                    };
                 }
                 _ => {}
             }
         }
     }
-    // lowest precedence: + -
+    // lowest precedence: + - (binary only: previous non-space token must be
+    // an operand end, so unary signs in `5--3` / `5*-3` are not split points)
+    let is_binary_at = |bytes: &[char], i: usize| -> bool {
+        if i == 0 {
+            return false;
+        }
+        let mut j = i - 1;
+        while bytes[j].is_whitespace() {
+            if j == 0 {
+                return false;
+            }
+            j -= 1;
+        }
+        bytes[j].is_ascii_alphanumeric() || bytes[j] == '_' || bytes[j] == ')'
+    };
     let mut level = None;
     let mut parens = 0i32;
     let bytes: Vec<char> = expr.chars().collect();
@@ -335,7 +435,7 @@ fn eval_int_expr(expr: &str, consts: &BTreeMap<String, i64>, depth: usize) -> Op
         match bytes[i] {
             '(' => parens += 1,
             ')' => parens -= 1,
-            '+' | '-' if parens == 0 && i > 0 => {
+            '+' | '-' if parens == 0 && is_binary_at(&bytes, i) => {
                 level = Some((i, bytes[i]));
                 break;
             }
@@ -349,7 +449,7 @@ fn eval_int_expr(expr: &str, consts: &BTreeMap<String, i64>, depth: usize) -> Op
             eval_int_expr(&l, consts, depth + 1)?,
             eval_int_expr(&r, consts, depth + 1)?,
         );
-        return Some(if op == '+' { a + b } else { a - b });
+        return if op == '+' { a.checked_add(b) } else { a.checked_sub(b) };
     }
     let mut level = None;
     let mut parens = 0i32;
@@ -371,19 +471,75 @@ fn eval_int_expr(expr: &str, consts: &BTreeMap<String, i64>, depth: usize) -> Op
             eval_int_expr(&l, consts, depth + 1)?,
             eval_int_expr(&r, consts, depth + 1)?,
         );
-        return Some(if op == '*' { a * b } else if b != 0 { a / b } else { return None });
+        return if op == '*' { a.checked_mul(b) } else { a.checked_div(b) };
     }
     let t = expr.trim();
-    if t.starts_with('(') && t.ends_with(')') {
-        return eval_int_expr(&t[1..t.len() - 1], consts, depth + 1);
+    if t.starts_with('(') {
+        // Strip one fully-wrapping parenthesis layer only when the opening
+        // paren closes exactly at the end (not `(1)+(2)`).
+        let mut depth_parens = 0i32;
+        let mut wraps = false;
+        for (idx, ch) in t.char_indices() {
+            match ch {
+                '(' => depth_parens += 1,
+                ')' => {
+                    depth_parens -= 1;
+                    if depth_parens == 0 {
+                        // Only the FIRST return to depth 0 may wrap the
+                        // whole expression (else `(long)(1+2)` mis-strips).
+                        wraps = idx == t.len() - 1;
+                        break;
+                    }
+                }
+                _ => {}
+            }
+        }
+        if wraps && depth_parens == 0 {
+            return eval_int_expr(&t[1..t.len() - 1], consts, depth + 1);
+        }
+        // C-style cast of a constant expression: only value-preserving
+        // casts are evaluated — the guaranteed-64-bit signed family
+        // (int64_t/long long, and `long` on the pinned LP64 server
+        // targets) by identity, and int32-family casts only when the
+        // operand fits i32. Every other cast (narrowing, unsigned,
+        // bool, floating, pointer, unknown type) fails closed to None
+        // instead of discarding the cast type and minting a wrong value.
+        if let Some(close) = t.find(')') {
+            let inner = &t[1..close];
+            let rest = t[close + 1..].trim();
+            let type_like = !inner.trim().is_empty()
+                && inner.chars().all(|c| {
+                    c.is_ascii_alphanumeric()
+                        || matches!(c, '_' | ':' | ' ' | '<' | '>' | ',' | '&' | '*')
+                })
+                && !inner.trim().starts_with(|c: char| c.is_ascii_digit());
+            if type_like && !rest.is_empty() {
+                let normalized = inner.split_whitespace().collect::<Vec<_>>().join(" ");
+                let operand = eval_int_expr(rest, consts, depth + 1)?;
+                return match normalized.as_str() {
+                    "int64_t" | "long long" | "long long int" | "signed long long"
+                    | "__int64" | "long" | "long int" | "signed long" => Some(operand),
+                    "int32_t" | "int" | "signed int" | "signed" => {
+                        i32::try_from(operand).ok().map(i64::from)
+                    }
+                    _ => None,
+                };
+            }
+        }
+        return None;
     }
-    if let Ok(v) = t.parse::<i64>() {
-        return Some(v);
+    if let Some(name) = t.strip_prefix('-') {
+        if let Some(v) = consts.get(name.trim()).copied() {
+            return v.checked_neg();
+        }
     }
-    if t.starts_with("0x") {
-        if let Ok(v) = i64::from_str_radix(&t[2..], 16) {
+    if let Some(name) = t.strip_prefix('+') {
+        if let Some(v) = consts.get(name.trim()).copied() {
             return Some(v);
         }
+    }
+    if let Some(v) = parse_int_literal(t) {
+        return Some(v);
     }
     consts.get(t).copied()
 }
@@ -5073,6 +5229,54 @@ mod tests {
         assert!(!is_query_type("td::vector<object_ptr<td_api::InputInlineQueryResult>>"));
         assert!(!is_query_type("int64"));
         assert!(!is_query_type(""));
+    }
+
+    #[test]
+    fn eval_int_expr_preserves_cpp_integer_semantics() {
+        // Minimized counterexamples from the extraction audit: C++ octal
+        // literals must not be read as decimal, suffixed/binary/separated
+        // literals must not be silently omitted, and overflowing/shift-
+        // invalid expressions must fail closed (None), never panic/wrap.
+        let mut consts: BTreeMap<String, i64> = BTreeMap::new();
+        consts.insert("BASE".to_string(), 100);
+        consts.insert("NEG".to_string(), -5);
+        assert_eq!(eval_int_expr("0777", &consts, 0), Some(511), "octal 0777");
+        assert_eq!(eval_int_expr("08", &consts, 0), None, "invalid octal");
+        assert_eq!(eval_int_expr("0b1010", &consts, 0), Some(10), "binary");
+        assert_eq!(eval_int_expr("100LL", &consts, 0), Some(100), "LL suffix");
+        assert_eq!(eval_int_expr("0xFFu", &consts, 0), None, "unsigned suffix fails closed (signed evaluator)");
+        assert_eq!(eval_int_expr("-1u", &consts, 0), None, "negated unsigned literal must not wrap to -1");
+        assert_eq!(eval_int_expr("1u - 2", &consts, 0), None, "unsigned arithmetic must not wrap to -1");
+        assert_eq!(eval_int_expr("42UU", &consts, 0), None, "invalid suffix grammar");
+        assert_eq!(eval_int_expr("42LLL", &consts, 0), None, "invalid suffix grammar");
+        assert_eq!(eval_int_expr("1'000'000", &consts, 0), Some(1_000_000), "digit separators");
+        assert_eq!(eval_int_expr("BASE + 0777", &consts, 0), Some(611), "const + octal");
+        assert_eq!(eval_int_expr("-NEG", &consts, 0), Some(5), "unary minus const ref");
+        assert_eq!(eval_int_expr("5--3", &consts, 0), Some(8), "binary minus unary minus");
+        assert_eq!(eval_int_expr("(int64_t)42", &consts, 0), Some(42), "simple cast");
+        assert_eq!(eval_int_expr("(uint8_t)300", &consts, 0), None, "narrowing cast must not discard type");
+        assert_eq!(eval_int_expr("(bool)42", &consts, 0), None, "bool cast fails closed");
+        assert_eq!(eval_int_expr("(double)7 / 2", &consts, 0), None, "floating cast fails closed");
+        assert_eq!(eval_int_expr("(int32_t)2147483648LL", &consts, 0), None, "int32 cast range check");
+        assert_eq!(eval_int_expr("(int)42", &consts, 0), Some(42), "int32 cast in range");
+        assert_eq!(eval_int_expr("1 << 62", &consts, 0), Some(1i64 << 62), "valid shift");
+        assert_eq!(eval_int_expr("1 << 64", &consts, 0), None, "shift overflow fails closed");
+        assert_eq!(eval_int_expr("2 << 62", &consts, 0), None, "left-shift value overflow fails closed");
+        assert_eq!(eval_int_expr("1 << 63", &consts, 0), None, "left-shift into sign bit fails closed");
+        assert_eq!(eval_int_expr("(long)(1 + 2)", &consts, 0), Some(3), "cast of parenthesized");
+        assert_eq!(eval_int_expr("(int64_t)(42)", &consts, 0), Some(42), "cast of parenthesized atom");
+        assert_eq!(eval_int_expr("100'", &consts, 0), None, "trailing digit separator invalid");
+        assert_eq!(eval_int_expr("1''000", &consts, 0), None, "doubled digit separator invalid");
+        assert_eq!(eval_int_expr("100'u", &consts, 0), None, "separator before suffix invalid");
+        assert_eq!(eval_int_expr("0xFF'FF", &consts, 0), Some(65535), "hex digit separators");
+        assert_eq!(eval_int_expr("0 << 64", &consts, 0), None, "shift amount >=64 invalid even for zero");
+        assert_eq!(eval_int_expr("9223372036854775807 + 1", &consts, 0), None, "add overflow fails closed");
+        assert_eq!(eval_int_expr("10 / 0", &consts, 0), None, "division by zero fails closed");
+        assert_eq!(
+            eval_int_expr("-9223372036854775808", &consts, 0),
+            Some(i64::MIN),
+            "i64::MIN literal"
+        );
     }
 
     #[test]
