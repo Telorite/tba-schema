@@ -1230,9 +1230,14 @@ fn main() {
                                     .map(|a| a.is_empty())
                                     .unwrap_or(false)
                         });
-                        let att_ok = ref_strs.iter().any(|r| r == "attestation:closed")
-                            || (method_closed_ok
-                                && ref_strs.iter().any(|r| r == "attestation:method-closed"));
+                        let att_ok = if verdict == "Equal" {
+                            method_closed_ok
+                                && ref_strs.iter().any(|r| r == "attestation:method-closed")
+                        } else {
+                            ref_strs.iter().any(|r| r == "attestation:closed")
+                                || (method_closed_ok
+                                    && ref_strs.iter().any(|r| r == "attestation:method-closed"))
+                        };
                         if !(any_read && !has_file_read && att_ok) {
                             violations.push(format!("{lbl}: multipart.negative-attested predicate does not hold"));
                         }
@@ -1282,6 +1287,10 @@ fn main() {
                         let ok = obs_methods.get(&mkey).is_some_and(|m| {
                             m.get("closure_closed").and_then(|v| v.as_bool()) == Some(true)
                                 && m.get("handler_dump_ok").and_then(|v| v.as_bool()) == Some(true)
+                                && m.get("unresolved_delegates")
+                                    .and_then(|v| v.as_array())
+                                    .map(|a| a.is_empty())
+                                    .unwrap_or(false)
                         });
                         if !ok {
                             violations.push(format!("{lbl}: attestation:method-closed but method closure not attested in observed IR"));
