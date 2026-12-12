@@ -1,0 +1,864 @@
+// SPDX-License-Identifier: MIT
+#![forbid(unsafe_code)]
+//! Resolved API contract model: the target-neutral boundary between
+//! evidence IR (documented/observed) and any code generator backend.
+//!
+//! `resolve` turns the documented Bot API IR into a validated contract:
+//! dangling references, duplicate names and malformed shapes are errors;
+//! known unsupported object kinds are preserved as explicit
+//! `Unsupported` definitions with diagnostics, never silently dropped.
+
+use serde::Deserialize;
+use std::collections::BTreeSet;
+
+// ---------- input (documented IR subset, permissive) ----------
+
+#[derive(Debug, Deserialize)]
+pub struct DocumentedIr {
+    pub version: String,
+    #[serde(default)]
+    pub methods: Vec<DocMethod>,
+    #[serde(default)]
+    pub objects: Vec<DocObject>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct DocMethod {
+    pub name: String,
+    #[serde(default)]
+    pub description: String,
+    #[serde(default, rename = "hasMultipart")]
+    pub multipart: bool,
+    #[serde(default)]
+    pub args: Vec<DocField>,
+    #[serde(default, rename = "return_type")]
+    pub return_type: Option<DocType>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct DocField {
+    pub name: String,
+    #[serde(default)]
+    pub required: bool,
+    #[serde(default)]
+    pub description: String,
+    #[serde(rename = "type", default)]
+    pub ty: Option<DocType>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct DocObject {
+    pub name: String,
+    #[serde(default)]
+    pub description: String,
+    #[serde(default, rename = "string_alternative")]
+    pub string_alternative: bool,
+    pub data: DocData,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct DocData {
+    #[serde(default)]
+    pub kind: String,
+    #[serde(default)]
+    pub fields: Vec<DocField>,
+    #[serde(default)]
+    pub items: Option<DocItems>,
+}
+
+#[derive(Debug, Deserialize, Clone)]
+#[serde(untagged)]
+pub enum DocItems {
+    Single(Box<DocType>),
+    List(Vec<DocType>),
+}
+
+#[derive(Debug, Deserialize, Clone)]
+pub struct DocType {
+    #[serde(default)]
+    pub kind: String,
+    #[serde(default)]
+    pub name: Option<String>,
+    #[serde(default)]
+    pub default: Option<serde_json::Value>,
+    #[serde(default)]
+    pub min: Option<serde_json::Value>,
+    #[serde(default)]
+    pub max: Option<serde_json::Value>,
+    #[serde(default)]
+    pub min_len: Option<serde_json::Value>,
+    #[serde(default)]
+    pub max_len: Option<serde_json::Value>,
+    #[serde(default)]
+    pub one_of: Vec<serde_json::Value>,
+    #[serde(default, rename = "const")]
+    pub const_value: Option<String>,
+    #[serde(default)]
+    pub items: Option<DocItems>,
+}
+
+// ---------- resolved contract (target-neutral) ----------
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum Ty {
+    Bool {
+        default: Option<bool>,
+    },
+    Int {
+        default: Option<i64>,
+        literals: Vec<i64>,
+        min: Option<i64>,
+        max: Option<i64>,
+    },
+    Float,
+    Str {
+        one_of: Vec<String>,
+        const_value: Option<String>,
+        default: Option<String>,
+        min_len: Option<i64>,
+        max_len: Option<i64>,
+    },
+    Ref(String),
+    Array(Box<Ty>),
+    Or(Vec<Ty>),
+    Unsupported(String),
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct Field {
+    pub name: String,
+    pub ty: Ty,
+    pub required: bool,
+    pub description: String,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum ObjectKind {
+    Struct(Vec<Field>),
+    Union(Vec<Ty>),
+    Unsupported { kind: String },
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct ObjectDef {
+    pub name: String,
+    pub description: String,
+    pub string_alternative: bool,
+    pub kind: ObjectKind,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct MethodDef {
+    pub name: String,
+    pub description: String,
+    pub multipart: bool,
+    pub args: Vec<Field>,
+    pub return_ty: Ty,
+}
+
+#[derive(Debug, Default)]
+pub struct Contract {
+    pub api_version: String,
+    pub objects: Vec<ObjectDef>,
+    pub methods: Vec<MethodDef>,
+    /// Non-fatal boundaries, in deterministic encounter order.
+    pub diagnostics: Vec<String>,
+    /// Objects with an unsupported data kind (name, raw kind).
+    pub unsupported_objects: Vec<(String, String)>,
+    pub const_fields: usize,
+    pub int_literal_sets: usize,
+    pub string_alternative_objects: Vec<String>,
+    pub defaults: usize,
+    /// Bound slots (min/max/min_len/max_len values) carried by types.
+    pub bounded_fields: usize,
+    /// Methods flagged multipart in the documented IR.
+    pub multipart_methods: Vec<String>,
+}
+
+fn bound_i64(
+    v: &Option<serde_json::Value>,
+    owner: &str,
+    what: &str,
+    diagnostics: &mut Vec<String>,
+) -> Option<i64> {
+    match v {
+        None => None,
+        Some(x) => match x.as_i64() {
+            Some(n) => Some(n),
+            None => {
+                diagnostics.push(format!(
+                    "{owner}: {what} bound has wrong JSON type {x}, dropped"
+                ));
+                None
+            }
+        },
+    }
+}
+
+fn lower_type(
+    t: &DocType,
+    refs: &mut BTreeSet<String>,
+    diagnostics: &mut Vec<String>,
+    owner: &str,
+    depth: usize,
+) -> Ty {
+    if depth > 100 {
+        diagnostics.push(format!("{owner}: type nesting exceeds depth limit 100"));
+        return Ty::Unsupported("too-deep".to_string());
+    }
+    if t.default.is_some() && matches!(t.kind.as_str(), "reference" | "array" | "or") {
+        diagnostics.push(format!(
+            "{owner}: default on {} type is not carried by the contract, dropped",
+            t.kind
+        ));
+    }
+    match t.kind.as_str() {
+        "bool" => {
+            let default = match &t.default {
+                None => None,
+                Some(serde_json::Value::Bool(b)) => Some(*b),
+                Some(other) => {
+                    diagnostics.push(format!(
+                        "{owner}: bool default has wrong JSON type {}, dropped",
+                        other
+                    ));
+                    None
+                }
+            };
+            Ty::Bool { default }
+        }
+        "integer" => {
+            let mut literals = Vec::new();
+            let mut bad_literals = 0;
+            for v in &t.one_of {
+                match v.as_i64() {
+                    Some(n) => literals.push(n),
+                    None => bad_literals += 1,
+                }
+            }
+            if bad_literals > 0 {
+                diagnostics.push(format!(
+                    "{owner}: {bad_literals} integer one_of entr{} dropped (not i64)",
+                    if bad_literals == 1 { "y" } else { "ies" }
+                ));
+            }
+            let default = match &t.default {
+                None => None,
+                Some(v) => match v.as_i64() {
+                    Some(n) => Some(n),
+                    None => {
+                        diagnostics.push(format!(
+                            "{owner}: integer default has wrong JSON type {v}, dropped"
+                        ));
+                        None
+                    }
+                },
+            };
+            Ty::Int {
+                default,
+                literals,
+                min: bound_i64(&t.min, owner, "min", diagnostics),
+                max: bound_i64(&t.max, owner, "max", diagnostics),
+            }
+        }
+        "float" => {
+            if t.default.is_some() || t.min.is_some() || t.max.is_some() {
+                diagnostics.push(format!(
+                    "{owner}: float default/bounds are not carried by the contract, dropped"
+                ));
+            }
+            Ty::Float
+        }
+        "string" => {
+            let mut one_of: Vec<String> = Vec::new();
+            let mut bad_entries = 0;
+            for v in &t.one_of {
+                match v.as_str() {
+                    Some(s) => {
+                        if !one_of.iter().any(|x| x == s) {
+                            one_of.push(s.to_string());
+                        }
+                    }
+                    None => bad_entries += 1,
+                }
+            }
+            if bad_entries > 0 {
+                diagnostics.push(format!(
+                    "{owner}: {bad_entries} string one_of entr{} dropped (not a string)",
+                    if bad_entries == 1 { "y" } else { "ies" }
+                ));
+            }
+            let mut default: Option<String> = match &t.default {
+                None => None,
+                Some(v) => match v.as_str() {
+                    Some(s) => Some(s.to_string()),
+                    None => {
+                        diagnostics.push(format!(
+                            "{owner}: string default has wrong JSON type {v}, dropped"
+                        ));
+                        None
+                    }
+                },
+            };
+            if !one_of.is_empty() {
+                if let Some(d) = &default {
+                    if !one_of.iter().any(|x| x == d) {
+                        diagnostics.push(format!(
+                            "{owner}: string default {d:?} is not in one_of set, dropped"
+                        ));
+                        default = None;
+                    }
+                }
+            }
+            Ty::Str {
+                one_of,
+                const_value: t.const_value.clone(),
+                default,
+                min_len: bound_i64(&t.min_len, owner, "min_len", diagnostics),
+                max_len: bound_i64(&t.max_len, owner, "max_len", diagnostics),
+            }
+        }
+        "reference" => match &t.name {
+            Some(name) => {
+                refs.insert(name.clone());
+                Ty::Ref(name.clone())
+            }
+            None => {
+                diagnostics.push(format!("{owner}: reference type without a name"));
+                Ty::Unsupported("reference-without-name".to_string())
+            }
+        },
+        "array" => match &t.items {
+            Some(DocItems::Single(inner)) => Ty::Array(Box::new(lower_type(
+                inner,
+                refs,
+                diagnostics,
+                owner,
+                depth + 1,
+            ))),
+            Some(DocItems::List(items)) => {
+                for i in items {
+                    let _ = lower_type(i, refs, diagnostics, owner, depth + 1);
+                }
+                diagnostics.push(format!(
+                    "{owner}: array type with list items (expected single item type)"
+                ));
+                Ty::Unsupported("array-items-list".to_string())
+            }
+            None => {
+                diagnostics.push(format!("{owner}: array type without single item type"));
+                Ty::Unsupported("array-without-items".to_string())
+            }
+        },
+        "or" => match &t.items {
+            Some(DocItems::List(items)) if !items.is_empty() => Ty::Or(
+                items
+                    .iter()
+                    .map(|i| lower_type(i, refs, diagnostics, owner, depth + 1))
+                    .collect(),
+            ),
+            Some(DocItems::Single(inner)) => {
+                let _ = lower_type(inner, refs, diagnostics, owner, depth + 1);
+                diagnostics.push(format!(
+                    "{owner}: or type with single item (expected alternatives list)"
+                ));
+                Ty::Unsupported("or-items-single".to_string())
+            }
+            _ => {
+                diagnostics.push(format!("{owner}: or type without alternatives"));
+                Ty::Unsupported("or-without-items".to_string())
+            }
+        },
+        other => {
+            diagnostics.push(format!("{owner}: unsupported type kind {other:?}"));
+            Ty::Unsupported(other.to_string())
+        }
+    }
+}
+
+const RESERVED_IDENTS: &[&str] = &["self", "Self", "crate", "super"];
+
+fn valid_type_name(name: &str) -> bool {
+    !name.is_empty()
+        && name
+            .chars()
+            .next()
+            .is_some_and(|c| c.is_alphabetic() || c == '_')
+        && name.chars().all(|c| c.is_alphanumeric() || c == '_')
+        && !RESERVED_IDENTS.contains(&name)
+}
+
+fn valid_field_name(name: &str) -> bool {
+    // `_` alone is not a usable struct field name; leading underscore
+    // followed by more identifier chars is fine.
+    if RESERVED_IDENTS.contains(&name) {
+        return false;
+    }
+    let mut chars = name.chars();
+    match chars.next() {
+        Some(first) if first.is_alphabetic() => {
+            name.chars().all(|c| c.is_alphanumeric() || c == '_')
+        }
+        Some('_') => {
+            let rest = chars.as_str();
+            !rest.is_empty() && rest.chars().all(|c| c.is_alphanumeric() || c == '_')
+        }
+        _ => false,
+    }
+}
+
+fn pascal_contract_name(s: &str) -> String {
+    if s.chars().any(|c| !c.is_ascii_alphanumeric()) {
+        let mut out = String::new();
+        for seg in s.split(|c: char| !c.is_ascii_alphanumeric()) {
+            if seg.is_empty() {
+                continue;
+            }
+            let mut chars = seg.chars();
+            if let Some(first) = chars.next() {
+                out.extend(first.to_uppercase());
+                out.push_str(chars.as_str());
+            }
+        }
+        out
+    } else if let Some(first) = s.chars().next() {
+        let mut out: String = first.to_uppercase().collect();
+        out.push_str(&s[first.len_utf8()..]);
+        out
+    } else {
+        s.to_string()
+    }
+}
+
+fn lower_fields(
+    fields: &[DocField],
+    refs: &mut BTreeSet<String>,
+    diagnostics: &mut Vec<String>,
+    owner: &str,
+    errors: &mut Vec<String>,
+) -> Vec<Field> {
+    let mut seen: BTreeSet<&str> = BTreeSet::new();
+    let mut seen_escaped: BTreeSet<String> = BTreeSet::new();
+    let mut out = Vec::new();
+    for f in fields {
+        if !valid_field_name(&f.name) {
+            errors.push(format!("{owner}: invalid field name {:?}", f.name));
+            continue;
+        }
+        if !seen.insert(f.name.as_str()) {
+            errors.push(format!("{owner}: duplicate field {:?}", f.name));
+            continue;
+        }
+        let escaped = if matches!(
+            f.name.as_str(),
+            "type"
+                | "ref"
+                | "box"
+                | "move"
+                | "loop"
+                | "match"
+                | "enum"
+                | "struct"
+                | "trait"
+                | "impl"
+                | "fn"
+                | "let"
+                | "mut"
+                | "pub"
+                | "mod"
+                | "where"
+                | "async"
+                | "await"
+                | "dyn"
+                | "const"
+                | "continue"
+                | "else"
+                | "extern"
+                | "for"
+                | "if"
+                | "in"
+                | "return"
+                | "static"
+                | "unsafe"
+                | "use"
+                | "while"
+                | "yield"
+                | "try"
+        ) {
+            format!("r#{}", f.name)
+        } else {
+            f.name.clone()
+        };
+        if !seen_escaped.insert(escaped) {
+            errors.push(format!(
+                "{owner}: field names collide after Rust escaping: {:?}",
+                f.name
+            ));
+            continue;
+        }
+        let ty = match &f.ty {
+            Some(t) => lower_type(t, refs, diagnostics, &format!("{owner}.{}", f.name), 0),
+            None => {
+                diagnostics.push(format!("{owner}.{}: missing type", f.name));
+                Ty::Unsupported("missing-type".to_string())
+            }
+        };
+        out.push(Field {
+            name: f.name.clone(),
+            ty,
+            required: f.required,
+            description: f.description.clone(),
+        });
+    }
+    out
+}
+
+fn count_bounds(ty: &Ty) -> usize {
+    let here = match ty {
+        Ty::Int { min, max, .. } => (min.is_some() as usize) + (max.is_some() as usize),
+        Ty::Str {
+            min_len, max_len, ..
+        } => (min_len.is_some() as usize) + (max_len.is_some() as usize),
+        _ => 0,
+    };
+    let nested = match ty {
+        Ty::Array(inner) => count_bounds(inner),
+        Ty::Or(items) => items.iter().map(count_bounds).sum(),
+        _ => 0,
+    };
+    here + nested
+}
+
+fn collect_counts(
+    ty: &Ty,
+    const_fields: &mut usize,
+    int_literal_sets: &mut usize,
+    defaults: &mut usize,
+) {
+    match ty {
+        Ty::Str {
+            const_value: Some(_),
+            ..
+        } => *const_fields += 1,
+        Ty::Int { literals, .. } if !literals.is_empty() => *int_literal_sets += 1,
+        _ => {}
+    }
+    match ty {
+        Ty::Bool { default: Some(_) }
+        | Ty::Int {
+            default: Some(_), ..
+        }
+        | Ty::Str {
+            default: Some(_), ..
+        } => *defaults += 1,
+        Ty::Array(inner) => collect_counts(inner, const_fields, int_literal_sets, defaults),
+        Ty::Or(items) => {
+            for i in items {
+                collect_counts(i, const_fields, int_literal_sets, defaults);
+            }
+        }
+        _ => {}
+    }
+}
+
+/// Resolve documented IR into a validated contract. Errors (returned)
+/// are contract-invalidating: duplicate declaration names, dangling
+/// references, malformed union elements. Known unsupported object
+/// kinds are preserved as `Unsupported` definitions plus diagnostics.
+pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
+    let mut errors: Vec<String> = Vec::new();
+    let mut diagnostics: Vec<String> = Vec::new();
+    let mut refs: BTreeSet<String> = BTreeSet::new();
+    let mut contract = Contract {
+        api_version: doc.version.clone(),
+        ..Contract::default()
+    };
+
+    let mut object_names: BTreeSet<&str> = BTreeSet::new();
+    for o in &doc.objects {
+        if !valid_type_name(&o.name) {
+            errors.push(format!("invalid object name {:?}", o.name));
+        }
+        if !object_names.insert(o.name.as_str()) {
+            errors.push(format!("duplicate object name {:?}", o.name));
+        }
+    }
+    let mut method_names: BTreeSet<&str> = BTreeSet::new();
+    let mut payload_names: BTreeSet<String> = BTreeSet::new();
+    let mut alias_names: BTreeSet<String> = BTreeSet::new();
+    for m in &doc.methods {
+        if !valid_type_name(&m.name) {
+            errors.push(format!("invalid method name {:?}", m.name));
+        }
+        if !method_names.insert(m.name.as_str()) {
+            errors.push(format!("duplicate method name {:?}", m.name));
+        }
+        let payload = pascal_contract_name(&m.name);
+        if !payload_names.insert(payload.clone()) {
+            errors.push(format!(
+                "duplicate payload type name {payload:?} (from method {:?})",
+                m.name
+            ));
+        }
+        if object_names.contains(payload.as_str()) {
+            errors.push(format!(
+                "payload type name {payload:?} (from method {:?}) collides with an object name",
+                m.name
+            ));
+        }
+        // Return aliases are top-level definitions too: `{Payload}Return`
+        // must not collide with objects, payloads, or other aliases.
+        let alias = format!("{payload}Return");
+        if object_names.contains(alias.as_str()) || payload_names.contains(&alias) {
+            errors.push(format!(
+                "return alias {alias:?} (from method {:?}) collides with an existing type name",
+                m.name
+            ));
+        }
+        if alias_names.contains(&payload) {
+            errors.push(format!(
+                "payload type name {payload:?} (from method {:?}) collides with a return alias",
+                m.name
+            ));
+        }
+        alias_names.insert(alias);
+    }
+
+    for o in &doc.objects {
+        if o.string_alternative {
+            contract.string_alternative_objects.push(o.name.clone());
+            diagnostics.push(format!(
+                "{}: string_alternative representation is not lowered by this backend",
+                o.name
+            ));
+        }
+        if o.data.kind == "fields" && o.data.items.is_some() {
+            diagnostics.push(format!(
+                "{}: items present on a fields object are ignored (parallel data)",
+                o.name
+            ));
+        }
+        if o.data.kind == "elements" && !o.data.fields.is_empty() {
+            diagnostics.push(format!(
+                "{}: fields present on an elements object are ignored (parallel data)",
+                o.name
+            ));
+        }
+        let kind = match o.data.kind.as_str() {
+            "fields" => ObjectKind::Struct(lower_fields(
+                &o.data.fields,
+                &mut refs,
+                &mut diagnostics,
+                &o.name,
+                &mut errors,
+            )),
+            "elements" => {
+                let mut variants = Vec::new();
+                match &o.data.items {
+                    Some(DocItems::List(items)) => {
+                        for item in items {
+                            let v = lower_type(item, &mut refs, &mut diagnostics, &o.name, 0);
+                            if !variants.contains(&v) {
+                                variants.push(v);
+                            }
+                        }
+                    }
+                    Some(DocItems::Single(t)) if t.kind.is_empty() => {
+                        errors.push(format!("{}: union with empty elements list", o.name));
+                    }
+                    _ => errors.push(format!("{}: elements object without item list", o.name)),
+                }
+                ObjectKind::Union(variants)
+            }
+            other => {
+                if !o.data.fields.is_empty() || o.data.items.is_some() {
+                    diagnostics.push(format!(
+                        "{}: fields/items on unsupported-kind object are dropped (parallel data)",
+                        o.name
+                    ));
+                }
+                contract
+                    .unsupported_objects
+                    .push((o.name.clone(), other.to_string()));
+                diagnostics.push(format!(
+                    "{}: unsupported object kind {other:?} (placeholder type emitted)",
+                    o.name
+                ));
+                ObjectKind::Unsupported {
+                    kind: other.to_string(),
+                }
+            }
+        };
+        contract.objects.push(ObjectDef {
+            name: o.name.clone(),
+            description: o.description.clone(),
+            string_alternative: o.string_alternative,
+            kind,
+        });
+    }
+
+    for m in &doc.methods {
+        let args = lower_fields(&m.args, &mut refs, &mut diagnostics, &m.name, &mut errors);
+        let return_ty = match &m.return_type {
+            Some(t) => lower_type(
+                t,
+                &mut refs,
+                &mut diagnostics,
+                &format!("{}.<return>", m.name),
+                0,
+            ),
+            None => {
+                diagnostics.push(format!("{}: missing return type", m.name));
+                Ty::Unsupported("missing-return-type".to_string())
+            }
+        };
+        contract.methods.push(MethodDef {
+            name: m.name.clone(),
+            description: m.description.clone(),
+            multipart: m.multipart,
+            args,
+            return_ty,
+        });
+    }
+
+    for r in &refs {
+        if !object_names.contains(r.as_str()) {
+            errors.push(format!("dangling reference to unknown object {r:?}"));
+        }
+    }
+
+    for o in &contract.objects {
+        match &o.kind {
+            ObjectKind::Struct(fields) => {
+                for f in fields {
+                    collect_counts(
+                        &f.ty,
+                        &mut contract.const_fields,
+                        &mut contract.int_literal_sets,
+                        &mut contract.defaults,
+                    );
+                    contract.bounded_fields += count_bounds(&f.ty);
+                }
+            }
+            ObjectKind::Union(variants) => {
+                for v in variants {
+                    collect_counts(
+                        v,
+                        &mut contract.const_fields,
+                        &mut contract.int_literal_sets,
+                        &mut contract.defaults,
+                    );
+                    contract.bounded_fields += count_bounds(v);
+                }
+            }
+            ObjectKind::Unsupported { .. } => {}
+        }
+    }
+    for m in &contract.methods {
+        if m.multipart {
+            contract.multipart_methods.push(m.name.clone());
+        }
+        for f in &m.args {
+            collect_counts(
+                &f.ty,
+                &mut contract.const_fields,
+                &mut contract.int_literal_sets,
+                &mut contract.defaults,
+            );
+            contract.bounded_fields += count_bounds(&f.ty);
+        }
+        collect_counts(
+            &m.return_ty,
+            &mut contract.const_fields,
+            &mut contract.int_literal_sets,
+            &mut contract.defaults,
+        );
+        contract.bounded_fields += count_bounds(&m.return_ty);
+    }
+
+    contract.diagnostics = diagnostics;
+    if errors.is_empty() {
+        Ok(contract)
+    } else {
+        Err(errors)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn doc(json: &str) -> DocumentedIr {
+        serde_json::from_str(json).expect("fixture IR")
+    }
+
+    #[test]
+    fn resolve_preserves_required_and_types() {
+        let c = resolve(&doc(
+            r#"{"version":"0","methods":[{"name":"getMe","return_type":{"kind":"reference","name":"User"},"args":[]}],
+            "objects":[{"name":"User","data":{"kind":"fields","fields":[
+              {"name":"id","required":true,"type":{"kind":"integer"}},
+              {"name":"name","required":false,"type":{"kind":"string"}}
+            ]}}]}"#,
+        ))
+        .expect("valid contract");
+        let ObjectKind::Struct(fields) = &c.objects[0].kind else {
+            panic!("expected struct");
+        };
+        assert!(fields[0].required);
+        assert!(!fields[1].required);
+        assert_eq!(c.methods[0].return_ty, Ty::Ref("User".to_string()));
+    }
+
+    #[test]
+    fn resolve_rejects_dangling_reference() {
+        let err = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[
+              {"name":"b","required":true,"type":{"kind":"reference","name":"Missing"}}
+            ]}}]}"#,
+        ))
+        .expect_err("dangling ref must fail");
+        assert!(err.iter().any(|e| e.contains("Missing")), "{err:?}");
+    }
+
+    #[test]
+    fn resolve_rejects_duplicates() {
+        let err = resolve(&doc(r#"{"version":"0","methods":[],"objects":[
+              {"name":"A","data":{"kind":"fields","fields":[]}},
+              {"name":"A","data":{"kind":"fields","fields":[]}}]}"#))
+        .expect_err("duplicate must fail");
+        assert!(err.iter().any(|e| e.contains("duplicate")), "{err:?}");
+    }
+
+    #[test]
+    fn resolve_rejects_return_alias_collisions() {
+        // Method `foo` payload Foo would emit alias FooReturn colliding
+        // with object FooReturn.
+        let err = resolve(&doc(
+            r#"{"version":"0","methods":[{"name":"foo","return_type":{"kind":"bool"},"args":[]}],
+            "objects":[{"name":"FooReturn","data":{"kind":"fields","fields":[]}}]}"#,
+        ))
+        .expect_err("alias collision must fail");
+        assert!(err.iter().any(|e| e.contains("return alias")), "{err:?}");
+        // Methods foo + fooReturn: alias FooReturn collides with payload.
+        let err2 = resolve(&doc(r#"{"version":"0","methods":[
+              {"name":"foo","return_type":{"kind":"bool"},"args":[]},
+              {"name":"fooReturn","return_type":{"kind":"bool"},"args":[]}
+            ],"objects":[]}"#))
+        .expect_err("alias/payload collision must fail");
+        assert!(err2.iter().any(|e| e.contains("collides")), "{err2:?}");
+    }
+
+    #[test]
+    fn unknown_object_kind_is_unsupported_not_dropped() {
+        let c = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"InputFile","data":{"kind":"unknown"}}]}"#,
+        ))
+        .expect("unsupported kind is a diagnostic, not an error");
+        assert_eq!(
+            c.unsupported_objects,
+            vec![("InputFile".to_string(), "unknown".to_string())]
+        );
+        assert!(matches!(c.objects[0].kind, ObjectKind::Unsupported { .. }));
+    }
+}

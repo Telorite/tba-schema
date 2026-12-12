@@ -115,12 +115,18 @@ pre-recorded so they are not later "fixed back":
   PR #7 workflow owner; code support landed on PR #6).
 - Determinism, cache invalidation, artifact freshness audits.
 
-## Stage 3 — Teloxide codegen (queued; main practical result)
+## Stage 3 — Teloxide codegen (started; main practical result)
 
+- First IR-driven slice landed: `src/contract.rs` (resolve/validate
+  documented IR into a target-neutral contract) + `src/codegen.rs`
+  (structured lowering, cycle-aware boxing, Teloxide-flavoured serde
+  backend) + `tba-codegen` CLI. Full 10.5.0 IR generates a compiling
+  experimental crate deterministically; see `docs/codegen.md` for the
+  IR expressiveness audit and unsupported boundaries (10 unknown-kind
+  objects as placeholders, untagged unions without discriminator
+  extraction, multipart/Requester not yet lowered).
 - Study old generator in teloxide-fork: inputs, manual overrides,
   generated files. Fix baseline.
-- Independent lowering interfaces + separate Rust backend; frontend
-  must not depend on the SDK.
 - Generate types/methods/payloads/response types/unions/serde/
   optional/default/const/multipart/setters/Requester API/docs.
   Preserve manual implementations + public compatibility; typed

@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: MIT
+#![forbid(unsafe_code)]
+//! IR-driven code generator CLI: documented Bot API IR -> resolved
+//! contract -> backend emission (first backend: Teloxide-flavoured
+//! serde types/payloads). Exit 2 = contract validation failed;
+//! unsupported boundaries are reported, never silently skipped.
+
+use clap::Parser;
+use std::path::PathBuf;
+use std::process::ExitCode;
+use tba_schema::contract::{DocumentedIr, resolve};
+
+#[derive(Parser)]
+#[command(
+    version,
+    about = "Generate experimental SDK types from documented Bot API IR"
+)]
+struct Args {
+    /// Input documented-ir.json
+    #[arg(long)]
+    input: PathBuf,
+    /// Output directory (created if missing)
+    #[arg(long)]
+    out: PathBuf,
+}
+
+fn main() -> ExitCode {
+    let args = Args::parse();
+    let text = match std::fs::read_to_string(&args.input) {
+        Ok(t) => t,
+        Err(e) => {
+            eprintln!("error: cannot read {}: {e}", args.input.display());
+            return ExitCode::from(2);
+        }
+    };
+    let doc: DocumentedIr = match serde_json::from_str(&text) {
+        Ok(d) => d,
+        Err(e) => {
+            eprintln!("error: invalid documented IR: {e}");
+            return ExitCode::from(2);
+        }
+    };
+    let contract = match resolve(&doc) {
+        Ok(c) => c,
+        Err(errors) => {
+            for e in &errors {
+                eprintln!("error: {e}");
+            }
+            return ExitCode::from(2);
+        }
+    };
+    let output = tba_schema::codegen::emit(&contract);
+    if let Err(e) = std::fs::create_dir_all(&args.out) {
+        eprintln!("error: cannot create {}: {e}", args.out.display());
+        return ExitCode::from(2);
+    }
+    for (name, content) in &output.files {
+        if let Err(e) = std::fs::write(args.out.join(name), content) {
+            eprintln!("error: cannot write {name}: {e}");
+            return ExitCode::from(2);
+        }
+    }
+    let report = serde_json::to_string_pretty(&output.report).expect("report serializes");
+    if let Err(e) = std::fs::write(args.out.join("report.json"), format!("{report}\n")) {
+        eprintln!("error: cannot write report.json: {e}");
+        return ExitCode::from(2);
+    }
+    for d in &output.report.diagnostics {
+        eprintln!("diagnostic: {d}");
+    }
+    println!(
+        "api_version={} objects={} methods={} unsupported_objects={} diagnostics={}",
+        output.report.api_version,
+        output.report.objects,
+        output.report.methods,
+        output.report.unsupported_objects.len(),
+        output.report.diagnostics.len()
+    );
+    ExitCode::SUCCESS
+}

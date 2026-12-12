@@ -1,0 +1,111 @@
+# IR-driven code generation (experimental)
+
+Status: first backend slice. The generator consumes the resolved contract
+derived from `research/p0/cpp/documented-ir.json` (Bot API 10.5.0) and emits
+an experimental serde types/payloads crate. It is **not** a replacement for
+the Teloxide fork's production codegen, and no generated code is committed
+as production code yet.
+
+## Pipeline
+
+```text
+documented-ir.json (evidence IR, HTML-derived)
+  -> contract::resolve      (validation: duplicates, dangling refs)
+  -> resolved Contract      (target-neutral: Ty/Field/ObjectDef/MethodDef)
+  -> codegen::emit          (structured RsType lowering, cycle-aware boxing,
+                             auxiliary enums for string-literal sets and
+                             or-types, recursive-reference detection)
+  -> backend emission       (lib.rs + report.json, deterministic)
+```
+
+The kernel (`contract` + lowering) does not depend on HTML, C++, TDLib or
+Teloxide. The first backend is Teloxide-flavoured (serde types and method
+payload structs named after the API operations), modeled on the fork's
+existing `codegen` module boundaries (schema -> lowering -> emission,
+rustfmt-style formatting) without importing fork code.
+
+Run it:
+
+```sh
+cargo build --locked --offline --bin tba-codegen
+target/debug/tba-codegen --input research/p0/cpp/documented-ir.json --out target/codegen-out
+```
+
+Exit 2 means contract validation failed (dangling references, duplicate
+names/fields). Unsupported boundaries are printed as diagnostics and listed
+in `report.json`; they are never silently dropped.
+
+## IR expressiveness audit (documented IR as generator input)
+
+What the current IR carries well:
+
+- 426 objects (387 field structs, 29 union `elements`), 194 methods with
+  typed args, `required` flags, return types, `hasMultipart`, descriptions
+  and doc links.
+- Scalar kinds (integer/string/bool/float), arrays, references, `or` types
+  (5 object-field + 136 method-arg + 7 method-return occurrences), string
+  literal sets via `one_of` (226 object-field occurrences; 234 overall),
+  integer defaults/bounds metadata and the proven `const` discriminator
+  strings (184 fields).
+- Version stamp `10.5.0` with provenance in the extractor pipeline.
+
+Expressiveness gaps found while building the first backend:
+
+- **Nullability is conflated with optionality.** `required=false` is the
+  only signal; there is no distinct nullable-vs-absent distinction in the
+  documented IR. Optional fields lower to `Option<T>` (absent-or-value),
+  which matches Telegram's JSON behaviour but cannot express
+  present-but-null if the API ever distinguishes them.
+- **10 objects have `data.kind == "unknown"`** (InputFile, CallbackGame and
+  8 event objects). They lower to explicit `serde_json::Value` placeholder
+  aliases with diagnostics — a recorded unsupported boundary, not a
+  guessed structure.
+- **Union discriminators are implicit.** `elements` unions and `const`
+  string fields identify variants only by their constant `type` value;
+  there is no machine-readable discriminator field declaration. v1 emits
+  untagged enums and plain `String` for const fields (counted in the
+  report); proper tagged lowering needs the discriminator extracted into
+  the resolved contract first.
+- **Integer literal sets and bounds are metadata, not types.** `one_of`
+  integer sets (8 occurrences) and min/max/length constraints are preserved
+  in the resolved contract and counted in the report, but not yet lowered
+  to validated newtypes/enums. Integer defaults and bool/string defaults
+  *are* lowered (payload `Default` impls where every field is
+  defaulted-or-optional; `report.defaults` counts every default literal
+  in the IR including method-return bool defaults, while
+  `defaults_emitted` counts only literals used in payload `Default`
+  impls and `payloads_without_default_impl` lists payloads whose
+  defaults could not be lowered).
+- **`string_alternative` is a single boolean** (KeyboardButton): the
+  alternate string representation is not lowered; diagnostic recorded.
+- **`or` types have no variant names** in the IR; the backend synthesizes
+  deterministic variant names (reference name or positional tag).
+- Float bounds/defaults are absent from the IR (`float` carries only
+  `kind`), so float constraints cannot be validated or lowered yet.
+
+## Parity status
+
+- Generated output for the full 10.5.0 documented IR **compiles as a
+  standalone crate** (`cargo check` with serde + serde_json for the
+  placeholder aliases) and generation is byte-deterministic across runs
+  and independent of output directory. Declaration order follows input
+  order (auxiliary enums in encounter order); shuffling input
+  declarations changes output order but not the emitted content set.
+- No semantic parity claim against the Teloxide fork is made by this
+  slice: API-surface comparison (types/methods/serde behavior against the
+  fork's pinned generated code) is the next slice. Known intentional
+  differences already visible: no `Requester` traits/transport, no
+  multipart request encoding (flags are preserved in the contract/report
+  only), untagged unions without discriminators, placeholder types for the
+  10 unknown-kind objects.
+
+## Boundaries of what is proven
+
+- Contract validation catches dangling references, duplicate names/fields
+  and malformed union elements (retained tests).
+- Lowering preserves required/optional mapping, array/or structure and
+  string-literal sets; recursion is boxed by cycle detection over the
+  reference graph (self and mutual cycles).
+- Finite generation + compilation does not prove semantic equivalence with
+  the Bot API or with Teloxide; each future parity divergence is recorded
+  as an incident in the coverage/defect ledger process.

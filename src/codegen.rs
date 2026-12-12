@@ -1,0 +1,813 @@
+// SPDX-License-Identifier: MIT
+#![forbid(unsafe_code)]
+//! Target lowering and emission: resolved contract -> structured Rust
+//! type representations -> Teloxide-flavoured Rust source.
+//!
+//! The lowering layer knows nothing about HTML/C++/TDLib/Teloxide
+//! internals; the backend emits plain serde types and payload structs
+//! (no requester traits yet), which is the parity baseline slice.
+
+use crate::contract::{Contract, Field, ObjectKind, Ty};
+use serde::Serialize;
+use std::collections::BTreeMap;
+use std::fmt::Write as _;
+
+/// Structural Rust type representation (no string-built types).
+#[derive(Debug, Clone, PartialEq)]
+pub enum RsType {
+    Named(String),
+    Generic(String, Vec<RsType>),
+}
+
+impl std::fmt::Display for RsType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            RsType::Named(name) => write!(f, "{name}"),
+            RsType::Generic(base, args) => {
+                write!(f, "{base}<")?;
+                for (i, a) in args.iter().enumerate() {
+                    if i > 0 {
+                        write!(f, ", ")?;
+                    }
+                    write!(f, "{a}")?;
+                }
+                write!(f, ">")
+            }
+        }
+    }
+}
+
+fn option(t: RsType) -> RsType {
+    RsType::Generic("Option".to_string(), vec![t])
+}
+
+fn vec_of(t: RsType) -> RsType {
+    RsType::Generic("Vec".to_string(), vec![t])
+}
+
+fn boxed(t: RsType) -> RsType {
+    RsType::Generic("Box".to_string(), vec![t])
+}
+
+#[derive(Debug, Clone)]
+struct AuxEnum {
+    name: String,
+    untagged: bool,
+    variants: Vec<(String, String, RsType)>, // (variant ident, serde rename, type)
+}
+
+#[derive(Default)]
+struct Lower {
+    aux_enums: Vec<AuxEnum>,
+    aux_by_name: BTreeMap<String, usize>,
+    /// (owner, referenced) edges that participate in a reference cycle
+    /// and therefore must be boxed to break infinite-size recursion.
+    boxed_edges: std::collections::BTreeSet<(String, String)>,
+    /// Top-level type names already taken by objects/payloads; auxiliary
+    /// enum names must not collide with them.
+    reserved: std::collections::BTreeSet<String>,
+}
+
+fn collect_ref_edges(ty: &Ty, owner: &str, out: &mut std::collections::BTreeSet<(String, String)>) {
+    match ty {
+        Ty::Ref(name) => {
+            out.insert((owner.to_string(), name.clone()));
+        }
+        Ty::Array(_) => {}
+        Ty::Or(items) => {
+            for i in items {
+                collect_ref_edges(i, owner, out);
+            }
+        }
+        _ => {}
+    }
+}
+
+fn cycle_edges(contract: &Contract) -> std::collections::BTreeSet<(String, String)> {
+    let mut edges: std::collections::BTreeSet<(String, String)> = std::collections::BTreeSet::new();
+    let mut adj: BTreeMap<String, Vec<String>> = BTreeMap::new();
+    for object in &contract.objects {
+        match &object.kind {
+            ObjectKind::Struct(fields) => {
+                for f in fields {
+                    collect_ref_edges(&f.ty, &object.name, &mut edges);
+                }
+            }
+            ObjectKind::Union(variants) => {
+                for v in variants {
+                    collect_ref_edges(v, &object.name, &mut edges);
+                }
+            }
+            ObjectKind::Unsupported { .. } => {}
+        }
+    }
+    for (a, b) in &edges {
+        adj.entry(a.clone()).or_default().push(b.clone());
+    }
+    fn reaches(adj: &BTreeMap<String, Vec<String>>, from: &str, target: &str) -> bool {
+        let mut seen: std::collections::BTreeSet<&str> = std::collections::BTreeSet::new();
+        let mut stack = vec![from];
+        while let Some(n) = stack.pop() {
+            if n == target {
+                return true;
+            }
+            if !seen.insert(n) {
+                continue;
+            }
+            if let Some(next) = adj.get(n) {
+                for m in next {
+                    stack.push(m.as_str());
+                }
+            }
+        }
+        false
+    }
+    edges
+        .into_iter()
+        .filter(|(a, b)| a == b || reaches(&adj, b, a))
+        .collect()
+}
+
+const RUST_KEYWORDS: &[&str] = &[
+    "as", "async", "await", "box", "break", "const", "continue", "crate", "dyn", "else", "enum",
+    "extern", "false", "fn", "for", "if", "impl", "in", "let", "loop", "match", "mod", "move",
+    "mut", "pub", "ref", "return", "self", "Self", "static", "struct", "super", "trait", "true",
+    "type", "unsafe", "use", "where", "while", "yield", "try",
+];
+
+fn escape_ident(name: &str) -> String {
+    if RUST_KEYWORDS.contains(&name) {
+        format!("r#{name}")
+    } else {
+        name.to_string()
+    }
+}
+
+fn pascal_case(s: &str) -> String {
+    if s.chars().any(|c| !c.is_ascii_alphanumeric()) {
+        let mut out = String::new();
+        for seg in s.split(|c: char| !c.is_ascii_alphanumeric()) {
+            if seg.is_empty() {
+                continue;
+            }
+            let mut chars = seg.chars();
+            if let Some(first) = chars.next() {
+                out.extend(first.to_uppercase());
+                out.push_str(chars.as_str());
+            }
+        }
+        out
+    } else if let Some(first) = s.chars().next() {
+        let mut out: String = first.to_uppercase().collect();
+        out.push_str(&s[first.len_utf8()..]);
+        out
+    } else {
+        s.to_string()
+    }
+}
+
+fn variant_ident(raw: &str) -> String {
+    let mut v = pascal_case(raw);
+    if v.is_empty() || v.chars().next().is_some_and(|c| c.is_ascii_digit()) {
+        v = format!("V{v}");
+    }
+    if v == "Self" {
+        v = "SelfValue".to_string();
+    }
+    escape_ident(&v)
+}
+
+fn str_enum_variant_names(values: &[String]) -> Vec<String> {
+    let mut seen: Vec<String> = Vec::new();
+    let mut out = Vec::new();
+    for value in values {
+        let mut ident = variant_ident(value);
+        let base = ident.clone();
+        let mut n = 2;
+        while seen.contains(&ident) {
+            ident = format!("{base}{n}");
+            n += 1;
+        }
+        seen.push(ident.clone());
+        out.push(ident);
+    }
+    out
+}
+
+impl Lower {
+    fn register_enum(
+        &mut self,
+        name: &str,
+        untagged: bool,
+        variants: Vec<(String, String, RsType)>,
+    ) -> RsType {
+        // Same name + identical variants reuses the enum (including a
+        // previously suffixed candidate); different variants or a
+        // reserved top-level name derive the next free suffixed name.
+        let mut candidate = name.to_string();
+        let mut n = 2;
+        loop {
+            if self.reserved.contains(&candidate) {
+                candidate = format!("{name}{n}");
+                n += 1;
+                continue;
+            }
+            match self.aux_by_name.get(&candidate) {
+                None => break,
+                Some(&idx)
+                    if self.aux_enums[idx].variants == variants
+                        && self.aux_enums[idx].untagged == untagged =>
+                {
+                    return RsType::Named(candidate);
+                }
+                Some(_) => {
+                    candidate = format!("{name}{n}");
+                    n += 1;
+                }
+            }
+        }
+        self.aux_by_name
+            .insert(candidate.clone(), self.aux_enums.len());
+        self.aux_enums.push(AuxEnum {
+            name: candidate.clone(),
+            untagged,
+            variants,
+        });
+        RsType::Named(candidate)
+    }
+
+    fn lower(&mut self, ty: &Ty, owner: Option<&str>, ctx_name: &str) -> RsType {
+        match ty {
+            Ty::Bool { .. } => RsType::Named("bool".to_string()),
+            Ty::Int { .. } => RsType::Named("i64".to_string()),
+            Ty::Float => RsType::Named("f64".to_string()),
+            Ty::Str { one_of, .. } if one_of.is_empty() => RsType::Named("String".to_string()),
+            Ty::Str { one_of, .. } => {
+                let names = str_enum_variant_names(one_of);
+                let variants = one_of
+                    .iter()
+                    .cloned()
+                    .zip(names)
+                    .map(|(value, ident)| (ident, value, RsType::Named("()".to_string())))
+                    .collect();
+                self.register_enum(ctx_name, false, variants)
+            }
+            Ty::Ref(name) => {
+                let named = RsType::Named(name.clone());
+                let cyclic = owner.is_some_and(|o| {
+                    o == name.as_str() || self.boxed_edges.contains(&(o.to_string(), name.clone()))
+                });
+                if cyclic { boxed(named) } else { named }
+            }
+            Ty::Array(inner) => vec_of(self.lower(inner, owner, ctx_name)),
+            Ty::Or(items) => {
+                let mut variants = Vec::new();
+                let mut seen: Vec<String> = Vec::new();
+                for (i, item) in items.iter().enumerate() {
+                    let variant_name = match item {
+                        Ty::Ref(name) => {
+                            let v = pascal_case(name);
+                            if v.is_empty() { format!("V{i}") } else { v }
+                        }
+                        _ => format!("V{i}"),
+                    };
+                    let mut ident = escape_ident(&variant_name);
+                    let base = ident.clone();
+                    let mut n = 2;
+                    while seen.contains(&ident) {
+                        ident = format!("{base}{n}");
+                        n += 1;
+                    }
+                    seen.push(ident.clone());
+                    let inner_ctx = format!("{ctx_name}V{i}");
+                    let lowered = self.lower(item, owner, &inner_ctx);
+                    variants.push((ident, String::new(), lowered));
+                }
+                if variants.len() == 1 {
+                    // A single-alternative or-type is just that type.
+                    return variants.into_iter().next().unwrap().2;
+                }
+                self.register_enum(ctx_name, true, variants)
+            }
+            Ty::Unsupported(_) => RsType::Named("serde_json::Value".to_string()),
+        }
+    }
+}
+
+fn field_type(lower: &mut Lower, field: &Field, owner: &str, ctx_name: &str) -> RsType {
+    let base = lower.lower(&field.ty, Some(owner), ctx_name);
+    // Const-string fields keep their literal in the contract; lowering
+    // is String (recorded in the report), discriminator typing is a
+    // later backend refinement.
+    if field.required { base } else { option(base) }
+}
+
+fn doc_lines(out: &mut String, description: &str) {
+    let collapsed = description.split_whitespace().collect::<Vec<_>>().join(" ");
+    if collapsed.is_empty() {
+        return;
+    }
+    let _ = writeln!(out, "/// {collapsed}");
+}
+
+fn serde_attrs(field: &Field, payload: bool) -> String {
+    if field.required {
+        format!("#[serde(rename = {:?})]", field.name)
+    } else if payload {
+        format!(
+            "#[serde(rename = {:?}, skip_serializing_if = \"Option::is_none\")]",
+            field.name
+        )
+    } else {
+        format!(
+            "#[serde(rename = {:?}, default, skip_serializing_if = \"Option::is_none\")]",
+            field.name
+        )
+    }
+}
+
+fn has_default(field: &Field) -> bool {
+    matches!(
+        field.ty,
+        Ty::Bool { default: Some(_) }
+            | Ty::Int {
+                default: Some(_),
+                ..
+            }
+            | Ty::Str {
+                default: Some(_),
+                ..
+            }
+    )
+}
+
+fn default_literal(field: &Field, lowered: &RsType, lower: &Lower) -> Option<String> {
+    let literal = match &field.ty {
+        Ty::Bool { default: Some(b) } => Some(b.to_string()),
+        Ty::Int {
+            default: Some(v), ..
+        } => Some(v.to_string()),
+        Ty::Str {
+            default: Some(s),
+            one_of,
+            ..
+        } => {
+            if one_of.is_empty() {
+                Some(format!("{}.to_string()", serde_json::to_string(s).ok()?))
+            } else {
+                // String-literal enum: default is the variant, not a string.
+                let enum_name = match lowered {
+                    RsType::Named(n) => Some(n.clone()),
+                    RsType::Generic(_, args) if args.len() == 1 => match &args[0] {
+                        RsType::Named(n) => Some(n.clone()),
+                        _ => None,
+                    },
+                    _ => None,
+                }?;
+                let aux = lower.aux_enums.get(*lower.aux_by_name.get(&enum_name)?)?;
+                let variant = aux
+                    .variants
+                    .iter()
+                    .find(|(_, rename, _)| rename == s)
+                    .map(|(ident, _, _)| ident.clone())?;
+                Some(format!("{}::{}", aux.name, variant))
+            }
+        }
+        _ => None,
+    }?;
+    // Optional fields are Option<T>: the default must be wrapped.
+    Some(if field.required {
+        literal
+    } else {
+        format!("Some({literal})")
+    })
+}
+
+fn emit_struct(
+    out: &mut String,
+    lower: &mut Lower,
+    name: &str,
+    description: &str,
+    fields: &[Field],
+    payload: bool,
+) -> Vec<RsType> {
+    doc_lines(out, description);
+    if payload {
+        let _ = writeln!(out, "#[derive(Clone, Debug, PartialEq, Serialize)]");
+    } else {
+        let _ = writeln!(
+            out,
+            "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]"
+        );
+    }
+    let _ = writeln!(out, "pub struct {} {{", escape_ident(name));
+    let mut lowered_types = Vec::new();
+    for field in fields {
+        let ctx = format!("{name}{}", pascal_case(&field.name));
+        let ty = field_type(lower, field, name, &ctx);
+        let _ = writeln!(out, "    {}", serde_attrs(field, payload));
+        doc_lines(out, &field.description);
+        let _ = writeln!(out, "    pub {}: {},", escape_ident(&field.name), ty);
+        lowered_types.push(ty);
+    }
+    let _ = writeln!(out, "}}");
+    let _ = writeln!(out);
+    lowered_types
+}
+
+#[derive(Debug, Serialize)]
+pub struct Report {
+    pub api_version: String,
+    pub objects: usize,
+    pub methods: usize,
+    pub unsupported_objects: Vec<String>,
+    pub diagnostics: Vec<String>,
+    pub const_fields: usize,
+    pub int_literal_sets: usize,
+    pub defaults: usize,
+    pub defaults_emitted: usize,
+    pub payloads_without_default_impl: Vec<String>,
+    pub bounded_fields: usize,
+    pub multipart_methods: Vec<String>,
+    pub string_alternative_objects: Vec<String>,
+}
+
+#[derive(Debug)]
+pub struct EmitOutput {
+    pub files: Vec<(String, String)>,
+    pub report: Report,
+}
+
+/// Emit the first (Teloxide-flavoured) backend: one `lib.rs` with
+/// response types, union enums, string-literal enums, and method
+/// payload structs. Deterministic for a given contract.
+pub fn emit(contract: &Contract) -> EmitOutput {
+    let mut reserved: std::collections::BTreeSet<String> =
+        contract.objects.iter().map(|o| o.name.clone()).collect();
+    reserved.extend(contract.methods.iter().map(|m| pascal_case(&m.name)));
+    reserved.extend(
+        contract
+            .methods
+            .iter()
+            .map(|m| format!("{}Return", pascal_case(&m.name))),
+    );
+    let mut lower = Lower {
+        boxed_edges: cycle_edges(contract),
+        reserved,
+        ..Lower::default()
+    };
+    let mut defaults_emitted: usize = 0;
+    let mut payloads_without_default_impl: Vec<String> = Vec::new();
+    let mut body = String::new();
+    let mut payloads = String::new();
+
+    for object in &contract.objects {
+        match &object.kind {
+            ObjectKind::Struct(fields) => {
+                emit_struct(
+                    &mut body,
+                    &mut lower,
+                    &object.name,
+                    &object.description,
+                    fields,
+                    false,
+                );
+            }
+            ObjectKind::Union(variants) => {
+                doc_lines(&mut body, &object.description);
+                let _ = writeln!(
+                    body,
+                    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]"
+                );
+                let _ = writeln!(body, "#[serde(untagged)]");
+                let _ = writeln!(body, "pub enum {} {{", escape_ident(&object.name));
+                let mut seen: Vec<String> = Vec::new();
+                for (i, variant) in variants.iter().enumerate() {
+                    let base = match variant {
+                        Ty::Ref(name) => pascal_case(name),
+                        Ty::Str { .. } => "Text".to_string(),
+                        Ty::Int { .. } => "Int".to_string(),
+                        Ty::Bool { .. } => "Bool".to_string(),
+                        Ty::Float => "Float".to_string(),
+                        Ty::Array(_) => "Items".to_string(),
+                        Ty::Or(_) => format!("Alt{i}"),
+                        Ty::Unsupported(_) => format!("Other{i}"),
+                    };
+                    let mut ident = escape_ident(&base);
+                    let stem = ident.clone();
+                    let mut n = 2;
+                    while seen.contains(&ident) {
+                        ident = format!("{stem}{n}");
+                        n += 1;
+                    }
+                    seen.push(ident.clone());
+                    let ctx = format!("{}{}", object.name, pascal_case(&ident));
+                    let ty = lower.lower(variant, Some(&object.name), &ctx);
+                    let _ = writeln!(body, "    {}({}),", ident, ty);
+                }
+                let _ = writeln!(body, "}}");
+                let _ = writeln!(body);
+            }
+            ObjectKind::Unsupported { kind } => {
+                doc_lines(&mut body, &object.description);
+                let _ = writeln!(
+                    body,
+                    "/// Unsupported object kind `{kind}` in the resolved contract; placeholder pending a dedicated lowering."
+                );
+                let _ = writeln!(
+                    body,
+                    "pub type {} = serde_json::Value;",
+                    escape_ident(&object.name)
+                );
+                let _ = writeln!(body);
+            }
+        }
+    }
+
+    for method in &contract.methods {
+        let payload_name = pascal_case(&method.name);
+        let field_tys = emit_struct(
+            &mut payloads,
+            &mut lower,
+            &payload_name,
+            &method.description,
+            &method.args,
+            true,
+        );
+        let literals: Vec<Option<String>> = method
+            .args
+            .iter()
+            .zip(&field_tys)
+            .map(|(f, ty)| default_literal(f, ty, &lower))
+            .collect();
+        // Default impl only when every field is defaulted or optional.
+        let can_default = method
+            .args
+            .iter()
+            .zip(&literals)
+            .all(|(f, lit)| !f.required || lit.is_some());
+        let any_literal = literals.iter().any(|l| l.is_some());
+        if can_default && any_literal {
+            let _ = writeln!(
+                payloads,
+                "impl Default for {} {{",
+                escape_ident(&payload_name)
+            );
+            let _ = writeln!(payloads, "    fn default() -> Self {{");
+            let _ = writeln!(payloads, "        Self {{");
+            for (field, lit) in method.args.iter().zip(&literals) {
+                let value = match lit {
+                    Some(v) => {
+                        defaults_emitted += 1;
+                        v.clone()
+                    }
+                    None => "Default::default()".to_string(),
+                };
+                let _ = writeln!(
+                    payloads,
+                    "            {}: {},",
+                    escape_ident(&field.name),
+                    value
+                );
+            }
+            let _ = writeln!(payloads, "        }}");
+            let _ = writeln!(payloads, "    }}");
+            let _ = writeln!(payloads, "}}");
+            let _ = writeln!(payloads);
+        } else if method.args.iter().any(has_default) {
+            payloads_without_default_impl.push(payload_name.clone());
+        }
+        // Return-type alias: method returns are part of the contract,
+        // never silently dropped. The lowering context is suffixed
+        // `ReturnType` so auxiliary enums never collide with the alias.
+        let ret_ctx = format!("{payload_name}ReturnType");
+        let ret_ty = lower.lower(&method.return_ty, None, &ret_ctx);
+        let _ = writeln!(
+            payloads,
+            "pub type {}Return = {};",
+            escape_ident(&payload_name),
+            ret_ty
+        );
+        let _ = writeln!(payloads);
+    }
+
+    let mut lib = String::new();
+    let _ = writeln!(
+        lib,
+        "//! Generated by `tba-codegen` from the resolved Bot API contract, do not edit by hand."
+    );
+    let _ = writeln!(lib, "//!");
+    let _ = writeln!(
+        lib,
+        "//! Experimental backend output: response types and method payloads"
+    );
+    let _ = writeln!(
+        lib,
+        "//! with serde mappings. Requester traits and transport are not"
+    );
+    let _ = writeln!(
+        lib,
+        "//! part of this slice; see docs/codegen.md for boundaries."
+    );
+    let _ = writeln!(lib);
+    let _ = writeln!(lib, "use serde::{{Deserialize, Serialize}};");
+    let _ = writeln!(lib);
+    for aux in &lower.aux_enums {
+        doc_lines(
+            &mut lib,
+            &format!("Generated from the `{}` contract type.", aux.name),
+        );
+        let _ = writeln!(
+            lib,
+            "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]"
+        );
+        if aux.untagged {
+            let _ = writeln!(lib, "#[serde(untagged)]");
+        }
+        let _ = writeln!(lib, "pub enum {} {{", escape_ident(&aux.name));
+        for (ident, rename, ty) in &aux.variants {
+            if aux.untagged {
+                let _ = writeln!(lib, "    {}({}),", ident, ty);
+            } else {
+                let _ = writeln!(lib, "    #[serde(rename = {:?})]", rename);
+                let _ = writeln!(lib, "    {},", ident);
+            }
+        }
+        let _ = writeln!(lib, "}}");
+        let _ = writeln!(lib);
+    }
+    lib.push_str(&body);
+    lib.push_str(&payloads);
+
+    EmitOutput {
+        files: vec![("lib.rs".to_string(), lib)],
+        report: Report {
+            api_version: contract.api_version.clone(),
+            objects: contract.objects.len(),
+            methods: contract.methods.len(),
+            unsupported_objects: contract
+                .unsupported_objects
+                .iter()
+                .map(|(n, _)| n.clone())
+                .collect(),
+            diagnostics: contract.diagnostics.clone(),
+            const_fields: contract.const_fields,
+            int_literal_sets: contract.int_literal_sets,
+            defaults: contract.defaults,
+            defaults_emitted,
+            payloads_without_default_impl,
+            bounded_fields: contract.bounded_fields,
+            multipart_methods: contract.multipart_methods.clone(),
+            string_alternative_objects: contract.string_alternative_objects.clone(),
+        },
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::contract::{DocumentedIr, resolve};
+
+    #[test]
+    fn emit_preserves_required_optional_and_recursion_boxing() {
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[{"name":"sendThing","return_type":{"kind":"bool"},"args":[
+              {"name":"chat_id","required":true,"type":{"kind":"integer"}},
+              {"name":"note","required":false,"type":{"kind":"string"}}
+            ]}],
+            "objects":[{"name":"Node","data":{"kind":"fields","fields":[
+              {"name":"next","required":false,"type":{"kind":"reference","name":"Node"}},
+              {"name":"kind","required":true,"type":{"kind":"string","one_of":["left","right"]}}
+            ]}}]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let out = emit(&contract);
+        let lib = &out.files[0].1;
+        assert!(lib.contains("pub struct Node"), "{lib}");
+        assert!(
+            lib.contains("pub next: Option<Box<Node>>"),
+            "recursive ref boxed: {lib}"
+        );
+        assert!(lib.contains("pub struct SendThing"), "{lib}");
+        assert!(lib.contains("pub chat_id: i64"), "{lib}");
+        assert!(lib.contains("pub note: Option<String>"), "{lib}");
+        assert!(lib.contains("enum NodeKind"), "{lib}");
+        assert!(lib.contains("#[serde(rename = \"left\")]"), "{lib}");
+    }
+
+    #[test]
+    fn emit_sanitizes_enum_variant_names() {
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[],"objects":[{"name":"Doc","data":{"kind":"fields","fields":[
+              {"name":"mime","required":true,"type":{"kind":"string","one_of":["image/jpeg","text/plain"]}}
+            ]}}]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let out = emit(&contract);
+        let lib = &out.files[0].1;
+        assert!(lib.contains("ImageJpeg"), "{lib}");
+        assert!(lib.contains("#[serde(rename = \"image/jpeg\")]"), "{lib}");
+    }
+
+    #[test]
+    fn emit_boxes_mutual_recursion_and_wraps_defaults() {
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[{"name":"getLim","return_type":{"kind":"bool"},"args":[
+              {"name":"limit","required":false,"type":{"kind":"integer","default":100}}
+            ]}],
+            "objects":[
+              {"name":"A","data":{"kind":"fields","fields":[
+                {"name":"b","required":true,"type":{"kind":"reference","name":"B"}}]}},
+              {"name":"B","data":{"kind":"fields","fields":[
+                {"name":"a","required":true,"type":{"kind":"reference","name":"A"}}]}}
+            ]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let out = emit(&contract);
+        let lib = &out.files[0].1;
+        assert!(
+            lib.contains("pub b: Box<B>"),
+            "mutual recursion boxed: {lib}"
+        );
+        assert!(
+            lib.contains("pub a: Box<A>"),
+            "mutual recursion boxed: {lib}"
+        );
+        assert!(
+            lib.contains("limit: Some(100)"),
+            "optional default wrapped: {lib}"
+        );
+    }
+
+    #[test]
+    fn emit_aux_collision_suffixes_and_enum_defaults() {
+        // Two fields whose context names collide (a_b and a__b both
+        // pascal-case to AB) with different literal sets must get
+        // distinct auxiliary enums; a string-enum default must emit
+        // the variant, not a string literal.
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[{"name":"sendThing","return_type":{"kind":"bool"},"args":[
+              {"name":"kind","required":false,"type":{"kind":"string","one_of":["a","b"],"default":"a"}}
+            ]}],
+            "objects":[{"name":"Foo","data":{"kind":"fields","fields":[
+              {"name":"a_b","required":true,"type":{"kind":"string","one_of":["x","y"]}},
+              {"name":"a__b","required":true,"type":{"kind":"string","one_of":["p","q"]}}
+            ]}}]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let out = emit(&contract);
+        let lib = &out.files[0].1;
+        assert!(lib.contains("pub enum FooAB {"), "{lib}");
+        assert!(
+            lib.contains("pub enum FooAB2 {"),
+            "colliding aux name suffixed: {lib}"
+        );
+        assert!(lib.contains("a_b: FooAB"), "{lib}");
+        assert!(lib.contains("a__b: FooAB2"), "{lib}");
+        assert!(
+            lib.contains("Some(SendThingKind::A)"),
+            "enum default is a variant: {lib}"
+        );
+        assert_eq!(out.report.defaults_emitted, 1);
+    }
+
+    #[test]
+    fn emit_three_way_aux_collision_reuses_suffixed_enum() {
+        // AB{c:[x,y]} -> ABC, AB{C:[p,q]} -> ABC2, A{bC:[p,q]} must
+        // reuse ABC2 (identical variants), never emit a second ABC2.
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[],"objects":[
+              {"name":"AB","data":{"kind":"fields","fields":[
+                {"name":"c","required":true,"type":{"kind":"string","one_of":["x","y"]}},
+                {"name":"C","required":true,"type":{"kind":"string","one_of":["p","q"]}}
+              ]}},
+              {"name":"A","data":{"kind":"fields","fields":[
+                {"name":"bC","required":true,"type":{"kind":"string","one_of":["p","q"]}}
+              ]}}
+            ]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let out = emit(&contract);
+        let lib = &out.files[0].1;
+        assert_eq!(lib.matches("pub enum ABC2 {").count(), 1, "{lib}");
+        assert!(lib.contains("pub enum ABC {"), "{lib}");
+        assert!(lib.contains("bC: ABC2"), "{lib}");
+    }
+
+    #[test]
+    fn emit_is_deterministic() {
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[
+              {"name":"x","required":true,"type":{"kind":"string"}}
+            ]}}]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        assert_eq!(emit(&contract).files, emit(&contract).files);
+    }
+}
