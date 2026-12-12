@@ -44,6 +44,8 @@ jobs:
         run: ./scripts/provision.sh
       - name: Run full differential gate (known divergences are failures)
         run: REPORT=artifacts/differential.json PYTHON=.venv/bin/python ./scripts/differential.sh
+      - name: Validate vendored official Draft 7 corpus accounting (offline)
+        run: .venv/bin/python differential/run_official.py --validate-only --report artifacts/official-draft7-validation.json
       - name: Evidence check (typed-evidence gate on committed artifacts)
         run: |
           cargo fetch --locked --manifest-path research/p0/cpp/extractor/Cargo.toml
