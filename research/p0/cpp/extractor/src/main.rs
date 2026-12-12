@@ -480,6 +480,16 @@ struct CallSig {
 }
 
 #[derive(Serialize, Clone, Debug)]
+struct DispatchEdge {
+    ctor: String,
+    callback: String,
+    line: Option<u64>,
+    /// Producing delegate name when downstream-merged (""
+    /// for handler-local dispatch sites).
+    origin: String,
+}
+
+#[derive(Serialize, Clone, Debug)]
 struct PrimaryConstruction {
     ctor: String,
     line: Option<u64>,
@@ -507,6 +517,7 @@ struct MethodFact {
     answer_kinds: Vec<String>,
     primary_request_types: Vec<String>,
     primary_constructions: Vec<PrimaryConstruction>,
+    dispatch_edges: Vec<DispatchEdge>,
     call_sigs: Vec<CallSig>,
     full_mode_serializers: Vec<String>,
     gate_fields: Vec<String>,
@@ -1427,6 +1438,7 @@ struct HandlerFacts {
     answer_kinds: Vec<String>,
     primary_request_types: Vec<String>,
     primary_constructions: Vec<PrimaryConstruction>,
+    dispatch_edges: Vec<DispatchEdge>,
     call_sigs: Vec<CallSig>,
     gate_fields: Vec<String>,
     converted_fields: Vec<String>,
@@ -1920,6 +1932,7 @@ fn handler_facts_from_objs_cm(
     // do_send_message - the construction actually dispatched to
     // TDLib (breaks overlap ties among referenced types).
     let mut primary_request_types: BTreeSet<String> = BTreeSet::new();
+    let mut dispatch_edges: Vec<DispatchEdge> = Vec::new();
     let mut primary_constructions: Vec<PrimaryConstruction> = Vec::new();
     // Trace ONLY an arg's root expression (through cast/materialize
     // wrappers): a variable, or an inline arg()/get_*_arg() call.
@@ -2488,8 +2501,48 @@ fn handler_facts_from_objs_cm(
         let mut best_depth: Option<usize> = None;
         let mut outermost: Vec<(&Value, String)> = Vec::new();
         collect_outermost_make_object(first_arg, 0, &mut best_depth, &mut outermost);
+        // Dispatch edge: link the dispatched ctor to the
+        // callback class constructed at the same call site
+        // (second argument subtree carries TdOn*Callback type).
+        let callback_class: String = n
+            .get("inner")
+            .and_then(|i| i.as_array())
+            .and_then(|a| a.get(2))
+            .map(|cb_arg| {
+                let mut sub = Vec::new();
+                walk(cb_arg, &mut sub);
+                let mut found = String::new();
+                for x in &sub {
+                    if let Some(qt) = x.get("type").and_then(|t| t.get("qualType")).and_then(|q| q.as_str()) {
+                        for tok in qt.split(|c: char| !c.is_ascii_alphanumeric() && c != '_') {
+                            if tok.starts_with("TdOn") && tok.ends_with("Callback") {
+                                found = tok.to_string();
+                            }
+                        }
+                    }
+                    if !found.is_empty() {
+                        break;
+                    }
+                }
+                found
+            })
+            .unwrap_or_default();
         for (node, name) in outermost {
             primary_request_types.insert(name.clone());
+            if !callback_class.is_empty() {
+                let line = line_of(node);
+                if !dispatch_edges
+                    .iter()
+                    .any(|e| e.ctor == name && e.callback == callback_class && e.line == line)
+                {
+                    dispatch_edges.push(DispatchEdge {
+                        ctor: name.clone(),
+                        callback: callback_class.clone(),
+                        line,
+                        origin: String::new(),
+                    });
+                }
+            }
         }
     }
     // General construction recording (depth-2/3 positional source):
@@ -3150,6 +3203,7 @@ fn handler_facts_from_objs_cm(
         answer_kinds,
         primary_request_types: primary_request_types.into_iter().collect(),
         primary_constructions,
+        dispatch_edges,
         call_sigs,
         gate_fields,
         converted_fields,
@@ -3552,6 +3606,7 @@ fn handler_facts(
                 answer_kinds: vec![],
                 primary_request_types: vec![],
                 primary_constructions: vec![],
+                dispatch_edges: vec![],
                 call_sigs: vec![],
                 gate_fields: vec![],
                 converted_fields: vec![],
@@ -4306,6 +4361,7 @@ fn main() {
                 answer_kinds: facts.answer_kinds.clone(),
                 primary_request_types: facts.primary_request_types.clone(),
                 primary_constructions: facts.primary_constructions.clone(),
+                dispatch_edges: facts.dispatch_edges.clone(),
                 call_sigs: facts.call_sigs.clone(),
                 gate_fields: facts.gate_fields.clone(),
                 converted_fields: facts.converted_fields.clone(),
@@ -4335,7 +4391,7 @@ fn main() {
         use std::collections::HashMap as StdMap;
         // (first-param family, facts tuple) per overload: same-name
         // overloads (Query* vs JsonValue&&) never merge facts.
-        type FactsTuple = (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<PrimaryConstruction>, Vec<CallSig>, Vec<String>);
+        type FactsTuple = (Vec<Fact>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<String>, Vec<PrimaryConstruction>, Vec<CallSig>, Vec<String>, Vec<DispatchEdge>);
         let mut fn_cache: StdMap<String, Vec<((String, String, String), FactsTuple)>> = StdMap::new();
         let mut failed_delegates: BTreeSet<String> = BTreeSet::new();
         let collect_delegates = |methods: &[MethodFact]| -> Vec<String> {
@@ -4369,7 +4425,7 @@ fn main() {
                 let mut entries: Vec<((String, String, String), FactsTuple)> = Vec::new();
                 for (key, facts, diags) in overloads {
                     all_diags.extend(diags);
-                    entries.push((key, (facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, facts.gate_fields, facts.converted_fields, facts.primary_constructions, facts.call_sigs, facts.full_mode_serializers)));
+                    entries.push((key, (facts.reads, facts.delegates, facts.request_types, facts.response_serializers, facts.callbacks, facts.answer_kinds, facts.gate_fields, facts.converted_fields, facts.primary_constructions, facts.call_sigs, facts.full_mode_serializers, facts.dispatch_edges)));
                 }
                 (callee.clone(), entries, all_diags, dump_ok_any)
             });
@@ -4378,7 +4434,7 @@ fn main() {
                     failed_delegates.insert(callee.clone());
                 }
                 diagnostics.extend(diags);
-                for (_key, (_reads, dels, _reqs, _sers, _cbs, _aks, _gfs, _cfs, _pcs, _css, _fms)) in &entries {
+                for (_key, (_reads, dels, _reqs, _sers, _cbs, _aks, _gfs, _cfs, _pcs, _css, _fms, _des)) in &entries {
                     for d in dels {
                         if !fn_cache.contains_key(d) {
                             frontier.insert(d.clone());
@@ -4485,7 +4541,7 @@ fn main() {
                     }
                     None => Vec::new(),
                 };
-                for (reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs, css, fms) in selected_facts {
+                for (reads, dels, reqs, sers, cbs, aks, gfs, cfs, pcs, css, fms, des) in selected_facts {
                     // Delegate-reachable callbacks (e.g. copyMessage
                     // -> do_send_message -> TdOnSendMessageCallback)
                     // seed the callback BFS below.
@@ -4523,6 +4579,16 @@ fn main() {
                             npc.direct = false;
                             npc.origin = callee.clone();
                             m.primary_constructions.push(npc);
+                        }
+                    }
+                    for de in des {
+                        if !m.dispatch_edges
+                            .iter()
+                            .any(|e| e.ctor == de.ctor && e.line == de.line && e.callback == de.callback)
+                        {
+                            let mut nde = de.clone();
+                            nde.origin = callee.clone();
+                            m.dispatch_edges.push(nde);
                         }
                     }
                     for cs in css {
@@ -6070,6 +6136,38 @@ void Client::answer_only(PromisedQueryPtr query) {
         assert!(!gfacts.converted_fields.iter().any(|f| f.is_empty()), "empty literal leaked into converted_fields: {:?}", gfacts.converted_fields);
         assert!(gfacts.gate_fields.iter().any(|f| f == "from_chat_id"), "control gate fact missing: {:?}", gfacts.gate_fields);
         assert!(gfacts.reads.iter().all(|r| !r.field.is_empty()), "empty literal leaked into arg_reads");
+    }
+
+    #[test]
+    fn dispatch_edges_link_ctor_to_callback_class() {
+        // send_request(make_object<getChat>(...), new TdOnGetChatCallback(...))
+        // must record a dispatch edge binding ctor to callback class
+        // at the same call site (S1.5 foundation).
+        let fixture = vec![json!({"kind": "CXXMethodDecl", "name": "process_x", "inner": [
+            {"kind": "ParmVarDecl", "name": "query", "type": {"qualType": "Query *"}},
+            {"kind": "CompoundStmt", "inner": [
+                call("send_request", vec![
+                    json!({"kind": "CallExpr", "type": {"qualType": "td::object_ptr<td::td_api::getChat>"}, "inner": [
+                        {"kind": "DeclRefExpr", "referencedDecl": {"name": "make_object"}},
+                        declref("chat_id_var")
+                    ]}),
+                    json!({"kind": "CXXConstructExpr", "type": {"qualType": "telegram_bot_api::TdOnGetChatCallback"}, "inner": [declref("query")]})
+                ]),
+                // No callback argument: no edge.
+                call("send_request", vec![
+                    json!({"kind": "CallExpr", "type": {"qualType": "td::object_ptr<td::td_api::getMe>"}, "inner": [
+                        {"kind": "DeclRefExpr", "referencedDecl": {"name": "make_object"}}
+                    ]}),
+                    declref("cb")
+                ])
+            ]}
+        ]})];
+        let facts = handler_facts_from_objs(&fixture, &HashMap::new(), &BTreeMap::new(), &|_| None);
+        assert_eq!(facts.dispatch_edges.len(), 1, "exactly one dispatch edge expected: {:?}", facts.dispatch_edges.len());
+        let e = &facts.dispatch_edges[0];
+        assert_eq!(e.ctor, "getChat");
+        assert_eq!(e.callback, "TdOnGetChatCallback");
+        assert_eq!(e.origin, "");
     }
 
     #[test]
