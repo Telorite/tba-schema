@@ -2001,6 +2001,83 @@ fn call_field_literal(n: &Value) -> Option<String> {
     })
 }
 
+/// Find a presence guard in an IfStmt condition: returns
+/// (field, base_kind, negated) for the first `has_arg(f)` call or
+/// `arg(f).empty()` call found, tracking `!` parity through unary
+/// negation and transparent wrappers. The empty() call is the OUTER
+/// call in Clang dumps (`arg(...).empty()`), so detection looks at
+/// the receiver of empty(), not inside arg().
+fn find_presence_guard(node: &Value, negated: bool) -> Option<(String, String, bool)> {
+    match kind(node) {
+        "UnaryOperator"
+            if node.get("opcode").and_then(|o| o.as_str()) == Some("!") =>
+        {
+            let inner = node.get("inner")?.as_array()?;
+            find_presence_guard(inner.first()?, !negated)
+        }
+        "CallExpr" | "CXXMemberCallExpr" | "CXXOperatorCallExpr" => {
+            let cal = callee_name(node).unwrap_or_default();
+            if cal == "has_arg" {
+                if let Some(f) = call_field_literal(node) {
+                    return Some((f, "has_arg".to_string(), negated));
+                }
+            }
+            if cal == "empty" {
+                // Real Clang shape: the receiver lives inside the
+                // MemberExpr callee (inner[0]), wrapped in cast/
+                // temporary layers, and the outermost call there is
+                // arg(f). Unwrap that chain directly; a nested arg()
+                // inside some other receiver call does not count.
+                fn unwrap_receiver<'a>(mut cur: &'a Value) -> Option<&'a Value> {
+                    loop {
+                        match kind(cur) {
+                            "CallExpr" | "CXXMemberCallExpr" | "CXXOperatorCallExpr" => return Some(cur),
+                            "ImplicitCastExpr" | "MaterializeTemporaryExpr" | "CXXBindTemporaryExpr"
+                            | "ParenExpr" | "ExprWithCleanups" | "MemberExpr" => {
+                                let inners = cur.get("inner")?.as_array()?;
+                                cur = inners.first()?;
+                            }
+                            _ => return None,
+                        }
+                    }
+                }
+                if let Some(inners) = node.get("inner").and_then(|i| i.as_array()) {
+                    // Real dumps: receiver inside MemberExpr (inner[0]).
+                    // Synthetic test shape: receiver as first argument.
+                    let candidates: Vec<Option<&Value>> = inners
+                        .iter()
+                        .map(|child| unwrap_receiver(child))
+                        .collect();
+                    for cand in candidates.into_iter().flatten() {
+                        if callee_name(cand).is_some_and(|c| c == "arg") {
+                            if let Some(f) = call_field_literal(cand) {
+                                return Some((f, "arg-empty-check".to_string(), negated));
+                            }
+                        }
+                    }
+                }
+            }
+            // Fall through: search children (nested guards).
+            let inners = node.get("inner").and_then(|i| i.as_array())?;
+            for child in inners {
+                if let Some(found) = find_presence_guard(child, negated) {
+                    return Some(found);
+                }
+            }
+            None
+        }
+        _ => {
+            let inners = node.get("inner").and_then(|i| i.as_array())?;
+            for child in inners {
+                if let Some(found) = find_presence_guard(child, negated) {
+                    return Some(found);
+                }
+            }
+            None
+        }
+    }
+}
+
 /// Inter-field dependencies: IfStmt conditions testing presence of
 /// one arg (has_arg / arg(...).empty()) guarding reads of others.
 fn collect_dependencies(
@@ -2019,38 +2096,17 @@ fn collect_dependencies(
                     .map(|a| a.iter().collect())
                     .unwrap_or_default();
                 if let Some(cond) = inner.first() {
-                    // condition field detection
-                    let mut csub = Vec::new();
-                    walk(cond, &mut csub);
-                    let mut cond_field: Option<(String, String)> = None;
-                    for cn in &csub {
-                        if matches!(kind(cn), "CallExpr" | "CXXMemberCallExpr" | "CXXOperatorCallExpr") {
-                            let cal = callee_name(cn).unwrap_or_default();
-                            if cal == "has_arg" {
-                                if let Some(f) = call_field_literal(cn) {
-                                    cond_field = Some((f, "has_arg".to_string()));
-                                    break;
-                                }
-                            }
-                            if cal == "arg" {
-                                let has_empty = {
-                                    let mut s2 = Vec::new();
-                                    walk(cn, &mut s2);
-                                    s2.iter().any(|x| {
-                                        kind(x) == "MemberExpr"
-                                            && x.get("name").and_then(|n| n.as_str())
-                                                == Some("empty")
-                                    })
-                                };
-                                if has_empty {
-                                    if let Some(f) = call_field_literal(cn) {
-                                        cond_field = Some((f, "arg-empty-check".to_string()));
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                    }
+                    // Condition polarity matters: a negated guard
+                    // (`!has_arg(f)`, `!arg(f).empty()`) conditions the
+                    // then-branch on absence, not presence.
+                    let cond_field = find_presence_guard(cond, false).map(|(f, base, neg)| {
+                        let then_kind = if neg {
+                            format!("{base}-negated")
+                        } else {
+                            base
+                        };
+                        (f, then_kind)
+                    });
                     if let Some((cfield, ckind)) = cond_field {
                         // then-branch = inner[1], else-branch = inner[2]
                         let branch_fields = |branch: &Value| -> Vec<String> {
@@ -5708,6 +5764,112 @@ mod tests {
         assert!(facts.dependencies[0].conditioned_fields.contains(&"caption".to_string()));
         let mutant = handler_facts_from_objs(&handler_fixture(false), &helpers, &consts, &|_| None);
         assert!(mutant.reads.iter().all(|f| f.field != "limit"), "limit fact must depend on the clamp call");
+    }
+
+    #[test]
+    fn dependencies_record_guard_polarity() {
+        // Real Clang shapes: !has_arg(f) and arg(f).empty() guards.
+        // Then-branch kinds must record the actual polarity: negated
+        // guards condition on absence; arg().empty() detection looks
+        // at the OUTER empty() call's receiver, not inside arg().
+        let helpers: HashMap<String, String> = HashMap::from([
+            ("get_integer_arg".to_string(), "clamp".to_string()),
+            ("get_required_string_arg".to_string(), "reject-if-empty".to_string()),
+        ]);
+        let consts: BTreeMap<String, i64> = BTreeMap::new();
+        let caption_call = || call("get_required_string_arg", vec![declref("query"), strlit("caption")]);
+        let limit_call = || {
+            call("get_integer_arg", vec![declref("query"), strlit("limit"), intlit("100"), intlit("1"), intlit("50")])
+        };
+        let neg = |inner: Value| json!({"kind": "UnaryOperator", "opcode": "!", "inner": [inner]});
+        let arg_call = |field: &str| call("arg", vec![declref("query"), strlit(field)]);
+        let empty_of = |field: &str| member_call("empty", vec![arg_call(field)]);
+        let mk = |cond: Value| {
+            vec![json!({"kind": "CXXMethodDecl", "name": "process_polarity_query", "inner": [
+                {"kind": "CompoundStmt", "inner": [
+                    {"kind": "IfStmt", "inner": [cond, caption_call(), limit_call()]}
+                ]}
+            ]})]
+        };
+        let kinds = |facts: &HandlerFacts| -> Vec<(String, String)> {
+            facts
+                .dependencies
+                .iter()
+                .map(|d| (d.condition_kind.clone(), d.conditioned_fields.join(",")))
+                .collect()
+        };
+        // !has_arg("text"): then = absent, else = present.
+        let f1 = handler_facts_from_objs(
+            &mk(neg(member_call("has_arg", vec![strlit("text")]))),
+            &helpers,
+            &consts,
+            &|_| None,
+        );
+        assert_eq!(
+            kinds(&f1),
+            vec![
+                ("has_arg-negated".to_string(), "caption".to_string()),
+                ("has_arg-negated-else".to_string(), "limit".to_string())
+            ],
+            "{:?}",
+            kinds(&f1)
+        );
+        // arg("text").empty() (non-negated): then = absent.
+        let f2 = handler_facts_from_objs(&mk(empty_of("text")), &helpers, &consts, &|_| None);
+        assert_eq!(
+            kinds(&f2),
+            vec![
+                ("arg-empty-check".to_string(), "caption".to_string()),
+                ("arg-empty-check-else".to_string(), "limit".to_string())
+            ],
+            "{:?}",
+            kinds(&f2)
+        );
+        // Real Clang shape for arg().empty(): receiver inside the
+        // MemberExpr callee under cast/temporary wrappers.
+        let real_empty = |negated: bool| {
+            let core = json!({"kind": "CXXMemberCallExpr", "inner": [
+                {"kind": "MemberExpr", "name": "empty", "inner": [
+                    {"kind": "ImplicitCastExpr", "inner": [
+                        {"kind": "MaterializeTemporaryExpr", "inner": [
+                            {"kind": "CXXBindTemporaryExpr", "inner": [arg_call("text")]}
+                        ]}
+                    ]}
+                ]}
+            ]});
+            if negated { neg(core) } else { core }
+        };
+        let f4 = handler_facts_from_objs(&mk(real_empty(false)), &helpers, &consts, &|_| None);
+        assert_eq!(
+            kinds(&f4),
+            vec![
+                ("arg-empty-check".to_string(), "caption".to_string()),
+                ("arg-empty-check-else".to_string(), "limit".to_string())
+            ],
+            "real-shape arg().empty(): {:?}",
+            kinds(&f4)
+        );
+        let f5 = handler_facts_from_objs(&mk(real_empty(true)), &helpers, &consts, &|_| None);
+        assert_eq!(
+            kinds(&f5),
+            vec![
+                ("arg-empty-check-negated".to_string(), "caption".to_string()),
+                ("arg-empty-check-negated-else".to_string(), "limit".to_string())
+            ],
+            "real-shape !arg().empty(): {:?}",
+            kinds(&f5)
+        );
+        // !arg("text").empty(): then = present.
+        let f3 = handler_facts_from_objs(&mk(neg(empty_of("text"))), &helpers, &consts, &|_| None);
+        assert_eq!(
+            kinds(&f3),
+            vec![
+                ("arg-empty-check-negated".to_string(), "caption".to_string()),
+                ("arg-empty-check-negated-else".to_string(), "limit".to_string())
+            ],
+            "{:?}",
+            kinds(&f3)
+        );
     }
 
     #[test]

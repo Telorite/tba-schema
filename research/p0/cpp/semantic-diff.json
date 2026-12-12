@@ -36489,11 +36489,13 @@
           "verdict": "NotApplicable"
         },
         "dependencies": {
-          "detail": "no inter-field dependency observed by pattern scan (absence unproven)",
+          "detail": "condition on user_id via arg-empty-check-negated-else guards actor_chat_id",
           "evidence": {
             "class": "unknown",
-            "refs": [],
-            "rule": "deps.none-unevidenced"
+            "refs": [
+              "dep:condition on user_id via arg-empty-check-negated-else guards actor_chat_id"
+            ],
+            "rule": "deps.present"
           },
           "verdict": "Unknown"
         },
@@ -37529,11 +37531,14 @@
           "verdict": "NotApplicable"
         },
         "dependencies": {
-          "detail": "no inter-field dependency observed by pattern scan (absence unproven)",
+          "detail": "condition on user_id via arg-empty-check-negated guards user_id; condition on user_id via arg-empty-check-negated-else guards actor_chat_id",
           "evidence": {
             "class": "unknown",
-            "refs": [],
-            "rule": "deps.none-unevidenced"
+            "refs": [
+              "dep:condition on user_id via arg-empty-check-negated guards user_id",
+              "dep:condition on user_id via arg-empty-check-negated-else guards actor_chat_id"
+            ],
+            "rule": "deps.present"
           },
           "verdict": "Unknown"
         },
@@ -44062,11 +44067,13 @@
           "verdict": "NotApplicable"
         },
         "dependencies": {
-          "detail": "no inter-field dependency observed by pattern scan (absence unproven)",
+          "detail": "condition on user_id via arg-empty-check-negated-else guards actor_chat_id",
           "evidence": {
             "class": "unknown",
-            "refs": [],
-            "rule": "deps.none-unevidenced"
+            "refs": [
+              "dep:condition on user_id via arg-empty-check-negated-else guards actor_chat_id"
+            ],
+            "rule": "deps.present"
           },
           "verdict": "Unknown"
         },
@@ -45256,11 +45263,14 @@
           "verdict": "NotApplicable"
         },
         "dependencies": {
-          "detail": "no inter-field dependency observed by pattern scan (absence unproven)",
+          "detail": "condition on user_id via arg-empty-check-negated guards user_id; condition on user_id via arg-empty-check-negated-else guards actor_chat_id",
           "evidence": {
             "class": "unknown",
-            "refs": [],
-            "rule": "deps.none-unevidenced"
+            "refs": [
+              "dep:condition on user_id via arg-empty-check-negated guards user_id",
+              "dep:condition on user_id via arg-empty-check-negated-else guards actor_chat_id"
+            ],
+            "rule": "deps.present"
           },
           "verdict": "Unknown"
         },

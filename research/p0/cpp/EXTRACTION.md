@@ -186,8 +186,13 @@ target/debug/compare \
   were re-verified by independent subagent review (6/6 PASS).
 - Stage-2 fact coverage (extractor v3): td_api request types for
   191 methods, response Json* serializers for 5 methods directly
-  (rest serialize td_api objects downstream), 31 inter-field
-  has_arg/empty-check dependencies over 9 methods, 263 serializer
+  (rest serialize td_api objects downstream), 34 inter-field
+  has_arg/empty-check dependencies over 11 methods (guard polarity
+  recorded: `!` flips the recorded kind with a `-negated` suffix —
+  `!has_arg(f)` and `arg(f).empty()` then-branches condition on
+  absence, `!arg(f).empty()` then-branch conditions on presence;
+  `arg().empty()` detection keys on the outer empty() call's
+  receiver), 263 serializer
   discriminator/constant fields (root-literal only - nested
   literals are not constants; ternary joins with `|`), and
   delegate-parser classification for JSON-parsing get_input_*
@@ -422,7 +427,7 @@ target/debug/compare \
 - Extractor: call-graph fixpoint downstream expansion (106 delegate
   functions cached, closure reached, budget not exhausted); td_api request
   types from make_object return types (191 methods, junk-free);
-  inter-field has_arg dependencies (30, 4 cross-field);
+  inter-field has_arg/arg-empty dependencies (34, 6 cross-field);
   discriminator const writes (216 fields, root-literal only,
   ternary joined with `|`).
 - Objects: 170/426 matched a serializer (after alias map);

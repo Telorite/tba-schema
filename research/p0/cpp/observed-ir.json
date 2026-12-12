@@ -47318,7 +47318,24 @@
         "chatMember"
       ],
       "response_serializers": [],
-      "dependencies": [],
+      "dependencies": [
+        {
+          "condition_field": "user_id",
+          "condition_kind": "arg-empty-check-negated",
+          "line": 15798,
+          "conditioned_fields": [
+            "user_id"
+          ]
+        },
+        {
+          "condition_field": "user_id",
+          "condition_kind": "arg-empty-check-negated-else",
+          "line": 15798,
+          "conditioned_fields": [
+            "actor_chat_id"
+          ]
+        }
+      ],
       "tdlib_validation": [],
       "handler_dump_ok": true,
       "closure_closed": true,
@@ -56325,7 +56342,24 @@
         "message"
       ],
       "response_serializers": [],
-      "dependencies": [],
+      "dependencies": [
+        {
+          "condition_field": "user_id",
+          "condition_kind": "arg-empty-check-negated",
+          "line": 15767,
+          "conditioned_fields": [
+            "user_id"
+          ]
+        },
+        {
+          "condition_field": "user_id",
+          "condition_kind": "arg-empty-check-negated-else",
+          "line": 15767,
+          "conditioned_fields": [
+            "actor_chat_id"
+          ]
+        }
+      ],
       "tdlib_validation": [],
       "handler_dump_ok": true,
       "closure_closed": true,
