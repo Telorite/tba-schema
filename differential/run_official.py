@@ -28,6 +28,7 @@ from referencing import Registry, Resource
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "fixtures/official/draft7.json"
+LEDGER = ROOT / "research/coverage-ledger.json"
 DRAFT7_URI = "http://json-schema.org/draft-07/schema#"
 EXPECTED_SUITE_COMMIT = "e2a68a15cd490750fd6b95e604e4054d7d978d1f"
 
@@ -57,6 +58,47 @@ EXCLUSION_REASONS = set(BASELINE_SUMMARY["excluded_groups_by_reason"])
 BASELINE_DECIDABLE = 954
 BASELINE_UNSUPPORTED = 18
 BASELINE_MIN_SEMANTIC_COVERAGE = 954
+REASON_TO_DEFECT = {
+    "fastjsonschema_nested_id_fragment_ref": "OFFICIAL-FAST-NESTED-ID-FRAGMENT-REF",
+    "float_multipleof_divisor": "OFFICIAL-FLOAT-MULTIPLEOF",
+    "numeric_validator_domain": "OFFICIAL-NUMERIC-DOMAIN-TOKEN",
+}
+EXPECTED_LEDGER_COVERAGE = {
+    "total_groups": 698,
+    "total_instances": 2927,
+    "included_groups": 285,
+    "included_instances": 972,
+    "decidable_instances": 954,
+    "unsupported_instances": 18,
+    "executed_instances": 954,
+    "semantic_coverage_instances": 954,
+    "decidable_mismatching_cases": 0,
+    "decidable_error_cases": 0,
+    "decidable_incomplete_cases": 0,
+}
+EXPECTED_SYNTHETIC_COVERAGE = {
+    "cases": 104,
+    "decidable": 52,
+    "unsupported": 52,
+    "semantic_coverage": 52,
+}
+# SHA-256 over the canonical (sorted-key, compact) JSON of the ledger's
+# official defects array; any narrative/status/linkage drift fails closed.
+BASELINE_DEFECTS_SHA256 = "e41f90e6dd1a1043dac35bc6b4117ca2c967d1a8a40990eef5a47fe99e384fe5"
+EXPECTED_DEFECTS = {
+    "OFFICIAL-FAST-NESTED-ID-FRAGMENT-REF": {
+        "kind": "validator_limitation",
+        "lane": "fastjsonschema 2.22.3",
+    },
+    "OFFICIAL-FLOAT-MULTIPLEOF": {
+        "kind": "validator_limitation",
+        "lane": "python-jsonschema / fastjsonschema / rust-jsonschema (f64 multipleOf)",
+    },
+    "OFFICIAL-NUMERIC-DOMAIN-TOKEN": {
+        "kind": "numeric_domain",
+        "lane": "all pinned lanes (external validators)",
+    },
+}
 
 # Per-group external-validator limitations, established by direct execution
 # against the pinned lanes (see research defect ledger). Support is
@@ -417,9 +459,49 @@ def main():
     args = parser.parse_args()
     if args.validate_only == bool(args.rust_bin):
         parser.error("choose exactly one: --validate-only or --rust-bin PATH")
-    raw = CORPUS.read_bytes()
+    try:
+        raw = CORPUS.read_bytes()
+    except OSError:
+        raw = b""
     corpus_sha256 = hashlib.sha256(raw).hexdigest()
-    corpus, computed = _load_corpus(raw)
+    try:
+        corpus, computed = _load_corpus(raw)
+    except Exception as exc:
+        # Malformed/duplicate-key/commit-drift corpus: still write an evidence
+        # report and fail closed with baseline_regression, never a bare crash.
+        report = {
+            "scope": "vendored official JSON Schema Test Suite Draft 7; synthetic harness not Telegram evidence",
+            "suite_commit": EXPECTED_SUITE_COMMIT,
+            "corpus_sha256": corpus_sha256,
+            "error": {"type": type(exc).__name__, "detail": str(exc)[:1000]},
+            "cases": [],
+            "summary": {
+                "total_groups": 0, "total_instances": 0,
+                "included_groups": 0, "included_instances": 0,
+                "decidable": 0, "unsupported": 0, "official_known": 0,
+                "executed_cases": 0, "semantic_coverage": 0,
+                "mismatching_cases": 0, "error_cases": 1, "incomplete_cases": 0,
+                "lanes": 0, "validate_only": args.validate_only,
+                "baseline_regression": True,
+                "ledger": {"path": "research/coverage-ledger.json", "error": None,
+                           "mismatch": True, "unsupported_groups": 0,
+                           "unsupported_instances": 0},
+                "vacuous_gate": True,
+            },
+        }
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(
+            json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        print(json.dumps(report["summary"], sort_keys=True))
+        print(f"report={args.report} sha256={hashlib.sha256(args.report.read_bytes()).hexdigest()}")
+        return 3
+    try:
+        ledger = json.loads(LEDGER.read_bytes(), object_pairs_hook=_no_duplicates)
+        ledger_error = None
+    except Exception as exc:  # fail closed below via baseline_regression
+        ledger = {}
+        ledger_error = f"{type(exc).__name__}: {exc}"
     # computed/baseline_regression are finalized after lane execution below,
     # once decidable/unsupported/semantic denominators are known.
     baseline_regression = (
@@ -456,6 +538,7 @@ def main():
         for name in lanes
     }
     keyword_coverage = {}
+    actual_unsupported_groups = []
     for group in corpus["groups"]:
         grow = {
             "id": group["id"],
@@ -478,6 +561,12 @@ def main():
             report["cases"].append(grow)
             continue
         support, support_reason = _group_support(group)
+        if support == "unsupported":
+            actual_unsupported_groups.append({
+                "group_id": group["id"],
+                "reason": support_reason,
+                "instances": len(group["tests"]),
+            })
         grow["support"] = support
         grow["support_reason"] = support_reason
         grow["has_external_schemas"] = bool(group.get("external_schemas"))
@@ -569,6 +658,99 @@ def main():
         or unsupported != BASELINE_UNSUPPORTED
         or (not args.validate_only and semantic_coverage < BASELINE_MIN_SEMANTIC_COVERAGE)
     )
+    # The machine-readable defect ledger must describe exactly the observed
+    # unsupported boundary (group ids, reasons, defect linkage, instance
+    # counts) and coverage denominators; drift in either direction, wrong
+    # types, or malformed shapes are a baseline regression (never a crash).
+    def _strict_int(value):
+        return type(value) is int
+
+    def _exact_coverage(value, expected):
+        return (
+            isinstance(value, dict)
+            and set(value) == set(expected)
+            and all(_strict_int(value[k]) and value[k] == expected[k] for k in expected)
+        )
+
+    try:
+        if not isinstance(ledger, dict):
+            raise ValueError("ledger top level is not an object")
+        ledger_official = ledger.get("official")
+        if not isinstance(ledger_official, dict):
+            raise ValueError("ledger.official is not an object")
+        ledger_coverage = ledger_official.get("coverage")
+        ledger_groups = ledger_official.get("unsupported_groups")
+        ledger_defects = ledger_official.get("defects")
+        if not isinstance(ledger_groups, list) or not isinstance(ledger_defects, list):
+            raise ValueError("ledger unsupported_groups/defects must be lists")
+        ledger_norm = []
+        for entry in ledger_groups:
+            if not isinstance(entry, dict) or set(entry) != {
+                "group_id", "reason", "defect_id", "instances"
+            }:
+                raise ValueError("ledger unsupported_groups entry shape invalid")
+            if not (
+                isinstance(entry["group_id"], str)
+                and isinstance(entry["reason"], str)
+                and isinstance(entry["defect_id"], str)
+                and _strict_int(entry["instances"])
+            ):
+                raise ValueError("ledger unsupported_groups entry types invalid")
+            ledger_norm.append((
+                entry["group_id"], entry["reason"], entry["defect_id"], entry["instances"],
+            ))
+        actual_norm = sorted(
+            (
+                entry["group_id"], entry["reason"],
+                REASON_TO_DEFECT.get(entry["reason"]), entry["instances"],
+            )
+            for entry in actual_unsupported_groups
+        )
+        defect_ids = set()
+        for entry in ledger_defects:
+            if not isinstance(entry, dict):
+                raise ValueError("ledger defects entry is not an object")
+            defect_id = entry.get("id")
+            if defect_id not in EXPECTED_DEFECTS:
+                raise ValueError(f"ledger defect id unexpected: {defect_id!r}")
+            defect_ids.add(defect_id)
+            expected = EXPECTED_DEFECTS[defect_id]
+            if (
+                entry.get("kind") != expected["kind"]
+                or entry.get("lane") != expected["lane"]
+                or entry.get("status") != "unsupported_boundary"
+                or entry.get("expected_unchanged") is not True
+                or not isinstance(entry.get("summary"), str) or not entry["summary"]
+                or not isinstance(entry.get("evidence"), str) or not entry["evidence"]
+            ):
+                raise ValueError(f"ledger defect {defect_id} fields invalid")
+        defects_sha = hashlib.sha256(json.dumps(
+            ledger_defects, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        ).encode()).hexdigest()
+        synthetic = ledger.get("synthetic")
+        synthetic_sha = hashlib.sha256(
+            (ROOT / "fixtures/differential/draft7.json").read_bytes()
+        ).hexdigest()
+        ledger_mismatch = bool(
+            ledger_error is not None
+            or ledger_official.get("corpus") != "fixtures/official/draft7.json"
+            or ledger_official.get("corpus_sha256") != corpus_sha256
+            or ledger_official.get("suite_commit") != EXPECTED_SUITE_COMMIT
+            or not _exact_coverage(ledger_coverage, EXPECTED_LEDGER_COVERAGE)
+            or sorted(ledger_norm) != actual_norm
+            or defect_ids != set(EXPECTED_DEFECTS)
+            or defects_sha != BASELINE_DEFECTS_SHA256
+            or {entry[2] for entry in ledger_norm} != defect_ids
+            or not isinstance(synthetic, dict)
+            or synthetic.get("corpus") != "fixtures/differential/draft7.json"
+            or synthetic.get("corpus_sha256") != synthetic_sha
+            or not _exact_coverage(synthetic.get("coverage"), EXPECTED_SYNTHETIC_COVERAGE)
+        )
+    except Exception as exc:
+        if ledger_error is None:
+            ledger_error = f"{type(exc).__name__}: {exc}"
+        ledger_mismatch = True
+    baseline_regression = baseline_regression or ledger_mismatch
     summary = {
         "total_groups": computed["total_groups"],
         "total_instances": computed["total_instances"],
@@ -597,6 +779,13 @@ def main():
             "min_semantic_coverage": BASELINE_MIN_SEMANTIC_COVERAGE,
         },
         "baseline_regression": baseline_regression,
+        "ledger": {
+            "path": "research/coverage-ledger.json",
+            "error": ledger_error,
+            "mismatch": ledger_mismatch,
+            "unsupported_groups": len(actual_unsupported_groups),
+            "unsupported_instances": sum(e["instances"] for e in actual_unsupported_groups),
+        },
         "vacuous_gate": decidable == 0 or executed_cases == 0 or semantic_coverage == 0,
     }
     report["summary"] = summary

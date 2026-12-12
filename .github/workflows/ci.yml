@@ -44,8 +44,10 @@ jobs:
         run: ./scripts/provision.sh
       - name: Run full differential gate (known divergences are failures)
         run: REPORT=artifacts/differential.json PYTHON=.venv/bin/python ./scripts/differential.sh
-      - name: Validate vendored official Draft 7 corpus accounting (offline)
-        run: .venv/bin/python differential/run_official.py --validate-only --report artifacts/official-draft7-validation.json
+      - name: Build official suite Rust oracle
+        run: cargo build --locked --offline --example _p0_official_suite_oracle
+      - name: Run full official Draft 7 gate (offline, pinned lanes)
+        run: .venv/bin/python differential/run_official.py --rust-bin target/debug/examples/_p0_official_suite_oracle --report artifacts/official-draft7-report.json
       - name: Evidence check (typed-evidence gate on committed artifacts)
         run: |
           cargo fetch --locked --manifest-path research/p0/cpp/extractor/Cargo.toml
@@ -60,4 +62,11 @@ jobs:
         with:
           name: differential-report
           path: artifacts/differential.json
+          if-no-files-found: warn
+      - name: Upload official Draft 7 report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: official-draft7-report
+          path: artifacts/official-draft7-report.json
           if-no-files-found: warn
