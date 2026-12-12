@@ -1416,40 +1416,130 @@ struct TlField {
 #[derive(Serialize, Clone, Debug)]
 struct TlConstructor {
     name: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    id: Option<String>,
     result: String,
     fields: Vec<TlField>,
     line: u64,
 }
 
 /// Parse td_api.tl constructors: `name[#id] field:type ... = Result;`
-/// (flags:# and ?-optional markers preserved in raw type strings).
+/// (flags:# and ?-optional markers preserved in raw type strings;
+/// the constructor `#id` is preserved as provenance). Malformed lines
+/// (bad field tokens, duplicate field names, non-hex ids, empty
+/// results) are skipped whole rather than partially minted.
 fn tl_constructors(path: &Path) -> Vec<TlConstructor> {
     let Ok(text) = std::fs::read_to_string(path) else { return vec![] };
     let mut out = Vec::new();
     for (idx, line) in text.lines().enumerate() {
-        let line = line.trim();
-        if line.is_empty() || line.starts_with("//") || line.starts_with("-") {
+        // TL types never contain `//`: a trailing comment is not data.
+        let line = match line.find("//") {
+            Some(pos) => &line[..pos],
+            None => line,
+        }
+        .trim();
+        if line.is_empty() || line.starts_with("-") {
             continue;
         }
         let Some(eq) = line.find(" = ") else { continue };
+        if !line.ends_with(';') {
+            continue;
+        }
         let (lhs, rhs) = line.split_at(eq);
-        let result = rhs[3..].trim().trim_end_matches(';').to_string();
+        let result = rhs[3..].trim().trim_end_matches(';').trim().to_string();
+        if result.is_empty() {
+            continue;
+        }
         let mut toks = lhs.split_whitespace();
         let Some(first) = toks.next() else { continue };
         if !first.chars().next().is_some_and(|c| c.is_ascii_alphabetic()) {
             continue;
         }
-        let name = first.split('#').next().unwrap_or(first).to_string();
-        let mut fields = Vec::new();
+        let (name, id) = match first.split_once('#') {
+            Some((name, id)) => {
+                if name.is_empty()
+                    || id.is_empty()
+                    || !id.chars().all(|c| c.is_ascii_hexdigit())
+                {
+                    continue;
+                }
+                (name.to_string(), Some(id.to_string()))
+            }
+            None => (first.to_string(), None),
+        };
+        if !is_identifier(&name) {
+            continue;
+        }
+        // Result is a single type token, except the generic header form
+        // `Vector t` on the vector primitive declaration itself.
+        let result_toks: Vec<&str> = result.split_whitespace().collect();
+        let result_ok = if name == "vector" {
+            result_toks.len() == 2 && result_toks[0] == "Vector"
+        } else {
+            result_toks.len() == 1
+                && result_toks[0]
+                    .chars()
+                    .all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '.' | '<' | '>'))
+        };
+        if !result_ok {
+            continue;
+        }
+        let mut fields: Vec<TlField> = Vec::new();
+        let mut generic_params: Vec<String> = Vec::new();
+        let mut malformed = false;
         for tok in toks {
+            // Synthetic flags field carries no field semantics anywhere.
             if tok == "flags:#" {
                 continue;
             }
-            if let Some((fname, fty)) = tok.split_once(':') {
-                fields.push(TlField { name: fname.to_string(), ty: fty.to_string() });
+            // Bare header markers are only legitimate on the known
+            // primitive/generic header declarations, never as stray
+            // tokens inside an ordinary constructor.
+            if name == "vector" {
+                if tok == "#" || tok == "[" || tok == "]" || generic_params.iter().any(|p| p == tok) {
+                    continue;
+                }
+                if tok.starts_with('{') {
+                    let valid = tok.ends_with('}')
+                        && tok[1..tok.len() - 1]
+                            .split_once(':')
+                            .is_some_and(|(p, ty)| {
+                                is_identifier(p.trim())
+                                    && !ty.trim().is_empty()
+                                    && ty.trim().chars().all(|c| {
+                                        c.is_ascii_alphanumeric() || matches!(c, '_' | '.' | '<' | '>')
+                                    })
+                            });
+                    if !valid {
+                        malformed = true;
+                        break;
+                    }
+                    generic_params.push(tok[1..tok.len() - 1].split(':').next().unwrap().trim().to_string());
+                    continue;
+                }
             }
+            if (name == "double" || name == "string") && tok == "?" {
+                continue;
+            }
+            let Some((fname, fty)) = tok.split_once(':') else {
+                malformed = true;
+                break;
+            };
+            let type_ok = !fty.is_empty()
+                && !fty.contains(':')
+                && fty.chars().all(|c| {
+                    c.is_ascii_alphanumeric() || matches!(c, '_' | '.' | '<' | '>' | '?' | ',')
+                });
+            if !is_identifier(fname) || !type_ok || fields.iter().any(|f| f.name == fname) {
+                malformed = true;
+                break;
+            }
+            fields.push(TlField { name: fname.to_string(), ty: fty.to_string() });
         }
-        out.push(TlConstructor { name, result, fields, line: idx as u64 + 1 });
+        if malformed {
+            continue;
+        }
+        out.push(TlConstructor { name, id, result, fields, line: idx as u64 + 1 });
     }
     out
 }
@@ -6232,10 +6322,11 @@ mod tests {
         let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join(format!("target/test-tmp/tba-tl-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("td_api.tl");
-        std::fs::write(&path, "sendMessage chat_id:int53 topic_id:MessageTopic = Message;\ngetMe = User;\nuser#b1b8cc83 flags:# first_name:string is_bot:flags.0?Bool = User;\n// comment skip\n---functions---\n").unwrap();
+        std::fs::write(&path, "sendMessage chat_id:int53 topic_id:MessageTopic = Message;\ngetMe = User;\nuser#b1b8cc83 flags:# first_name:string is_bot:flags.0?Bool = User;\nfoo#abc123 bar:int32 = Foo; // trailing comment\nbad tokenwithoutcolon = Bad;\ndup a:int32 a:string = Dup;\nvector {t:Type} # [ t ] = Vector t;\nevil12 {t:Type a:int32 = Evil12;\nevil18 {t:Type}zzz a:int32 = Evil18;\nevil1 a:int32:extra = Evil1;\nevil9 ? # [ ] a:int32 = Evil9;\nevil10 {} a:int32 = Evil10;\nevil7 a:int32 = Evil7; garbage\nevil5 a:int32 = Evil5\nevil$ctor a:int32 = EvilDollar;\nevilbad a:!!! = EvilBad;\n// comment skip\n---functions---\n").unwrap();
         let ctors = tl_constructors(&path);
-        assert_eq!(ctors.len(), 3, "{ctors:?}");
+        assert_eq!(ctors.len(), 5, "{ctors:?}");
         assert_eq!(ctors[0].name, "sendMessage");
+        assert!(ctors[0].id.is_none());
         assert_eq!(ctors[0].result, "Message");
         assert_eq!(ctors[0].fields.len(), 2);
         assert_eq!(ctors[0].fields[0].name, "chat_id");
@@ -6243,8 +6334,19 @@ mod tests {
         assert_eq!(ctors[1].name, "getMe");
         assert!(ctors[1].fields.is_empty());
         assert_eq!(ctors[2].name, "user");
+        assert_eq!(ctors[2].id.as_deref(), Some("b1b8cc83"), "constructor id preserved as provenance");
         assert_eq!(ctors[2].fields.len(), 2, "{ctors:?}");
         assert!(ctors[2].fields.iter().any(|f| f.name == "is_bot" && f.ty == "flags.0?Bool"));
+        assert_eq!(ctors[3].name, "foo");
+        assert_eq!(ctors[3].id.as_deref(), Some("abc123"));
+        assert_eq!(ctors[3].result, "Foo", "trailing comment is not part of the result");
+        assert_eq!(ctors[4].name, "vector");
+        assert!(ctors[4].fields.is_empty(), "generic header params are not fields: {:?}", ctors[4]);
+        assert!(!ctors.iter().any(|c| c.name == "bad" || c.name == "dup"), "malformed lines skipped whole");
+        for evil in ["evil12", "evil18", "evil1", "evil9", "evil10", "evil7", "evil5", "evilbad"] {
+            assert!(!ctors.iter().any(|c| c.name == evil), "{evil} malformed line must be skipped whole");
+        }
+        assert!(!ctors.iter().any(|c| c.name.contains('$')), "non-identifier ctor names skipped");
         let _ = std::fs::remove_dir_all(&dir);
     }
 

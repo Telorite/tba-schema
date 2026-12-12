@@ -64,6 +64,15 @@ identical between the Python prototype and the Rust extractor).
 5. **Serializers**: `Client::Json*` classes (205): `store()` walks
    collecting `object("key", ...)` writes with enclosing
    `if`-condition lines.
+6. **TL constructors**: `td_api.tl` lines parse as
+   `name[#id] field:type ... = Result;` with the constructor id
+   preserved when present (`id` omitted from IR when absent),
+   `flags:#` synthetic field skipped, `flags.N?` optionality markers
+   preserved verbatim in raw type strings, trailing `//` comments
+   excluded from results, and malformed lines (bad field tokens,
+   duplicate field names, non-hex ids) skipped whole instead of
+   partially minted. Generic header declarations
+   (`vector {t:Type} # [ t ]`) carry no fields.
 
 Every fact carries Client.cpp line provenance (computed from AST
 byte offsets, since Clang JSON omits unchanged line fields).
