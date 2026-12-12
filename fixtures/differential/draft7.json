@@ -194,5 +194,26 @@
     "instance_json": "3000000000000000000000000001",
     "expected": false,
     "rationale": "Quotient has 28 significant digits; Decimal context rounding must not accept it as integral"
+  },
+  {
+    "id": "ref-minimum-unsupported",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/pos\",\"definitions\":{\"pos\":{\"minimum\":10}}}",
+    "instance_json": "5",
+    "expected": "unsupported",
+    "rationale": "$ref schemas are outside the exact-guard domain (Stage 1.6 policy)"
+  },
+  {
+    "id": "out-of-i128-minimum",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"minimum\":170141183460469231731687303715884105728}",
+    "instance_json": "0",
+    "expected": "unsupported",
+    "rationale": "Bound 2^127 is outside i128 guard range"
+  },
+  {
+    "id": "exponent-overflow",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"number\"}",
+    "instance_json": "1e400",
+    "expected": "unsupported",
+    "rationale": "Exponent overflow beyond f64/i128 exact domain"
   }
 ]

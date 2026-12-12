@@ -85,7 +85,32 @@ def _strip_conjunctive_multiple_of(schema):
     return out
 
 
+UNSUPPORTED = object()
+
+
+def _unsupported(case):
+    """Stage 1.6 policy: $ref schemas and numeric tokens outside
+    the i128 range are outside the exact-guard domain for every
+    lane - report unsupported instead of a rounded bool. Raw
+    token scan (no float round-trip)."""
+    if '"$ref"' in case["schema_json"] or '"$ref"' in case["schema_json"].replace(" ", ""):
+        return True
+    for text in (case["schema_json"], case["instance_json"]):
+        for tok in re.findall(r"-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?", text):
+            try:
+                if any(c in tok for c in ".eE"):
+                    if abs(Decimal(tok)) >= Decimal(2) ** 127:
+                        return True
+                elif abs(int(tok)) >= 2**127:
+                    return True
+            except Exception:
+                return True
+    return False
+
+
 def python_reference(case):
+    if _unsupported(case):
+        return UNSUPPORTED
     schema = json.loads(case["schema_json"])
     instance = json.loads(case["instance_json"])
     Draft7Validator.check_schema(schema)
@@ -98,6 +123,8 @@ def python_reference(case):
 
 
 def python_compiled(case):
+    if _unsupported(case):
+        return UNSUPPORTED
     schema = json.loads(case["schema_json"])
     instance = json.loads(case["instance_json"])
     # No default insertion or format checking; schemas have no refs.
@@ -115,6 +142,8 @@ def rust_reference(case, binary):
         input=case["schema_json"] + "\n" + case["instance_json"] + "\n",
         text=True, capture_output=True, timeout=15, check=True,
     )
+    if result.stdout.strip() == "unsupported":
+        return UNSUPPORTED
     value = json.loads(result.stdout)
     if type(value) is not bool:
         raise ValueError("Rust lane must return a JSON boolean")
@@ -154,15 +183,23 @@ def main():
         for name, lane in lanes.items():
             try:
                 value = lane(case)
-                if type(value) is not bool:
-                    raise ValueError("lane must return bool")
-                row["results"][name] = {"valid": value}
+                if value is UNSUPPORTED:
+                    row["results"][name] = {"unsupported": True}
+                elif type(value) is not bool:
+                    raise ValueError("lane must return bool or unsupported")
+                else:
+                    row["results"][name] = {"valid": value}
             except Exception as exc:
                 row["results"][name] = {"error": type(exc).__name__, "detail": str(exc)}
         values = [r["valid"] for r in row["results"].values() if "valid" in r]
+        n_unsupported = sum(1 for r in row["results"].values() if r.get("unsupported"))
         row["disagreement"] = len(set(values)) > 1
-        row["golden_mismatch"] = any(v != case["expected"] for v in values)
-        row["incomplete"] = len(values) != len(lanes)
+        if case["expected"] == "unsupported":
+            row["golden_mismatch"] = False
+            row["incomplete"] = n_unsupported != len(lanes)
+        else:
+            row["golden_mismatch"] = any(v != case["expected"] for v in values)
+            row["incomplete"] = len(values) != len(lanes)
         failures += int(row["disagreement"] or row["golden_mismatch"])
         errors += int(row["incomplete"])
         report["cases"].append(row)

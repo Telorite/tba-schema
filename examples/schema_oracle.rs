@@ -130,6 +130,48 @@ fn bound_violated(schema: &serde_json::Value, inst: &serde_json::Value) -> bool 
     false
 }
 
+/// Unsupported numeric/$ref scan over raw JSON texts (Stage 1.6):
+/// a schema containing "$ref", or any numeric token outside the
+/// i128 range (integer overflow or float magnitude >= 2^127),
+/// is outside the exact-guard domain - report "unsupported"
+/// instead of a potentially rounded bool.
+fn numeric_unsupported(text: &str) -> bool {
+    let b = text.as_bytes();
+    let mut i = 0usize;
+    while i < b.len() {
+        let c = b[i] as char;
+        let starts_number = c.is_ascii_digit()
+            || (c == '-' && i + 1 < b.len() && (b[i + 1] as char).is_ascii_digit());
+        if !starts_number {
+            i += 1;
+            continue;
+        }
+        let start = i;
+        while i < b.len() {
+            let ch = b[i] as char;
+            if ch.is_ascii_digit() || ch == '.' || ch == 'e' || ch == 'E' || ch == '+' || ch == '-' {
+                i += 1;
+            } else {
+                break;
+            }
+        }
+        let tok = &text[start..i];
+        if tok.contains('.') || tok.contains('e') || tok.contains('E') {
+            match tok.parse::<f64>() {
+                Ok(v) => {
+                    if !v.is_finite() || v.abs() >= 170141183460469231731687303715884105728.0 {
+                        return true;
+                    }
+                }
+                Err(_) => return true,
+            }
+        } else if tok.parse::<i128>().is_err() {
+            return true;
+        }
+    }
+    false
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut lines = io::stdin().lock().lines();
     let schema_line = lines.next().ok_or("missing schema line")??;
@@ -138,6 +180,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let instance: serde_json::Value = serde_json::from_str(&instance_line)?;
     if lines.next().is_some() {
         return Err("unexpected input line".into());
+    }
+    if schema_line.contains("\"$ref\"") || numeric_unsupported(&schema_line) || numeric_unsupported(&instance_line) {
+        println!("unsupported");
+        return Ok(());
     }
     // serde_json parses out-of-range integers as f64, which
     // rounds -9223372036854775809 to exactly i64::MIN and
