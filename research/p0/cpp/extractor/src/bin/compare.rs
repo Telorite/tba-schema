@@ -63,8 +63,35 @@ fn as_int(v: &Value) -> Option<i64> {
     }
 }
 
+fn unbounded_dir(repr: &str) -> Option<&'static str> {
+    // Strict parsing (mirrored in check_evidence): only
+    // `unbounded-(min|max):<integral>` is proven-unbounded. Bare,
+    // garbage-suffixed, wrong-typed or direction-swapped forms are
+    // Unknown at the operand sites, never Unbounded.
+    let rest = repr.strip_prefix("unbounded-")?;
+    let (dir, ty) = rest.split_once(':')?;
+    if dir != "min" && dir != "max" {
+        return None;
+    }
+    let base = ty.rsplit("::").next()?;
+    const INTEGRAL: &[&str] = &[
+        "char", "signed char", "unsigned char", "wchar_t", "char16_t", "char32_t",
+        "short", "short int", "signed short", "signed short int", "unsigned short",
+        "unsigned short int", "int", "signed int", "int32_t", "int32", "unsigned",
+        "unsigned int", "uint32_t", "uint32", "long", "long int", "signed long",
+        "signed long int", "unsigned long", "unsigned long int", "long long",
+        "long long int", "signed long long", "signed long long int", "int64_t",
+        "int64", "unsigned long long", "unsigned long long int", "uint64_t", "uint64",
+        "size_t",
+    ];
+    if !INTEGRAL.contains(&base) {
+        return None;
+    }
+    Some(if dir == "min" { "min" } else { "max" })
+}
+
 fn observed_int(repr: &str) -> Option<i64> {
-    // reprs: "int:100", "50/*LONG_POLL_MAX_TIMEOUT*/", "unbounded-min/max"
+    // reprs: "int:100", "50/*LONG_POLL_MAX_TIMEOUT*/", "unbounded-min:int" etc.
     if repr.starts_with("unbounded") {
         return None;
     }
@@ -2355,9 +2382,11 @@ fn arg_properties(
             // not conflate with proven-unbounded (unbounded-*).
             #[derive(PartialEq, Clone, Copy, Debug)]
             enum Op { Finite(i64), Unbounded, Unknown }
-            fn operand(repr: &str) -> Op {
-                if repr.starts_with("unbounded") {
+            fn operand(repr: &str, want_dir: &str) -> Op {
+                if unbounded_dir(repr) == Some(want_dir) {
                     Op::Unbounded
+                } else if repr.starts_with("unbounded") {
+                    Op::Unknown
                 } else if let Some(v) = observed_int(repr) {
                     Op::Finite(v)
                 } else {
@@ -2370,8 +2399,8 @@ fn arg_properties(
                     let a = arr(r, "args");
                     if a.len() > 4 {
                         pairs.push((
-                            a[3].as_str().map(operand).unwrap_or(Op::Unknown),
-                            a[4].as_str().map(operand).unwrap_or(Op::Unknown),
+                            a[3].as_str().map(|s| operand(s, "min")).unwrap_or(Op::Unknown),
+                            a[4].as_str().map(|s| operand(s, "max")).unwrap_or(Op::Unknown),
                         ));
                     }
                 }
@@ -2710,7 +2739,7 @@ mod tests {
             "methods": [{
                 "registered_name": "getupdates", "handler": "process_get_updates_query",
                 "arg_reads": [
-                    {"field": "offset", "helper": "get_integer_arg", "args": ["ref:query","str:offset","int:0","unbounded-min","unbounded-max"]},
+                    {"field": "offset", "helper": "get_integer_arg", "args": ["ref:query","str:offset","int:0","unbounded-min:int","unbounded-max:int"]},
                     {"field": "limit", "helper": "get_integer_arg", "args": ["ref:query","str:limit","int:100","int:1","int:100"]},
                     {"field": "legacy_x", "helper": "direct-query-arg", "args": ["str:legacy_x"]}
                 ]
@@ -2874,6 +2903,15 @@ mod tests {
         assert_eq!(norm_name("getUpdates"), norm_name("getupdates"));
         assert_eq!(observed_int("50/*LONG_POLL_MAX_TIMEOUT*/"), Some(50));
         assert_eq!(observed_int("unbounded-min"), None);
+        // Strict unbounded parsing: only direction-shaped integral
+        // suffixes are proven-unbounded; everything else is not.
+        assert_eq!(unbounded_dir("unbounded-min:int"), Some("min"));
+        assert_eq!(unbounded_dir("unbounded-max:long"), Some("max"));
+        assert_eq!(unbounded_dir("unbounded-min:td::int32"), Some("min"));
+        assert_eq!(unbounded_dir("unbounded-min"), None, "bare legacy form is not proven-unbounded");
+        assert_eq!(unbounded_dir("unbounded-min:double"), None, "floating suffix is not unbounded");
+        assert_eq!(unbounded_dir("unbounded-zzz:int"), None);
+        assert_eq!(unbounded_dir("unboundedXYZ"), None);
     }
     #[test]
     fn pool_candidate_overlap_rules() {

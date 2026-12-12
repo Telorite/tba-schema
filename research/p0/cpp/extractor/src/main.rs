@@ -1881,6 +1881,77 @@ fn discover_helpers(client_h: &Path) -> Vec<String> {
     out.into_iter().collect()
 }
 
+fn numeric_limits_bound(a: &Value) -> Option<String> {
+    // Detect a pure numeric_limits<T>::min/max/lowest() argument: after
+    // stripping single-child wrappers, a nullary CallExpr whose callee is
+    // a DeclRef named min/max/lowest with a nullary function type whose
+    // return type is integral. The return type is the width binding and
+    // is preserved in the repr (`unbounded-min:int`). Variables merely
+    // named min/max, floating-point limits (min() is the smallest
+    // positive normalized value, not unbounded), non-nullary calls and
+    // composite expressions are NOT bounds.
+    fn unwrap<'a>(mut cur: &'a Value) -> &'a Value {
+        loop {
+            if !matches!(
+                kind(cur),
+                "ImplicitCastExpr" | "CXXDefaultArgExpr" | "ExprWithCleanups" | "MaterializeTemporaryExpr"
+            ) {
+                return cur;
+            }
+            match cur.get("inner").and_then(|i| i.as_array()) {
+                Some(items) if items.len() == 1 => cur = &items[0],
+                _ => return cur,
+            }
+        }
+    }
+    let call = unwrap(a);
+    if kind(call) != "CallExpr" {
+        return None;
+    }
+    let inner = call.get("inner")?.as_array()?;
+    if inner.len() != 1 {
+        return None;
+    }
+    let callee = unwrap(&inner[0]);
+    if kind(callee) != "DeclRefExpr" {
+        return None;
+    }
+    let name = decl_ref_name(callee)?;
+    let dir = match name.as_str() {
+        "min" | "lowest" => "min",
+        "max" => "max",
+        _ => return None,
+    };
+    let qual = callee.get("type")?.get("qualType")?.as_str()?;
+    let (ret, params) = qual.split_once('(')?;
+    let params = params.split(')').next()?.trim();
+    if !params.is_empty() {
+        return None;
+    }
+    let ret = ret
+        .trim()
+        .strip_prefix("const ")
+        .unwrap_or(ret.trim())
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ");
+    let base = ret.rsplit("::").next().unwrap_or(&ret);
+    const INTEGRAL: &[&str] = &[
+        "char", "signed char", "unsigned char", "wchar_t", "char16_t", "char32_t",
+        "short", "short int", "signed short", "signed short int", "unsigned short",
+        "unsigned short int", "int", "signed int", "int32_t", "int32", "unsigned",
+        "unsigned int", "uint32_t", "uint32", "long", "long int", "signed long",
+        "signed long int", "unsigned long", "unsigned long int", "long long",
+        "long long int", "signed long long", "signed long long int", "int64_t",
+        "int64", "unsigned long long", "unsigned long long int", "uint64_t", "uint64",
+        "size_t",
+    ];
+    if !INTEGRAL.contains(&base) {
+        return None;
+    }
+    Some(format!("unbounded-{dir}:{ret}"))
+}
+
 fn call_args(
     n: &Value,
     consts: &BTreeMap<String, i64>,
@@ -1894,15 +1965,11 @@ fn call_args(
         .iter()
         .skip(1)
         .map(|a| {
-            let r = arg_repr(a);
-            let r = resolve_arg_repr(&r, consts);
-            if r == "ref:min" {
-                "unbounded-min".to_string()
-            } else if r == "ref:max" {
-                "unbounded-max".to_string()
-            } else {
-                r
+            if let Some(bound) = numeric_limits_bound(a) {
+                return bound;
             }
+            let r = arg_repr(a);
+            resolve_arg_repr(&r, consts)
         })
         .collect()
 }
@@ -5835,6 +5902,65 @@ mod tests {
         let stripped = strip_cpp_comments("// fake \\\r\nCRLF_FAKE = 1;\nKEEP = 2;");
         assert!(!stripped.contains("CRLF_FAKE"), "CRLF splice must continue comment: {stripped:?}");
         assert!(stripped.contains("KEEP = 2"), "line after CRLF splice is code: {stripped:?}");
+    }
+
+    #[test]
+    fn numeric_limits_bound_requires_integral_nullary_call() {
+        // Width binding: only a pure nullary numeric_limits<T>::min/max
+        // call with an integral return type becomes an unbounded bound,
+        // and the return type is preserved. Variables named min/max,
+        // floating-point limits, and composite/non-nullary calls stay
+        // symbolic instead of being over-claimed as unbounded.
+        let nl_call = |ret: &str, fname: &str| {
+            json!({"kind": "CallExpr", "inner": [
+                {"kind": "ImplicitCastExpr", "inner": [
+                    {"kind": "DeclRefExpr", "referencedDecl": {"name": fname},
+                     "type": {"qualType": format!("{ret} () noexcept")}}
+                ]}
+            ]})
+        };
+        let wrap = |v: Value| json!({"kind": "ImplicitCastExpr", "inner": [v]});
+        let typed_var = |name: &str, qt: &str| {
+            json!({"kind": "DeclRefExpr", "referencedDecl": {"name": name}, "type": {"qualType": qt}})
+        };
+        let consts: BTreeMap<String, i64> = BTreeMap::new();
+        let outer = call(
+            "get_integer_arg",
+            vec![
+                typed_var("q", "const Query *"),
+                wrap(nl_call("int", "min")),
+                wrap(typed_var("min", "int32_t")),
+                wrap(nl_call("double", "min")),
+                nl_call("long", "max"),
+                json!({"kind": "CallExpr", "inner": [
+                    {"kind": "DeclRefExpr", "referencedDecl": {"name": "min"},
+                     "type": {"qualType": "int (int) noexcept"}},
+                    {"kind": "IntegerLiteral", "value": "1"}
+                ]}),
+            ],
+        );
+        let args = call_args(&outer, &consts);
+        assert_eq!(args[0], "ref:q");
+        assert_eq!(args[1], "unbounded-min:int", "integral numeric_limits::min binds width");
+        assert_eq!(args[2], "ref:min", "local variable named min is not a numeric_limits bound");
+        assert_eq!(args[3], "ref:min", "floating numeric_limits::min is not unbounded");
+        assert_eq!(args[4], "unbounded-max:long", "integral numeric_limits::max binds width");
+        assert!(!args[5].starts_with("unbounded"), "non-nullary min call stays symbolic: {}", args[5]);
+        // lowest() integral maps like min; floating max() and composite
+        // expressions stay symbolic.
+        let outer2 = call(
+            "get_integer_arg",
+            vec![
+                typed_var("q", "const Query *"),
+                wrap(nl_call("int", "lowest")),
+                json!({"kind": "BinaryOperator", "inner": [nl_call("int", "min"), intlit("1")]}),
+                wrap(nl_call("double", "max")),
+            ],
+        );
+        let args2 = call_args(&outer2, &consts);
+        assert_eq!(args2[1], "unbounded-min:int", "integral lowest() binds like min");
+        assert!(!args2[2].starts_with("unbounded"), "composite min()+1 stays symbolic: {}", args2[2]);
+        assert_eq!(args2[3], "ref:max", "floating max() is not unbounded");
     }
 
     #[test]

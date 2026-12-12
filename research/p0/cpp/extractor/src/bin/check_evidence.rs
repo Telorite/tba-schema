@@ -77,9 +77,37 @@ enum Op {
     Unknown,
 }
 
-fn operand(repr: &str) -> Op {
-    if repr.starts_with("unbounded") {
+fn unbounded_dir(repr: &str) -> Option<&'static str> {
+    // Strict replicated parsing: only `unbounded-(min|max):<integral>`
+    // is a proven-unbounded operand. Bare/garbage/wrong-direction
+    // suffixes are Unknown, never Unbounded.
+    let rest = repr.strip_prefix("unbounded-")?;
+    let (dir, ty) = rest.split_once(':')?;
+    if dir != "min" && dir != "max" {
+        return None;
+    }
+    let base = ty.rsplit("::").next()?;
+    const INTEGRAL: &[&str] = &[
+        "char", "signed char", "unsigned char", "wchar_t", "char16_t", "char32_t",
+        "short", "short int", "signed short", "signed short int", "unsigned short",
+        "unsigned short int", "int", "signed int", "int32_t", "int32", "unsigned",
+        "unsigned int", "uint32_t", "uint32", "long", "long int", "signed long",
+        "signed long int", "unsigned long", "unsigned long int", "long long",
+        "long long int", "signed long long", "signed long long int", "int64_t",
+        "int64", "unsigned long long", "unsigned long long int", "uint64_t", "uint64",
+        "size_t",
+    ];
+    if !INTEGRAL.contains(&base) {
+        return None;
+    }
+    Some(if dir == "min" { "min" } else { "max" })
+}
+
+fn operand(repr: &str, want_dir: &str) -> Op {
+    if unbounded_dir(repr) == Some(want_dir) {
         Op::Unbounded
+    } else if repr.starts_with("unbounded") {
+        Op::Unknown
     } else if let Some(v) = observed_int(repr) {
         Op::Finite(v)
     } else {
@@ -906,8 +934,8 @@ fn main() {
                                 if let Some(a) = r.get("args").and_then(|v| v.as_array()) {
                                     if a.len() > 4 {
                                         pairs.push((
-                                            a[3].as_str().map(operand).unwrap_or(Op::Unknown),
-                                            a[4].as_str().map(operand).unwrap_or(Op::Unknown),
+                                            a[3].as_str().map(|s| operand(s, "min")).unwrap_or(Op::Unknown),
+                                            a[4].as_str().map(|s| operand(s, "max")).unwrap_or(Op::Unknown),
                                         ));
                                     }
                                 }

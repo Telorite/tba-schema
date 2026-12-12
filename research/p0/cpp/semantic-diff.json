@@ -12249,8 +12249,8 @@
           "ref:query",
           "str:until_date",
           "int:0",
-          "unbounded-min",
-          "unbounded-max"
+          "unbounded-min:int",
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -12378,8 +12378,8 @@
             "ref:query",
             "str:until_date",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -13858,8 +13858,8 @@
             "ref:query",
             "str:until_date",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -20451,8 +20451,8 @@
           "ref:query",
           "str:video_start_timestamp",
           "int:0",
-          "unbounded-min",
-          "unbounded-max"
+          "unbounded-min:int",
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -20580,8 +20580,8 @@
             "ref:query",
             "str:video_start_timestamp",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -23859,7 +23859,7 @@
           "str:expire_date",
           "int:0",
           "int:0",
-          "unbounded-max"
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -23988,7 +23988,7 @@
             "str:expire_date",
             "int:0",
             "int:0",
-            "unbounded-max"
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -26818,8 +26818,8 @@
           "ref:query",
           "str:icon_color",
           "int:0",
-          "unbounded-min",
-          "unbounded-max"
+          "unbounded-min:int",
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -26947,8 +26947,8 @@
             "ref:query",
             "str:icon_color",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -31331,7 +31331,7 @@
           "str:subscription_period",
           "int:0",
           "int:0",
-          "unbounded-max"
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -31460,7 +31460,7 @@
             "str:subscription_period",
             "int:0",
             "int:0",
-            "unbounded-max"
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -41013,8 +41013,8 @@
           "ref:query",
           "str:ephemeral_message_id",
           "int:0",
-          "unbounded-min",
-          "unbounded-max"
+          "unbounded-min:int",
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -41140,8 +41140,8 @@
             "ref:query",
             "str:ephemeral_message_id",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -50198,7 +50198,7 @@
           "str:expire_date",
           "int:0",
           "int:0",
-          "unbounded-max"
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -50327,7 +50327,7 @@
             "str:expire_date",
             "int:0",
             "int:0",
-            "unbounded-max"
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -53409,8 +53409,8 @@
           "ref:query",
           "str:ephemeral_message_id",
           "int:0",
-          "unbounded-min",
-          "unbounded-max"
+          "unbounded-min:int",
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -53536,8 +53536,8 @@
             "ref:query",
             "str:ephemeral_message_id",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -55180,8 +55180,8 @@
           "ref:query",
           "str:ephemeral_message_id",
           "int:0",
-          "unbounded-min",
-          "unbounded-max"
+          "unbounded-min:int",
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -55307,8 +55307,8 @@
             "ref:query",
             "str:ephemeral_message_id",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -57176,8 +57176,8 @@
           "ref:query",
           "str:ephemeral_message_id",
           "int:0",
-          "unbounded-min",
-          "unbounded-max"
+          "unbounded-min:int",
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -57303,8 +57303,8 @@
             "ref:query",
             "str:ephemeral_message_id",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -59069,8 +59069,8 @@
           "ref:query",
           "str:ephemeral_message_id",
           "int:0",
-          "unbounded-min",
-          "unbounded-max"
+          "unbounded-min:int",
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -59196,8 +59196,8 @@
             "ref:query",
             "str:ephemeral_message_id",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -68159,8 +68159,8 @@
           "ref:query",
           "str:heading",
           "int:0",
-          "unbounded-min",
-          "unbounded-max"
+          "unbounded-min:int",
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -68288,8 +68288,8 @@
             "ref:query",
             "str:heading",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -68752,8 +68752,8 @@
           "ref:query",
           "str:live_period",
           "int:0",
-          "unbounded-min",
-          "unbounded-max"
+          "unbounded-min:int",
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -68881,8 +68881,8 @@
             "ref:query",
             "str:live_period",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -69338,8 +69338,8 @@
           "ref:query",
           "str:proximity_alert_radius",
           "int:0",
-          "unbounded-min",
-          "unbounded-max"
+          "unbounded-min:int",
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -69467,8 +69467,8 @@
             "ref:query",
             "str:proximity_alert_radius",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -84571,8 +84571,8 @@
           "ref:query",
           "str:video_start_timestamp",
           "int:0",
-          "unbounded-min",
-          "unbounded-max"
+          "unbounded-min:int",
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -84700,8 +84700,8 @@
             "ref:query",
             "str:video_start_timestamp",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -100034,7 +100034,7 @@
           "str:offset",
           "int:0",
           "int:0",
-          "unbounded-max"
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -100163,7 +100163,7 @@
             "str:offset",
             "int:0",
             "int:0",
-            "unbounded-max"
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -100789,8 +100789,8 @@
           "ref:query",
           "str:offset",
           "int:0",
-          "unbounded-min",
-          "unbounded-max"
+          "unbounded-min:int",
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -100918,8 +100918,8 @@
             "ref:query",
             "str:offset",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -104164,7 +104164,7 @@
           "str:offset",
           "int:0",
           "int:0",
-          "unbounded-max"
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -104293,7 +104293,7 @@
             "str:offset",
             "int:0",
             "int:0",
-            "unbounded-max"
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -104646,7 +104646,7 @@
           "str:offset",
           "int:0",
           "int:0",
-          "unbounded-max"
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -104775,7 +104775,7 @@
             "str:offset",
             "int:0",
             "int:0",
-            "unbounded-max"
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -123979,8 +123979,8 @@
           "ref:query",
           "str:until_date",
           "int:0",
-          "unbounded-min",
-          "unbounded-max"
+          "unbounded-min:int",
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -124108,8 +124108,8 @@
             "ref:query",
             "str:until_date",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -165815,7 +165815,7 @@
             "str:subscription_period",
             "int:0",
             "int:0",
-            "unbounded-max"
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -172593,8 +172593,8 @@
           "ref:query",
           "str:heading",
           "int:0",
-          "unbounded-min",
-          "unbounded-max"
+          "unbounded-min:int",
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -172722,8 +172722,8 @@
             "ref:query",
             "str:heading",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -173043,8 +173043,8 @@
           "ref:query",
           "str:live_period",
           "int:0",
-          "unbounded-min",
-          "unbounded-max"
+          "unbounded-min:int",
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -173172,8 +173172,8 @@
             "ref:query",
             "str:live_period",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -173918,8 +173918,8 @@
           "ref:query",
           "str:proximity_alert_radius",
           "int:0",
-          "unbounded-min",
-          "unbounded-max"
+          "unbounded-min:int",
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -174047,8 +174047,8 @@
             "ref:query",
             "str:proximity_alert_radius",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -194903,8 +194903,8 @@
           "ref:query",
           "str:close_date",
           "int:0",
-          "unbounded-min",
-          "unbounded-max"
+          "unbounded-min:int",
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -195032,8 +195032,8 @@
             "ref:query",
             "str:close_date",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -195162,8 +195162,8 @@
             "ref:query",
             "str:correct_option_id",
             "int:-1",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -258555,8 +258555,8 @@
           "ref:query",
           "str:position",
           "int:-1",
-          "unbounded-min",
-          "unbounded-max"
+          "unbounded-min:int",
+          "unbounded-max:int"
         ],
         "helper": "get_integer_arg",
         "helper_kind": "clamp",
@@ -258682,8 +258682,8 @@
             "ref:query",
             "str:position",
             "int:-1",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -262472,8 +262472,8 @@
             "ref:query",
             "str:heading",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -262990,8 +262990,8 @@
             "ref:query",
             "str:live_period",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",
@@ -263521,8 +263521,8 @@
             "ref:query",
             "str:proximity_alert_radius",
             "int:0",
-            "unbounded-min",
-            "unbounded-max"
+            "unbounded-min:int",
+            "unbounded-max:int"
           ],
           "helper": "get_integer_arg",
           "helper_kind": "clamp",

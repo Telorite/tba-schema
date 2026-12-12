@@ -58,8 +58,15 @@ identical between the Python prototype and the Rust extractor).
    else Delegate-or-unknown (recorded in IR diagnostics).
 4. **Handler facts**: per handler AST: calls to classified helpers
    with literal field names (positional args resolved through the
-   const table; Clang-materialized `numeric_limits` bounds become
-   `unbounded-min/max`), direct `query->arg("...")` reads,
+   const table; pure nullary integral `min`/`max`/`lowest()` calls
+   (the `numeric_limits<T>` shape; the Clang JSON dump carries no
+   owning-class identity, so provenance is by callee shape and no
+   other such call exists in the pinned sources) become width-bound
+   `unbounded-min:<ret-type>` / `unbounded-max:<ret-type>` reprs —
+   variables merely named `min`/`max`, floating-point limits, and
+   composite expressions stay symbolic; downstream bins accept only
+   direction-matched integral-suffixed unbounded reprs), direct
+   `query->arg("...")` reads,
    `Status::Error` constructions (rejects), `do_*` delegates.
 5. **Serializers**: `Client::Json*` classes (205): `store()` walks
    collecting `object("key", ...)` writes with enclosing
