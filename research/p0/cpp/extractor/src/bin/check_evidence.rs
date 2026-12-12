@@ -385,6 +385,39 @@ impl Ctx {
 /// Semantic predicate for proven rules. Returns None when the
 /// rule carries no predicate obligation (Unknown outcomes and
 /// rules whose facts are entirely in refs).
+/// TL results produced by a handler-dispatched primary edge:
+/// exists edge (ctor in primary_request_types, origin == "")
+/// whose TL ctor result == rn. The SAME ctor must satisfy both
+/// primaries membership and dispatch (independent existentials
+/// were fooled by cross-wired downstream edges - review B P5/P6).
+fn dispatched_primary_results(
+    om: Option<&Value>,
+    tl_by_norm: &BTreeMap<String, Value>,
+) -> std::collections::HashSet<String> {
+    let Some(m) = om else { return std::collections::HashSet::new() };
+    let primaries: std::collections::HashSet<String> = m
+        .get("primary_request_types")
+        .and_then(|v| v.as_array())
+        .map(|a| a.iter().filter_map(|x| x.as_str().map(norm_name)).collect())
+        .unwrap_or_default();
+    m.get("dispatch_edges")
+        .and_then(|v| v.as_array())
+        .map(|a| {
+            a.iter()
+                .filter(|e| s(e, "origin").is_empty())
+                .filter_map(|e| {
+                    let cn = norm_name(&s(e, "ctor"));
+                    if primaries.contains(&cn) {
+                        tl_by_norm.get(&cn).map(|c| norm_name(&s(c, "result")))
+                    } else {
+                        None
+                    }
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
 fn predicate_holds(ctx: &Ctx, method_norm: &str, field: &str, prop: &str, rule: &str, verdict: &str, refs: &[String]) -> bool {
     let doc_arg = ctx.doc_arg(method_norm, field);
     let doc_required = doc_arg.as_ref().and_then(|a| a.get("required")).and_then(|v| v.as_bool()).unwrap_or(false);
@@ -1172,19 +1205,7 @@ fn main() {
                             .and_then(|v| v.as_array())
                             .map(|a| a.iter().filter_map(|x| x.as_str().map(norm_name)).collect())
                             .unwrap_or_default();
-                        let edge_results: std::collections::HashSet<String> = om
-                            .and_then(|m| m.get("dispatch_edges"))
-                            .and_then(|v| v.as_array())
-                            .map(|a| {
-                                a.iter()
-                                    .filter_map(|e| {
-                                        tl_by_norm
-                                            .get(&norm_name(&s(e, "ctor")))
-                                            .map(|c| norm_name(&s(c, "result")))
-                                    })
-                                    .collect()
-                            })
-                            .unwrap_or_default();
+                        let edge_results = dispatched_primary_results(om, &tl_by_norm);
                         let ok = !elem.is_empty()
                             && ref_strs.iter().any(|rt| {
                                 let Some(rn) = rt.strip_prefix("tlctor:") else { return false };
@@ -1330,19 +1351,7 @@ fn main() {
                         if !tl_by_result.contains_key(rn) {
                             violations.push(format!("{lbl}: tlctor ref not an observed TL result {rt:?}"));
                         }
-                        let edge_results: std::collections::HashSet<String> = om
-                            .and_then(|m| m.get("dispatch_edges"))
-                            .and_then(|v| v.as_array())
-                            .map(|a| {
-                                a.iter()
-                                    .filter_map(|e| {
-                                        tl_by_norm
-                                            .get(&norm_name(&s(e, "ctor")))
-                                            .map(|c| norm_name(&s(c, "result")))
-                                    })
-                                    .collect()
-                            })
-                            .unwrap_or_default();
+                        let edge_results = dispatched_primary_results(om, &tl_by_norm);
                         if !edge_results.contains(rn) {
                             violations.push(format!("{lbl}: tlctor ref not produced by any dispatch edge {rt:?}"));
                         }
