@@ -201,7 +201,11 @@ target/debug/compare \
   signatures for the two same-arity+same-family overload sets
   get_input_checklist/get_input_paid_media - whose JsonValue
   and Slice overloads genuinely differ, e.g. paid-media
-  JsonValue overload clamps width/height/duration,
+  JsonValue overload clamps width/height/duration (typesig
+  normalization strips const/ref markers for matching — helper
+  keys and manual-classification evidence strings embed that
+  normalized form, so ref-only overload distinctions collapse;
+  no pinned occurrence in the kept typesig sets, recorded residual),
   70 delegate-or-unknown with diagnostics; template
   instantiation clouds merge by arity:family). Request types are extracted from make_object
   call return types (`object_ptr<td::td_api::X>`) including
