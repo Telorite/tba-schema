@@ -440,6 +440,12 @@ target/debug/compare \
 
 ## Limitations
 
+Current counts (HEAD): extractor suite 54 tests (10 compare
+unit + 37 main + 5 compare_binary + 2 specimens), mutation
+campaign 63/63, rustc warnings main 4 + compare 3 +
+check_evidence 0; differential gate 28 cases. Checker-verified
+properties: 21,056 argument+assessment properties.
+
 Pinned documented IR: `research/p0/cpp/documented-ir.json`
 (SHA-256 `0c4fb41e7cf8c01a8829870ad76f60fde86b4b13a180db16d156cfec5d67685b`,
 provider output over frozen Bot API 10.5 HTML

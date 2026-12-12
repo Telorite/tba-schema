@@ -2509,22 +2509,27 @@ fn handler_facts_from_objs_cm(
             .and_then(|i| i.as_array())
             .and_then(|a| a.get(2))
             .map(|cb_arg| {
+                // Unique-token rule: collect every TdOn*Callback
+                // token in the subtree types; ambiguous subtrees
+                // (decoys, ternaries with two callbacks) yield no
+                // edge instead of a first-match misattribution.
                 let mut sub = Vec::new();
                 walk(cb_arg, &mut sub);
-                let mut found = String::new();
+                let mut tokens: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
                 for x in &sub {
                     if let Some(qt) = x.get("type").and_then(|t| t.get("qualType")).and_then(|q| q.as_str()) {
                         for tok in qt.split(|c: char| !c.is_ascii_alphanumeric() && c != '_') {
                             if tok.starts_with("TdOn") && tok.ends_with("Callback") {
-                                found = tok.to_string();
+                                tokens.insert(tok.to_string());
                             }
                         }
                     }
-                    if !found.is_empty() {
-                        break;
-                    }
                 }
-                found
+                if tokens.len() == 1 {
+                    tokens.into_iter().next().unwrap()
+                } else {
+                    String::new()
+                }
             })
             .unwrap_or_default();
         for (node, name) in outermost {
