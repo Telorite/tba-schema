@@ -318,67 +318,92 @@ fn bound_violated(schema: &serde_json::Value, inst: &serde_json::Value) -> bool 
 // ---------------------------------------------------------------------------
 
 const BOUND_KEYS: &[&str] = &["minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum"];
+/// Keywords whose values are schemas (single / map / array positions).
+/// Literal positions (const/enum/default/examples) and unknown keywords are
+/// never traversed as schemas.
+const SCHEMA_SINGLE_KEYS: &[&str] = &[
+    "additionalItems",
+    "additionalProperties",
+    "contains",
+    "propertyNames",
+    "not",
+    "if",
+    "then",
+    "else",
+];
+const SCHEMA_MAP_KEYS: &[&str] = &["properties", "patternProperties", "dependencies"];
+const SCHEMA_ARRAY_KEYS: &[&str] = &["allOf", "anyOf", "oneOf"];
 /// 2^127 - 2^75 (the f64 predecessor of 2^127).
 const FLOAT_BAND_THRESHOLD: &str = "170141183460469193952755440758722396160";
 
 fn walk_keys(v: &serde_json::Value) -> (bool, bool, bool, bool, bool) {
-    let mut has_ref = false;
-    let mut has_float_bound = false;
-    let mut has_bound = false;
-    let mut has_multiple = false;
-    let mut has_exclusive = false;
-    match v {
-        serde_json::Value::Object(m) => {
-            for (k, val) in m {
-                if k == "$ref" {
-                    has_ref = true;
+    type Flags = (bool, bool, bool, bool, bool);
+    fn rec(v: &serde_json::Value, out: &mut Flags) {
+        let Some(obj) = v.as_object() else {
+            return;
+        };
+        for (k, val) in obj {
+            if BOUND_KEYS.contains(&k.as_str()) {
+                out.2 = true;
+                if k.starts_with("exclusive") {
+                    out.4 = true;
                 }
-                if BOUND_KEYS.contains(&k.as_str()) {
-                    has_bound = true;
-                    if k.starts_with("exclusive") {
-                        has_exclusive = true;
+                if let serde_json::Value::Number(n) = val {
+                    if n.is_f64() {
+                        out.1 = true;
                     }
-                    if let serde_json::Value::Number(n) = val {
-                        if n.is_f64() {
-                            has_float_bound = true;
+                }
+            }
+            if k == "multipleOf" {
+                out.3 = true;
+                if let serde_json::Value::Number(n) = val {
+                    if n.is_f64() {
+                        out.1 = true;
+                    }
+                }
+            }
+            // Recurse only into actual subschema positions; literal values
+            // and unknown keywords are not schemas.
+            if SCHEMA_SINGLE_KEYS.contains(&k.as_str()) {
+                rec(val, out);
+            } else if SCHEMA_MAP_KEYS.contains(&k.as_str()) {
+                if let Some(map) = val.as_object() {
+                    for sub in map.values() {
+                        rec(sub, out);
+                    }
+                }
+            } else if k == "items" {
+                match val {
+                    serde_json::Value::Array(items) => {
+                        for sub in items {
+                            rec(sub, out);
                         }
                     }
+                    _ => rec(val, out),
                 }
-                if k == "multipleOf" {
-                    has_multiple = true;
-                    if let serde_json::Value::Number(n) = val {
-                        if n.is_f64() {
-                            has_float_bound = true;
-                        }
+            } else if SCHEMA_ARRAY_KEYS.contains(&k.as_str()) {
+                if let Some(items) = val.as_array() {
+                    for sub in items {
+                        rec(sub, out);
                     }
                 }
-                let (r, f, b, mu, x) = walk_keys(val);
-                has_ref |= r;
-                has_float_bound |= f;
-                has_bound |= b;
-                has_multiple |= mu;
-                has_exclusive |= x;
             }
         }
-        serde_json::Value::Array(a) => {
-            for x in a {
-                let (r, f, b, mu, ex) = walk_keys(x);
-                has_ref |= r;
-                has_float_bound |= f;
-                has_bound |= b;
-                has_multiple |= mu;
-                has_exclusive |= ex;
-            }
-        }
-        _ => {}
     }
-    (
-        has_ref,
-        has_float_bound,
-        has_bound,
-        has_multiple,
-        has_exclusive,
-    )
+    fn any_ref(v: &serde_json::Value) -> bool {
+        match v {
+            serde_json::Value::Object(m) => m.contains_key("$ref") || m.values().any(any_ref),
+            serde_json::Value::Array(a) => a.iter().any(any_ref),
+            _ => false,
+        }
+    }
+    // Bound/multipleOf flags are schema-position aware (rec above). "$ref"
+    // is deliberately document-wide: fastjsonschema's compiler scans the
+    // whole schema document for references, including literal positions,
+    // and tries to resolve them (external-validator limitation).
+    let mut out = (any_ref(v), false, false, false, false);
+    rec(v, &mut out);
+    out
 }
 
 /// String-aware numeric token scan over raw JSON text: returns
@@ -588,7 +613,7 @@ fn collect_numbers(v: &serde_json::Value, out: &mut Vec<String>) {
     }
 }
 
-#[derive(Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq, Hash)]
 enum ExactRepr {
     Null,
     Bool(bool),
@@ -643,7 +668,7 @@ fn exact_repr(v: &serde_json::Value) -> Option<ExactRepr> {
     }
 }
 
-#[derive(Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq, Hash)]
 enum NumberHash {
     F64(u64),
     U64(u64),
@@ -651,7 +676,7 @@ enum NumberHash {
     Unit,
 }
 
-#[derive(Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq, Hash)]
 enum HashRepr {
     Null,
     Bool(bool),
@@ -691,15 +716,23 @@ fn hash_repr(v: &serde_json::Value) -> HashRepr {
 }
 
 fn hash_split(elements: &[serde_json::Value]) -> bool {
-    let exact: Vec<Option<ExactRepr>> = elements.iter().map(exact_repr).collect();
-    let hashed: Vec<HashRepr> = elements.iter().map(hash_repr).collect();
-    for left in 0..elements.len() {
-        let Some(left_exact) = &exact[left] else {
+    // Group by exact value instead of comparing every pair: only the first
+    // hash contribution per exact value needs to be retained.
+    let mut first_hash_by_exact: std::collections::HashMap<ExactRepr, HashRepr> =
+        std::collections::HashMap::new();
+    for element in elements {
+        let Some(exact) = exact_repr(element) else {
             continue;
         };
-        for right in (left + 1)..elements.len() {
-            if exact[right].as_ref() == Some(left_exact) && hashed[left] != hashed[right] {
-                return true;
+        let hashed = hash_repr(element);
+        match first_hash_by_exact.get(&exact) {
+            Some(previous) => {
+                if *previous != hashed {
+                    return true;
+                }
+            }
+            None => {
+                first_hash_by_exact.insert(exact, hashed);
             }
         }
     }
@@ -729,64 +762,83 @@ fn collect_equality(schema: &serde_json::Value) -> (ConstValues, Vec<Vec<String>
         unique: &mut bool,
         type_integer: &mut bool,
     ) {
-        match v {
-            serde_json::Value::Object(obj) => {
-                for (k, val) in obj {
-                    match k.as_str() {
-                        "const" => {
-                            match val {
-                                serde_json::Value::Number(n) => {
-                                    consts.push((true, vec![n.to_string()]));
-                                }
-                                serde_json::Value::Array(_) | serde_json::Value::Object(_) => {
-                                    let mut nums = Vec::new();
-                                    collect_numbers(val, &mut nums);
-                                    consts.push((false, nums));
-                                }
-                                _ => {}
-                            }
-                            continue;
+        let Some(obj) = v.as_object() else {
+            return;
+        };
+        for (k, val) in obj {
+            match k.as_str() {
+                "const" => {
+                    match val {
+                        serde_json::Value::Number(n) => {
+                            consts.push((true, vec![n.to_string()]));
                         }
-                        "enum" => {
-                            if let Some(values) = val.as_array() {
-                                let mut nums = Vec::new();
-                                for item in values {
-                                    collect_numbers(item, &mut nums);
-                                }
-                                enums.push(nums);
-                            }
-                            continue;
+                        serde_json::Value::Array(_) | serde_json::Value::Object(_) => {
+                            let mut nums = Vec::new();
+                            collect_numbers(val, &mut nums);
+                            consts.push((false, nums));
                         }
-                        "uniqueItems" => {
-                            if matches!(val, serde_json::Value::Bool(true)) {
-                                *unique = true;
-                            }
-                        }
-                        "type" => match val {
-                            serde_json::Value::String(s) if s == "integer" => {
-                                *type_integer = true;
-                            }
-                            serde_json::Value::Array(items)
-                                if items.iter().any(
-                                    |x| matches!(x, serde_json::Value::String(s) if s == "integer"),
-                                ) =>
-                            {
-                                *type_integer = true;
-                            }
-                            _ => {}
-                        },
-                        "default" | "examples" => continue,
                         _ => {}
                     }
-                    rec(val, consts, enums, unique, type_integer);
+                    continue;
+                }
+                "enum" => {
+                    if let Some(values) = val.as_array() {
+                        let mut nums = Vec::new();
+                        for item in values {
+                            collect_numbers(item, &mut nums);
+                        }
+                        enums.push(nums);
+                    }
+                    continue;
+                }
+                "uniqueItems" => {
+                    if matches!(val, serde_json::Value::Bool(true)) {
+                        *unique = true;
+                    }
+                }
+                "type" => match val {
+                    serde_json::Value::String(s) if s == "integer" => {
+                        *type_integer = true;
+                    }
+                    serde_json::Value::Array(items)
+                        if items.iter().any(
+                            |x| matches!(x, serde_json::Value::String(s) if s == "integer"),
+                        ) =>
+                    {
+                        *type_integer = true;
+                    }
+                    _ => {}
+                },
+                "default" | "examples" => continue,
+                _ => {}
+            }
+            // Recurse only into actual subschema positions. Literal values,
+            // propertyNames (key strings, not instance numbers), definitions,
+            // and unknown keywords are not numeric-equality positions.
+            if SCHEMA_SINGLE_KEYS.contains(&k.as_str()) && k != "propertyNames" {
+                rec(val, consts, enums, unique, type_integer);
+            } else if SCHEMA_MAP_KEYS.contains(&k.as_str()) {
+                if let Some(map) = val.as_object() {
+                    for sub in map.values() {
+                        rec(sub, consts, enums, unique, type_integer);
+                    }
+                }
+            } else if k == "items" {
+                match val {
+                    serde_json::Value::Array(items) => {
+                        for sub in items {
+                            rec(sub, consts, enums, unique, type_integer);
+                        }
+                    }
+                    _ => rec(val, consts, enums, unique, type_integer),
+                }
+            } else if SCHEMA_ARRAY_KEYS.contains(&k.as_str()) {
+                if let Some(items) = val.as_array() {
+                    for sub in items {
+                        rec(sub, consts, enums, unique, type_integer);
+                    }
                 }
             }
-            serde_json::Value::Array(a) => {
-                for x in a {
-                    rec(x, consts, enums, unique, type_integer);
-                }
-            }
-            _ => {}
         }
     }
     let mut consts = Vec::new();
@@ -941,9 +993,17 @@ fn equality_unsupported(schema: &serde_json::Value, instance: &serde_json::Value
     let (consts, enums, unique, type_integer) = collect_equality(schema);
     let mut instance_nums = Vec::new();
     collect_numbers(instance, &mut instance_nums);
+    // Deduplicate raw tokens before pairwise simulation: identical tokens
+    // have identical comparator outcomes, so repeats add no information.
+    let mut instance_tokens = instance_nums.clone();
+    instance_tokens.sort();
+    instance_tokens.dedup();
     for (scalar, values) in &consts {
-        for a in values {
-            for b in &instance_nums {
+        let mut schema_tokens = values.clone();
+        schema_tokens.sort();
+        schema_tokens.dedup();
+        for a in &schema_tokens {
+            for b in &instance_tokens {
                 if unsafe_pair(a, b, *scalar) {
                     return true;
                 }
@@ -951,8 +1011,11 @@ fn equality_unsupported(schema: &serde_json::Value, instance: &serde_json::Value
         }
     }
     for values in &enums {
-        for a in values {
-            for b in &instance_nums {
+        let mut schema_tokens = values.clone();
+        schema_tokens.sort();
+        schema_tokens.dedup();
+        for a in &schema_tokens {
+            for b in &instance_tokens {
                 if unsafe_pair(a, b, false) {
                     return true;
                 }
@@ -960,8 +1023,8 @@ fn equality_unsupported(schema: &serde_json::Value, instance: &serde_json::Value
         }
     }
     if unique {
-        for (idx, a) in instance_nums.iter().enumerate() {
-            for b in &instance_nums[idx + 1..] {
+        for (idx, a) in instance_tokens.iter().enumerate() {
+            for b in &instance_tokens[idx + 1..] {
                 if unsafe_pair(a, b, false) {
                     return true;
                 }
@@ -972,7 +1035,7 @@ fn equality_unsupported(schema: &serde_json::Value, instance: &serde_json::Value
         }
     }
     if type_integer {
-        for token in &instance_nums {
+        for token in &instance_tokens {
             if !is_float_form(token) {
                 continue;
             }
@@ -1117,6 +1180,22 @@ mod tests {
             let value: serde_json::Value = serde_json::from_str(text).unwrap();
             assert!(!unique_hash_unsupported(&value), "{text}");
         }
+    }
+
+    #[test]
+    fn literal_positions_are_not_schema_positions() {
+        // Bound-shaped keys inside a const literal are instance data, not
+        // schema keywords. "$ref" remains document-wide because
+        // fastjsonschema scans the whole schema document for references.
+        let literal: serde_json::Value =
+            serde_json::from_str(r#"{"const":{"$ref":"x","minimum":1.5,"multipleOf":0.5}}"#)
+                .unwrap();
+        assert_eq!(walk_keys(&literal), (true, false, false, false, false));
+        // The same keys at a real schema position are detected.
+        let schema: serde_json::Value = serde_json::from_str(r#"{"not":{"minimum":1.5}}"#).unwrap();
+        assert_eq!(walk_keys(&schema), (false, true, true, false, false));
+        let with_ref: serde_json::Value = serde_json::from_str("{\"$ref\":\"#/x\"}").unwrap();
+        assert!(walk_keys(&with_ref).0);
     }
 
     #[test]

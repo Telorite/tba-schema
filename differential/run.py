@@ -21,6 +21,30 @@ ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "fixtures/differential/draft7.json"
 DRAFT7_URI = "http://json-schema.org/draft-07/schema#"
 
+# Synthetic-corpus baseline (S1.7 gate integrity): a silent corpus truncation,
+# reclassification, expectation flip, or count-preserving replacement must
+# fail the gate, not merely shrink or preserve denominators. The pinned
+# SHA-256 covers the exact corpus bytes (ids, schema/instance strings,
+# expected, draft7_expected and rationales), so aggregate-count-preserving
+# tampering is still a baseline regression. Update these constants only in
+# the same change that intentionally alters fixtures/differential/draft7.json.
+BASELINE_CASES = 104
+BASELINE_DECIDABLE = 52
+BASELINE_UNSUPPORTED = 52
+BASELINE_OFFICIAL_KNOWN = 104
+BASELINE_MIN_SEMANTIC_COVERAGE = 52
+BASELINE_CORPUS_SHA256 = "b2d55620d105abca423718507634009e71428abef5e110f415c4e1749cee2ca9"
+
+# Keywords whose values are schemas (single / map / array positions). Literal
+# positions (const/enum/default/examples) and unknown keywords are never
+# traversed as schemas.
+SCHEMA_SINGLE_KEYS = {
+    "additionalItems", "additionalProperties", "contains", "propertyNames",
+    "not", "if", "then", "else",
+}
+SCHEMA_MAP_KEYS = {"properties", "patternProperties", "dependencies"}
+SCHEMA_ARRAY_KEYS = {"allOf", "anyOf", "oneOf"}
+
 
 class Num(str):
     """Raw JSON number token; avoids int/float conversion in the policy scan."""
@@ -251,8 +275,10 @@ def _serde_token(token):
 def _hash_repr(value):
     """Structural model of jsonschema's HashedValue contribution. Numbers use
     as_f64 bits first (then as_u64/as_i64, else nothing), arrays recurse in
-    order, objects are order-independent. Different representations imply
-    different hashes; equal representations imply equal hashes."""
+    order, objects are order-independent. Equal contributions imply equal
+    hashes; different contributions may still collide in AHashSet, so the
+    classifier conservatively marks them Unsupported rather than reasoning
+    about collisions."""
     if isinstance(value, Num):
         token = _serde_token(str(value))
         number = _f64(token)
@@ -296,14 +322,19 @@ def _unique_hash_unsupported(instance):
     for array in _arrays(instance):
         if len(array) <= 15:
             continue
-        exact = [_exact_repr(item) for item in array]
-        hashed = [_hash_repr(item) for item in array]
-        for left in range(len(array)):
-            if exact[left] is None:
+        # Group by exact value instead of comparing every pair: only the
+        # first hash contribution per exact value needs to be retained.
+        first_hash_by_exact = {}
+        for item in array:
+            exact = _exact_repr(item)
+            if exact is None:
                 continue
-            for right in range(left + 1, len(array)):
-                if exact[left] == exact[right] and hashed[left] != hashed[right]:
+            hashed = _hash_repr(item)
+            if exact in first_hash_by_exact:
+                if first_hash_by_exact[exact] != hashed:
                     return True
+            else:
+                first_hash_by_exact[exact] = hashed
     return False
 
 
@@ -319,12 +350,32 @@ def _nums(value):
 
 
 def _walk_keys(value):
-    """(has_ref, has_float_bound, has_bound, has_multiple, has_exclusive)."""
-    has_ref = has_float_bound = has_bound = has_multiple = has_exclusive = False
-    if isinstance(value, dict):
-        for key, val in value.items():
-            if key == "$ref":
-                has_ref = True
+    """(has_ref, has_float_bound, has_bound, has_multiple, has_exclusive).
+
+    Schema-aware traversal for bound/multipleOf flags: only actual schema
+    positions are inspected, so bound-shaped keys inside const/enum/default/
+    examples literals are data, not keywords. "$ref" is the one deliberate
+    exception: fastjsonschema's compiler scans the whole schema document
+    for references (including literal positions) and tries to resolve them,
+    so any "$ref" key anywhere in the schema document is Unsupported as an
+    external-validator limitation, separate from schema semantics.
+    """
+
+    def any_ref(node):
+        if isinstance(node, dict):
+            return "$ref" in node or any(any_ref(v) for v in node.values())
+        if isinstance(node, list):
+            return any(any_ref(v) for v in node)
+        return False
+
+    has_ref = any_ref(value)
+    has_float_bound = has_bound = has_multiple = has_exclusive = False
+
+    def walk_schema(node):
+        nonlocal has_float_bound, has_bound, has_multiple, has_exclusive
+        if isinstance(node, bool) or not isinstance(node, dict):
+            return
+        for key, val in node.items():
             if key in BOUND_KEYS:
                 has_bound = True
                 if key in ("exclusiveMinimum", "exclusiveMaximum"):
@@ -335,20 +386,22 @@ def _walk_keys(value):
                 has_multiple = True
                 if isinstance(val, float):
                     has_float_bound = True
-            r, f, b, m, x = _walk_keys(val)
-            has_ref |= r
-            has_float_bound |= f
-            has_bound |= b
-            has_multiple |= m
-            has_exclusive |= x
-    elif isinstance(value, list):
-        for item in value:
-            r, f, b, m, x = _walk_keys(item)
-            has_ref |= r
-            has_float_bound |= f
-            has_bound |= b
-            has_multiple |= m
-            has_exclusive |= x
+            if key in SCHEMA_SINGLE_KEYS:
+                walk_schema(val)
+            elif key in SCHEMA_MAP_KEYS and isinstance(val, dict):
+                for sub in val.values():
+                    walk_schema(sub)
+            elif key == "items":
+                if isinstance(val, list):
+                    for sub in val:
+                        walk_schema(sub)
+                else:
+                    walk_schema(val)
+            elif key in SCHEMA_ARRAY_KEYS and isinstance(val, list):
+                for sub in val:
+                    walk_schema(sub)
+
+    walk_schema(value)
     return has_ref, has_float_bound, has_bound, has_multiple, has_exclusive
 
 
@@ -486,32 +539,45 @@ def _collect_equality(schema):
     consts, enums = [], []
     unique = type_integer = False
 
-    def walk(value):
+    def walk_schema(node):
         nonlocal unique, type_integer
-        if isinstance(value, dict):
-            for key, val in value.items():
-                if key == "const":
-                    if isinstance(val, Num):
-                        consts.append(("scalar", [str(val)]))
-                    elif isinstance(val, (dict, list)):
-                        consts.append(("container", list(_nums(val))))
-                    continue
-                elif key == "enum" and isinstance(val, list):
-                    enums.append(list(_nums(val)))
-                    continue
-                elif key == "uniqueItems" and val is True:
-                    unique = True
-                elif key == "type":
-                    if val == "integer" or (isinstance(val, list) and "integer" in val):
-                        type_integer = True
-                elif key in ("const", "enum", "default", "examples"):
-                    continue
-                walk(val)
-        elif isinstance(value, list):
-            for item in value:
-                walk(item)
+        if isinstance(node, bool) or not isinstance(node, dict):
+            return
+        for key, val in node.items():
+            if key == "const":
+                if isinstance(val, Num):
+                    consts.append(("scalar", [str(val)]))
+                elif isinstance(val, (dict, list)):
+                    consts.append(("container", list(_nums(val))))
+                continue
+            elif key == "enum" and isinstance(val, list):
+                enums.append(list(_nums(val)))
+                continue
+            elif key == "uniqueItems" and val is True:
+                unique = True
+            elif key == "type":
+                if val == "integer" or (isinstance(val, list) and "integer" in val):
+                    type_integer = True
+            # Recurse only into actual subschema positions. Literal values
+            # (const/enum/default/examples), propertyNames (which applies to
+            # key strings, not instance numbers), definitions, and unknown
+            # keywords are not numeric-equality schema positions.
+            if key in SCHEMA_SINGLE_KEYS and key != "propertyNames":
+                walk_schema(val)
+            elif key in SCHEMA_MAP_KEYS and isinstance(val, dict):
+                for sub in val.values():
+                    walk_schema(sub)
+            elif key == "items":
+                if isinstance(val, list):
+                    for sub in val:
+                        walk_schema(sub)
+                else:
+                    walk_schema(val)
+            elif key in SCHEMA_ARRAY_KEYS and isinstance(val, list):
+                for sub in val:
+                    walk_schema(sub)
 
-    walk(schema)
+    walk_schema(schema)
     return consts, enums, unique, type_integer
 
 
@@ -519,26 +585,28 @@ def _equality_unsupported(schema_n, instance_n):
     """Compare the exact decimal result with the simulated Python and Rust
     comparators for every number pair an equality keyword could compare."""
     consts, enums, unique, type_integer = _collect_equality(schema_n)
-    instance_nums = list(_nums(instance_n))
+    # Deduplicate raw tokens before pairwise simulation: identical tokens
+    # have identical comparator outcomes, so repeats add no information.
+    instance_tokens = sorted(set(_nums(instance_n)))
     for kind, values in consts:
-        for a in values:
-            for b in instance_nums:
+        for a in sorted(set(values)):
+            for b in instance_tokens:
                 if _unsafe_pair(a, b, kind):
                     return True
     for values in enums:
-        for a in values:
-            for b in instance_nums:
+        for a in sorted(set(values)):
+            for b in instance_tokens:
                 if _unsafe_pair(a, b, "container"):
                     return True
     if unique:
-        for index, a in enumerate(instance_nums):
-            for b in instance_nums[index + 1:]:
+        for index, a in enumerate(instance_tokens):
+            for b in instance_tokens[index + 1:]:
                 if _unsafe_pair(a, b, "container"):
                     return True
         if _unique_hash_unsupported(instance_n):
             return True
     if type_integer:
-        for token in instance_nums:
+        for token in instance_tokens:
             if not _is_float_form(token):
                 continue
             c = _canon(token)
@@ -753,13 +821,14 @@ def main():
         parser.error("choose exactly one: --rust-bin PATH or --python-only")
     # Fixed trusted corpus, never accept arbitrary external schema paths.
     raw = CORPUS.read_bytes()
+    corpus_sha256 = hashlib.sha256(raw).hexdigest()
     cases = _load_corpus(raw)
     lanes = {"python-jsonschema": python_reference, "fastjsonschema": python_compiled}
     if args.rust_bin:
         lanes["rust-jsonschema"] = lambda case: rust_reference(case, args.rust_bin)
     report = {
         "scope": "synthetic Draft 7; not Telegram or proof evidence",
-        "corpus_sha256": hashlib.sha256(raw).hexdigest(),
+        "corpus_sha256": corpus_sha256,
         "python": platform.python_version(),
         "packages": {n: metadata.version(n) for n in (
             "jsonschema", "fastjsonschema", "attrs", "referencing", "rpds-py", "jsonschema-specifications"
@@ -810,6 +879,17 @@ def main():
             or (support == "unsupported" and n_unsupported == len(lanes))
         )
         row["error"] = n_error > 0
+        # Semantic coverage means successfully executed coverage: a decidable,
+        # $ref-free row counts only when every lane produced the correct
+        # boolean without error. Decidable-but-failed rows stay visible in
+        # executed/mismatch/error denominators, not here.
+        row["semantic_coverage"] = (
+            support == "decidable"
+            and not has_ref
+            and row["executed"]
+            and not row["golden_mismatch"]
+            and not row["error"]
+        )
         decidable += support == "decidable"
         unsupported += support == "unsupported"
         official_known += type(expected) is bool
@@ -833,6 +913,14 @@ def main():
         or executed_cases == 0
         or semantic_coverage == 0
     )
+    baseline_regression = not (
+        corpus_sha256 == BASELINE_CORPUS_SHA256
+        and len(cases) == BASELINE_CASES
+        and decidable == BASELINE_DECIDABLE
+        and unsupported == BASELINE_UNSUPPORTED
+        and official_known == BASELINE_OFFICIAL_KNOWN
+        and semantic_coverage >= BASELINE_MIN_SEMANTIC_COVERAGE
+    )
     report["summary"] = {
         "cases": len(cases),
         "lanes": len(lanes),
@@ -853,13 +941,25 @@ def main():
         "incomplete_cases": incomplete_cases,
         "full_gate": not args.python_only,
         "vacuous_gate": vacuous_gate,
+        "baseline": {
+            "cases": BASELINE_CASES,
+            "decidable": BASELINE_DECIDABLE,
+            "unsupported": BASELINE_UNSUPPORTED,
+            "official_known": BASELINE_OFFICIAL_KNOWN,
+            "min_semantic_coverage": BASELINE_MIN_SEMANTIC_COVERAGE,
+            "corpus_sha256": BASELINE_CORPUS_SHA256,
+        },
+        "baseline_regression": baseline_regression,
     }
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(report["summary"], sort_keys=True))
     # 0 is full success only; 1 semantic mismatch; 3 execution failure,
-    # support-policy violation, or vacuous full gate; 4 partial research run.
+    # support-policy violation, vacuous full gate, or baseline regression;
+    # 4 partial research run.
     if error_cases or incomplete_cases or support_violation_cases:
+        return 3
+    if baseline_regression:
         return 3
     if mismatch_cases:
         return 1
