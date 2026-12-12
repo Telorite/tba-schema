@@ -6,3 +6,8 @@ import TbaSchema
 #print axioms TbaSchema.required_rejects_absence
 #print axioms TbaSchema.optional_nonnullable_rejects_null
 #print axioms TbaSchema.optional_nonnullable_accepts_absence
+#print axioms TbaSchema.decimal_zero_valEq
+#print axioms TbaSchema.decimal_normalize_preserves_valEq
+#print axioms TbaSchema.decimal_normalize_coeff_irreducible
+#print axioms TbaSchema.gateOk_implies_coverage
+#print axioms TbaSchema.not_gateOk_of_zero_semantic

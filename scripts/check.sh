@@ -16,7 +16,21 @@ cargo test --workspace --locked --offline
   lake build
   audit=$(lake env lean TbaSchema/Audit.lean)
   printf '%s\n' "$audit"
-  for theorem in unknown_not_absent unknown_has_no_evidence required_rejects_absence optional_nonnullable_rejects_null optional_nonnullable_accepts_absence; do
+  if grep -q 'sorryAx' <<< "$audit"; then
+    echo 'Forbidden sorryAx in axiom audit' >&2
+    exit 1
+  fi
+  for theorem in unknown_not_absent unknown_has_no_evidence required_rejects_absence optional_nonnullable_rejects_null optional_nonnullable_accepts_absence not_gateOk_of_zero_semantic; do
     grep -Fx "'TbaSchema.$theorem' does not depend on any axioms" <<< "$audit" >/dev/null
+  done
+  # Decimal/gate theorems proved via simp/omega/core lemmas depend on
+  # Lean's standard axioms; allow exactly that standard set (never
+  # sorryAx, checked above), nothing else.
+  for theorem in decimal_zero_valEq decimal_normalize_preserves_valEq decimal_normalize_coeff_irreducible gateOk_implies_coverage; do
+    line=$(grep -F "'TbaSchema.$theorem'" <<< "$audit")
+    if ! grep -Eq "does not depend on any axioms|depends on axioms: \[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]" <<< "$line"; then
+      echo "unexpected axiom dependence for $theorem: $line" >&2
+      exit 1
+    fi
   done
 )
