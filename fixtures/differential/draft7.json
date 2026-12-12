@@ -215,5 +215,26 @@
     "instance_json": "1e400",
     "expected": "unsupported",
     "rationale": "Exponent overflow beyond f64/i128 exact domain"
+  },
+  {
+    "id": "underflow-maximum-zero",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"maximum\":0}",
+    "instance_json": "1e-400",
+    "expected": "unsupported",
+    "rationale": "Nonzero token underflows f64 to zero; bound comparison would round"
+  },
+  {
+    "id": "i128-min-endpoint",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"minimum\":-170141183460469231731687303715884105728}",
+    "instance_json": "-170141183460469231731687303715884105728",
+    "expected": true,
+    "rationale": "Exact i128::MIN endpoint is decidable in all lanes"
+  },
+  {
+    "id": "float-bound-unsupported",
+    "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"maximum\":1.5}",
+    "instance_json": "1.5",
+    "expected": "unsupported",
+    "rationale": "Float-form bound keywords are outside the exact-guard domain (Stage 1.6 policy)"
   }
 ]

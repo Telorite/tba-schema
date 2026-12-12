@@ -130,16 +130,137 @@ fn bound_violated(schema: &serde_json::Value, inst: &serde_json::Value) -> bool 
     false
 }
 
-/// Unsupported numeric/$ref scan over raw JSON texts (Stage 1.6):
-/// a schema containing "$ref", or any numeric token outside the
-/// i128 range (integer overflow or float magnitude >= 2^127),
-/// is outside the exact-guard domain - report "unsupported"
-/// instead of a potentially rounded bool.
-fn numeric_unsupported(text: &str) -> bool {
+/// Stage 1.6 Unsupported policy (identical in every lane):
+/// a case is outside the exact-guard domain when
+/// - the schema contains a "$ref" key (by parsed structure,
+///   including \u-escaped spellings), or a float-form bound
+///   keyword value (minimum/maximum/exclusive*), or
+/// - any numeric token outside strings is an integer outside
+///   i128 range, a float with magnitude >= 2^127 - 2^75
+///   (f64 ulp band at the top of i128), a nonzero float token
+///   underflowing f64 to zero, or
+/// - the schema has bound keywords and the instance carries
+///   a float-form token (f64 round-trip could flip a bound).
+/// MultipleOf float tokens stay decidable (exact Fraction /
+/// crate arithmetic); everything else delegates as before.
+const BOUND_KEYS: &[&str] = &["minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum"];
+/// 2^127 - 2^75 as decimal digits (f64 ulp band below 2^127).
+const FLOAT_BAND_THRESHOLD: &str = "170141183460469193952755440758722396160";
+
+fn walk_has_ref_or_float_bound(v: &serde_json::Value) -> (bool, bool) {
+    let mut has_ref = false;
+    let mut has_float_bound = false;
+    fn rec(v: &serde_json::Value, has_ref: &mut bool, has_float_bound: &mut bool) {
+        match v {
+            serde_json::Value::Object(m) => {
+                for (k, val) in m {
+                    if k == "$ref" {
+                        *has_ref = true;
+                    }
+                    if BOUND_KEYS.contains(&k.as_str()) {
+                        if let serde_json::Value::Number(n) = val {
+                            if n.is_f64() {
+                                *has_float_bound = true;
+                            }
+                        }
+                    }
+                    rec(val, has_ref, has_float_bound);
+                }
+            }
+            serde_json::Value::Array(a) => {
+                for x in a {
+                    rec(x, has_ref, has_float_bound);
+                }
+            }
+            _ => {}
+        }
+    }
+    rec(v, &mut has_ref, &mut has_float_bound);
+    (has_ref, has_float_bound)
+}
+
+fn schema_has_bound_keys(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Object(m) => {
+            m.keys().any(|k| BOUND_KEYS.contains(&k.as_str()))
+                || m.values().any(schema_has_bound_keys)
+        }
+        serde_json::Value::Array(a) => a.iter().any(schema_has_bound_keys),
+        _ => false,
+    }
+}
+
+/// Exact decimal magnitude compare: |token| >= threshold_digits?
+/// Token grammar (validated by serde): -?digits(.digits)?([eE][+-]?digits)?
+fn decimal_abs_ge_threshold(tok: &str, threshold_digits: &str) -> bool {
+    let t = tok.trim_start_matches('-');
+    let (mantissa, exp10) = match t.find(['e', 'E']) {
+        Some(pos) => {
+            let e: i64 = t[pos + 1..].parse().unwrap_or(0);
+            (&t[..pos], e)
+        }
+        None => (t, 0),
+    };
+    let (int_part, frac_part) = match mantissa.split_once('.') {
+        Some((a, b)) => (a, b),
+        None => (mantissa, ""),
+    };
+    let mut digits = format!("{int_part}{frac_part}");
+    while digits.len() > 1 && digits.starts_with('0') {
+        digits.remove(0);
+    }
+    if digits.chars().all(|c| c == '0') {
+        return false;
+    }
+    let mut e10 = exp10 - frac_part.len() as i64;
+    // Strip trailing zeros from digits, compensating exponent.
+    while digits.len() > 1 && digits.ends_with('0') {
+        digits.pop();
+        e10 += 1;
+    }
+    // value = digits * 10^e10; order of magnitude:
+    let adjusted = digits.len() as i64 + e10;
+    let t_digits = threshold_digits;
+    let t_adjusted = t_digits.len() as i64;
+    if adjusted != t_adjusted {
+        return adjusted > t_adjusted;
+    }
+    // Same order: compare digit strings padded to equal length.
+    let mut d = digits.clone();
+    while (d.len() as i64) < adjusted {
+        d.push('0');
+    }
+    d.as_str() >= t_digits
+}
+
+/// String-aware numeric token scan over raw JSON text: returns
+/// (any_out_of_range_int, any_float_form, any_underflow_or_band).
+fn scan_numeric_tokens(text: &str) -> (bool, bool, bool) {
     let b = text.as_bytes();
+    let mut out_int = false;
+    let mut out_float = false;
+    let mut out_band = false;
     let mut i = 0usize;
+    let mut in_str = false;
+    let mut escaped = false;
     while i < b.len() {
         let c = b[i] as char;
+        if in_str {
+            if escaped {
+                escaped = false;
+            } else if c == '\\' {
+                escaped = true;
+            } else if c == '"' {
+                in_str = false;
+            }
+            i += 1;
+            continue;
+        }
+        if c == '"' {
+            in_str = true;
+            i += 1;
+            continue;
+        }
         let starts_number = c.is_ascii_digit()
             || (c == '-' && i + 1 < b.len() && (b[i + 1] as char).is_ascii_digit());
         if !starts_number {
@@ -147,29 +268,62 @@ fn numeric_unsupported(text: &str) -> bool {
             continue;
         }
         let start = i;
-        while i < b.len() {
-            let ch = b[i] as char;
-            if ch.is_ascii_digit() || ch == '.' || ch == 'e' || ch == 'E' || ch == '+' || ch == '-' {
+        if c == '-' {
+            i += 1;
+        }
+        while i < b.len() && (b[i] as char).is_ascii_digit() {
+            i += 1;
+        }
+        let mut is_float = false;
+        if i < b.len() && b[i] == b'.' {
+            is_float = true;
+            i += 1;
+            while i < b.len() && (b[i] as char).is_ascii_digit() {
                 i += 1;
-            } else {
-                break;
+            }
+        }
+        if i < b.len() && (b[i] == b'e' || b[i] == b'E') {
+            is_float = true;
+            i += 1;
+            if i < b.len() && (b[i] == b'+' || b[i] == b'-') {
+                i += 1;
+            }
+            while i < b.len() && (b[i] as char).is_ascii_digit() {
+                i += 1;
             }
         }
         let tok = &text[start..i];
-        if tok.contains('.') || tok.contains('e') || tok.contains('E') {
-            match tok.parse::<f64>() {
-                Ok(v) => {
-                    if !v.is_finite() || v.abs() >= 170141183460469231731687303715884105728.0 {
-                        return true;
-                    }
-                }
-                Err(_) => return true,
+        if is_float {
+            out_float = true;
+            // Underflow: nonzero token collapsing to f64 zero.
+            let nonzero = tok.chars().any(|ch| ch.is_ascii_digit() && ch != '0');
+            let fval: f64 = tok.parse().unwrap_or(0.0);
+            if nonzero && fval == 0.0 {
+                out_band = true;
+            }
+            if decimal_abs_ge_threshold(tok, FLOAT_BAND_THRESHOLD) {
+                out_band = true;
             }
         } else if tok.parse::<i128>().is_err() {
-            return true;
+            out_int = true;
         }
     }
-    false
+    (out_int, out_float, out_band)
+}
+
+fn numeric_unsupported(schema: &serde_json::Value, schema_line: &str, instance_line: &str) -> bool {
+    let (has_ref, has_float_bound) = walk_has_ref_or_float_bound(schema);
+    if has_ref || has_float_bound {
+        return true;
+    }
+    let (s_int, s_float, s_band) = scan_numeric_tokens(schema_line);
+    let (i_int, i_float, i_band) = scan_numeric_tokens(instance_line);
+    if s_int || i_int || s_band || i_band {
+        return true;
+    }
+    // Bound keywords + float-form instance token: f64 bound
+    // comparison could round across the boundary.
+    schema_has_bound_keys(schema) && i_float
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -181,7 +335,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if lines.next().is_some() {
         return Err("unexpected input line".into());
     }
-    if schema_line.contains("\"$ref\"") || numeric_unsupported(&schema_line) || numeric_unsupported(&instance_line) {
+    if numeric_unsupported(&schema, &schema_line, &instance_line) {
         println!("unsupported");
         return Ok(());
     }

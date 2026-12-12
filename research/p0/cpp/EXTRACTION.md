@@ -706,12 +706,15 @@ provider output over frozen Bot API 10.5 HTML
   Numeric oracle scope: exact i128/Fraction guards cover
   conjunctive positions (properties/items/
   additionalProperties incl. patternProperties exemption/
-  allOf). Schemas containing $ref, numeric tokens outside
-  the i128 range, or exponent-overflow magnitudes are
-  Unsupported in every lane (Stage 1.6 sentinel, never a
-  rounded bool); non-conjunctive anyOf/oneOf/not positions
-  with in-range magnitudes still delegate to f64 lanes
-  (documented residual). Query-first Client-method callees now
+  allOf). Schemas containing $ref keys, float-form bound
+  keywords, numeric tokens outside the i128 range, float
+  magnitudes in the f64 ulp band below 2^127, float tokens
+  underflowing to zero, or bound keywords combined with a
+  float-form instance token are Unsupported in every lane
+  (Stage 1.6 sentinel, never a rounded bool; scans are
+  string-aware and identical across lanes). Non-conjunctive
+  anyOf/oneOf/not positions with plain integer bounds still
+  delegate to f64 lanes (documented residual). Query-first Client-method callees now
   register as delegates (client-method set from
   Client.cpp), closing the update_allowed_update_types
   expansion gap. The Query-first test is type-precise:

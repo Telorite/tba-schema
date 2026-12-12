@@ -88,24 +88,113 @@ def _strip_conjunctive_multiple_of(schema):
 UNSUPPORTED = object()
 
 
+BOUND_KEYS = {"minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum"}
+_I128_MIN = -(2**127)
+_I128_MAX = 2**127 - 1
+_FLOAT_BAND = Decimal(2**127 - 2**75)
+
+
+def _walk_keys(v, bound_float=None):
+    """Yield (has_ref, has_float_bound, has_bound) over parsed schema."""
+    has_ref = has_float_bound = has_bound = False
+    if isinstance(v, dict):
+        for k, val in v.items():
+            if k == "$ref":
+                has_ref = True
+            if k in BOUND_KEYS:
+                has_bound = True
+                if isinstance(val, float):
+                    has_float_bound = True
+            r, f, b = _walk_keys(val)
+            has_ref |= r
+            has_float_bound |= f
+            has_bound |= b
+    elif isinstance(v, list):
+        for x in v:
+            r, f, b = _walk_keys(x)
+            has_ref |= r
+            has_float_bound |= f
+            has_bound |= b
+    return has_ref, has_float_bound, has_bound
+
+
+def _scan_tokens(text):
+    """String-aware numeric token scan. Returns
+    (int_out_of_range, has_float_form, band_or_underflow)."""
+    int_oob = has_float = band = False
+    i, n = 0, len(text)
+    in_str = False
+    esc = False
+    while i < n:
+        c = text[i]
+        if in_str:
+            if esc:
+                esc = False
+            elif c == "\\":
+                esc = True
+            elif c == '"':
+                in_str = False
+            i += 1
+            continue
+        if c == '"':
+            in_str = True
+            i += 1
+            continue
+        starts = c.isdigit() or (c == "-" and i + 1 < n and text[i + 1].isdigit())
+        if not starts:
+            i += 1
+            continue
+        start = i
+        if c == "-":
+            i += 1
+        while i < n and text[i].isdigit():
+            i += 1
+        is_float = False
+        if i < n and text[i] == ".":
+            is_float = True
+            i += 1
+            while i < n and text[i].isdigit():
+                i += 1
+        if i < n and text[i] in "eE":
+            is_float = True
+            i += 1
+            if i < n and text[i] in "+-":
+                i += 1
+            while i < n and text[i].isdigit():
+                i += 1
+        tok = text[start:i]
+        if is_float:
+            has_float = True
+            dec = Decimal(tok)
+            if dec != 0 and float(tok) == 0.0:
+                band = True
+            if abs(dec) >= _FLOAT_BAND:
+                band = True
+        else:
+            v = int(tok)
+            if v < _I128_MIN or v > _I128_MAX:
+                int_oob = True
+    return int_oob, has_float, band
+
+
 def _unsupported(case):
-    """Stage 1.6 policy: $ref schemas and numeric tokens outside
-    the i128 range are outside the exact-guard domain for every
-    lane - report unsupported instead of a rounded bool. Raw
-    token scan (no float round-trip)."""
-    if '"$ref"' in case["schema_json"] or '"$ref"' in case["schema_json"].replace(" ", ""):
+    """Stage 1.6 policy, identical in every lane (see oracle):
+    $ref keys, float-form bounds, out-of-i128 integers,
+    float magnitude in the f64 ulp band below 2^127,
+    underflow-to-zero floats, or bound keywords combined
+    with a float-form instance token."""
+    try:
+        schema = json.loads(case["schema_json"])
+    except Exception:
         return True
-    for text in (case["schema_json"], case["instance_json"]):
-        for tok in re.findall(r"-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?", text):
-            try:
-                if any(c in tok for c in ".eE"):
-                    if abs(Decimal(tok)) >= Decimal(2) ** 127:
-                        return True
-                elif abs(int(tok)) >= 2**127:
-                    return True
-            except Exception:
-                return True
-    return False
+    has_ref, has_float_bound, has_bound = _walk_keys(schema)
+    if has_ref or has_float_bound:
+        return True
+    s_int, _s_float, s_band = _scan_tokens(case["schema_json"])
+    i_int, i_float, i_band = _scan_tokens(case["instance_json"])
+    if s_int or i_int or s_band or i_band:
+        return True
+    return bool(has_bound and i_float)
 
 
 def python_reference(case):
