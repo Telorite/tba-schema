@@ -1,5 +1,7 @@
 # TBA Schema
 
+[Telorite](https://github.com/Telorite) · [CI](https://github.com/Telorite/tba-schema/actions/workflows/ci.yml) · [English](README.md) · [Задачи P0](docs/p0.md) · [MIT](LICENSE)
+
 Независимый Rust-инструментарий для извлечения и сравнения схем Telegram Bot API, расследования расхождений, проверки реального API и генерации формально проверяемого контракта в Lean.
 
 **Статус:** bootstrap 0.1.1, reuse-first; исследования P0 собраны, maintainer review ещё не проведён. Текущая публичная документация сообщает Bot API 10.5, но это не принятый контракт и не утверждение о cloud deployment. Официальный OpenAPI не подтверждён; P1 заблокирован до P0-07.
