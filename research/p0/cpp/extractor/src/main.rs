@@ -3127,14 +3127,21 @@ fn handler_facts_from_objs_cm(
                         }
                         _ => {}
                     }
-                    let child_conditional = |idx: usize, k: &str| -> bool {
-                        match k {
-                            "IfStmt" => idx >= 1,
-                            "ConditionalOperator" => idx >= 1,
-                            "WhileStmt" => idx >= 1,
+                    let child_conditional = |idx: usize, node: &Value| -> bool {
+                        match kind(node) {
+                            "IfStmt" | "ConditionalOperator" | "BinaryConditionalOperator"
+                            | "WhileStmt" | "ForStmt" | "SwitchStmt" => idx >= 1,
                             "DoStmt" => idx == 0,
-                            "ForStmt" => idx >= 1,
-                            "SwitchStmt" => idx >= 1,
+                            // Short-circuit RHS executes conditionally;
+                            // overloaded operator&&/|| (CXXOperatorCallExpr)
+                            // is NOT short-circuit and stays out.
+                            "BinaryOperator" => {
+                                idx >= 1
+                                    && matches!(
+                                        node.get("opcode").and_then(|o| o.as_str()),
+                                        Some("&&") | Some("||")
+                                    )
+                            }
                             _ => false,
                         }
                     };
@@ -3145,7 +3152,7 @@ fn handler_facts_from_objs_cm(
                                     for (idx, item) in a.iter().enumerate() {
                                         census_walk(
                                             item,
-                                            conditional || child_conditional(idx, k),
+                                            conditional || child_conditional(idx, v),
                                             order_map,
                                             stores,
                                             poisoned,
@@ -7325,9 +7332,24 @@ void Client::answer_only(PromisedQueryPtr query) {
                     call("arg", vec![declref("query"), strlit("flag")]),
                     json!({"kind": "CompoundStmt", "inner": [store("cond_", intlit("3"))]})
                 ]}),
+                json!({"kind": "BinaryOperator", "opcode": "&&", "inner": [
+                    call("arg", vec![declref("query"), strlit("flag")]),
+                    store("sc_and_", intlit("3"))
+                ]}),
+                json!({"kind": "BinaryOperator", "opcode": "||", "inner": [
+                    call("arg", vec![declref("query"), strlit("flag")]),
+                    store("sc_or_", intlit("4"))
+                ]}),
+                json!({"kind": "BinaryConditionalOperator", "inner": [
+                    call("arg", vec![declref("query"), strlit("flag")]),
+                    store("sc_gnu_", intlit("5"))
+                ]}),
                 send("getRecvLit", member("recv_lit_")),
                 send("getComp", member("comp_")),
-                send("getCond", member("cond_"))
+                send("getCond", member("cond_")),
+                send("getScAnd", member("sc_and_")),
+                send("getScOr", member("sc_or_")),
+                send("getScGnu", member("sc_gnu_"))
             ]}
         ]})];
         let facts2 = handler_facts_from_objs(&fixture2, &HashMap::new(), &BTreeMap::new(), &|_| None);
@@ -7336,6 +7358,9 @@ void Client::answer_only(PromisedQueryPtr query) {
         assert_eq!(field2("getRecvLit"), Some(None), "other-receiver store must not prove this member");
         assert_eq!(field2("getComp"), Some(None), "compound-assignment store poisons the census");
         assert_eq!(field2("getCond"), Some(None), "conditional-only store poisons the census");
+        assert_eq!(field2("getScAnd"), Some(None), "short-circuit && RHS store is conditional");
+        assert_eq!(field2("getScOr"), Some(None), "short-circuit || RHS store is conditional");
+        assert_eq!(field2("getScGnu"), Some(None), "GNU ?: branch store is conditional");
         // Order: a store AFTER the read cannot prove its value;
         // nested receiver paths are not direct this members.
         let nested = |outer: &str, leaf: &str| {
