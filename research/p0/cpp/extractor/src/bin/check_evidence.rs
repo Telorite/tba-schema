@@ -1172,6 +1172,19 @@ fn main() {
                             .and_then(|v| v.as_array())
                             .map(|a| a.iter().filter_map(|x| x.as_str().map(norm_name)).collect())
                             .unwrap_or_default();
+                        let edge_results: std::collections::HashSet<String> = om
+                            .and_then(|m| m.get("dispatch_edges"))
+                            .and_then(|v| v.as_array())
+                            .map(|a| {
+                                a.iter()
+                                    .filter_map(|e| {
+                                        tl_by_norm
+                                            .get(&norm_name(&s(e, "ctor")))
+                                            .map(|c| norm_name(&s(c, "result")))
+                                    })
+                                    .collect()
+                            })
+                            .unwrap_or_default();
                         let ok = !elem.is_empty()
                             && ref_strs.iter().any(|rt| {
                                 let Some(rn) = rt.strip_prefix("tlctor:") else { return false };
@@ -1184,7 +1197,7 @@ fn main() {
                                             })
                                         })
                                         .unwrap_or(false)
-                                }) && tl_by_result.get(rn).is_some_and(|t| {
+                                }) && edge_results.contains(rn) && tl_by_result.get(rn).is_some_and(|t| {
                                     // dispatched: some primary ctor's result is rn
                                     primaries.iter().any(|pn| {
                                         tl_by_norm.get(pn).map(|c| norm_name(&s(c, "result")) == *rn).unwrap_or(false)
@@ -1316,6 +1329,22 @@ fn main() {
                     } else if let Some(rn) = rt.strip_prefix("tlctor:") {
                         if !tl_by_result.contains_key(rn) {
                             violations.push(format!("{lbl}: tlctor ref not an observed TL result {rt:?}"));
+                        }
+                        let edge_results: std::collections::HashSet<String> = om
+                            .and_then(|m| m.get("dispatch_edges"))
+                            .and_then(|v| v.as_array())
+                            .map(|a| {
+                                a.iter()
+                                    .filter_map(|e| {
+                                        tl_by_norm
+                                            .get(&norm_name(&s(e, "ctor")))
+                                            .map(|c| norm_name(&s(c, "result")))
+                                    })
+                                    .collect()
+                            })
+                            .unwrap_or_default();
+                        if !edge_results.contains(rn) {
+                            violations.push(format!("{lbl}: tlctor ref not produced by any dispatch edge {rt:?}"));
                         }
                     } else if let Some(cn) = rt.strip_prefix("ctor:") {
                         if !tl_by_norm.contains_key(&norm_name(cn)) {

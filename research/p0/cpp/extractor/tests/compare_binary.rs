@@ -954,7 +954,10 @@ fn evidence_checker_validates_and_rejects_mutations() {
             {"name": "fakeSentinel", "hasMultipart": false, "return_type": {"kind": "bool"},
              "args": [{"name": "code", "required": false, "type": {"kind": "integer", "one_of": [0, 1, 2]}}]},
             {"name": "fakeStrBounds", "hasMultipart": false, "return_type": {"kind": "bool"},
-             "args": [{"name": "text", "required": true, "type": {"kind": "string", "min_len": 1}}]}
+             "args": [{"name": "text", "required": true, "type": {"kind": "string", "min_len": 1}}]},
+            {"name": "fakeArrEv", "hasMultipart": false,
+             "return_type": {"kind": "array", "items": {"kind": "reference", "name": "FakeThing"}},
+             "args": []}
         ],
         "objects": []
     });
@@ -973,12 +976,22 @@ fn evidence_checker_validates_and_rejects_mutations() {
              "downstream_arg_reads": [], "rejects": [], "delegates": [],
              "request_types": [], "response_serializers": [], "dependencies": [],
              "answer_kinds": [], "callbacks": [], "callback_result_types": []},
+            {"registered_name": "fakearrev", "handler": "process_fake_arr_ev_query",
+             "arg_reads": [], "downstream_arg_reads": [], "rejects": [], "delegates": [],
+             "request_types": ["getFakeThings"], "primary_request_types": ["getFakeThings"],
+             "dispatch_edges": [{"ctor": "getFakeThings", "callback": "TdOnGetFakeThingsCallback", "line": 21, "origin": ""}],
+             "response_serializers": [], "dependencies": [],
+             "answer_kinds": [], "callbacks": ["TdOnGetFakeThingsCallback"], "callback_result_types": ["FakeThings"]},
             {"registered_name": "fakestrbounds", "handler": "process_fake_str_bounds_query",
              "arg_reads": [{"field": "text", "helper": "get_required_string_arg",
                  "args": ["ref:query", "str:text"], "line": 11, "via": ""}],
              "downstream_arg_reads": [], "rejects": [], "delegates": [],
              "request_types": [], "response_serializers": [], "dependencies": [],
              "answer_kinds": [], "callbacks": [], "callback_result_types": []}
+        ],
+        "tl_constructors": [
+            {"name": "getFakeThings", "result": "FakeThings", "fields": [{"name": "x", "ty": "int53"}]},
+            {"name": "FakeThings", "result": "FakeThings", "fields": [{"name": "items", "ty": "vector<FakeThing>"}]}
         ],
         "serializers": [], "diagnostics": [], "consts": {},
         "source": {"analysis_attestation": "{\"downstream_fixpoint\": \"closed\", \"callback_bfs\": \"closed\", \"pins_verified\": true}"}
@@ -1110,6 +1123,21 @@ fn evidence_checker_validates_and_rejects_mutations() {
     let p11 = dir.join("diff-m11.json");
     std::fs::write(&p11, serde_json::to_string(&m11).unwrap()).unwrap();
     assert!(!run_checker(&p11).success(), "wrong-kind ref for rule must fail checker");
+    // Mutation 12: strip dispatch_edges from observed - tlctor ref loses dispatch binding.
+    {
+        let mut obs2 = observed.clone();
+        for m in obs2["methods"].as_array_mut().unwrap() {
+            if m["registered_name"] == "fakearrev" {
+                m["dispatch_edges"] = json!([]);
+            }
+        }
+        let p12o = dir.join("observed-noedges.json");
+        std::fs::write(&p12o, serde_json::to_string(&obs2).unwrap()).unwrap();
+        let st = Command::new(env!("CARGO_BIN_EXE_check_evidence"))
+            .args(["--documented", &doc_path.to_string_lossy(), "--observed", &p12o.to_string_lossy(), "--diff", &out_path.to_string_lossy()])
+            .status().expect("run check_evidence noedges");
+        assert!(!st.success(), "tlctor ref without dispatch edge must fail checker");
+    }
     let _ = first_arg(&diff);
     let _ = std::fs::remove_dir_all(&dir);
 }
