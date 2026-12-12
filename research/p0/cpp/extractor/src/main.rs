@@ -1599,7 +1599,7 @@ fn inventory(ctx: &Ctx) -> Result<Vec<(String, String, Option<u64>)>, String> {
 /// like `InputInlineQueryResult` classifying as Query.
 fn is_query_type(qt: &str) -> bool {
     qt.split(|c: char| !c.is_ascii_alphanumeric() && c != '_')
-        .any(|t| t == "Query" || t == "PromisedQueryPtr" || t.starts_with("PromisedQueryPtr"))
+        .any(|t| t == "Query" || t == "PromisedQueryPtr")
 }
 
 /// Extract td_api type names from a qualType string.
@@ -1633,6 +1633,17 @@ fn td_api_type_names(qt: &str) -> Vec<String> {
         let mut search = 0usize;
         while let Some(pos) = qt[search..].find("td_api::") {
         let abs = search + pos;
+        // Boundary check: the character before `td_api` must not be an
+        // identifier character (rejects `xtd_api::Foo`), while `::`,
+        // `<`, whitespace etc. start a real qualification.
+        let prev_ok = abs == 0 || {
+            let prev = qt[..abs].chars().next_back().unwrap();
+            !(prev.is_ascii_alphanumeric() || prev == '_')
+        };
+        if !prev_ok {
+            search = abs + "td_api::".len();
+            continue;
+        }
         let rest = &qt[abs + "td_api::".len()..];
         let name: String = rest
             .chars()
@@ -4068,13 +4079,20 @@ fn dispatch_answers_from_objs(objs: &[Value]) -> BTreeMap<String, BTreeSet<Strin
 /// (mirrors the helper-signature grouping): distinguishes
 /// Query* / JsonValue / JsonObject / Slice overloads.
 fn first_param_family(qt: &str) -> &'static str {
-    if qt.contains("JsonValue") {
+    // Token-aware (like is_query_type): substrings inside longer
+    // identifiers (MyJsonValueWrapper, ByteSliceParser) must not
+    // claim a family.
+    let has_token = |name: &str| {
+        qt.split(|c: char| !c.is_ascii_alphanumeric() && c != '_')
+            .any(|t| t == name)
+    };
+    if has_token("JsonValue") {
         "jsonvalue"
-    } else if qt.contains("JsonObject") {
+    } else if has_token("JsonObject") {
         "jsonobject"
     } else if is_query_type(qt) {
         "query"
-    } else if qt.contains("Slice") {
+    } else if has_token("Slice") {
         "slice"
     } else {
         "other"
@@ -5737,6 +5755,8 @@ mod tests {
         assert!(td_api_type_names("String").is_empty());
         assert!(td_api_type_names("td::Unit").is_empty());
         assert!(td_api_type_names("td::Promise<td::td_api::Object>").is_empty(), "qualified junk must not fall through to bare scan");
+        assert!(td_api_type_names("xtd_api::Foo").is_empty(), "td_api:: inside a longer identifier is not a qualification");
+        assert_eq!(td_api_type_names("object_ptr<xtd_api::Foo>"), Vec::<String>::new());
         assert_eq!(td_api_type_names("const sendMessage *&"), vec!["sendMessage".to_string()]);
         assert_eq!(td_api_type_names("object_ptr<sendMessage> ((lambda at /tmp/x/y/Client.cpp:1:1) &&)"), vec!["sendMessage".to_string()]);
         assert!(td_api_type_names("void (Promise<td::Unit> &&)").is_empty());
@@ -5752,6 +5772,8 @@ mod tests {
         assert!(!is_query_type("td::vector<object_ptr<td_api::InputInlineQueryResult>>"));
         assert!(!is_query_type("int64"));
         assert!(!is_query_type(""));
+        assert!(!is_query_type("PromisedQueryPtrFoo &"), "prefix lookalikes are not Query types");
+        assert!(!is_query_type("MyQuery &"), "substring inside a longer identifier is not Query");
     }
 
     #[test]
@@ -5961,6 +5983,17 @@ mod tests {
         assert_eq!(args2[1], "unbounded-min:int", "integral lowest() binds like min");
         assert!(!args2[2].starts_with("unbounded"), "composite min()+1 stays symbolic: {}", args2[2]);
         assert_eq!(args2[3], "ref:max", "floating max() is not unbounded");
+    }
+
+    #[test]
+    fn first_param_family_is_token_aware() {
+        assert_eq!(first_param_family("const Query *"), "query");
+        assert_eq!(first_param_family("td::JsonValue &&"), "jsonvalue");
+        assert_eq!(first_param_family("td::JsonObject"), "jsonobject");
+        assert_eq!(first_param_family("td::Slice"), "slice");
+        assert_eq!(first_param_family("MyJsonValueWrapper"), "other", "substring must not claim jsonvalue family");
+        assert_eq!(first_param_family("ByteSliceParser"), "other", "substring must not claim slice family");
+        assert_eq!(first_param_family("int64"), "other");
     }
 
     #[test]
