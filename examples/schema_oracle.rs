@@ -30,7 +30,10 @@ fn int128_of(v: &serde_json::Value) -> Option<i128> {
 /// (mirrors bound_violated traversal): integer instance and
 /// integer nonzero divisor outside => definitely violated.
 fn multiple_violated(schema: &serde_json::Value, inst: &serde_json::Value) -> bool {
-    if let (Some(i), Some(d)) = (int128_of(inst), schema.get("multipleOf").and_then(int128_of)) {
+    if let (Some(i), Some(d)) = (
+        int128_of(inst),
+        schema.get("multipleOf").and_then(int128_of),
+    ) {
         if d != 0 && i % d != 0 {
             return true;
         }
@@ -257,8 +260,7 @@ fn walk_has_ref_or_float_bound(v: &serde_json::Value) -> (bool, bool) {
 fn schema_has_multiple_keys(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Object(m) => {
-            m.keys().any(|k| k == "multipleOf")
-                || m.values().any(schema_has_multiple_keys)
+            m.keys().any(|k| k == "multipleOf") || m.values().any(schema_has_multiple_keys)
         }
         serde_json::Value::Array(a) => a.iter().any(schema_has_multiple_keys),
         _ => false,
@@ -386,7 +388,9 @@ fn scan_numeric_tokens(text: &str) -> (bool, bool, bool, bool) {
             // Underflow: nonzero MANTISSA collapsing to f64 zero
             // (exponent digits alone do not make a token nonzero).
             let mantissa_end = tok.find(['e', 'E']).unwrap_or(tok.len());
-            let nonzero = tok[..mantissa_end].chars().any(|ch| ch.is_ascii_digit() && ch != '0');
+            let nonzero = tok[..mantissa_end]
+                .chars()
+                .any(|ch| ch.is_ascii_digit() && ch != '0');
             let fval: f64 = tok.parse().unwrap_or(0.0);
             if nonzero && fval == 0.0 {
                 out_band = true;
