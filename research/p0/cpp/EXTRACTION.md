@@ -704,19 +704,23 @@ provider output over frozen Bot API 10.5 HTML
   fixpoint and callback BFS closed, pins verified;
   missing attestation is incomplete, never complete).
   Numeric oracle scope: exact i128/Fraction guards cover
-  conjunctive positions (properties/items/
-  additionalProperties incl. patternProperties exemption/
-  allOf). Schemas containing $ref keys, float-form bound
-  keywords, numeric tokens outside the i128 range, float
-  magnitudes in the f64 ulp band below 2^127, float tokens
-  underflowing to zero, or bound keywords combined with a
-  float-form instance token and float-form multipleOf
-  divisors are Unsupported in every lane (Stage 1.6
-  sentinel, never a rounded bool; scans are string-aware
-  and identical across lanes, with exact decimal band
-  comparison). Non-conjunctive
-  anyOf/oneOf/not positions with plain integer bounds still
-  delegate to f64 lanes (documented residual). Query-first Client-method callees now
+  conjunctive positions only (root, properties values, items
+  as a single schema or tuple entries, additionalItems only
+  for tuple tails, additionalProperties without patterns,
+  and allOf). Equality is gated by raw-token simulation of
+  exact decimal, Python numeric, Rust cmp::equal, scalar-const
+  epsilon, and type:integer behavior; uniqueItems arrays over
+  15 elements also model the HashedValue signed-zero hash
+  partition. Numeric bounds/multipleOf under non-conjunctive
+  applicators or patternProperties, numeric
+  additionalProperties beside non-empty patterns, exclusive
+  bounds with integers outside u64/i64, $ref keys, float-form
+  bound/multipleOf divisors, out-of-i128 integers, exponent
+  overflow/non-finite/underflow floats, and floats at or above
+  the exact 2^127-2^75 band are Unsupported in every lane
+  (Stage 1.6 sentinel, never a rounded bool; scans are
+  string-aware and mirrored across lanes). Zero mantissas are
+  exact zero for any exponent. Query-first Client-method callees now
   register as delegates (client-method set from
   Client.cpp), closing the update_allowed_update_types
   expansion gap. The Query-first test is type-precise:

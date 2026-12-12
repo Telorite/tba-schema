@@ -3,9 +3,105 @@
 //! Test-only validator for the reviewed, self-contained Draft 7 corpus.
 use std::io::{self, BufRead};
 
-/// Parse a JSON number token already known to be integral
-/// into i128 without float rounding (used only for the
-/// corpus's out-of-i64-range boundary case).
+// ---------------------------------------------------------------------------
+// Exact decimal canonical form (shared policy with differential/run.py).
+// ---------------------------------------------------------------------------
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct Canon {
+    zero: bool,
+    neg: bool,
+    digits: String,
+    e10: i128,
+    overflow: bool,
+}
+
+/// Saturating exponent parser. Any nonzero mantissa with an exponent of more
+/// than 38 significant digits is far outside every comparison domain, so the
+/// exact value is unnecessary; the overflow flag makes the case Unsupported.
+fn parse_exp(text: &str) -> (i128, bool) {
+    let (neg, digits) = match text.strip_prefix('-') {
+        Some(rest) => (true, rest),
+        None => (false, text.strip_prefix('+').unwrap_or(text)),
+    };
+    if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) {
+        return (0, true);
+    }
+    let trimmed = digits.trim_start_matches('0');
+    if trimmed.is_empty() {
+        return (0, false);
+    }
+    if trimmed.len() > 38 {
+        return (if neg { i128::MIN } else { i128::MAX }, true);
+    }
+    let value: i128 = trimmed.parse().expect("<=38 digits fits i128");
+    (if neg { -value } else { value }, false)
+}
+
+fn canon(token: &str) -> Canon {
+    let neg = token.starts_with('-');
+    let body = token.strip_prefix('-').unwrap_or(token);
+    let (mantissa, exp_text) = match body.find(['e', 'E']) {
+        Some(pos) => (&body[..pos], Some(&body[pos + 1..])),
+        None => (body, None),
+    };
+    let (int_part, frac_part) = match mantissa.split_once('.') {
+        Some((a, b)) => (a, b),
+        None => (mantissa, ""),
+    };
+    let digits = format!("{int_part}{frac_part}");
+    let digits = digits.trim_start_matches('0');
+    if digits.is_empty() {
+        return Canon {
+            zero: true,
+            neg: false,
+            digits: String::new(),
+            e10: 0,
+            overflow: false,
+        };
+    }
+    let (exp, overflow) = match exp_text {
+        Some(text) => parse_exp(text),
+        None => (0, false),
+    };
+    let mut e10 = exp.saturating_sub(frac_part.len() as i128);
+    let trimmed = digits.trim_end_matches('0');
+    let stripped = digits.len() - trimmed.len();
+    e10 = e10.saturating_add(stripped as i128);
+    Canon {
+        zero: false,
+        neg,
+        digits: trimmed.to_owned(),
+        e10,
+        overflow,
+    }
+}
+
+fn abs_ge_threshold(token: &str, threshold: &str) -> bool {
+    let c = canon(token);
+    if c.zero {
+        return false;
+    }
+    if c.overflow {
+        return true;
+    }
+    let adjusted = (c.digits.len() as i128).saturating_add(c.e10);
+    if adjusted != threshold.len() as i128 {
+        return adjusted > threshold.len() as i128;
+    }
+    if c.digits.len() >= threshold.len() {
+        &c.digits[..threshold.len()] >= threshold
+    } else {
+        let mut padded = c.digits.clone();
+        padded.push_str(&"0".repeat(threshold.len() - c.digits.len()));
+        padded.as_str() >= threshold
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Exact i128 guards over conjunctive schema positions.
+// ---------------------------------------------------------------------------
+
 fn int128_of(v: &serde_json::Value) -> Option<i128> {
     match v {
         serde_json::Value::Number(n) => {
@@ -21,14 +117,6 @@ fn int128_of(v: &serde_json::Value) -> Option<i128> {
     }
 }
 
-/// Exact i128 bound check over conjunctive schema positions
-/// (properties/items/additionalProperties/allOf). Returns
-/// true only when an integral instance definitively
-/// violates an integral bound - sound short-circuit to
-/// `false`. Non-integral bounds/instances delegate.
-/// Exact i128 multipleOf guard over conjunctive positions
-/// (mirrors bound_violated traversal): integer instance and
-/// integer nonzero divisor outside => definitely violated.
 fn multiple_violated(schema: &serde_json::Value, inst: &serde_json::Value) -> bool {
     if let (Some(i), Some(d)) = (
         int128_of(inst),
@@ -59,6 +147,15 @@ fn multiple_violated(schema: &serde_json::Value, inst: &serde_json::Value) -> bo
                     for (sub, v) in tuple.iter().zip(arr.iter()) {
                         if multiple_violated(sub, v) {
                             return true;
+                        }
+                    }
+                    if let Some(add) = obj.get("additionalItems") {
+                        if add.is_object() {
+                            for v in arr.iter().skip(tuple.len()) {
+                                if multiple_violated(add, v) {
+                                    return true;
+                                }
+                            }
                         }
                     }
                 }
@@ -161,6 +258,15 @@ fn bound_violated(schema: &serde_json::Value, inst: &serde_json::Value) -> bool 
                             return true;
                         }
                     }
+                    if let Some(add) = obj.get("additionalItems") {
+                        if add.is_object() {
+                            for v in arr.iter().skip(tuple.len()) {
+                                if bound_violated(add, v) {
+                                    return true;
+                                }
+                            }
+                        }
+                    }
                 }
                 sub => {
                     for v in arr {
@@ -172,10 +278,9 @@ fn bound_violated(schema: &serde_json::Value, inst: &serde_json::Value) -> bool 
             }
         }
     }
-    // Draft 7: additionalProperties does not apply to
-    // properties matched by patternProperties. Without a
-    // regex engine here, stay conservative: if any
-    // patternProperties exist, delegate this level.
+    // Draft 7: additionalProperties does not apply to properties matched by
+    // patternProperties. Without a regex engine here, stay conservative: if
+    // any patternProperties exist, delegate this level.
     let has_patterns = obj
         .get("patternProperties")
         .and_then(|v| v.as_object())
@@ -208,126 +313,81 @@ fn bound_violated(schema: &serde_json::Value, inst: &serde_json::Value) -> bool 
     false
 }
 
-/// Stage 1.6 Unsupported policy (identical in every lane):
-/// a case is outside the exact-guard domain when
-/// - the schema contains a "$ref" key (by parsed structure,
-///   including \u-escaped spellings), or a float-form bound
-///   keyword value (minimum/maximum/exclusive*), or
-/// - any numeric token outside strings is an integer outside
-///   i128 range, a float with magnitude >= 2^127 - 2^75
-///   (f64 ulp band at the top of i128), a nonzero float token
-///   underflowing f64 to zero, or
-/// - the schema has bound keywords and the instance carries
-///   a float-form token (f64 round-trip could flip a bound).
-///
-/// Float-form multipleOf divisors are Unsupported under the
-/// numeric_unsupported policy; everything else delegates.
+// ---------------------------------------------------------------------------
+// Stage 1.6 Unsupported policy.
+// ---------------------------------------------------------------------------
+
 const BOUND_KEYS: &[&str] = &["minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum"];
-/// 2^127 - 2^75 as decimal digits (f64 ulp band below 2^127).
+/// 2^127 - 2^75 (the f64 predecessor of 2^127).
 const FLOAT_BAND_THRESHOLD: &str = "170141183460469193952755440758722396160";
 
-fn walk_has_ref_or_float_bound(v: &serde_json::Value) -> (bool, bool) {
+fn walk_keys(v: &serde_json::Value) -> (bool, bool, bool, bool, bool) {
     let mut has_ref = false;
     let mut has_float_bound = false;
-    fn rec(v: &serde_json::Value, has_ref: &mut bool, has_float_bound: &mut bool) {
-        match v {
-            serde_json::Value::Object(m) => {
-                for (k, val) in m {
-                    if k == "$ref" {
-                        *has_ref = true;
+    let mut has_bound = false;
+    let mut has_multiple = false;
+    let mut has_exclusive = false;
+    match v {
+        serde_json::Value::Object(m) => {
+            for (k, val) in m {
+                if k == "$ref" {
+                    has_ref = true;
+                }
+                if BOUND_KEYS.contains(&k.as_str()) {
+                    has_bound = true;
+                    if k.starts_with("exclusive") {
+                        has_exclusive = true;
                     }
-                    if BOUND_KEYS.contains(&k.as_str()) || k == "multipleOf" {
-                        if let serde_json::Value::Number(n) = val {
-                            if n.is_f64() {
-                                *has_float_bound = true;
-                            }
+                    if let serde_json::Value::Number(n) = val {
+                        if n.is_f64() {
+                            has_float_bound = true;
                         }
                     }
-                    rec(val, has_ref, has_float_bound);
                 }
-            }
-            serde_json::Value::Array(a) => {
-                for x in a {
-                    rec(x, has_ref, has_float_bound);
+                if k == "multipleOf" {
+                    has_multiple = true;
+                    if let serde_json::Value::Number(n) = val {
+                        if n.is_f64() {
+                            has_float_bound = true;
+                        }
+                    }
                 }
+                let (r, f, b, mu, x) = walk_keys(val);
+                has_ref |= r;
+                has_float_bound |= f;
+                has_bound |= b;
+                has_multiple |= mu;
+                has_exclusive |= x;
             }
-            _ => {}
         }
-    }
-    rec(v, &mut has_ref, &mut has_float_bound);
-    (has_ref, has_float_bound)
-}
-
-fn schema_has_multiple_keys(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Object(m) => {
-            m.keys().any(|k| k == "multipleOf") || m.values().any(schema_has_multiple_keys)
+        serde_json::Value::Array(a) => {
+            for x in a {
+                let (r, f, b, mu, ex) = walk_keys(x);
+                has_ref |= r;
+                has_float_bound |= f;
+                has_bound |= b;
+                has_multiple |= mu;
+                has_exclusive |= ex;
+            }
         }
-        serde_json::Value::Array(a) => a.iter().any(schema_has_multiple_keys),
-        _ => false,
+        _ => {}
     }
-}
-
-fn schema_has_bound_or_multiple_keys(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Object(m) => {
-            m.keys()
-                .any(|k| BOUND_KEYS.contains(&k.as_str()) || k == "multipleOf")
-                || m.values().any(schema_has_bound_or_multiple_keys)
-        }
-        serde_json::Value::Array(a) => a.iter().any(schema_has_bound_or_multiple_keys),
-        _ => false,
-    }
-}
-
-/// Exact decimal magnitude compare: |token| >= threshold_digits?
-/// Token grammar (validated by serde): -?digits(.digits)?([eE][+-]?digits)?
-fn decimal_abs_ge_threshold(tok: &str, threshold_digits: &str) -> bool {
-    let t = tok.trim_start_matches('-');
-    let (mantissa, exp10) = match t.find(['e', 'E']) {
-        Some(pos) => {
-            let e: i64 = t[pos + 1..].parse().unwrap_or(0);
-            (&t[..pos], e)
-        }
-        None => (t, 0),
-    };
-    let (int_part, frac_part) = match mantissa.split_once('.') {
-        Some((a, b)) => (a, b),
-        None => (mantissa, ""),
-    };
-    let mut digits = format!("{int_part}{frac_part}");
-    while digits.len() > 1 && digits.starts_with('0') {
-        digits.remove(0);
-    }
-    if digits.chars().all(|c| c == '0') {
-        return false;
-    }
-    let mut e10 = exp10 - frac_part.len() as i64;
-    // Strip trailing zeros from digits, compensating exponent.
-    while digits.len() > 1 && digits.ends_with('0') {
-        digits.pop();
-        e10 += 1;
-    }
-    // value = digits * 10^e10; order of magnitude:
-    let adjusted = digits.len() as i64 + e10;
-    let t_digits = threshold_digits;
-    let t_adjusted = t_digits.len() as i64;
-    if adjusted != t_adjusted {
-        return adjusted > t_adjusted;
-    }
-    // Same order: compare digit strings padded to equal length.
-    let mut d = digits.clone();
-    while (d.len() as i64) < adjusted {
-        d.push('0');
-    }
-    d.as_str() >= t_digits
+    (
+        has_ref,
+        has_float_bound,
+        has_bound,
+        has_multiple,
+        has_exclusive,
+    )
 }
 
 /// String-aware numeric token scan over raw JSON text: returns
-/// (any_out_of_range_int, any_float_form, any_underflow_or_band).
-fn scan_numeric_tokens(text: &str) -> (bool, bool, bool, bool) {
+/// (int_out_of_i128, int_outside_u64_i64, any_float_form,
+///  underflow_or_band, int_at_least_2p53).
+fn scan_numeric_tokens(text: &str) -> (bool, bool, bool, bool, bool) {
     let b = text.as_bytes();
     let mut out_int = false;
+    let mut out_wide = false;
     let mut out_float = false;
     let mut out_band = false;
     let mut out_bigint = false;
@@ -386,53 +446,581 @@ fn scan_numeric_tokens(text: &str) -> (bool, bool, bool, bool) {
         let tok = &text[start..i];
         if is_float {
             out_float = true;
-            // Underflow: nonzero MANTISSA collapsing to f64 zero
-            // (exponent digits alone do not make a token nonzero).
-            let mantissa_end = tok.find(['e', 'E']).unwrap_or(tok.len());
-            let nonzero = tok[..mantissa_end]
-                .chars()
-                .any(|ch| ch.is_ascii_digit() && ch != '0');
-            let fval: f64 = tok.parse().unwrap_or(0.0);
-            if nonzero && fval == 0.0 {
-                out_band = true;
-            }
-            if decimal_abs_ge_threshold(tok, FLOAT_BAND_THRESHOLD) {
-                out_band = true;
+            if !canon(tok).zero {
+                let parsed = tok.parse::<f64>().ok();
+                if parsed.is_none()
+                    || parsed.is_some_and(|f| !f.is_finite() || f == 0.0)
+                    || abs_ge_threshold(tok, FLOAT_BAND_THRESHOLD)
+                {
+                    out_band = true;
+                }
             }
         } else {
             match tok.parse::<i128>() {
                 Ok(v) => {
+                    if v > u64::MAX as i128 || v < i64::MIN as i128 {
+                        out_wide = true;
+                    }
                     if v >= (1i128 << 53) || v <= -(1i128 << 53) {
                         out_bigint = true;
                     }
                 }
-                Err(_) => {
-                    out_int = true;
+                Err(_) => out_int = true,
+            }
+        }
+    }
+    (out_int, out_wide, out_float, out_band, out_bigint)
+}
+
+fn object_has_numeric_key(obj: &serde_json::Map<String, serde_json::Value>) -> bool {
+    obj.keys()
+        .any(|k| BOUND_KEYS.contains(&k.as_str()) || k == "multipleOf")
+}
+
+fn nonconjunctive_numeric(schema: &serde_json::Value) -> bool {
+    fn walk(v: &serde_json::Value, conjunctive: bool) -> bool {
+        match v {
+            serde_json::Value::Object(obj) => {
+                if !conjunctive && object_has_numeric_key(obj) {
+                    return true;
+                }
+                let items = obj.get("items");
+                for (k, val) in obj {
+                    match k.as_str() {
+                        "properties" => {
+                            if let Some(props) = val.as_object() {
+                                if props.values().any(|s| walk(s, conjunctive)) {
+                                    return true;
+                                }
+                            }
+                        }
+                        "items" => match val {
+                            serde_json::Value::Object(_) => {
+                                if walk(val, conjunctive) {
+                                    return true;
+                                }
+                            }
+                            serde_json::Value::Array(branches) => {
+                                if branches.iter().any(|s| walk(s, conjunctive)) {
+                                    return true;
+                                }
+                            }
+                            _ => {}
+                        },
+                        "additionalItems" => {
+                            if val.is_object()
+                                && matches!(items, Some(serde_json::Value::Array(_)))
+                                && walk(val, conjunctive)
+                            {
+                                return true;
+                            }
+                        }
+                        "allOf" => {
+                            if let Some(branches) = val.as_array() {
+                                if branches.iter().any(|s| walk(s, conjunctive)) {
+                                    return true;
+                                }
+                            }
+                        }
+                        "additionalProperties" => {
+                            if val.is_object() {
+                                let has_patterns = obj
+                                    .get("patternProperties")
+                                    .and_then(|v| v.as_object())
+                                    .is_some_and(|p| !p.is_empty());
+                                if walk(val, conjunctive && !has_patterns) {
+                                    return true;
+                                }
+                            }
+                        }
+                        "anyOf" | "oneOf" => {
+                            if let Some(branches) = val.as_array() {
+                                if branches.iter().any(|s| walk(s, false)) {
+                                    return true;
+                                }
+                            }
+                        }
+                        "not" | "if" | "then" | "else" | "contains" => {
+                            if val.is_object() && walk(val, false) {
+                                return true;
+                            }
+                        }
+                        "dependencies" => {
+                            if let Some(deps) = val.as_object() {
+                                if deps.values().any(|s| s.is_object() && walk(s, false)) {
+                                    return true;
+                                }
+                            }
+                        }
+                        "patternProperties" => {
+                            if let Some(patterns) = val.as_object() {
+                                if patterns.values().any(|s| walk(s, false)) {
+                                    return true;
+                                }
+                            }
+                        }
+                        _ => {}
+                    }
+                }
+                false
+            }
+            serde_json::Value::Array(a) => a.iter().any(|x| walk(x, conjunctive)),
+            _ => false,
+        }
+    }
+    walk(schema, true)
+}
+
+fn collect_numbers(v: &serde_json::Value, out: &mut Vec<String>) {
+    match v {
+        serde_json::Value::Number(n) => out.push(n.to_string()),
+        serde_json::Value::Array(a) => {
+            for x in a {
+                collect_numbers(x, out);
+            }
+        }
+        serde_json::Value::Object(m) => {
+            for x in m.values() {
+                collect_numbers(x, out);
+            }
+        }
+        _ => {}
+    }
+}
+
+#[derive(Clone, PartialEq, Eq)]
+enum ExactRepr {
+    Null,
+    Bool(bool),
+    String(String),
+    Number {
+        neg: bool,
+        digits: String,
+        e10: i128,
+    },
+    Array(Vec<ExactRepr>),
+    Object(Vec<(String, ExactRepr)>),
+}
+
+fn exact_repr(v: &serde_json::Value) -> Option<ExactRepr> {
+    match v {
+        serde_json::Value::Null => Some(ExactRepr::Null),
+        serde_json::Value::Bool(b) => Some(ExactRepr::Bool(*b)),
+        serde_json::Value::String(s) => Some(ExactRepr::String(s.clone())),
+        serde_json::Value::Number(n) => {
+            let c = canon(&n.to_string());
+            if c.overflow {
+                None
+            } else if c.zero {
+                Some(ExactRepr::Number {
+                    neg: false,
+                    digits: String::new(),
+                    e10: 0,
+                })
+            } else {
+                Some(ExactRepr::Number {
+                    neg: c.neg,
+                    digits: c.digits,
+                    e10: c.e10,
+                })
+            }
+        }
+        serde_json::Value::Array(a) => {
+            let mut items = Vec::with_capacity(a.len());
+            for x in a {
+                items.push(exact_repr(x)?);
+            }
+            Some(ExactRepr::Array(items))
+        }
+        serde_json::Value::Object(m) => {
+            let mut items = Vec::with_capacity(m.len());
+            for (k, x) in m {
+                items.push((k.clone(), exact_repr(x)?));
+            }
+            items.sort_by(|a, b| a.0.cmp(&b.0));
+            Some(ExactRepr::Object(items))
+        }
+    }
+}
+
+#[derive(Clone, PartialEq, Eq)]
+enum NumberHash {
+    F64(u64),
+    U64(u64),
+    I64(i64),
+    Unit,
+}
+
+#[derive(Clone, PartialEq, Eq)]
+enum HashRepr {
+    Null,
+    Bool(bool),
+    String(String),
+    Number(NumberHash),
+    Array(Vec<HashRepr>),
+    Object(Vec<(String, HashRepr)>),
+}
+
+fn number_hash(n: &serde_json::Number) -> NumberHash {
+    if let Some(f) = n.as_f64() {
+        return NumberHash::F64(f.to_bits());
+    }
+    if let Some(u) = n.as_u64() {
+        return NumberHash::U64(u);
+    }
+    if let Some(i) = n.as_i64() {
+        return NumberHash::I64(i);
+    }
+    NumberHash::Unit
+}
+
+fn hash_repr(v: &serde_json::Value) -> HashRepr {
+    match v {
+        serde_json::Value::Null => HashRepr::Null,
+        serde_json::Value::Bool(b) => HashRepr::Bool(*b),
+        serde_json::Value::String(s) => HashRepr::String(s.clone()),
+        serde_json::Value::Number(n) => HashRepr::Number(number_hash(n)),
+        serde_json::Value::Array(a) => HashRepr::Array(a.iter().map(hash_repr).collect()),
+        serde_json::Value::Object(m) => {
+            let mut items: Vec<(String, HashRepr)> =
+                m.iter().map(|(k, x)| (k.clone(), hash_repr(x))).collect();
+            items.sort_by(|a, b| a.0.cmp(&b.0));
+            HashRepr::Object(items)
+        }
+    }
+}
+
+fn hash_split(elements: &[serde_json::Value]) -> bool {
+    let exact: Vec<Option<ExactRepr>> = elements.iter().map(exact_repr).collect();
+    let hashed: Vec<HashRepr> = elements.iter().map(hash_repr).collect();
+    for left in 0..elements.len() {
+        let Some(left_exact) = &exact[left] else {
+            continue;
+        };
+        for right in (left + 1)..elements.len() {
+            if exact[right].as_ref() == Some(left_exact) && hashed[left] != hashed[right] {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+fn unique_hash_unsupported(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Array(items) => {
+            if items.len() > 15 && hash_split(items) {
+                return true;
+            }
+            items.iter().any(unique_hash_unsupported)
+        }
+        serde_json::Value::Object(map) => map.values().any(unique_hash_unsupported),
+        _ => false,
+    }
+}
+
+type ConstValues = Vec<(bool, Vec<String>)>;
+
+fn collect_equality(schema: &serde_json::Value) -> (ConstValues, Vec<Vec<String>>, bool, bool) {
+    fn rec(
+        v: &serde_json::Value,
+        consts: &mut ConstValues,
+        enums: &mut Vec<Vec<String>>,
+        unique: &mut bool,
+        type_integer: &mut bool,
+    ) {
+        match v {
+            serde_json::Value::Object(obj) => {
+                for (k, val) in obj {
+                    match k.as_str() {
+                        "const" => {
+                            match val {
+                                serde_json::Value::Number(n) => {
+                                    consts.push((true, vec![n.to_string()]));
+                                }
+                                serde_json::Value::Array(_) | serde_json::Value::Object(_) => {
+                                    let mut nums = Vec::new();
+                                    collect_numbers(val, &mut nums);
+                                    consts.push((false, nums));
+                                }
+                                _ => {}
+                            }
+                            continue;
+                        }
+                        "enum" => {
+                            if let Some(values) = val.as_array() {
+                                let mut nums = Vec::new();
+                                for item in values {
+                                    collect_numbers(item, &mut nums);
+                                }
+                                enums.push(nums);
+                            }
+                            continue;
+                        }
+                        "uniqueItems" => {
+                            if matches!(val, serde_json::Value::Bool(true)) {
+                                *unique = true;
+                            }
+                        }
+                        "type" => match val {
+                            serde_json::Value::String(s) if s == "integer" => {
+                                *type_integer = true;
+                            }
+                            serde_json::Value::Array(items)
+                                if items.iter().any(
+                                    |x| matches!(x, serde_json::Value::String(s) if s == "integer"),
+                                ) =>
+                            {
+                                *type_integer = true;
+                            }
+                            _ => {}
+                        },
+                        "default" | "examples" => continue,
+                        _ => {}
+                    }
+                    rec(val, consts, enums, unique, type_integer);
+                }
+            }
+            serde_json::Value::Array(a) => {
+                for x in a {
+                    rec(x, consts, enums, unique, type_integer);
+                }
+            }
+            _ => {}
+        }
+    }
+    let mut consts = Vec::new();
+    let mut enums = Vec::new();
+    let mut unique = false;
+    let mut type_integer = false;
+    rec(
+        schema,
+        &mut consts,
+        &mut enums,
+        &mut unique,
+        &mut type_integer,
+    );
+    (consts, enums, unique, type_integer)
+}
+
+fn is_float_form(token: &str) -> bool {
+    token.contains('.') || token.contains('e') || token.contains('E')
+}
+
+fn exact_eq(a: &str, b: &str) -> Option<bool> {
+    let ca = canon(a);
+    let cb = canon(b);
+    if ca.overflow || cb.overflow {
+        return None;
+    }
+    if ca.zero || cb.zero {
+        return Some(ca.zero && cb.zero);
+    }
+    Some(ca.neg == cb.neg && ca.digits == cb.digits && ca.e10 == cb.e10)
+}
+
+/// CPython int/float comparison: the float is compared by its exact value.
+fn py_int_eq_f64(integer: i128, value: f64) -> bool {
+    if !value.is_finite() || value.fract() != 0.0 {
+        return false;
+    }
+    if !(-(2f64.powi(127))..2f64.powi(127)).contains(&value) {
+        return false;
+    }
+    (value as i128) == integer
+}
+
+fn py_eq(a: &str, b: &str) -> Option<bool> {
+    let a_int = !is_float_form(a);
+    let b_int = !is_float_form(b);
+    if a_int && b_int {
+        let va: i128 = a.parse().ok()?;
+        let vb: i128 = b.parse().ok()?;
+        return Some(va == vb);
+    }
+    if !a_int && !b_int {
+        let fa: f64 = a.parse().ok()?;
+        let fb: f64 = b.parse().ok()?;
+        if !fa.is_finite() || !fb.is_finite() {
+            return None;
+        }
+        return Some(fa == fb);
+    }
+    let (integer, value) = if a_int {
+        (a.parse::<i128>().ok()?, b.parse::<f64>().ok()?)
+    } else {
+        (b.parse::<i128>().ok()?, a.parse::<f64>().ok()?)
+    };
+    if !value.is_finite() {
+        return None;
+    }
+    Some(py_int_eq_f64(integer, value))
+}
+
+enum CmpValue {
+    U64(u64),
+    I64(i64),
+    F64(f64),
+}
+
+fn cmp_value(token: &str) -> Option<CmpValue> {
+    if !is_float_form(token) {
+        let value: i128 = token.parse().ok()?;
+        if !token.starts_with('-') && (0..=u64::MAX as i128).contains(&value) {
+            return Some(CmpValue::U64(value as u64));
+        }
+        if token.starts_with('-') && (i64::MIN as i128..=0).contains(&value) {
+            return Some(CmpValue::I64(value as i64));
+        }
+    }
+    let f: f64 = token.parse().ok()?;
+    if !f.is_finite() {
+        return None;
+    }
+    Some(CmpValue::F64(f))
+}
+
+fn u64_eq_f64(integer: u64, value: f64) -> bool {
+    value.is_finite()
+        && value.fract() == 0.0
+        && (0.0..2f64.powi(64)).contains(&value)
+        && (value as u64) == integer
+}
+
+fn i64_eq_f64(integer: i64, value: f64) -> bool {
+    value.is_finite()
+        && value.fract() == 0.0
+        && (-(2f64.powi(63))..2f64.powi(63)).contains(&value)
+        && (value as i64) == integer
+}
+
+fn cmp_eq(a: &str, b: &str) -> Option<bool> {
+    use CmpValue::{F64, I64, U64};
+    match (cmp_value(a)?, cmp_value(b)?) {
+        (U64(x), U64(y)) => Some(x == y),
+        (I64(x), I64(y)) => Some(x == y),
+        (U64(x), I64(y)) => Some(y >= 0 && x == y as u64),
+        (I64(x), U64(y)) => Some(x >= 0 && x as u64 == y),
+        (U64(x), F64(y)) => Some(u64_eq_f64(x, y)),
+        (I64(x), F64(y)) => Some(i64_eq_f64(x, y)),
+        (F64(x), U64(y)) => Some(u64_eq_f64(y, x)),
+        (F64(x), I64(y)) => Some(i64_eq_f64(y, x)),
+        (F64(x), F64(y)) => Some(x == y),
+    }
+}
+
+fn scalar_eq(a: &str, b: &str) -> Option<bool> {
+    let fa: f64 = a.parse().ok()?;
+    let fb: f64 = b.parse().ok()?;
+    if !fa.is_finite() || !fb.is_finite() {
+        return None;
+    }
+    Some((fa - fb).abs() < f64::EPSILON)
+}
+
+fn unsafe_pair(a: &str, b: &str, scalar: bool) -> bool {
+    let ca = canon(a);
+    let cb = canon(b);
+    if ca.overflow || cb.overflow {
+        return true;
+    }
+    let exact = exact_eq(a, b);
+    let python = py_eq(a, b);
+    let rust = if scalar {
+        scalar_eq(a, b)
+    } else {
+        cmp_eq(a, b)
+    };
+    match (exact, python, rust) {
+        (Some(e), Some(p), Some(r)) => !(e == p && e == r),
+        _ => true,
+    }
+}
+
+fn equality_unsupported(schema: &serde_json::Value, instance: &serde_json::Value) -> bool {
+    let (consts, enums, unique, type_integer) = collect_equality(schema);
+    let mut instance_nums = Vec::new();
+    collect_numbers(instance, &mut instance_nums);
+    for (scalar, values) in &consts {
+        for a in values {
+            for b in &instance_nums {
+                if unsafe_pair(a, b, *scalar) {
+                    return true;
                 }
             }
         }
     }
-    (out_int, out_float, out_band, out_bigint)
+    for values in &enums {
+        for a in values {
+            for b in &instance_nums {
+                if unsafe_pair(a, b, false) {
+                    return true;
+                }
+            }
+        }
+    }
+    if unique {
+        for (idx, a) in instance_nums.iter().enumerate() {
+            for b in &instance_nums[idx + 1..] {
+                if unsafe_pair(a, b, false) {
+                    return true;
+                }
+            }
+        }
+        if unique_hash_unsupported(instance) {
+            return true;
+        }
+    }
+    if type_integer {
+        for token in &instance_nums {
+            if !is_float_form(token) {
+                continue;
+            }
+            let c = canon(token);
+            if c.overflow {
+                return true;
+            }
+            let exact_integer = c.zero || c.e10 >= 0;
+            let value: f64 = match token.parse() {
+                Ok(v) => v,
+                Err(_) => return true,
+            };
+            if !value.is_finite() || exact_integer != (value.fract() == 0.0) {
+                return true;
+            }
+        }
+    }
+    false
 }
 
-fn numeric_unsupported(schema: &serde_json::Value, schema_line: &str, instance_line: &str) -> bool {
-    let (has_ref, has_float_bound) = walk_has_ref_or_float_bound(schema);
+fn numeric_unsupported(
+    schema: &serde_json::Value,
+    instance: &serde_json::Value,
+    schema_line: &str,
+    instance_line: &str,
+) -> bool {
+    let (has_ref, has_float_bound, has_bound, has_multiple, has_exclusive) = walk_keys(schema);
     if has_ref || has_float_bound {
         return true;
     }
-    let (s_int, _s_float, s_band, _s_big) = scan_numeric_tokens(schema_line);
-    let (i_int, i_float, i_band, i_big) = scan_numeric_tokens(instance_line);
+    if nonconjunctive_numeric(schema) {
+        return true;
+    }
+    let (s_int, s_wide, _s_float, s_band, _s_big) = scan_numeric_tokens(schema_line);
+    let (i_int, i_wide, i_float, i_band, i_big) = scan_numeric_tokens(instance_line);
+    if has_exclusive && (s_wide || i_wide) {
+        return true;
+    }
     if s_int || i_int || s_band || i_band {
         return true;
     }
-    // Bound keywords or multipleOf + float-form instance
-    // token: f64 comparison could round across the boundary
-    // (integer multipleOf/exact guards cover int instances).
-    (schema_has_bound_or_multiple_keys(schema) && i_float)
-        // Large integer instance + multipleOf: the f64 validator
-        // can misjudge the satisfied direction at >=2^53 even
-        // though the i128 guard decides the violated direction.
-        || (schema_has_multiple_keys(schema) && i_big)
+    if has_multiple && i_big {
+        return true;
+    }
+    if (has_bound || has_multiple) && i_float {
+        return true;
+    }
+    equality_unsupported(schema, instance)
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -444,21 +1032,103 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if lines.next().is_some() {
         return Err("unexpected input line".into());
     }
-    if numeric_unsupported(&schema, &schema_line, &instance_line) {
+    if numeric_unsupported(&schema, &instance, &schema_line, &instance_line) {
         println!("unsupported");
         return Ok(());
     }
-    // serde_json parses out-of-range integers as f64, which
-    // rounds -9223372036854775809 to exactly i64::MIN and
-    // would wrongly satisfy `minimum: -9223372036854775808`.
-    // Guard integral bounds in i128 space (arbitrary
-    // precision raw tokens) over conjunctive schema
-    // positions before delegating to jsonschema.
     if bound_violated(&schema, &instance) || multiple_violated(&schema, &instance) {
         println!("false");
         return Ok(());
     }
-    let validator = jsonschema::validator_for(&schema)?;
+    // Draft 7 is enforced even when $schema is absent; auto-detection would
+    // otherwise select 2020-12 and reject an items tuple.
+    let validator = jsonschema::options()
+        .with_draft(jsonschema::Draft::Draft7)
+        .build(&schema)?;
     println!("{}", validator.is_valid(&instance));
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn exponent_and_zero_are_exact_or_overflow() {
+        assert!(canon("0e9223372036854775808").zero);
+        assert!(!canon("0e9223372036854775808").overflow);
+        assert!(canon("1e999999999999999999999999999999999999999").overflow);
+        assert!(canon("1e-999999999999999999999999999999999999999").overflow);
+        assert_eq!(canon("1E+2").digits, "1");
+        assert_eq!(canon("1E+2").e10, 2);
+        assert_eq!(exact_eq("1e2", "100"), Some(true));
+        assert_eq!(exact_eq("1.0000000000000001", "1"), Some(false));
+        assert_eq!(exact_eq("-0.0", "0"), Some(true));
+    }
+
+    #[test]
+    fn threshold_boundaries_are_exact() {
+        assert!(!abs_ge_threshold(
+            "170141183460469193952755440758722396159.0",
+            FLOAT_BAND_THRESHOLD
+        ));
+        assert!(abs_ge_threshold(
+            "170141183460469193952755440758722396160.0",
+            FLOAT_BAND_THRESHOLD
+        ));
+        assert!(abs_ge_threshold(
+            "170141183460469193952755440758722396161.0",
+            FLOAT_BAND_THRESHOLD
+        ));
+        assert!(!abs_ge_threshold(
+            "-170141183460469193952755440758722396159.0",
+            FLOAT_BAND_THRESHOLD
+        ));
+        assert!(abs_ge_threshold(
+            "-170141183460469193952755440758722396160.0",
+            FLOAT_BAND_THRESHOLD
+        ));
+        assert!(!abs_ge_threshold("0e999", FLOAT_BAND_THRESHOLD));
+        assert!(abs_ge_threshold("1e999", FLOAT_BAND_THRESHOLD));
+        assert!(abs_ge_threshold(
+            "170141183460469193952755440758722396160",
+            FLOAT_BAND_THRESHOLD
+        ));
+        assert!(!abs_ge_threshold(
+            "170141183460469193952755440758722396159",
+            FLOAT_BAND_THRESHOLD
+        ));
+    }
+
+    #[test]
+    fn hash_partition_only_when_contributions_differ() {
+        for text in [
+            "[0.0,-0.0,100,101,102,103,104,105,106,107,108,109,110,111,112,113]",
+            "[0,-0.0,100,101,102,103,104,105,106,107,108,109,110,111,112,113]",
+            "[[-0.0],[0.0],100,101,102,103,104,105,106,107,108,109,110,111,112,113]",
+        ] {
+            let value: serde_json::Value = serde_json::from_str(text).unwrap();
+            assert!(unique_hash_unsupported(&value), "{text}");
+        }
+        for text in [
+            "[0,-0,100,101,102,103,104,105,106,107,108,109,110,111,112,113]",
+            "[1,1.0,100,101,102,103,104,105,106,107,108,109,110,111,112,113]",
+        ] {
+            let value: serde_json::Value = serde_json::from_str(text).unwrap();
+            assert!(!unique_hash_unsupported(&value), "{text}");
+        }
+    }
+
+    #[test]
+    fn comparator_models_match_boundary_pairs() {
+        assert_eq!(py_eq("1", "1.0"), Some(true));
+        assert_eq!(py_eq("1.0000000000000001", "1"), Some(true));
+        assert_eq!(cmp_eq("1", "1.0"), Some(true));
+        assert_eq!(cmp_eq("9007199254740993", "9007199254740992"), Some(false));
+        assert_eq!(scalar_eq("1", "1.0000000000000001"), Some(true));
+        assert_eq!(scalar_eq("0.3", "0.30000000000000004"), Some(true));
+        assert_eq!(scalar_eq("1", "2"), Some(false));
+        assert!(unsafe_pair("1", "1.0000000000000001", true));
+        assert!(!unsafe_pair("1", "1.0", true));
+    }
 }

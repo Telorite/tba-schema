@@ -43,7 +43,7 @@ jobs:
       - name: Resolve/fetch explicit dependencies
         run: ./scripts/provision.sh
       - name: Run full differential gate (known divergences are failures)
-        run: PYTHON=.venv/bin/python ./scripts/differential.sh
+        run: REPORT=artifacts/differential.json PYTHON=.venv/bin/python ./scripts/differential.sh
       - name: Evidence check (typed-evidence gate on committed artifacts)
         run: |
           cargo fetch --locked --manifest-path research/p0/cpp/extractor/Cargo.toml
@@ -52,3 +52,10 @@ jobs:
       - name: Show retained differential report if produced
         if: always()
         run: if [[ -f artifacts/differential.json ]]; then cat artifacts/differential.json; fi
+      - name: Upload differential report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: differential-report
+          path: artifacts/differential.json
+          if-no-files-found: warn

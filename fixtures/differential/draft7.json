@@ -4,6 +4,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"p\":{\"const\":true}}}",
     "instance_json": "{}",
     "expected": true,
+    "draft7_expected": true,
     "rationale": "Optional field may be absent"
   },
   {
@@ -11,6 +12,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"p\":{\"const\":true}}}",
     "instance_json": "{\"p\":true}",
     "expected": true,
+    "draft7_expected": true,
     "rationale": "Boolean literal matches"
   },
   {
@@ -18,6 +20,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"p\":{\"const\":true}}}",
     "instance_json": "{\"p\":false}",
     "expected": false,
+    "draft7_expected": false,
     "rationale": "False is not true"
   },
   {
@@ -25,6 +28,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"p\":{\"const\":true}}}",
     "instance_json": "{\"p\":null}",
     "expected": false,
+    "draft7_expected": false,
     "rationale": "Null is not boolean true"
   },
   {
@@ -32,6 +36,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"p\":{\"const\":true}}}",
     "instance_json": "{\"p\":1}",
     "expected": false,
+    "draft7_expected": false,
     "rationale": "Numeric one is not boolean true"
   },
   {
@@ -39,6 +44,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"const\":true}",
     "instance_json": "1",
     "expected": false,
+    "draft7_expected": false,
     "rationale": "Draft 7 core instance equality: distinct primitive types"
   },
   {
@@ -46,6 +52,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"enum\":[true]}",
     "instance_json": "1",
     "expected": false,
+    "draft7_expected": false,
     "rationale": "Enum uses instance equality"
   },
   {
@@ -53,6 +60,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"p\":{\"const\":true}},\"required\":[\"p\"]}",
     "instance_json": "{}",
     "expected": false,
+    "draft7_expected": false,
     "rationale": "Required property is missing"
   },
   {
@@ -60,6 +68,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"p\":{\"type\":[\"integer\",\"null\"]}}}",
     "instance_json": "{\"p\":null}",
     "expected": true,
+    "draft7_expected": true,
     "rationale": "Null is explicitly allowed"
   },
   {
@@ -67,6 +76,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"integer\"}",
     "instance_json": "false",
     "expected": false,
+    "draft7_expected": false,
     "rationale": "Boolean is not integer"
   },
   {
@@ -74,6 +84,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"integer\"}",
     "instance_json": "1.0",
     "expected": true,
+    "draft7_expected": true,
     "rationale": "Zero fractional part"
   },
   {
@@ -81,6 +92,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"integer\",\"maximum\":9223372036854775807}",
     "instance_json": "9223372036854775807",
     "expected": true,
+    "draft7_expected": true,
     "rationale": "Inclusive exact maximum"
   },
   {
@@ -88,6 +100,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"integer\",\"maximum\":9223372036854775807}",
     "instance_json": "9223372036854775808",
     "expected": false,
+    "draft7_expected": false,
     "rationale": "Above exact maximum"
   },
   {
@@ -95,6 +108,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"integer\",\"minimum\":9007199254740993}",
     "instance_json": "9007199254740992",
     "expected": false,
+    "draft7_expected": false,
     "rationale": "Distinct integers beyond binary64 precision"
   },
   {
@@ -102,6 +116,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"integer\",\"minimum\":-9223372036854775808}",
     "instance_json": "-9223372036854775809",
     "expected": false,
+    "draft7_expected": false,
     "rationale": "Below i64 minimum"
   },
   {
@@ -109,6 +124,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"string\",\"maxLength\":1}",
     "instance_json": "\"😀\"",
     "expected": true,
+    "draft7_expected": true,
     "rationale": "One Unicode character, not four UTF-8 bytes"
   },
   {
@@ -116,6 +132,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"string\",\"maxLength\":1}",
     "instance_json": "\"e\\u0301\"",
     "expected": false,
+    "draft7_expected": false,
     "rationale": "Two code points, one grapheme"
   },
   {
@@ -123,6 +140,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"oneOf\":[{\"type\":\"integer\"},{\"type\":\"number\"}]}",
     "instance_json": "1",
     "expected": false,
+    "draft7_expected": false,
     "rationale": "Exactly one branch must match"
   },
   {
@@ -130,6 +148,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"anyOf\":[{\"type\":\"integer\"},{\"type\":\"number\"}]}",
     "instance_json": "1",
     "expected": true,
+    "draft7_expected": true,
     "rationale": "At least one branch matches"
   },
   {
@@ -137,6 +156,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"array\",\"uniqueItems\":true}",
     "instance_json": "[true,1]",
     "expected": true,
+    "draft7_expected": true,
     "rationale": "Different JSON primitive types"
   },
   {
@@ -144,6 +164,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"multipleOf\":0.1}",
     "instance_json": "0.3",
     "expected": "unsupported",
+    "draft7_expected": true,
     "rationale": "Float-form multipleOf divisor is outside the exact-guard domain (Stage 1.6 unanimous policy)"
   },
   {
@@ -151,6 +172,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"p\":{\"type\":\"integer\"}},\"additionalProperties\":false}",
     "instance_json": "{\"q\":2}",
     "expected": false,
+    "draft7_expected": false,
     "rationale": "Undeclared property rejected"
   },
   {
@@ -158,6 +180,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"x\":{\"type\":\"integer\",\"minimum\":-9223372036854775808}},\"required\":[\"x\"]}",
     "instance_json": "{\"x\":-9223372036854775809}",
     "expected": false,
+    "draft7_expected": false,
     "rationale": "Nested integer below i64 minimum bound (exact i128 comparison)"
   },
   {
@@ -165,6 +188,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"multipleOf\":0.001}",
     "instance_json": "3e-3",
     "expected": "unsupported",
+    "draft7_expected": true,
     "rationale": "Float-form multipleOf divisor is outside the exact-guard domain (Stage 1.6 unanimous policy)"
   },
   {
@@ -172,13 +196,15 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"price\":{\"multipleOf\":0.1}}}",
     "instance_json": "{\"price\":0.3}",
     "expected": "unsupported",
+    "draft7_expected": true,
     "rationale": "Float-form multipleOf divisor is outside the exact-guard domain (Stage 1.6 unanimous policy)"
   },
   {
     "id": "pattern-additional",
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"patternProperties\":{\"^x\":{}},\"additionalProperties\":{\"minimum\":10}}",
     "instance_json": "{\"x\":1}",
-    "expected": true,
+    "expected": "unsupported",
+    "draft7_expected": true,
     "rationale": "additionalProperties does not apply to patternProperties-matched names"
   },
   {
@@ -186,6 +212,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"multipleOf\":0.123456789012345678901234567890}",
     "instance_json": "0.123456789012345678901234567890",
     "expected": "unsupported",
+    "draft7_expected": true,
     "rationale": "Float-form multipleOf divisor is outside the exact-guard domain (Stage 1.6 unanimous policy); integer-divisor exactness covered by huge-quotient-multiple"
   },
   {
@@ -193,6 +220,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"multipleOf\":3}",
     "instance_json": "3000000000000000000000000001",
     "expected": "unsupported",
+    "draft7_expected": false,
     "rationale": "Large integer multipleOf instance (>=2^53): satisfied direction is not f64-decidable unanimously (Stage 1.6 policy)"
   },
   {
@@ -200,6 +228,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/pos\",\"definitions\":{\"pos\":{\"minimum\":10}}}",
     "instance_json": "5",
     "expected": "unsupported",
+    "draft7_expected": false,
     "rationale": "$ref schemas are outside the exact-guard domain (Stage 1.6 policy)"
   },
   {
@@ -207,6 +236,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"minimum\":170141183460469231731687303715884105728}",
     "instance_json": "0",
     "expected": "unsupported",
+    "draft7_expected": false,
     "rationale": "Bound 2^127 is outside i128 guard range"
   },
   {
@@ -214,6 +244,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"number\"}",
     "instance_json": "1e400",
     "expected": "unsupported",
+    "draft7_expected": true,
     "rationale": "Exponent overflow beyond f64/i128 exact domain"
   },
   {
@@ -221,6 +252,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"maximum\":0}",
     "instance_json": "1e-400",
     "expected": "unsupported",
+    "draft7_expected": false,
     "rationale": "Nonzero token underflows f64 to zero; bound comparison would round"
   },
   {
@@ -228,6 +260,7 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"minimum\":-170141183460469231731687303715884105728}",
     "instance_json": "-170141183460469231731687303715884105728",
     "expected": true,
+    "draft7_expected": true,
     "rationale": "Exact i128::MIN endpoint is decidable in all lanes"
   },
   {
@@ -235,6 +268,567 @@
     "schema_json": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"maximum\":1.5}",
     "instance_json": "1.5",
     "expected": "unsupported",
+    "draft7_expected": true,
     "rationale": "Float-form bound keywords are outside the exact-guard domain (Stage 1.6 policy)"
+  },
+  {
+    "id": "type-integer-float-collision",
+    "schema_json": "{\"type\":\"integer\"}",
+    "instance_json": "1.0000000000000001",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Float token rounds to 1.0; type:integer lanes would accept a non-integer"
+  },
+  {
+    "id": "const-float-collision",
+    "schema_json": "{\"const\":1}",
+    "instance_json": "1.0000000000000001",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Scalar const compares via epsilon/as_f64 and accepts a different exact number"
+  },
+  {
+    "id": "enum-float-collision",
+    "schema_json": "{\"enum\":[1]}",
+    "instance_json": "1.0000000000000001",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Enum equality sees the rounded f64 1.0 instead of the exact decimal"
+  },
+  {
+    "id": "unique-float-collision",
+    "schema_json": "{\"uniqueItems\":true}",
+    "instance_json": "[1,1.0000000000000001]",
+    "expected": "unsupported",
+    "draft7_expected": true,
+    "rationale": "Unique-items equality sees 1 and the rounded f64 1.0 as duplicates"
+  },
+  {
+    "id": "const-int-collision",
+    "schema_json": "{\"const\":9007199254740993}",
+    "instance_json": "9007199254740992",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Scalar const as_f64 rounds both distinct integers to 9007199254740992"
+  },
+  {
+    "id": "const-epsilon-collision",
+    "schema_json": "{\"const\":0.3}",
+    "instance_json": "0.30000000000000004",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Scalar const epsilon accepts two distinct adjacent f64 values"
+  },
+  {
+    "id": "enum-int-lossy-float",
+    "schema_json": "{\"enum\":[9007199254740993]}",
+    "instance_json": "9007199254740993.0",
+    "expected": "unsupported",
+    "draft7_expected": true,
+    "rationale": "Exact decimals are equal but the lossy float token rounds to 9007199254740992"
+  },
+  {
+    "id": "unique-int-lossy-float",
+    "schema_json": "{\"uniqueItems\":true}",
+    "instance_json": "[9007199254740993,9007199254740993.0]",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Exact decimals are equal, but lanes compare the rounded f64 and report distinct"
+  },
+  {
+    "id": "const-array-int-lossy-float",
+    "schema_json": "{\"const\":[9007199254740993]}",
+    "instance_json": "[9007199254740993.0]",
+    "expected": "unsupported",
+    "draft7_expected": true,
+    "rationale": "Container const uses exact cmp, but the float token already lost the integer"
+  },
+  {
+    "id": "enum-bigint-collision",
+    "schema_json": "{\"enum\":[1267650600228229401496703205376]}",
+    "instance_json": "1267650600228229401496703205377",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Both integers exceed u64; Rust cmp falls back to equal f64 values"
+  },
+  {
+    "id": "unique-bigint-collision",
+    "schema_json": "{\"uniqueItems\":true}",
+    "instance_json": "[1267650600228229401496703205376,1267650600228229401496703205377]",
+    "expected": "unsupported",
+    "draft7_expected": true,
+    "rationale": "Both integers exceed u64; Rust unique-items sees equal f64 values"
+  },
+  {
+    "id": "const-bigint-epsilon",
+    "schema_json": "{\"const\":1267650600228229401496703205376}",
+    "instance_json": "1267650600228229401496703205377",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Scalar const as_f64 collapses distinct integers beyond u64"
+  },
+  {
+    "id": "type-integer-lossy-bigfloat",
+    "schema_json": "{\"type\":\"integer\"}",
+    "instance_json": "9007199254740993.5",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Non-integer float token rounds to an integral f64; type:integer would accept"
+  },
+  {
+    "id": "huge-positive-exponent",
+    "schema_json": "{\"type\":\"number\"}",
+    "instance_json": "1e9223372036854775808",
+    "expected": "unsupported",
+    "draft7_expected": true,
+    "rationale": "Nonzero exponent exceeds i128 and f64 band; parser must not substitute zero"
+  },
+  {
+    "id": "huge-negative-exponent",
+    "schema_json": "{\"type\":\"number\"}",
+    "instance_json": "1e-9223372036854775809",
+    "expected": "unsupported",
+    "draft7_expected": true,
+    "rationale": "Nonzero token underflows f64 to zero; exponent exceeds i128"
+  },
+  {
+    "id": "huge-negative-maximum",
+    "schema_json": "{\"maximum\":0}",
+    "instance_json": "1e-9223372036854775809",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Positive tiny value must not be rounded to zero and accepted by maximum:0"
+  },
+  {
+    "id": "const-huge-exponent",
+    "schema_json": "{\"const\":1e9223372036854775808}",
+    "instance_json": "1e9223372036854775808",
+    "expected": "unsupported",
+    "draft7_expected": true,
+    "rationale": "Schema-side const with non-finite as_f64 panics jsonschema without the guard"
+  },
+  {
+    "id": "float-band-threshold",
+    "schema_json": "{\"type\":\"number\"}",
+    "instance_json": "170141183460469193952755440758722396160.0",
+    "expected": "unsupported",
+    "draft7_expected": true,
+    "rationale": "Float token exactly at the f64 ulp band below 2^127"
+  },
+  {
+    "id": "float-band-threshold-plus-one",
+    "schema_json": "{\"type\":\"number\"}",
+    "instance_json": "170141183460469193952755440758722396161.0",
+    "expected": "unsupported",
+    "draft7_expected": true,
+    "rationale": "Float token above the f64 ulp band below 2^127"
+  },
+  {
+    "id": "i128-max-plus-one",
+    "schema_json": "{\"type\":\"integer\",\"maximum\":170141183460469231731687303715884105727}",
+    "instance_json": "170141183460469231731687303715884105728",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Integer token outside i128 range is Unsupported, not a rounded bound result"
+  },
+  {
+    "id": "i128-min-minus-one",
+    "schema_json": "{\"type\":\"integer\",\"minimum\":-170141183460469231731687303715884105728}",
+    "instance_json": "-170141183460469231731687303715884105729",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Integer token below i128 range is Unsupported, not a rounded bound result"
+  },
+  {
+    "id": "anyof-bound-bigint",
+    "schema_json": "{\"anyOf\":[{\"maximum\":20000000000000000000}]}",
+    "instance_json": "20000000000000000001",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Numeric bound under anyOf is outside the conjunctive exact guards"
+  },
+  {
+    "id": "patternproperties-bound-bigint",
+    "schema_json": "{\"patternProperties\":{\"^x$\":{\"maximum\":20000000000000000000}}}",
+    "instance_json": "{\"x\":20000000000000000001}",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Numeric bound under patternProperties is outside the conjunctive exact guards"
+  },
+  {
+    "id": "escaped-ref-key",
+    "schema_json": "{\"$re\\u0066\":\"#/definitions/pos\",\"definitions\":{\"pos\":{\"minimum\":10}}}",
+    "instance_json": "5",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Unicode-escaped $ref is a real ref; classifiers must detect the parsed key"
+  },
+  {
+    "id": "exclusive-minimum-big-oob",
+    "schema_json": "{\"type\":\"integer\",\"exclusiveMinimum\":1267650600228229401496703205376}",
+    "instance_json": "1267650600228229401496703205377",
+    "expected": "unsupported",
+    "draft7_expected": true,
+    "rationale": "Out-of-u64 exclusive bound falls back to f64 and a satisfied bound can flip"
+  },
+  {
+    "id": "multiples-int-float",
+    "schema_json": "{\"multipleOf\":3}",
+    "instance_json": "9.0",
+    "expected": "unsupported",
+    "draft7_expected": true,
+    "rationale": "Float-form instance with multipleOf stays Unsupported under the Stage 1.6 policy"
+  },
+  {
+    "id": "unique-16-float-collision",
+    "schema_json": "{\"uniqueItems\":true}",
+    "instance_json": "[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,1.0000000000000001]",
+    "expected": "unsupported",
+    "draft7_expected": true,
+    "rationale": "16-element hashing path collides 1 and the rounded f64 1.0"
+  },
+  {
+    "id": "const-1-1.0",
+    "schema_json": "{\"const\":1}",
+    "instance_json": "1.0",
+    "expected": true,
+    "draft7_expected": true,
+    "rationale": "Integer/float exact equality control"
+  },
+  {
+    "id": "const-0.3-0.3",
+    "schema_json": "{\"const\":0.3}",
+    "instance_json": "0.3",
+    "expected": true,
+    "draft7_expected": true,
+    "rationale": "Identical float token control"
+  },
+  {
+    "id": "const-1-2p53plus1",
+    "schema_json": "{\"const\":1}",
+    "instance_json": "9007199254740993",
+    "expected": false,
+    "draft7_expected": false,
+    "rationale": "Distinct integers must stay unequal despite f64 rounding"
+  },
+  {
+    "id": "const-array-0.3-lossy",
+    "schema_json": "{\"const\":[0.3]}",
+    "instance_json": "[0.30000000000000004]",
+    "expected": false,
+    "draft7_expected": false,
+    "rationale": "Container const uses exact cmp, not the scalar epsilon"
+  },
+  {
+    "id": "const-2p100-eq",
+    "schema_json": "{\"const\":1267650600228229401496703205376}",
+    "instance_json": "1267650600228229401496703205376",
+    "expected": true,
+    "draft7_expected": true,
+    "rationale": "Identical big integers stay equal even when as_f64 rounds"
+  },
+  {
+    "id": "unique-1-1.0",
+    "schema_json": "{\"uniqueItems\":true}",
+    "instance_json": "[1,1.0]",
+    "expected": false,
+    "draft7_expected": false,
+    "rationale": "Exact equal integer/float duplicates control"
+  },
+  {
+    "id": "unique-1-2.0000000000000001",
+    "schema_json": "{\"uniqueItems\":true}",
+    "instance_json": "[1,2.0000000000000001]",
+    "expected": true,
+    "draft7_expected": true,
+    "rationale": "Distinct exact values with distinct f64 values control"
+  },
+  {
+    "id": "type-integer-1.0",
+    "schema_json": "{\"type\":\"integer\"}",
+    "instance_json": "1.0",
+    "expected": true,
+    "draft7_expected": true,
+    "rationale": "Integral float control"
+  },
+  {
+    "id": "type-integer-1.5",
+    "schema_json": "{\"type\":\"integer\"}",
+    "instance_json": "1.5",
+    "expected": false,
+    "draft7_expected": false,
+    "rationale": "Non-integral float control"
+  },
+  {
+    "id": "type-integer-2p53plus1",
+    "schema_json": "{\"type\":\"integer\"}",
+    "instance_json": "9007199254740993",
+    "expected": true,
+    "draft7_expected": true,
+    "rationale": "Integer token above 2^53 control"
+  },
+  {
+    "id": "type-integer-lossy-bigfloat-control",
+    "schema_json": "{\"type\":\"integer\"}",
+    "instance_json": "9007199254740993.0",
+    "expected": true,
+    "draft7_expected": true,
+    "rationale": "Exact integer float token stays integral in all lanes"
+  },
+  {
+    "id": "zero-huge-exponent",
+    "schema_json": "{\"type\":\"number\"}",
+    "instance_json": "0e9223372036854775808",
+    "expected": true,
+    "draft7_expected": true,
+    "rationale": "Zero mantissa is decidable true before exponent parsing"
+  },
+  {
+    "id": "const-zero-huge-exponent",
+    "schema_json": "{\"const\":0}",
+    "instance_json": "0e9223372036854775808",
+    "expected": true,
+    "draft7_expected": true,
+    "rationale": "Zero mantissa equality control with a huge exponent"
+  },
+  {
+    "id": "float-band-threshold-minus-one",
+    "schema_json": "{\"type\":\"number\"}",
+    "instance_json": "170141183460469193952755440758722396159.0",
+    "expected": true,
+    "draft7_expected": true,
+    "rationale": "Float token just below the f64 ulp band stays decidable"
+  },
+  {
+    "id": "i128-max-endpoint",
+    "schema_json": "{\"type\":\"integer\",\"maximum\":170141183460469231731687303715884105727}",
+    "instance_json": "170141183460469231731687303715884105727",
+    "expected": true,
+    "draft7_expected": true,
+    "rationale": "Exact i128::MAX endpoint is decidable in all lanes"
+  },
+  {
+    "id": "multiples-int-control",
+    "schema_json": "{\"multipleOf\":3}",
+    "instance_json": "9",
+    "expected": true,
+    "draft7_expected": true,
+    "rationale": "Integer multipleOf control (exact guard)"
+  },
+  {
+    "id": "draft7-no-schema",
+    "schema_json": "{\"items\":[{\"type\":\"string\"}],\"additionalItems\":false}",
+    "instance_json": "[\"a\",1]",
+    "expected": false,
+    "draft7_expected": false,
+    "rationale": "Draft 7 must be enforced when $schema is absent"
+  },
+  {
+    "id": "zero-exponent-999",
+    "schema_json": "{\"type\":\"number\"}",
+    "instance_json": "0e999",
+    "expected": true,
+    "draft7_expected": true,
+    "rationale": "Zero mantissa is zero for any exponent, including 0e999"
+  },
+  {
+    "id": "additional-properties-bound-control",
+    "schema_json": "{\"properties\":{\"p\":{}},\"additionalProperties\":{\"maximum\":10}}",
+    "instance_json": "{\"p\":0,\"q\":10}",
+    "expected": true,
+    "draft7_expected": true,
+    "rationale": "Numeric additionalProperties without patternProperties is exactly guarded"
+  },
+  {
+    "id": "additional-properties-bound-bigint",
+    "schema_json": "{\"properties\":{\"p\":{}},\"additionalProperties\":{\"maximum\":20000000000000000000}}",
+    "instance_json": "{\"p\":0,\"q\":20000000000000000001}",
+    "expected": false,
+    "draft7_expected": false,
+    "rationale": "Exact i128 guard decides an unmatched-key additionalProperties violation"
+  },
+  {
+    "id": "additional-items-bound-bigint",
+    "schema_json": "{\"items\":[{}],\"additionalItems\":{\"maximum\":20000000000000000000}}",
+    "instance_json": "[0,20000000000000000001]",
+    "expected": false,
+    "draft7_expected": false,
+    "rationale": "additionalItems is conjunctive when items is a tuple; exact guard decides it"
+  },
+  {
+    "id": "additional-items-bound-control",
+    "schema_json": "{\"items\":[{}],\"additionalItems\":{\"maximum\":20000000000000000000}}",
+    "instance_json": "[0,20000000000000000000]",
+    "expected": true,
+    "draft7_expected": true,
+    "rationale": "additionalItems exact-guard satisfied control"
+  },
+  {
+    "id": "additional-items-ignored",
+    "schema_json": "{\"items\":{\"type\":\"integer\"},\"additionalItems\":{\"maximum\":0}}",
+    "instance_json": "[1,2]",
+    "expected": true,
+    "draft7_expected": true,
+    "rationale": "Draft 7 ignores additionalItems when items is a single schema; numeric value is inert"
+  },
+  {
+    "id": "additional-items-multiple-control",
+    "schema_json": "{\"items\":[{}],\"additionalItems\":{\"multipleOf\":3}}",
+    "instance_json": "[0,9]",
+    "expected": true,
+    "draft7_expected": true,
+    "rationale": "additionalItems multipleOf exact-guard satisfied control"
+  },
+  {
+    "id": "additional-items-exclusive-big-oob",
+    "schema_json": "{\"items\":[{}],\"additionalItems\":{\"exclusiveMinimum\":1267650600228229401496703205376}}",
+    "instance_json": "[0,1267650600228229401496703205377]",
+    "expected": "unsupported",
+    "draft7_expected": true,
+    "rationale": "Out-of-u64 exclusive bound in additionalItems falls back to f64"
+  },
+  {
+    "id": "anyof-const-collision",
+    "schema_json": "{\"anyOf\":[{\"const\":1},{\"const\":2}]}",
+    "instance_json": "1.0000000000000001",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Scalar const epsilon accepts a value that is distinct in exact decimal"
+  },
+  {
+    "id": "not-const-collision",
+    "schema_json": "{\"not\":{\"const\":1}}",
+    "instance_json": "1.0000000000000001",
+    "expected": "unsupported",
+    "draft7_expected": true,
+    "rationale": "Scalar const epsilon inside not flips the exact verdict"
+  },
+  {
+    "id": "if-const-collision",
+    "schema_json": "{\"if\":{\"const\":1},\"then\":{\"type\":\"string\"},\"else\":{\"type\":\"number\"}}",
+    "instance_json": "1.0000000000000001",
+    "expected": "unsupported",
+    "draft7_expected": true,
+    "rationale": "Scalar const epsilon in if selects the wrong branch"
+  },
+  {
+    "id": "contains-const-collision",
+    "schema_json": "{\"contains\":{\"const\":1}}",
+    "instance_json": "[1.0000000000000001]",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Scalar const epsilon inside contains accepts a non-member"
+  },
+  {
+    "id": "patternproperties-const-collision",
+    "schema_json": "{\"patternProperties\":{\"^x\":{\"const\":1}}}",
+    "instance_json": "{\"x\":1.0000000000000001}",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Scalar const epsilon under patternProperties accepts a distinct value"
+  },
+  {
+    "id": "not-unique-collision",
+    "schema_json": "{\"not\":{\"uniqueItems\":true}}",
+    "instance_json": "[1,1.0000000000000001]",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Container equality inside not sees a rounded duplicate"
+  },
+  {
+    "id": "unique-16-signed-zero",
+    "schema_json": "{\"uniqueItems\":true}",
+    "instance_json": "[0.0,-0.0,100,101,102,103,104,105,106,107,108,109,110,111,112,113]",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "16-element hash path separates exact-equal signed zeros"
+  },
+  {
+    "id": "unique-16-signed-zero-int",
+    "schema_json": "{\"uniqueItems\":true}",
+    "instance_json": "[0,-0.0,100,101,102,103,104,105,106,107,108,109,110,111,112,113]",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Integer zero and float negative zero hash to different bits"
+  },
+  {
+    "id": "unique-16-signed-zero-int-neg",
+    "schema_json": "{\"uniqueItems\":true}",
+    "instance_json": "[-0,-0.0,100,101,102,103,104,105,106,107,108,109,110,111,112,113]",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "serde normalizes integer -0 to 0; the float -0.0 still hashes differently"
+  },
+  {
+    "id": "unique-16-signed-zero-nested",
+    "schema_json": "{\"uniqueItems\":true}",
+    "instance_json": "[[-0.0],[0.0],100,101,102,103,104,105,106,107,108,109,110,111,112,113]",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Nested signed zeros change the recursive hash contribution"
+  },
+  {
+    "id": "unique-16-signed-zero-object",
+    "schema_json": "{\"uniqueItems\":true}",
+    "instance_json": "[{\"a\":-0.0},{\"a\":0.0},100,101,102,103,104,105,106,107,108,109,110,111,112,113]",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Object hashes XOR the value hash, so nested signed zeros split"
+  },
+  {
+    "id": "not-unique-16-signed-zero",
+    "schema_json": "{\"not\":{\"uniqueItems\":true}}",
+    "instance_json": "[0.0,-0.0,100,101,102,103,104,105,106,107,108,109,110,111,112,113]",
+    "expected": "unsupported",
+    "draft7_expected": true,
+    "rationale": "Hash partition inside not flips the exact verdict"
+  },
+  {
+    "id": "anyof-unique-16-signed-zero",
+    "schema_json": "{\"anyOf\":[{\"uniqueItems\":true},{\"const\":null}]}",
+    "instance_json": "[0.0,-0.0,100,101,102,103,104,105,106,107,108,109,110,111,112,113]",
+    "expected": "unsupported",
+    "draft7_expected": false,
+    "rationale": "Hash partition inside anyOf flips the exact verdict"
+  },
+  {
+    "id": "unique-15-signed-zero-control",
+    "schema_json": "{\"uniqueItems\":true}",
+    "instance_json": "[0.0,-0.0,100,101,102,103,104,105,106,107,108,109,110,111,112]",
+    "expected": false,
+    "draft7_expected": false,
+    "rationale": "15-element pairwise path uses exact cmp::equal and stays decidable"
+  },
+  {
+    "id": "unique-16-int-sign-control",
+    "schema_json": "{\"uniqueItems\":true}",
+    "instance_json": "[0,-0,100,101,102,103,104,105,106,107,108,109,110,111,112,113]",
+    "expected": false,
+    "draft7_expected": false,
+    "rationale": "serde normalizes integer -0 to 0, so both hash and equality agree"
+  },
+  {
+    "id": "unique-16-int-float-control",
+    "schema_json": "{\"uniqueItems\":true}",
+    "instance_json": "[1,1.0,100,101,102,103,104,105,106,107,108,109,110,111,112,113]",
+    "expected": false,
+    "draft7_expected": false,
+    "rationale": "Exact-equal integer/float spellings share as_f64 bits in the hash path"
+  },
+  {
+    "id": "additional-items-tuple-only",
+    "schema_json": "{\"items\":[{}],\"additionalItems\":{\"maximum\":0}}",
+    "instance_json": "[5]",
+    "expected": true,
+    "draft7_expected": true,
+    "rationale": "additionalItems does not apply to tuple positions"
+  },
+  {
+    "id": "additional-items-tuple-boundary",
+    "schema_json": "{\"items\":[{}],\"additionalItems\":{\"maximum\":0}}",
+    "instance_json": "[5,2]",
+    "expected": false,
+    "draft7_expected": false,
+    "rationale": "additionalItems applies from the tuple length onward"
   }
 ]
