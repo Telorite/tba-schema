@@ -1,10 +1,17 @@
 # TBA Schema
 
-Independent Rust tooling for extracting, comparing and validating Telegram Bot API contracts, with a Lean specification and source-linked verification planned.
+**Independent Rust tooling for comparing Telegram Bot API contracts.** The
+public version is a research bootstrap, with a small Lean vocabulary and a
+status CLI; it is not a verified Telegram contract or a shipping extractor.
 
-**Status: 0.1.1, reuse-first bootstrap / P0 research recorded; maintainer review pending.** Current public docs report Bot API 10.5, but this is not an accepted contract or a claim about cloud deployments. Official OpenAPI remains unconfirmed. P1 is blocked pending P0-07 review.
+[Telorite](https://github.com/Telorite) · [CI](https://github.com/Telorite/tba-schema/actions/workflows/ci.yml) · [Русский README](README.ru.md) · [P0 tasks](docs/p0.md) · [License](LICENSE)
 
-[Русский README](README.ru.md) · [P0 report (RU)](docs/p0-report.ru.md) · [Project specification (RU, original)](spec/project-v0.1.ru.md) · [Agent policy](AGENTS.md) · [P0 tasks](docs/p0.md)
+**Status:** 0.1.1 / P0 research. Bot API 10.5 is reported by the public docs,
+not accepted as a contract or confirmed as a cloud deployment. Official
+OpenAPI is unconfirmed; P1 remains blocked on P0-07.
+
+See the [P0 report (RU)](docs/p0-report.ru.md), [project specification](spec/project-v0.1.ru.md)
+and [agent policy](AGENTS.md).
 
 ## Design
 
@@ -26,7 +33,7 @@ D: docs       O: OpenAPI       C: C++ / TDLib
 
 Cloud and local conformance observations are independent evidence. No majority vote, unconditional source precedence, automatic conflict resolution or inference of absence from missing extraction. See the original spec for the complete model and gates.
 
-## Quick start
+## Getting started
 
 With Rustup and Elan installed, provision toolchains explicitly (network is required only for provisioning):
 
@@ -53,7 +60,7 @@ The CLI exposes only help, version and bootstrap status. All extraction, convers
 - `spec/`: original project specification (unchanged); future wire-format decisions tracked separately.
 - `docs/`: architecture, P0, licensing, trust boundaries, runbooks and decision log.
 - `inventory/`: source candidates; not downloaded snapshots.
-- `fixtures/`, `incidents/`, `decisions/`: explicit empty evidence/decision stores and policies.
+- `fixtures/`, `incidents/`, `decisions/`: fixtures and research record policies.
 - `integrations/gpl/`: reserved separate licensing/build boundary; no GPL-dependent implementation yet.
 - `research/`: first-party P0 harnesses, manifests and permitted results; external checkouts and raw documentation are not vendored.
 
@@ -61,7 +68,7 @@ The CLI exposes only help, version and bootstrap status. All extraction, convers
 
 MIT for original project code and documentation unless specifically marked otherwise. GPL-dependent integrations will be separately licensed under the compatible GPL terms required by their dependencies and by project policy. See [licensing](docs/licensing.md). Third-party material retains its original terms; no upstream sources are redistributed in this archive.
 
-P0 used read-only GETs for public documentation and read-only source research. No Bot API request to `api.telegram.org`, credential, upstream write/issue, publication or live conformance test was performed.
+P0 used read-only GETs for public documentation and read-only source research. No Bot API request to `api.telegram.org`, credential, upstream write/issue or live conformance test was used in the P0 research.
 
 ## Independent differential testing
 
