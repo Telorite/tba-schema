@@ -219,8 +219,8 @@ fn bound_violated(schema: &serde_json::Value, inst: &serde_json::Value) -> bool 
 ///   underflowing f64 to zero, or
 /// - the schema has bound keywords and the instance carries
 ///   a float-form token (f64 round-trip could flip a bound).
-/// Float-form multipleOf divisors are Unsupported (see
-/// numeric_unsupported policy); everything else delegates.
+/// Float-form multipleOf divisors are Unsupported under the
+/// numeric_unsupported policy; everything else delegates.
 const BOUND_KEYS: &[&str] = &["minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum"];
 /// 2^127 - 2^75 as decimal digits (f64 ulp band below 2^127).
 const FLOAT_BAND_THRESHOLD: &str = "170141183460469193952755440758722396160";
