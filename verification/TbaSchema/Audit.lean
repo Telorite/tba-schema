@@ -18,3 +18,5 @@ import TbaSchema
 #print axioms TbaSchema.valEq_zero_iff_coeff_zero
 #print axioms TbaSchema.normalizeDec_eq_zero_iff
 #print axioms TbaSchema.zero_case_uniqueness
+#print axioms TbaSchema.normalized_unique
+#print axioms TbaSchema.normalizeDec_unique

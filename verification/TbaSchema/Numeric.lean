@@ -318,6 +318,170 @@ theorem zero_case_uniqueness {a b : Dec} (hab : valEq a b)
   rw [haz] at hab
   exact (valEq_zero_iff_coeff_zero).mp hab.symm
 
+def numPow (d : Dec) : Nat :=
+  match d.exp with
+  | Int.ofNat n => n
+  | Int.negSucc _ => 0
+
+def denPow (d : Dec) : Nat :=
+  match d.exp with
+  | Int.ofNat _ => 0
+  | Int.negSucc n => n + 1
+
+theorem scaledPair_num_den (d : Dec) :
+    scaledPair d =
+      ((if d.neg then -1 else 1) * (d.coeff : Int) *
+        ((10 ^ numPow d : Nat) : Int), 10 ^ denPow d) := by
+  cases d with
+  | mk neg coeff exp =>
+    cases exp <;> simp [scaledPair, numPow, denPow]
+
+theorem valEq_nat_eq {a b : Dec} (h : valEq a b) :
+    a.coeff * 10 ^ (numPow a + denPow b) =
+      b.coeff * 10 ^ (numPow b + denPow a) := by
+  have habs : (scaledPair a).1.natAbs * (scaledPair b).2 =
+      (scaledPair b).1.natAbs * (scaledPair a).2 := by
+    have h2 := congrArg Int.natAbs h
+    simp only [Int.natAbs_mul] at h2
+    simpa using h2
+  rw [scaledPair_num_den, scaledPair_num_den] at habs
+  simp only [Int.natAbs_mul, Int.natAbs_neg, Int.natAbs_one,
+    Int.natAbs_ofNat] at habs
+  cases ha : a.neg <;> cases hb : b.neg <;> simp [ha, hb] at habs <;>
+    rw [Nat.pow_add, Nat.pow_add] <;>
+    simp only [Nat.mul_assoc] at habs ⊢ <;> exact habs
+
+theorem exp_eq_of_numDen_eq {a b : Dec}
+    (h : numPow a + denPow b = numPow b + denPow a) : a.exp = b.exp := by
+  cases a with
+  | mk aneg ac ae =>
+    cases b with
+    | mk bneg bc be =>
+      cases ae <;> cases be <;> simp [numPow, denPow] at h ⊢ <;> omega
+
+theorem neg_eq_of_valEq_of_coeff_ne_zero {a b : Dec} (h : valEq a b)
+    (ha : a.coeff ≠ 0) (hb : b.coeff ≠ 0) : a.neg = b.neg := by
+  have pa : (0 : Int) < (a.coeff : Int) * ((10 ^ numPow a : Nat) : Int) :=
+    Int.mul_pos (Int.ofNat_pos.mpr (Nat.pos_of_ne_zero ha))
+      (Int.ofNat_pos.mpr (Nat.pow_pos (show (0 : Nat) < 10 by omega)))
+  have pb : (0 : Int) < (b.coeff : Int) * ((10 ^ numPow b : Nat) : Int) :=
+    Int.mul_pos (Int.ofNat_pos.mpr (Nat.pos_of_ne_zero hb))
+      (Int.ofNat_pos.mpr (Nat.pow_pos (show (0 : Nat) < 10 by omega)))
+  have hdb : (0 : Int) < ((10 ^ denPow b : Nat) : Int) :=
+    Int.ofNat_pos.mpr (Nat.pow_pos (show (0 : Nat) < 10 by omega))
+  have hda : (0 : Int) < ((10 ^ denPow a : Nat) : Int) :=
+    Int.ofNat_pos.mpr (Nat.pow_pos (show (0 : Nat) < 10 by omega))
+  unfold valEq at h
+  rw [scaledPair_num_den, scaledPair_num_den] at h
+  cases ha2 : a.neg <;> cases hb2 : b.neg
+  · simp [ha2, hb2]
+  · exfalso
+    simp [ha2, hb2] at h
+    rw [Int.neg_mul, Int.neg_mul] at h
+    have hL : (0 : Int) < ((a.coeff : Int) * ((10 ^ numPow a : Nat) : Int)) *
+        ((10 ^ denPow b : Nat) : Int) := Int.mul_pos pa hdb
+    have hR : (0 : Int) < ((b.coeff : Int) * ((10 ^ numPow b : Nat) : Int)) *
+        ((10 ^ denPow a : Nat) : Int) := Int.mul_pos pb hda
+    omega
+  · exfalso
+    simp [ha2, hb2] at h
+    rw [Int.neg_mul, Int.neg_mul] at h
+    have hL : (0 : Int) < ((a.coeff : Int) * ((10 ^ numPow a : Nat) : Int)) *
+        ((10 ^ denPow b : Nat) : Int) := Int.mul_pos pa hdb
+    have hR : (0 : Int) < ((b.coeff : Int) * ((10 ^ numPow b : Nat) : Int)) *
+        ((10 ^ denPow a : Nat) : Int) := Int.mul_pos pb hda
+    omega
+  · simp [ha2, hb2]
+
+theorem normalized_unique {a b : Dec} (hab : valEq a b)
+    (haN : normalizeDec a = a) (hbN : normalizeDec b = b) : a = b := by
+  by_cases h0 : a.coeff = 0
+  · have hb0 : b.coeff = 0 := zero_case_uniqueness hab haN h0
+    rw [normalized_eq_zero_of_coeff_zero haN h0,
+      normalized_eq_zero_of_coeff_zero hbN hb0]
+  · have hb0 : b.coeff ≠ 0 := by
+      intro hbz
+      apply h0
+      have hbb : b = ⟨false, 0, 0⟩ := normalized_eq_zero_of_coeff_zero hbN hbz
+      rw [hbb] at hab
+      exact coeff_zero_of_valEq_zero hab
+    have hirr_a := isNormalized_coeff_irreducible haN
+    have hirr_b := isNormalized_coeff_irreducible hbN
+    have hna := valEq_nat_eq hab
+    have hXY : numPow a + denPow b = numPow b + denPow a := by
+      by_cases hne : numPow a + denPow b = numPow b + denPow a
+      · exact hne
+      · exfalso
+        rcases (show numPow a + denPow b < numPow b + denPow a ∨
+            numPow b + denPow a < numPow a + denPow b by omega) with hlt | hgt
+        · obtain ⟨k, hk⟩ : ∃ k, numPow b + denPow a =
+              (numPow a + denPow b) + (k + 1) :=
+            ⟨numPow b + denPow a - (numPow a + denPow b) - 1, by omega⟩
+          have hca : a.coeff = b.coeff * 10 ^ (k + 1) := by
+            have key : a.coeff * 10 ^ (numPow a + denPow b) =
+                (b.coeff * 10 ^ (k + 1)) * 10 ^ (numPow a + denPow b) := by
+              calc a.coeff * 10 ^ (numPow a + denPow b) =
+                    b.coeff * 10 ^ ((numPow a + denPow b) + (k + 1)) := by
+                      rw [← hk]; exact hna
+                _ = b.coeff * (10 ^ (numPow a + denPow b) * 10 ^ (k + 1)) := by
+                      rw [Nat.pow_add]
+                _ = (b.coeff * 10 ^ (k + 1)) * 10 ^ (numPow a + denPow b) := by
+                      rw [Nat.mul_comm (10 ^ (numPow a + denPow b)) (10 ^ (k + 1)),
+                        ← Nat.mul_assoc]
+            exact Nat.mul_right_cancel
+              (Nat.pow_pos (show (0 : Nat) < 10 by omega)) key
+          rcases hirr_a with hza | hia
+          · exact h0 hza
+          · exact hia ⟨b.coeff * 10 ^ k, by
+              calc a.coeff = b.coeff * 10 ^ (k + 1) := hca
+                _ = b.coeff * (10 ^ k * 10) := by rw [Nat.pow_succ]
+                _ = (b.coeff * 10 ^ k) * 10 := (Nat.mul_assoc _ _ _).symm
+                _ = 10 * (b.coeff * 10 ^ k) := Nat.mul_comm _ _⟩
+        · obtain ⟨k, hk⟩ : ∃ k, numPow a + denPow b =
+              (numPow b + denPow a) + (k + 1) :=
+            ⟨numPow a + denPow b - (numPow b + denPow a) - 1, by omega⟩
+          have hcb : b.coeff = a.coeff * 10 ^ (k + 1) := by
+            have key : b.coeff * 10 ^ (numPow b + denPow a) =
+                (a.coeff * 10 ^ (k + 1)) * 10 ^ (numPow b + denPow a) := by
+              calc b.coeff * 10 ^ (numPow b + denPow a) =
+                    a.coeff * 10 ^ ((numPow b + denPow a) + (k + 1)) := by
+                      rw [← hk]; exact hna.symm
+                _ = a.coeff * (10 ^ (numPow b + denPow a) * 10 ^ (k + 1)) := by
+                      rw [Nat.pow_add]
+                _ = (a.coeff * 10 ^ (k + 1)) * 10 ^ (numPow b + denPow a) := by
+                      rw [Nat.mul_comm (10 ^ (numPow b + denPow a)) (10 ^ (k + 1)),
+                        ← Nat.mul_assoc]
+            exact Nat.mul_right_cancel
+              (Nat.pow_pos (show (0 : Nat) < 10 by omega)) key
+          rcases hirr_b with hzb | hib
+          · exact hb0 hzb
+          · exact hib ⟨a.coeff * 10 ^ k, by
+              calc b.coeff = a.coeff * 10 ^ (k + 1) := hcb
+                _ = a.coeff * (10 ^ k * 10) := by rw [Nat.pow_succ]
+                _ = (a.coeff * 10 ^ k) * 10 := (Nat.mul_assoc _ _ _).symm
+                _ = 10 * (a.coeff * 10 ^ k) := Nat.mul_comm _ _⟩
+    have hcoeff : a.coeff = b.coeff := by
+      rw [hXY] at hna
+      exact Nat.mul_right_cancel (Nat.pow_pos (show (0 : Nat) < 10 by omega)) hna
+    have hneg : a.neg = b.neg := neg_eq_of_valEq_of_coeff_ne_zero hab h0 hb0
+    have hexp : a.exp = b.exp := exp_eq_of_numDen_eq hXY
+    cases a with
+    | mk aneg ac ae =>
+      cases b with
+      | mk bneg bc be =>
+        simp only [] at hneg hcoeff hexp
+        subst hneg
+        subst hcoeff
+        subst hexp
+        rfl
+
+theorem normalizeDec_unique {a b : Dec} (hab : valEq a b) :
+    normalizeDec a = normalizeDec b :=
+  normalized_unique
+    (valEq_trans (decimal_normalize_preserves_valEq a)
+      (valEq_trans hab (valEq_symm (decimal_normalize_preserves_valEq b))))
+    (decimal_normalize_idempotent a) (decimal_normalize_idempotent b)
+
 def gateOk (decidable executed semantic : Nat) (baseline : Bool) : Bool :=
   decide (0 < decidable) && decide (0 < executed) && decide (0 < semantic) && baseline
 
