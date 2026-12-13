@@ -68,4 +68,8 @@ serializer-phase parallelism alone (2 or 1 workers, measured
 653328–653452 and 661824 KiB HWM) was likewise within noise of the
 4-worker baseline: the peak is dominated by the largest single dump's
 `Value` tree on top of retained arenas, so further gains would need
-lower-residency dump processing (streaming walks), not scheduling.
+lower-residency dump processing (streaming walks), not scheduling. A
+streaming `SeqAccess` extraction of scoped subtrees was also tried and
+rejected: serializers HWM rose to 694296 KiB and the output diverged
+(one serializer dropped), so it was reverted — `serde_json`'s io-backed
+reader does not deliver the expected residency saving on these dumps.
