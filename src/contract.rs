@@ -426,6 +426,9 @@ const TRAIT_NAMES: &[&str] = &[
     "Requester",
     "InputFileCollect",
     "MultipartField",
+    "Transport",
+    "Client",
+    "CallError",
 ];
 
 fn snake_contract_name(s: &str) -> String {
@@ -660,6 +663,14 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
             ));
         }
         let snake = snake_contract_name(&m.name);
+        if ["call", "call_multipart", "new", "transport"].contains(&snake.as_str()) {
+            // Client's inherent methods would shadow these Requester
+            // methods under dot syntax on the backend Client type.
+            errors.push(format!(
+                "Requester method name {snake:?} (from method {:?}) collides with a generated Client inherent method",
+                m.name
+            ));
+        }
         if !snake_names.insert(snake.clone()) {
             errors.push(format!(
                 "duplicate Requester method name {snake:?} (from method {:?})",
@@ -1102,6 +1113,31 @@ mod tests {
         ))
         .expect_err("MultipartField payload must fail");
         assert!(err7.iter().any(|e| e.contains("trait name")), "{err7:?}");
+        // Object/payload named like generated Client/Transport types.
+        let err8 = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"Transport","data":{"kind":"fields","fields":[]}}]}"#,
+        ))
+        .expect_err("Transport object must fail");
+        assert!(err8.iter().any(|e| e.contains("trait name")), "{err8:?}");
+        let err9 = resolve(&doc(
+            r#"{"version":"0","methods":[{"name":"client","return_type":{"kind":"bool"},"args":[]}],"objects":[]}"#,
+        ))
+        .expect_err("Client payload must fail");
+        assert!(err9.iter().any(|e| e.contains("trait name")), "{err9:?}");
+        for (method, label) in [
+            ("call", "call"),
+            ("new", "new"),
+            ("callMultipart", "call_multipart"),
+        ] {
+            let err = resolve(&doc(&format!(
+                r#"{{"version":"0","methods":[{{"name":"{method}","return_type":{{"kind":"bool"}},"args":[]}}],"objects":[]}}"#
+            )))
+            .expect_err("inherent-method collision must fail");
+            assert!(
+                err.iter().any(|e| e.contains(&format!("\"{label}\""))),
+                "{err:?}"
+            );
+        }
     }
 
     #[test]

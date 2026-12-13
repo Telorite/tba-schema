@@ -118,8 +118,9 @@ Expressiveness gaps found while building the first backend:
   renamed/flattened fields on the fork side (e.g. fork `Message` is
   common metadata + a flattened `kind` enum whose variants carry the
   content fields our flat struct carries directly), and our
-  generated-only defs (472: 194 return aliases, 243 auxiliary enums,
-  the `MultipartField` backend enum, and those 34 objects).
+  generated-only defs (474: 194 return aliases, 243 auxiliary enums,
+  the `MultipartField`/`CallError` backend enums, `Client`, and those
+  34 objects).
   No semantic parity claim is made beyond this measured baseline.
   Wire-level payload parity is measured separately by
   `scripts/wire_parity.py` (report at
@@ -137,8 +138,12 @@ Expressiveness gaps found while building the first backend:
   backend now also emits
   `Payload`/`MultipartPayload` marker traits, a `Requester` dispatch
   trait (required-arg methods returning concrete payloads), and payload
-  `new(...)` constructors — declarations only, with no transport and no
-  `Into` conversions. Multipart support is collection/form-level:
+  `new(...)` constructors, and a synchronous `Client<T: Transport>`
+  implementing `Requester` (payloads built via `new(...)`, dispatched
+  through the caller's `Transport` — authentication and HTTP are the
+  transport's, generated code never sees tokens — with `{ok,result}` /
+  error-envelope decoding into `CallError`). No `Into` conversions.
+  Multipart support is collection/form-level:
   multipart payloads implement `MultipartPayload` (which extends
   `InputFileCollect`) and expose `files()` returning every contained
   `InputFile`, plus `form_fields()` returning

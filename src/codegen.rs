@@ -5,7 +5,8 @@
 //!
 //! The lowering layer knows nothing about HTML/C++/TDLib/Teloxide
 //! internals; the backend emits plain serde types, payload structs and
-//! Payload/Requester trait declarations (no transport implementation).
+//! Payload/Requester trait declarations plus a Transport-pluggable
+//! Client (transport implementation itself is caller's).
 
 use crate::contract::{Contract, Field, ObjectKind, Ty};
 use serde::Serialize;
@@ -647,6 +648,9 @@ pub fn emit(contract: &Contract) -> EmitOutput {
             "InputFileCollect",
             "InputFile",
             "MultipartField",
+            "Transport",
+            "Client",
+            "CallError",
         ]
         .iter()
         .map(|s| s.to_string()),
@@ -1240,6 +1244,182 @@ pub trait MultipartPayload: Payload + InputFileCollect {
     let _ = writeln!(traits, "}}");
     let _ = writeln!(traits);
 
+    traits.push_str(
+        r#"/// Synchronous transport the generated `Client` dispatches through.
+/// Implementations own authentication and the actual HTTP exchange;
+/// the generated code never sees tokens.
+pub trait Transport {
+    type Err: std::error::Error + Send + 'static;
+    fn post_json(&self, method: &str, body: &str) -> Result<String, Self::Err>;
+    fn post_multipart(
+        &self,
+        method: &str,
+        boundary: &str,
+        body: Vec<u8>,
+    ) -> Result<String, Self::Err>;
+}
+
+/// Errors returned by `Client` calls.
+#[derive(Debug)]
+pub enum CallError<E> {
+    Transport(E),
+    Api { error_code: i64, description: String },
+    Decode(String),
+    Encode(std::io::Error),
+}
+
+impl<E: std::fmt::Debug> std::fmt::Display for CallError<E> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            CallError::Transport(e) => write!(f, "transport error: {e:?}"),
+            CallError::Api { error_code, description } => {
+                write!(f, "telegram api error {error_code}: {description}")
+            }
+            CallError::Decode(m) => write!(f, "decode error: {m}"),
+            CallError::Encode(e) => write!(f, "encode error: {e}"),
+        }
+    }
+}
+
+impl<E: std::error::Error + 'static> std::error::Error for CallError<E> {}
+
+/// Experimental client: builds payloads through `Requester` and
+/// dispatches them through a `Transport`, decoding the standard
+/// `{ok, result}` / `{ok:false, error_code, description}` envelope.
+pub struct Client<T: Transport> {
+    transport: T,
+}
+
+impl<T: Transport> Client<T> {
+    pub fn new(transport: T) -> Self {
+        Client { transport }
+    }
+
+    pub fn transport(&self) -> &T {
+        &self.transport
+    }
+
+    fn parse_envelope<P: Payload>(
+        resp: String,
+    ) -> Result<P::Output, CallError<T::Err>>
+    where
+        P::Output: serde::de::DeserializeOwned,
+    {
+        let v: serde_json::Value = serde_json::from_str(&resp)
+            .map_err(|e| CallError::Decode(e.to_string()))?;
+        match v.get("ok").and_then(|x| x.as_bool()) {
+            Some(true) => {
+                let result = v
+                    .get("result")
+                    .ok_or_else(|| CallError::Decode("missing result".to_string()))?;
+                serde_json::from_value(result.clone())
+                    .map_err(|e| CallError::Decode(e.to_string()))
+            }
+            Some(false) => {
+                let error_code = match v.get("error_code") {
+                    None => 0,
+                    Some(x) => match x.as_i64() {
+                        Some(n) => n,
+                        None => {
+                            return Err(CallError::Decode(
+                                "invalid error_code".to_string(),
+                            ))
+                        }
+                    },
+                };
+                let description = match v.get("description") {
+                    None => String::new(),
+                    Some(x) => match x.as_str() {
+                        Some(s) => s.to_string(),
+                        None => {
+                            return Err(CallError::Decode(
+                                "invalid description".to_string(),
+                            ))
+                        }
+                    },
+                };
+                Err(CallError::Api { error_code, description })
+            }
+            None => Err(CallError::Decode(
+                if v.get("ok").is_some() {
+                    "invalid ok".to_string()
+                } else {
+                    "missing ok".to_string()
+                },
+            )),
+        }
+    }
+
+    /// JSON dispatch. Path/Bytes files in the payload serialize as
+    /// `attach://` references with no bytes attached — use
+    /// `call_multipart` for payloads carrying files to upload.
+    pub fn call<P>(&self, payload: &P) -> Result<P::Output, CallError<T::Err>>
+    where
+        P: Payload + Serialize,
+        P::Output: serde::de::DeserializeOwned,
+    {
+        let body = serde_json::to_string(payload).map_err(|e| {
+            CallError::Encode(std::io::Error::new(
+                std::io::ErrorKind::InvalidData,
+                e.to_string(),
+            ))
+        })?;
+        let resp = self
+            .transport
+            .post_json(P::NAME, &body)
+            .map_err(CallError::Transport)?;
+        Self::parse_envelope::<P>(resp)
+    }
+
+    pub fn call_multipart<P>(
+        &self,
+        payload: &P,
+        boundary: &str,
+    ) -> Result<P::Output, CallError<T::Err>>
+    where
+        P: MultipartPayload + Serialize,
+        P::Output: serde::de::DeserializeOwned,
+    {
+        let body = payload
+            .multipart_body(boundary)
+            .map_err(CallError::Encode)?;
+        let resp = self
+            .transport
+            .post_multipart(P::NAME, boundary, body)
+            .map_err(CallError::Transport)?;
+        Self::parse_envelope::<P>(resp)
+    }
+}
+
+"#,
+    );
+    let _ = writeln!(traits, "impl<T: Transport> Requester for Client<T> {{");
+    let _ = writeln!(traits, "    type Err = CallError<T::Err>;");
+    for info in &method_infos {
+        let params = info
+            .required
+            .iter()
+            .map(|(n, ty)| format!("{}: {}", escape_ident(n), ty))
+            .collect::<Vec<_>>()
+            .join(", ");
+        let sep = if params.is_empty() { "" } else { ", " };
+        let args = info
+            .required
+            .iter()
+            .map(|(n, _)| escape_ident(n))
+            .collect::<Vec<_>>()
+            .join(", ");
+        let _ = writeln!(
+            traits,
+            "    fn {}(&self{sep}{params}) -> {} {{ {}::new({args}) }}",
+            escape_ident(&snake_case(&info.method)),
+            escape_ident(&info.payload),
+            escape_ident(&info.payload)
+        );
+    }
+    let _ = writeln!(traits, "}}");
+    let _ = writeln!(traits);
+
     // InputFileCollect impls, generated from the containing-type fixpoint.
     let mut containing: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
     if input_file_backend {
@@ -1566,7 +1746,7 @@ pub trait MultipartPayload: Payload + InputFileCollect {
     );
     let _ = writeln!(
         lib,
-        "//! Payload/Requester traits (no transport implementation), and"
+        "//! Payload/Requester traits, a Transport-pluggable Client, and"
     );
     let _ = writeln!(
         lib,
@@ -2442,6 +2622,40 @@ mod tests {
         let lib = &emit(&contract).files[0].1;
         assert!(lib.contains("pub enum MultipartField {"), "{lib}");
         assert!(lib.contains("pub enum MultipartField2 {"), "{lib}");
+    }
+
+    #[test]
+    fn emit_client_transport_surface() {
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[
+              {"name":"sendThing","return_type":{"kind":"bool"},"hasMultipart":true,"args":[
+                {"name":"chat_id","required":true,"type":{"kind":"integer"}}
+              ]},
+              {"name":"getMe","return_type":{"kind":"bool"},"args":[]}
+            ],"objects":[]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let lib = &emit(&contract).files[0].1;
+        assert!(lib.contains("pub trait Transport {"), "{lib}");
+        assert!(lib.contains("pub struct Client<T: Transport>"), "{lib}");
+        assert!(lib.contains("pub enum CallError<E>"), "{lib}");
+        assert!(
+            lib.contains("impl<T: Transport> Requester for Client<T>"),
+            "{lib}"
+        );
+        assert!(
+            lib.contains(
+                "fn send_thing(&self, chat_id: i64) -> SendThing { SendThing::new(chat_id) }"
+            ),
+            "{lib}"
+        );
+        assert!(
+            lib.contains("fn get_me(&self) -> GetMe { GetMe::new() }"),
+            "{lib}"
+        );
+        assert!(lib.contains("pub fn call_multipart<P>("), "{lib}");
+        assert!(lib.contains("missing ok"), "{lib}");
     }
 
     #[test]
