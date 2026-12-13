@@ -622,6 +622,81 @@ theorem decLt_normalizeDec_iff {a b : Dec} :
   · intro h
     exact ⟨decLe_normalizeDec_iff.mpr h.1, fun hv => h.2 (hval hv)⟩
 
+/-- Sign flip of a decimal value. -/
+def negDec (d : Dec) : Dec :=
+  ⟨!d.neg, d.coeff, d.exp⟩
+
+theorem negDec_negDec (a : Dec) : negDec (negDec a) = a := by
+  cases a with
+  | mk neg coeff exp =>
+    cases neg <;> rfl
+
+theorem scaledPair_negDec (d : Dec) :
+    (scaledPair (negDec d)).1 = -(scaledPair d).1 ∧
+      (scaledPair (negDec d)).2 = (scaledPair d).2 := by
+  cases d with
+  | mk neg coeff exp =>
+    cases neg <;> cases exp <;> simp [scaledPair, negDec, Int.neg_mul]
+
+theorem valEq_negDec_iff {a b : Dec} :
+    valEq (negDec a) (negDec b) ↔ valEq a b := by
+  unfold valEq
+  rw [(scaledPair_negDec a).1, (scaledPair_negDec b).1,
+    (scaledPair_negDec a).2, (scaledPair_negDec b).2,
+    Int.neg_mul, Int.neg_mul]
+  constructor <;> intro h <;> omega
+
+theorem decLe_negDec_iff {a b : Dec} :
+    decLe (negDec a) (negDec b) ↔ decLe b a := by
+  unfold decLe
+  rw [(scaledPair_negDec a).1, (scaledPair_negDec b).1,
+    (scaledPair_negDec a).2, (scaledPair_negDec b).2,
+    Int.neg_mul, Int.neg_mul]
+  constructor <;> intro h <;> omega
+
+theorem decLt_negDec_iff {a b : Dec} :
+    decLt (negDec a) (negDec b) ↔ decLt b a := by
+  constructor
+  · intro h
+    refine ⟨decLe_negDec_iff.mp h.1, fun hv => h.2 ?_⟩
+    exact valEq_negDec_iff.mpr hv.symm
+  · intro h
+    refine ⟨decLe_negDec_iff.mpr h.1, fun hv => h.2 ?_⟩
+    exact (valEq_negDec_iff.mp hv).symm
+
+theorem normalizeFuel_negDec (fuel : Nat) (d : Dec) (h0 : d.coeff ≠ 0) :
+    normalizeFuel fuel (negDec d) = negDec (normalizeFuel fuel d) := by
+  induction fuel generalizing d with
+  | zero => rfl
+  | succ fuel ih =>
+    by_cases h10 : d.coeff % 10 = 0
+    · have h1 : normalizeFuel (fuel + 1) (negDec d) =
+          normalizeFuel fuel ⟨!(d.neg), d.coeff / 10, d.exp + 1⟩ := by
+        simp [normalizeFuel, negDec, h0, h10]
+      have h2 : normalizeFuel (fuel + 1) d =
+          normalizeFuel fuel ⟨d.neg, d.coeff / 10, d.exp + 1⟩ := by
+        simp [normalizeFuel, h0, h10]
+      rw [h1, h2]
+      have h0' : d.coeff / 10 ≠ 0 := by
+        intro hz
+        apply h0
+        omega
+      exact ih ⟨d.neg, d.coeff / 10, d.exp + 1⟩ h0'
+    · have h1 : normalizeFuel (fuel + 1) (negDec d) = negDec d := by
+        simp [normalizeFuel, negDec, h0, h10]
+      have h2 : normalizeFuel (fuel + 1) d = d := by
+        simp [normalizeFuel, h0, h10]
+      rw [h1, h2]
+
+theorem normalizeDec_negDec_of_coeff_ne_zero {a : Dec} (h0 : a.coeff ≠ 0) :
+    normalizeDec (negDec a) = negDec (normalizeDec a) := by
+  have h1 : normalizeDec (negDec a) = normalizeFuel a.coeff (negDec a) := by
+    simp [normalizeDec, negDec, h0]
+  have h2 : normalizeDec a = normalizeFuel a.coeff a := by
+    simp [normalizeDec, h0]
+  rw [h1, h2]
+  exact normalizeFuel_negDec a.coeff a h0
+
 /- Coverage-counter model mirroring the differential harness row flags
 (`differential/run.py`): a row is executed when it is decidable and
 every lane produced a boolean; it counts toward semantic coverage

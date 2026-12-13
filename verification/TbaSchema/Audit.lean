@@ -35,3 +35,8 @@ import TbaSchema
 #print axioms TbaSchema.trichotomy_dec
 #print axioms TbaSchema.decLt_trans
 #print axioms TbaSchema.decLt_normalizeDec_iff
+#print axioms TbaSchema.negDec_negDec
+#print axioms TbaSchema.valEq_negDec_iff
+#print axioms TbaSchema.decLe_negDec_iff
+#print axioms TbaSchema.decLt_negDec_iff
+#print axioms TbaSchema.normalizeDec_negDec_of_coeff_ne_zero
