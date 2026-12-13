@@ -700,6 +700,20 @@ theorem normalizeDec_eq_iff_valEq {a b : Dec} :
   · intro hab
     exact normalizeDec_unique hab
 
+theorem valEq_normalizeDec_mulDec (a b : Dec) :
+    valEq (normalizeDec (mulDec a b))
+      (mulDec (normalizeDec a) (normalizeDec b)) :=
+  valEq_trans (decimal_normalize_preserves_valEq (mulDec a b))
+    (valEq_mulDec_congr (valEq_symm (decimal_normalize_preserves_valEq a))
+      (valEq_symm (decimal_normalize_preserves_valEq b)))
+
+theorem normalizeDec_mulDec_normalized (a b : Dec) :
+    normalizeDec (mulDec a b) =
+      normalizeDec (mulDec (normalizeDec a) (normalizeDec b)) :=
+  normalizeDec_unique
+    (valEq_mulDec_congr (valEq_symm (decimal_normalize_preserves_valEq a))
+      (valEq_symm (decimal_normalize_preserves_valEq b)))
+
 def gateOk (decidable executed semantic : Nat) (baseline : Bool) : Bool :=
   decide (0 < decidable) && decide (0 < executed) && decide (0 < semantic) && baseline
 
