@@ -5008,6 +5008,30 @@ where
     results.into_inner().unwrap()
 }
 
+fn parse_status_rss(text: &str) -> (Option<u64>, Option<u64>) {
+    let mut rss = None;
+    let mut hwm = None;
+    for line in text.lines() {
+        if let Some(v) = line.strip_prefix("VmRSS:") {
+            rss = v.split_whitespace().next().and_then(|n| n.parse().ok());
+        } else if let Some(v) = line.strip_prefix("VmHWM:") {
+            hwm = v.split_whitespace().next().and_then(|n| n.parse().ok());
+        }
+    }
+    (rss, hwm)
+}
+
+/// Phase RSS/HWM snapshot (stderr) when TBA_EXTRACTOR_PROFILE_PHASES=1.
+/// Silent by default; used to localize peak-residency phases.
+fn phase_log(label: &str) {
+    if std::env::var("TBA_EXTRACTOR_PROFILE_PHASES").ok().as_deref() != Some("1") {
+        return;
+    }
+    let status = std::fs::read_to_string("/proc/self/status").unwrap_or_default();
+    let (rss, hwm) = parse_status_rss(&status);
+    eprintln!("[phase] {label} rss_kib={rss:?} hwm_kib={hwm:?}");
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let get_arg = |flag: &str| -> Option<String> {
@@ -5072,6 +5096,7 @@ fn main() {
 
     let consts = const_table(&client_h, &client_cpp);
     println!("consts: {} {:?}", consts.len(), consts.keys().collect::<Vec<_>>());
+    phase_log("consts");
 
     let mut inv = inventory(&ctx).expect("inventory extraction");
     // Special-cased methods dispatched by string compare in
@@ -5100,6 +5125,7 @@ fn main() {
         }
     }
     println!("inventory: {} registrations, {} unique handlers", inv.len(), inv.iter().map(|p| p.1.clone()).collect::<BTreeSet<_>>().len());
+    phase_log("inventory");
     if stage == "inventory" {
         return;
     }
@@ -5117,6 +5143,7 @@ fn main() {
         }
     }
     println!("helpers: {} classified {:?}", helpers_list.len(), helpers_list.iter().map(|h| h.kind.clone()).collect::<BTreeSet<_>>());
+    phase_log("helpers");
     if stage == "helpers" {
         return;
     }
@@ -5411,6 +5438,7 @@ fn main() {
             m.downstream_arg_reads = downstream;
         }
         println!("downstream expansion done ({} delegate functions cached)", fn_cache.len());
+    phase_log("downstream");
     }
     // Callback-class expansion (graph/BFS): TdOn*Callback
     // continuations construct Json* responses; callbacks chain
@@ -5587,6 +5615,7 @@ fn main() {
             }
         }
         println!("callback expansion done ({} callback classes)", cb_facts.len());
+    phase_log("callbacks");
     }
     // Method-name-dispatched answers (TDLib update flow): functions
     // branching on query->method() string comparisons and calling
@@ -5621,6 +5650,7 @@ fn main() {
     methods.sort_by(|a, b| a.registered_name.cmp(&b.registered_name));
     let total_args: usize = methods.iter().map(|m| m.arg_reads.len()).sum();
     println!("methods emitted: {}, arg facts: {}", methods.len(), total_args);
+    phase_log("methods-emitted");
 
     let mut serializers: Vec<SerializerFact> = Vec::new();
     if stage == "all" && only.is_none() {
@@ -5638,6 +5668,7 @@ fn main() {
         }
         serializers.sort_by(|a, b| a.class.cmp(&b.class));
         println!("serializers with fields: {}", serializers.len());
+    phase_log("serializers");
     }
 
     // Bounded TDLib-side validation provenance (chat-member
@@ -5693,6 +5724,7 @@ fn main() {
     let tl_path = server.join("td/td/generate/scheme/td_api.tl");
     let tl_constructors = tl_constructors(&tl_path);
     println!("tl constructors: {}", tl_constructors.len());
+    phase_log("tl");
     let ir = ObservedIr {
         source,
         consts: consts.clone(),
@@ -6807,6 +6839,14 @@ mod tests {
         assert_eq!(parse_extractor_workers(Some("-3".into())), 4);
         assert_eq!(parse_extractor_workers(Some("".into())), 4);
         assert_eq!(parse_extractor_workers(Some("99999999999999999999999".into())), 4);
+    }
+
+    #[test]
+    fn parse_status_rss_extracts() {
+        let text = "Name:\ttest\nVmRSS:\t  12345 kB\nVmHWM:\t  67890 kB\nOther:\t1 kB\n";
+        assert_eq!(parse_status_rss(text), (Some(12345), Some(67890)));
+        assert_eq!(parse_status_rss("nothing here"), (None, None));
+        assert_eq!(parse_status_rss("VmRSS: junk\n"), (None, None));
     }
 
     #[test]

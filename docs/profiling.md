@@ -39,3 +39,21 @@ Observations:
 - The baseline exists so future extraction changes can be checked for
   regressions. Deeper optimization (bounded dump residency / streaming
   AST walks) is only justified when a measurement shows it matters.
+
+Phase breakdown (env-gated `TBA_EXTRACTOR_PROFILE_PHASES=1` snapshots of
+`/proc/self/status` VmRSS/VmHWM at phase boundaries, one run at the
+default 4 workers; HWM is monotonic so treat post-phase RSS as
+allocator retention, peaks as the signal):
+
+| Phase boundary | RSS | HWM |
+|---|---|---|
+| consts | 8 MiB | 16 MiB |
+| inventory | 39 MiB | 39 MiB |
+| helpers classified | 74 MiB | 74 MiB |
+| downstream expansion done | 377 MiB | 377 MiB |
+| callbacks / methods emitted | 377 MiB | 377 MiB |
+| serializers done | 647 MiB | 647 MiB |
+
+The peak occurs in the serializer-extraction phase (large per-class
+dumps loaded concurrently), not handlers/downstream. Any future
+bounded-residency work should start there.
