@@ -52,24 +52,25 @@ allocator retention, peaks as the signal):
 | helpers classified | 74 MiB | 74 MiB |
 | downstream expansion done | 377 MiB | 377 MiB |
 | callbacks / methods emitted | 377 MiB | 377 MiB |
-| serializers done | 647 MiB | 647 MiB |
+| serializers done | 525 MiB | 525 MiB |
 
-The peak occurs in the serializer-extraction phase (large per-class
-dumps loaded concurrently), not handlers/downstream. Any future
-bounded-residency work should start there. Removing the serializer
-phase's subtree/dump clones (borrowed scoped subtrees, moved delegate
-dumps) was measured HWM-neutral (662248 vs 663008 KiB in the same
-session): the peak is concurrent dump residency itself. A size-aware
-variant (classes with >4 MiB cached dumps processed sequentially
-first, rest parallel) was also measured and rejected: serializers HWM
-rose to 702336–702660 KiB over two runs (allocator retention/interleave
-effects dominate the concurrency saving), so it was reverted. Capping
-serializer-phase parallelism alone (2 or 1 workers, measured
-653328–653452 and 661824 KiB HWM) was likewise within noise of the
-4-worker baseline: the peak is dominated by the largest single dump's
-`Value` tree on top of retained arenas, so further gains would need
-lower-residency dump processing (streaming walks), not scheduling. A
-streaming `SeqAccess` extraction of scoped subtrees was also tried and
-rejected: serializers HWM rose to 694296 KiB and the output diverged
-(one serializer dropped), so it was reverted — `serde_json`'s io-backed
-reader does not deliver the expected residency saving on these dumps.
+The peak used to occur in the serializer-extraction phase (large
+per-class dumps loaded concurrently), not handlers/downstream.
+Removing the serializer phase's subtree/dump clones (borrowed scoped
+subtrees, moved delegate dumps) was measured HWM-neutral
+(662248 vs 663008 KiB in the same session). Scheduling variants were
+also measured and rejected: size-aware sequential-first ordering rose
+to 702336–702660 KiB, worker caps (2/1) were within noise
+(653328–653452 / 661824 KiB), and unpruned `SeqAccess` streaming rose
+to 694296 KiB with diverged output. What works is pruned streaming
+extraction: scoped subtrees are today extracted element-by-element
+from the cached dump through a pruning deserializer (drops `loc`,
+prunes `loc`/`range` data to the keys line attribution reads
+(line/offset/begin/end/expansionLoc/spellingLoc/includedLoc); measured
+~33% retained bytes on the largest dumps) without materializing the
+full dump tree. Serializers HWM measured 537908–585584 KiB over two runs
+(vs 662248 KiB baseline, byte-identical output; an aggressive
+loc-only pruning variant measured lower but changed line attribution
+on macro-expansion shapes and was narrowed to the equivalence-safe
+rule above), making the downstream phase (~377 MiB) the next peak
+contributor.

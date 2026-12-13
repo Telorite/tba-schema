@@ -8,6 +8,7 @@
 //! facts (arg reads, rejects, delegates) -> Json* serializers.
 
 use serde::Serialize;
+use serde::de::{DeserializeSeed, Deserializer as _, IgnoredAny, SeqAccess, Visitor};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
@@ -260,12 +261,16 @@ impl Ctx {
         Some(offset_line(&self.line_starts, offset))
     }
 
-    fn dump(&self, filter: &str) -> Result<Vec<Value>, String> {
+    fn dump_cache_path(&self, filter: &str) -> PathBuf {
         let sanitized: String = filter
             .chars()
             .map(|c| if c.is_ascii_alphanumeric() || c == '_' { c } else { '_' })
             .collect();
-        let cache = self.dump_dir.join(format!("{sanitized}.json"));
+        self.dump_dir.join(format!("{sanitized}.json"))
+    }
+
+    fn dump(&self, filter: &str) -> Result<Vec<Value>, String> {
+        let cache = self.dump_cache_path(filter);
         if cache.exists() && !self.refresh {
             // Stream from the file instead of materializing the whole
             // dump text as a String first (dumps reach ~17 MiB; the
@@ -4878,28 +4883,273 @@ fn json_store_delegates_in(objs: &[Value], class: &str) -> Vec<String> {
     out
 }
 
+/// Deserialize seed building a pruned `Value` tree: drops `loc` keys
+/// and reduces `range`/`expansionLoc` subtrees via `prune_loc_value`
+/// (retains exactly the keys line attribution may read, at any depth).
+/// Method bodies are kept intact —
+/// serializer walks visit writes in every method of the record.
+struct PruneSeed;
+
+impl<'de> DeserializeSeed<'de> for PruneSeed {
+    type Value = Value;
+
+    fn deserialize<D>(self, deserializer: D) -> Result<Value, D::Error>
+    where
+        D: serde::de::Deserializer<'de>,
+    {
+        deserializer.deserialize_any(PruneVisitor)
+    }
+}
+
+struct PruneVisitor;
+
+/// Prune a `range`/`expansionLoc` subtree to exactly the keys
+/// `deep_loc` may read (line/offset at any depth, plus the structural
+/// keys begin/end/expansionLoc/spellingLoc/includedLoc recursed into).
+/// This preserves `line_at` results for every clang loc shape:
+/// flat `begin.expansionLoc {line,offset}`, nested
+/// `expansionLoc.begin.*`, and spelling variants alike.
+fn prune_loc_value(v: Value) -> Value {
+    match v {
+        Value::Object(m) => {
+            let mut out = serde_json::Map::new();
+            for (k, val) in m {
+                if matches!(
+                    k.as_str(),
+                    "line" | "offset" | "begin" | "end" | "expansionLoc" | "spellingLoc" | "includedLoc"
+                ) {
+                    out.insert(k, prune_loc_value(val));
+                }
+            }
+            Value::Object(out)
+        }
+        Value::Array(a) => Value::Array(a.into_iter().map(prune_loc_value).collect()),
+        other => other,
+    }
+}
+
+impl<'de> Visitor<'de> for PruneVisitor {
+    type Value = Value;
+
+    fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        write!(f, "any JSON value")
+    }
+
+    fn visit_bool<E>(self, v: bool) -> Result<Value, E> {
+        Ok(Value::Bool(v))
+    }
+
+    fn visit_i64<E>(self, v: i64) -> Result<Value, E> {
+        Ok(Value::Number(v.into()))
+    }
+
+    fn visit_u64<E>(self, v: u64) -> Result<Value, E> {
+        Ok(Value::Number(v.into()))
+    }
+
+    fn visit_f64<E>(self, v: f64) -> Result<Value, E> {
+        Ok(serde_json::Number::from_f64(v).map(Value::Number).unwrap_or(Value::Null))
+    }
+
+    fn visit_str<E>(self, v: &str) -> Result<Value, E> {
+        Ok(Value::String(v.to_string()))
+    }
+
+    fn visit_string<E>(self, v: String) -> Result<Value, E> {
+        Ok(Value::String(v))
+    }
+
+    fn visit_none<E>(self) -> Result<Value, E> {
+        Ok(Value::Null)
+    }
+
+    fn visit_unit<E>(self) -> Result<Value, E> {
+        Ok(Value::Null)
+    }
+
+    fn visit_some<D>(self, deserializer: D) -> Result<Value, D::Error>
+    where
+        D: serde::de::Deserializer<'de>,
+    {
+        PruneSeed.deserialize(deserializer)
+    }
+
+    fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<Value, A::Error> {
+        let mut out = Vec::new();
+        while let Some(elem) = seq.next_element_seed::<PruneSeed>(PruneSeed)? {
+            out.push(elem);
+        }
+        Ok(Value::Array(out))
+    }
+
+    fn visit_map<A: serde::de::MapAccess<'de>>(self, mut map: A) -> Result<Value, A::Error> {
+        let mut entries: Vec<(String, Value)> = Vec::new();
+        while let Some(key) = map.next_key::<String>()? {
+            if key == "loc" {
+                let _ = map.next_value::<IgnoredAny>()?;
+                continue;
+            }
+            let value = map.next_value_seed::<PruneSeed>(PruneSeed)?;
+            let value = if key == "range" || key == "expansionLoc" {
+                prune_loc_value(value)
+            } else {
+                value
+            };
+            entries.push((key, value));
+        }
+        // NOTE: method bodies are kept intact — collect_object_writes
+        // walks every method of the record, and pruning non-store
+        // bodies measurably dropped fields (caption et al. write
+        // sites live outside `store`). Only loc/range data is pruned.
+        let mut obj = serde_json::Map::new();
+        for (k, v) in entries {
+            obj.insert(k, v);
+        }
+        Ok(Value::Object(obj))
+    }
+}
+
+struct CollectPrunedMatching<F: Fn(&Value) -> bool> {
+    pred: F,
+    out: Vec<Value>,
+}
+
+impl<'de, F: Fn(&Value) -> bool> Visitor<'de> for CollectPrunedMatching<F> {
+    type Value = Vec<Value>;
+
+    fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        write!(f, "JSON array of AST nodes")
+    }
+
+    fn visit_seq<A: SeqAccess<'de>>(mut self, mut seq: A) -> Result<Self::Value, A::Error> {
+        while let Some(elem) = seq.next_element_seed::<PruneSeed>(PruneSeed)? {
+            if (self.pred)(&elem) {
+                self.out.push(elem);
+            }
+        }
+        Ok(std::mem::take(&mut self.out))
+    }
+}
+
+/// Stream a cached dump element-by-element (pruned), retaining only
+/// elements matching `pred`. The full dump tree is never materialized;
+/// transient residency is one pruned element at a time. Falls back to
+/// `Ctx::dump` (which writes the cache) when missing/refreshing.
+fn stream_dump_pruned_matching(
+    ctx: &Ctx,
+    filter: &str,
+    pred: impl Fn(&Value) -> bool,
+) -> Result<Vec<Value>, String> {
+    let cache = ctx.dump_cache_path(filter);
+    if !cache.exists() || ctx.refresh {
+        let _ = ctx.dump(filter)?;
+    }
+    let file = std::fs::File::open(&cache).map_err(|e| e.to_string())?;
+    let reader = std::io::BufReader::new(file);
+    let mut de = serde_json::Deserializer::from_reader(reader);
+    de.deserialize_seq(CollectPrunedMatching { pred, out: Vec::new() })
+        .map_err(|e| e.to_string())
+}
+
+fn streaming_scoped_subtrees(
+    ctx: &Ctx,
+    filter: &str,
+    class: &str,
+) -> Result<Vec<Value>, String> {
+    let contains_record = |v: &Value| {
+        let mut nodes: Vec<&Value> = Vec::new();
+        walk(v, &mut nodes);
+        nodes.iter().any(|n| {
+            kind(n) == "CXXRecordDecl"
+                && n.get("name").and_then(|x| x.as_str()) == Some(class)
+                && n.get("inner")
+                    .and_then(|i| i.as_array())
+                    .is_some_and(|a| !a.is_empty())
+        })
+    };
+    let records = stream_dump_pruned_matching(ctx, filter, contains_record)?;
+    let Some(record) = records.into_iter().next() else {
+        return Ok(Vec::new());
+    };
+    // Store-decl identifiers come from the target record's own subtree
+    // only (mirrors out_of_line_store_defs scoping): a sibling record's
+    // store decl inside the same retained element must not be picked.
+    let mut record_nodes: Vec<&Value> = Vec::new();
+    walk(&record, &mut record_nodes);
+    let target_rec = record_nodes.iter().find(|n| {
+        kind(n) == "CXXRecordDecl"
+            && n.get("name").and_then(|x| x.as_str()) == Some(class)
+            && n.get("inner")
+                .and_then(|i| i.as_array())
+                .is_some_and(|a| !a.is_empty())
+    });
+    let decl = target_rec.and_then(|rec| {
+        let mut rec_nodes: Vec<&Value> = Vec::new();
+        walk(rec, &mut rec_nodes);
+        rec_nodes
+            .into_iter()
+            .find(|n| kind(n) == "CXXMethodDecl" && n.get("name").and_then(|v| v.as_str()) == Some("store"))
+            .map(|d| d.clone())
+    });
+    let (decl_id, decl_mangled): (Option<String>, Option<String>) = match &decl {
+        Some(d) => (
+            d.get("id").and_then(|v| v.as_str()).map(|s| s.to_string()),
+            d.get("mangledName").and_then(|v| v.as_str()).map(|s| s.to_string()),
+        ),
+        None => (None, None),
+    };
+    let mut out = vec![record];
+    if decl_id.is_none() && decl_mangled.is_none() {
+        return Ok(out);
+    }
+    let defs = stream_dump_pruned_matching(ctx, filter, |v| {
+        let mut nodes: Vec<&Value> = Vec::new();
+        walk(v, &mut nodes);
+        nodes.iter().any(|n| {
+            kind(n) == "CXXMethodDecl"
+                && n.get("name").and_then(|x| x.as_str()) == Some("store")
+                && n.get("inner")
+                    .and_then(|i| i.as_array())
+                    .is_some_and(|a| a.iter().any(|c| kind(c) == "CompoundStmt"))
+                && ((decl_id.is_some()
+                    && n.get("previousDecl").and_then(|x| x.as_str()) == decl_id.as_deref())
+                    || (decl_mangled.is_some()
+                        && n.get("mangledName").and_then(|x| x.as_str())
+                            == decl_mangled.as_deref()))
+        })
+    })?;
+    out.extend(defs);
+    Ok(out)
+}
+
 fn serializer_fields(ctx: &Ctx, class: &str) -> (Vec<SerializerField>, bool, String, Vec<String>) {
     let mut diags: Vec<String> = Vec::new();
     let mut found_any = false;
     let mut store_kind = "other".to_string();
     let mut out: Vec<SerializerField> = Vec::new();
     for filter in [format!("Client::{class}"), class.to_string()] {
-        let objs = match ctx.dump(&filter) {
-            Ok(o) => o,
+        // Stream-extract only the scoped subtrees (pruned) from the
+        // cached dump; the full dump tree is never materialized.
+        let scoped = match streaming_scoped_subtrees(ctx, &filter, class) {
+            Ok(v) => v,
             Err(e) => {
                 diags.push(format!("serializer {class} filter {filter}: dump failed: {e}"));
                 continue;
             }
         };
-        let (fields, found, k) = serializer_fields_from_objs(&objs, class, &|v| ctx.line_at(v));
+        if scoped.is_empty() {
+            continue;
+        }
+        let (fields, found, k) = serializer_fields_from_objs(&scoped, class, &|v| ctx.line_at(v));
         if found {
             found_any = true;
             store_kind = k;
             out = fields;
-            let delegate_names = json_store_delegates_in(&objs, class);
-            // Scoped call-site nodes borrow `objs` directly (no subtree
-            // clones); delegate expansion runs while `objs` is alive.
-            let scoped_subtrees = scoped_serializer_subtrees(&objs, class);
+            let delegate_names = json_store_delegates_in(&scoped, class);
+            // Call-site nodes come from the target record + its
+            // out-of-line defs only (not sibling records that happen
+            // to share a retained template element).
+            let scoped_subtrees = scoped_serializer_subtrees(&scoped, class);
             let mut scoped_nodes: Vec<&Value> = Vec::new();
             for st in &scoped_subtrees {
                 walk(st, &mut scoped_nodes);
@@ -6942,6 +7192,105 @@ mod tests {
         assert_eq!(flag.const_value.as_deref(), Some("yes"));
         assert_eq!(wrapped.const_value, None);
         assert_eq!(truthy.const_value, None, "MyJsonTrueWrapper must not read as JsonTrue");
+    }
+
+    #[test]
+    fn streaming_scoped_subtrees_prunes_loc_and_ranges() {
+        // Cached array dump with the target record nested inside a
+        // template element: streaming extraction must find it, drop
+        // `loc` keys, and reduce range/expansionLoc to begin line/offset.
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join(format!("target/test-tmp/tba-stream-scoped-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let dump = json!([{"kind": "ClassTemplateDecl", "inner": [
+            {"kind": "CXXRecordDecl", "name": "JsonFake",
+             "loc": {"line": 1},
+             "range": {"begin": {"line": 10, "offset": 5, "extra": 9,
+                                   "expansionLoc": {"line": 6841, "offset": 269152, "file": "x"}},
+                       "end": {"line": 99}},
+             "expansionLoc": {"begin": {"line": 42, "offset": 7, "extra": 1}},
+             "inner": [
+                {"kind": "CXXMethodDecl", "name": "store", "loc": {"line": 2},
+                 "range": {"begin": {"line": 15, "offset": 100},
+                            "expansionLoc": {"begin": {"line": 93, "offset": 250, "extra": 1}}},
+                 "inner": [
+                    {"kind": "CompoundStmt", "inner": []}
+                 ]}
+             ]}
+        ]}]);
+        std::fs::write(
+            dir.join("Client__JsonFake.json"),
+            serde_json::to_string(&dump).unwrap(),
+        )
+        .unwrap();
+        let ctx = Ctx {
+            root: PathBuf::new(),
+            dump_dir: dir.clone(),
+            entry_dir: String::new(),
+            entry_args: vec![],
+            refresh: false,
+            line_starts: vec![0],
+            client_methods: BTreeSet::new(),
+        };
+        let scoped = streaming_scoped_subtrees(&ctx, "Client::JsonFake", "JsonFake")
+            .expect("stream extraction");
+        assert_eq!(scoped.len(), 1, "template element retained whole (pruned)");
+        let mut nodes: Vec<&Value> = Vec::new();
+        walk(&scoped[0], &mut nodes);
+        assert!(nodes.iter().any(|n| kind(n) == "CXXRecordDecl" && n.get("name").and_then(|v| v.as_str()) == Some("JsonFake")));
+        for n in &nodes {
+            if let Value::Object(m) = n {
+                assert!(!m.contains_key("loc"), "loc must be pruned: {m:?}");
+                if let Some(Value::Object(range)) = m.get("range") {
+                    let begin = range.get("begin").and_then(|b| b.as_object()).expect("begin");
+                    assert!(begin.contains_key("line") && begin.contains_key("offset"));
+                    assert!(!begin.contains_key("extra"), "range begin pruned: {begin:?}");
+                    if range.contains_key("end") {
+                        assert_eq!(
+                            range.get("end").and_then(|e| e.get("line")).and_then(|v| v.as_i64()),
+                            Some(99),
+                            "range end line retained for deep_loc fallback: {range:?}"
+                        );
+                    }
+                }
+                if let Some(Value::Object(el)) = m.get("expansionLoc") {
+                    if let Some(begin) = el.get("begin").and_then(|b| b.as_object()) {
+                        assert!(matches!(begin.get("line").and_then(|v| v.as_i64()), Some(42) | Some(93)));
+                        assert!(!begin.contains_key("extra"));
+                    } else {
+                        // Flat shape (begin.expansionLoc {line,offset}):
+                        // line retained, other keys pruned away.
+                        assert_eq!(el.get("line").and_then(|v| v.as_i64()), Some(6841));
+                        assert!(!el.contains_key("file"));
+                    }
+                }
+            }
+        }
+        // line_at equivalence on pruned vs original nodes: flat
+        // begin.expansionLoc and nested expansionLoc.begin shapes.
+        let mut orig_nodes: Vec<&Value> = Vec::new();
+        walk(&dump, &mut orig_nodes);
+        let orig_rec = orig_nodes
+            .iter()
+            .find(|n| kind(n) == "CXXRecordDecl" && n.get("name").and_then(|v| v.as_str()) == Some("JsonFake"))
+            .expect("orig record");
+        let pruned_rec = nodes
+            .iter()
+            .find(|n| kind(n) == "CXXRecordDecl" && n.get("name").and_then(|v| v.as_str()) == Some("JsonFake"))
+            .expect("pruned record");
+        assert_eq!(ctx.line_at(pruned_rec), Some(6841));
+        assert_eq!(ctx.line_at(pruned_rec), ctx.line_at(orig_rec));
+        let orig_store = orig_nodes
+            .iter()
+            .find(|n| kind(n) == "CXXMethodDecl" && n.get("name").and_then(|v| v.as_str()) == Some("store"))
+            .expect("orig store");
+        let pruned_store = nodes
+            .iter()
+            .find(|n| kind(n) == "CXXMethodDecl" && n.get("name").and_then(|v| v.as_str()) == Some("store"))
+            .expect("pruned store");
+        assert_eq!(ctx.line_at(pruned_store), Some(93));
+        assert_eq!(ctx.line_at(pruned_store), ctx.line_at(orig_store));
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
