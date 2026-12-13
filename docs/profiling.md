@@ -63,4 +63,9 @@ session): the peak is concurrent dump residency itself. A size-aware
 variant (classes with >4 MiB cached dumps processed sequentially
 first, rest parallel) was also measured and rejected: serializers HWM
 rose to 702336–702660 KiB over two runs (allocator retention/interleave
-effects dominate the concurrency saving), so it was reverted.
+effects dominate the concurrency saving), so it was reverted. Capping
+serializer-phase parallelism alone (2 or 1 workers, measured
+653328–653452 and 661824 KiB HWM) was likewise within noise of the
+4-worker baseline: the peak is dominated by the largest single dump's
+`Value` tree on top of retained arenas, so further gains would need
+lower-residency dump processing (streaming walks), not scheduling.
