@@ -629,6 +629,15 @@ theorem valEq_mulDec_zero_right (a : Dec) :
     valEq (mulDec a ⟨false, 0, 0⟩) ⟨false, 0, 0⟩ :=
   (valEq_zero_iff_coeff_zero).mpr (by simp [mulDec])
 
+theorem mulDec_one_left (a : Dec) : mulDec ⟨false, 1, 0⟩ a = a := by
+  rw [mulDec_comm]
+  exact mulDec_one_right a
+
+theorem valEq_mulDec_zero_left (a : Dec) :
+    valEq (mulDec ⟨false, 0, 0⟩ a) ⟨false, 0, 0⟩ := by
+  rw [mulDec_comm]
+  exact valEq_mulDec_zero_right a
+
 theorem normalized_unique {a b : Dec} (hab : valEq a b)
     (haN : normalizeDec a = a) (hbN : normalizeDec b = b) : a = b := by
   by_cases h0 : a.coeff = 0

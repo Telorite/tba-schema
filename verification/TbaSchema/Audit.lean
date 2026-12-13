@@ -52,3 +52,5 @@ import TbaSchema
 #print axioms TbaSchema.mulDec_comm
 #print axioms TbaSchema.mulDec_assoc
 #print axioms TbaSchema.valEq_mulDec_zero_right
+#print axioms TbaSchema.mulDec_one_left
+#print axioms TbaSchema.valEq_mulDec_zero_left
