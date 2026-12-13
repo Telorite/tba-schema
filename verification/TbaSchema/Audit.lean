@@ -42,3 +42,7 @@ import TbaSchema
 #print axioms TbaSchema.normalizeDec_negDec_of_coeff_ne_zero
 #print axioms TbaSchema.numPow_mulDec
 #print axioms TbaSchema.denPow_mulDec
+#print axioms TbaSchema.coeff_ne_zero_of_mulDec_coeff_ne_zero
+#print axioms TbaSchema.coeff_ne_zero_of_valEq
+#print axioms TbaSchema.coeff_eq_zero_of_valEq
+#print axioms TbaSchema.valEq_mulDec_congr

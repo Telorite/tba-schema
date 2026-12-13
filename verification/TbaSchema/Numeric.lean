@@ -421,6 +421,186 @@ theorem denPow_mulDec {a b : Dec} :
   simp only [mulDec, numPow_eq_toNat, denPow_eq_toNat_neg]
   omega
 
+theorem coeff_ne_zero_of_mulDec_coeff_ne_zero {a b : Dec}
+    (h : a.coeff * b.coeff ≠ 0) : a.coeff ≠ 0 ∧ b.coeff ≠ 0 := by
+  constructor
+  · intro hz
+    exact h (by rw [hz]; exact Nat.zero_mul _)
+  · intro hz
+    exact h (by rw [hz]; exact Nat.mul_zero _)
+
+theorem coeff_ne_zero_of_valEq {a a' : Dec} (h : valEq a a')
+    (ha : a.coeff ≠ 0) : a'.coeff ≠ 0 := by
+  intro hz
+  apply ha
+  have hz1 : valEq a' ⟨false, 0, 0⟩ := (valEq_zero_iff_coeff_zero).mpr hz
+  exact coeff_zero_of_valEq_zero (valEq_trans h hz1)
+
+theorem coeff_eq_zero_of_valEq {a a' : Dec} (h : valEq a a')
+    (ha : a.coeff = 0) : a'.coeff = 0 := by
+  have hz1 : valEq a' ⟨false, 0, 0⟩ :=
+    valEq_trans (valEq_symm h) ((valEq_zero_iff_coeff_zero).mpr ha)
+  exact coeff_zero_of_valEq_zero hz1
+
+theorem valEq_mulDec_congr {a a' b b' : Dec}
+    (ha : valEq a a') (hb : valEq b b') :
+    valEq (mulDec a b) (mulDec a' b') := by
+  by_cases hz : a.coeff * b.coeff = 0
+  · have h0 : (mulDec a b).coeff = 0 := hz
+    have h0' : (mulDec a' b').coeff = 0 := by
+      show a'.coeff * b'.coeff = 0
+      rcases Nat.mul_eq_zero.mp hz with hca | hcb
+      · rw [coeff_eq_zero_of_valEq ha hca, Nat.zero_mul]
+      · rw [coeff_eq_zero_of_valEq hb hcb, Nat.mul_zero]
+    exact valEq_trans ((valEq_zero_iff_coeff_zero).mpr h0)
+      (valEq_symm ((valEq_zero_iff_coeff_zero).mpr h0'))
+  · obtain ⟨hca, hcb⟩ := coeff_ne_zero_of_mulDec_coeff_ne_zero hz
+    have hca' : a'.coeff ≠ 0 := coeff_ne_zero_of_valEq ha hca
+    have hcb' : b'.coeff ≠ 0 := coeff_ne_zero_of_valEq hb hcb
+    have hna := valEq_nat_eq ha
+    have hnb := valEq_nat_eq hb
+    have hM : (a.coeff * b.coeff) *
+          10 ^ ((numPow a + denPow a') + (numPow b + denPow b')) =
+        (a'.coeff * b'.coeff) *
+          10 ^ ((numPow a' + denPow a) + (numPow b' + denPow b)) := by
+      calc (a.coeff * b.coeff) *
+              10 ^ ((numPow a + denPow a') + (numPow b + denPow b')) =
+            (a.coeff * 10 ^ (numPow a + denPow a')) *
+              (b.coeff * 10 ^ (numPow b + denPow b')) := by
+            rw [Nat.pow_add]; ac_rfl
+        _ = (a'.coeff * 10 ^ (numPow a' + denPow a)) *
+              (b'.coeff * 10 ^ (numPow b' + denPow b)) := by
+            rw [hna, hnb]
+        _ = (a'.coeff * b'.coeff) *
+              10 ^ ((numPow a' + denPow a) + (numPow b' + denPow b)) := by
+            rw [Nat.pow_add 10 (numPow a' + denPow a) (numPow b' + denPow b)]; ac_rfl
+    have hNat : (a.coeff * b.coeff) *
+          10 ^ (numPow (mulDec a b) + denPow (mulDec a' b')) =
+        (a'.coeff * b'.coeff) *
+          10 ^ (numPow (mulDec a' b') + denPow (mulDec a b)) := by
+      simp only [numPow_mulDec, denPow_mulDec] at *
+      rcases (show ((numPow a + numPow b) - (denPow a + denPow b) +
+            ((denPow a' + denPow b') - (numPow a' + numPow b'))) ≤
+          ((numPow a' + numPow b') - (denPow a' + denPow b') +
+            ((denPow a + denPow b) - (numPow a + numPow b))) ∨
+          ((numPow a' + numPow b') - (denPow a' + denPow b') +
+            ((denPow a + denPow b) - (numPow a + numPow b))) ≤
+          ((numPow a + numPow b) - (denPow a + denPow b) +
+            ((denPow a' + denPow b') - (numPow a' + numPow b'))) by omega) with hle | hle
+      · obtain ⟨k, hk⟩ : ∃ k, (numPow a' + numPow b') - (denPow a' + denPow b') +
+              ((denPow a + denPow b) - (numPow a + numPow b)) =
+            ((numPow a + numPow b) - (denPow a + denPow b) +
+              ((denPow a' + denPow b') - (numPow a' + numPow b'))) + k :=
+          ⟨((numPow a' + numPow b') - (denPow a' + denPow b') +
+              ((denPow a + denPow b) - (numPow a + numPow b))) -
+            ((numPow a + numPow b) - (denPow a + denPow b) +
+              ((denPow a' + denPow b') - (numPow a' + numPow b'))), by omega⟩
+        have hkF : (numPow a' + denPow a) + (numPow b' + denPow b) =
+            ((numPow a + denPow a') + (numPow b + denPow b')) + k := by
+          omega
+        have hP : a.coeff * b.coeff = (a'.coeff * b'.coeff) * 10 ^ k := by
+          have key : (a.coeff * b.coeff) *
+                10 ^ ((numPow a + denPow a') + (numPow b + denPow b')) =
+              ((a'.coeff * b'.coeff) * 10 ^ k) *
+                10 ^ ((numPow a + denPow a') + (numPow b + denPow b')) := by
+            calc (a.coeff * b.coeff) *
+                    10 ^ ((numPow a + denPow a') + (numPow b + denPow b')) =
+                  (a'.coeff * b'.coeff) *
+                    10 ^ (((numPow a + denPow a') + (numPow b + denPow b')) + k) := by
+                      rw [← hkF]; exact hM
+              _ = ((a'.coeff * b'.coeff) * 10 ^ k) *
+                    10 ^ ((numPow a + denPow a') + (numPow b + denPow b')) := by
+                      rw [Nat.pow_add]; ac_rfl
+          exact Nat.mul_right_cancel
+            (Nat.pow_pos (show (0 : Nat) < 10 by omega)) key
+        calc (a.coeff * b.coeff) *
+              10 ^ ((numPow a + numPow b) - (denPow a + denPow b) +
+                ((denPow a' + denPow b') - (numPow a' + numPow b'))) =
+            ((a'.coeff * b'.coeff) * 10 ^ k) *
+              10 ^ ((numPow a + numPow b) - (denPow a + denPow b) +
+                ((denPow a' + denPow b') - (numPow a' + numPow b'))) := by
+              rw [hP]
+          _ = (a'.coeff * b'.coeff) *
+              10 ^ ((numPow a' + numPow b') - (denPow a' + denPow b') +
+                ((denPow a + denPow b) - (numPow a + numPow b))) := by
+              rw [hk, Nat.pow_add 10 ((numPow a + numPow b) - (denPow a + denPow b) + ((denPow a' + denPow b') - (numPow a' + numPow b'))) k]; ac_rfl
+      · obtain ⟨k, hk⟩ : ∃ k, (numPow a + numPow b) - (denPow a + denPow b) +
+              ((denPow a' + denPow b') - (numPow a' + numPow b')) =
+            ((numPow a' + numPow b') - (denPow a' + denPow b') +
+              ((denPow a + denPow b) - (numPow a + numPow b))) + k :=
+          ⟨((numPow a + numPow b) - (denPow a + denPow b) +
+              ((denPow a' + denPow b') - (numPow a' + numPow b'))) -
+            ((numPow a' + numPow b') - (denPow a' + denPow b') +
+              ((denPow a + denPow b) - (numPow a + numPow b))), by omega⟩
+        have hkF : (numPow a + denPow a') + (numPow b + denPow b') =
+            ((numPow a' + denPow a) + (numPow b' + denPow b)) + k := by
+          omega
+        have hP : a'.coeff * b'.coeff = (a.coeff * b.coeff) * 10 ^ k := by
+          have key : (a'.coeff * b'.coeff) *
+                10 ^ ((numPow a' + denPow a) + (numPow b' + denPow b)) =
+              ((a.coeff * b.coeff) * 10 ^ k) *
+                10 ^ ((numPow a' + denPow a) + (numPow b' + denPow b)) := by
+            calc (a'.coeff * b'.coeff) *
+                    10 ^ ((numPow a' + denPow a) + (numPow b' + denPow b)) =
+                  (a.coeff * b.coeff) *
+                    10 ^ (((numPow a' + denPow a) + (numPow b' + denPow b)) + k) := by
+                      rw [← hkF]; exact hM.symm
+              _ = ((a.coeff * b.coeff) * 10 ^ k) *
+                    10 ^ ((numPow a' + denPow a) + (numPow b' + denPow b)) := by
+                      rw [Nat.pow_add]; ac_rfl
+          exact Nat.mul_right_cancel
+            (Nat.pow_pos (show (0 : Nat) < 10 by omega)) key
+        calc (a.coeff * b.coeff) *
+              10 ^ ((numPow a + numPow b) - (denPow a + denPow b) +
+                ((denPow a' + denPow b') - (numPow a' + numPow b'))) =
+            (a.coeff * b.coeff) *
+              10 ^ (((numPow a' + numPow b') - (denPow a' + denPow b') +
+                ((denPow a + denPow b) - (numPow a + numPow b))) + k) := by
+              rw [hk]
+          _ = ((a.coeff * b.coeff) * 10 ^ k) *
+              10 ^ ((numPow a' + numPow b') - (denPow a' + denPow b') +
+                ((denPow a + denPow b) - (numPow a + numPow b))) := by
+              rw [Nat.pow_add]; ac_rfl
+          _ = (a'.coeff * b'.coeff) *
+              10 ^ ((numPow a' + numPow b') - (denPow a' + denPow b') +
+                ((denPow a + denPow b) - (numPow a + numPow b))) := by
+              rw [← hP]
+    have hsign : (mulDec a b).neg = (mulDec a' b').neg := by
+      show (a.neg != b.neg) = (a'.neg != b'.neg)
+      rw [neg_eq_of_valEq_of_coeff_ne_zero ha hca hca',
+        neg_eq_of_valEq_of_coeff_ne_zero hb hcb hcb']
+    rw [Nat.pow_add, Nat.pow_add] at hNat
+    have hInt : ((a.coeff : Int) * (b.coeff : Int)) *
+          (((10 ^ numPow (mulDec a b) : Nat) : Int) *
+            ((10 ^ denPow (mulDec a' b') : Nat) : Int)) =
+        ((a'.coeff : Int) * (b'.coeff : Int)) *
+          (((10 ^ numPow (mulDec a' b') : Nat) : Int) *
+            ((10 ^ denPow (mulDec a b) : Nat) : Int)) := by
+      have hcast := congrArg (fun n : Nat => (n : Int)) hNat
+      simpa only [Int.ofNat_mul] using hcast
+    unfold valEq
+    rw [scaledPair_num_den, scaledPair_num_den, hsign]
+    simp only [mulDec, Int.ofNat_mul]
+    calc ((if (mulDec a' b').neg then (-1 : Int) else 1) *
+            ((a.coeff : Int) * (b.coeff : Int)) *
+            ((10 ^ numPow (mulDec a b) : Nat) : Int)) *
+          ((10 ^ denPow (mulDec a' b') : Nat) : Int) =
+        (if (mulDec a' b').neg then (-1 : Int) else 1) *
+          (((a.coeff : Int) * (b.coeff : Int)) *
+            (((10 ^ numPow (mulDec a b) : Nat) : Int) *
+              ((10 ^ denPow (mulDec a' b') : Nat) : Int))) := by
+            ac_rfl
+      _ = (if (mulDec a' b').neg then (-1 : Int) else 1) *
+          (((a'.coeff : Int) * (b'.coeff : Int)) *
+            (((10 ^ numPow (mulDec a' b') : Nat) : Int) *
+              ((10 ^ denPow (mulDec a b) : Nat) : Int))) := by
+            rw [hInt]
+      _ = ((if (mulDec a' b').neg then (-1 : Int) else 1) *
+            ((a'.coeff : Int) * (b'.coeff : Int)) *
+            ((10 ^ numPow (mulDec a' b') : Nat) : Int)) *
+          ((10 ^ denPow (mulDec a b) : Nat) : Int) := by
+            ac_rfl
+
 theorem normalized_unique {a b : Dec} (hab : valEq a b)
     (haN : normalizeDec a = a) (hbN : normalizeDec b = b) : a = b := by
   by_cases h0 : a.coeff = 0
