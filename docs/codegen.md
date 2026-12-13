@@ -101,12 +101,12 @@ Expressiveness gaps found while building the first backend:
 - Float bounds/defaults are absent from the IR (`float` carries only
   `kind`), so float constraints cannot be validated or lowered yet.
 - **Type/payload names are validated for Rust legality at resolve.**
-  All-underscore names, names shadowing Rust prelude items (`Vec`,
-  `String`, `Option`, `Box`, primitives, `serde` paths) or generated
-  trait names, and method names whose PascalCase payload would be
-  empty or digit-led are rejected (exit 2). Keyword type names
-  (`type`, `gen`, …) are accepted and escaped (`r#type`) at
-  definitions and references alike.
+  Identifiers must be ASCII; all-underscore names, names shadowing
+  Rust prelude items (`Vec`, `String`, `Option`, `Box`, primitives,
+  `serde` paths) or generated trait names, and method names whose
+  PascalCase payload would be empty or digit-led are rejected
+  (exit 2). Keyword type names (`type`, `gen`, …) are accepted and
+  escaped (`r#type`) at definitions and references alike.
 
 ## Parity status
 

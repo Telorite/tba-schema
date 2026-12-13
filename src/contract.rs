@@ -391,13 +391,16 @@ fn lower_type(
 
 const RESERVED_IDENTS: &[&str] = &["self", "Self", "crate", "super"];
 
+/// Identifiers must be ASCII: the Bot API naming domain is ASCII,
+/// and Unicode `is_alphanumeric` accepts characters (superscripts,
+/// marks) that are not valid Rust XID continuation characters.
 fn valid_type_name(name: &str) -> bool {
     !name.is_empty()
         && name
             .chars()
             .next()
-            .is_some_and(|c| c.is_alphabetic() || c == '_')
-        && name.chars().all(|c| c.is_alphanumeric() || c == '_')
+            .is_some_and(|c| c.is_ascii_alphabetic() || c == '_')
+        && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
         && !RESERVED_IDENTS.contains(&name)
         // `_` (or all-underscore) is not a usable type name.
         && !name.chars().all(|c| c == '_')
@@ -411,12 +414,12 @@ fn valid_field_name(name: &str) -> bool {
     }
     let mut chars = name.chars();
     match chars.next() {
-        Some(first) if first.is_alphabetic() => {
-            name.chars().all(|c| c.is_alphanumeric() || c == '_')
+        Some(first) if first.is_ascii_alphabetic() => {
+            name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
         }
         Some('_') => {
             let rest = chars.as_str();
-            !rest.is_empty() && rest.chars().all(|c| c.is_alphanumeric() || c == '_')
+            !rest.is_empty() && rest.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
         }
         _ => false,
     }
@@ -1262,6 +1265,36 @@ mod tests {
         .expect_err("underscore method name must fail");
         assert!(
             err.iter().any(|e| e.contains("invalid method name")),
+            "{err:?}"
+        );
+    }
+
+    #[test]
+    fn resolve_rejects_non_ascii_names() {
+        // `²` is Unicode-alphanumeric but not a Rust identifier char;
+        // generated names must be ASCII identifiers.
+        let err = resolve(&doc(
+            "{\"version\":\"0\",\"methods\":[{\"name\":\"get\u{b2}x\",\"return_type\":{\"kind\":\"bool\"},\"args\":[]}],\"objects\":[]}",
+        ))
+        .expect_err("non-ASCII method name must fail");
+        assert!(
+            err.iter().any(|e| e.contains("invalid method name")),
+            "{err:?}"
+        );
+        let err = resolve(&doc(
+            "{\"version\":\"0\",\"methods\":[],\"objects\":[{\"name\":\"\u{c9}clair\",\"data\":{\"kind\":\"fields\",\"fields\":[]}}]}",
+        ))
+        .expect_err("non-ASCII object name must fail");
+        assert!(
+            err.iter().any(|e| e.contains("invalid object name")),
+            "{err:?}"
+        );
+        let err = resolve(&doc(
+            "{\"version\":\"0\",\"methods\":[],\"objects\":[{\"name\":\"A\",\"data\":{\"kind\":\"fields\",\"fields\":[{\"name\":\"caf\u{e9}\",\"required\":true,\"type\":{\"kind\":\"string\"}}]}}]}",
+        ))
+        .expect_err("non-ASCII field name must fail");
+        assert!(
+            err.iter().any(|e| e.contains("invalid field name")),
             "{err:?}"
         );
     }
