@@ -1973,6 +1973,31 @@ theorem decLe_subDec_zero_iff {a b : Dec} :
     unfold decLe
     simpa [scaledPair] using h1
 
+theorem decLe_subDec_mono_right {a b c : Dec} (h : decLe a b) :
+    decLe (subDec a c) (subDec b c) :=
+  decLe_addDec_mono_right h
+
+theorem decLe_subDec_mono_left_rev {a b c : Dec} (h : decLe a b) :
+    decLe (subDec c b) (subDec c a) :=
+  decLe_addDec_mono_left (decLe_negDec_iff.mpr h)
+
+theorem valEq_subDec_subDec {a b c : Dec} :
+    valEq (subDec (subDec a b) c) (subDec a (addDec b c)) :=
+  valEq_trans valEq_addDec_assoc
+    (valEq_addDec_congr (valEq_refl a) valEq_negDec_addDec)
+
+theorem valEq_addDec_subDec {a b c : Dec} :
+    valEq (addDec (subDec a b) c) (subDec (addDec a c) b) := by
+  have h1 : valEq (addDec (subDec a b) c) (addDec a (addDec (negDec b) c)) :=
+    valEq_addDec_assoc
+  have h2 : valEq (addDec a (addDec (negDec b) c)) (addDec a (addDec c (negDec b))) :=
+    valEq_addDec_congr (valEq_refl a) (by
+      rw [addDec_comm (negDec b) c]
+      exact valEq_refl _)
+  have h3 : valEq (addDec a (addDec c (negDec b))) (subDec (addDec a c) b) :=
+    valEq_symm valEq_addDec_assoc
+  exact valEq_trans h1 (valEq_trans h2 h3)
+
 /- Coverage-counter model mirroring the differential harness row flags
 (`differential/run.py`): a row is executed when it is decidable and
 every lane produced a boolean; it counts toward semantic coverage
