@@ -15,3 +15,6 @@ import TbaSchema
 #print axioms TbaSchema.decimal_normalize_idempotent
 #print axioms TbaSchema.coverage_chain
 #print axioms TbaSchema.gateOk_counters_chain
+#print axioms TbaSchema.valEq_zero_iff_coeff_zero
+#print axioms TbaSchema.normalizeDec_eq_zero_iff
+#print axioms TbaSchema.zero_case_uniqueness

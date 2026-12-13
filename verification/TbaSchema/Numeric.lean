@@ -230,6 +230,94 @@ theorem decimal_normalize_idempotent (d : Dec) :
       rw [h2]
       exact normalizeFuel_of_irreducible _ _ hd0 hc
 
+theorem coeff_zero_of_valEq_zero {d : Dec} (h : valEq d ⟨false, 0, 0⟩) :
+    d.coeff = 0 := by
+  cases d with
+  | mk neg coeff exp =>
+    cases neg <;> cases exp with
+    | ofNat n =>
+      simp only [valEq, scaledPair] at h
+      have hpowpos : (0 : Int) < ((10 ^ n : Nat) : Int) :=
+        Int.ofNat_pos.mpr (Nat.pow_pos (show (0 : Nat) < 10 by omega))
+      have hpow : ((10 ^ n : Nat) : Int) ≠ 0 := by omega
+      simp at h
+      rcases Int.mul_eq_zero.mp h with h1 | h1
+      · have hc0 : (coeff : Int) = 0 := by simpa using h1
+        show coeff = 0
+        exact_mod_cast hc0
+      · exact absurd h1 hpow
+    | negSucc n =>
+      simp only [valEq, scaledPair] at h
+      simp at h
+      have hc0 : (coeff : Int) = 0 := by simpa using h
+      show coeff = 0
+      exact_mod_cast hc0
+
+theorem valEq_zero_iff_coeff_zero {d : Dec} :
+    valEq d ⟨false, 0, 0⟩ ↔ d.coeff = 0 := by
+  constructor
+  · exact coeff_zero_of_valEq_zero
+  · intro h0
+    cases d with
+    | mk neg coeff exp =>
+      simp only [] at h0
+      subst h0
+      exact decimal_zero_valEq neg exp
+
+theorem normalizeFuel_coeff_zero {fuel : Nat} {d : Dec}
+    (h : (normalizeFuel fuel d).coeff = 0) : d.coeff = 0 := by
+  induction fuel generalizing d with
+  | zero =>
+    simpa [normalizeFuel] using h
+  | succ fuel ih =>
+    by_cases h0 : d.coeff = 0
+    · exact h0
+    · by_cases h10 : d.coeff % 10 = 0
+      · have h1 : normalizeFuel (fuel + 1) d =
+            normalizeFuel fuel ⟨d.neg, d.coeff / 10, d.exp + 1⟩ := by
+          simp [normalizeFuel, h0, h10]
+        rw [h1] at h
+        have hdiv : d.coeff / 10 = 0 := ih h
+        omega
+      · exfalso
+        simp [normalizeFuel, h0, h10] at h
+
+theorem normalizeDec_eq_zero_iff {d : Dec} :
+    normalizeDec d = ⟨false, 0, 0⟩ ↔ d.coeff = 0 := by
+  constructor
+  · intro h
+    have hc : (normalizeDec d).coeff = 0 := by rw [h]
+    by_cases h0 : d.coeff = 0
+    · exact h0
+    · have h1 : normalizeDec d = normalizeFuel d.coeff d := by
+        simp [normalizeDec, h0]
+      rw [h1] at hc
+      exact normalizeFuel_coeff_zero hc
+  · intro h0
+    cases d with
+    | mk neg coeff exp =>
+      simp only [] at h0
+      subst h0
+      exact decimal_normalize_zero neg exp
+
+theorem isNormalized_coeff_irreducible {d : Dec} (h : normalizeDec d = d) :
+    d.coeff = 0 ∨ ¬ (10 ∣ d.coeff) := by
+  have := decimal_normalize_coeff_irreducible d
+  rwa [h] at this
+
+theorem normalized_eq_zero_of_coeff_zero {d : Dec} (h : normalizeDec d = d)
+    (h0 : d.coeff = 0) : d = ⟨false, 0, 0⟩ := by
+  have hz : normalizeDec d = ⟨false, 0, 0⟩ :=
+    (normalizeDec_eq_zero_iff).mpr h0
+  rw [h] at hz
+  exact hz
+
+theorem zero_case_uniqueness {a b : Dec} (hab : valEq a b)
+    (ha : normalizeDec a = a) (h0 : a.coeff = 0) : b.coeff = 0 := by
+  have haz : a = ⟨false, 0, 0⟩ := normalized_eq_zero_of_coeff_zero ha h0
+  rw [haz] at hab
+  exact (valEq_zero_iff_coeff_zero).mp hab.symm
+
 def gateOk (decidable executed semantic : Nat) (baseline : Bool) : Bool :=
   decide (0 < decidable) && decide (0 < executed) && decide (0 < semantic) && baseline
 
