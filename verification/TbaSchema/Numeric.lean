@@ -2222,6 +2222,27 @@ theorem decLt_mulDec_mono_right {a b c : Dec} (hc : decLe ⟨false, 0, 0⟩ c)
   ⟨decLe_mulDec_mono hc h.1,
     fun hv => h.2 (valEq_mulDec_cancel_right hc0 hv)⟩
 
+theorem valEq_addDec_cancel_left {a b c : Dec}
+    (h : valEq (addDec c a) (addDec c b)) : valEq a b := by
+  rw [addDec_comm c a, addDec_comm c b] at h
+  exact valEq_addDec_cancel_right h
+
+theorem decLt_addDec_mono_left {a b c : Dec} (h : decLt a b) :
+    decLt (addDec c a) (addDec c b) :=
+  ⟨decLe_addDec_mono_left h.1,
+    fun hv => h.2 (valEq_addDec_cancel_left hv)⟩
+
+theorem valEq_mulDec_cancel_left {a b c : Dec} (hc : c.coeff ≠ 0)
+    (h : valEq (mulDec c a) (mulDec c b)) : valEq a b := by
+  rw [mulDec_comm c a, mulDec_comm c b] at h
+  exact valEq_mulDec_cancel_right hc h
+
+theorem decLt_mulDec_mono_left {a b c : Dec} (hc : decLe ⟨false, 0, 0⟩ c)
+    (hc0 : c.coeff ≠ 0) (h : decLt a b) :
+    decLt (mulDec c a) (mulDec c b) :=
+  ⟨decLe_mulDec_mono_left hc h.1,
+    fun hv => h.2 (valEq_mulDec_cancel_left hc0 hv)⟩
+
 /- Coverage-counter model mirroring the differential harness row flags
 (`differential/run.py`): a row is executed when it is decidable and
 every lane produced a boolean; it counts toward semantic coverage
