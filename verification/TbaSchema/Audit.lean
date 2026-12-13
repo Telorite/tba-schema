@@ -96,3 +96,9 @@ import TbaSchema
 #print axioms TbaSchema.decLe_addDec_cancel_right_iff
 #print axioms TbaSchema.decLe_addDec_cancel_left_iff
 #print axioms TbaSchema.decLe_subDec_cancel_right_iff
+#print axioms TbaSchema.decLt_addDec_cancel_right_iff
+#print axioms TbaSchema.decLt_addDec_cancel_left_iff
+#print axioms TbaSchema.decLt_subDec_cancel_right_iff
+#print axioms TbaSchema.decLe_subDec_cancel_left_iff
+#print axioms TbaSchema.valEq_normalizeDec_subDec
+#print axioms TbaSchema.normalizeDec_subDec_normalized

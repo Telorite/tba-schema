@@ -2303,6 +2303,51 @@ theorem decLe_subDec_cancel_right_iff {a b c : Dec} :
   show decLe (addDec a (negDec c)) (addDec b (negDec c)) ↔ decLe a b
   exact decLe_addDec_cancel_right_iff
 
+theorem decLt_addDec_cancel_right_iff {a b c : Dec} :
+    decLt (addDec a c) (addDec b c) ↔ decLt a b := by
+  constructor
+  · intro h
+    exact ⟨decLe_addDec_cancel_right_iff.mp h.1,
+      fun hv => h.2 (valEq_addDec_congr hv (valEq_refl c))⟩
+  · intro h
+    exact ⟨decLe_addDec_mono_right h.1,
+      fun hv => h.2 (valEq_addDec_cancel_right hv)⟩
+
+theorem decLt_addDec_cancel_left_iff {a b c : Dec} :
+    decLt (addDec c a) (addDec c b) ↔ decLt a b := by
+  constructor
+  · intro h
+    exact ⟨decLe_addDec_cancel_left_iff.mp h.1,
+      fun hv => h.2 (valEq_addDec_congr (valEq_refl c) hv)⟩
+  · intro h
+    exact ⟨decLe_addDec_mono_left h.1,
+      fun hv => h.2 (valEq_addDec_cancel_left hv)⟩
+
+theorem decLt_subDec_cancel_right_iff {a b c : Dec} :
+    decLt (subDec a c) (subDec b c) ↔ decLt a b := by
+  show decLt (addDec a (negDec c)) (addDec b (negDec c)) ↔ decLt a b
+  exact decLt_addDec_cancel_right_iff
+
+theorem decLe_subDec_cancel_left_iff {a b c : Dec} :
+    decLe (subDec c a) (subDec c b) ↔ decLe b a := by
+  show decLe (addDec c (negDec a)) (addDec c (negDec b)) ↔ decLe b a
+  rw [decLe_addDec_cancel_left_iff]
+  exact decLe_negDec_iff
+
+theorem valEq_normalizeDec_subDec (a b : Dec) :
+    valEq (normalizeDec (subDec a b))
+      (subDec (normalizeDec a) (normalizeDec b)) :=
+  valEq_trans (decimal_normalize_preserves_valEq (subDec a b))
+    (valEq_addDec_congr (valEq_symm (decimal_normalize_preserves_valEq a))
+      (valEq_negDec_iff.mpr (valEq_symm (decimal_normalize_preserves_valEq b))))
+
+theorem normalizeDec_subDec_normalized (a b : Dec) :
+    normalizeDec (subDec a b) =
+      normalizeDec (subDec (normalizeDec a) (normalizeDec b)) :=
+  normalizeDec_unique
+    (valEq_addDec_congr (valEq_symm (decimal_normalize_preserves_valEq a))
+      (valEq_negDec_iff.mpr (valEq_symm (decimal_normalize_preserves_valEq b))))
+
 /- Coverage-counter model mirroring the differential harness row flags
 (`differential/run.py`): a row is executed when it is decidable and
 every lane produced a boolean; it counts toward semantic coverage
