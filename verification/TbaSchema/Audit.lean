@@ -48,3 +48,7 @@ import TbaSchema
 #print axioms TbaSchema.valEq_mulDec_congr
 #print axioms TbaSchema.valEq_normalizeDec_mulDec
 #print axioms TbaSchema.normalizeDec_mulDec_normalized
+#print axioms TbaSchema.mulDec_one_right
+#print axioms TbaSchema.mulDec_comm
+#print axioms TbaSchema.mulDec_assoc
+#print axioms TbaSchema.valEq_mulDec_zero_right

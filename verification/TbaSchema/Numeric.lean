@@ -601,6 +601,34 @@ theorem valEq_mulDec_congr {a a' b b' : Dec}
           ((10 ^ denPow (mulDec a b) : Nat) : Int) := by
             ac_rfl
 
+theorem mulDec_one_right (a : Dec) : mulDec a ⟨false, 1, 0⟩ = a := by
+  cases a with
+  | mk neg coeff exp =>
+    cases neg <;> simp [mulDec]
+
+theorem mulDec_comm (a b : Dec) : mulDec a b = mulDec b a := by
+  cases a with
+  | mk aneg ac ae =>
+    cases b with
+    | mk bneg bc be =>
+      cases aneg <;> cases bneg <;>
+        simp [mulDec, Nat.mul_comm, Int.add_comm]
+
+theorem mulDec_assoc (a b c : Dec) :
+    mulDec (mulDec a b) c = mulDec a (mulDec b c) := by
+  cases a with
+  | mk aneg ac ae =>
+    cases b with
+    | mk bneg bc be =>
+      cases c with
+      | mk cneg cc ce =>
+        cases aneg <;> cases bneg <;> cases cneg <;>
+          simp [mulDec, Nat.mul_assoc, Int.add_assoc]
+
+theorem valEq_mulDec_zero_right (a : Dec) :
+    valEq (mulDec a ⟨false, 0, 0⟩) ⟨false, 0, 0⟩ :=
+  (valEq_zero_iff_coeff_zero).mpr (by simp [mulDec])
+
 theorem normalized_unique {a b : Dec} (hab : valEq a b)
     (haN : normalizeDec a = a) (hbN : normalizeDec b = b) : a = b := by
   by_cases h0 : a.coeff = 0
