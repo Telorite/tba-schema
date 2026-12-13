@@ -1602,13 +1602,20 @@ fn inventory(ctx: &Ctx) -> Result<Vec<(String, String, Option<u64>)>, String> {
     Ok(inventory_from_objs(&objs, &|v| ctx.line_at(v)))
 }
 
+/// Exact identifier-token membership in a qualType string:
+/// `Slice` matches `td::Slice`/`Slice`/`Slice &` but not
+/// `SliceBuilder`/`MutableSlice`.
+fn sig_has_token(sig: &str, name: &str) -> bool {
+    sig.split(|c: char| !c.is_ascii_alphanumeric() && c != '_')
+        .any(|t| t == name)
+}
+
 /// Token-aware Query-type test: true when some
 /// identifier token of the qualType is exactly `Query` or a
 /// `PromisedQueryPtr` spelling. Prevents substring accidents
 /// like `InputInlineQueryResult` classifying as Query.
 fn is_query_type(qt: &str) -> bool {
-    qt.split(|c: char| !c.is_ascii_alphanumeric() && c != '_')
-        .any(|t| t == "Query" || t == "PromisedQueryPtr")
+    sig_has_token(qt, "Query") || sig_has_token(qt, "PromisedQueryPtr")
 }
 
 /// Extract td_api type names from a qualType string.
@@ -3506,7 +3513,13 @@ fn handler_facts_from_objs_cm(
                         .and_then(|t| t.get("qualType"))
                         .and_then(|q| q.as_str())
                         .unwrap_or("");
-                    if ctype.contains("Slice") || ctype.contains("string") {
+                    if sig_has_token(ctype, "Slice")
+                        || sig_has_token(ctype, "MutableSlice")
+                        || sig_has_token(ctype, "CSlice")
+                        || sig_has_token(ctype, "MutableCSlice")
+                        || sig_has_token(ctype, "string")
+                        || sig_has_token(ctype, "basic_string")
+                    {
                         if let Some(first_arg) = a
                             .get("inner")
                             .and_then(|i| i.as_array())
@@ -4498,7 +4511,7 @@ via: &str,
                                             && (x.get("type")
                                                 .and_then(|t| t.get("qualType"))
                                                 .and_then(|q| q.as_str())
-                                                .is_some_and(|q| q.contains("JsonObjectScope"))
+                                                .is_some_and(|q| sig_has_token(q, "JsonObjectScope"))
                                                 || [1usize, 2].iter().any(|idx| {
                                                     v.get("inner").and_then(|i| i.as_array()).and_then(|a| a.get(*idx)).is_some_and(arg_root_is_string_literal)
                                                 }))))
@@ -4700,7 +4713,12 @@ fn variable_key_fields(
             p.get("type")
                 .and_then(|t| t.get("qualType"))
                 .and_then(|q| q.as_str())
-                .is_some_and(|q| q.contains("Slice"))
+                .is_some_and(|q| {
+                    sig_has_token(q, "Slice")
+                        || sig_has_token(q, "MutableSlice")
+                        || sig_has_token(q, "CSlice")
+                        || sig_has_token(q, "MutableCSlice")
+                })
         })
         .collect();
     if params.is_empty() {
@@ -4768,7 +4786,7 @@ fn variable_key_fields(
                             && x.get("type")
                                 .and_then(|t| t.get("qualType"))
                                 .and_then(|q| q.as_str())
-                                .is_some_and(|q| q.contains("JsonObjectScope")))
+                                .is_some_and(|q| sig_has_token(q, "JsonObjectScope")))
                 })
             };
             if callee_is_scope_write {
@@ -6785,6 +6803,20 @@ mod tests {
         assert_eq!(parse_extractor_workers(Some("-3".into())), 8);
         assert_eq!(parse_extractor_workers(Some("".into())), 8);
         assert_eq!(parse_extractor_workers(Some("99999999999999999999999".into())), 8);
+    }
+
+    #[test]
+    fn sig_has_token_is_exact() {
+        assert!(sig_has_token("td::Slice", "Slice"));
+        assert!(sig_has_token("const td::MutableSlice &", "MutableSlice"));
+        assert!(sig_has_token("std::basic_string<char>", "basic_string"));
+        assert!(sig_has_token("td::MutableCSlice", "MutableCSlice"));
+        assert!(!sig_has_token("td::SliceBuilder", "Slice"));
+        assert!(!sig_has_token("td::MutableSlice", "Slice"));
+        assert!(!sig_has_token("MyJsonObjectScopeWrapper", "JsonObjectScope"));
+        assert!(sig_has_token("JsonObjectScope &", "JsonObjectScope"));
+        assert!(is_query_type("const Query *"));
+        assert!(!is_query_type("InputInlineQueryResult *"));
     }
 
     #[test]
