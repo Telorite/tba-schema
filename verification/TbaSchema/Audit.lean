@@ -40,3 +40,5 @@ import TbaSchema
 #print axioms TbaSchema.decLe_negDec_iff
 #print axioms TbaSchema.decLt_negDec_iff
 #print axioms TbaSchema.normalizeDec_negDec_of_coeff_ne_zero
+#print axioms TbaSchema.numPow_mulDec
+#print axioms TbaSchema.denPow_mulDec

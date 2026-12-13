@@ -393,6 +393,34 @@ theorem neg_eq_of_valEq_of_coeff_ne_zero {a b : Dec} (h : valEq a b)
     omega
   · simp [ha2, hb2]
 
+/-- Pointwise decimal multiplication (coefficients multiply, exponents
+add, signs xor). Draft model only. -/
+def mulDec (a b : Dec) : Dec :=
+  ⟨a.neg != b.neg, a.coeff * b.coeff, a.exp + b.exp⟩
+
+theorem numPow_eq_toNat (d : Dec) : numPow d = d.exp.toNat := by
+  cases d with
+  | mk neg coeff exp => cases exp <;> rfl
+
+theorem denPow_eq_toNat_neg (d : Dec) : denPow d = (-d.exp).toNat := by
+  cases d with
+  | mk neg coeff exp =>
+    cases exp with
+    | ofNat n => cases n <;> rfl
+    | negSucc n => rfl
+
+theorem numPow_mulDec {a b : Dec} :
+    numPow (mulDec a b) =
+      (numPow a + numPow b) - (denPow a + denPow b) := by
+  simp only [mulDec, numPow_eq_toNat, denPow_eq_toNat_neg]
+  omega
+
+theorem denPow_mulDec {a b : Dec} :
+    denPow (mulDec a b) =
+      (denPow a + denPow b) - (numPow a + numPow b) := by
+  simp only [mulDec, numPow_eq_toNat, denPow_eq_toNat_neg]
+  omega
+
 theorem normalized_unique {a b : Dec} (hab : valEq a b)
     (haN : normalizeDec a = a) (hbN : normalizeDec b = b) : a = b := by
   by_cases h0 : a.coeff = 0
