@@ -1670,6 +1670,173 @@ theorem valEq_addDec_assoc {a b c : Dec} :
           ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow b) : Nat) : Int) *
             (((10 ^ denPow c) : Nat) : Int)) := by ac_rfl
 
+theorem valEq_mulDec_addDec_distrib {a b c : Dec} :
+    valEq (mulDec a (addDec b c)) (addDec (mulDec a b) (mulDec a c)) := by
+  have hds : ∀ d : Dec, (((scaledPair d).2 : Nat) : Int) =
+      (((10 ^ denPow d) : Nat) : Int) := by
+    intro d
+    simp only [scaledPair_num_den]
+  have hpow : ∀ x y : Nat, (((10 ^ (x + y)) : Nat) : Int) =
+      (((10 ^ x) : Nat) : Int) * (((10 ^ y) : Nat) : Int) := by
+    intro x y
+    rw [Nat.pow_add]
+    exact Int.ofNat_mul _ _
+  have hX : (scaledPair (mulDec a (addDec b c))).1 *
+        ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow b) : Nat) : Int) *
+          (((10 ^ denPow c) : Nat) : Int)) =
+      ((scaledPair a).1 * (scaledPair b).1 * (((10 ^ denPow c) : Nat) : Int) +
+        (scaledPair a).1 * (scaledPair c).1 * (((10 ^ denPow b) : Nat) : Int)) *
+        (((10 ^ denPow (mulDec a (addDec b c))) : Nat) : Int) := by
+    have hne : (((10 ^ denPow (addDec b c)) : Nat) : Int) ≠ 0 := by
+      have hpos : (0 : Int) < (((10 ^ denPow (addDec b c)) : Nat) : Int) :=
+        Int.ofNat_pos.mpr (Nat.pow_pos (show (0 : Nat) < 10 by omega))
+      omega
+    apply Int.eq_of_mul_eq_mul_right hne
+    calc (scaledPair (mulDec a (addDec b c))).1 *
+            ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow b) : Nat) : Int) *
+              (((10 ^ denPow c) : Nat) : Int)) *
+            (((10 ^ denPow (addDec b c)) : Nat) : Int)
+        = ((scaledPair (mulDec a (addDec b c))).1 *
+              ((((scaledPair a).2 : Nat) : Int) *
+                (((scaledPair (addDec b c)).2 : Nat) : Int))) *
+            ((((10 ^ denPow b) : Nat) : Int) * (((10 ^ denPow c) : Nat) : Int)) := by
+          rw [hds (addDec b c), hds a]
+          ac_rfl
+      _ = (((scaledPair a).1 * (scaledPair (addDec b c)).1) *
+            (((10 ^ denPow (mulDec a (addDec b c))) : Nat) : Int)) *
+            ((((10 ^ denPow b) : Nat) : Int) * (((10 ^ denPow c) : Nat) : Int)) := by
+          rw [mulDec_master]
+      _ = ((scaledPair a).1 *
+            ((scaledPair (addDec b c)).1 *
+              (((10 ^ (denPow b + denPow c)) : Nat) : Int))) *
+            (((10 ^ denPow (mulDec a (addDec b c))) : Nat) : Int) := by
+          rw [hpow (denPow b) (denPow c)]
+          ac_rfl
+      _ = ((scaledPair a).1 *
+            (((scaledPair b).1 * (((10 ^ denPow c) : Nat) : Int) +
+              (scaledPair c).1 * (((10 ^ denPow b) : Nat) : Int)) *
+              (((10 ^ denPow (addDec b c)) : Nat) : Int))) *
+            (((10 ^ denPow (mulDec a (addDec b c))) : Nat) : Int) := by
+          rw [addDec_master]
+      _ = (((scaledPair a).1 * (scaledPair b).1 * (((10 ^ denPow c) : Nat) : Int) +
+            (scaledPair a).1 * (scaledPair c).1 * (((10 ^ denPow b) : Nat) : Int)) *
+            (((10 ^ denPow (addDec b c)) : Nat) : Int)) *
+            (((10 ^ denPow (mulDec a (addDec b c))) : Nat) : Int) := by
+          simp only [Int.add_mul, Int.mul_add]
+          ac_rfl
+      _ = (((scaledPair a).1 * (scaledPair b).1 * (((10 ^ denPow c) : Nat) : Int) +
+            (scaledPair a).1 * (scaledPair c).1 * (((10 ^ denPow b) : Nat) : Int)) *
+            (((10 ^ denPow (mulDec a (addDec b c))) : Nat) : Int)) *
+            (((10 ^ denPow (addDec b c)) : Nat) : Int) := by ac_rfl
+  have hY : (scaledPair (addDec (mulDec a b) (mulDec a c))).1 *
+        ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow b) : Nat) : Int) *
+          (((10 ^ denPow c) : Nat) : Int)) =
+      ((scaledPair a).1 * (scaledPair b).1 * (((10 ^ denPow c) : Nat) : Int) +
+        (scaledPair a).1 * (scaledPair c).1 * (((10 ^ denPow b) : Nat) : Int)) *
+        (((10 ^ denPow (addDec (mulDec a b) (mulDec a c))) : Nat) : Int) := by
+    have hne : ((((10 ^ denPow (mulDec a b)) : Nat) : Int) *
+        (((10 ^ denPow (mulDec a c)) : Nat) : Int)) ≠ 0 := by
+      have hpos : (0 : Int) < ((((10 ^ denPow (mulDec a b)) : Nat) : Int) *
+          (((10 ^ denPow (mulDec a c)) : Nat) : Int)) :=
+        Int.mul_pos (Int.ofNat_pos.mpr (Nat.pow_pos (show (0 : Nat) < 10 by omega)))
+          (Int.ofNat_pos.mpr (Nat.pow_pos (show (0 : Nat) < 10 by omega)))
+      omega
+    apply Int.eq_of_mul_eq_mul_right hne
+    calc (scaledPair (addDec (mulDec a b) (mulDec a c))).1 *
+            ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow b) : Nat) : Int) *
+              (((10 ^ denPow c) : Nat) : Int)) *
+            ((((10 ^ denPow (mulDec a b)) : Nat) : Int) *
+              (((10 ^ denPow (mulDec a c)) : Nat) : Int))
+        = ((scaledPair (addDec (mulDec a b) (mulDec a c))).1 *
+              (((10 ^ (denPow (mulDec a b) + denPow (mulDec a c))) : Nat) : Int)) *
+            ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow b) : Nat) : Int) *
+              (((10 ^ denPow c) : Nat) : Int)) := by
+          rw [hpow (denPow (mulDec a b)) (denPow (mulDec a c))]
+          ac_rfl
+      _ = (((scaledPair (mulDec a b)).1 *
+              (((10 ^ denPow (mulDec a c)) : Nat) : Int) +
+            (scaledPair (mulDec a c)).1 *
+              (((10 ^ denPow (mulDec a b)) : Nat) : Int)) *
+            (((10 ^ denPow (addDec (mulDec a b) (mulDec a c))) : Nat) : Int)) *
+            ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow b) : Nat) : Int) *
+              (((10 ^ denPow c) : Nat) : Int)) := by
+          rw [addDec_master]
+      _ = (((scaledPair (mulDec a b)).1 *
+              ((((scaledPair a).2 : Nat) : Int) * (((scaledPair b).2 : Nat) : Int)) *
+              ((((10 ^ denPow (mulDec a c)) : Nat) : Int) *
+                (((scaledPair c).2 : Nat) : Int)) +
+            (scaledPair (mulDec a c)).1 *
+              ((((scaledPair a).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int)) *
+              ((((10 ^ denPow (mulDec a b)) : Nat) : Int) *
+                (((scaledPair b).2 : Nat) : Int))) *
+            (((10 ^ denPow (addDec (mulDec a b) (mulDec a c))) : Nat) : Int)) := by
+          rw [hds a, hds b, hds c]
+          simp only [Int.add_mul]
+          ac_rfl
+      _ = (((scaledPair a).1 * (scaledPair b).1 *
+              (((10 ^ denPow (mulDec a b)) : Nat) : Int) *
+              (((10 ^ denPow (mulDec a c)) : Nat) : Int) *
+              (((10 ^ denPow c) : Nat) : Int) +
+            (scaledPair a).1 * (scaledPair c).1 *
+              (((10 ^ denPow (mulDec a c)) : Nat) : Int) *
+              (((10 ^ denPow (mulDec a b)) : Nat) : Int) *
+              (((10 ^ denPow b) : Nat) : Int)) *
+            (((10 ^ denPow (addDec (mulDec a b) (mulDec a c))) : Nat) : Int)) := by
+          rw [mulDec_master a b, mulDec_master a c, hds b, hds c]
+          ac_rfl
+      _ = (((scaledPair a).1 * (scaledPair b).1 * (((10 ^ denPow c) : Nat) : Int) +
+            (scaledPair a).1 * (scaledPair c).1 * (((10 ^ denPow b) : Nat) : Int)) *
+            ((((10 ^ denPow (mulDec a b)) : Nat) : Int) *
+              (((10 ^ denPow (mulDec a c)) : Nat) : Int))) *
+            (((10 ^ denPow (addDec (mulDec a b) (mulDec a c))) : Nat) : Int) := by
+          simp only [Int.add_mul]
+          ac_rfl
+      _ = (((scaledPair a).1 * (scaledPair b).1 * (((10 ^ denPow c) : Nat) : Int) +
+            (scaledPair a).1 * (scaledPair c).1 * (((10 ^ denPow b) : Nat) : Int)) *
+            (((10 ^ denPow (addDec (mulDec a b) (mulDec a c))) : Nat) : Int)) *
+            ((((10 ^ denPow (mulDec a b)) : Nat) : Int) *
+              (((10 ^ denPow (mulDec a c)) : Nat) : Int)) := by ac_rfl
+  have hne3 : ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow b) : Nat) : Int) *
+      (((10 ^ denPow c) : Nat) : Int)) ≠ 0 := by
+    have hpos : (0 : Int) < ((((10 ^ denPow a) : Nat) : Int) *
+        (((10 ^ denPow b) : Nat) : Int) * (((10 ^ denPow c) : Nat) : Int)) :=
+      Int.mul_pos (Int.mul_pos
+        (Int.ofNat_pos.mpr (Nat.pow_pos (show (0 : Nat) < 10 by omega)))
+        (Int.ofNat_pos.mpr (Nat.pow_pos (show (0 : Nat) < 10 by omega))))
+        (Int.ofNat_pos.mpr (Nat.pow_pos (show (0 : Nat) < 10 by omega)))
+    omega
+  unfold valEq
+  apply Int.eq_of_mul_eq_mul_right hne3
+  calc (scaledPair (mulDec a (addDec b c))).1 *
+          (((scaledPair (addDec (mulDec a b) (mulDec a c))).2 : Nat) : Int) *
+          ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow b) : Nat) : Int) *
+            (((10 ^ denPow c) : Nat) : Int))
+      = ((scaledPair (mulDec a (addDec b c))).1 *
+            ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow b) : Nat) : Int) *
+              (((10 ^ denPow c) : Nat) : Int))) *
+          (((scaledPair (addDec (mulDec a b) (mulDec a c))).2 : Nat) : Int) := by
+        ac_rfl
+    _ = (((scaledPair a).1 * (scaledPair b).1 * (((10 ^ denPow c) : Nat) : Int) +
+            (scaledPair a).1 * (scaledPair c).1 * (((10 ^ denPow b) : Nat) : Int)) *
+            (((10 ^ denPow (mulDec a (addDec b c))) : Nat) : Int)) *
+          (((scaledPair (addDec (mulDec a b) (mulDec a c))).2 : Nat) : Int) := by
+        rw [hX]
+    _ = (((scaledPair a).1 * (scaledPair b).1 * (((10 ^ denPow c) : Nat) : Int) +
+            (scaledPair a).1 * (scaledPair c).1 * (((10 ^ denPow b) : Nat) : Int)) *
+            (((10 ^ denPow (addDec (mulDec a b) (mulDec a c))) : Nat) : Int)) *
+          (((scaledPair (mulDec a (addDec b c))).2 : Nat) : Int) := by
+        rw [hds (mulDec a (addDec b c)), hds (addDec (mulDec a b) (mulDec a c))]
+        ac_rfl
+    _ = ((scaledPair (addDec (mulDec a b) (mulDec a c))).1 *
+            ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow b) : Nat) : Int) *
+              (((10 ^ denPow c) : Nat) : Int))) *
+          (((scaledPair (mulDec a (addDec b c))).2 : Nat) : Int) := by
+        rw [← hY]
+    _ = (scaledPair (addDec (mulDec a b) (mulDec a c))).1 *
+          (((scaledPair (mulDec a (addDec b c))).2 : Nat) : Int) *
+          ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow b) : Nat) : Int) *
+            (((10 ^ denPow c) : Nat) : Int)) := by ac_rfl
+
 /- Coverage-counter model mirroring the differential harness row flags
 (`differential/run.py`): a row is executed when it is decidable and
 every lane produced a boolean; it counts toward semantic coverage
