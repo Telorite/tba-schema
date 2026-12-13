@@ -57,9 +57,19 @@ Expressiveness gaps found while building the first backend:
   which matches Telegram's JSON behaviour but cannot express
   present-but-null if the API ever distinguishes them.
 - **10 objects have `data.kind == "unknown"`** (InputFile, CallbackGame and
-  8 event objects). They lower to explicit `serde_json::Value` placeholder
-  aliases with diagnostics — a recorded unsupported boundary, not a
-  guessed structure.
+  8 event objects). Nine of them lower to explicit `serde_json::Value`
+  placeholder aliases with diagnostics — a recorded unsupported boundary,
+  not a guessed structure. `InputFile` is the exception: the backend
+  lowers it to its own enum (`FileId`/`Url`/`Path`/`Bytes`, serializing
+  path/bytes as `attach://<name>`), and generating code collects files
+  from containing types/payloads (`InputFileCollect`, `files()` on
+  multipart payloads). It is excluded from the report's
+  `unsupported_objects`/placeholder diagnostics accordingly. If an IR
+  has no `InputFile` object at all, the enum is emitted synthetically
+  (so trait/collect signatures always compile); if `InputFile` is
+  defined as a real struct/union instead, collection for it is
+  disabled and diagnosed in the report. No transport-level multipart
+  body builder is emitted yet.
 - **Union discriminators are now resolved when uniform.** If every
   variant of an `elements` union is a reference to a struct carrying the
   same string field with distinct `const` literals, the contract lowers
@@ -127,11 +137,18 @@ Expressiveness gaps found while building the first backend:
   backend now also emits
   `Payload`/`MultipartPayload` marker traits, a `Requester` dispatch
   trait (required-arg methods returning concrete payloads), and payload
-  `new(...)` constructors — declarations only, with no transport, no
-  `Into` conversions, and no multipart encoding yet (multipart payloads
-  are marked and listed in the report). Known remaining differences:
-  4 untagged unions without a uniform discriminator, placeholder types
-  for the 10 unknown-kind objects.
+  `new(...)` constructors — declarations only, with no transport and no
+  `Into` conversions. Multipart support is collection-level: multipart
+  payloads implement `MultipartPayload` (which extends
+  `InputFileCollect`) and expose `files()` returning every contained
+  `InputFile` (31 methods on the pinned IR, listed in the report); no
+  multipart/form-data body builder is emitted yet. Collection covers
+  `InputFile`-typed positions only: media fields the IR types as plain
+  `String` (e.g. `InputMedia*.media`, which may still carry
+  `attach://` references at runtime) are not collected — an IR typing
+  limitation, recorded here rather than guessed around. Known remaining
+  differences: 4 untagged unions without a uniform discriminator,
+  placeholder types for the 9 remaining unknown-kind objects.
 
 ## Boundaries of what is proven
 

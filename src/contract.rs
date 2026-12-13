@@ -420,7 +420,12 @@ fn valid_field_name(name: &str) -> bool {
     }
 }
 
-const TRAIT_NAMES: &[&str] = &["Payload", "MultipartPayload", "Requester"];
+const TRAIT_NAMES: &[&str] = &[
+    "Payload",
+    "MultipartPayload",
+    "Requester",
+    "InputFileCollect",
+];
 
 fn snake_contract_name(s: &str) -> String {
     let mut out = String::new();
@@ -641,6 +646,15 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
         if payload == "Self" {
             errors.push(format!(
                 "payload type name {payload:?} (from method {:?}) is a reserved Rust type name",
+                m.name
+            ));
+        }
+        if payload == "InputFile" {
+            // The backend emits its own InputFile enum (or a synthetic
+            // one when the IR has none); a payload struct of the same
+            // name would collide with it.
+            errors.push(format!(
+                "payload type name {payload:?} (from method {:?}) collides with the generated InputFile enum",
                 m.name
             ));
         }
@@ -1056,6 +1070,26 @@ mod tests {
         ))
         .expect_err("trait-name collision must fail");
         assert!(err2.iter().any(|e| e.contains("trait name")), "{err2:?}");
+        // Object/payload named like the InputFileCollect trait.
+        let err3 = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"InputFileCollect","data":{"kind":"fields","fields":[]}}]}"#,
+        ))
+        .expect_err("InputFileCollect object must fail");
+        assert!(err3.iter().any(|e| e.contains("trait name")), "{err3:?}");
+        let err4 = resolve(&doc(
+            r#"{"version":"0","methods":[{"name":"inputFileCollect","return_type":{"kind":"bool"},"args":[]}],"objects":[]}"#,
+        ))
+        .expect_err("InputFileCollect payload must fail");
+        assert!(err4.iter().any(|e| e.contains("trait name")), "{err4:?}");
+        // Payload named InputFile collides with the backend enum.
+        let err5 = resolve(&doc(
+            r#"{"version":"0","methods":[{"name":"inputFile","return_type":{"kind":"bool"},"args":[]}],"objects":[]}"#,
+        ))
+        .expect_err("InputFile payload must fail");
+        assert!(
+            err5.iter().any(|e| e.contains("InputFile enum")),
+            "{err5:?}"
+        );
     }
 
     #[test]

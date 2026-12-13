@@ -424,6 +424,93 @@ fn emit_struct(
     lowered_types
 }
 
+const INPUT_FILE_CODE: &str = r#"/// Contents of a file to be sent: an existing file_id, a URL, a local
+/// path, or in-memory bytes. Path/byte variants serialize as
+/// `attach://<name>` placeholders and are only meaningful when the
+/// payload is sent as multipart/form-data (see `MultipartPayload`).
+#[derive(Clone, Debug, PartialEq)]
+pub enum InputFile {
+    FileId(String),
+    Url(String),
+    Path(std::path::PathBuf),
+    Bytes { name: String, data: Vec<u8> },
+}
+
+impl InputFile {
+    pub fn file_id(file_id: impl Into<String>) -> Self {
+        InputFile::FileId(file_id.into())
+    }
+
+    pub fn url(url: impl Into<String>) -> Self {
+        InputFile::Url(url.into())
+    }
+
+    pub fn path(path: impl Into<std::path::PathBuf>) -> Self {
+        InputFile::Path(path.into())
+    }
+
+    pub fn bytes(name: impl Into<String>, data: Vec<u8>) -> Self {
+        InputFile::Bytes { name: name.into(), data }
+    }
+
+    pub fn attachment_name(&self) -> Option<String> {
+        match self {
+            InputFile::Path(p) => p.file_name().and_then(|n| n.to_str()).map(str::to_string),
+            InputFile::Bytes { name, .. } => {
+                // Basename only: an attach name must never smuggle path
+                // separators into the multipart reference.
+                let base = name.rsplit(['/', '\\']).next().unwrap_or("");
+                if base.is_empty() {
+                    None
+                } else {
+                    Some(base.to_string())
+                }
+            }
+            InputFile::FileId(_) | InputFile::Url(_) => None,
+        }
+    }
+}
+
+impl serde::Serialize for InputFile {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        match self {
+            InputFile::FileId(id) | InputFile::Url(id) => serializer.serialize_str(id),
+            InputFile::Path(_) | InputFile::Bytes { .. } => {
+                let name = self.attachment_name().unwrap_or_else(|| "file".to_string());
+                serializer.serialize_str(&format!("attach://{name}"))
+            }
+        }
+    }
+}
+
+impl InputFileCollect for InputFile {
+    fn collect_files(&self, out: &mut Vec<InputFile>) {
+        out.push(self.clone());
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for InputFile {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let s = <String as serde::Deserialize>::deserialize(deserializer)?;
+        if s.starts_with("attach://") {
+            return Err(serde::de::Error::custom(
+                "attach:// references require separately supplied multipart bytes",
+            ));
+        }
+        let is_url = (s.starts_with("http://") && s.split('/').nth(2).is_some_and(|h| !h.is_empty()))
+            || (s.starts_with("https://") && s.split('/').nth(2).is_some_and(|h| !h.is_empty()));
+        if is_url {
+            Ok(InputFile::Url(s))
+        } else if s.is_empty() {
+            Err(serde::de::Error::custom("empty InputFile string"))
+        } else {
+            Ok(InputFile::FileId(s))
+        }
+    }
+}
+
+"#;
+
 #[derive(Debug, Serialize)]
 pub struct Report {
     pub api_version: String,
@@ -440,6 +527,71 @@ pub struct Report {
     pub multipart_methods: Vec<String>,
     pub tagged_unions: Vec<String>,
     pub string_alternative_objects: Vec<String>,
+}
+
+fn ty_contains_file(ty: &Ty, containing: &std::collections::BTreeSet<String>) -> bool {
+    match ty {
+        // Seeding is the caller's decision: `containing` includes
+        // "InputFile" only when this backend emits its InputFile enum.
+        Ty::Ref(name) => containing.contains(name),
+        Ty::Array(inner) => ty_contains_file(inner, containing),
+        Ty::Or(items) => items.iter().any(|i| ty_contains_file(i, containing)),
+        _ => false,
+    }
+}
+
+fn rs_contains_file(ty: &RsType, containing: &std::collections::BTreeSet<String>) -> bool {
+    match ty {
+        RsType::Named(name) => containing.contains(name),
+        RsType::Generic(_, args) => args.iter().any(|a| rs_contains_file(a, containing)),
+    }
+}
+
+fn collect_stmts(
+    ty: &RsType,
+    place: &str,
+    containing: &std::collections::BTreeSet<String>,
+) -> Vec<String> {
+    match ty {
+        RsType::Named(name) if name == "InputFile" && containing.contains(name) => {
+            vec![format!("out.push((*{place}).clone());")]
+        }
+        RsType::Named(name) if containing.contains(name) => {
+            // Parenthesize: `&self.field.collect_files(..)` would parse
+            // as `&(self.field.collect_files(..))` (unused borrow).
+            vec![format!("({place}).collect_files(out);")]
+        }
+        RsType::Named(_) => Vec::new(),
+        RsType::Generic(base, args) if base == "Box" && args.len() == 1 => match &args[0] {
+            RsType::Named(n) if n == "InputFile" && containing.contains(n) => {
+                vec![format!("out.push((*{place}).clone());")]
+            }
+            inner => collect_stmts(inner, place, containing),
+        },
+        RsType::Generic(base, args) if base == "Option" && args.len() == 1 => {
+            let inner = collect_stmts(&args[0], "v", containing);
+            if inner.is_empty() {
+                Vec::new()
+            } else {
+                vec![format!(
+                    "if let Some(v) = {place} {{ {} }}",
+                    inner.join(" ")
+                )]
+            }
+        }
+        RsType::Generic(base, args) if base == "Vec" && args.len() == 1 => {
+            let inner = collect_stmts(&args[0], "item", containing);
+            if inner.is_empty() {
+                Vec::new()
+            } else {
+                vec![format!("for item in {place} {{ {} }}", inner.join(" "))]
+            }
+        }
+        RsType::Generic(_, args) => args
+            .iter()
+            .flat_map(|a| collect_stmts(a, place, containing))
+            .collect(),
+    }
 }
 
 #[derive(Debug)]
@@ -464,9 +616,15 @@ pub fn emit(contract: &Contract) -> EmitOutput {
     // Generated trait names are top-level definitions too: auxiliary
     // enums must never claim them.
     reserved.extend(
-        ["Payload", "MultipartPayload", "Requester"]
-            .iter()
-            .map(|s| s.to_string()),
+        [
+            "Payload",
+            "MultipartPayload",
+            "Requester",
+            "InputFileCollect",
+            "InputFile",
+        ]
+        .iter()
+        .map(|s| s.to_string()),
     );
     let mut lower = Lower {
         boxed_edges: cycle_edges(contract),
@@ -544,6 +702,27 @@ pub fn emit(contract: &Contract) -> EmitOutput {
         if tags.len() == 1 && !external_targets.contains(target) {
             tag_fields.insert(target.clone(), tags[0].clone());
         }
+    }
+
+    // InputFile backend mode: the backend enum is emitted when the IR
+    // has no InputFile object (synthetic, so trait/collect signatures
+    // always compile) or when InputFile is an unknown-kind object. If
+    // the IR defines InputFile as a real struct/union, file collection
+    // for it is disabled and diagnosed in the report.
+    let input_file_object = contract.objects.iter().find(|o| o.name == "InputFile");
+    let input_file_backend = match input_file_object {
+        None => true,
+        Some(o) => matches!(o.kind, ObjectKind::Unsupported { .. }),
+    };
+    let input_file_wrong_kind: Option<&'static str> =
+        input_file_object.and_then(|o| match &o.kind {
+            ObjectKind::Struct(_) => Some("fields"),
+            ObjectKind::Union(_) => Some("elements"),
+            ObjectKind::TaggedUnion { .. } => Some("tagged-union"),
+            ObjectKind::Unsupported { .. } => None,
+        });
+    if input_file_object.is_none() {
+        body.push_str(INPUT_FILE_CODE);
     }
 
     for object in &contract.objects {
@@ -657,6 +836,10 @@ pub fn emit(contract: &Contract) -> EmitOutput {
                 }
                 let _ = writeln!(body, "}}");
                 let _ = writeln!(body);
+            }
+            ObjectKind::Unsupported { .. } if object.name == "InputFile" => {
+                doc_lines(&mut body, &object.description);
+                body.push_str(INPUT_FILE_CODE);
             }
             ObjectKind::Unsupported { kind } => {
                 doc_lines(&mut body, &object.description);
@@ -824,9 +1007,29 @@ pub fn emit(contract: &Contract) -> EmitOutput {
     let _ = writeln!(traits);
     let _ = writeln!(
         traits,
-        "/// Marker for payloads sent as multipart/form-data (file-carrying methods)."
+        "/// Collects every InputFile contained in a value (generated per type)."
     );
-    let _ = writeln!(traits, "pub trait MultipartPayload: Payload {{}}");
+    let _ = writeln!(traits, "pub trait InputFileCollect {{");
+    let _ = writeln!(
+        traits,
+        "    fn collect_files(&self, out: &mut Vec<InputFile>);"
+    );
+    let _ = writeln!(traits, "}}");
+    let _ = writeln!(traits);
+    let _ = writeln!(
+        traits,
+        "/// Payloads sent as multipart/form-data (file-carrying methods)."
+    );
+    let _ = writeln!(
+        traits,
+        "pub trait MultipartPayload: Payload + InputFileCollect {{"
+    );
+    let _ = writeln!(traits, "    fn files(&self) -> Vec<InputFile> {{");
+    let _ = writeln!(traits, "        let mut out = Vec::new();");
+    let _ = writeln!(traits, "        self.collect_files(&mut out);");
+    let _ = writeln!(traits, "        out");
+    let _ = writeln!(traits, "    }}");
+    let _ = writeln!(traits, "}}");
     let _ = writeln!(traits);
     for info in &method_infos {
         let _ = writeln!(
@@ -869,6 +1072,305 @@ pub fn emit(contract: &Contract) -> EmitOutput {
     }
     let _ = writeln!(traits, "}}");
     let _ = writeln!(traits);
+
+    // InputFileCollect impls, generated from the containing-type fixpoint.
+    let mut containing: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
+    if input_file_backend {
+        containing.insert("InputFile".to_string());
+    }
+    loop {
+        let mut changed = false;
+        for object in &contract.objects {
+            if containing.contains(&object.name) {
+                continue;
+            }
+            let hit = match &object.kind {
+                ObjectKind::Struct(fields) => {
+                    fields.iter().any(|f| ty_contains_file(&f.ty, &containing))
+                }
+                ObjectKind::Union(variants) => {
+                    variants.iter().any(|v| ty_contains_file(v, &containing))
+                }
+                ObjectKind::TaggedUnion { variants, .. } => {
+                    variants.iter().any(|(_, t)| containing.contains(t))
+                }
+                ObjectKind::Unsupported { .. } => false,
+            };
+            if hit {
+                containing.insert(object.name.clone());
+                changed = true;
+            }
+        }
+        for aux in &lower.aux_enums {
+            if !containing.contains(&aux.name)
+                && aux
+                    .variants
+                    .iter()
+                    .any(|(_, _, ty)| rs_contains_file(ty, &containing))
+            {
+                containing.insert(aux.name.clone());
+                changed = true;
+            }
+        }
+        for m in &contract.methods {
+            let payload = pascal_case(&m.name);
+            if !containing.contains(&payload)
+                && m.args.iter().any(|f| ty_contains_file(&f.ty, &containing))
+            {
+                containing.insert(payload);
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    let mut collect_impls = String::new();
+    for object in &contract.objects {
+        match &object.kind {
+            ObjectKind::Struct(fields) if containing.contains(&object.name) => {
+                let _ = writeln!(
+                    collect_impls,
+                    "impl InputFileCollect for {} {{",
+                    escape_ident(&object.name)
+                );
+                let _ = writeln!(
+                    collect_impls,
+                    "    fn collect_files(&self, out: &mut Vec<InputFile>) {{"
+                );
+                for field in fields.iter().filter(|f| {
+                    tag_fields.get(&object.name).map(|s| s.as_str()) != Some(f.name.as_str())
+                }) {
+                    let ctx = format!("{}{}", object.name, pascal_case(&field.name));
+                    let ty = field_type(&mut lower, field, &object.name, &ctx);
+                    for stmt in collect_stmts(
+                        &ty,
+                        &format!("&self.{}", escape_ident(&field.name)),
+                        &containing,
+                    ) {
+                        let _ = writeln!(collect_impls, "        {stmt}");
+                    }
+                }
+                let _ = writeln!(collect_impls, "    }}");
+                let _ = writeln!(collect_impls, "}}");
+                let _ = writeln!(collect_impls);
+            }
+            ObjectKind::Union(variants) if containing.contains(&object.name) => {
+                let _ = writeln!(
+                    collect_impls,
+                    "impl InputFileCollect for {} {{",
+                    escape_ident(&object.name)
+                );
+                let _ = writeln!(
+                    collect_impls,
+                    "    fn collect_files(&self, out: &mut Vec<InputFile>) {{"
+                );
+                let _ = writeln!(collect_impls, "        match self {{");
+                let mut seen: Vec<String> = Vec::new();
+                for (i, variant) in variants.iter().enumerate() {
+                    let base = match variant {
+                        Ty::Ref(name) => pascal_case(name),
+                        Ty::Str { .. } => "Text".to_string(),
+                        Ty::Int { .. } => "Int".to_string(),
+                        Ty::Bool { .. } => "Bool".to_string(),
+                        Ty::Float => "Float".to_string(),
+                        Ty::Array(_) => "Items".to_string(),
+                        Ty::Or(_) => format!("Alt{i}"),
+                        Ty::Unsupported(_) => format!("Other{i}"),
+                    };
+                    let mut ident = escape_ident(&base);
+                    let stem = ident.clone();
+                    let mut n = 2;
+                    while seen.contains(&ident) {
+                        ident = format!("{stem}{n}");
+                        n += 1;
+                    }
+                    seen.push(ident.clone());
+                    let ctx = format!("{}{}", object.name, pascal_case(&ident));
+                    let ty = lower.lower(variant, Some(&object.name), &ctx);
+                    let stmts = collect_stmts(&ty, "v", &containing);
+                    if stmts.is_empty() {
+                        let _ = writeln!(collect_impls, "            Self::{ident}(_) => {{}}");
+                    } else {
+                        let _ = writeln!(
+                            collect_impls,
+                            "            Self::{ident}(v) => {{ {} }}",
+                            stmts.join(" ")
+                        );
+                    }
+                }
+                let _ = writeln!(collect_impls, "        }}");
+                let _ = writeln!(collect_impls, "    }}");
+                let _ = writeln!(collect_impls, "}}");
+                let _ = writeln!(collect_impls);
+            }
+            ObjectKind::TaggedUnion {
+                tag_field,
+                variants,
+            } if containing.contains(&object.name) => {
+                let _ = writeln!(
+                    collect_impls,
+                    "impl InputFileCollect for {} {{",
+                    escape_ident(&object.name)
+                );
+                let _ = writeln!(
+                    collect_impls,
+                    "    fn collect_files(&self, out: &mut Vec<InputFile>) {{"
+                );
+                let _ = writeln!(collect_impls, "        match self {{");
+                let mut seen: Vec<String> = Vec::new();
+                for (_, target) in variants {
+                    let mut ident = variant_ident(target);
+                    let stem = ident.clone();
+                    let mut n = 2;
+                    while seen.contains(&ident) {
+                        ident = format!("{stem}{n}");
+                        n += 1;
+                    }
+                    seen.push(ident.clone());
+                    if tag_fields.get(target).is_some_and(|t| t == tag_field) {
+                        if containing.contains(target) {
+                            let _ = writeln!(
+                                collect_impls,
+                                "            Self::{ident}(v) => v.collect_files(out),"
+                            );
+                        } else {
+                            // Member carries no files: no collect impl to call.
+                            let _ = writeln!(collect_impls, "            Self::{ident}(_) => {{}}");
+                        }
+                    } else if let Some(member) = contract
+                        .objects
+                        .iter()
+                        .find(|o| &o.name == target)
+                        .and_then(|o| match &o.kind {
+                            ObjectKind::Struct(fields) => Some(fields),
+                            _ => None,
+                        })
+                    {
+                        // A member field literally named `out` would
+                        // shadow the collector parameter in the pattern;
+                        // bind it under a generated alias instead.
+                        let alias_for = |field_name: &str| -> String {
+                            let ident = escape_ident(field_name);
+                            if ident == "out" {
+                                let mut alias = "__collect_out".to_string();
+                                let mut n = 2;
+                                while member.iter().any(|f| escape_ident(&f.name) == alias) {
+                                    alias = format!("__collect_out{n}");
+                                    n += 1;
+                                }
+                                alias
+                            } else {
+                                ident
+                            }
+                        };
+                        let mut stmts: Vec<String> = Vec::new();
+                        for field in member.iter().filter(|f| f.name != *tag_field) {
+                            let ctx = format!("{}{}", target, pascal_case(&field.name));
+                            let ty = field_type(&mut lower, field, target, &ctx);
+                            stmts.extend(collect_stmts(&ty, &alias_for(&field.name), &containing));
+                        }
+                        if stmts.is_empty() {
+                            let _ = writeln!(
+                                collect_impls,
+                                "            Self::{ident} {{ .. }} => {{}}"
+                            );
+                        } else {
+                            let names: Vec<String> = member
+                                .iter()
+                                .filter(|f| f.name != *tag_field)
+                                .map(|f| {
+                                    let ident = escape_ident(&f.name);
+                                    let alias = alias_for(&f.name);
+                                    if alias == ident {
+                                        ident
+                                    } else {
+                                        format!("{ident}: {alias}")
+                                    }
+                                })
+                                .collect();
+                            let _ = writeln!(
+                                collect_impls,
+                                "            Self::{ident} {{ {} }} => {{ {} }}",
+                                names.join(", "),
+                                stmts.join(" ")
+                            );
+                        }
+                    } else {
+                        let _ = writeln!(collect_impls, "            Self::{ident}(_) => {{}}");
+                    }
+                }
+                let _ = writeln!(collect_impls, "        }}");
+                let _ = writeln!(collect_impls, "    }}");
+                let _ = writeln!(collect_impls, "}}");
+                let _ = writeln!(collect_impls);
+            }
+            _ => {}
+        }
+    }
+    for aux in &lower.aux_enums {
+        if !containing.contains(&aux.name) {
+            continue;
+        }
+        let _ = writeln!(
+            collect_impls,
+            "impl InputFileCollect for {} {{",
+            escape_ident(&aux.name)
+        );
+        let _ = writeln!(
+            collect_impls,
+            "    fn collect_files(&self, out: &mut Vec<InputFile>) {{"
+        );
+        let _ = writeln!(collect_impls, "        match self {{");
+        for (ident, _, ty) in &aux.variants {
+            let stmts = collect_stmts(ty, "v", &containing);
+            if stmts.is_empty() {
+                let _ = writeln!(collect_impls, "            Self::{ident}(_) => {{}}");
+            } else {
+                let _ = writeln!(
+                    collect_impls,
+                    "            Self::{ident}(v) => {{ {} }}",
+                    stmts.join(" ")
+                );
+            }
+        }
+        let _ = writeln!(collect_impls, "        }}");
+        let _ = writeln!(collect_impls, "    }}");
+        let _ = writeln!(collect_impls, "}}");
+        let _ = writeln!(collect_impls);
+    }
+    for method in &contract.methods {
+        let payload_name = pascal_case(&method.name);
+        let mut stmts: Vec<String> = Vec::new();
+        for field in &method.args {
+            let ctx = format!("{}{}", payload_name, pascal_case(&field.name));
+            let ty = field_type(&mut lower, field, &payload_name, &ctx);
+            stmts.extend(collect_stmts(
+                &ty,
+                &format!("&self.{}", escape_ident(&field.name)),
+                &containing,
+            ));
+        }
+        if stmts.is_empty() && !method.multipart {
+            continue;
+        }
+        let param = if stmts.is_empty() { "_out" } else { "out" };
+        let _ = writeln!(
+            collect_impls,
+            "impl InputFileCollect for {} {{",
+            escape_ident(&payload_name)
+        );
+        let _ = writeln!(
+            collect_impls,
+            "    fn collect_files(&self, {param}: &mut Vec<InputFile>) {{"
+        );
+        for stmt in &stmts {
+            let _ = writeln!(collect_impls, "        {stmt}");
+        }
+        let _ = writeln!(collect_impls, "    }}");
+        let _ = writeln!(collect_impls, "}}");
+        let _ = writeln!(collect_impls);
+    }
 
     let mut lib = String::new();
     let _ = writeln!(
@@ -918,7 +1420,28 @@ pub fn emit(contract: &Contract) -> EmitOutput {
     lib.push_str(&body);
     lib.push_str(&payloads);
     lib.push_str(&traits);
+    lib.push_str(&collect_impls);
 
+    // InputFile is lowered by this backend to its own enum (see
+    // INPUT_FILE_CODE), so it must not be reported as a placeholder.
+    let input_file_implemented = input_file_backend
+        && contract
+            .objects
+            .iter()
+            .any(|o| o.name == "InputFile" && matches!(o.kind, ObjectKind::Unsupported { .. }));
+    let mut report_diagnostics: Vec<String> = contract
+        .diagnostics
+        .iter()
+        .filter(|d| {
+            !(input_file_implemented && d.starts_with("InputFile: unsupported object kind"))
+        })
+        .cloned()
+        .collect();
+    if let Some(kind) = input_file_wrong_kind {
+        report_diagnostics.push(format!(
+            "InputFile: object kind {kind:?} is not lowered to the backend InputFile enum; file collection for InputFile-typed fields is disabled"
+        ));
+    }
     EmitOutput {
         files: vec![("lib.rs".to_string(), lib)],
         report: Report {
@@ -929,8 +1452,9 @@ pub fn emit(contract: &Contract) -> EmitOutput {
                 .unsupported_objects
                 .iter()
                 .map(|(n, _)| n.clone())
+                .filter(|n| !(input_file_implemented && n == "InputFile"))
                 .collect(),
-            diagnostics: contract.diagnostics.clone(),
+            diagnostics: report_diagnostics,
             const_fields: contract.const_fields,
             int_literal_sets: contract.int_literal_sets,
             defaults: contract.defaults,
@@ -1249,6 +1773,168 @@ mod tests {
             "aux suffixed away from trait: {lib}"
         );
         assert!(!lib.contains("pub enum MultipartPayload {"), "{lib}");
+    }
+
+    #[test]
+    fn emit_input_file_enum_and_collect_impls() {
+        // InputFile arrives as an unknown-kind object in the IR and must
+        // lower to the backend's own enum (not a Value placeholder);
+        // containing types/payloads get InputFileCollect impls.
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[
+              {"name":"sendPhoto","return_type":{"kind":"bool"},"hasMultipart":true,"args":[
+                {"name":"chat_id","required":true,"type":{"kind":"integer"}},
+                {"name":"photo","required":true,"type":{"kind":"reference","name":"InputFile"}}
+              ]}
+            ],"objects":[
+              {"name":"InputFile","data":{"kind":"unknown"}},
+              {"name":"Album","data":{"kind":"fields","fields":[
+                {"name":"files","required":true,"type":{"kind":"array","items":{"kind":"reference","name":"InputFile"}}}
+              ]}},
+              {"name":"Holder","data":{"kind":"fields","fields":[
+                {"name":"album","required":true,"type":{"kind":"reference","name":"Album"}},
+                {"name":"thumb","required":false,"type":{"kind":"reference","name":"InputFile"}},
+                {"name":"n","required":true,"type":{"kind":"integer"}}
+              ]}}
+            ]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let out = emit(&contract);
+        let lib = &out.files[0].1;
+        assert!(lib.contains("pub enum InputFile {"), "{lib}");
+        assert!(lib.contains("attach://"), "attach serialization: {lib}");
+        assert!(
+            !lib.contains("pub type InputFile = serde_json::Value;"),
+            "no placeholder for InputFile: {lib}"
+        );
+        assert!(
+            lib.contains("impl InputFileCollect for SendPhoto"),
+            "payload collect impl: {lib}"
+        );
+        assert!(
+            lib.contains("impl InputFileCollect for Holder"),
+            "struct collect impl: {lib}"
+        );
+        assert!(
+            lib.contains("(&self.album).collect_files(out);"),
+            "parenthesized receiver in collect stmts: {lib}"
+        );
+        assert!(
+            !lib.contains("&self.album.collect_files(out);"),
+            "unparenthesized receiver would parse as borrow of result: {lib}"
+        );
+        assert!(
+            !out.report
+                .unsupported_objects
+                .iter()
+                .any(|n| n == "InputFile"),
+            "InputFile must not be reported unsupported: {:?}",
+            out.report.unsupported_objects
+        );
+        assert!(
+            !out.report
+                .diagnostics
+                .iter()
+                .any(|d| d.starts_with("InputFile: unsupported object kind")),
+            "no placeholder diagnostic for InputFile: {:?}",
+            out.report.diagnostics
+        );
+    }
+
+    #[test]
+    fn emit_tagged_collect_guards_mixed_members_and_out_field() {
+        // TU mixes a file-carrying member (TA, externally used so it is
+        // inlined, with a field literally named `out`) and a file-free
+        // stripped member (TB). The collect impl must not call
+        // collect_files on TB (no such impl) and must not let the `out`
+        // pattern binding shadow the collector parameter.
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[],"objects":[
+              {"name":"InputFile","data":{"kind":"unknown"}},
+              {"name":"TU","data":{"kind":"elements","items":[
+                {"kind":"reference","name":"TA"},{"kind":"reference","name":"TB"}
+              ]}},
+              {"name":"TA","data":{"kind":"fields","fields":[
+                {"name":"type","required":true,"type":{"kind":"string","const":"a"}},
+                {"name":"out","required":true,"type":{"kind":"reference","name":"InputFile"}}
+              ]}},
+              {"name":"TB","data":{"kind":"fields","fields":[
+                {"name":"type","required":true,"type":{"kind":"string","const":"b"}},
+                {"name":"x","required":true,"type":{"kind":"integer"}}
+              ]}},
+              {"name":"Holder","data":{"kind":"fields","fields":[
+                {"name":"ta","required":true,"type":{"kind":"reference","name":"TA"}}
+              ]}}
+            ]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let out = emit(&contract);
+        let lib = &out.files[0].1;
+        assert!(
+            !lib.contains("Self::TB(v) => v.collect_files(out)"),
+            "file-free stripped member must not be called: {lib}"
+        );
+        assert!(
+            lib.contains("Self::TB(_) => {}"),
+            "empty arm for file-free member: {lib}"
+        );
+        assert!(
+            lib.contains("out: __collect_out"),
+            "out field bound under alias: {lib}"
+        );
+        assert!(
+            lib.contains("out.push((*__collect_out).clone());"),
+            "alias used in collect stmt: {lib}"
+        );
+    }
+
+    #[test]
+    fn emit_synthetic_input_file_when_absent_and_diagnoses_wrong_kind() {
+        // No InputFile object in the IR: the backend enum is emitted
+        // synthetically so trait/collect signatures still compile.
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[
+              {"name":"sendThing","return_type":{"kind":"bool"},"hasMultipart":true,"args":[]}
+            ],"objects":[]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let out = emit(&contract);
+        let lib = &out.files[0].1;
+        assert!(
+            lib.contains("pub enum InputFile {"),
+            "synthetic enum: {lib}"
+        );
+        assert!(
+            lib.contains("impl InputFileCollect for SendThing"),
+            "multipart payload collect impl: {lib}"
+        );
+
+        // InputFile defined as a real struct: backend enum is NOT
+        // emitted and the limitation is diagnosed in the report.
+        let doc2: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[],"objects":[
+              {"name":"InputFile","data":{"kind":"fields","fields":[
+                {"name":"x","required":true,"type":{"kind":"integer"}}
+              ]}}
+            ]}"#,
+        )
+        .expect("fixture");
+        let contract2 = resolve(&doc2).expect("resolve");
+        let out2 = emit(&contract2);
+        let lib2 = &out2.files[0].1;
+        assert!(!lib2.contains("pub enum InputFile {"), "{lib2}");
+        assert!(lib2.contains("pub struct InputFile {"), "{lib2}");
+        assert!(
+            out2.report
+                .diagnostics
+                .iter()
+                .any(|d| d.starts_with("InputFile: object kind \"fields\"")),
+            "wrong-kind diagnostic: {:?}",
+            out2.report.diagnostics
+        );
     }
 
     #[test]
