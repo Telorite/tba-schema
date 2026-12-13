@@ -6899,6 +6899,48 @@ mod tests {
     }
 
     #[test]
+    fn const_value_json_types_require_exact_token() {
+        // const_value_of: JsonTrue/JsonBool constructions give const
+        // values only for exact type tokens; wrapper types whose names
+        // merely contain those substrings must not.
+        let write = |key: &str, value: Value| {
+            json!({"kind": "CXXOperatorCallExpr", "inner": [
+                {"kind": "ImplicitCastExpr", "inner": [
+                    {"kind": "DeclRefExpr", "referencedDecl": {"name": "operator()"},
+                     "type": {"qualType": "JsonObjectScope &(Slice, const long &)"}}
+                ]},
+                strlit(key), value
+            ]})
+        };
+        let construct = |ty: &str, inner: Value| {
+            json!({"kind": "CXXConstructExpr", "type": {"qualType": ty}, "inner": [inner]})
+        };
+        let callee_decl = json!({"kind": "DeclRefExpr", "referencedDecl": {"name": "JsonBool"}});
+        let flag_value = json!({"kind": "CXXConstructExpr", "type": {"qualType": "td::JsonBool"},
+            "inner": [callee_decl.clone(), strlit("yes")]});
+        let wrapped_value = json!({"kind": "CXXConstructExpr", "type": {"qualType": "MyJsonBoolWrapper"},
+            "inner": [callee_decl, strlit("yes")]});
+        let objs = vec![json!({"kind": "CXXRecordDecl", "name": "JsonFake", "inner": [
+            {"kind": "CXXMethodDecl", "name": "store", "inner": [
+                {"kind": "CompoundStmt", "inner": [
+                    write("flag", flag_value),
+                    write("wrapped", wrapped_value),
+                    write("truthy", construct("MyJsonTrueWrapper", strlit("x")))
+                ]}
+            ]}
+        ]})];
+        let (fields, found, _) = serializer_fields_from_objs(&objs, "JsonFake", &|_| None);
+        assert!(found);
+        assert_eq!(fields.len(), 3);
+        let flag = fields.iter().find(|f| f.key == "flag").expect("flag field");
+        let wrapped = fields.iter().find(|f| f.key == "wrapped").expect("wrapped field");
+        let truthy = fields.iter().find(|f| f.key == "truthy").expect("truthy field");
+        assert_eq!(flag.const_value.as_deref(), Some("yes"));
+        assert_eq!(wrapped.const_value, None);
+        assert_eq!(truthy.const_value, None, "MyJsonTrueWrapper must not read as JsonTrue");
+    }
+
+    #[test]
     fn serializer_scope_write_requires_exact_token() {
         // In variable-key expansion, an operator() write inside the
         // delegate counts only when its callee type carries the exact
