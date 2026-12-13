@@ -102,3 +102,6 @@ import TbaSchema
 #print axioms TbaSchema.decLe_subDec_cancel_left_iff
 #print axioms TbaSchema.valEq_normalizeDec_subDec
 #print axioms TbaSchema.normalizeDec_subDec_normalized
+#print axioms TbaSchema.decLt_subDec_cancel_left_iff
+#print axioms TbaSchema.decLe_mulDec_cancel_right_iff
+#print axioms TbaSchema.decLt_mulDec_cancel_right_iff

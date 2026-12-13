@@ -2348,6 +2348,121 @@ theorem normalizeDec_subDec_normalized (a b : Dec) :
     (valEq_addDec_congr (valEq_symm (decimal_normalize_preserves_valEq a))
       (valEq_negDec_iff.mpr (valEq_symm (decimal_normalize_preserves_valEq b))))
 
+theorem decLt_subDec_cancel_left_iff {a b c : Dec} :
+    decLt (subDec c a) (subDec c b) ↔ decLt b a := by
+  show decLt (addDec c (negDec a)) (addDec c (negDec b)) ↔ decLt b a
+  rw [decLt_addDec_cancel_left_iff]
+  exact decLt_negDec_iff
+
+theorem decLe_mulDec_cancel_right_iff {a b c : Dec}
+    (hc : decLe ⟨false, 0, 0⟩ c) (hc0 : c.coeff ≠ 0) :
+    decLe (mulDec a c) (mulDec b c) ↔ decLe a b := by
+  have hds : ∀ d : Dec, (((scaledPair d).2 : Nat) : Int) =
+      (((10 ^ denPow d) : Nat) : Int) := by
+    intro d
+    simp only [scaledPair_num_den]
+  have hVc : (0 : Int) ≤ (scaledPair c).1 := by
+    unfold decLe at hc
+    simpa [scaledPair] using hc
+  have hVcne := scaledPair_fst_ne_zero hc0
+  have hVcpos : (0 : Int) < (scaledPair c).1 := by omega
+  have hF2pos : (0 : Int) < (scaledPair c).1 *
+      (((10 ^ denPow (mulDec a c)) : Nat) : Int) *
+      (((10 ^ denPow (mulDec b c)) : Nat) : Int) *
+      (((scaledPair c).2 : Nat) : Int) :=
+    Int.mul_pos (Int.mul_pos (Int.mul_pos hVcpos
+      (Int.ofNat_pos.mpr (Nat.pow_pos (by omega))))
+      (Int.ofNat_pos.mpr (Nat.pow_pos (by omega))))
+      (scaledPair_den_pos c)
+  have hFpos : (0 : Int) < ((((scaledPair a).2 : Nat) : Int) *
+        (((scaledPair c).2 : Nat) : Int)) *
+      ((((scaledPair b).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int)) :=
+    Int.mul_pos (Int.mul_pos (scaledPair_den_pos a) (scaledPair_den_pos c))
+      (Int.mul_pos (scaledPair_den_pos b) (scaledPair_den_pos c))
+  have keyA : (scaledPair (mulDec a c)).1 *
+        (((scaledPair (mulDec b c)).2 : Nat) : Int) *
+        (((((scaledPair a).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int)) *
+          ((((scaledPair b).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int))) =
+      ((scaledPair c).1 *
+          (((10 ^ denPow (mulDec a c)) : Nat) : Int) *
+          (((10 ^ denPow (mulDec b c)) : Nat) : Int) *
+          (((scaledPair c).2 : Nat) : Int)) *
+        ((scaledPair a).1 * (((scaledPair b).2 : Nat) : Int)) := by
+    calc (scaledPair (mulDec a c)).1 *
+          (((scaledPair (mulDec b c)).2 : Nat) : Int) *
+          (((((scaledPair a).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int)) *
+            ((((scaledPair b).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int)))
+        = ((scaledPair (mulDec a c)).1 *
+            ((((scaledPair a).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int))) *
+            ((((scaledPair (mulDec b c)).2 : Nat) : Int) *
+              ((((scaledPair b).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int))) := by
+          ac_rfl
+      _ = (((scaledPair a).1 * (scaledPair c).1) *
+            (((10 ^ denPow (mulDec a c)) : Nat) : Int)) *
+            ((((scaledPair (mulDec b c)).2 : Nat) : Int) *
+              ((((scaledPair b).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int))) := by
+          rw [mulDec_master]
+      _ = ((scaledPair c).1 *
+            (((10 ^ denPow (mulDec a c)) : Nat) : Int) *
+            (((10 ^ denPow (mulDec b c)) : Nat) : Int) *
+            (((scaledPair c).2 : Nat) : Int)) *
+            ((scaledPair a).1 * (((scaledPair b).2 : Nat) : Int)) := by
+          rw [hds (mulDec b c)]
+          ac_rfl
+  have keyB : (scaledPair (mulDec b c)).1 *
+        (((scaledPair (mulDec a c)).2 : Nat) : Int) *
+        (((((scaledPair a).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int)) *
+          ((((scaledPair b).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int))) =
+      ((scaledPair c).1 *
+          (((10 ^ denPow (mulDec a c)) : Nat) : Int) *
+          (((10 ^ denPow (mulDec b c)) : Nat) : Int) *
+          (((scaledPair c).2 : Nat) : Int)) *
+        ((scaledPair b).1 * (((scaledPair a).2 : Nat) : Int)) := by
+    calc (scaledPair (mulDec b c)).1 *
+          (((scaledPair (mulDec a c)).2 : Nat) : Int) *
+          (((((scaledPair a).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int)) *
+            ((((scaledPair b).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int)))
+        = ((scaledPair (mulDec b c)).1 *
+            ((((scaledPair b).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int))) *
+            ((((scaledPair (mulDec a c)).2 : Nat) : Int) *
+              ((((scaledPair a).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int))) := by
+          ac_rfl
+      _ = (((scaledPair b).1 * (scaledPair c).1) *
+            (((10 ^ denPow (mulDec b c)) : Nat) : Int)) *
+            ((((scaledPair (mulDec a c)).2 : Nat) : Int) *
+              ((((scaledPair a).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int))) := by
+          rw [mulDec_master]
+      _ = ((scaledPair c).1 *
+            (((10 ^ denPow (mulDec a c)) : Nat) : Int) *
+            (((10 ^ denPow (mulDec b c)) : Nat) : Int) *
+            (((scaledPair c).2 : Nat) : Int)) *
+            ((scaledPair b).1 * (((scaledPair a).2 : Nat) : Int)) := by
+          rw [hds (mulDec a c)]
+          ac_rfl
+  constructor
+  · intro h
+    unfold decLe at h ⊢
+    have hFnn : (0 : Int) ≤ ((((scaledPair a).2 : Nat) : Int) *
+          (((scaledPair c).2 : Nat) : Int)) *
+        ((((scaledPair b).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int)) := by
+      omega
+    have hmul := Int.mul_le_mul_of_nonneg_right h hFnn
+    rw [keyA, keyB] at hmul
+    exact Int.le_of_mul_le_mul_left hmul hF2pos
+  · intro h
+    exact decLe_mulDec_mono hc h
+
+theorem decLt_mulDec_cancel_right_iff {a b c : Dec}
+    (hc : decLe ⟨false, 0, 0⟩ c) (hc0 : c.coeff ≠ 0) :
+    decLt (mulDec a c) (mulDec b c) ↔ decLt a b := by
+  constructor
+  · intro h
+    exact ⟨(decLe_mulDec_cancel_right_iff hc hc0).mp h.1,
+      fun hv => h.2 (valEq_mulDec_congr hv (valEq_refl c))⟩
+  · intro h
+    exact ⟨decLe_mulDec_mono hc h.1,
+      fun hv => h.2 (valEq_mulDec_cancel_right hc0 hv)⟩
+
 /- Coverage-counter model mirroring the differential harness row flags
 (`differential/run.py`): a row is executed when it is decidable and
 every lane produced a boolean; it counts toward semantic coverage
