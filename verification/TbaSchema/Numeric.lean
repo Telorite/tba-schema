@@ -583,6 +583,45 @@ theorem decLe_normalizeDec_iff {a b : Dec} :
     exact decLe_trans (valEq_decLe (decimal_normalize_preserves_valEq a)).1
       (decLe_trans h (valEq_decLe (decimal_normalize_preserves_valEq b)).2)
 
+/-- Strict decimal order: `a` is value-less than `b`. -/
+def decLt (a b : Dec) : Prop :=
+  decLe a b ∧ ¬ valEq a b
+
+theorem decLt_irrefl (a : Dec) : ¬ decLt a a :=
+  fun h => h.2 (valEq_refl a)
+
+theorem trichotomy_dec (a b : Dec) :
+    decLt a b ∨ valEq a b ∨ decLt b a := by
+  rcases decLe_total a b with h | h
+  · by_cases heq : valEq a b
+    · exact Or.inr (Or.inl heq)
+    · exact Or.inl ⟨h, heq⟩
+  · by_cases heq : valEq a b
+    · exact Or.inr (Or.inl heq)
+    · exact Or.inr (Or.inr ⟨h, fun hb => heq hb.symm⟩)
+
+theorem decLt_trans {a b c : Dec} (h1 : decLt a b) (h2 : decLt b c) :
+    decLt a c := by
+  refine ⟨decLe_trans h1.1 h2.1, fun hac => ?_⟩
+  have hba : valEq b a :=
+    decLe_antisymm_valEq
+      (decLe_trans h2.1 (valEq_decLe hac.symm).1) h1.1
+  exact h1.2 hba.symm
+
+theorem decLt_normalizeDec_iff {a b : Dec} :
+    decLt (normalizeDec a) (normalizeDec b) ↔ decLt a b := by
+  have hval : valEq (normalizeDec a) (normalizeDec b) → valEq a b :=
+    fun h => valEq_trans (valEq_symm (decimal_normalize_preserves_valEq a))
+      (valEq_trans h (decimal_normalize_preserves_valEq b))
+  have hval' : valEq a b → valEq (normalizeDec a) (normalizeDec b) :=
+    fun h => valEq_trans (decimal_normalize_preserves_valEq a)
+      (valEq_trans h (valEq_symm (decimal_normalize_preserves_valEq b)))
+  constructor
+  · intro h
+    exact ⟨decLe_normalizeDec_iff.mp h.1, fun hv => h.2 (hval' hv)⟩
+  · intro h
+    exact ⟨decLe_normalizeDec_iff.mpr h.1, fun hv => h.2 (hval hv)⟩
+
 /- Coverage-counter model mirroring the differential harness row flags
 (`differential/run.py`): a row is executed when it is decidable and
 every lane produced a boolean; it counts toward semantic coverage

@@ -31,3 +31,7 @@ import TbaSchema
 #print axioms TbaSchema.decLe_total
 #print axioms TbaSchema.decLe_trans
 #print axioms TbaSchema.decLe_normalizeDec_iff
+#print axioms TbaSchema.decLt_irrefl
+#print axioms TbaSchema.trichotomy_dec
+#print axioms TbaSchema.decLt_trans
+#print axioms TbaSchema.decLt_normalizeDec_iff
