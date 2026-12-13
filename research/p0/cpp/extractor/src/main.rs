@@ -6867,7 +6867,11 @@ mod tests {
             typed("qq", "const Query *"), strlit("sticker_type")
         ]});
         let wrap = |ty: &str, inner: Value| {
-            json!({"kind": "CXXConstructExpr", "type": {"qualType": ty}, "inner": [inner]})
+            // Real conversion constructions carry a CXXConstructorDecl
+            // child first; unwrap must skip it to reach the value.
+            json!({"kind": "CXXConstructExpr", "type": {"qualType": ty}, "inner": [
+                {"kind": "CXXConstructorDecl"}, inner
+            ]})
         };
         let make_fixture = |arg: Value| {
             vec![json!({"kind": "CXXMethodDecl", "name": "process_x_query", "inner": [
