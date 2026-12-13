@@ -1350,14 +1350,26 @@ impl<T: Transport> Client<T> {
         }
     }
 
-    /// JSON dispatch. Path/Bytes files in the payload serialize as
-    /// `attach://` references with no bytes attached — use
-    /// `call_multipart` for payloads carrying files to upload.
+    /// JSON dispatch. Payloads carrying Path/Bytes upload files are
+    /// rejected (`CallError::Encode`) because JSON cannot carry their
+    /// bytes — use `call_multipart` for those. FileId/Url files ride
+    /// along as ordinary string fields.
     pub fn call<P>(&self, payload: &P) -> Result<P::Output, CallError<T::Err>>
     where
-        P: Payload + Serialize,
+        P: Payload + Serialize + InputFileCollect,
         P::Output: serde::de::DeserializeOwned,
     {
+        let mut uploads = Vec::new();
+        payload.collect_files(&mut uploads);
+        if uploads
+            .iter()
+            .any(|f| matches!(f, InputFile::Path(_) | InputFile::Bytes { .. }))
+        {
+            return Err(CallError::Encode(std::io::Error::new(
+                std::io::ErrorKind::InvalidInput,
+                "payload carries upload files; use call_multipart",
+            )));
+        }
         let body = serde_json::to_string(payload).map_err(|e| {
             CallError::Encode(std::io::Error::new(
                 std::io::ErrorKind::InvalidData,
@@ -1709,9 +1721,9 @@ impl<T: Transport> Client<T> {
                 &containing,
             ));
         }
-        if stmts.is_empty() && !method.multipart {
-            continue;
-        }
+        // Every payload gets an InputFileCollect impl (empty when it
+        // carries no files) so Client::call can uniformly inspect
+        // payloads for upload files.
         let (prefix_param, param) = if stmts.is_empty() {
             ("_prefix", "_out")
         } else {
@@ -2656,6 +2668,14 @@ mod tests {
         );
         assert!(lib.contains("pub fn call_multipart<P>("), "{lib}");
         assert!(lib.contains("missing ok"), "{lib}");
+        assert!(
+            lib.contains("payload carries upload files; use call_multipart"),
+            "{lib}"
+        );
+        assert!(
+            lib.contains("impl InputFileCollect for GetMe"),
+            "every payload gets a collect impl: {lib}"
+        );
     }
 
     #[test]

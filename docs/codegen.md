@@ -142,7 +142,9 @@ Expressiveness gaps found while building the first backend:
   implementing `Requester` (payloads built via `new(...)`, dispatched
   through the caller's `Transport` — authentication and HTTP are the
   transport's, generated code never sees tokens — with `{ok,result}` /
-  error-envelope decoding into `CallError`). No `Into` conversions.
+  error-envelope decoding into `CallError`; JSON `call()` rejects
+  payloads carrying Path/Bytes uploads, which must use
+  `call_multipart`). No `Into` conversions.
   Multipart support is collection/form-level:
   multipart payloads implement `MultipartPayload` (which extends
   `InputFileCollect`) and expose `files()` returning every contained
