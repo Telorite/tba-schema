@@ -18,7 +18,7 @@ unsafe_code = "forbid"
 [dependencies]
 clap = { version = "=4.5.32", features = ["derive"] }
 serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = { version = "=1.0.145", features = ["arbitrary_precision"] }
 
 [dev-dependencies]
-serde_json = { version = "=1.0.145", features = ["arbitrary_precision"] }
 jsonschema = { version = "=0.33.0", default-features = false }

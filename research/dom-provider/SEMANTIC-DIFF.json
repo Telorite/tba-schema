@@ -1,0 +1,6102 @@
+{
+ "predecessor_sha256": "cee05859ddd9606ceec28549ccaa227123703b6229e006582111cb2bae116153",
+ "successor_sha256": "0c4fb41e7cf8c01a8829870ad76f60fde86b4b13a180db16d156cfec5d67685b",
+ "counts": {
+  "objects": 426,
+  "methods": 194,
+  "changed_facts": 242,
+  "by_category": {
+   "bounds-captured": 43,
+   "default-captured": 3,
+   "discriminator-const": 184,
+   "enum+default-captured": 1,
+   "enum-value-captured": 2,
+   "false-enum-removed": 2,
+   "numeric-enum-arithmetic": 4,
+   "sentinel-zero": 2,
+   "union-form-preserved": 1
+  },
+  "diagnostics_added": 24,
+  "diagnostics_removed": 0
+ },
+ "positive_controls": {
+  "bool_default_true_predecessor": 209,
+  "bool_default_true_successor": 210,
+  "objects_predecessor": 426,
+  "objects_successor": 426,
+  "methods_predecessor": 194,
+  "methods_successor": 194
+ },
+ "changes": [
+  {
+   "field": "AffiliateInfo.nanostar_amount",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 999999999,
+    "min": -999999999,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. The number of 1/1000000000 shares of Telegram Stars received by the affiliate; from -999999999 to 999999999; can be negative for refunds"
+  },
+  {
+   "field": "BackgroundFillFreeformGradient.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "freeform_gradient",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "freeform_gradient",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "freeform_gradient"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the background fill, always “freeform_gradient”"
+  },
+  {
+   "field": "BackgroundFillGradient.rotation_angle",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 359,
+    "min": 0,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Clockwise rotation angle of the background fill in degrees; 0-359"
+  },
+  {
+   "field": "BackgroundFillGradient.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "gradient",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "gradient",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "gradient"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the background fill, always “gradient”"
+  },
+  {
+   "field": "BackgroundFillSolid.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "solid",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "solid",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "solid"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the background fill, always “solid”"
+  },
+  {
+   "field": "BackgroundTypeChatTheme.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "chat_theme",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "chat_theme",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "chat_theme"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the background, always “chat_theme”"
+  },
+  {
+   "field": "BackgroundTypeFill.dark_theme_dimming",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 100,
+    "min": 0,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Dimming of the background in dark themes, as a percentage; 0-100"
+  },
+  {
+   "field": "BackgroundTypeFill.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "fill",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "fill",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "fill"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the background, always “fill”"
+  },
+  {
+   "field": "BackgroundTypePattern.intensity",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 100,
+    "min": 0,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Intensity of the pattern when it is shown above the filled background; 0-100"
+  },
+  {
+   "field": "BackgroundTypePattern.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "pattern",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "pattern",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "pattern"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the background, always “pattern”"
+  },
+  {
+   "field": "BackgroundTypeWallpaper.dark_theme_dimming",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 100,
+    "min": 0,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Dimming of the background in dark themes, as a percentage; 0-100"
+  },
+  {
+   "field": "BackgroundTypeWallpaper.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "wallpaper",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "wallpaper",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "wallpaper"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the background, always “wallpaper”"
+  },
+  {
+   "field": "Birthdate.day",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 31,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Day of the user's birth; 1-31"
+  },
+  {
+   "field": "Birthdate.month",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 12,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Month of the user's birth; 1-12"
+  },
+  {
+   "field": "BotCommandScopeAllChatAdministrators.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "all_chat_administrators",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "all_chat_administrators",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "all_chat_administrators"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Scope type, must be all_chat_administrators"
+  },
+  {
+   "field": "BotCommandScopeAllGroupChats.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "all_group_chats",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "all_group_chats",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "all_group_chats"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Scope type, must be all_group_chats"
+  },
+  {
+   "field": "BotCommandScopeAllPrivateChats.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "all_private_chats",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "all_private_chats",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "all_private_chats"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Scope type, must be all_private_chats"
+  },
+  {
+   "field": "BotCommandScopeChat.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "chat",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "chat",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "chat"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Scope type, must be chat"
+  },
+  {
+   "field": "BotCommandScopeChatAdministrators.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "chat_administrators",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "chat_administrators",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "chat_administrators"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Scope type, must be chat_administrators"
+  },
+  {
+   "field": "BotCommandScopeChatMember.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "chat_member",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "chat_member",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "chat_member"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Scope type, must be chat_member"
+  },
+  {
+   "field": "BotCommandScopeDefault.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "default",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "default",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "default"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Scope type, must be default"
+  },
+  {
+   "field": "BusinessOpeningHoursInterval.closing_minute",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 11520,
+    "min": 0,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "The minute's sequence number in a week, starting on Monday, marking the end of the time interval during which the business is open; 0 - 8 * 24 * 60"
+  },
+  {
+   "field": "BusinessOpeningHoursInterval.opening_minute",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 10080,
+    "min": 0,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "The minute's sequence number in a week, starting on Monday, marking the start of the time interval during which the business is open; 0 - 7 * 24 * 60"
+  },
+  {
+   "field": "ChatBoostSourceGiftCode.source",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "gift_code",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "gift_code",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "gift_code"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Source of the boost, always “gift_code”"
+  },
+  {
+   "field": "ChatBoostSourceGiveaway.source",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "giveaway",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "giveaway",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "giveaway"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Source of the boost, always “giveaway”"
+  },
+  {
+   "field": "ChatBoostSourcePremium.source",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "premium",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "premium",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "premium"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Source of the boost, always “premium”"
+  },
+  {
+   "field": "ChatInviteLink.member_limit",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 99999,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. The maximum number of users that can be members of the chat simultaneously after joining the chat via this invite link; 1-99999"
+  },
+  {
+   "field": "ChatMemberAdministrator.status",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "administrator",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "administrator",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "administrator"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "The member's status in the chat, always “administrator”"
+  },
+  {
+   "field": "ChatMemberBanned.status",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "kicked",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "kicked",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "kicked"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "The member's status in the chat, always “kicked”"
+  },
+  {
+   "field": "ChatMemberLeft.status",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "left",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "left",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "left"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "The member's status in the chat, always “left”"
+  },
+  {
+   "field": "ChatMemberMember.status",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "member",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "member",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "member"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "The member's status in the chat, always “member”"
+  },
+  {
+   "field": "ChatMemberOwner.status",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "creator",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "creator",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "creator"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "The member's status in the chat, always “creator”"
+  },
+  {
+   "field": "ChatMemberRestricted.status",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "restricted",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "restricted",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "restricted"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "The member's status in the chat, always “restricted”"
+  },
+  {
+   "field": "ChatShareThemeEmoji.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "emoji",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "emoji",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "emoji"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the theme, always “emoji”"
+  },
+  {
+   "field": "ChatShareThemeUniqueGift.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "unique_gift",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "unique_gift",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "unique_gift"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the theme, always “unique_gift”"
+  },
+  {
+   "field": "EmojiTypeCustomEmoji.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "custom_emoji",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "custom_emoji",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "custom_emoji"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the emoji, always “custom_emoji”"
+  },
+  {
+   "field": "EmojiTypeEmoji.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "emoji",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "emoji",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "emoji"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the emoji, always “emoji”"
+  },
+  {
+   "field": "InaccessibleMessage.date",
+   "category": "sentinel-zero",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": [
+     0
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Always 0. The field can be used to differentiate regular and inaccessible messages."
+  },
+  {
+   "field": "InlineQuery.query",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "string",
+    "max_len": 256,
+    "min_len": null,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Text of the query (up to 256 characters)"
+  },
+  {
+   "field": "InlineQueryResultArticle.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "article",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "article",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "article"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the result, must be article"
+  },
+  {
+   "field": "InlineQueryResultAudio.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "audio",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "audio",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "audio"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the result, must be audio"
+  },
+  {
+   "field": "InlineQueryResultCachedAudio.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "audio",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "audio",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "audio"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the result, must be audio"
+  },
+  {
+   "field": "InlineQueryResultCachedDocument.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "document",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "document",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "document"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the result, must be document"
+  },
+  {
+   "field": "InlineQueryResultCachedGif.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "gif",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "gif",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "gif"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the result, must be gif"
+  },
+  {
+   "field": "InlineQueryResultCachedMpeg4Gif.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "mpeg4_gif",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "mpeg4_gif",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "mpeg4_gif"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the result, must be mpeg4_gif"
+  },
+  {
+   "field": "InlineQueryResultCachedPhoto.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "photo",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "photo",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "photo"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the result, must be photo"
+  },
+  {
+   "field": "InlineQueryResultCachedSticker.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "sticker",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "sticker",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "sticker"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the result, must be sticker"
+  },
+  {
+   "field": "InlineQueryResultCachedVideo.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "video",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "video",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "video"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the result, must be video"
+  },
+  {
+   "field": "InlineQueryResultCachedVoice.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "voice",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "voice",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "voice"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the result, must be voice"
+  },
+  {
+   "field": "InlineQueryResultContact.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "contact",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "contact",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "contact"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the result, must be contact"
+  },
+  {
+   "field": "InlineQueryResultDocument.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "document",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "document",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "document"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the result, must be document"
+  },
+  {
+   "field": "InlineQueryResultGame.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "game",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "game",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "game"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the result, must be game"
+  },
+  {
+   "field": "InlineQueryResultGif.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "gif",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "gif",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "gif"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the result, must be gif"
+  },
+  {
+   "field": "InlineQueryResultLocation.heading",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 360,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if specified."
+  },
+  {
+   "field": "InlineQueryResultLocation.proximity_alert_radius",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 100000,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. For live locations, a maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified."
+  },
+  {
+   "field": "InlineQueryResultLocation.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "location",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "location",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "location"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the result, must be location"
+  },
+  {
+   "field": "InlineQueryResultMpeg4Gif.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "mpeg4_gif",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "mpeg4_gif",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "mpeg4_gif"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the result, must be mpeg4_gif"
+  },
+  {
+   "field": "InlineQueryResultPhoto.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "photo",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "photo",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "photo"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the result, must be photo"
+  },
+  {
+   "field": "InlineQueryResultVenue.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "venue",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "venue",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "venue"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the result, must be venue"
+  },
+  {
+   "field": "InlineQueryResultVideo.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "video",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "video",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "video"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the result, must be video"
+  },
+  {
+   "field": "InlineQueryResultVoice.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "voice",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "voice",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "voice"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the result, must be voice"
+  },
+  {
+   "field": "InputLocationMessageContent.heading",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 360,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if specified."
+  },
+  {
+   "field": "InputLocationMessageContent.proximity_alert_radius",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 100000,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. For live locations, a maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified."
+  },
+  {
+   "field": "InputMediaAnimation.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "animation",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "animation",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "animation"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the media, must be animation"
+  },
+  {
+   "field": "InputMediaAudio.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "audio",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "audio",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "audio"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the media, must be audio"
+  },
+  {
+   "field": "InputMediaDocument.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "document",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "document",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "document"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the media, must be document"
+  },
+  {
+   "field": "InputMediaLink.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "link",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "link",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "link"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the media, must be link"
+  },
+  {
+   "field": "InputMediaLivePhoto.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "live_photo",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "live_photo",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "live_photo"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the media, must be live_photo"
+  },
+  {
+   "field": "InputMediaLocation.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "location",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "location",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "location"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the media, must be location"
+  },
+  {
+   "field": "InputMediaPhoto.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "photo",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "photo",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "photo"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the media, must be photo"
+  },
+  {
+   "field": "InputMediaSticker.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "sticker",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "sticker",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "sticker"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the media, must be sticker"
+  },
+  {
+   "field": "InputMediaVenue.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "venue",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "venue",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "venue"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the media, must be venue"
+  },
+  {
+   "field": "InputMediaVideo.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "video",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "video",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "video"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the media, must be video"
+  },
+  {
+   "field": "InputMediaVoiceNote.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "voice_note",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "voice_note",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "voice_note"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the media, must be voice_note"
+  },
+  {
+   "field": "InputPaidMediaLivePhoto.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "live_photo",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "live_photo",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "live_photo"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the media, must be live_photo"
+  },
+  {
+   "field": "InputPaidMediaPhoto.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "photo",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "photo",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "photo"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the media, must be photo"
+  },
+  {
+   "field": "InputPaidMediaVideo.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "video",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "video",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "video"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the media, must be video"
+  },
+  {
+   "field": "InputProfilePhotoAnimated.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "animated",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "animated",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "animated"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the profile photo, must be animated"
+  },
+  {
+   "field": "InputProfilePhotoStatic.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "static",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "static",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "static"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the profile photo, must be static"
+  },
+  {
+   "field": "InputRichBlockAnchor.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "anchor",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "anchor",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "anchor"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “anchor”"
+  },
+  {
+   "field": "InputRichBlockAnimation.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "animation",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "animation",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "animation"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “animation”"
+  },
+  {
+   "field": "InputRichBlockAudio.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "audio",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "audio",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "audio"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “audio”"
+  },
+  {
+   "field": "InputRichBlockBlockQuotation.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "blockquote",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "blockquote",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "blockquote"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “blockquote”"
+  },
+  {
+   "field": "InputRichBlockButtons.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "buttons",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "buttons",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "buttons"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “buttons”"
+  },
+  {
+   "field": "InputRichBlockCollage.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "collage",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "collage",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "collage"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “collage”"
+  },
+  {
+   "field": "InputRichBlockDetails.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "details",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "details",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "details"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “details”"
+  },
+  {
+   "field": "InputRichBlockDivider.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "divider",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "divider",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "divider"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “divider”"
+  },
+  {
+   "field": "InputRichBlockDocument.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "document",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "document",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "document"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “document”"
+  },
+  {
+   "field": "InputRichBlockExpandableBlockQuotation.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "expandable_blockquote",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "expandable_blockquote",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "expandable_blockquote"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “expandable_blockquote”"
+  },
+  {
+   "field": "InputRichBlockFooter.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "footer",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "footer",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "footer"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “footer”"
+  },
+  {
+   "field": "InputRichBlockList.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "list",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "list",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "list"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “list”"
+  },
+  {
+   "field": "InputRichBlockListItem.type",
+   "category": "enum-value-captured",
+   "before_type": {
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "a",
+     "A",
+     "i",
+     "I"
+    ]
+   },
+   "after_type": {
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "a",
+     "A",
+     "i",
+     "I",
+     "1"
+    ]
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. For ordered lists, the type of the item label; must be one of “a” for lowercase letters, “A” for uppercase letters, “i” for lowercase Roman numerals, “I” for uppercase Roman numerals, or “1” for decimal numbers"
+  },
+  {
+   "field": "InputRichBlockMap.height",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 10000,
+    "min": 0,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. Map height; 0-10000"
+  },
+  {
+   "field": "InputRichBlockMap.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "map",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "map",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "map"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “map”"
+  },
+  {
+   "field": "InputRichBlockMap.width",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 10000,
+    "min": 0,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. Map width; 0-10000"
+  },
+  {
+   "field": "InputRichBlockMap.zoom",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 24,
+    "min": 0,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. Map zoom level; 0-24"
+  },
+  {
+   "field": "InputRichBlockMathematicalExpression.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "mathematical_expression",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "mathematical_expression",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "mathematical_expression"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “mathematical_expression”"
+  },
+  {
+   "field": "InputRichBlockParagraph.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "paragraph",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "paragraph",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "paragraph"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “paragraph”"
+  },
+  {
+   "field": "InputRichBlockPhoto.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "photo",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "photo",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "photo"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “photo”"
+  },
+  {
+   "field": "InputRichBlockPreformatted.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "pre",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "pre",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "pre"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “pre”"
+  },
+  {
+   "field": "InputRichBlockPullQuotation.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "pullquote",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "pullquote",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "pullquote"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “pullquote”"
+  },
+  {
+   "field": "InputRichBlockSectionHeading.size",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 6,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest"
+  },
+  {
+   "field": "InputRichBlockSectionHeading.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "heading",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "heading",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "heading"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “heading”"
+  },
+  {
+   "field": "InputRichBlockSlideshow.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "slideshow",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "slideshow",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "slideshow"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “slideshow”"
+  },
+  {
+   "field": "InputRichBlockTable.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "table",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "table",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "table"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “table”"
+  },
+  {
+   "field": "InputRichBlockThinking.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "thinking",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "thinking",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "thinking"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “thinking”"
+  },
+  {
+   "field": "InputRichBlockVideo.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "video",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "video",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "video"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “video”"
+  },
+  {
+   "field": "InputRichBlockVoiceNote.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "voice_note",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "voice_note",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "voice_note"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “voice_note”"
+  },
+  {
+   "field": "InputStoryContentPhoto.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "photo",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "photo",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "photo"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the content, must be photo"
+  },
+  {
+   "field": "InputStoryContentVideo.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "video",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "video",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "video"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the content, must be video"
+  },
+  {
+   "field": "InputWidgetMessageContent.height",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 600,
+    "min": 50,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. Height of the widget in logical pixels; omit if the height of the widget isn't fixed. The height is clamped by the app to the range 50-600."
+  },
+  {
+   "field": "KeyboardButtonRequestManagedBot.suggested_username",
+   "category": "false-enum-removed",
+   "before_type": {
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "game",
+     "gay",
+     "bot"
+    ]
+   },
+   "after_type": {
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. Suggested username for the bot. The username must end with “bot”. If the user creating the bot has a Telegram Premium subscription, then the username can also end with “agent”, “ai”, “app”, “game”, or “gay”; in this case, the username will be assigned to the bot as a secondary username, and a regular username ending with “bot” will be assigned to the bot automatically."
+  },
+  {
+   "field": "KeyboardButtonRequestUsers.max_quantity",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": 1,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": 1,
+    "kind": "integer",
+    "max": 10,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. The maximum number of users to be selected; 1-10. Defaults to 1."
+  },
+  {
+   "field": "Location.heading",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 360,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. The direction in which user is moving, in degrees; 1-360. For active live locations only."
+  },
+  {
+   "field": "MenuButtonCommands.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "commands",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "commands",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "commands"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the button, must be commands"
+  },
+  {
+   "field": "MenuButtonDefault.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "default",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "default",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "default"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the button, must be default"
+  },
+  {
+   "field": "MenuButtonWebApp.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "web_app",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "web_app",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "web_app"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the button, must be web_app"
+  },
+  {
+   "field": "MessageOriginChannel.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "channel",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "channel",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "channel"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the message origin, always “channel”"
+  },
+  {
+   "field": "MessageOriginChat.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "chat",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "chat",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "chat"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the message origin, always “chat”"
+  },
+  {
+   "field": "MessageOriginHiddenUser.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "hidden_user",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "hidden_user",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "hidden_user"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the message origin, always “hidden_user”"
+  },
+  {
+   "field": "MessageOriginUser.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "user",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "user",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "user"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the message origin, always “user”"
+  },
+  {
+   "field": "OwnedGiftRegular.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "regular",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "regular",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "regular"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the gift, always “regular”"
+  },
+  {
+   "field": "OwnedGiftUnique.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "unique",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "unique",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "unique"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the gift, always “unique”"
+  },
+  {
+   "field": "PaidMediaLivePhoto.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "live_photo",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "live_photo",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "live_photo"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the paid media, always “live_photo”"
+  },
+  {
+   "field": "PaidMediaPhoto.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "photo",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "photo",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "photo"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the paid media, always “photo”"
+  },
+  {
+   "field": "PaidMediaPreview.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "preview",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "preview",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "preview"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the paid media, always “preview”"
+  },
+  {
+   "field": "PaidMediaVideo.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "video",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "video",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "video"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the paid media, always “video”"
+  },
+  {
+   "field": "PassportElementErrorDataField.source",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "data",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "data",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "data"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Error source, must be data"
+  },
+  {
+   "field": "PassportElementErrorFile.source",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "file",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "file",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "file"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Error source, must be file"
+  },
+  {
+   "field": "PassportElementErrorFiles.source",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "files",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "files",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "files"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Error source, must be files"
+  },
+  {
+   "field": "PassportElementErrorFrontSide.source",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "front_side",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "front_side",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "front_side"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Error source, must be front_side"
+  },
+  {
+   "field": "PassportElementErrorReverseSide.source",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "reverse_side",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "reverse_side",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "reverse_side"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Error source, must be reverse_side"
+  },
+  {
+   "field": "PassportElementErrorSelfie.source",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "selfie",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "selfie",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "selfie"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Error source, must be selfie"
+  },
+  {
+   "field": "PassportElementErrorTranslationFile.source",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "translation_file",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "translation_file",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "translation_file"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Error source, must be translation_file"
+  },
+  {
+   "field": "PassportElementErrorTranslationFiles.source",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "translation_files",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "translation_files",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "translation_files"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Error source, must be translation_files"
+  },
+  {
+   "field": "PassportElementErrorUnspecified.source",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "unspecified",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "unspecified",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "unspecified"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Error source, must be unspecified"
+  },
+  {
+   "field": "ReactionTypeCustomEmoji.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "custom_emoji",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "custom_emoji",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "custom_emoji"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the reaction, always “custom_emoji”"
+  },
+  {
+   "field": "ReactionTypeEmoji.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "emoji",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "emoji",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "emoji"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the reaction, always “emoji”"
+  },
+  {
+   "field": "ReactionTypePaid.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "paid",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "paid",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "paid"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the reaction, always “paid”"
+  },
+  {
+   "field": "RefundedPayment.currency",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "XTR",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "XTR",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "XTR"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Three-letter ISO 4217 currency code, or “XTR” for payments in Telegram Stars. Currently, always “XTR”."
+  },
+  {
+   "field": "RevenueWithdrawalStateFailed.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "failed",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "failed",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "failed"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the state, always “failed”"
+  },
+  {
+   "field": "RevenueWithdrawalStatePending.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "pending",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "pending",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "pending"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the state, always “pending”"
+  },
+  {
+   "field": "RevenueWithdrawalStateSucceeded.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "succeeded",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "succeeded",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "succeeded"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the state, always “succeeded”"
+  },
+  {
+   "field": "RichBlockAnchor.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "anchor",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "anchor",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "anchor"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “anchor”"
+  },
+  {
+   "field": "RichBlockAnimation.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "animation",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "animation",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "animation"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “animation”"
+  },
+  {
+   "field": "RichBlockAudio.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "audio",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "audio",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "audio"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “audio”"
+  },
+  {
+   "field": "RichBlockBlockQuotation.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "blockquote",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "blockquote",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "blockquote"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “blockquote”"
+  },
+  {
+   "field": "RichBlockButtons.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "buttons",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "buttons",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "buttons"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “buttons”"
+  },
+  {
+   "field": "RichBlockCollage.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "collage",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "collage",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "collage"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “collage”"
+  },
+  {
+   "field": "RichBlockDetails.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "details",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "details",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "details"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “details”"
+  },
+  {
+   "field": "RichBlockDivider.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "divider",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "divider",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "divider"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “divider”"
+  },
+  {
+   "field": "RichBlockDocument.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "document",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "document",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "document"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “document”"
+  },
+  {
+   "field": "RichBlockExpandableBlockQuotation.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "expandable_blockquote",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "expandable_blockquote",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "expandable_blockquote"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “expandable_blockquote”"
+  },
+  {
+   "field": "RichBlockFooter.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "footer",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "footer",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "footer"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “footer”"
+  },
+  {
+   "field": "RichBlockList.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "list",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "list",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "list"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “list”"
+  },
+  {
+   "field": "RichBlockListItem.type",
+   "category": "enum-value-captured",
+   "before_type": {
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "a",
+     "A",
+     "i",
+     "I"
+    ]
+   },
+   "after_type": {
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "a",
+     "A",
+     "i",
+     "I",
+     "1"
+    ]
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. For ordered lists, the type of the item label; must be one of “a” for lowercase letters, “A” for uppercase letters, “i” for lowercase Roman numerals, “I” for uppercase Roman numerals, or “1” for decimal numbers"
+  },
+  {
+   "field": "RichBlockMap.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "map",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "map",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "map"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “map”"
+  },
+  {
+   "field": "RichBlockMathematicalExpression.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "mathematical_expression",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "mathematical_expression",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "mathematical_expression"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “mathematical_expression”"
+  },
+  {
+   "field": "RichBlockParagraph.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "paragraph",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "paragraph",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "paragraph"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “paragraph”"
+  },
+  {
+   "field": "RichBlockPhoto.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "photo",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "photo",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "photo"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “photo”"
+  },
+  {
+   "field": "RichBlockPreformatted.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "pre",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "pre",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "pre"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “pre”"
+  },
+  {
+   "field": "RichBlockPullQuotation.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "pullquote",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "pullquote",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "pullquote"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “pullquote”"
+  },
+  {
+   "field": "RichBlockSectionHeading.size",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 6,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest"
+  },
+  {
+   "field": "RichBlockSectionHeading.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "heading",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "heading",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "heading"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “heading”"
+  },
+  {
+   "field": "RichBlockSlideshow.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "slideshow",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "slideshow",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "slideshow"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “slideshow”"
+  },
+  {
+   "field": "RichBlockTable.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "table",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "table",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "table"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “table”"
+  },
+  {
+   "field": "RichBlockThinking.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "thinking",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "thinking",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "thinking"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “thinking”"
+  },
+  {
+   "field": "RichBlockVideo.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "video",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "video",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "video"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “video”"
+  },
+  {
+   "field": "RichBlockVoiceNote.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "voice_note",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "voice_note",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "voice_note"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the block, always “voice_note”"
+  },
+  {
+   "field": "RichText",
+   "category": "union-form-preserved",
+   "before_type": {
+    "items": [
+     {
+      "kind": "reference",
+      "name": "RichTextBold"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextItalic"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextUnderline"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextStrikethrough"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextSpoiler"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextDateTime"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextTextMention"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextSubscript"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextSuperscript"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextMarked"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextCode"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextCustomEmoji"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextMathematicalExpression"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextUrl"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextEmailAddress"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextPhoneNumber"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextBankCardNumber"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextTonAddress"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextMention"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextHashtag"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextCashtag"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextBotCommand"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextButton"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextAnchor"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextAnchorLink"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextReference"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextReferenceLink"
+     }
+    ],
+    "kind": "elements"
+   },
+   "after_type": {
+    "items": [
+     {
+      "default": null,
+      "kind": "string",
+      "max_len": null,
+      "min_len": null,
+      "one_of": []
+     },
+     {
+      "items": {
+       "kind": "reference",
+       "name": "RichText"
+      },
+      "kind": "array"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextBold"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextItalic"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextUnderline"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextStrikethrough"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextSpoiler"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextDateTime"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextTextMention"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextSubscript"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextSuperscript"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextMarked"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextCode"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextCustomEmoji"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextMathematicalExpression"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextUrl"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextEmailAddress"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextPhoneNumber"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextBankCardNumber"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextTonAddress"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextMention"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextHashtag"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextCashtag"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextBotCommand"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextButton"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextAnchor"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextAnchorLink"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextReference"
+     },
+     {
+      "kind": "reference",
+      "name": "RichTextReferenceLink"
+     }
+    ],
+    "kind": "elements"
+   },
+   "before_required": null,
+   "after_required": null,
+   "description": "This object represents a rich formatted text. Currently, it can be either a String for plain text, an Array of RichText, or any of the following types:\n\nRichTextBold\nRichTextItalic\nRichTextUnderline\nRichTextStrikethrough\nRichTextSpoiler\nRichTextDateTime\nRichTextTextMention\nRichTextSubscript\nRichTextSuperscript\nRichTextMarked\nRichTextCode\nRichTextCustomEmoji\nRichTextMathematicalExpression\nRichTextUrl\nRichTextEmailAddress\nRichTextPhoneNumber\nRichTextBankCardNumber\nRichTextTonAddress\nRichTextMention\nRichTextHashtag\nRichTextCashtag\nRichTextBotCommand\nRichTextButton\nRichTextAnchor\nRichTextAnchorLink\nRichTextReference\nRichTextReferenceLink\n"
+  },
+  {
+   "field": "RichTextAnchor.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "anchor",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "anchor",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "anchor"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “anchor”"
+  },
+  {
+   "field": "RichTextAnchorLink.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "anchor_link",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "anchor_link",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "anchor_link"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “anchor_link”"
+  },
+  {
+   "field": "RichTextBankCardNumber.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "bank_card_number",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "bank_card_number",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "bank_card_number"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “bank_card_number”"
+  },
+  {
+   "field": "RichTextBold.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "bold",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "bold",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "bold"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “bold”"
+  },
+  {
+   "field": "RichTextBotCommand.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "bot_command",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "bot_command",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "bot_command"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “bot_command”"
+  },
+  {
+   "field": "RichTextButton.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "button",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "button",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "button"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “button”"
+  },
+  {
+   "field": "RichTextCashtag.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "cashtag",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "cashtag",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "cashtag"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “cashtag”"
+  },
+  {
+   "field": "RichTextCode.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "code",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "code",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "code"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “code”"
+  },
+  {
+   "field": "RichTextCustomEmoji.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "custom_emoji",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "custom_emoji",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "custom_emoji"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “custom_emoji”"
+  },
+  {
+   "field": "RichTextDateTime.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "date_time",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "date_time",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "date_time"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “date_time”"
+  },
+  {
+   "field": "RichTextEmailAddress.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "email_address",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "email_address",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "email_address"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “email_address”"
+  },
+  {
+   "field": "RichTextHashtag.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "hashtag",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "hashtag",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "hashtag"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “hashtag”"
+  },
+  {
+   "field": "RichTextItalic.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "italic",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "italic",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "italic"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “italic”"
+  },
+  {
+   "field": "RichTextMarked.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "marked",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "marked",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "marked"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “marked”"
+  },
+  {
+   "field": "RichTextMathematicalExpression.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "mathematical_expression",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "mathematical_expression",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "mathematical_expression"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “mathematical_expression”"
+  },
+  {
+   "field": "RichTextMention.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "mention",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "mention",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "mention"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “mention”"
+  },
+  {
+   "field": "RichTextPhoneNumber.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "phone_number",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "phone_number",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "phone_number"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “phone_number”"
+  },
+  {
+   "field": "RichTextReference.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "reference",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "reference",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "reference"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “reference”"
+  },
+  {
+   "field": "RichTextReferenceLink.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "reference_link",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "reference_link",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "reference_link"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “reference_link”"
+  },
+  {
+   "field": "RichTextSpoiler.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "spoiler",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "spoiler",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "spoiler"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “spoiler”"
+  },
+  {
+   "field": "RichTextStrikethrough.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "strikethrough",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "strikethrough",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "strikethrough"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “strikethrough”"
+  },
+  {
+   "field": "RichTextSubscript.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "subscript",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "subscript",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "subscript"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “subscript”"
+  },
+  {
+   "field": "RichTextSuperscript.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "superscript",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "superscript",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "superscript"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “superscript”"
+  },
+  {
+   "field": "RichTextTextMention.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "text_mention",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "text_mention",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "text_mention"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “text_mention”"
+  },
+  {
+   "field": "RichTextTonAddress.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "ton_address",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "ton_address",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "ton_address"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “ton_address”"
+  },
+  {
+   "field": "RichTextUnderline.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "underline",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "underline",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "underline"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “underline”"
+  },
+  {
+   "field": "RichTextUrl.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "url",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "url",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "url"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the rich text, always “url”"
+  },
+  {
+   "field": "StarAmount.nanostar_amount",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 999999999,
+    "min": -999999999,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. The number of 1/1000000000 shares of Telegram Stars; from -999999999 to 999999999; can be negative if and only if amount is non-positive"
+  },
+  {
+   "field": "StarTransaction.nanostar_amount",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 999999999,
+    "min": 0,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Optional. The number of 1/1000000000 shares of Telegram Stars transferred by the transaction; from 0 to 999999999"
+  },
+  {
+   "field": "StoryAreaTypeLink.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "link",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "link",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "link"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the area, always “link”"
+  },
+  {
+   "field": "StoryAreaTypeLocation.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "location",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "location",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "location"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the area, always “location”"
+  },
+  {
+   "field": "StoryAreaTypeSuggestedReaction.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "suggested_reaction",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "suggested_reaction",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "suggested_reaction"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the area, always “suggested_reaction”"
+  },
+  {
+   "field": "StoryAreaTypeUniqueGift.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "unique_gift",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "unique_gift",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "unique_gift"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the area, always “unique_gift”"
+  },
+  {
+   "field": "StoryAreaTypeWeather.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "weather",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "weather",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "weather"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the area, always “weather”"
+  },
+  {
+   "field": "TransactionPartnerAffiliateProgram.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "affiliate_program",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "affiliate_program",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "affiliate_program"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the transaction partner, always “affiliate_program”"
+  },
+  {
+   "field": "TransactionPartnerChat.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "chat",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "chat",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "chat"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the transaction partner, always “chat”"
+  },
+  {
+   "field": "TransactionPartnerFragment.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "fragment",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "fragment",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "fragment"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the transaction partner, always “fragment”"
+  },
+  {
+   "field": "TransactionPartnerOther.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "other",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "other",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "other"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the transaction partner, always “other”"
+  },
+  {
+   "field": "TransactionPartnerTelegramAds.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "telegram_ads",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "telegram_ads",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "telegram_ads"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the transaction partner, always “telegram_ads”"
+  },
+  {
+   "field": "TransactionPartnerTelegramApi.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "telegram_api",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "telegram_api",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "telegram_api"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the transaction partner, always “telegram_api”"
+  },
+  {
+   "field": "TransactionPartnerUser.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "user",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "user",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "user"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the transaction partner, always “user”"
+  },
+  {
+   "field": "VideoQuality.codec",
+   "category": "false-enum-removed",
+   "before_type": {
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "h265",
+     "av01"
+    ]
+   },
+   "after_type": {
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Codec that was used to encode the video, for example, “h264”, “h265”, or “av01”"
+  },
+  {
+   "field": "WidgetQueryTypeData.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "data",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "data",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "data"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the query, always “data”"
+  },
+  {
+   "field": "WidgetQueryTypeSentTransaction.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "sent_transaction",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "sent_transaction",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "sent_transaction"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the query, always “sent_transaction”"
+  },
+  {
+   "field": "WidgetQueryTypeSignData.type",
+   "category": "discriminator-const",
+   "before_type": {
+    "default": "sign_data",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": []
+   },
+   "after_type": {
+    "const": "sign_data",
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "sign_data"
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Type of the query, always “sign_data”"
+  },
+  {
+   "field": "createChatInviteLink.member_limit",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 99999,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "The maximum number of users that can be members of the chat simultaneously after joining the chat via this invite link; 1-99999"
+  },
+  {
+   "field": "createChatSubscriptionInviteLink.subscription_period",
+   "category": "numeric-enum-arithmetic",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": [
+     2592000
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "The number of seconds the subscription will be active for before the next payment. Currently, it must always be 2592000 (30 days)."
+  },
+  {
+   "field": "createChatSubscriptionInviteLink.subscription_price",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 10000,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "The amount of Telegram Stars a user must pay initially and after each subsequent subscription period to be a member of the chat; 1-10000"
+  },
+  {
+   "field": "createInvoiceLink.subscription_period",
+   "category": "numeric-enum-arithmetic",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": [
+     2592000
+    ]
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "The number of seconds the subscription will be active for before the next payment. The currency must be set to “XTR” (Telegram Stars) if the parameter is used. Currently, it must always be 2592000 (30 days) if specified. Any number of subscriptions can be active for a given bot at the same time, including multiple concurrent subscriptions from the same user. Subscription price must no exceed 10000 Telegram Stars."
+  },
+  {
+   "field": "createNewStickerSet.sticker_type",
+   "category": "enum+default-captured",
+   "before_type": {
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "mask",
+     "custom_emoji"
+    ]
+   },
+   "after_type": {
+    "default": "regular",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "regular",
+     "mask",
+     "custom_emoji"
+    ]
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Type of stickers in the set, pass “regular”, “mask”, or “custom_emoji”. By default, a regular sticker set is created."
+  },
+  {
+   "field": "editChatInviteLink.member_limit",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 99999,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "The maximum number of users that can be members of the chat simultaneously after joining the chat via this invite link; 1-99999"
+  },
+  {
+   "field": "editMessageLiveLocation.heading",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 360,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Direction in which the user is moving, in degrees. Must be between 1 and 360 if specified."
+  },
+  {
+   "field": "editMessageLiveLocation.proximity_alert_radius",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 100000,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "The maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified."
+  },
+  {
+   "field": "editSharedWidgetData.cache_time",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": 30,
+    "kind": "integer",
+    "max": 3600,
+    "min": 5,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "The maximum amount of time in seconds that the public data of the widget may be cached client-side; 5-3600. If omitted, then the current value is kept, which is 30 by default."
+  },
+  {
+   "field": "getBusinessAccountGifts.limit",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": 100,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": 100,
+    "kind": "integer",
+    "max": 100,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "The maximum number of gifts to be returned; 1-100. Defaults to 100."
+  },
+  {
+   "field": "getChatGifts.limit",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": 100,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": 100,
+    "kind": "integer",
+    "max": 100,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "The maximum number of gifts to be returned; 1-100. Defaults to 100."
+  },
+  {
+   "field": "getUserGifts.limit",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": 100,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": 100,
+    "kind": "integer",
+    "max": 100,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "The maximum number of gifts to be returned; 1-100. Defaults to 100."
+  },
+  {
+   "field": "getUserPersonalChatMessages.limit",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 20,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "The maximum number of messages to return; 1-20"
+  },
+  {
+   "field": "postStory.active_period",
+   "category": "numeric-enum-arithmetic",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": [
+     86400
+    ]
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": [
+     21600,
+     43200,
+     86400,
+     172800
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Period after which the story is moved to the archive, in seconds; must be one of 6 * 3600, 12 * 3600, 86400, or 2 * 86400"
+  },
+  {
+   "field": "repostStory.active_period",
+   "category": "numeric-enum-arithmetic",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": [
+     86400
+    ]
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": [
+     21600,
+     43200,
+     86400,
+     172800
+    ]
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Period after which the story is moved to the archive, in seconds; must be one of 6 * 3600, 12 * 3600, 86400, or 2 * 86400"
+  },
+  {
+   "field": "sendLocation.heading",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 360,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if specified."
+  },
+  {
+   "field": "sendLocation.proximity_alert_radius",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 100000,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "For live locations, a maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified."
+  },
+  {
+   "field": "sendPaidMedia.star_count",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 25000,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "The number of Telegram Stars that must be paid to buy access to the media; 1-25000"
+  },
+  {
+   "field": "sendPoll.allows_multiple_answers",
+   "category": "default-captured",
+   "before_type": {
+    "default": null,
+    "kind": "bool"
+   },
+   "after_type": {
+    "default": false,
+    "kind": "bool"
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Pass True if the poll allows multiple answers, defaults to False"
+  },
+  {
+   "field": "sendPoll.close_date",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 2628000,
+    "min": 5,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Point in time (Unix timestamp) when the poll will be automatically closed. Must be at least 5 and no more than 2628000 seconds in the future. Can't be used together with open_period."
+  },
+  {
+   "field": "sendPoll.is_anonymous",
+   "category": "default-captured",
+   "before_type": {
+    "default": null,
+    "kind": "bool"
+   },
+   "after_type": {
+    "default": true,
+    "kind": "bool"
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "True, if the poll needs to be anonymous, defaults to True"
+  },
+  {
+   "field": "sendPoll.open_period",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 2628000,
+    "min": 5,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Amount of time in seconds the poll will be active after creation, 5-2628000. Can't be used together with close_date."
+  },
+  {
+   "field": "sendPoll.type",
+   "category": "default-captured",
+   "before_type": {
+    "default": null,
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "quiz",
+     "regular"
+    ]
+   },
+   "after_type": {
+    "default": "regular",
+    "kind": "string",
+    "max_len": null,
+    "min_len": null,
+    "one_of": [
+     "quiz",
+     "regular"
+    ]
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Poll type, “quiz” or “regular”, defaults to “regular”"
+  },
+  {
+   "field": "sendWidget.height",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 600,
+    "min": 50,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Height of the widget in logical pixels; omit if the height of the widget isn't fixed. The height is clamped by the app to the range 50-600."
+  },
+  {
+   "field": "setMySettings.inline_feedback_share_denominator",
+   "category": "sentinel-zero",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": [
+     1,
+     10,
+     100,
+     1000
+    ]
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": [
+     1,
+     10,
+     100,
+     1000,
+     0
+    ]
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "Denominator of the share of chosen inline results received by the bot; the bot receives 1 out of inline_feedback_share_denominator chosen results. Must be one of 1, 10, 100, or 1000. Pass 0 to stop receiving chosen inline results."
+  },
+  {
+   "field": "setWebhook.max_connections",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": 40,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": 40,
+    "kind": "integer",
+    "max": 100,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": false,
+   "after_required": false,
+   "description": "The maximum allowed number of simultaneous HTTPS connections to the webhook for update delivery, 1-100. Defaults to 40. Use lower values to limit the load on your bot's server, and higher values to increase your bot's throughput."
+  },
+  {
+   "field": "transferBusinessAccountStars.star_count",
+   "category": "bounds-captured",
+   "before_type": {
+    "default": null,
+    "kind": "integer",
+    "max": null,
+    "min": null,
+    "one_of": []
+   },
+   "after_type": {
+    "default": null,
+    "kind": "integer",
+    "max": 10000,
+    "min": 1,
+    "one_of": []
+   },
+   "before_required": true,
+   "after_required": true,
+   "description": "Number of Telegram Stars to transfer; 1-10000"
+  }
+ ],
+ "diagnostic_changes": {
+  "added": [
+   {
+    "field": "rotation_angle",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "AreaPosition"
+   },
+   {
+    "field": "can_edit_tag",
+    "kind": "unresolved-conditional",
+    "message": "conditional default (if) kept as prose, not a structured default",
+    "owner": "ChatPermissions"
+   },
+   {
+    "field": "can_manage_topics",
+    "kind": "unresolved-conditional",
+    "message": "conditional default (if) kept as prose, not a structured default",
+    "owner": "ChatPermissions"
+   },
+   {
+    "field": "can_react_to_messages",
+    "kind": "unresolved-conditional",
+    "message": "conditional default (if) kept as prose, not a structured default",
+    "owner": "ChatPermissions"
+   },
+   {
+    "field": "horizontal_accuracy",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "InlineQueryResultLocation"
+   },
+   {
+    "field": "horizontal_accuracy",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "InputLocationMessageContent"
+   },
+   {
+    "field": "horizontal_accuracy",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "InputMediaLocation"
+   },
+   {
+    "field": "main_frame_timestamp",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "InputProfilePhotoAnimated"
+   },
+   {
+    "field": "media",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "InputRichMessage"
+   },
+   {
+    "field": "cover_frame_timestamp",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "InputStoryContentVideo"
+   },
+   {
+    "field": "duration",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "InputStoryContentVideo"
+   },
+   {
+    "field": "horizontal_accuracy",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "Location"
+   },
+   {
+    "field": "allow_sending_without_reply",
+    "kind": "conflicting-const",
+    "message": "conflicting const candidates [\"False\", \"True\"]; keeping none",
+    "owner": "ReplyParameters"
+   },
+   {
+    "field": "allowed_updates",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "WebhookInfo"
+   },
+   {
+    "field": "scope",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "deleteMyCommands"
+   },
+   {
+    "field": "horizontal_accuracy",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "editMessageLiveLocation"
+   },
+   {
+    "field": "cache_time",
+    "kind": "unresolved-conditional",
+    "message": "conditional default (if) kept as prose, not a structured default",
+    "owner": "editSharedWidgetData"
+   },
+   {
+    "field": "scope",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "getMyCommands"
+   },
+   {
+    "field": "can_restrict_members",
+    "kind": "unresolved-conditional",
+    "message": "conditional default (for) kept as prose, not a structured default",
+    "owner": "promoteChatMember"
+   },
+   {
+    "field": "button",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "savePreparedKeyboardButton"
+   },
+   {
+    "field": "horizontal_accuracy",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "sendLocation"
+   },
+   {
+    "field": "allows_revoting",
+    "kind": "unresolved-conditional",
+    "message": "conditional default (for) kept as prose, not a structured default",
+    "owner": "sendPoll"
+   },
+   {
+    "field": "menu_button",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "setChatMenuButton"
+   },
+   {
+    "field": "scope",
+    "kind": "facts-on-unsupported-type",
+    "message": "semantic facts present but no supported type branch carries them; kept as prose",
+    "owner": "setMyCommands"
+   }
+  ],
+  "removed": []
+ }
+}

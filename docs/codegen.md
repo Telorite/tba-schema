@@ -1,0 +1,188 @@
+# IR-driven code generation (experimental)
+
+Status: first backend slice. The generator consumes the resolved contract
+derived from `research/p0/cpp/documented-ir.json` (Bot API 10.5.0) and emits
+an experimental serde types/payloads crate. It is **not** a replacement for
+the Teloxide fork's production codegen, and no generated code is committed
+as production code yet.
+
+## Pipeline
+
+```text
+documented-ir.json (evidence IR, HTML-derived)
+  -> contract::resolve      (validation: duplicates, dangling refs)
+  -> resolved Contract      (target-neutral: Ty/Field/ObjectDef/MethodDef)
+  -> codegen::emit          (structured RsType lowering, cycle-aware boxing,
+                             auxiliary enums for string-literal sets and
+                             or-types, recursive-reference detection)
+  -> backend emission       (lib.rs + report.json, deterministic)
+```
+
+The kernel (`contract` + lowering) does not depend on HTML, C++, TDLib or
+Teloxide. The first backend is Teloxide-flavoured (serde types and method
+payload structs named after the API operations), modeled on the fork's
+existing `codegen` module boundaries (schema -> lowering -> emission,
+rustfmt-style formatting) without importing fork code.
+
+Run it:
+
+```sh
+cargo build --locked --offline --bin tba-codegen
+target/debug/tba-codegen --input research/p0/cpp/documented-ir.json --out target/codegen-out
+```
+
+Exit 2 means contract validation failed (dangling references, duplicate
+names/fields). Unsupported boundaries are printed as diagnostics and listed
+in `report.json`; they are never silently dropped.
+
+## IR expressiveness audit (documented IR as generator input)
+
+What the current IR carries well:
+
+- 426 objects (387 field structs, 29 union `elements`), 194 methods with
+  typed args, `required` flags, return types, `hasMultipart`, descriptions
+  and doc links.
+- Scalar kinds (integer/string/bool/float), arrays, references, `or` types
+  (5 object-field + 136 method-arg + 7 method-return occurrences), string
+  literal sets via `one_of` (226 object-field occurrences; 234 overall),
+  integer defaults/bounds metadata and the proven `const` discriminator
+  strings (184 fields).
+- Version stamp `10.5.0` with provenance in the extractor pipeline.
+
+Expressiveness gaps found while building the first backend:
+
+- **Nullability is conflated with optionality.** `required=false` is the
+  only signal; there is no distinct nullable-vs-absent distinction in the
+  documented IR. Optional fields lower to `Option<T>` (absent-or-value),
+  which matches Telegram's JSON behaviour but cannot express
+  present-but-null if the API ever distinguishes them.
+- **10 objects have `data.kind == "unknown"`** (InputFile, CallbackGame and
+  8 event objects). Nine of them lower to explicit `serde_json::Value`
+  placeholder aliases with diagnostics — a recorded unsupported boundary,
+  not a guessed structure. `InputFile` is the exception: the backend
+  lowers it to its own enum (`FileId`/`Url`/`Path`/`Bytes`, serializing
+  path/bytes as `attach://<name>`), and generating code collects files
+  from containing types/payloads (`InputFileCollect`, `files()` on
+  multipart payloads). It is excluded from the report's
+  `unsupported_objects`/placeholder diagnostics accordingly. If an IR
+  has no `InputFile` object at all, the enum is emitted synthetically
+  (so trait/collect signatures always compile); if `InputFile` is
+  defined as a real struct/union instead, collection for it is
+  disabled and diagnosed in the report. No transport-level multipart
+  body builder is emitted yet.
+- **Union discriminators are now resolved when uniform.** If every
+  variant of an `elements` union is a reference to a struct carrying the
+  same string field with distinct `const` literals, the contract lowers
+  it as a tagged union (`#[serde(tag = ...)]`, 25 unions on the pinned
+  IR; counted in `report.tagged_unions`). Member structs consumed only
+  through tagged unions omit the tag field; members also used directly
+  or via untagged unions keep it, and the union then uses inline struct
+  variants for them. The remaining 4 unions stay untagged: MaybeInaccessibleMessage
+  (no discriminator), RichText (mixed non-reference variants),
+  InlineQueryResult (duplicate discriminator literals, diagnosed), and
+  InputMessageContent (no uniform const field).
+- **Integer literal sets are lowered to enums; bounds remain metadata.**
+  `one_of` integer sets (8 occurrences on the pinned IR) lower to
+  auxiliary enums with manual `Serialize`/`Deserialize` i64 impls
+  (non-literal values rejected) and a `value()` accessor. Min/max/length
+  constraints are preserved in the resolved contract and counted in the
+  report, but not yet lowered to validated newtypes. Integer defaults
+  and bool/string defaults
+  *are* lowered (payload `Default` impls where every field is
+  defaulted-or-optional; `report.defaults` counts every default literal
+  in the IR including method-return bool defaults, while
+  `defaults_emitted` counts only literals used in payload `Default`
+  impls and `payloads_without_default_impl` lists payloads whose
+  defaults could not be lowered).
+- **`string_alternative` is a single boolean** (KeyboardButton): the
+  alternate string representation is not lowered; diagnostic recorded.
+- **`or` types have no variant names** in the IR; the backend synthesizes
+  deterministic variant names (reference name or positional tag).
+- Float bounds/defaults are absent from the IR (`float` carries only
+  `kind`), so float constraints cannot be validated or lowered yet.
+
+## Parity status
+
+- Generated output for the full 10.5.0 documented IR **compiles as a
+  standalone crate** (`cargo check` with serde + serde_json for the
+  placeholder aliases) and generation is byte-deterministic across runs
+  and independent of output directory. Declaration order follows input
+  order (auxiliary enums in encounter order); shuffling input
+  declarations changes output order but not the emitted content set.
+- Baseline structural parity is measured by `scripts/codegen_parity.py`
+  (report committed at `research/codegen-parity-report.json`, fork commit
+  recorded inside): 403 shared type names, 194/205 fork payloads shared,
+  103 shared types and 11 shared payloads with field-name diffs.
+  Categories visible in the baseline: 34 documented objects with no
+  top-level fork type (union variants the fork folds into parent enums,
+  e.g. BotCommandScope*/ChatMember*/Input*MessageContent; macro-generated
+  fork types such as InputMedia*/RichBlock*/RichText* wrappers are
+  counted via macro-invocation parsing), wrapper newtypes and
+  renamed/flattened fields on the fork side (e.g. fork `Message` is
+  common metadata + a flattened `kind` enum whose variants carry the
+  content fields our flat struct carries directly), and our
+  generated-only defs (482: 194 return aliases, 251 auxiliary enums,
+  the `MultipartField`/`CallError` backend enums, `Client`, and those
+  34 objects).
+  No semantic parity claim is made beyond this measured baseline.
+  Wire-level payload parity is measured separately by
+  `scripts/wire_parity.py` (report at
+  `research/wire-parity-report.json`): 41 incidents over the 194 shared
+  payloads — 11 fork payloads with no IR method (either-or `*Inline`
+  splits and renames such as `KickChatMember`), 9 generated-only wire
+  fields and 21 required/optional mismatches concentrated in the
+  `EditMessage*` either-or families (the IR marks
+  `chat_id`/`message_id`/`inline_message_id` independently optional,
+  the fork splits them into two payloads each requiring one pair;
+  `GetGameHighScores`' flattened `TargetMessage` either-or counts the
+  same way). These are recorded
+  modeling divergences between the IR's either-or fields and the fork's
+  split payloads, not generator drops: every IR arg is emitted. The
+  backend now also emits
+  `Payload`/`MultipartPayload` marker traits, a `Requester` dispatch
+  trait (required-arg methods returning concrete payloads), and payload
+  `new(...)` constructors, and a synchronous `Client<T: Transport>`
+  implementing `Requester` (payloads built via `new(...)`, dispatched
+  through the caller's `Transport` — authentication and HTTP are the
+  transport's, generated code never sees tokens — with `{ok,result}` /
+  error-envelope decoding into `CallError`; JSON `call()` rejects
+  payloads carrying Path/Bytes uploads, which must use
+  `call_multipart`). No `Into` conversions.
+  Multipart support is collection/form-level:
+  multipart payloads implement `MultipartPayload` (which extends
+  `InputFileCollect`) and expose `files()` returning every contained
+  `InputFile`, plus `form_fields()` returning
+  `(field_path, MultipartField)` parts in deterministic order
+  (serialized-field map order, then file parts) — serialized non-file
+  fields as `Text` (strings unquoted, complex values JSON-encoded) and
+  one `File` part per collected Path/Bytes file under its
+  dotted/indexed field path (`photo`, `album.files[2]`); FileId/Url
+  files ride as ordinary text fields. Any top-level serialized string
+  starting with `attach://` is dropped from the text parts (it is
+  expected to be a file reference; String-typed media fields therefore
+  lose `attach://` values entirely — see the limitation below).
+  `multipart_body(boundary)` renders those parts as a byte-level
+  multipart/form-data body (reading Path variants from disk; file
+  names are the sanitized attachment basenames; failing closed on
+  invalid boundaries — RFC 2046 charset, 1–70 chars — unsafe names,
+  boundary collisions inside part content, and unreadable paths), and
+  `Client::call_multipart_auto` derives a deterministic FNV-hash
+  boundary from the payload JSON, retrying suffixed boundaries on
+  content collisions; no HTTP transport is emitted. Collection covers
+  `InputFile`-typed positions only: media fields the IR types as plain
+  `String` (e.g. `InputMedia*.media`, which may still carry
+  `attach://` references at runtime) are not collected — an IR typing
+  limitation, recorded here rather than guessed around. Known remaining
+  differences: 4 untagged unions without a uniform discriminator,
+  placeholder types for the 9 remaining unknown-kind objects.
+
+## Boundaries of what is proven
+
+- Contract validation catches dangling references, duplicate names/fields
+  and malformed union elements (retained tests).
+- Lowering preserves required/optional mapping, array/or structure and
+  string-literal sets; recursion is boxed by cycle detection over the
+  reference graph (self and mutual cycles).
+- Finite generation + compilation does not prove semantic equivalence with
+  the Bot API or with Teloxide; each future parity divergence is recorded
+  as an incident in the coverage/defect ledger process.

@@ -4,6 +4,8 @@ Independent Rust tooling for extracting, comparing and validating Telegram Bot A
 
 **Status: 0.1.1, reuse-first bootstrap / P0 research recorded; maintainer review pending.** Current public docs report Bot API 10.5, but this is not an accepted contract or a claim about cloud deployments. Official OpenAPI remains unconfirmed. P1 is blocked pending P0-07 review.
 
+On this branch (PR #2 in `Telorite/tba-schema`, `feat/cpp-provider`, not yet merged): a C++ extractor producing observed IR from pinned TDLib sources (Clang AST dumps), offline Draft 7 differential gates (synthetic corpus plus a vendored pinned official suite) green in CI, an experimental IR-driven codegen (`tba-codegen`) generating a compiling Teloxide-flavoured SDK crate with measured structural/wire parity against teloxide-fork, and Lean abstract models (decimal normalization and coverage counters) under a two-tier axiom audit. None of this is an accepted contract, a production backend, or a refinement proof.
+
 [Русский README](README.ru.md) · [P0 report (RU)](docs/p0-report.ru.md) · [Project specification (RU, original)](spec/project-v0.1.ru.md) · [Agent policy](AGENTS.md) · [P0 tasks](docs/p0.md)
 
 ## Design
@@ -44,11 +46,16 @@ cargo run --offline --locked -- status
 ./scripts/check.sh
 ```
 
-The CLI exposes only help, version and bootstrap status. All extraction, conversion, incident persistence and conformance commands in the design are **proposed**, not implemented. The Rust package contains draft Serde evidence types and a Clap CLI. Test-only Rust and Python JSON Schema validators ran synthetic and pinned Draft 7 suites; known disagreements remain open and the strict differential gate is red. The real Cargo.lock was audited against the pinned Rust toolchain and is included in this P0.1 change; this records dependency resolution, not approval of a production backend. Python package versions are pinned but wheel hashes are not. Tracked, replayable research harnesses and permitted outputs are under [`research/`](research/README.md); raw captures and third-party checkouts remain excluded. Lean contains a small draft vocabulary and abstract theorems, not a verified Telegram contract or Rust refinement proof.
+The root CLI exposes help, version and bootstrap status, plus `tba-codegen`, which lowers the pinned Bot API 10.5.0 documented IR (`research/p0/cpp/documented-ir.json`) through a validated resolved contract to a deterministic experimental SDK crate (426 objects, 194 methods; tagged unions, Payload/Requester traits, a Transport-pluggable `Client`, multipart form fields and body rendering; see [`docs/codegen.md`](docs/codegen.md)). The C++ extractor in `research/p0/cpp/extractor/` builds observed IR from pinned TDLib Clang dumps; `check_evidence` verifies 21,056 properties of the semantic diff. Test-only Rust and Python JSON Schema validators run synthetic (104 rows) and vendored official Draft 7 suites offline; remaining modeling divergences are recorded as incidents, not hidden. The real Cargo.lock was audited against the pinned Rust toolchain and is included; this records dependency resolution, not approval of a production backend. Python package versions are pinned but wheel hashes are not. Tracked, replayable research harnesses and permitted outputs are under [`research/`](research/README.md); raw captures and third-party checkouts remain excluded. Lean contains draft vocabulary and abstract proved models (decimal normalization incl. uniqueness, coverage counters), not a verified Telegram contract or Rust refinement proof.
+
+```sh
+cargo run --offline --locked --bin tba-codegen -- \
+  --input research/p0/cpp/documented-ir.json --out target/codegen-out
+```
 
 ## Layout
 
-- `src/`: one Rust package; evidence types and minimal CLI.
+- `src/`: one Rust package; evidence types, CLI, resolved-contract lowering and the experimental `tba-codegen` backend.
 - `verification/`: independent Lean/Lake project; draft specification, obligations and audit entrypoint.
 - `spec/`: original project specification (unchanged); future wire-format decisions tracked separately.
 - `docs/`: architecture, P0, licensing, trust boundaries, runbooks and decision log.
@@ -71,4 +78,4 @@ See [dependency inventory](docs/dependencies.md), [testing policy](docs/differen
 PYTHON=.venv/bin/python ./scripts/differential.sh
 ```
 
-The strict candidate gate has observed validator divergences and execution errors; this is not a verified release. A historical isolated run passed bootstrap Rust and Lean checks; the latest P0.1 rerun passed Rust checks but stopped at Lean because `lake` was unavailable (`docs/p0-report.ru.md`). Source-linked proofs remain blocked and the bootstrap check is not a P0 release gate. Review the local lock and dependency/license evidence before claiming reproducibility. The known mismatches must not be hidden to get green CI.
+The strict candidate gate has observed validator divergences and execution errors; this is not a verified release. On this branch the offline differential jobs are green in CI — synthetic and vendored official Draft 7 corpora run through three independent lanes with honest denominators (unsupported boundaries recorded, never silently dropped) — while known modeling divergences remain recorded as incidents in `research/coverage-ledger.json`. Source-linked proofs remain blocked and the bootstrap check is not a P0 release gate. Review the local lock and dependency/license evidence before claiming reproducibility. The known mismatches must not be hidden to get green CI.

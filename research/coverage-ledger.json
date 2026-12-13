@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "scope": "Machine-readable defect and coverage ledger for the synthetic and vendored official Draft 7 harnesses. Official expected verdicts are never altered; Unsupported entries below are support boundaries of the pinned lanes, accounted separately from expected verdicts and from successful semantic coverage.",
+  "official": {
+    "suite_commit": "e2a68a15cd490750fd6b95e604e4054d7d978d1f",
+    "corpus": "fixtures/official/draft7.json",
+    "corpus_sha256": "7603b97771e8ecbedf5f7cf4b579a8b7fb3cd3226d12d861064abda4034003b0",
+    "coverage": {
+      "total_groups": 698,
+      "total_instances": 2927,
+      "included_groups": 285,
+      "included_instances": 972,
+      "decidable_instances": 954,
+      "unsupported_instances": 18,
+      "executed_instances": 954,
+      "semantic_coverage_instances": 954,
+      "decidable_mismatching_cases": 0,
+      "decidable_error_cases": 0,
+      "decidable_incomplete_cases": 0
+    },
+    "unsupported_groups": [
+      {
+        "group_id": "official-draft7:validation/tests/id-legacy.json#7",
+        "reason": "fastjsonschema_nested_id_fragment_ref",
+        "defect_id": "OFFICIAL-FAST-NESTED-ID-FRAGMENT-REF",
+        "instances": 3
+      },
+      {
+        "group_id": "official-draft7:validation/tests/id-legacy.json#9",
+        "reason": "fastjsonschema_nested_id_fragment_ref",
+        "defect_id": "OFFICIAL-FAST-NESTED-ID-FRAGMENT-REF",
+        "instances": 3
+      },
+      {
+        "group_id": "official-draft7:validation/tests/id-legacy.json#32",
+        "reason": "fastjsonschema_nested_id_fragment_ref",
+        "defect_id": "OFFICIAL-FAST-NESTED-ID-FRAGMENT-REF",
+        "instances": 2
+      },
+      {
+        "group_id": "official-draft7:validation/tests/multipleOf.json#2",
+        "reason": "float_multipleof_divisor",
+        "defect_id": "OFFICIAL-FLOAT-MULTIPLEOF",
+        "instances": 4
+      },
+      {
+        "group_id": "official-draft7:validation/tests/multipleOf.json#4",
+        "reason": "float_multipleof_divisor",
+        "defect_id": "OFFICIAL-FLOAT-MULTIPLEOF",
+        "instances": 2
+      },
+      {
+        "group_id": "official-draft7:validation/tests/multipleOf.json#6",
+        "reason": "float_multipleof_divisor",
+        "defect_id": "OFFICIAL-FLOAT-MULTIPLEOF",
+        "instances": 2
+      },
+      {
+        "group_id": "official-draft7:validation/tests/multipleOf.json#10",
+        "reason": "float_multipleof_divisor",
+        "defect_id": "OFFICIAL-FLOAT-MULTIPLEOF",
+        "instances": 1
+      },
+      {
+        "group_id": "official-draft7:validation/tests/multipleOf.json#8",
+        "reason": "numeric_validator_domain",
+        "defect_id": "OFFICIAL-NUMERIC-DOMAIN-TOKEN",
+        "instances": 1
+      }
+    ],
+    "defects": [
+      {
+        "id": "OFFICIAL-FAST-NESTED-ID-FRAGMENT-REF",
+        "kind": "validator_limitation",
+        "lane": "fastjsonschema 2.22.3",
+        "summary": "Fragment-only $ref values under a nested non-root $id base fail to resolve (JsonSchemaDefinitionException: Unresolvable ref) while python-jsonschema and Rust jsonschema resolve them correctly.",
+        "evidence": "Direct lane execution on id-legacy.json#7/#9/#32: py/rust correct on all 8 instances, fastjsonschema raises on compile. Same-schema neighbouring probes show the boundary is the nested-$id fragment resolution path, not the instances.",
+        "status": "unsupported_boundary",
+        "expected_unchanged": true
+      },
+      {
+        "id": "OFFICIAL-FLOAT-MULTIPLEOF",
+        "kind": "validator_limitation",
+        "lane": "python-jsonschema / fastjsonschema / rust-jsonschema (f64 multipleOf)",
+        "summary": "Float-form multipleOf divisors are evaluated through f64 arithmetic/Zeno-style remainder checks by the pinned lanes; exact decimal multiples can flip (rust: -4.5 multipleOf 1.5 judged false).",
+        "evidence": "multipleOf.json#2 rust mismatch on the suite instance; neighbouring exact probes (0.0003 multipleOf 0.0001, 3e-8 multipleOf 1e-8) flip python-jsonschema. Boundary follows the S1.6 categorical policy for float-form divisors.",
+        "status": "unsupported_boundary",
+        "expected_unchanged": true
+      },
+      {
+        "id": "OFFICIAL-NUMERIC-DOMAIN-TOKEN",
+        "kind": "numeric_domain",
+        "lane": "all pinned lanes (external validators)",
+        "summary": "Instance token 1e308 is outside the exact i128/f64-band domain guarded by the synthetic harness (magnitude at/above 2^127-2^75 band under exact decimal comparison).",
+        "evidence": "multipleOf.json#8 instance 1e308; synthetic exact-band scan marks the token band/out-of-domain independently of lane agreement on the single sampled instance.",
+        "status": "unsupported_boundary",
+        "expected_unchanged": true
+      }
+    ]
+  },
+  "wire_parity": {
+    "report": "research/wire-parity-report.json",
+    "script": "scripts/wire_parity.py",
+    "scope": "lexical payload wire parity: field wire names (serde renames) and required/optional mapping, generated SDK vs teloxide-fork impl_payload blocks",
+    "fork_payloads": 205,
+    "shared_payloads": 194,
+    "incident_count": 41,
+    "incidents_by_category": {
+      "missing_payload_in_generated": 11,
+      "optionality_mismatch": 21,
+      "wire_field_extra_in_generated": 9
+    },
+    "note": "Incidents are modeling divergences (fork either-or payload splits and renames vs IR either-or optional fields), recorded individually in the report; no IR arg is dropped by the generator."
+  },
+  "synthetic": {
+    "corpus": "fixtures/differential/draft7.json",
+    "corpus_sha256": "b2d55620d105abca423718507634009e71428abef5e110f415c4e1749cee2ca9",
+    "coverage": {
+      "cases": 104,
+      "decidable": 52,
+      "unsupported": 52,
+      "semantic_coverage": 52
+    },
+    "boundaries": [
+      {
+        "id": "SYNTH-COMPARATOR-SIMULATION",
+        "kind": "numeric_domain",
+        "summary": "const/enum/uniqueItems/type:integer pairs are decidable only when exact decimal, Python numeric, Rust cmp::equal (or scalar-const epsilon) simulations all agree."
+      },
+      {
+        "id": "SYNTH-UNIQUE16-HASH",
+        "kind": "validator_limitation",
+        "lane": "rust-jsonschema",
+        "summary": "uniqueItems arrays over 15 elements partition by as_f64 hash bits before cmp::equal; exact-equal signed zeros with different hash contributions are Unsupported."
+      },
+      {
+        "id": "SYNTH-NONCONJUNCTIVE-NUMERIC",
+        "kind": "numeric_domain",
+        "summary": "Numeric bounds/multipleOf outside conjunctive exact-guard positions (anyOf/oneOf/not/if/contains/dependencies/patternProperties, additionalProperties beside patterns) are Unsupported; no ECMA-262 regex engine is assumed."
+      },
+      {
+        "id": "SYNTH-EXPONENT-BAND",
+        "kind": "numeric_domain",
+        "summary": "Nonzero exponent overflow, non-finite f64 parse, f64 underflow to zero, and magnitudes at/above the exact 2^127-2^75 band are Unsupported; zero mantissas are exact zero for any exponent."
+      },
+      {
+        "id": "SYNTH-REF-DOCUMENT-WIDE",
+        "kind": "validator_limitation",
+        "lane": "fastjsonschema",
+        "summary": "Any $ref key in the synthetic schema document is Unsupported because fastjsonschema scans the whole document for references, including literal positions, and tries to resolve them."
+      }
+    ]
+  }
+}

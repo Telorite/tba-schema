@@ -43,7 +43,34 @@ jobs:
       - name: Resolve/fetch explicit dependencies
         run: ./scripts/provision.sh
       - name: Run full differential gate (known divergences are failures)
-        run: PYTHON=.venv/bin/python ./scripts/differential.sh
+        run: REPORT=artifacts/differential.json PYTHON=.venv/bin/python ./scripts/differential.sh
+      - name: Build official suite Rust oracle
+        run: cargo build --locked --offline --example _p0_official_suite_oracle
+      - name: Run full official Draft 7 gate (offline, pinned lanes)
+        run: .venv/bin/python differential/run_official.py --rust-bin target/debug/examples/_p0_official_suite_oracle --report artifacts/official-draft7-report.json
+      - name: Evidence check (typed-evidence gate on committed artifacts)
+        run: |
+          cargo fetch --locked --manifest-path research/p0/cpp/extractor/Cargo.toml
+          cargo build --locked --offline --manifest-path research/p0/cpp/extractor/Cargo.toml
+          ./research/p0/cpp/extractor/target/debug/check_evidence --documented research/p0/cpp/documented-ir.json --observed research/p0/cpp/observed-ir.json --diff research/p0/cpp/semantic-diff.json
+      - name: Run extractor tests (unit + specimen integration regressions)
+        run: |
+          if command -v clang++ >/dev/null 2>&1; then export TBA_CPP_REQUIRE_CLANG=1; fi
+          cargo test --locked --offline --manifest-path research/p0/cpp/extractor/Cargo.toml
       - name: Show retained differential report if produced
         if: always()
         run: if [[ -f artifacts/differential.json ]]; then cat artifacts/differential.json; fi
+      - name: Upload differential report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: differential-report
+          path: artifacts/differential.json
+          if-no-files-found: warn
+      - name: Upload official Draft 7 report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: official-draft7-report
+          path: artifacts/official-draft7-report.json
+          if-no-files-found: warn
