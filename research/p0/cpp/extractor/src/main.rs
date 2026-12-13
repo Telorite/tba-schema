@@ -267,8 +267,12 @@ impl Ctx {
             .collect();
         let cache = self.dump_dir.join(format!("{sanitized}.json"));
         if cache.exists() && !self.refresh {
-            let text = std::fs::read_to_string(&cache).map_err(|e| e.to_string())?;
-            return Ok(serde_json::from_str(&text).map_err(|e| e.to_string())?);
+            // Stream from the file instead of materializing the whole
+            // dump text as a String first (dumps reach ~17 MiB; the
+            // Value tree dominates RSS but the text copy is pure waste).
+            let file = std::fs::File::open(&cache).map_err(|e| e.to_string())?;
+            let reader = std::io::BufReader::new(file);
+            return Ok(serde_json::from_reader(reader).map_err(|e| e.to_string())?);
         }
         let clang = std::env::var_os("CLANGXX").unwrap_or_else(|| "/usr/bin/clang++".into());
         let mut cmd = Command::new(clang);
@@ -289,8 +293,13 @@ impl Ctx {
             objs.push(v.map_err(|e| e.to_string())?);
         }
         std::fs::create_dir_all(&self.dump_dir).map_err(|e| e.to_string())?;
-        std::fs::write(&cache, serde_json::to_string(&objs).map_err(|e| e.to_string())?)
-            .map_err(|e| e.to_string())?;
+        let cache_file = std::fs::File::create(&cache).map_err(|e| e.to_string())?;
+        let mut writer = std::io::BufWriter::new(cache_file);
+        serde_json::to_writer(&mut writer, &objs).map_err(|e| e.to_string())?;
+        // Explicit flush: BufWriter's drop-flush errors are ignored, so
+        // without this a full disk could leave a truncated cache while
+        // dump() reported success (the old fs::write propagated).
+        std::io::Write::flush(&mut writer).map_err(|e| e.to_string())?;
         Ok(objs)
     }
 }
@@ -4938,6 +4947,19 @@ fn git_head(dir: &Path) -> String {
         .unwrap_or_default()
 }
 
+fn parse_extractor_workers(raw: Option<String>) -> usize {
+    raw.and_then(|v| v.parse::<usize>().ok())
+        .filter(|n| *n >= 1)
+        .unwrap_or(8)
+        .min(64)
+}
+
+fn extractor_workers() -> usize {
+    // Peak RSS scales with concurrent dump residency; operators can
+    // trade wall time for memory (see docs/profiling.md).
+    parse_extractor_workers(std::env::var("TBA_EXTRACTOR_WORKERS").ok())
+}
+
 fn parallel_map<T, R, F>(items: Vec<T>, workers: usize, f: F) -> Vec<R>
 where
     T: Send + Sync,
@@ -5090,7 +5112,7 @@ fn main() {
         .cloned()
         .collect();
     println!("handlers to extract: {}", handler_filter.len());
-    let handler_results = parallel_map(handler_filter.clone(), 8, |handler| {
+    let handler_results = parallel_map(handler_filter.clone(), extractor_workers(), |handler| {
         let (facts, diags) = handler_facts(&ctx, handler, &helper_kind, &consts);
         (handler.clone(), facts, diags)
     });
@@ -5160,7 +5182,7 @@ fn main() {
             wave += 1;
             let wanted: Vec<String> = frontier.iter().cloned().collect();
             frontier.clear();
-            let results = parallel_map(wanted, 8, |callee| {
+            let results = parallel_map(wanted, extractor_workers(), |callee| {
                 let overloads = handler_facts_overloads(&ctx, callee, &helper_kind, &consts);
                 let dump_ok_any = overloads.iter().any(|(_, f, _)| f.dump_ok);
                 let mut all_diags: Vec<String> = Vec::new();
@@ -5583,7 +5605,7 @@ fn main() {
     if stage == "all" && only.is_none() {
         let classes = serializer_classes(&client_h, &client_cpp);
         println!("serializer classes: {}", classes.len());
-        let results = parallel_map(classes, 8, |class| {
+        let results = parallel_map(classes, extractor_workers(), |class| {
             let (fields, found, kind, diags) = serializer_fields(&ctx, class);
             (class.clone(), fields, found, kind, diags)
         });
@@ -6750,6 +6772,19 @@ mod tests {
             }
         }
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn parse_extractor_workers_bounds() {
+        assert_eq!(parse_extractor_workers(None), 8);
+        assert_eq!(parse_extractor_workers(Some("4".into())), 4);
+        assert_eq!(parse_extractor_workers(Some("0".into())), 8);
+        assert_eq!(parse_extractor_workers(Some("garbage".into())), 8);
+        assert_eq!(parse_extractor_workers(Some("999".into())), 64);
+        assert_eq!(parse_extractor_workers(Some(" 4".into())), 8);
+        assert_eq!(parse_extractor_workers(Some("-3".into())), 8);
+        assert_eq!(parse_extractor_workers(Some("".into())), 8);
+        assert_eq!(parse_extractor_workers(Some("99999999999999999999999".into())), 8);
     }
 
     #[test]

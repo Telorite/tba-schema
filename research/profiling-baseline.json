@@ -25,11 +25,11 @@
           "sha256": "34850989de034a8b49469ebf409c9ade078b03023eef1e29adbfe1b162c80246"
         }
       },
-      "peak_rss_mib": 817.2,
+      "peak_rss_mib": 917.3,
       "stderr_tail": [],
-      "sys_seconds": 0.414,
-      "user_seconds": 7.781,
-      "wall_seconds": 3.712
+      "sys_seconds": 0.484,
+      "user_seconds": 9.215,
+      "wall_seconds": 4.469
     },
     {
       "command": "/home/chechulin/Projects/tba-fix4/target/debug/tba-codegen --input /home/chechulin/Projects/tba-fix4/research/p0/cpp/documented-ir.json --out /home/chechulin/Projects/tba-fix4/target/profile-run/codegen",
@@ -43,23 +43,23 @@
       "label": "codegen-debug",
       "outputs": {
         "/home/chechulin/Projects/tba-fix4/target/profile-run/codegen/lib.rs": {
-          "bytes": 938980,
-          "sha256": "d68759175b4ed7a18da8e19a15269b8b66033e86f016604b1535120c2a282720"
+          "bytes": 950636,
+          "sha256": "aa2830ce6d3aec9f2ed81c9162fd4587ea6414dbced15fdfc6247b4661afc182"
         },
         "/home/chechulin/Projects/tba-fix4/target/profile-run/codegen/report.json": {
-          "bytes": 3291,
-          "sha256": "244b759ed89259e8f1f10f7ed590f4a4e857db7fe5d3492fd86dff6f5a578db0"
+          "bytes": 3193,
+          "sha256": "7a22e56f163cc29a371639fd72b1864d3e6758f1e544b45d3e1e20a80ed87a12"
         }
       },
-      "peak_rss_mib": 12.8,
+      "peak_rss_mib": 12.4,
       "stderr_tail": [
-        "diagnostic: InputFile: unsupported object kind \"unknown\" (placeholder type emitted)",
+        "diagnostic: DisabledButton: unsupported object kind \"unknown\" (placeholder type emitted)",
         "diagnostic: InlineQueryResult: duplicate discriminator literals in union, keeping untagged",
         "diagnostic: CallbackGame: unsupported object kind \"unknown\" (placeholder type emitted)"
       ],
-      "sys_seconds": 0.004,
-      "user_seconds": 0.072,
-      "wall_seconds": 0.077
+      "sys_seconds": 0.005,
+      "user_seconds": 0.075,
+      "wall_seconds": 0.082
     }
   ],
   "scope": "resource baseline on pinned inputs (extractor cached dumps, no --refresh; codegen from documented IR)"
