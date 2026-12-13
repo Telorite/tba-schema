@@ -105,3 +105,7 @@ import TbaSchema
 #print axioms TbaSchema.decLt_subDec_cancel_left_iff
 #print axioms TbaSchema.decLe_mulDec_cancel_right_iff
 #print axioms TbaSchema.decLt_mulDec_cancel_right_iff
+#print axioms TbaSchema.decLe_mulDec_cancel_left_iff
+#print axioms TbaSchema.decLt_mulDec_cancel_left_iff
+#print axioms TbaSchema.decLe_mulDec_cancel_neg_right_iff
+#print axioms TbaSchema.decLt_mulDec_cancel_neg_right_iff

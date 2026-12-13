@@ -2463,6 +2463,51 @@ theorem decLt_mulDec_cancel_right_iff {a b c : Dec}
     exact ⟨decLe_mulDec_mono hc h.1,
       fun hv => h.2 (valEq_mulDec_cancel_right hc0 hv)⟩
 
+theorem decLe_mulDec_cancel_left_iff {a b c : Dec}
+    (hc : decLe ⟨false, 0, 0⟩ c) (hc0 : c.coeff ≠ 0) :
+    decLe (mulDec c a) (mulDec c b) ↔ decLe a b := by
+  rw [mulDec_comm c a, mulDec_comm c b]
+  exact decLe_mulDec_cancel_right_iff hc hc0
+
+theorem decLt_mulDec_cancel_left_iff {a b c : Dec}
+    (hc : decLe ⟨false, 0, 0⟩ c) (hc0 : c.coeff ≠ 0) :
+    decLt (mulDec c a) (mulDec c b) ↔ decLt a b := by
+  constructor
+  · intro h
+    exact ⟨(decLe_mulDec_cancel_left_iff hc hc0).mp h.1,
+      fun hv => h.2 (valEq_mulDec_congr (valEq_refl c) hv)⟩
+  · intro h
+    exact ⟨decLe_mulDec_mono_left hc h.1,
+      fun hv => h.2 (valEq_mulDec_cancel_left hc0 hv)⟩
+
+theorem decLe_mulDec_cancel_neg_right_iff {a b c : Dec}
+    (hc : decLe c ⟨false, 0, 0⟩) (hc0 : c.coeff ≠ 0) :
+    decLe (mulDec a c) (mulDec b c) ↔ decLe b a := by
+  have h2 : decLe (negDec ⟨false, 0, 0⟩) (negDec c) :=
+    decLe_negDec_iff.mpr hc
+  have hz : valEq (⟨false, 0, 0⟩ : Dec) (negDec ⟨false, 0, 0⟩) := by
+    show valEq ⟨false, 0, 0⟩ ⟨true, 0, 0⟩
+    exact (decimal_zero_valEq true 0).symm
+  have hneg : decLe ⟨false, 0, 0⟩ (negDec c) :=
+    decLe_trans (valEq_decLe hz).1 h2
+  have hc0' : (negDec c).coeff ≠ 0 := hc0
+  have e1 : ∀ x : Dec, mulDec x c = negDec (mulDec x (negDec c)) := by
+    intro x
+    rw [mulDec_negDec_right, negDec_negDec]
+  rw [e1, e1, decLe_negDec_iff]
+  exact decLe_mulDec_cancel_right_iff hneg hc0'
+
+theorem decLt_mulDec_cancel_neg_right_iff {a b c : Dec}
+    (hc : decLe c ⟨false, 0, 0⟩) (hc0 : c.coeff ≠ 0) :
+    decLt (mulDec a c) (mulDec b c) ↔ decLt b a := by
+  constructor
+  · intro h
+    exact ⟨(decLe_mulDec_cancel_neg_right_iff hc hc0).mp h.1,
+      fun hv => h.2 (valEq_mulDec_congr hv (valEq_refl c)).symm⟩
+  · intro h
+    exact ⟨decLe_mulDec_mono_neg_right hc h.1,
+      fun hv => h.2 (valEq_mulDec_cancel_right hc0 hv).symm⟩
+
 /- Coverage-counter model mirroring the differential harness row flags
 (`differential/run.py`): a row is executed when it is decidable and
 every lane produced a boolean; it counts toward semantic coverage
