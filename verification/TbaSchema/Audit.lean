@@ -80,3 +80,6 @@ import TbaSchema
 #print axioms TbaSchema.valEq_addDec_subDec
 #print axioms TbaSchema.valEq_addDec_cancel_right
 #print axioms TbaSchema.decLt_addDec_mono_right
+#print axioms TbaSchema.scaledPair_fst_ne_zero
+#print axioms TbaSchema.valEq_mulDec_cancel_right
+#print axioms TbaSchema.decLt_mulDec_mono_right

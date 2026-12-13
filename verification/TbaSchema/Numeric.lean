@@ -2135,6 +2135,93 @@ theorem decLt_addDec_mono_right {a b c : Dec} (h : decLt a b) :
     decLt (addDec a c) (addDec b c) :=
   ⟨decLe_addDec_mono_right h.1, fun hv => h.2 (valEq_addDec_cancel_right hv)⟩
 
+theorem scaledPair_fst_ne_zero {c : Dec} (hc : c.coeff ≠ 0) :
+    (scaledPair c).1 ≠ 0 := by
+  rw [scaledPair_fst_eq]
+  apply Int.mul_ne_zero
+  · cases hcneg : c.neg <;> simp [signedCoeff, hcneg] <;> omega
+  · have hpos : (0 : Int) < (((10 ^ numPow c) : Nat) : Int) :=
+      Int.ofNat_pos.mpr (Nat.pow_pos (by omega))
+    omega
+
+theorem valEq_mulDec_cancel_right {a b c : Dec} (hc : c.coeff ≠ 0)
+    (h : valEq (mulDec a c) (mulDec b c)) : valEq a b := by
+  have hds : ∀ d : Dec, (((scaledPair d).2 : Nat) : Int) =
+      (((10 ^ denPow d) : Nat) : Int) := by
+    intro d
+    simp only [scaledPair_num_den]
+  have hVc := scaledPair_fst_ne_zero hc
+  have hpow_ne : ∀ d : Dec, (((10 ^ denPow d) : Nat) : Int) ≠ 0 := by
+    intro d
+    have hpos : (0 : Int) < (((10 ^ denPow d) : Nat) : Int) :=
+      Int.ofNat_pos.mpr (Nat.pow_pos (by omega))
+    omega
+  have hFne : (scaledPair c).1 *
+      (((10 ^ denPow (mulDec a c)) : Nat) : Int) *
+      (((10 ^ denPow (mulDec b c)) : Nat) : Int) *
+      (((10 ^ denPow c) : Nat) : Int) ≠ 0 :=
+    Int.mul_ne_zero (Int.mul_ne_zero (Int.mul_ne_zero hVc (hpow_ne _)) (hpow_ne _)) (hpow_ne _)
+  have key : ((scaledPair a).1 * (((10 ^ denPow b) : Nat) : Int)) *
+        ((scaledPair c).1 *
+          (((10 ^ denPow (mulDec a c)) : Nat) : Int) *
+          (((10 ^ denPow (mulDec b c)) : Nat) : Int) *
+          (((10 ^ denPow c) : Nat) : Int)) =
+      ((scaledPair b).1 * (((10 ^ denPow a) : Nat) : Int)) *
+        ((scaledPair c).1 *
+          (((10 ^ denPow (mulDec a c)) : Nat) : Int) *
+          (((10 ^ denPow (mulDec b c)) : Nat) : Int) *
+          (((10 ^ denPow c) : Nat) : Int)) := by
+    calc ((scaledPair a).1 * (((10 ^ denPow b) : Nat) : Int)) *
+          ((scaledPair c).1 *
+            (((10 ^ denPow (mulDec a c)) : Nat) : Int) *
+            (((10 ^ denPow (mulDec b c)) : Nat) : Int) *
+            (((10 ^ denPow c) : Nat) : Int))
+        = (((scaledPair a).1 * (scaledPair c).1) *
+            (((10 ^ denPow (mulDec a c)) : Nat) : Int)) *
+            ((((10 ^ denPow b) : Nat) : Int) * (((10 ^ denPow c) : Nat) : Int) *
+              (((10 ^ denPow (mulDec b c)) : Nat) : Int)) := by ac_rfl
+      _ = ((scaledPair (mulDec a c)).1 *
+            ((((scaledPair a).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int))) *
+            ((((10 ^ denPow b) : Nat) : Int) * (((10 ^ denPow c) : Nat) : Int) *
+              (((10 ^ denPow (mulDec b c)) : Nat) : Int)) := by
+          rw [← mulDec_master a c]
+      _ = ((scaledPair (mulDec a c)).1 *
+            (((scaledPair (mulDec b c)).2 : Nat) : Int)) *
+            ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow b) : Nat) : Int) *
+              (((10 ^ denPow c) : Nat) : Int) * (((10 ^ denPow c) : Nat) : Int)) := by
+          rw [hds a, hds c, ← hds (mulDec b c)]
+          ac_rfl
+      _ = ((scaledPair (mulDec b c)).1 *
+            (((scaledPair (mulDec a c)).2 : Nat) : Int)) *
+            ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow b) : Nat) : Int) *
+              (((10 ^ denPow c) : Nat) : Int) * (((10 ^ denPow c) : Nat) : Int)) := by
+          unfold valEq at h
+          rw [h]
+      _ = ((scaledPair (mulDec b c)).1 *
+            ((((scaledPair b).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int))) *
+            ((((scaledPair (mulDec a c)).2 : Nat) : Int) *
+              (((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow c) : Nat) : Int)) := by
+          rw [hds b, hds c]
+          ac_rfl
+      _ = ((scaledPair b).1 * (((10 ^ denPow a) : Nat) : Int)) *
+            ((scaledPair c).1 *
+              (((10 ^ denPow (mulDec a c)) : Nat) : Int) *
+              (((10 ^ denPow (mulDec b c)) : Nat) : Int) *
+              (((10 ^ denPow c) : Nat) : Int)) := by
+          rw [mulDec_master b c, hds (mulDec a c)]
+          ac_rfl
+  have hfin : (scaledPair a).1 * (((10 ^ denPow b) : Nat) : Int) =
+      (scaledPair b).1 * (((10 ^ denPow a) : Nat) : Int) :=
+    Int.eq_of_mul_eq_mul_right hFne key
+  unfold valEq
+  rwa [hds a, hds b]
+
+theorem decLt_mulDec_mono_right {a b c : Dec} (hc : decLe ⟨false, 0, 0⟩ c)
+    (hc0 : c.coeff ≠ 0) (h : decLt a b) :
+    decLt (mulDec a c) (mulDec b c) :=
+  ⟨decLe_mulDec_mono hc h.1,
+    fun hv => h.2 (valEq_mulDec_cancel_right hc0 hv)⟩
+
 /- Coverage-counter model mirroring the differential harness row flags
 (`differential/run.py`): a row is executed when it is decidable and
 every lane produced a boolean; it counts toward semantic coverage
