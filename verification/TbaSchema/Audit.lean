@@ -21,3 +21,7 @@ import TbaSchema
 #print axioms TbaSchema.normalized_unique
 #print axioms TbaSchema.normalizeDec_unique
 #print axioms TbaSchema.normalizeDec_eq_iff_valEq
+#print axioms TbaSchema.resolvable_iff_exists
+#print axioms TbaSchema.resolvable_of_no_refs
+#print axioms TbaSchema.resolvable_append
+#print axioms TbaSchema.resolvable_subset_closed
