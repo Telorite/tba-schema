@@ -162,8 +162,10 @@ Expressiveness gaps found while building the first backend:
   multipart/form-data body (reading Path variants from disk; file
   names are the sanitized attachment basenames; failing closed on
   invalid boundaries — RFC 2046 charset, 1–70 chars — unsafe names,
-  boundary collisions inside part content, and unreadable paths); no
-  HTTP transport is emitted. Collection covers
+  boundary collisions inside part content, and unreadable paths), and
+  `Client::call_multipart_auto` derives a deterministic FNV-hash
+  boundary from the payload JSON, retrying suffixed boundaries on
+  content collisions; no HTTP transport is emitted. Collection covers
   `InputFile`-typed positions only: media fields the IR types as plain
   `String` (e.g. `InputMedia*.media`, which may still carry
   `attach://` references at runtime) are not collected — an IR typing

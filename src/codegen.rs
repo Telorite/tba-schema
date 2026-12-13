@@ -1401,6 +1401,44 @@ impl<T: Transport> Client<T> {
             .map_err(CallError::Transport)?;
         Self::parse_envelope::<P>(resp)
     }
+
+    /// Like `call_multipart` with a deterministic boundary derived
+    /// from the payload's JSON form (FNV-1a hash). Retries with a
+    /// suffixed boundary when the derived one collides with part
+    /// content (the scan in `multipart_body` rejects it first).
+    pub fn call_multipart_auto<P>(
+        &self,
+        payload: &P,
+    ) -> Result<P::Output, CallError<T::Err>>
+    where
+        P: MultipartPayload + Serialize,
+        P::Output: serde::de::DeserializeOwned,
+    {
+        let basis = serde_json::to_string(payload).map_err(|e| {
+            CallError::Encode(std::io::Error::new(
+                std::io::ErrorKind::InvalidData,
+                e.to_string(),
+            ))
+        })?;
+        let mut hash: u64 = 0xcbf29ce484222325;
+        for byte in basis.bytes() {
+            hash ^= u64::from(byte);
+            hash = hash.wrapping_mul(0x100000001b3);
+        }
+        let mut attempt = 0u32;
+        loop {
+            let boundary = format!("----tba-{hash:016x}-{attempt}");
+            match self.call_multipart(payload, &boundary) {
+                Ok(v) => return Ok(v),
+                Err(CallError::Encode(e))
+                    if e.to_string().contains("boundary appears") && attempt < 16 =>
+                {
+                    attempt += 1;
+                }
+                Err(other) => return Err(other),
+            }
+        }
+    }
 }
 
 "#,
@@ -2668,6 +2706,8 @@ mod tests {
         );
         assert!(lib.contains("pub fn call_multipart<P>("), "{lib}");
         assert!(lib.contains("missing ok"), "{lib}");
+        assert!(lib.contains("pub fn call_multipart_auto<P>("), "{lib}");
+        assert!(lib.contains("0xcbf29ce484222325"), "fnv basis: {lib}");
         assert!(
             lib.contains("payload carries upload files; use call_multipart"),
             "{lib}"
