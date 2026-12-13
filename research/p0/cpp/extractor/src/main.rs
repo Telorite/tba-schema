@@ -6681,6 +6681,78 @@ mod tests {
     }
 
     #[test]
+    fn tl_parser_fuzz_invariants_hold() {
+        // Deterministic seeded, grammar-structured fuzz (no external
+        // crates): mostly-valid ctor lines from name/field/result pools
+        // so the parser actually mints, with periodic mutations. Pure
+        // token soup would mint ~0 constructors and make the invariants
+        // below vacuous; the count assertion guards that.
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join(format!("target/test-tmp/tba-tl-fuzz-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("fuzz.tl");
+        let names = ["foo", "bar", "getMe", "sendThing", "user", "x1"];
+        let field_types = ["int32", "string", "flags.0?Bool", "int53", "vector<User>", "double"];
+        let results = ["Foo", "User", "Message", "Bool"];
+        let mut state: u64 = 0x9e3779b97f4a7c15;
+        let mut next = move || {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            state
+        };
+        let mut text = String::new();
+        for _ in 0..4000 {
+            if next() % 20 == 0 {
+                text.push_str("vector {t:Type} # [ t ] = Vector t;\n");
+                continue;
+            }
+            let mut line = names[(next() as usize) % names.len()].to_string();
+            if next() % 4 == 0 {
+                line.push_str(&format!("#{:x}", next() % 0xfffff));
+            }
+            let nfields = (next() % 4) as usize;
+            for fi in 0..nfields {
+                line.push_str(&format!(" f{fi}:{}", field_types[(next() as usize) % field_types.len()]));
+            }
+            if next() % 5 == 0 {
+                line.push_str(" flags:#");
+            }
+            match next() % 10 {
+                0 => line.push_str(" badtoken"),
+                1 if nfields > 0 => line.push_str(" f0:int32"),
+                _ => {}
+            }
+            let result = if next() % 7 == 0 { "Foo; garbage" } else { results[(next() as usize) % results.len()] };
+            line.push_str(&format!(" = {};", result));
+            if next() % 11 == 0 {
+                line.push_str(" // trailing");
+            }
+            text.push_str(&line);
+            text.push('\n');
+        }
+        std::fs::write(&path, text).unwrap();
+        let ctors = tl_constructors(&path);
+        assert!(
+            ctors.len() >= 500,
+            "structured fuzz must mint many constructors, got {}",
+            ctors.len()
+        );
+        for c in &ctors {
+            assert!(is_identifier(&c.name), "ctor name must be identifier: {c:?}");
+            assert!(!c.result.is_empty(), "result must be nonempty: {c:?}");
+            if let Some(id) = &c.id {
+                assert!(!id.is_empty() && id.chars().all(|ch| ch.is_ascii_hexdigit()), "id hex: {c:?}");
+            }
+            let mut seen = std::collections::BTreeSet::new();
+            for f in &c.fields {
+                assert!(is_identifier(&f.name), "field name identifier: {c:?}");
+                assert!(seen.insert(f.name.clone()), "duplicate field in {c:?}");
+            }
+        }
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
     fn overloads_classify_by_signature_arity() {
         // Two overloads of the same spelling with different bodies:
         // arity 2 (query,name) rejects; arity 5 clamp-with-defaults.

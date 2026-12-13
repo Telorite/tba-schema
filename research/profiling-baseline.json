@@ -1,0 +1,66 @@
+{
+  "generated_by": "scripts/profile_baseline.py",
+  "machine": {
+    "platform": "Linux-7.3.7-arch1-1-x86_64-with-glibc2.44",
+    "python": "3.14.10"
+  },
+  "results": [
+    {
+      "command": "/home/chechulin/Projects/tba-fix4/research/p0/cpp/extractor/target/release/tba-cpp-extractor --root /home/chechulin/Projects/tba-fix4/target/research/p0-cpp --out /home/chechulin/Projects/tba-fix4/target/profile-run/observed-ir.json",
+      "exit_code": 0,
+      "inputs": {
+        "/home/chechulin/Projects/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.cpp": {
+          "bytes": 914413,
+          "sha256": "e9f7549116ac31fdfe7a66d49265aa482133c24309aea9aa088c7aa820f27cd6"
+        },
+        "/home/chechulin/Projects/tba-fix4/target/research/p0-cpp/telegram-bot-api/telegram-bot-api/Client.h": {
+          "bytes": 82316,
+          "sha256": "2b0300336c4fbd4462c793a5f77a3b6f852e906bd044f155c09d66717f730e38"
+        }
+      },
+      "label": "extractor-release",
+      "outputs": {
+        "/home/chechulin/Projects/tba-fix4/target/profile-run/observed-ir.json": {
+          "bytes": 11016831,
+          "sha256": "34850989de034a8b49469ebf409c9ade078b03023eef1e29adbfe1b162c80246"
+        }
+      },
+      "peak_rss_mib": 817.2,
+      "stderr_tail": [],
+      "sys_seconds": 0.414,
+      "user_seconds": 7.781,
+      "wall_seconds": 3.712
+    },
+    {
+      "command": "/home/chechulin/Projects/tba-fix4/target/debug/tba-codegen --input /home/chechulin/Projects/tba-fix4/research/p0/cpp/documented-ir.json --out /home/chechulin/Projects/tba-fix4/target/profile-run/codegen",
+      "exit_code": 0,
+      "inputs": {
+        "/home/chechulin/Projects/tba-fix4/research/p0/cpp/documented-ir.json": {
+          "bytes": 2114383,
+          "sha256": "0c4fb41e7cf8c01a8829870ad76f60fde86b4b13a180db16d156cfec5d67685b"
+        }
+      },
+      "label": "codegen-debug",
+      "outputs": {
+        "/home/chechulin/Projects/tba-fix4/target/profile-run/codegen/lib.rs": {
+          "bytes": 938980,
+          "sha256": "d68759175b4ed7a18da8e19a15269b8b66033e86f016604b1535120c2a282720"
+        },
+        "/home/chechulin/Projects/tba-fix4/target/profile-run/codegen/report.json": {
+          "bytes": 3291,
+          "sha256": "244b759ed89259e8f1f10f7ed590f4a4e857db7fe5d3492fd86dff6f5a578db0"
+        }
+      },
+      "peak_rss_mib": 12.8,
+      "stderr_tail": [
+        "diagnostic: InputFile: unsupported object kind \"unknown\" (placeholder type emitted)",
+        "diagnostic: InlineQueryResult: duplicate discriminator literals in union, keeping untagged",
+        "diagnostic: CallbackGame: unsupported object kind \"unknown\" (placeholder type emitted)"
+      ],
+      "sys_seconds": 0.004,
+      "user_seconds": 0.072,
+      "wall_seconds": 0.077
+    }
+  ],
+  "scope": "resource baseline on pinned inputs (extractor cached dumps, no --refresh; codegen from documented IR)"
+}
