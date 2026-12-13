@@ -2154,9 +2154,11 @@ mod tests {
                     }
                 };
             }
-            match xr(state) % 8 {
+            match xr(state) % 10 {
                 0 => r#"{"kind":"string","const":"a"}"#.to_string(),
                 1 => r#"{"kind":"string","one_of":["a","b"]}"#.to_string(),
+                8 => r#"{"kind":"string","one_of":["a","b"],"default":"a"}"#.to_string(),
+                9 => r#"{"kind":"integer","min":0,"max":10,"default":3}"#.to_string(),
                 2 => format!(
                     r#"{{"kind":"array","items":{}}}"#,
                     ty_json(names, state, depth - 1)
@@ -2171,6 +2173,7 @@ mod tests {
         }
         let mut state: u64 = 0x243f6a8885a308d3;
         let mut ok_cases = 0usize;
+        let mut tagged_cases = 0usize;
         for case in 0..300u64 {
             let nobj = (xr(&mut state) % 5) as usize + 1;
             let obj_names: Vec<String> = (0..nobj).map(|i| format!("Obj{i}")).collect();
@@ -2179,9 +2182,43 @@ mod tests {
             // InputFileCollect fixpoint paths under fuzz.
             let mut ref_pool = obj_names.clone();
             ref_pool.push("InputFile".to_string());
+            // Coordinated tagged-union mode: all but the last object are
+            // members carrying distinct required `type` consts, the
+            // last is their elements union (exercises TaggedUnion
+            // lowering under fuzz, previously only unit-tested).
+            let tagged_mode = nobj >= 3 && xr(&mut state) % 4 == 0;
             let mut objects = r#"{"name":"InputFile","data":{"kind":"unknown"}},"#.to_string();
-            for name in &obj_names {
-                if xr(&mut state) % 10 < 3 {
+            for (oi, name) in obj_names.iter().enumerate() {
+                let is_tagged_union = tagged_mode && oi == nobj - 1;
+                let is_tagged_member = tagged_mode && oi < nobj - 1;
+                if is_tagged_union {
+                    let items: Vec<String> = obj_names[..nobj - 1]
+                        .iter()
+                        .map(|t| format!(r#"{{"kind":"reference","name":"{t}"}}"#))
+                        .collect();
+                    objects.push_str(&format!(
+                        r#"{{"name":"{name}","data":{{"kind":"elements","items":[{}]}}}},"#,
+                        items.join(",")
+                    ));
+                } else if is_tagged_member {
+                    let nf = (xr(&mut state) % 3) as usize;
+                    let mut fields = format!(
+                        r#"{{"name":"type","required":true,"type":{{"kind":"string","const":"t{oi}"}}}},"#
+                    );
+                    for j in 0..nf {
+                        let req = xr(&mut state) % 2 == 0;
+                        fields.push_str(&format!(
+                            r#"{{"name":"f{j}","required":{req},"type":{}}},"#,
+                            ty_json(&ref_pool, &mut state, 2)
+                        ));
+                    }
+                    if fields.ends_with(',') {
+                        fields.pop();
+                    }
+                    objects.push_str(&format!(
+                        r#"{{"name":"{name}","data":{{"kind":"fields","fields":[{fields}]}}}},"#
+                    ));
+                } else if xr(&mut state) % 10 < 3 {
                     // elements union of references
                     let n = (xr(&mut state) % 3) as usize + 1;
                     let items: Vec<String> = (0..n)
@@ -2234,8 +2271,13 @@ mod tests {
                     args.pop();
                 }
                 let ret = ty_json(&ref_pool, &mut state, 1);
+                let multipart = if xr(&mut state) % 4 == 0 {
+                    r#""hasMultipart":true,"#
+                } else {
+                    ""
+                };
                 methods.push_str(&format!(
-                    r#"{{"name":"meth{i}case{case}","return_type":{ret},"args":[{args}]}},"#
+                    r#"{{"name":"meth{i}case{case}",{multipart}"return_type":{ret},"args":[{args}]}},"#
                 ));
             }
             if methods.ends_with(',') {
@@ -2250,6 +2292,9 @@ mod tests {
                 }
                 Ok(contract) => {
                     ok_cases += 1;
+                    if !contract.tagged_unions.is_empty() {
+                        tagged_cases += 1;
+                    }
                     let out1 = emit(&contract);
                     let out2 = emit(&contract);
                     assert_eq!(out1.files, out2.files, "case {case}: deterministic");
@@ -2304,6 +2349,10 @@ mod tests {
         assert!(
             ok_cases >= 150,
             "structured fuzz must resolve many cases, got {ok_cases}"
+        );
+        assert!(
+            tagged_cases >= 10,
+            "structured fuzz must exercise tagged unions, got {tagged_cases}"
         );
     }
 
