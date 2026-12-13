@@ -1400,6 +1400,89 @@ theorem decLe_mulDec_mono {a b c : Dec} (hc : decLe ⟨false, 0, 0⟩ c)
             ((((scaledPair b).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int))) := by
         ac_rfl
 
+theorem decLe_addDec_mono_right {a b c : Dec} (h : decLe a b) :
+    decLe (addDec a c) (addDec b c) := by
+  have hds : ∀ d : Dec, (((scaledPair d).2 : Nat) : Int) =
+      (((10 ^ denPow d) : Nat) : Int) := by
+    intro d
+    simp only [scaledPair_num_den]
+  have hpow : ∀ x y : Nat, (((10 ^ (x + y)) : Nat) : Int) =
+      (((10 ^ x) : Nat) : Int) * (((10 ^ y) : Nat) : Int) := by
+    intro x y
+    rw [Nat.pow_add]
+    exact Int.ofNat_mul _ _
+  have hF2 : (0 : Int) ≤ (((10 ^ denPow (addDec a c)) : Nat) : Int) *
+      (((10 ^ denPow (addDec b c)) : Nat) : Int) *
+      (((10 ^ denPow c) : Nat) : Int) * (((10 ^ denPow c) : Nat) : Int) := by
+    refine Int.mul_nonneg ?_ (Int.ofNat_nonneg _)
+    refine Int.mul_nonneg ?_ (Int.ofNat_nonneg _)
+    exact Int.mul_nonneg (Int.ofNat_nonneg _) (Int.ofNat_nonneg _)
+  have hpos : (0 : Int) < (((10 ^ (denPow a + denPow c)) : Nat) : Int) *
+      (((10 ^ (denPow b + denPow c)) : Nat) : Int) :=
+    Int.mul_pos (Int.ofNat_pos.mpr (Nat.pow_pos (by omega)))
+      (Int.ofNat_pos.mpr (Nat.pow_pos (by omega)))
+  unfold decLe at h ⊢
+  apply Int.le_of_mul_le_mul_right _ hpos
+  calc (scaledPair (addDec a c)).1 *
+          (((scaledPair (addDec b c)).2 : Nat) : Int) *
+          ((((10 ^ (denPow a + denPow c)) : Nat) : Int) *
+            (((10 ^ (denPow b + denPow c)) : Nat) : Int))
+      = ((scaledPair (addDec a c)).1 *
+            (((10 ^ (denPow a + denPow c)) : Nat) : Int)) *
+          ((((10 ^ denPow (addDec b c)) : Nat) : Int) *
+            (((10 ^ (denPow b + denPow c)) : Nat) : Int)) := by
+        rw [hds (addDec b c)]
+        ac_rfl
+    _ = (((scaledPair a).1 * (((10 ^ denPow c) : Nat) : Int) +
+            (scaledPair c).1 * (((10 ^ denPow a) : Nat) : Int)) *
+          (((10 ^ denPow (addDec a c)) : Nat) : Int)) *
+          ((((10 ^ denPow (addDec b c)) : Nat) : Int) *
+            (((10 ^ (denPow b + denPow c)) : Nat) : Int)) := by
+        rw [addDec_master]
+    _ = ((((10 ^ denPow (addDec a c)) : Nat) : Int) *
+            (((10 ^ denPow (addDec b c)) : Nat) : Int) *
+            (((10 ^ denPow c) : Nat) : Int) * (((10 ^ denPow c) : Nat) : Int)) *
+          ((scaledPair a).1 * (((scaledPair b).2 : Nat) : Int)) +
+        ((((10 ^ denPow (addDec a c)) : Nat) : Int) *
+            (((10 ^ denPow (addDec b c)) : Nat) : Int)) *
+          ((scaledPair c).1 * (((10 ^ denPow a) : Nat) : Int) *
+            (((10 ^ denPow b) : Nat) : Int) * (((10 ^ denPow c) : Nat) : Int)) := by
+        rw [hpow (denPow b) (denPow c), hds b, Int.add_mul, Int.add_mul]
+        ac_rfl
+    _ ≤ ((((10 ^ denPow (addDec a c)) : Nat) : Int) *
+            (((10 ^ denPow (addDec b c)) : Nat) : Int) *
+            (((10 ^ denPow c) : Nat) : Int) * (((10 ^ denPow c) : Nat) : Int)) *
+          ((scaledPair b).1 * (((scaledPair a).2 : Nat) : Int)) +
+        ((((10 ^ denPow (addDec a c)) : Nat) : Int) *
+            (((10 ^ denPow (addDec b c)) : Nat) : Int)) *
+          ((scaledPair c).1 * (((10 ^ denPow a) : Nat) : Int) *
+            (((10 ^ denPow b) : Nat) : Int) * (((10 ^ denPow c) : Nat) : Int)) := by
+        have hh := Int.mul_le_mul_of_nonneg_left h hF2
+        omega
+    _ = ((((scaledPair b).1 * (((10 ^ denPow c) : Nat) : Int) +
+            (scaledPair c).1 * (((10 ^ denPow b) : Nat) : Int)) *
+          (((10 ^ denPow (addDec b c)) : Nat) : Int)) *
+          ((((10 ^ denPow (addDec a c)) : Nat) : Int) *
+            (((10 ^ (denPow a + denPow c)) : Nat) : Int))) := by
+        rw [hpow (denPow a) (denPow c), hds a, Int.add_mul, Int.add_mul]
+        ac_rfl
+    _ = ((scaledPair (addDec b c)).1 *
+            (((10 ^ (denPow b + denPow c)) : Nat) : Int)) *
+          ((((10 ^ denPow (addDec a c)) : Nat) : Int) *
+            (((10 ^ (denPow a + denPow c)) : Nat) : Int)) := by
+        rw [← addDec_master]
+    _ = (scaledPair (addDec b c)).1 *
+          (((scaledPair (addDec a c)).2 : Nat) : Int) *
+          ((((10 ^ (denPow a + denPow c)) : Nat) : Int) *
+            (((10 ^ (denPow b + denPow c)) : Nat) : Int)) := by
+        rw [hds (addDec a c)]
+        ac_rfl
+
+theorem decLe_addDec_mono_left {a b c : Dec} (h : decLe a b) :
+    decLe (addDec c a) (addDec c b) := by
+  rw [addDec_comm c a, addDec_comm c b]
+  exact decLe_addDec_mono_right h
+
 /- Coverage-counter model mirroring the differential harness row flags
 (`differential/run.py`): a row is executed when it is decidable and
 every lane produced a boolean; it counts toward semantic coverage
