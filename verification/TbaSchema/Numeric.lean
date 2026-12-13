@@ -169,6 +169,67 @@ theorem decimal_normalize_coeff_irreducible (d : Dec) :
     rw [h1]
     exact normalizeFuel_coeff_irreducible d.coeff d (by omega)
 
+theorem valEq_symm {a b : Dec} (hab : valEq a b) : valEq b a := hab.symm
+
+theorem normalizeFuel_of_irreducible (fuel : Nat) (d : Dec) (h0 : d.coeff ≠ 0)
+    (h10 : ¬ (10 ∣ d.coeff)) : normalizeFuel fuel d = d := by
+  cases fuel with
+  | zero => rfl
+  | succ fuel =>
+    have hmod : d.coeff % 10 ≠ 0 := fun hm => h10 (Nat.dvd_iff_mod_eq_zero.mpr hm)
+    simp [normalizeFuel, h0, hmod]
+
+theorem normalizeFuel_succ_coeff_zero_canonical (fuel : Nat) (d : Dec) :
+    (normalizeFuel (fuel + 1) d).coeff = 0 →
+      normalizeFuel (fuel + 1) d = ⟨false, 0, 0⟩ := by
+  induction fuel generalizing d with
+  | zero =>
+    intro h
+    by_cases h0 : d.coeff = 0
+    · simp [normalizeFuel, h0]
+    · by_cases h10 : d.coeff % 10 = 0
+      · exfalso
+        simp only [normalizeFuel, h0, h10, if_false, if_true] at h
+        omega
+      · exfalso
+        simp [normalizeFuel, h0, h10] at h
+  | succ fuel ih =>
+    intro h
+    by_cases h0 : d.coeff = 0
+    · simp [normalizeFuel, h0]
+    · by_cases h10 : d.coeff % 10 = 0
+      · have h1 : normalizeFuel (fuel + 1 + 1) d =
+            normalizeFuel (fuel + 1) ⟨d.neg, d.coeff / 10, d.exp + 1⟩ := by
+          simp [normalizeFuel, h0, h10]
+        rw [h1] at h ⊢
+        exact ih _ h
+      · exfalso
+        simp [normalizeFuel, h0, h10] at h
+
+theorem decimal_normalize_idempotent (d : Dec) :
+    normalizeDec (normalizeDec d) = normalizeDec d := by
+  by_cases h0 : d.coeff = 0
+  · have h1 : normalizeDec d = ⟨false, 0, 0⟩ := by simp [normalizeDec, h0]
+    rw [h1]
+    exact decimal_normalize_zero false 0
+  · have h1 : normalizeDec d = normalizeFuel d.coeff d := by simp [normalizeDec, h0]
+    rw [h1]
+    rcases normalizeFuel_coeff_irreducible d.coeff d (by omega) with hc | hc
+    · obtain ⟨k, hk⟩ : ∃ k, d.coeff = k + 1 := ⟨d.coeff - 1, by omega⟩
+      rw [hk] at hc
+      have hcan := normalizeFuel_succ_coeff_zero_canonical k d hc
+      rw [← hk] at hcan
+      rw [hcan]
+      exact decimal_normalize_zero false 0
+    · have hd0 : (normalizeFuel d.coeff d).coeff ≠ 0 := by
+        intro hz
+        exact hc (by rw [hz]; simp)
+      have h2 : normalizeDec (normalizeFuel d.coeff d) =
+          normalizeFuel (normalizeFuel d.coeff d).coeff (normalizeFuel d.coeff d) := by
+        simp [normalizeDec, hd0]
+      rw [h2]
+      exact normalizeFuel_of_irreducible _ _ hd0 hc
+
 def gateOk (decidable executed semantic : Nat) (baseline : Bool) : Bool :=
   decide (0 < decidable) && decide (0 < executed) && decide (0 < semantic) && baseline
 

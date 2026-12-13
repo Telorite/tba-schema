@@ -11,3 +11,5 @@ import TbaSchema
 #print axioms TbaSchema.decimal_normalize_coeff_irreducible
 #print axioms TbaSchema.gateOk_implies_coverage
 #print axioms TbaSchema.not_gateOk_of_zero_semantic
+#print axioms TbaSchema.valEq_symm
+#print axioms TbaSchema.decimal_normalize_idempotent
