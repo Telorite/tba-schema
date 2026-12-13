@@ -209,7 +209,12 @@ target/debug/compare \
   normalization strips const/ref markers for matching — helper
   keys and manual-classification evidence strings embed that
   normalized form, so ref-only overload distinctions collapse;
-  no pinned occurrence in the kept typesig sets, recorded residual),
+  no pinned occurrence in the kept typesig sets, recorded residual.
+  A const/ref-preserving variant was measured on the pinned corpus
+  and rejected: call-site argument types are often less cv/ref
+  qualified than declarations, so preservation lost one tl_schema
+  Equal (115 -> 114) with no status gains — stripping retained,
+  characterized by `normalize_type_sig_characterization`),
   70 delegate-or-unknown with diagnostics; template
   instantiation clouds merge by arity:family). Request types are extracted from make_object
   call return types (`object_ptr<td::td_api::X>`) including

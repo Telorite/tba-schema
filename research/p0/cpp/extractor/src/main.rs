@@ -6753,6 +6753,35 @@ mod tests {
     }
 
     #[test]
+    fn normalize_type_sig_characterization() {
+        // Documented behavior (EXTRACTION.md typesig residual): lambda
+        // locations are stripped (checkout-path independence), const
+        // prefixes and `&` are removed, whitespace is collapsed away.
+        assert_eq!(normalize_type_sig("const Query *"), "Query*");
+        assert_eq!(normalize_type_sig("td::JsonValue &&"), "td::JsonValue");
+        assert_eq!(normalize_type_sig("const td::JsonObject &"), "td::JsonObject");
+        assert_eq!(
+            normalize_type_sig("auto (lambda at /checkout/x/File.cpp:10:3)"),
+            "auto"
+        );
+        // Ref-only distinctions collapse BY DESIGN: preserving const/ref
+        // markers was tried on the pinned corpus and lost one tl_schema
+        // Equal (115 -> 114, call-site arg types are often less cv/ref
+        // qualified than declarations), so stripping is retained.
+        assert_eq!(
+            normalize_type_sig("const X &"),
+            normalize_type_sig("X &&"),
+        );
+        assert_eq!(normalize_type_sig("X"), normalize_type_sig("const X"));
+        // Edge quirks (0 occurrences in the pinned dumps): an unclosed
+        // lambda annotation truncates the rest; `const` without a
+        // trailing space is not stripped (the replace is literal).
+        assert_eq!(normalize_type_sig("auto (lambda at /x"), "auto");
+        assert_eq!(normalize_type_sig("const"), "const");
+        assert_eq!(normalize_type_sig("X const"), "Xconst");
+    }
+
+    #[test]
     fn overloads_classify_by_signature_arity() {
         // Two overloads of the same spelling with different bodies:
         // arity 2 (query,name) rejects; arity 5 clamp-with-defaults.
