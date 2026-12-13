@@ -90,6 +90,24 @@ fn unbounded_dir(repr: &str) -> Option<&'static str> {
     Some(if dir == "min" { "min" } else { "max" })
 }
 
+fn sig_family(sig0: &str) -> String {
+    // Token-aware family test (mirrors extractor first_param_family):
+    // substring matching would classify InputInlineQueryResult-typed
+    // sig0s as query-family positional evidence, and MyJsonObjectWrapper
+    // as jsonobject.
+    let has_token = |name: &str| {
+        sig0.split(|c: char| !c.is_ascii_alphanumeric() && c != '_')
+            .any(|t| t == name)
+    };
+    if has_token("Query") || has_token("PromisedQueryPtr") {
+        "query".to_string()
+    } else if has_token("JsonObject") {
+        "jsonobject".to_string()
+    } else {
+        sig0.to_ascii_lowercase()
+    }
+}
+
 fn observed_int(repr: &str) -> Option<i64> {
     // reprs: "int:100", "50/*LONG_POLL_MAX_TIMEOUT*/", "unbounded-min:int" etc.
     if repr.starts_with("unbounded") {
@@ -1004,24 +1022,8 @@ fn main() {
                         picked.or(by_method)
                     };
                     // Shared signature-family evidence for
-                    // positional credit at every depth.
-                    fn sig_family(sig0: &str) -> String {
-                        // Token-aware Query test (mirrors the
-                        // extractor's is_query_type): substring
-                        // matching would classify
-                        // InputInlineQueryResult-typed sig0s as
-                        // query-family positional evidence.
-                        let is_query_token = sig0
-                            .split(|c: char| !c.is_ascii_alphanumeric() && c != '_')
-                            .any(|t| t == "Query" || t.starts_with("PromisedQueryPtr"));
-                        if is_query_token {
-                            "query".to_string()
-                        } else if sig0.contains("JsonObject") {
-                            "jsonobject".to_string()
-                        } else {
-                            sig0.to_ascii_lowercase()
-                        }
-                    }
+                    // positional credit at every depth (top-level
+                    // sig_family above).
                     let call_families: Vec<(String, String)> = arr(o, "call_sigs")
                         .iter()
                         .map(|cs| (norm_name(&s(cs, "callee")), sig_family(&s(cs, "arg0_type"))))
@@ -2770,6 +2772,20 @@ mod tests {
         assert_eq!(legacy["status"], "cpp-only-arg");
         let missing = compare_arg("chat_id", Some(&d["args"][2]), None, &hk);
         assert_eq!(missing["status"], "doc-arg-not-observed-in-handler");
+    }
+
+    #[test]
+    fn sig_family_is_token_aware() {
+        assert_eq!(sig_family("const Query *"), "query");
+        assert_eq!(sig_family("PromisedQueryPtr &"), "query");
+        assert_eq!(sig_family("td::JsonObject"), "jsonobject");
+        assert_eq!(
+            sig_family("td::vector<object_ptr<td_api::InputInlineQueryResult>>"),
+            "td::vector<object_ptr<td_api::inputinlinequeryresult>>",
+            "substring lookalikes must not claim query family"
+        );
+        assert_eq!(sig_family("PromisedQueryPtrFoo &"), "promisedqueryptrfoo &");
+        assert_eq!(sig_family("MyJsonObjectWrapper"), "myjsonobjectwrapper");
     }
 
     #[test]
