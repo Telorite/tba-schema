@@ -244,5 +244,72 @@ theorem not_gateOk_of_zero_semantic {decidable executed : Nat} {baseline : Bool}
   unfold gateOk
   cases hd : decide (0 < decidable) <;> cases he : decide (0 < executed) <;> cases baseline <;> rfl
 
+/- Coverage-counter model mirroring the differential harness row flags
+(`differential/run.py`): a row is executed when it is decidable and
+every lane produced a boolean; it counts toward semantic coverage
+only when additionally `$ref`-free and mismatch/error-free. The
+counters therefore satisfy semantic ≤ executed ≤ decidable ≤ rows
+by construction (each predicate refines the previous). -/
+structure CovRow where
+  decidable : Bool
+  lanesBool : Bool
+  refFree : Bool
+  correct : Bool
+deriving DecidableEq
+
+def isExecuted (r : CovRow) : Bool :=
+  r.decidable && r.lanesBool
+
+def isSemantic (r : CovRow) : Bool :=
+  isExecuted r && r.refFree && r.correct
+
+def decidableCount (rows : List CovRow) : Nat :=
+  (rows.filter CovRow.decidable).length
+
+def executedCount (rows : List CovRow) : Nat :=
+  (rows.filter isExecuted).length
+
+def semanticCount (rows : List CovRow) : Nat :=
+  (rows.filter isSemantic).length
+
+theorem filter_and_length_le {α : Type} (p q : α → Bool) (l : List α) :
+    (l.filter (fun a => p a && q a)).length ≤ (l.filter p).length := by
+  induction l with
+  | nil => simp
+  | cons a l ih =>
+    cases hp : p a <;> cases hq : q a <;>
+      simp [List.filter_cons, hp, hq] <;> omega
+
+theorem semanticCount_le_executedCount (rows : List CovRow) :
+    semanticCount rows ≤ executedCount rows := by
+  unfold semanticCount executedCount isSemantic
+  exact Nat.le_trans (filter_and_length_le _ _ rows) (filter_and_length_le _ _ rows)
+
+theorem executedCount_le_decidableCount (rows : List CovRow) :
+    executedCount rows ≤ decidableCount rows := by
+  unfold executedCount decidableCount isExecuted
+  exact filter_and_length_le _ _ rows
+
+theorem decidableCount_le_length (rows : List CovRow) :
+    decidableCount rows ≤ rows.length :=
+  List.length_filter_le _ _
+
+theorem coverage_chain (rows : List CovRow) :
+    semanticCount rows ≤ executedCount rows ∧
+      executedCount rows ≤ decidableCount rows ∧
+      decidableCount rows ≤ rows.length :=
+  ⟨semanticCount_le_executedCount rows,
+    executedCount_le_decidableCount rows,
+    decidableCount_le_length rows⟩
+
+theorem gateOk_counters_chain {rows : List CovRow} {baseline : Bool}
+    (h : gateOk (decidableCount rows) (executedCount rows) (semanticCount rows)
+      baseline = true) :
+    0 < semanticCount rows ∧ semanticCount rows ≤ executedCount rows ∧
+      executedCount rows ≤ decidableCount rows := by
+  have hcov := gateOk_implies_coverage h
+  exact ⟨hcov.2.2.1, semanticCount_le_executedCount rows,
+    executedCount_le_decidableCount rows⟩
+
 
 end TbaSchema

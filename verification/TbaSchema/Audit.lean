@@ -13,3 +13,5 @@ import TbaSchema
 #print axioms TbaSchema.not_gateOk_of_zero_semantic
 #print axioms TbaSchema.valEq_symm
 #print axioms TbaSchema.decimal_normalize_idempotent
+#print axioms TbaSchema.coverage_chain
+#print axioms TbaSchema.gateOk_counters_chain
