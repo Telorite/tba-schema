@@ -2276,6 +2276,33 @@ theorem decLt_subDec_mono_left_rev {a b c : Dec} (h : decLt a b) :
   ⟨decLe_subDec_mono_left_rev h.1,
     fun hv => h.2 ((valEq_negDec_iff.mp (valEq_addDec_cancel_left hv)).symm)⟩
 
+theorem valEq_addDec_addDec_negDec_right (a c : Dec) :
+    valEq (addDec (addDec a c) (negDec c)) a :=
+  valEq_trans valEq_addDec_assoc
+    (valEq_trans (valEq_addDec_congr (valEq_refl a) (valEq_addDec_neg_self c))
+      (valEq_addDec_zero_right a))
+
+theorem decLe_addDec_cancel_right_iff {a b c : Dec} :
+    decLe (addDec a c) (addDec b c) ↔ decLe a b := by
+  constructor
+  · intro h
+    have hmono := decLe_addDec_mono_right (c := negDec c) h
+    have ha := valEq_addDec_addDec_negDec_right a c
+    have hb := valEq_addDec_addDec_negDec_right b c
+    exact decLe_trans (valEq_decLe ha).2 (decLe_trans hmono (valEq_decLe hb).1)
+  · intro h
+    exact decLe_addDec_mono_right h
+
+theorem decLe_addDec_cancel_left_iff {a b c : Dec} :
+    decLe (addDec c a) (addDec c b) ↔ decLe a b := by
+  rw [addDec_comm c a, addDec_comm c b]
+  exact decLe_addDec_cancel_right_iff (a := a) (b := b) (c := c)
+
+theorem decLe_subDec_cancel_right_iff {a b c : Dec} :
+    decLe (subDec a c) (subDec b c) ↔ decLe a b := by
+  show decLe (addDec a (negDec c)) (addDec b (negDec c)) ↔ decLe a b
+  exact decLe_addDec_cancel_right_iff
+
 /- Coverage-counter model mirroring the differential harness row flags
 (`differential/run.py`): a row is executed when it is decidable and
 every lane produced a boolean; it counts toward semantic coverage

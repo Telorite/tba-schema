@@ -92,3 +92,7 @@ import TbaSchema
 #print axioms TbaSchema.decLt_mulDec_mono_neg_right
 #print axioms TbaSchema.decLt_subDec_mono_right
 #print axioms TbaSchema.decLt_subDec_mono_left_rev
+#print axioms TbaSchema.valEq_addDec_addDec_negDec_right
+#print axioms TbaSchema.decLe_addDec_cancel_right_iff
+#print axioms TbaSchema.decLe_addDec_cancel_left_iff
+#print axioms TbaSchema.decLe_subDec_cancel_right_iff
