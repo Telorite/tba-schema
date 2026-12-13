@@ -1938,6 +1938,193 @@ mod tests {
     }
 
     #[test]
+    fn contract_and_emit_seeded_fuzz_invariants_hold() {
+        // Deterministic seeded structured fuzz over small IR documents
+        // (mirrors the extractor TL fuzz): resolve must either fail
+        // closed with errors or emit a structurally sound crate text
+        // (unique top-level definitions, balanced braces, impl targets
+        // defined, deterministic). Panics are failures.
+        fn xr(state: &mut u64) -> u64 {
+            *state ^= *state << 13;
+            *state ^= *state >> 7;
+            *state ^= *state << 17;
+            *state
+        }
+        fn pick<'a>(pool: &[&'a str], state: &mut u64) -> &'a str {
+            pool[(xr(state) as usize) % pool.len()]
+        }
+        fn ty_json(names: &[String], state: &mut u64, depth: usize) -> String {
+            if depth == 0 {
+                return match xr(state) % 5 {
+                    0 => r#"{"kind":"string"}"#.to_string(),
+                    1 => r#"{"kind":"integer"}"#.to_string(),
+                    2 => r#"{"kind":"bool"}"#.to_string(),
+                    3 => r#"{"kind":"float"}"#.to_string(),
+                    _ => {
+                        let target = if xr(state) % 10 == 0 {
+                            "Missing".to_string()
+                        } else {
+                            pick(&names.iter().map(|s| s.as_str()).collect::<Vec<_>>(), state)
+                                .to_string()
+                        };
+                        format!(r#"{{"kind":"reference","name":"{target}"}}"#)
+                    }
+                };
+            }
+            match xr(state) % 8 {
+                0 => r#"{"kind":"string","const":"a"}"#.to_string(),
+                1 => r#"{"kind":"string","one_of":["a","b"]}"#.to_string(),
+                2 => format!(
+                    r#"{{"kind":"array","items":{}}}"#,
+                    ty_json(names, state, depth - 1)
+                ),
+                3 => format!(
+                    r#"{{"kind":"or","items":[{},{}]}}"#,
+                    ty_json(names, state, depth - 1),
+                    ty_json(names, state, depth - 1)
+                ),
+                _ => ty_json(names, state, 0),
+            }
+        }
+        let mut state: u64 = 0x243f6a8885a308d3;
+        let mut ok_cases = 0usize;
+        for case in 0..300u64 {
+            let nobj = (xr(&mut state) % 5) as usize + 1;
+            let obj_names: Vec<String> = (0..nobj).map(|i| format!("Obj{i}")).collect();
+            // Reference pool additionally includes the backend InputFile
+            // (emitted as an unknown-kind object below), exercising the
+            // InputFileCollect fixpoint paths under fuzz.
+            let mut ref_pool = obj_names.clone();
+            ref_pool.push("InputFile".to_string());
+            let mut objects = r#"{"name":"InputFile","data":{"kind":"unknown"}},"#.to_string();
+            for name in &obj_names {
+                if xr(&mut state) % 10 < 3 {
+                    // elements union of references
+                    let n = (xr(&mut state) % 3) as usize + 1;
+                    let items: Vec<String> = (0..n)
+                        .map(|_| {
+                            let t = pick(
+                                &ref_pool.iter().map(|s| s.as_str()).collect::<Vec<_>>(),
+                                &mut state,
+                            );
+                            format!(r#"{{"kind":"reference","name":"{t}"}}"#)
+                        })
+                        .collect();
+                    objects.push_str(&format!(
+                        r#"{{"name":"{name}","data":{{"kind":"elements","items":[{}]}}}},"#,
+                        items.join(",")
+                    ));
+                } else {
+                    let nf = (xr(&mut state) % 4) as usize;
+                    let mut fields = String::new();
+                    for j in 0..nf {
+                        let req = xr(&mut state) % 2 == 0;
+                        fields.push_str(&format!(
+                            r#"{{"name":"f{j}","required":{req},"type":{}}},"#,
+                            ty_json(&ref_pool, &mut state, 2)
+                        ));
+                    }
+                    if fields.ends_with(',') {
+                        fields.pop();
+                    }
+                    objects.push_str(&format!(
+                        r#"{{"name":"{name}","data":{{"kind":"fields","fields":[{fields}]}}}},"#
+                    ));
+                }
+            }
+            if objects.ends_with(',') {
+                objects.pop();
+            }
+            let nmeth = (xr(&mut state) % 3) as usize;
+            let mut methods = String::new();
+            for i in 0..nmeth {
+                let na = (xr(&mut state) % 3) as usize;
+                let mut args = String::new();
+                for j in 0..na {
+                    let req = xr(&mut state) % 2 == 0;
+                    args.push_str(&format!(
+                        r#"{{"name":"a{j}","required":{req},"type":{}}},"#,
+                        ty_json(&ref_pool, &mut state, 1)
+                    ));
+                }
+                if args.ends_with(',') {
+                    args.pop();
+                }
+                let ret = ty_json(&ref_pool, &mut state, 1);
+                methods.push_str(&format!(
+                    r#"{{"name":"meth{i}case{case}","return_type":{ret},"args":[{args}]}},"#
+                ));
+            }
+            if methods.ends_with(',') {
+                methods.pop();
+            }
+            let text = format!(r#"{{"version":"0","methods":[{methods}],"objects":[{objects}]}}"#);
+            let doc: DocumentedIr = serde_json::from_str(&text)
+                .unwrap_or_else(|e| panic!("case {case}: fixture must parse: {e}: {text}"));
+            match resolve(&doc) {
+                Err(errors) => {
+                    assert!(!errors.is_empty(), "case {case}: empty error list");
+                }
+                Ok(contract) => {
+                    ok_cases += 1;
+                    let out1 = emit(&contract);
+                    let out2 = emit(&contract);
+                    assert_eq!(out1.files, out2.files, "case {case}: deterministic");
+                    let lib = &out1.files[0].1;
+                    let opens = lib.matches('{').count();
+                    let closes = lib.matches('}').count();
+                    assert_eq!(opens, closes, "case {case}: balanced braces\n{lib}");
+                    fn def_name(rest: &str) -> String {
+                        let rest = rest.strip_prefix("r#").unwrap_or(rest);
+                        rest.chars()
+                            .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
+                            .collect()
+                    }
+                    let mut defs: std::collections::BTreeSet<String> =
+                        std::collections::BTreeSet::new();
+                    for line in lib.lines() {
+                        for kw in ["pub struct ", "pub enum ", "pub type ", "pub trait "] {
+                            if let Some(rest) = line.strip_prefix(kw) {
+                                let name = def_name(rest);
+                                assert!(
+                                    defs.insert(name.clone()),
+                                    "case {case}: duplicate top-level def {name}\n{lib}"
+                                );
+                            }
+                        }
+                    }
+                    let mut impls: std::collections::BTreeSet<String> =
+                        std::collections::BTreeSet::new();
+                    for line in lib.lines() {
+                        for prefix in [
+                            "impl Payload for ",
+                            "impl MultipartPayload for ",
+                            "impl InputFileCollect for ",
+                            "impl Default for ",
+                        ] {
+                            if let Some(rest) = line.strip_prefix(prefix) {
+                                let name = def_name(rest);
+                                assert!(
+                                    defs.contains(&name),
+                                    "case {case}: {prefix}{name} target not defined\n{lib}"
+                                );
+                                assert!(
+                                    impls.insert(format!("{prefix}{name}")),
+                                    "case {case}: duplicate impl {prefix}{name}\n{lib}"
+                                );
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        assert!(
+            ok_cases >= 150,
+            "structured fuzz must resolve many cases, got {ok_cases}"
+        );
+    }
+
+    #[test]
     fn emit_is_deterministic() {
         let doc: DocumentedIr = serde_json::from_str(
             r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[
