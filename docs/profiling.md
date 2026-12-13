@@ -50,9 +50,9 @@ allocator retention, peaks as the signal):
 | consts | 8 MiB | 16 MiB |
 | inventory | 39 MiB | 39 MiB |
 | helpers classified | 74 MiB | 74 MiB |
-| downstream expansion done | 377 MiB | 377 MiB |
-| callbacks / methods emitted | 377 MiB | 377 MiB |
-| serializers done | 525 MiB | 525 MiB |
+| downstream expansion done | 297 MiB | 297 MiB |
+| callbacks / methods emitted | 297 MiB | 297 MiB |
+| serializers done | 499 MiB | 499 MiB |
 
 The peak used to occur in the serializer-extraction phase (large
 per-class dumps loaded concurrently), not handlers/downstream.
@@ -68,9 +68,13 @@ from the cached dump through a pruning deserializer (drops `loc`,
 prunes `loc`/`range` data to the keys line attribution reads
 (line/offset/begin/end/expansionLoc/spellingLoc/includedLoc); measured
 ~33% retained bytes on the largest dumps) without materializing the
-full dump tree. Serializers HWM measured 537908–585584 KiB over two runs
-(vs 662248 KiB baseline, byte-identical output; an aggressive
-loc-only pruning variant measured lower but changed line attribution
-on macro-expansion shapes and was narrowed to the equivalence-safe
-rule above), making the downstream phase (~377 MiB) the next peak
-contributor.
+full dump tree. Serializers HWM measured 537908–585584 KiB over two runs for the
+scoped-only streaming path (vs 662248 KiB baseline, byte-identical
+output; an aggressive loc-only pruning variant measured lower but
+changed line attribution on macro-expansion shapes and was narrowed
+to the equivalence-safe rule above). Pruning is now applied on every
+cache read in `Ctx::dump` (the on-disk cache stays complete), which
+also lowered the downstream peak: measured downstream HWM
+304488–330452 KiB and serializers 511020–536928 KiB over two runs
+(end-to-end peak ~511–537k KiB vs 662248 KiB baseline, byte-identical
+output throughout).

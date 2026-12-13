@@ -275,9 +275,19 @@ impl Ctx {
             // Stream from the file instead of materializing the whole
             // dump text as a String first (dumps reach ~17 MiB; the
             // Value tree dominates RSS but the text copy is pure waste).
+            // Elements are pruned during the parse (loc/range data no
+            // consumer reads), so the returned trees are the pruned
+            // form; the on-disk cache stays complete.
             let file = std::fs::File::open(&cache).map_err(|e| e.to_string())?;
             let reader = std::io::BufReader::new(file);
-            return Ok(serde_json::from_reader(reader).map_err(|e| e.to_string())?);
+            let mut de = serde_json::Deserializer::from_reader(reader);
+            let objs = de
+                .deserialize_seq(CollectPrunedMatching { pred: |_| true, out: Vec::new() })
+                .map_err(|e| e.to_string())?;
+            // Trailing garbage after a valid array must fail like the
+            // old from_reader::<Vec<_>> parse did (from_trait checks end).
+            de.end().map_err(|e| e.to_string())?;
+            return Ok(objs);
         }
         let clang = std::env::var_os("CLANGXX").unwrap_or_else(|| "/usr/bin/clang++".into());
         let mut cmd = Command::new(clang);
@@ -305,7 +315,9 @@ impl Ctx {
         // without this a full disk could leave a truncated cache while
         // dump() reported success (the old fs::write propagated).
         std::io::Write::flush(&mut writer).map_err(|e| e.to_string())?;
-        Ok(objs)
+        // Return the pruned form (cache on disk stays complete), matching
+        // the cache-hit read path above.
+        Ok(objs.iter().map(prune_value_tree).collect())
     }
 }
 
@@ -4909,6 +4921,32 @@ struct PruneVisitor;
 /// This preserves `line_at` results for every clang loc shape:
 /// flat `begin.expansionLoc {line,offset}`, nested
 /// `expansionLoc.begin.*`, and spelling variants alike.
+/// In-memory equivalent of the PruneVisitor rules, for values already
+/// parsed (refresh path): drop `loc` keys, prune range/expansionLoc
+/// subtrees via `prune_loc_value`, keep everything else recursively.
+fn prune_value_tree(v: &Value) -> Value {
+    match v {
+        Value::Object(m) => {
+            let mut out = serde_json::Map::new();
+            for (k, val) in m {
+                if k == "loc" {
+                    continue;
+                }
+                let pv = prune_value_tree(val);
+                let pv = if k == "range" || k == "expansionLoc" {
+                    prune_loc_value(pv)
+                } else {
+                    pv
+                };
+                out.insert(k.clone(), pv);
+            }
+            Value::Object(out)
+        }
+        Value::Array(a) => Value::Array(a.iter().map(prune_value_tree).collect()),
+        other => other.clone(),
+    }
+}
+
 fn prune_loc_value(v: Value) -> Value {
     match v {
         Value::Object(m) => {
@@ -5047,8 +5085,11 @@ fn stream_dump_pruned_matching(
     let file = std::fs::File::open(&cache).map_err(|e| e.to_string())?;
     let reader = std::io::BufReader::new(file);
     let mut de = serde_json::Deserializer::from_reader(reader);
-    de.deserialize_seq(CollectPrunedMatching { pred, out: Vec::new() })
-        .map_err(|e| e.to_string())
+    let objs = de
+        .deserialize_seq(CollectPrunedMatching { pred, out: Vec::new() })
+        .map_err(|e| e.to_string())?;
+    de.end().map_err(|e| e.to_string())?;
+    Ok(objs)
 }
 
 fn streaming_scoped_subtrees(
@@ -7192,6 +7233,61 @@ mod tests {
         assert_eq!(flag.const_value.as_deref(), Some("yes"));
         assert_eq!(wrapped.const_value, None);
         assert_eq!(truthy.const_value, None, "MyJsonTrueWrapper must not read as JsonTrue");
+    }
+
+    #[test]
+    fn dump_cache_read_prunes_loc_and_ranges() {
+        // ctx.dump on a cache hit returns pruned trees (loc dropped,
+        // range/expansionLoc reduced to line-attribution keys) while
+        // line_at results are preserved.
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join(format!("target/test-tmp/tba-dump-prune-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let dump = json!([{"kind": "CXXMethodDecl", "name": "store",
+            "loc": {"line": 3},
+            "range": {"begin": {"line": 15, "offset": 100, "expansionLoc": {"line": 93, "offset": 250, "file": "x"}},
+                      "end": {"line": 99}},
+            "inner": []}]);
+        std::fs::write(
+            dir.join("Client__store.json"),
+            serde_json::to_string(&dump).unwrap(),
+        )
+        .unwrap();
+        let ctx = Ctx {
+            root: PathBuf::new(),
+            dump_dir: dir.clone(),
+            entry_dir: String::new(),
+            entry_args: vec![],
+            refresh: false,
+            line_starts: vec![0],
+            client_methods: BTreeSet::new(),
+        };
+        let objs = ctx.dump("Client::store").expect("dump");
+        assert_eq!(objs.len(), 1);
+        let orig = &dump[0];
+        assert_eq!(ctx.line_at(&objs[0]), Some(93));
+        assert_eq!(ctx.line_at(&objs[0]), ctx.line_at(orig));
+        let mut nodes: Vec<&Value> = Vec::new();
+        walk(&objs[0], &mut nodes);
+        for n in &nodes {
+            if let Value::Object(m) = n {
+                assert!(!m.contains_key("loc"), "loc pruned on dump read");
+            }
+        }
+        // Trailing garbage after a valid array must be an error on
+        // both the ctx.dump cache path and the streaming path (the
+        // old from_reader::<Vec<_>> parse checked the stream end).
+        std::fs::write(
+            dir.join("Client__store.json"),
+            format!("{}GARBAGE-TRAILING", serde_json::to_string(&dump).unwrap()),
+        )
+        .unwrap();
+        let err = ctx.dump("Client::store").expect_err("trailing garbage must fail");
+        assert!(err.contains("trailing"), "diagnostic mentions trailing: {err}");
+        let serr = stream_dump_pruned_matching(&ctx, "Client::store", |_| true)
+            .expect_err("streaming trailing garbage must fail");
+        assert!(serr.contains("trailing"), "stream diagnostic mentions trailing: {serr}");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
