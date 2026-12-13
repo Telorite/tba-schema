@@ -506,6 +506,83 @@ theorem not_gateOk_of_zero_semantic {decidable executed : Nat} {baseline : Bool}
   unfold gateOk
   cases hd : decide (0 < decidable) <;> cases he : decide (0 < executed) <;> cases baseline <;> rfl
 
+/- Order on decimal values by cross-multiplication (denominators are
+positive powers of ten). Draft model only. -/
+def decLe (a b : Dec) : Prop :=
+  (scaledPair a).1 * ((scaledPair b).2 : Int) ≤
+    (scaledPair b).1 * ((scaledPair a).2 : Int)
+
+theorem scaledPair_den_pos (d : Dec) : (0 : Int) < ((scaledPair d).2 : Int) := by
+  cases d with
+  | mk neg coeff exp =>
+    cases exp with
+    | ofNat n => simp [scaledPair]
+    | negSucc n =>
+      simp only [scaledPair]
+      exact Int.ofNat_pos.mpr (Nat.pow_pos (by omega))
+
+theorem decLe_refl (a : Dec) : decLe a a := by
+  unfold decLe
+  omega
+
+theorem decLe_antisymm_valEq {a b : Dec} (h1 : decLe a b) (h2 : decLe b a) :
+    valEq a b :=
+  Int.le_antisymm h1 h2
+
+theorem valEq_decLe {a b : Dec} (h : valEq a b) : decLe a b ∧ decLe b a := by
+  unfold decLe valEq at *
+  omega
+
+theorem decLe_total (a b : Dec) : decLe a b ∨ decLe b a :=
+  Int.le_total _ _
+
+theorem decLe_trans {a b c : Dec} (h1 : decLe a b) (h2 : decLe b c) :
+    decLe a c := by
+  have hda := scaledPair_den_pos a
+  have hdb := scaledPair_den_pos b
+  have hdc := scaledPair_den_pos c
+  have step1 : ((scaledPair a).1 * ((scaledPair b).2 : Int)) *
+        ((scaledPair c).2 : Int) ≤
+      ((scaledPair b).1 * ((scaledPair a).2 : Int)) *
+        ((scaledPair c).2 : Int) :=
+    Int.mul_le_mul_of_nonneg_right h1 (by omega)
+  have step2 : ((scaledPair b).1 * ((scaledPair c).2 : Int)) *
+        ((scaledPair a).2 : Int) ≤
+      ((scaledPair c).1 * ((scaledPair b).2 : Int)) *
+        ((scaledPair a).2 : Int) :=
+    Int.mul_le_mul_of_nonneg_right h2 (by omega)
+  have e1 : ((scaledPair a).1 * ((scaledPair b).2 : Int)) *
+        ((scaledPair c).2 : Int) =
+      ((scaledPair a).1 * ((scaledPair c).2 : Int)) *
+        ((scaledPair b).2 : Int) :=
+    Int.mul_right_comm _ _ _
+  have e2 : ((scaledPair b).1 * ((scaledPair c).2 : Int)) *
+        ((scaledPair a).2 : Int) =
+      ((scaledPair b).1 * ((scaledPair a).2 : Int)) *
+        ((scaledPair c).2 : Int) :=
+    Int.mul_right_comm _ _ _
+  have e3 : ((scaledPair c).1 * ((scaledPair b).2 : Int)) *
+        ((scaledPair a).2 : Int) =
+      ((scaledPair c).1 * ((scaledPair a).2 : Int)) *
+        ((scaledPair b).2 : Int) :=
+    Int.mul_right_comm _ _ _
+  have hchain : ((scaledPair a).1 * ((scaledPair c).2 : Int)) *
+        ((scaledPair b).2 : Int) ≤
+      ((scaledPair c).1 * ((scaledPair a).2 : Int)) *
+        ((scaledPair b).2 : Int) := by
+    omega
+  exact Int.le_of_mul_le_mul_right hchain hdb
+
+theorem decLe_normalizeDec_iff {a b : Dec} :
+    decLe (normalizeDec a) (normalizeDec b) ↔ decLe a b := by
+  constructor
+  · intro h
+    exact decLe_trans (valEq_decLe (decimal_normalize_preserves_valEq a)).2
+      (decLe_trans h (valEq_decLe (decimal_normalize_preserves_valEq b)).1)
+  · intro h
+    exact decLe_trans (valEq_decLe (decimal_normalize_preserves_valEq a)).1
+      (decLe_trans h (valEq_decLe (decimal_normalize_preserves_valEq b)).2)
+
 /- Coverage-counter model mirroring the differential harness row flags
 (`differential/run.py`): a row is executed when it is decidable and
 every lane produced a boolean; it counts toward semantic coverage

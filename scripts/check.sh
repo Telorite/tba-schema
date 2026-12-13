@@ -26,7 +26,7 @@ cargo test --workspace --locked --offline
   # Decimal/gate theorems proved via simp/omega/core lemmas depend on
   # Lean's standard axioms; allow exactly that standard set (never
   # sorryAx, checked above), nothing else.
-  for theorem in decimal_zero_valEq decimal_normalize_preserves_valEq decimal_normalize_coeff_irreducible decimal_normalize_idempotent gateOk_implies_coverage coverage_chain gateOk_counters_chain valEq_zero_iff_coeff_zero normalizeDec_eq_zero_iff zero_case_uniqueness normalized_unique normalizeDec_unique normalizeDec_eq_iff_valEq resolvable_iff_exists resolvable_of_no_refs resolvable_append; do
+  for theorem in decimal_zero_valEq decimal_normalize_preserves_valEq decimal_normalize_coeff_irreducible decimal_normalize_idempotent gateOk_implies_coverage coverage_chain gateOk_counters_chain valEq_zero_iff_coeff_zero normalizeDec_eq_zero_iff zero_case_uniqueness normalized_unique normalizeDec_unique normalizeDec_eq_iff_valEq resolvable_iff_exists resolvable_of_no_refs resolvable_append decLe_refl decLe_antisymm_valEq valEq_decLe decLe_total decLe_trans decLe_normalizeDec_iff; do
     line=$(grep -F "'TbaSchema.$theorem'" <<< "$audit")
     if ! grep -Eq "does not depend on any axioms|depends on axioms: \[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]" <<< "$line"; then
       echo "unexpected axiom dependence for $theorem: $line" >&2

@@ -25,3 +25,9 @@ import TbaSchema
 #print axioms TbaSchema.resolvable_of_no_refs
 #print axioms TbaSchema.resolvable_append
 #print axioms TbaSchema.resolvable_subset_closed
+#print axioms TbaSchema.decLe_refl
+#print axioms TbaSchema.decLe_antisymm_valEq
+#print axioms TbaSchema.valEq_decLe
+#print axioms TbaSchema.decLe_total
+#print axioms TbaSchema.decLe_trans
+#print axioms TbaSchema.decLe_normalizeDec_iff
