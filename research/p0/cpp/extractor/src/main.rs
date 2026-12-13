@@ -7255,6 +7255,26 @@ mod tests {
     }
 
     #[test]
+    fn answer_kinds_wrapper_types_do_not_count() {
+        // Exact-token gate: wrapper constructions whose type names
+        // merely contain JsonTrue/JsonString/JsonInt substrings must
+        // not register answer kinds; td::JsonInt does.
+        let construct = |ty: &str| {
+            json!({"kind": "CXXConstructExpr", "type": {"qualType": ty}, "inner": []})
+        };
+        let fixture = vec![json!({"kind": "CXXMethodDecl", "name": "process_x", "inner": [
+            {"kind": "CompoundStmt", "inner": [
+                call("answer_query", vec![construct("td::JsonInt"), declref("query")]),
+                call("answer_query", vec![construct("MyJsonIntWrapper"), declref("query")]),
+                call("answer_query", vec![construct("MyJsonStringWrapper"), declref("query")]),
+                call("answer_query", vec![construct("MyJsonTrueWrapper"), declref("query")])
+            ]}
+        ]})];
+        let facts = handler_facts_from_objs(&fixture, &HashMap::new(), &BTreeMap::new(), &|_| None);
+        assert_eq!(facts.answer_kinds, vec!["int".to_string()], "{:?}", facts.answer_kinds);
+    }
+
+    #[test]
     fn dispatch_answers_attribute_by_method_name_branch() {
         let construct = |ty: &str| {
             json!({"kind": "CXXConstructExpr", "type": {"qualType": ty}, "inner": []})
