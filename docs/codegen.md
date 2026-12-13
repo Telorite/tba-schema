@@ -91,13 +91,25 @@ Expressiveness gaps found while building the first backend:
   and independent of output directory. Declaration order follows input
   order (auxiliary enums in encounter order); shuffling input
   declarations changes output order but not the emitted content set.
-- No semantic parity claim against the Teloxide fork is made by this
-  slice: API-surface comparison (types/methods/serde behavior against the
-  fork's pinned generated code) is the next slice. Known intentional
-  differences already visible: no `Requester` traits/transport, no
-  multipart request encoding (flags are preserved in the contract/report
-  only), untagged unions without discriminators, placeholder types for the
-  10 unknown-kind objects.
+- Baseline structural parity is measured by `scripts/codegen_parity.py`
+  (report committed at `research/codegen-parity-report.json`, fork commit
+  recorded inside): 403 shared type names, 194/205 fork payloads shared,
+  195 shared types and 11 shared payloads with field-name diffs.
+  Categories visible in the baseline: 34 documented objects with no
+  top-level fork type (union variants the fork folds into parent enums,
+  e.g. BotCommandScope*/ChatMember*/Input*MessageContent; macro-generated
+  fork types such as InputMedia*/RichBlock*/RichText* wrappers are
+  counted via macro-invocation parsing), wrapper newtypes and
+  renamed/flattened fields on the fork side (e.g. fork `Message` is
+  common metadata + a flattened `kind` enum whose variants carry the
+  content fields our flat struct carries directly), and our
+  generated-only defs (600: 194 return aliases, auxiliary enums, and
+  those 34 objects).
+  No semantic parity claim is made beyond this measured baseline; wire
+  behaviour comparison is a later slice. Known intentional differences:
+  no `Requester` traits/transport, no multipart request encoding (flags
+  are preserved in the contract/report only), untagged unions without
+  discriminators, placeholder types for the 10 unknown-kind objects.
 
 ## Boundaries of what is proven
 
