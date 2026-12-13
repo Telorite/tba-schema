@@ -110,8 +110,21 @@ Expressiveness gaps found while building the first backend:
   content fields our flat struct carries directly), and our
   generated-only defs (471: 194 return aliases, 243 auxiliary enums, and
   those 34 objects).
-  No semantic parity claim is made beyond this measured baseline; wire
-  behaviour comparison is a later slice. The backend now also emits
+  No semantic parity claim is made beyond this measured baseline.
+  Wire-level payload parity is measured separately by
+  `scripts/wire_parity.py` (report at
+  `research/wire-parity-report.json`): 41 incidents over the 194 shared
+  payloads — 11 fork payloads with no IR method (either-or `*Inline`
+  splits and renames such as `KickChatMember`), 9 generated-only wire
+  fields and 21 required/optional mismatches concentrated in the
+  `EditMessage*` either-or families (the IR marks
+  `chat_id`/`message_id`/`inline_message_id` independently optional,
+  the fork splits them into two payloads each requiring one pair;
+  `GetGameHighScores`' flattened `TargetMessage` either-or counts the
+  same way). These are recorded
+  modeling divergences between the IR's either-or fields and the fork's
+  split payloads, not generator drops: every IR arg is emitted. The
+  backend now also emits
   `Payload`/`MultipartPayload` marker traits, a `Requester` dispatch
   trait (required-arg methods returning concrete payloads), and payload
   `new(...)` constructors — declarations only, with no transport, no

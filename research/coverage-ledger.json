@@ -98,6 +98,20 @@
       }
     ]
   },
+  "wire_parity": {
+    "report": "research/wire-parity-report.json",
+    "script": "scripts/wire_parity.py",
+    "scope": "lexical payload wire parity: field wire names (serde renames) and required/optional mapping, generated SDK vs teloxide-fork impl_payload blocks",
+    "fork_payloads": 205,
+    "shared_payloads": 194,
+    "incident_count": 41,
+    "incidents_by_category": {
+      "missing_payload_in_generated": 11,
+      "optionality_mismatch": 21,
+      "wire_field_extra_in_generated": 9
+    },
+    "note": "Incidents are modeling divergences (fork either-or payload splits and renames vs IR either-or optional fields), recorded individually in the report; no IR arg is dropped by the generator."
+  },
   "synthetic": {
     "corpus": "fixtures/differential/draft7.json",
     "corpus_sha256": "b2d55620d105abca423718507634009e71428abef5e110f415c4e1749cee2ca9",

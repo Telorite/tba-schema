@@ -1,0 +1,245 @@
+{
+  "fork_commit": "bdffaf8fca9c1d3d1c88938492def6ac44c2eea0",
+  "fork_payloads": 205,
+  "generated_payloads": 194,
+  "incident_count": 41,
+  "incidents": [
+    {
+      "category": "missing_payload_in_generated",
+      "detail": "fork payload EditMessageCaptionInline (edit_message_caption_inline.rs) has no generated payload",
+      "payload": "EditMessageCaptionInline"
+    },
+    {
+      "category": "missing_payload_in_generated",
+      "detail": "fork payload EditMessageLiveLocationInline (edit_message_live_location_inline.rs) has no generated payload",
+      "payload": "EditMessageLiveLocationInline"
+    },
+    {
+      "category": "missing_payload_in_generated",
+      "detail": "fork payload EditMessageMediaInline (edit_message_media_inline.rs) has no generated payload",
+      "payload": "EditMessageMediaInline"
+    },
+    {
+      "category": "missing_payload_in_generated",
+      "detail": "fork payload EditMessageReplyMarkupInline (edit_message_reply_markup_inline.rs) has no generated payload",
+      "payload": "EditMessageReplyMarkupInline"
+    },
+    {
+      "category": "missing_payload_in_generated",
+      "detail": "fork payload EditMessageTextInline (edit_message_text_inline.rs) has no generated payload",
+      "payload": "EditMessageTextInline"
+    },
+    {
+      "category": "missing_payload_in_generated",
+      "detail": "fork payload EditMessageWidgetDataInline (edit_message_widget_data_inline.rs) has no generated payload",
+      "payload": "EditMessageWidgetDataInline"
+    },
+    {
+      "category": "missing_payload_in_generated",
+      "detail": "fork payload GetChatMembersCount (get_chat_members_count.rs) has no generated payload",
+      "payload": "GetChatMembersCount"
+    },
+    {
+      "category": "missing_payload_in_generated",
+      "detail": "fork payload KickChatMember (kick_chat_member.rs) has no generated payload",
+      "payload": "KickChatMember"
+    },
+    {
+      "category": "missing_payload_in_generated",
+      "detail": "fork payload SendGiftChat (send_gift_chat.rs) has no generated payload",
+      "payload": "SendGiftChat"
+    },
+    {
+      "category": "missing_payload_in_generated",
+      "detail": "fork payload SetGameScoreInline (set_game_score_inline.rs) has no generated payload",
+      "payload": "SetGameScoreInline"
+    },
+    {
+      "category": "missing_payload_in_generated",
+      "detail": "fork payload StopMessageLiveLocationInline (stop_message_live_location_inline.rs) has no generated payload",
+      "payload": "StopMessageLiveLocationInline"
+    },
+    {
+      "category": "wire_field_extra_in_generated",
+      "detail": "generated wire field 'inline_message_id' absent in fork EditMessageCaption",
+      "field": "inline_message_id",
+      "payload": "EditMessageCaption"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'chat_id' (chat_id) but generated marks it optional",
+      "field": "chat_id",
+      "payload": "EditMessageCaption"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'message_id' (message_id) but generated marks it optional",
+      "field": "message_id",
+      "payload": "EditMessageCaption"
+    },
+    {
+      "category": "wire_field_extra_in_generated",
+      "detail": "generated wire field 'inline_message_id' absent in fork EditMessageLiveLocation",
+      "field": "inline_message_id",
+      "payload": "EditMessageLiveLocation"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'chat_id' (chat_id) but generated marks it optional",
+      "field": "chat_id",
+      "payload": "EditMessageLiveLocation"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'message_id' (message_id) but generated marks it optional",
+      "field": "message_id",
+      "payload": "EditMessageLiveLocation"
+    },
+    {
+      "category": "wire_field_extra_in_generated",
+      "detail": "generated wire field 'inline_message_id' absent in fork EditMessageMedia",
+      "field": "inline_message_id",
+      "payload": "EditMessageMedia"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'chat_id' (chat_id) but generated marks it optional",
+      "field": "chat_id",
+      "payload": "EditMessageMedia"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'message_id' (message_id) but generated marks it optional",
+      "field": "message_id",
+      "payload": "EditMessageMedia"
+    },
+    {
+      "category": "wire_field_extra_in_generated",
+      "detail": "generated wire field 'inline_message_id' absent in fork EditMessageReplyMarkup",
+      "field": "inline_message_id",
+      "payload": "EditMessageReplyMarkup"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'chat_id' (chat_id) but generated marks it optional",
+      "field": "chat_id",
+      "payload": "EditMessageReplyMarkup"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'message_id' (message_id) but generated marks it optional",
+      "field": "message_id",
+      "payload": "EditMessageReplyMarkup"
+    },
+    {
+      "category": "wire_field_extra_in_generated",
+      "detail": "generated wire field 'inline_message_id' absent in fork EditMessageText",
+      "field": "inline_message_id",
+      "payload": "EditMessageText"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'chat_id' (chat_id) but generated marks it optional",
+      "field": "chat_id",
+      "payload": "EditMessageText"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'message_id' (message_id) but generated marks it optional",
+      "field": "message_id",
+      "payload": "EditMessageText"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'text' (text) but generated marks it optional",
+      "field": "text",
+      "payload": "EditMessageText"
+    },
+    {
+      "category": "wire_field_extra_in_generated",
+      "detail": "generated wire field 'inline_message_id' absent in fork EditMessageWidgetData",
+      "field": "inline_message_id",
+      "payload": "EditMessageWidgetData"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'chat_id' (chat_id) but generated marks it optional",
+      "field": "chat_id",
+      "payload": "EditMessageWidgetData"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'message_id' (message_id) but generated marks it optional",
+      "field": "message_id",
+      "payload": "EditMessageWidgetData"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'chat_id' (target) but generated marks it optional",
+      "field": "chat_id",
+      "payload": "GetGameHighScores"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'inline_message_id' (target) but generated marks it optional",
+      "field": "inline_message_id",
+      "payload": "GetGameHighScores"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'message_id' (target) but generated marks it optional",
+      "field": "message_id",
+      "payload": "GetGameHighScores"
+    },
+    {
+      "category": "wire_field_extra_in_generated",
+      "detail": "generated wire field 'chat_id' absent in fork SendGift",
+      "field": "chat_id",
+      "payload": "SendGift"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'user_id' (user_id) but generated marks it optional",
+      "field": "user_id",
+      "payload": "SendGift"
+    },
+    {
+      "category": "wire_field_extra_in_generated",
+      "detail": "generated wire field 'inline_message_id' absent in fork SetGameScore",
+      "field": "inline_message_id",
+      "payload": "SetGameScore"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'chat_id' (chat_id) but generated marks it optional",
+      "field": "chat_id",
+      "payload": "SetGameScore"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'message_id' (message_id) but generated marks it optional",
+      "field": "message_id",
+      "payload": "SetGameScore"
+    },
+    {
+      "category": "wire_field_extra_in_generated",
+      "detail": "generated wire field 'inline_message_id' absent in fork StopMessageLiveLocation",
+      "field": "inline_message_id",
+      "payload": "StopMessageLiveLocation"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'chat_id' (chat_id) but generated marks it optional",
+      "field": "chat_id",
+      "payload": "StopMessageLiveLocation"
+    },
+    {
+      "category": "optionality_mismatch",
+      "detail": "fork requires 'message_id' (message_id) but generated marks it optional",
+      "field": "message_id",
+      "payload": "StopMessageLiveLocation"
+    }
+  ],
+  "scope": "lexical wire parity: payload field names (serde wire names) and required/optional mapping, generated SDK vs teloxide-fork",
+  "shared_payloads": 194
+}
