@@ -1837,6 +1837,44 @@ theorem valEq_mulDec_addDec_distrib {a b c : Dec} :
           ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow b) : Nat) : Int) *
             (((10 ^ denPow c) : Nat) : Int)) := by ac_rfl
 
+theorem addSum_negDec (a b : Dec) :
+    addSum (negDec a) (negDec b) = -addSum a b := by
+  have ea : (negDec a).exp = a.exp := rfl
+  have eb : (negDec b).exp = b.exp := rfl
+  simp only [addSum, alignCoeff, signedCoeff_negDec, ea, eb, Int.neg_mul]
+  omega
+
+theorem negDec_mulDec (a b : Dec) :
+    negDec (mulDec a b) = mulDec (negDec a) b := by
+  cases a with
+  | mk an ac ae =>
+    cases b with
+    | mk bn bc be =>
+      cases an <;> cases bn <;> simp [negDec, mulDec]
+
+theorem valEq_negDec_addDec {a b : Dec} :
+    valEq (addDec (negDec a) (negDec b)) (negDec (addDec a b)) := by
+  have hexp : (addDec (negDec a) (negDec b)).exp = (addDec a b).exp := rfl
+  have hnum : numPow (addDec (negDec a) (negDec b)) = numPow (addDec a b) := by
+    rw [numPow_eq_toNat, numPow_eq_toNat, hexp]
+  have hden : denPow (addDec (negDec a) (negDec b)) = denPow (addDec a b) := by
+    rw [denPow_eq_toNat_neg, denPow_eq_toNat_neg, hexp]
+  have hV : (scaledPair (addDec (negDec a) (negDec b))).1 =
+      -(scaledPair (addDec a b)).1 := by
+    rw [scaledPair_fst_addDec, scaledPair_fst_addDec, addSum_negDec, hnum]
+    simp [Int.neg_mul]
+  have hD : (scaledPair (addDec (negDec a) (negDec b))).2 =
+      (scaledPair (addDec a b)).2 := by
+    simp only [scaledPair_num_den]
+    rw [hden]
+  unfold valEq
+  rw [hV, (scaledPair_negDec (addDec a b)).1, hD, (scaledPair_negDec (addDec a b)).2]
+
+theorem valEq_addDec_negDec_left {a b : Dec} :
+    valEq (addDec (negDec a) b) (negDec (addDec a (negDec b))) := by
+  have h := valEq_negDec_addDec (a := a) (b := negDec b)
+  rwa [negDec_negDec] at h
+
 /- Coverage-counter model mirroring the differential harness row flags
 (`differential/run.py`): a row is executed when it is decidable and
 every lane produced a boolean; it counts toward semantic coverage
