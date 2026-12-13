@@ -6853,6 +6853,40 @@ mod tests {
     }
 
     #[test]
+    fn variable_key_fields_slice_param_gate() {
+        // A json_store_* delegate whose key parameter is Slice-typed
+        // contributes variable keys from call-site literals; a
+        // SliceBuilder-typed parameter must not (token-exact gate).
+        let make_delegate = |param_ty: &str| {
+            vec![json!({"kind": "CXXMethodDecl", "name": "json_store_x", "inner": [
+                {"kind": "ParmVarDecl", "name": "key", "type": {"qualType": param_ty}},
+                {"kind": "ParmVarDecl", "name": "value", "type": {"qualType": "int"}},
+                {"kind": "CompoundStmt", "inner": [
+                    call("object", vec![declref("key"), declref("value")])
+                ]}
+            ]})]
+        };
+        let scoped_site = call("json_store_x", vec![strlit("field_name"), declref("value")]);
+        let mut scoped_nodes: Vec<&Value> = Vec::new();
+        walk(&scoped_site, &mut scoped_nodes);
+        let fields = variable_key_fields(
+            &make_delegate("td::Slice"),
+            &scoped_nodes,
+            "json_store_x",
+            &|_| None,
+        );
+        assert_eq!(fields.len(), 1);
+        assert_eq!(fields[0].key, "field_name");
+        let fields = variable_key_fields(
+            &make_delegate("td::SliceBuilder"),
+            &scoped_nodes,
+            "json_store_x",
+            &|_| None,
+        );
+        assert!(fields.is_empty(), "SliceBuilder param must not gate in");
+    }
+
+    #[test]
     fn sig_has_token_is_exact() {
         assert!(sig_has_token("td::Slice", "Slice"));
         assert!(sig_has_token("const td::MutableSlice &", "MutableSlice"));
