@@ -60,12 +60,17 @@ Expressiveness gaps found while building the first backend:
   8 event objects). They lower to explicit `serde_json::Value` placeholder
   aliases with diagnostics — a recorded unsupported boundary, not a
   guessed structure.
-- **Union discriminators are implicit.** `elements` unions and `const`
-  string fields identify variants only by their constant `type` value;
-  there is no machine-readable discriminator field declaration. v1 emits
-  untagged enums and plain `String` for const fields (counted in the
-  report); proper tagged lowering needs the discriminator extracted into
-  the resolved contract first.
+- **Union discriminators are now resolved when uniform.** If every
+  variant of an `elements` union is a reference to a struct carrying the
+  same string field with distinct `const` literals, the contract lowers
+  it as a tagged union (`#[serde(tag = ...)]`, 25 unions on the pinned
+  IR; counted in `report.tagged_unions`). Member structs consumed only
+  through tagged unions omit the tag field; members also used directly
+  or via untagged unions keep it, and the union then uses inline struct
+  variants for them. The remaining 4 unions stay untagged: MaybeInaccessibleMessage
+  (no discriminator), RichText (mixed non-reference variants),
+  InlineQueryResult (duplicate discriminator literals, diagnosed), and
+  InputMessageContent (no uniform const field).
 - **Integer literal sets and bounds are metadata, not types.** `one_of`
   integer sets (8 occurrences) and min/max/length constraints are preserved
   in the resolved contract and counted in the report, but not yet lowered
@@ -94,7 +99,7 @@ Expressiveness gaps found while building the first backend:
 - Baseline structural parity is measured by `scripts/codegen_parity.py`
   (report committed at `research/codegen-parity-report.json`, fork commit
   recorded inside): 403 shared type names, 194/205 fork payloads shared,
-  195 shared types and 11 shared payloads with field-name diffs.
+  103 shared types and 11 shared payloads with field-name diffs.
   Categories visible in the baseline: 34 documented objects with no
   top-level fork type (union variants the fork folds into parent enums,
   e.g. BotCommandScope*/ChatMember*/Input*MessageContent; macro-generated
@@ -103,13 +108,14 @@ Expressiveness gaps found while building the first backend:
   renamed/flattened fields on the fork side (e.g. fork `Message` is
   common metadata + a flattened `kind` enum whose variants carry the
   content fields our flat struct carries directly), and our
-  generated-only defs (600: 194 return aliases, auxiliary enums, and
+  generated-only defs (471: 194 return aliases, 243 auxiliary enums, and
   those 34 objects).
   No semantic parity claim is made beyond this measured baseline; wire
   behaviour comparison is a later slice. Known intentional differences:
   no `Requester` traits/transport, no multipart request encoding (flags
-  are preserved in the contract/report only), untagged unions without
-  discriminators, placeholder types for the 10 unknown-kind objects.
+  are preserved in the contract/report only), 4 untagged unions without
+  a uniform discriminator, placeholder types for the 10 unknown-kind
+  objects.
 
 ## Boundaries of what is proven
 

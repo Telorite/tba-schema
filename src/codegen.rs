@@ -98,6 +98,11 @@ fn cycle_edges(contract: &Contract) -> std::collections::BTreeSet<(String, Strin
                     collect_ref_edges(v, &object.name, &mut edges);
                 }
             }
+            ObjectKind::TaggedUnion { variants, .. } => {
+                for (_, target) in variants {
+                    edges.insert((object.name.clone(), target.clone()));
+                }
+            }
             ObjectKind::Unsupported { .. } => {}
         }
     }
@@ -390,6 +395,7 @@ fn emit_struct(
     description: &str,
     fields: &[Field],
     payload: bool,
+    skip_field: Option<&str>,
 ) -> Vec<RsType> {
     doc_lines(out, description);
     if payload {
@@ -402,7 +408,10 @@ fn emit_struct(
     }
     let _ = writeln!(out, "pub struct {} {{", escape_ident(name));
     let mut lowered_types = Vec::new();
-    for field in fields {
+    for field in fields
+        .iter()
+        .filter(|f| Some(f.name.as_str()) != skip_field)
+    {
         let ctx = format!("{name}{}", pascal_case(&field.name));
         let ty = field_type(lower, field, name, &ctx);
         let _ = writeln!(out, "    {}", serde_attrs(field, payload));
@@ -429,6 +438,7 @@ pub struct Report {
     pub payloads_without_default_impl: Vec<String>,
     pub bounded_fields: usize,
     pub multipart_methods: Vec<String>,
+    pub tagged_unions: Vec<String>,
     pub string_alternative_objects: Vec<String>,
 }
 
@@ -460,6 +470,74 @@ pub fn emit(contract: &Contract) -> EmitOutput {
     let mut payloads_without_default_impl: Vec<String> = Vec::new();
     let mut body = String::new();
     let mut payloads = String::new();
+    // Member structs of tagged unions omit the discriminator field
+    // ONLY when consumed exclusively through tagged unions: serde's
+    // internally-tagged representation carries the tag at the enum
+    // level. Members also referenced directly, via untagged unions,
+    // arrays/or-types, method args or returns keep their required tag
+    // field, and the tagged union then uses inline struct variants.
+    fn collect_external_refs(ty: &Ty, out: &mut std::collections::BTreeSet<String>) {
+        match ty {
+            Ty::Ref(name) => {
+                out.insert(name.clone());
+            }
+            Ty::Array(inner) => collect_external_refs(inner, out),
+            Ty::Or(items) => {
+                for i in items {
+                    collect_external_refs(i, out);
+                }
+            }
+            _ => {}
+        }
+    }
+    let mut external_targets: std::collections::BTreeSet<String> =
+        std::collections::BTreeSet::new();
+    for object in &contract.objects {
+        match &object.kind {
+            ObjectKind::Struct(fields) => {
+                for f in fields {
+                    collect_external_refs(&f.ty, &mut external_targets);
+                }
+            }
+            ObjectKind::Union(variants) => {
+                for v in variants {
+                    collect_external_refs(v, &mut external_targets);
+                }
+            }
+            ObjectKind::TaggedUnion { .. } | ObjectKind::Unsupported { .. } => {}
+        }
+    }
+    for m in &contract.methods {
+        for f in &m.args {
+            collect_external_refs(&f.ty, &mut external_targets);
+        }
+        collect_external_refs(&m.return_ty, &mut external_targets);
+    }
+    // Strip decision is per (member, tag field): a member struct's tag
+    // field is omitted only when every tagged union referencing it uses
+    // that same tag field and it has no external uses. Members in unions
+    // with different tags keep all fields and those unions inline them.
+    let mut tags_by_target: BTreeMap<String, Vec<String>> = BTreeMap::new();
+    for object in &contract.objects {
+        if let ObjectKind::TaggedUnion {
+            tag_field,
+            variants,
+        } = &object.kind
+        {
+            for (_, target) in variants {
+                let entry = tags_by_target.entry(target.clone()).or_default();
+                if !entry.contains(tag_field) {
+                    entry.push(tag_field.clone());
+                }
+            }
+        }
+    }
+    let mut tag_fields: BTreeMap<String, String> = BTreeMap::new();
+    for (target, tags) in &tags_by_target {
+        if tags.len() == 1 && !external_targets.contains(target) {
+            tag_fields.insert(target.clone(), tags[0].clone());
+        }
+    }
 
     for object in &contract.objects {
         match &object.kind {
@@ -471,6 +549,7 @@ pub fn emit(contract: &Contract) -> EmitOutput {
                     &object.description,
                     fields,
                     false,
+                    tag_fields.get(&object.name).map(|s| s.as_str()),
                 );
             }
             ObjectKind::Union(variants) => {
@@ -508,6 +587,70 @@ pub fn emit(contract: &Contract) -> EmitOutput {
                 let _ = writeln!(body, "}}");
                 let _ = writeln!(body);
             }
+            ObjectKind::TaggedUnion {
+                tag_field,
+                variants,
+            } => {
+                doc_lines(&mut body, &object.description);
+                let _ = writeln!(
+                    body,
+                    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]"
+                );
+                let _ = writeln!(body, "#[serde(tag = {:?})]", tag_field);
+                let _ = writeln!(body, "pub enum {} {{", escape_ident(&object.name));
+                let mut seen: Vec<String> = Vec::new();
+                for (literal, target) in variants {
+                    let mut ident = variant_ident(target);
+                    let stem = ident.clone();
+                    let mut n = 2;
+                    while seen.contains(&ident) {
+                        ident = format!("{stem}{n}");
+                        n += 1;
+                    }
+                    seen.push(ident.clone());
+                    let _ = writeln!(body, "    #[serde(rename = {:?})]", literal);
+                    if tag_fields.get(target).is_some_and(|t| t == tag_field) {
+                        // Union-only member: tag field stripped from the
+                        // struct, newtype variant carries it at enum level.
+                        let named = RsType::Named(target.clone());
+                        let ty = if lower
+                            .boxed_edges
+                            .contains(&(object.name.clone(), target.clone()))
+                        {
+                            boxed(named)
+                        } else {
+                            named
+                        };
+                        let _ = writeln!(body, "    {}({}),", ident, ty);
+                    } else if let Some(member) = contract
+                        .objects
+                        .iter()
+                        .find(|o| &o.name == target)
+                        .and_then(|o| match &o.kind {
+                            ObjectKind::Struct(fields) => Some(fields),
+                            _ => None,
+                        })
+                    {
+                        // Member also used standalone: keep its struct
+                        // intact and inline its non-tag fields as a
+                        // struct variant (serde supplies the tag).
+                        let _ = writeln!(body, "    {ident} {{");
+                        for field in member.iter().filter(|f| f.name != *tag_field) {
+                            let ctx = format!("{}{}", target, pascal_case(&field.name));
+                            let ty = field_type(&mut lower, field, target, &ctx);
+                            let _ = writeln!(body, "        {}", serde_attrs(field, false));
+                            let _ =
+                                writeln!(body, "        {}: {},", escape_ident(&field.name), ty);
+                        }
+                        let _ = writeln!(body, "    }},");
+                    } else {
+                        let named = RsType::Named(target.clone());
+                        let _ = writeln!(body, "    {}({}),", ident, named);
+                    }
+                }
+                let _ = writeln!(body, "}}");
+                let _ = writeln!(body);
+            }
             ObjectKind::Unsupported { kind } => {
                 doc_lines(&mut body, &object.description);
                 let _ = writeln!(
@@ -533,6 +676,7 @@ pub fn emit(contract: &Contract) -> EmitOutput {
             &method.description,
             &method.args,
             true,
+            None,
         );
         let literals: Vec<Option<String>> = method
             .args
@@ -658,6 +802,7 @@ pub fn emit(contract: &Contract) -> EmitOutput {
             payloads_without_default_impl,
             bounded_fields: contract.bounded_fields,
             multipart_methods: contract.multipart_methods.clone(),
+            tagged_unions: contract.tagged_unions.clone(),
             string_alternative_objects: contract.string_alternative_objects.clone(),
         },
     }
@@ -797,6 +942,120 @@ mod tests {
         assert_eq!(lib.matches("pub enum ABC2 {").count(), 1, "{lib}");
         assert!(lib.contains("pub enum ABC {"), "{lib}");
         assert!(lib.contains("bC: ABC2"), "{lib}");
+    }
+
+    #[test]
+    fn emit_tagged_union_uses_internally_tagged_serde() {
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[],"objects":[
+              {"name":"OriginU","data":{"kind":"elements","items":[
+                {"kind":"reference","name":"OriginUser"},
+                {"kind":"reference","name":"OriginChat"}
+              ]}},
+              {"name":"OriginUser","data":{"kind":"fields","fields":[
+                {"name":"type","required":true,"type":{"kind":"string","const":"user"}}
+              ]}},
+              {"name":"OriginChat","data":{"kind":"fields","fields":[
+                {"name":"type","required":true,"type":{"kind":"string","const":"chat"}}
+              ]}}
+            ]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let out = emit(&contract);
+        let lib = &out.files[0].1;
+        assert!(lib.contains("#[serde(tag = \"type\")]"), "{lib}");
+        assert!(lib.contains("#[serde(rename = \"user\")]"), "{lib}");
+        assert!(lib.contains("#[serde(rename = \"chat\")]"), "{lib}");
+        assert_eq!(out.report.tagged_unions, vec!["OriginU".to_string()]);
+    }
+
+    #[test]
+    fn emit_tagged_member_with_external_use_keeps_tag_field() {
+        // Member `A` is both a tagged-union variant and a direct field
+        // type on Holder: its struct must keep the required tag field,
+        // and the union uses an inline struct variant instead.
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[],"objects":[
+              {"name":"U","data":{"kind":"elements","items":[
+                {"kind":"reference","name":"A"},
+                {"kind":"reference","name":"B"}
+              ]}},
+              {"name":"A","data":{"kind":"fields","fields":[
+                {"name":"type","required":true,"type":{"kind":"string","const":"a"}},
+                {"name":"x","required":true,"type":{"kind":"integer"}}
+              ]}},
+              {"name":"B","data":{"kind":"fields","fields":[
+                {"name":"type","required":true,"type":{"kind":"string","const":"b"}}
+              ]}},
+              {"name":"Holder","data":{"kind":"fields","fields":[
+                {"name":"a","required":true,"type":{"kind":"reference","name":"A"}}
+              ]}}
+            ]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let out = emit(&contract);
+        let lib = &out.files[0].1;
+        // Standalone A keeps its tag field (aux enum for its type).
+        assert!(lib.contains("pub struct A {"), "{lib}");
+        let a_start = lib.find("pub struct A {").expect("A struct");
+        let a_block = &lib[a_start..];
+        assert!(
+            a_block.contains("pub r#type:"),
+            "standalone A keeps tag: {a_block}"
+        );
+        // Union uses an inline struct variant for A (no boxed newtype),
+        // while union-only B uses the stripped newtype form.
+        assert!(lib.contains("A {\n"), "inline struct variant for A: {lib}");
+        assert!(
+            lib.contains("B(B),"),
+            "stripped newtype variant for B: {lib}"
+        );
+    }
+
+    #[test]
+    fn emit_member_in_two_tagged_unions_with_different_tags_keeps_fields() {
+        // Shared is a variant of U1 (tag kind) and U2 (tag type):
+        // stripping either field globally would break one union, so
+        // Shared keeps both fields and both unions inline it.
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[],"objects":[
+              {"name":"U1","data":{"kind":"elements","items":[
+                {"kind":"reference","name":"Shared"},{"kind":"reference","name":"O1"}]}},
+              {"name":"U2","data":{"kind":"elements","items":[
+                {"kind":"reference","name":"Shared"},{"kind":"reference","name":"O2"}]}},
+              {"name":"Shared","data":{"kind":"fields","fields":[
+                {"name":"kind","required":true,"type":{"kind":"string","const":"s1"}},
+                {"name":"type","required":true,"type":{"kind":"string","const":"x1"}},
+                {"name":"v","required":true,"type":{"kind":"integer"}}
+              ]}},
+              {"name":"O1","data":{"kind":"fields","fields":[
+                {"name":"kind","required":true,"type":{"kind":"string","const":"o1"}}
+              ]}},
+              {"name":"O2","data":{"kind":"fields","fields":[
+                {"name":"type","required":true,"type":{"kind":"string","const":"x2"}}
+              ]}}
+            ]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let out = emit(&contract);
+        let lib = &out.files[0].1;
+        let shared_start = lib.find("pub struct Shared {").expect("Shared struct");
+        let shared_block = &lib[shared_start..];
+        assert!(
+            shared_block.contains("pub kind:"),
+            "Shared keeps kind: {shared_block}"
+        );
+        assert!(
+            shared_block.contains("pub r#type:"),
+            "Shared keeps type: {shared_block}"
+        );
+        assert!(lib.contains("#[serde(tag = \"kind\")]"), "{lib}");
+        assert!(lib.contains("#[serde(tag = \"type\")]"), "{lib}");
+        // Inline variants for Shared in both unions (no Shared(Shared) newtype).
+        assert_eq!(lib.matches("Shared(Shared)").count(), 0, "{lib}");
     }
 
     #[test]

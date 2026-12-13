@@ -136,7 +136,18 @@ pub struct Field {
 pub enum ObjectKind {
     Struct(Vec<Field>),
     Union(Vec<Ty>),
-    Unsupported { kind: String },
+    /// Discriminated union: every variant is a reference to a struct
+    /// carrying the same required string field with a distinct const
+    /// literal (the tag). Deserialization selects the variant by the
+    /// tag value; member-struct emission may omit the tag field only
+    /// when the member is consumed exclusively through tagged unions.
+    TaggedUnion {
+        tag_field: String,
+        variants: Vec<(String, String)>, // (tag literal, referenced type name)
+    },
+    Unsupported {
+        kind: String,
+    },
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -173,6 +184,8 @@ pub struct Contract {
     pub bounded_fields: usize,
     /// Methods flagged multipart in the documented IR.
     pub multipart_methods: Vec<String>,
+    /// Objects lowered as discriminator-tagged unions.
+    pub tagged_unions: Vec<String>,
 }
 
 fn bound_i64(
@@ -654,6 +667,7 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
             )),
             "elements" => {
                 let mut variants = Vec::new();
+                let mut tagged_kind: Option<ObjectKind> = None;
                 match &o.data.items {
                     Some(DocItems::List(items)) => {
                         for item in items {
@@ -662,13 +676,93 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
                                 variants.push(v);
                             }
                         }
+                        // Discriminator detection (needs the raw objects,
+                        // resolved below by name): if every variant is a
+                        // reference whose target struct carries one shared
+                        // string field with distinct const literals, this
+                        // is a tagged union on that field.
+                        // Candidate discriminators: required string fields
+                        // with const literals, per variant. A field name
+                        // present with distinct literals in every variant
+                        // is a uniform discriminator.
+                        let const_fields_of = |target: &str| -> Vec<(String, String)> {
+                            let Some(obj) = doc.objects.iter().find(|x| x.name == target) else {
+                                return Vec::new();
+                            };
+                            if obj.data.kind != "fields" {
+                                return Vec::new();
+                            }
+                            obj.data
+                                .fields
+                                .iter()
+                                .filter(|f| f.required)
+                                .filter_map(|f| {
+                                    let t = f.ty.as_ref()?;
+                                    if t.kind == "string" {
+                                        t.const_value.as_ref().map(|c| (f.name.clone(), c.clone()))
+                                    } else {
+                                        None
+                                    }
+                                })
+                                .collect()
+                        };
+                        let uniform = !variants.is_empty()
+                            && variants.iter().all(|v| matches!(v, Ty::Ref(_)));
+                        if uniform {
+                            if let Ty::Ref(first) = &variants[0] {
+                                let mut saw_present_everywhere = false;
+                                for (field, _) in const_fields_of(first) {
+                                    let mut tagged: Vec<(String, String)> = Vec::new();
+                                    let mut present_everywhere = true;
+                                    for v in &variants {
+                                        let Ty::Ref(target) = v else {
+                                            present_everywhere = false;
+                                            break;
+                                        };
+                                        match const_fields_of(target)
+                                            .into_iter()
+                                            .find(|(n, _)| *n == field)
+                                        {
+                                            Some((_, lit)) => tagged.push((lit, target.clone())),
+                                            None => {
+                                                present_everywhere = false;
+                                                break;
+                                            }
+                                        }
+                                    }
+                                    if !present_everywhere {
+                                        continue;
+                                    }
+                                    saw_present_everywhere = true;
+                                    let mut lits: Vec<&str> =
+                                        tagged.iter().map(|(l, _)| l.as_str()).collect();
+                                    lits.sort();
+                                    lits.dedup();
+                                    if lits.len() == tagged.len() {
+                                        tagged_kind = Some(ObjectKind::TaggedUnion {
+                                            tag_field: field,
+                                            variants: tagged,
+                                        });
+                                        break;
+                                    }
+                                    // Non-distinct candidate: try the next
+                                    // candidate field instead of giving up.
+                                }
+                                if tagged_kind.is_none() && saw_present_everywhere {
+                                    diagnostics.push(format!(
+                                        "{}: duplicate discriminator literals in union, keeping untagged",
+                                        o.name
+                                    ));
+                                }
+                            }
+                        }
                     }
                     Some(DocItems::Single(t)) if t.kind.is_empty() => {
                         errors.push(format!("{}: union with empty elements list", o.name));
                     }
                     _ => errors.push(format!("{}: elements object without item list", o.name)),
                 }
-                ObjectKind::Union(variants)
+                tagged_kind.unwrap_or(ObjectKind::Union(variants))
             }
             other => {
                 if !o.data.fields.is_empty() || o.data.items.is_some() {
@@ -750,6 +844,9 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
                     );
                     contract.bounded_fields += count_bounds(v);
                 }
+            }
+            ObjectKind::TaggedUnion { .. } => {
+                contract.tagged_unions.push(o.name.clone());
             }
             ObjectKind::Unsupported { .. } => {}
         }
@@ -847,6 +944,54 @@ mod tests {
             ],"objects":[]}"#))
         .expect_err("alias/payload collision must fail");
         assert!(err2.iter().any(|e| e.contains("collides")), "{err2:?}");
+    }
+
+    #[test]
+    fn resolve_detects_tagged_union_from_const_discriminator() {
+        let c = resolve(&doc(r#"{"version":"0","methods":[],"objects":[
+              {"name":"Origin","data":{"kind":"elements","items":[
+                {"kind":"reference","name":"OriginUser"},
+                {"kind":"reference","name":"OriginChat"}
+              ]}},
+              {"name":"OriginUser","data":{"kind":"fields","fields":[
+                {"name":"type","required":true,"type":{"kind":"string","const":"user"}},
+                {"name":"id","required":true,"type":{"kind":"integer"}}
+              ]}},
+              {"name":"OriginChat","data":{"kind":"fields","fields":[
+                {"name":"type","required":true,"type":{"kind":"string","const":"chat"}}
+              ]}}
+            ]}"#))
+        .expect("tagged union resolves");
+        assert_eq!(c.tagged_unions, vec!["Origin".to_string()]);
+        assert!(matches!(
+            c.objects[0].kind,
+            ObjectKind::TaggedUnion { ref tag_field, .. } if tag_field == "type"
+        ));
+    }
+
+    #[test]
+    fn resolve_skips_non_distinct_candidate_to_next_discriminator() {
+        // ns="n" on both variants (present everywhere, not distinct)
+        // must not block the later distinct `type` discriminator.
+        let c = resolve(&doc(r#"{"version":"0","methods":[],"objects":[
+              {"name":"U","data":{"kind":"elements","items":[
+                {"kind":"reference","name":"A"},{"kind":"reference","name":"B"}
+              ]}},
+              {"name":"A","data":{"kind":"fields","fields":[
+                {"name":"ns","required":true,"type":{"kind":"string","const":"n"}},
+                {"name":"type","required":true,"type":{"kind":"string","const":"a"}}
+              ]}},
+              {"name":"B","data":{"kind":"fields","fields":[
+                {"name":"ns","required":true,"type":{"kind":"string","const":"n"}},
+                {"name":"type","required":true,"type":{"kind":"string","const":"b"}}
+              ]}}
+            ]}"#))
+        .expect("resolves");
+        assert_eq!(c.tagged_unions, vec!["U".to_string()]);
+        assert!(matches!(
+            c.objects[0].kind,
+            ObjectKind::TaggedUnion { ref tag_field, .. } if tag_field == "type"
+        ));
     }
 
     #[test]
