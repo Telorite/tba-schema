@@ -56,4 +56,8 @@ allocator retention, peaks as the signal):
 
 The peak occurs in the serializer-extraction phase (large per-class
 dumps loaded concurrently), not handlers/downstream. Any future
-bounded-residency work should start there.
+bounded-residency work should start there. Removing the serializer
+phase's subtree/dump clones (borrowed scoped subtrees, moved delegate
+dumps) was measured HWM-neutral (662248 vs 663008 KiB in the same
+session): the peak is concurrent dump residency itself, so further
+gains need concurrency bound by dump size, not clone removal.

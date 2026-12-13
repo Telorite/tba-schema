@@ -4612,7 +4612,7 @@ fn serializer_fields_from_objs(
 /// mangledName matches the in-record store declaration
 /// (JsonRichMessageButton/JsonRichBlock define store outside
 /// the record; scoping to the record alone drops their fields).
-fn out_of_line_store_defs(objs: &[Value], class: &str) -> Vec<Value> {
+fn out_of_line_store_defs<'a>(objs: &'a [Value], class: &str) -> Vec<&'a Value> {
     let mut all_nodes: Vec<&Value> = Vec::new();
     for o in objs {
         walk(o, &mut all_nodes);
@@ -4654,13 +4654,13 @@ fn out_of_line_store_defs(objs: &[Value], class: &str) -> Vec<Value> {
                         && o.get("mangledName").and_then(|v| v.as_str())
                             == decl_mangled.as_deref()))
         })
-        .cloned()
         .collect()
 }
 
 /// Scoped subtrees of a serializer: its record plus any
-/// out-of-line store definitions attributed to it.
-fn scoped_serializer_subtrees(objs: &[Value], class: &str) -> Vec<Value> {
+/// out-of-line store definitions attributed to it. Borrows `objs`
+/// (no subtree clones; callers keep `objs` alive while using these).
+fn scoped_serializer_subtrees<'a>(objs: &'a [Value], class: &str) -> Vec<&'a Value> {
     let mut all_nodes: Vec<&Value> = Vec::new();
     for o in objs {
         walk(o, &mut all_nodes);
@@ -4673,7 +4673,7 @@ fn scoped_serializer_subtrees(objs: &[Value], class: &str) -> Vec<Value> {
                 .is_some_and(|a| !a.is_empty())
     });
     let Some(target) = target else { return Vec::new() };
-    let mut out = vec![(*target).clone()];
+    let mut out = vec![*target];
     out.extend(out_of_line_store_defs(objs, class));
     out
 }
@@ -4883,8 +4883,6 @@ fn serializer_fields(ctx: &Ctx, class: &str) -> (Vec<SerializerField>, bool, Str
     let mut found_any = false;
     let mut store_kind = "other".to_string();
     let mut out: Vec<SerializerField> = Vec::new();
-    let mut delegate_names: Vec<String> = Vec::new();
-    let mut scoped_subtrees: Vec<Value> = Vec::new();
     for filter in [format!("Client::{class}"), class.to_string()] {
         let objs = match ctx.dump(&filter) {
             Ok(o) => o,
@@ -4898,39 +4896,44 @@ fn serializer_fields(ctx: &Ctx, class: &str) -> (Vec<SerializerField>, bool, Str
             found_any = true;
             store_kind = k;
             out = fields;
-            delegate_names = json_store_delegates_in(&objs, class);
-            scoped_subtrees = scoped_serializer_subtrees(&objs, class);
+            let delegate_names = json_store_delegates_in(&objs, class);
+            // Scoped call-site nodes borrow `objs` directly (no subtree
+            // clones); delegate expansion runs while `objs` is alive.
+            let scoped_subtrees = scoped_serializer_subtrees(&objs, class);
+            let mut scoped_nodes: Vec<&Value> = Vec::new();
+            for st in &scoped_subtrees {
+                walk(st, &mut scoped_nodes);
+            }
+            for dname in delegate_names {
+                if let Ok(dobjs) = ctx.dump(&format!("Client::{dname}")) {
+                    // Move (no clone) the delegate dump into the Array
+                    // wrapper collect_object_writes expects.
+                    let arr = Value::Array(dobjs);
+                    collect_object_writes(&arr, &mut Vec::new(), &mut out, &|v| ctx.line_at(v), &dname);
+                    if let Value::Array(items) = &arr {
+                        for f in variable_key_fields(items, &scoped_nodes, &dname, &|v| ctx.line_at(v)) {
+                            if let Some(existing) = out.iter_mut().find(|e: &&mut SerializerField| e.key == f.key) {
+                                // Same key written at multiple sites: keep the
+                                // first field but union the branch conditions so
+                                // no write-site provenance is lost to dedup.
+                                for c in f.conditions {
+                                    if !existing.conditions.contains(&c) {
+                                        existing.conditions.push(c);
+                                    }
+                                }
+                            } else {
+                                out.push(f);
+                            }
+                        }
+                    }
+                }
+            }
             break;
         }
     }
     if !found_any {
         diags.push(format!("serializer {class}: definition record not found in dump"));
         return (out, false, store_kind, diags);
-    }
-    // Scoped call-site nodes for variable-key delegate expansion.
-    let mut scoped_nodes: Vec<&Value> = Vec::new();
-    for st in &scoped_subtrees {
-        walk(st, &mut scoped_nodes);
-    }
-    for dname in delegate_names {
-        if let Ok(objs) = ctx.dump(&format!("Client::{dname}")) {
-            let arr = Value::Array(objs.clone());
-            collect_object_writes(&arr, &mut Vec::new(), &mut out, &|v| ctx.line_at(v), &dname);
-            for f in variable_key_fields(&objs, &scoped_nodes, &dname, &|v| ctx.line_at(v)) {
-                if let Some(existing) = out.iter_mut().find(|e: &&mut SerializerField| e.key == f.key) {
-                    // Same key written at multiple sites: keep the
-                    // first field but union the branch conditions so
-                    // no write-site provenance is lost to dedup.
-                    for c in f.conditions {
-                        if !existing.conditions.contains(&c) {
-                            existing.conditions.push(c);
-                        }
-                    }
-                } else {
-                    out.push(f);
-                }
-            }
-        }
     }
     (out, true, store_kind, diags)
 }
