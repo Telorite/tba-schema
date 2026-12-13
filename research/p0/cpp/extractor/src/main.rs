@@ -3936,11 +3936,11 @@ fn handler_facts_from_objs_cm(
                     .and_then(|q| q.as_str())
                     .unwrap_or("");
                 let cn = callee_name(x).unwrap_or_default();
-                if qt.contains("JsonTrue") || cn == "JsonTrue" {
+                if sig_has_token(qt, "JsonTrue") || cn == "JsonTrue" {
                     acc.insert("true".to_string());
-                } else if qt.contains("VirtuallyJsonableString") || qt.contains("JsonString") || cn == "VirtuallyJsonableString" || cn == "JsonString" {
+                } else if sig_has_token(qt, "VirtuallyJsonableString") || sig_has_token(qt, "JsonString") || cn == "VirtuallyJsonableString" || cn == "JsonString" {
                     acc.insert("string".to_string());
-                } else if qt.contains("VirtuallyJsonableInt") || qt.contains("JsonInt") || cn == "VirtuallyJsonableInt" || cn == "JsonInt" {
+                } else if sig_has_token(qt, "VirtuallyJsonableInt") || sig_has_token(qt, "JsonInt") || cn == "VirtuallyJsonableInt" || cn == "JsonInt" {
                     acc.insert("int".to_string());
                 }
             }
@@ -4427,10 +4427,10 @@ fn const_value_of(v: &Value) -> Option<String> {
                 .and_then(|t| t.get("qualType"))
                 .and_then(|q| q.as_str())
                 .unwrap_or("");
-            if qt.contains("JsonTrue") {
+            if sig_has_token(qt, "JsonTrue") {
                 return Some("true".to_string());
             }
-            if qt.contains("JsonBool") {
+            if sig_has_token(qt, "JsonBool") {
                 let inner: Vec<&Value> = cur
                     .get("inner")
                     .and_then(|i| i.as_array())
@@ -6811,6 +6811,11 @@ mod tests {
         assert!(sig_has_token("const td::MutableSlice &", "MutableSlice"));
         assert!(sig_has_token("std::basic_string<char>", "basic_string"));
         assert!(sig_has_token("td::MutableCSlice", "MutableCSlice"));
+        assert!(sig_has_token("td::JsonString", "JsonString"));
+        assert!(sig_has_token("getJsonString()", "getJsonString"));
+        assert!(!sig_has_token("getJsonString()", "JsonString"));
+        assert!(sig_has_token("td::JsonString (void)", "JsonString"));
+        assert!(!sig_has_token("VirtuallyJsonableString", "JsonString"));
         assert!(!sig_has_token("td::SliceBuilder", "Slice"));
         assert!(!sig_has_token("td::MutableSlice", "Slice"));
         assert!(!sig_has_token("MyJsonObjectScopeWrapper", "JsonObjectScope"));
