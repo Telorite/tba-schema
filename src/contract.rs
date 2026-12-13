@@ -399,6 +399,8 @@ fn valid_type_name(name: &str) -> bool {
             .is_some_and(|c| c.is_alphabetic() || c == '_')
         && name.chars().all(|c| c.is_alphanumeric() || c == '_')
         && !RESERVED_IDENTS.contains(&name)
+        // `_` (or all-underscore) is not a usable type name.
+        && !name.chars().all(|c| c == '_')
 }
 
 fn valid_field_name(name: &str) -> bool {
@@ -429,6 +431,44 @@ const TRAIT_NAMES: &[&str] = &[
     "Transport",
     "Client",
     "CallError",
+];
+
+/// Type names that would shadow Rust prelude items or names the
+/// generated code uses unqualified (serde paths, primitives). Such
+/// objects/payloads are rejected at resolve time.
+const SHADOW_TYPE_NAMES: &[&str] = &[
+    "Vec",
+    "String",
+    "Option",
+    "Result",
+    "Box",
+    "bool",
+    "str",
+    "char",
+    "u8",
+    "i8",
+    "u16",
+    "i16",
+    "u32",
+    "i32",
+    "u64",
+    "i64",
+    "usize",
+    "isize",
+    "f32",
+    "f64",
+    "Serialize",
+    "Deserialize",
+    "Default",
+    "serde",
+    "serde_json",
+    "std",
+    "core",
+    "alloc",
+    "Some",
+    "None",
+    "Ok",
+    "Err",
 ];
 
 fn snake_contract_name(s: &str) -> String {
@@ -625,6 +665,12 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
                 o.name
             ));
         }
+        if SHADOW_TYPE_NAMES.contains(&o.name.as_str()) {
+            errors.push(format!(
+                "object name {:?} shadows a Rust prelude or generated-code name",
+                o.name
+            ));
+        }
         if !object_names.insert(o.name.as_str()) {
             errors.push(format!("duplicate object name {:?}", o.name));
         }
@@ -653,6 +699,18 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
                 m.name
             ));
         }
+        if SHADOW_TYPE_NAMES.contains(&payload.as_str()) {
+            errors.push(format!(
+                "payload type name {payload:?} (from method {:?}) shadows a Rust prelude or generated-code name",
+                m.name
+            ));
+        }
+        if payload.is_empty() || payload.chars().next().is_some_and(|c| c.is_ascii_digit()) {
+            errors.push(format!(
+                "payload type name {payload:?} (from method {:?}) is not a usable Rust type name",
+                m.name
+            ));
+        }
         if payload == "InputFile" {
             // The backend emits its own InputFile enum (or a synthetic
             // one when the IR has none); a payload struct of the same
@@ -663,7 +721,15 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
             ));
         }
         let snake = snake_contract_name(&m.name);
-        if ["call", "call_multipart", "new", "transport"].contains(&snake.as_str()) {
+        if [
+            "call",
+            "call_multipart",
+            "call_multipart_auto",
+            "new",
+            "transport",
+        ]
+        .contains(&snake.as_str())
+        {
             // Client's inherent methods would shadow these Requester
             // methods under dot syntax on the backend Client type.
             errors.push(format!(
@@ -1148,6 +1214,54 @@ mod tests {
         .expect_err("Self payload must fail");
         assert!(
             err.iter().any(|e| e.contains("reserved Rust type name")),
+            "{err:?}"
+        );
+    }
+
+    #[test]
+    fn resolve_rejects_underscore_object_name() {
+        let err = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"_","data":{"kind":"fields","fields":[]}}]}"#,
+        ))
+        .expect_err("underscore object name must fail");
+        assert!(
+            err.iter().any(|e| e.contains("invalid object name")),
+            "{err:?}"
+        );
+    }
+
+    #[test]
+    fn resolve_rejects_shadow_object_and_payload_names() {
+        let err = resolve(&doc(
+            r#"{"version":"0","methods":[{"name":"string","return_type":{"kind":"bool"},"args":[]}],
+            "objects":[{"name":"Vec","data":{"kind":"fields","fields":[]}}]}"#,
+        ))
+        .expect_err("prelude-shadowing names must fail");
+        assert!(
+            err.iter().any(|e| e.contains("shadows a Rust prelude")),
+            "{err:?}"
+        );
+    }
+
+    #[test]
+    fn resolve_rejects_unusable_payload_names() {
+        // `_9lives` pascal-cases to the digit-led `9lives`.
+        let err = resolve(&doc(
+            r#"{"version":"0","methods":[{"name":"_9lives","return_type":{"kind":"bool"},"args":[]}],"objects":[]}"#,
+        ))
+        .expect_err("digit-led payload name must fail");
+        assert!(
+            err.iter()
+                .any(|e| e.contains("not a usable Rust type name")),
+            "{err:?}"
+        );
+        // `_` is an invalid method name outright.
+        let err = resolve(&doc(
+            r#"{"version":"0","methods":[{"name":"_","return_type":{"kind":"bool"},"args":[]}],"objects":[]}"#,
+        ))
+        .expect_err("underscore method name must fail");
+        assert!(
+            err.iter().any(|e| e.contains("invalid method name")),
             "{err:?}"
         );
     }

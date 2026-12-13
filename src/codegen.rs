@@ -23,9 +23,11 @@ pub enum RsType {
 impl std::fmt::Display for RsType {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            RsType::Named(name) => write!(f, "{name}"),
+            // Type references are escaped like definitions, so a
+            // keyword-named type compiles at every use site.
+            RsType::Named(name) => write!(f, "{}", escape_ident(name)),
             RsType::Generic(base, args) => {
-                write!(f, "{base}<")?;
+                write!(f, "{}<", escape_ident(base))?;
                 for (i, a) in args.iter().enumerate() {
                     if i > 0 {
                         write!(f, ", ")?;
@@ -141,11 +143,14 @@ const RUST_KEYWORDS: &[&str] = &[
     "as", "async", "await", "box", "break", "const", "continue", "crate", "dyn", "else", "enum",
     "extern", "false", "fn", "for", "if", "impl", "in", "let", "loop", "match", "mod", "move",
     "mut", "pub", "ref", "return", "self", "Self", "static", "struct", "super", "trait", "true",
-    "type", "unsafe", "use", "where", "while", "yield", "try", "gen",
+    "type", "unsafe", "use", "where", "while", "yield", "try", "gen", "abstract", "become", "do",
+    "final", "macro", "override", "priv", "typeof", "unsized", "virtual",
 ];
 
 fn escape_ident(name: &str) -> String {
-    if RUST_KEYWORDS.contains(&name) {
+    // `self`/`Self`/`crate`/`super` cannot be raw identifiers; resolve
+    // rejects them upstream and variant_ident maps `Self` away.
+    if RUST_KEYWORDS.contains(&name) && !matches!(name, "self" | "Self" | "crate" | "super") {
         format!("r#{name}")
     } else {
         name.to_string()
@@ -184,6 +189,42 @@ fn variant_ident(raw: &str) -> String {
         v = "SelfValue".to_string();
     }
     escape_ident(&v)
+}
+
+/// Variant identifiers for untagged union members, in declaration
+/// order with collision suffixes. Shared by the enum definition and
+/// the generated collect match arms so the two always agree.
+fn union_variant_idents(variants: &[Ty]) -> Vec<String> {
+    let mut seen: Vec<String> = Vec::new();
+    let mut out = Vec::new();
+    for (i, variant) in variants.iter().enumerate() {
+        let base = match variant {
+            Ty::Ref(name) => {
+                if pascal_case(name).is_empty() {
+                    format!("Ref{i}")
+                } else {
+                    variant_ident(name)
+                }
+            }
+            Ty::Str { .. } => "Text".to_string(),
+            Ty::Int { .. } => "Int".to_string(),
+            Ty::Bool { .. } => "Bool".to_string(),
+            Ty::Float => "Float".to_string(),
+            Ty::Array(_) => "Items".to_string(),
+            Ty::Or(_) => format!("Alt{i}"),
+            Ty::Unsupported(_) => format!("Other{i}"),
+        };
+        let mut ident = base;
+        let stem = ident.clone();
+        let mut n = 2;
+        while seen.contains(&ident) {
+            ident = format!("{stem}{n}");
+            n += 1;
+        }
+        seen.push(ident.clone());
+        out.push(ident);
+    }
+    out
 }
 
 fn str_enum_variant_names(values: &[String]) -> Vec<String> {
@@ -296,14 +337,10 @@ impl Lower {
                 let mut variants = Vec::new();
                 let mut seen: Vec<String> = Vec::new();
                 for (i, item) in items.iter().enumerate() {
-                    let variant_name = match item {
-                        Ty::Ref(name) => {
-                            let v = pascal_case(name);
-                            if v.is_empty() { format!("V{i}") } else { v }
-                        }
+                    let mut ident = match item {
+                        Ty::Ref(name) if !pascal_case(name).is_empty() => variant_ident(name),
                         _ => format!("V{i}"),
                     };
-                    let mut ident = escape_ident(&variant_name);
                     let base = ident.clone();
                     let mut n = 2;
                     while seen.contains(&ident) {
@@ -825,27 +862,9 @@ pub fn emit(contract: &Contract) -> EmitOutput {
                 );
                 let _ = writeln!(body, "#[serde(untagged)]");
                 let _ = writeln!(body, "pub enum {} {{", escape_ident(&object.name));
-                let mut seen: Vec<String> = Vec::new();
-                for (i, variant) in variants.iter().enumerate() {
-                    let base = match variant {
-                        Ty::Ref(name) => pascal_case(name),
-                        Ty::Str { .. } => "Text".to_string(),
-                        Ty::Int { .. } => "Int".to_string(),
-                        Ty::Bool { .. } => "Bool".to_string(),
-                        Ty::Float => "Float".to_string(),
-                        Ty::Array(_) => "Items".to_string(),
-                        Ty::Or(_) => format!("Alt{i}"),
-                        Ty::Unsupported(_) => format!("Other{i}"),
-                    };
-                    let mut ident = escape_ident(&base);
-                    let stem = ident.clone();
-                    let mut n = 2;
-                    while seen.contains(&ident) {
-                        ident = format!("{stem}{n}");
-                        n += 1;
-                    }
-                    seen.push(ident.clone());
-                    let ctx = format!("{}{}", object.name, pascal_case(&ident));
+                let idents = union_variant_idents(variants);
+                for (variant, ident) in variants.iter().zip(&idents) {
+                    let ctx = format!("{}{}", object.name, pascal_case(ident));
                     let ty = lower.lower(variant, Some(&object.name), &ctx);
                     let _ = writeln!(body, "    {}({}),", ident, ty);
                 }
@@ -1615,27 +1634,9 @@ impl<T: Transport> Client<T> {
                 );
                 let _ = writeln!(collect_impls, "        let __path = prefix.to_string();");
                 let _ = writeln!(collect_impls, "        match self {{");
-                let mut seen: Vec<String> = Vec::new();
-                for (i, variant) in variants.iter().enumerate() {
-                    let base = match variant {
-                        Ty::Ref(name) => pascal_case(name),
-                        Ty::Str { .. } => "Text".to_string(),
-                        Ty::Int { .. } => "Int".to_string(),
-                        Ty::Bool { .. } => "Bool".to_string(),
-                        Ty::Float => "Float".to_string(),
-                        Ty::Array(_) => "Items".to_string(),
-                        Ty::Or(_) => format!("Alt{i}"),
-                        Ty::Unsupported(_) => format!("Other{i}"),
-                    };
-                    let mut ident = escape_ident(&base);
-                    let stem = ident.clone();
-                    let mut n = 2;
-                    while seen.contains(&ident) {
-                        ident = format!("{stem}{n}");
-                        n += 1;
-                    }
-                    seen.push(ident.clone());
-                    let ctx = format!("{}{}", object.name, pascal_case(&ident));
+                let idents = union_variant_idents(variants);
+                for (variant, ident) in variants.iter().zip(&idents) {
+                    let ctx = format!("{}{}", object.name, pascal_case(ident));
                     let ty = lower.lower(variant, Some(&object.name), &ctx);
                     let stmts = collect_named_stmts(&ty, "v", &containing);
                     if stmts.is_empty() {
@@ -2070,6 +2071,48 @@ mod tests {
         let lib = &out.files[0].1;
         assert!(lib.contains("ImageJpeg"), "{lib}");
         assert!(lib.contains("#[serde(rename = \"image/jpeg\")]"), "{lib}");
+    }
+
+    #[test]
+    fn emit_escapes_keyword_type_references_and_reserved_fields() {
+        // Keyword-named types are escaped at definition AND at every
+        // reference site; reserved keywords are escaped as fields.
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[],"objects":[
+              {"name":"type","data":{"kind":"fields","fields":[
+                {"name":"macro","required":true,"type":{"kind":"string"}}]}},
+              {"name":"Holder","data":{"kind":"fields","fields":[
+                {"name":"t","required":true,"type":{"kind":"reference","name":"type"}}]}}
+            ]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let out = emit(&contract);
+        let lib = &out.files[0].1;
+        assert!(lib.contains("pub struct r#type"), "{lib}");
+        assert!(lib.contains("pub t: r#type,"), "{lib}");
+        assert!(lib.contains("pub r#macro: String,"), "{lib}");
+    }
+
+    #[test]
+    fn emit_guards_or_and_union_variant_names() {
+        // `_1abc` pascal-cases to digit-led `1abc`; guards must keep
+        // generated variant identifiers valid at or/union sites too.
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[],"objects":[
+              {"name":"_1abc","data":{"kind":"fields","fields":[]}},
+              {"name":"Holder","data":{"kind":"fields","fields":[
+                {"name":"choice","required":true,"type":{"kind":"or","items":[
+                  {"kind":"reference","name":"_1abc"},{"kind":"string"}]}}
+              ]}}
+            ]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let out = emit(&contract);
+        let lib = &out.files[0].1;
+        assert!(lib.contains("V1abc("), "{lib}");
+        assert!(!lib.contains(" 1abc("), "{lib}");
     }
 
     #[test]
