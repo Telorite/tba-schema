@@ -956,6 +956,331 @@ theorem normalizeDec_negDec_of_coeff_ne_zero {a : Dec} (h0 : a.coeff ≠ 0) :
   rw [h1, h2]
   exact normalizeFuel_negDec a.coeff a h0
 
+/- Addition model: align both operands to the smaller exponent,
+add the signed coefficients, and keep that exponent. Rescaling an
+operand to a smaller exponent multiplies its coefficient by a power
+of ten and preserves its value, which makes the zero and negation
+laws below direct (up to value equality). Draft model only. -/
+def signedCoeff (d : Dec) : Int :=
+  (if d.neg then -1 else 1) * (d.coeff : Int)
+
+def alignCoeff (d : Dec) (e : Int) : Int :=
+  signedCoeff d * (((10 ^ (d.exp - e).toNat) : Nat) : Int)
+
+def addSum (a b : Dec) : Int :=
+  alignCoeff a (min a.exp b.exp) + alignCoeff b (min a.exp b.exp)
+
+def addDec (a b : Dec) : Dec :=
+  ⟨decide (addSum a b < 0), (addSum a b).natAbs, min a.exp b.exp⟩
+
+theorem signedCoeff_addDec (a b : Dec) :
+    signedCoeff (addDec a b) = addSum a b := by
+  unfold signedCoeff addDec
+  by_cases h : addSum a b < 0
+  · simp only [h, decide_true]
+    have habs : (((addSum a b).natAbs : Nat) : Int) = -(addSum a b) := by
+      omega
+    rw [habs]
+    simp
+  · simp only [h, decide_false]
+    have habs : (((addSum a b).natAbs : Nat) : Int) = addSum a b :=
+      Int.natAbs_of_nonneg (by omega)
+    rw [habs]
+    simp
+
+theorem valEq_rescale (d : Dec) (k : Nat) :
+    valEq ⟨d.neg, d.coeff * 10 ^ k, d.exp - (k : Int)⟩ d := by
+  induction k with
+  | zero =>
+    cases d with
+    | mk neg coeff exp => simp [valEq_refl]
+  | succ k ih =>
+    have hmod : (d.coeff * 10 ^ (k + 1)) % 10 = 0 := by
+      have h10 : d.coeff * 10 ^ (k + 1) = (d.coeff * 10 ^ k) * 10 := by
+        rw [Nat.pow_succ, Nat.mul_assoc]
+      rw [h10]
+      omega
+    have hhalf : (d.coeff * 10 ^ (k + 1)) / 10 = d.coeff * 10 ^ k := by
+      have h10 : d.coeff * 10 ^ (k + 1) = (d.coeff * 10 ^ k) * 10 := by
+        rw [Nat.pow_succ, Nat.mul_assoc]
+      rw [h10, Nat.mul_div_cancel _ (by omega : 0 < 10)]
+    have hexp : d.exp - ((k + 1 : Nat) : Int) + 1 = d.exp - (k : Int) := by
+      push_cast
+      omega
+    have hstep := decimal_value_step d.neg (d.coeff * 10 ^ (k + 1)) hmod
+      (d.exp - ((k + 1 : Nat) : Int))
+    rw [hhalf, hexp] at hstep
+    have hcast : ((k + 1 : Nat) : Int) = (k : Int) + 1 := by omega
+    exact valEq_trans (valEq_symm hstep) ih
+
+theorem signedCoeff_negDec (d : Dec) :
+    signedCoeff (negDec d) = -signedCoeff d := by
+  cases d with
+  | mk neg coeff exp => cases neg <;> simp [negDec, signedCoeff]
+
+theorem addDec_comm (a b : Dec) : addDec a b = addDec b a := by
+  have hmin : min a.exp b.exp = min b.exp a.exp := by omega
+  unfold addDec addSum
+  rw [hmin, Int.add_comm (alignCoeff a _) (alignCoeff b _)]
+
+theorem valEq_addDec_zero_right (a : Dec) :
+    valEq (addDec a ⟨false, 0, 0⟩) a := by
+  by_cases h0 : a.coeff = 0
+  · have h1 : (addDec a ⟨false, 0, 0⟩).coeff = 0 := by
+      simp [addDec, addSum, alignCoeff, signedCoeff, h0]
+    have h2 : valEq (addDec a ⟨false, 0, 0⟩) ⟨false, 0, 0⟩ :=
+      valEq_zero_iff_coeff_zero.mpr h1
+    have h3 : valEq a ⟨false, 0, 0⟩ := valEq_zero_iff_coeff_zero.mpr h0
+    exact valEq_trans h2 (valEq_symm h3)
+  · generalize he : min a.exp 0 = e
+    have hsum : addSum a ⟨false, 0, 0⟩ = alignCoeff a e := by
+      simp [addSum, alignCoeff, signedCoeff, he]
+    have hpos : (0 : Int) < (a.coeff : Int) *
+        (((10 ^ (a.exp - e).toNat) : Nat) : Int) :=
+      Int.mul_pos (Int.ofNat_pos.mpr (Nat.pos_of_ne_zero h0))
+        (Int.ofNat_pos.mpr (Nat.pow_pos (by omega)))
+    have hdec : addDec a ⟨false, 0, 0⟩ =
+        ⟨a.neg, a.coeff * 10 ^ (a.exp - e).toNat, e⟩ := by
+      cases ha : a.neg
+      · have hs : alignCoeff a e =
+            (a.coeff : Int) * (((10 ^ (a.exp - e).toNat) : Nat) : Int) := by
+          simp [alignCoeff, signedCoeff, ha]
+        have hnot : ¬ alignCoeff a e < 0 := by rw [hs]; omega
+        simp [addDec, hsum, hs, hnot, ha, he, Int.natAbs_mul]
+        omega
+      · have hs : alignCoeff a e =
+            -((a.coeff : Int) * (((10 ^ (a.exp - e).toNat) : Nat) : Int)) := by
+          simp [alignCoeff, signedCoeff, ha, Int.neg_mul]
+        have hlt : alignCoeff a e < 0 := by rw [hs]; omega
+        simp [addDec, hsum, hs, hlt, ha, he, Int.natAbs_mul]
+        omega
+    have hexp : e = a.exp - (((a.exp - e).toNat : Nat) : Int) := by
+      have hle : e ≤ a.exp := by
+        rw [← he]; omega
+      have hnn := Int.toNat_of_nonneg (show (0 : Int) ≤ a.exp - e by omega)
+      omega
+    have hresc := valEq_rescale a (a.exp - e).toNat
+    rw [← hexp] at hresc
+    rw [hdec]
+    exact hresc
+
+theorem valEq_addDec_zero_left (a : Dec) :
+    valEq (addDec ⟨false, 0, 0⟩ a) a := by
+  rw [addDec_comm]
+  exact valEq_addDec_zero_right a
+
+theorem valEq_addDec_neg_self (a : Dec) :
+    valEq (addDec a (negDec a)) ⟨false, 0, 0⟩ := by
+  apply valEq_zero_iff_coeff_zero.mpr
+  have hsum : addSum a (negDec a) = 0 := by
+    unfold addSum
+    have hmin : min a.exp (negDec a).exp = a.exp := by simp [negDec]
+    rw [hmin]
+    unfold alignCoeff
+    rw [signedCoeff_negDec]
+    simp [negDec]
+    omega
+  simp [addDec, hsum]
+
+theorem add_exp_identity {x y : Int} :
+    (x - min x y).toNat + (min x y).toNat +
+      ((-x).toNat + (-y).toNat) =
+    x.toNat + (-y).toNat + (-(min x y)).toNat := by omega
+
+theorem scaledPair_fst_addDec (a b : Dec) :
+    (scaledPair (addDec a b)).1 =
+      addSum a b * (((10 ^ numPow (addDec a b)) : Nat) : Int) := by
+  simp only [scaledPair_num_den]
+  rw [← signedCoeff_addDec]
+  rfl
+
+theorem addDec_master (a b : Dec) :
+    (scaledPair (addDec a b)).1 *
+        (((10 ^ (denPow a + denPow b)) : Nat) : Int) =
+      ((scaledPair a).1 * (((10 ^ denPow b) : Nat) : Int) +
+        (scaledPair b).1 * (((10 ^ denPow a) : Nat) : Int)) *
+        (((10 ^ denPow (addDec a b)) : Nat) : Int) := by
+  have term : ∀ d o : Dec,
+      min a.exp b.exp = min d.exp o.exp →
+      ((-a.exp).toNat + (-b.exp).toNat =
+        (-d.exp).toNat + (-o.exp).toNat) →
+      alignCoeff d (min a.exp b.exp) *
+          (((10 ^ numPow (addDec a b)) : Nat) : Int) *
+          (((10 ^ (denPow a + denPow b)) : Nat) : Int) =
+        signedCoeff d * (((10 ^ numPow d) : Nat) : Int) *
+          (((10 ^ denPow o) : Nat) : Int) *
+          (((10 ^ denPow (addDec a b)) : Nat) : Int) := by
+    intro d o hdmin hden
+    have h1 : numPow (addDec a b) = (min a.exp b.exp).toNat :=
+      numPow_eq_toNat _
+    have h2 : denPow (addDec a b) = (-(min a.exp b.exp)).toNat :=
+      denPow_eq_toNat_neg _
+    have hexp : (d.exp - min a.exp b.exp).toNat + numPow (addDec a b) +
+        (denPow a + denPow b) =
+        numPow d + denPow o + denPow (addDec a b) := by
+      rw [h1, h2, hdmin, numPow_eq_toNat d,
+        denPow_eq_toNat_neg o, denPow_eq_toNat_neg a, denPow_eq_toNat_neg b,
+        hden]
+      exact add_exp_identity
+    unfold alignCoeff
+    simp only [Int.mul_assoc, ← Nat.pow_add, ← Int.ofNat_mul]
+    congr 1
+    congr 1
+    congr 1
+    all_goals omega
+  have hA := term a b rfl rfl
+  have hminba : min a.exp b.exp = min b.exp a.exp := by omega
+  have hB := term b a hminba (Nat.add_comm _ _)
+  rw [scaledPair_fst_addDec]
+  simp only [scaledPair_num_den]
+  unfold signedCoeff at hA hB
+  rw [show addSum a b * (((10 ^ numPow (addDec a b)) : Nat) : Int) *
+        (((10 ^ (denPow a + denPow b)) : Nat) : Int) =
+      alignCoeff a (min a.exp b.exp) *
+          (((10 ^ numPow (addDec a b)) : Nat) : Int) *
+          (((10 ^ (denPow a + denPow b)) : Nat) : Int) +
+        alignCoeff b (min a.exp b.exp) *
+          (((10 ^ numPow (addDec a b)) : Nat) : Int) *
+          (((10 ^ (denPow a + denPow b)) : Nat) : Int) from by
+        unfold addSum
+        rw [Int.add_mul, Int.add_mul]]
+  rw [hA, hB, Int.add_mul]
+
+theorem valEq_addDec_congr {a a' b b' : Dec} (ha : valEq a a')
+    (hb : valEq b b') : valEq (addDec a b) (addDec a' b') := by
+  have ha2 : (scaledPair a).1 * (((10 ^ denPow a') : Nat) : Int) =
+      (scaledPair a').1 * (((10 ^ denPow a) : Nat) : Int) := by
+    unfold valEq at ha
+    simpa only [scaledPair_num_den] using ha
+  have hb2 : (scaledPair b).1 * (((10 ^ denPow b') : Nat) : Int) =
+      (scaledPair b').1 * (((10 ^ denPow b) : Nat) : Int) := by
+    unfold valEq at hb
+    simpa only [scaledPair_num_den] using hb
+  have hpow : ∀ x y : Nat, (((10 ^ (x + y)) : Nat) : Int) =
+      (((10 ^ x) : Nat) : Int) * (((10 ^ y) : Nat) : Int) := by
+    intro x y
+    rw [Nat.pow_add]
+    exact Int.ofNat_mul _ _
+  have hP : (((10 ^ (denPow a + denPow b)) : Nat) : Int) =
+      (((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow b) : Nat) : Int) :=
+    hpow _ _
+  have hP' : (((10 ^ (denPow a' + denPow b')) : Nat) : Int) =
+      (((10 ^ denPow a') : Nat) : Int) * (((10 ^ denPow b') : Nat) : Int) :=
+    hpow _ _
+  have ht1 : (scaledPair a).1 * (((10 ^ denPow b) : Nat) : Int) *
+        (((10 ^ (denPow a' + denPow b')) : Nat) : Int) =
+      (scaledPair a').1 * (((10 ^ denPow b') : Nat) : Int) *
+        (((10 ^ (denPow a + denPow b)) : Nat) : Int) := by
+    rw [hP, hP']
+    calc (scaledPair a).1 * (((10 ^ denPow b) : Nat) : Int) *
+            ((((10 ^ denPow a') : Nat) : Int) * (((10 ^ denPow b') : Nat) : Int))
+        = ((scaledPair a).1 * (((10 ^ denPow a') : Nat) : Int)) *
+            ((((10 ^ denPow b) : Nat) : Int) * (((10 ^ denPow b') : Nat) : Int)) := by
+          ac_rfl
+      _ = ((scaledPair a').1 * (((10 ^ denPow a) : Nat) : Int)) *
+            ((((10 ^ denPow b) : Nat) : Int) * (((10 ^ denPow b') : Nat) : Int)) := by
+          rw [ha2]
+      _ = (scaledPair a').1 * (((10 ^ denPow b') : Nat) : Int) *
+            ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow b) : Nat) : Int)) := by
+          ac_rfl
+  have ht2 : (scaledPair b).1 * (((10 ^ denPow a) : Nat) : Int) *
+        (((10 ^ (denPow a' + denPow b')) : Nat) : Int) =
+      (scaledPair b').1 * (((10 ^ denPow a') : Nat) : Int) *
+        (((10 ^ (denPow a + denPow b)) : Nat) : Int) := by
+    rw [hP, hP']
+    calc (scaledPair b).1 * (((10 ^ denPow a) : Nat) : Int) *
+            ((((10 ^ denPow a') : Nat) : Int) * (((10 ^ denPow b') : Nat) : Int))
+        = (((scaledPair b).1 * (((10 ^ denPow b') : Nat) : Int))) *
+            ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow a') : Nat) : Int)) := by
+          ac_rfl
+      _ = (((scaledPair b').1 * (((10 ^ denPow b) : Nat) : Int))) *
+            ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow a') : Nat) : Int)) := by
+          rw [hb2]
+      _ = (scaledPair b').1 * (((10 ^ denPow a') : Nat) : Int) *
+            ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow b) : Nat) : Int)) := by
+          ac_rfl
+  have key : (((scaledPair a).1 * (((10 ^ denPow b) : Nat) : Int) +
+        (scaledPair b).1 * (((10 ^ denPow a) : Nat) : Int)) *
+        (((10 ^ (denPow a' + denPow b')) : Nat) : Int)) =
+      (((scaledPair a').1 * (((10 ^ denPow b') : Nat) : Int) +
+        (scaledPair b').1 * (((10 ^ denPow a') : Nat) : Int)) *
+        (((10 ^ (denPow a + denPow b)) : Nat) : Int)) := by
+    rw [Int.add_mul, Int.add_mul, ht1, ht2]
+  have hpos : (0 : Int) < (((10 ^ (denPow a + denPow b)) : Nat) : Int) *
+      (((10 ^ (denPow a' + denPow b')) : Nat) : Int) :=
+    Int.mul_pos (Int.ofNat_pos.mpr (Nat.pow_pos (by omega)))
+      (Int.ofNat_pos.mpr (Nat.pow_pos (by omega)))
+  have hne : (((10 ^ (denPow a + denPow b)) : Nat) : Int) *
+      (((10 ^ (denPow a' + denPow b')) : Nat) : Int) ≠ 0 := by omega
+  unfold valEq
+  apply Int.eq_of_mul_eq_mul_right hne
+  calc (scaledPair (addDec a b)).1 *
+          (((scaledPair (addDec a' b')).2 : Nat) : Int) *
+          ((((10 ^ (denPow a + denPow b)) : Nat) : Int) *
+            (((10 ^ (denPow a' + denPow b')) : Nat) : Int))
+      = ((scaledPair (addDec a b)).1 *
+            (((10 ^ (denPow a + denPow b)) : Nat) : Int)) *
+          ((((scaledPair (addDec a' b')).2 : Nat) : Int) *
+            (((10 ^ (denPow a' + denPow b')) : Nat) : Int)) := by ac_rfl
+    _ = (((scaledPair a).1 * (((10 ^ denPow b) : Nat) : Int) +
+          (scaledPair b).1 * (((10 ^ denPow a) : Nat) : Int)) *
+          (((10 ^ denPow (addDec a b)) : Nat) : Int)) *
+          ((((scaledPair (addDec a' b')).2 : Nat) : Int) *
+            (((10 ^ (denPow a' + denPow b')) : Nat) : Int)) := by
+        rw [addDec_master]
+    _ = (((scaledPair a).1 * (((10 ^ denPow b) : Nat) : Int) +
+          (scaledPair b).1 * (((10 ^ denPow a) : Nat) : Int)) *
+          (((10 ^ (denPow a' + denPow b')) : Nat) : Int)) *
+          ((((scaledPair (addDec a b)).2 : Nat) : Int) *
+            (((scaledPair (addDec a' b')).2 : Nat) : Int)) := by
+        have hds : ∀ d : Dec, ((scaledPair d).2 : Int) =
+            (((10 ^ denPow d) : Nat) : Int) := by
+          intro d
+          simp only [scaledPair_num_den]
+        rw [hds (addDec a b), hds (addDec a' b')]
+        ac_rfl
+    _ = (((scaledPair a').1 * (((10 ^ denPow b') : Nat) : Int) +
+          (scaledPair b').1 * (((10 ^ denPow a') : Nat) : Int)) *
+          (((10 ^ (denPow a + denPow b)) : Nat) : Int)) *
+          ((((scaledPair (addDec a b)).2 : Nat) : Int) *
+            (((scaledPair (addDec a' b')).2 : Nat) : Int)) := by
+        rw [key]
+    _ = (((scaledPair a').1 * (((10 ^ denPow b') : Nat) : Int) +
+          (scaledPair b').1 * (((10 ^ denPow a') : Nat) : Int)) *
+          (((10 ^ denPow (addDec a' b')) : Nat) : Int)) *
+          ((((scaledPair (addDec a b)).2 : Nat) : Int) *
+            (((10 ^ (denPow a + denPow b)) : Nat) : Int)) := by
+        have hds : ∀ d : Dec, ((scaledPair d).2 : Int) =
+            (((10 ^ denPow d) : Nat) : Int) := by
+          intro d
+          simp only [scaledPair_num_den]
+        rw [hds (addDec a b), hds (addDec a' b')]
+        ac_rfl
+    _ = ((scaledPair (addDec a' b')).1 *
+          (((10 ^ (denPow a' + denPow b')) : Nat) : Int)) *
+          ((((scaledPair (addDec a b)).2 : Nat) : Int) *
+            (((10 ^ (denPow a + denPow b)) : Nat) : Int)) := by
+        rw [← addDec_master]
+    _ = (scaledPair (addDec a' b')).1 *
+          (((scaledPair (addDec a b)).2 : Nat) : Int) *
+          ((((10 ^ (denPow a + denPow b)) : Nat) : Int) *
+            (((10 ^ (denPow a' + denPow b')) : Nat) : Int)) := by
+        ac_rfl
+
+theorem valEq_normalizeDec_addDec (a b : Dec) :
+    valEq (normalizeDec (addDec a b))
+      (addDec (normalizeDec a) (normalizeDec b)) :=
+  valEq_trans (decimal_normalize_preserves_valEq (addDec a b))
+    (valEq_addDec_congr (valEq_symm (decimal_normalize_preserves_valEq a))
+      (valEq_symm (decimal_normalize_preserves_valEq b)))
+
+theorem normalizeDec_addDec_normalized (a b : Dec) :
+    normalizeDec (addDec a b) =
+      normalizeDec (addDec (normalizeDec a) (normalizeDec b)) :=
+  normalizeDec_unique
+    (valEq_addDec_congr (valEq_symm (decimal_normalize_preserves_valEq a))
+      (valEq_symm (decimal_normalize_preserves_valEq b)))
+
 /- Coverage-counter model mirroring the differential harness row flags
 (`differential/run.py`): a row is executed when it is decidable and
 every lane produced a boolean; it counts toward semantic coverage

@@ -54,3 +54,11 @@ import TbaSchema
 #print axioms TbaSchema.valEq_mulDec_zero_right
 #print axioms TbaSchema.mulDec_one_left
 #print axioms TbaSchema.valEq_mulDec_zero_left
+#print axioms TbaSchema.valEq_rescale
+#print axioms TbaSchema.addDec_comm
+#print axioms TbaSchema.valEq_addDec_zero_right
+#print axioms TbaSchema.valEq_addDec_zero_left
+#print axioms TbaSchema.valEq_addDec_neg_self
+#print axioms TbaSchema.valEq_addDec_congr
+#print axioms TbaSchema.valEq_normalizeDec_addDec
+#print axioms TbaSchema.normalizeDec_addDec_normalized
