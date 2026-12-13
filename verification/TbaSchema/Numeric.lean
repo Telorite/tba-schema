@@ -1887,6 +1887,92 @@ theorem valEq_mulDec_addDec_distrib_left {a b c : Dec} :
   rw [mulDec_comm (addDec a b) c]
   exact h
 
+/-- Subtraction as addition of the negation. Draft model only. -/
+def subDec (a b : Dec) : Dec :=
+  addDec a (negDec b)
+
+theorem valEq_subDec_self (a : Dec) :
+    valEq (subDec a a) ⟨false, 0, 0⟩ :=
+  valEq_addDec_neg_self a
+
+theorem decLe_subDec_zero_iff {a b : Dec} :
+    decLe (subDec a b) ⟨false, 0, 0⟩ ↔ decLe a b := by
+  have hds : ∀ d : Dec, (((scaledPair d).2 : Nat) : Int) =
+      (((10 ^ denPow d) : Nat) : Int) := by
+    intro d
+    simp only [scaledPair_num_den]
+  have hpow : ∀ x y : Nat, (((10 ^ (x + y)) : Nat) : Int) =
+      (((10 ^ x) : Nat) : Int) * (((10 ^ y) : Nat) : Int) := by
+    intro x y
+    rw [Nat.pow_add]
+    exact Int.ofNat_mul _ _
+  have hden_n : denPow (negDec b) = denPow b := by
+    cases b with
+    | mk bn bc be => cases be <;> rfl
+  have hkey : (scaledPair (subDec a b)).1 *
+        ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow b) : Nat) : Int)) =
+      ((scaledPair a).1 * (((10 ^ denPow b) : Nat) : Int) -
+        (scaledPair b).1 * (((10 ^ denPow a) : Nat) : Int)) *
+        (((10 ^ denPow (subDec a b)) : Nat) : Int) := by
+    unfold subDec
+    calc (scaledPair (addDec a (negDec b))).1 *
+            ((((10 ^ denPow a) : Nat) : Int) * (((10 ^ denPow b) : Nat) : Int))
+        = (scaledPair (addDec a (negDec b))).1 *
+            (((10 ^ (denPow a + denPow (negDec b))) : Nat) : Int) := by
+          rw [hpow (denPow a) (denPow (negDec b)), hden_n]
+      _ = ((scaledPair a).1 * (((10 ^ denPow (negDec b)) : Nat) : Int) +
+            (scaledPair (negDec b)).1 * (((10 ^ denPow a) : Nat) : Int)) *
+            (((10 ^ denPow (addDec a (negDec b))) : Nat) : Int) :=
+          addDec_master a (negDec b)
+      _ = ((scaledPair a).1 * (((10 ^ denPow b) : Nat) : Int) -
+            (scaledPair b).1 * (((10 ^ denPow a) : Nat) : Int)) *
+            (((10 ^ denPow (addDec a (negDec b))) : Nat) : Int) := by
+          rw [hden_n, (scaledPair_negDec b).1, Int.neg_mul, Int.sub_eq_add_neg]
+  have hpos1 : (0 : Int) < ((((10 ^ denPow a) : Nat) : Int) *
+      (((10 ^ denPow b) : Nat) : Int)) :=
+    Int.mul_pos (Int.ofNat_pos.mpr (Nat.pow_pos (by omega)))
+      (Int.ofNat_pos.mpr (Nat.pow_pos (by omega)))
+  have hpos2 : (0 : Int) < (((10 ^ denPow (subDec a b)) : Nat) : Int) :=
+    Int.ofNat_pos.mpr (Nat.pow_pos (by omega))
+  constructor
+  · intro h
+    have h1 : (scaledPair (subDec a b)).1 ≤ 0 := by
+      unfold decLe at h
+      simpa [scaledPair] using h
+    have hP : (0 : Int) ≤ ((((10 ^ denPow a) : Nat) : Int) *
+        (((10 ^ denPow b) : Nat) : Int)) := by omega
+    have h2 : ((scaledPair a).1 * (((10 ^ denPow b) : Nat) : Int) -
+          (scaledPair b).1 * (((10 ^ denPow a) : Nat) : Int)) *
+          (((10 ^ denPow (subDec a b)) : Nat) : Int) ≤ 0 := by
+      rw [← hkey]
+      have hh := Int.mul_le_mul_of_nonneg_right h1 hP
+      simpa using hh
+    have h3 : (scaledPair a).1 * (((10 ^ denPow b) : Nat) : Int) -
+          (scaledPair b).1 * (((10 ^ denPow a) : Nat) : Int) ≤ 0 := by
+      apply Int.le_of_mul_le_mul_right _ hpos2
+      simpa using h2
+    unfold decLe
+    rw [hds a, hds b]
+    omega
+  · intro h
+    have h3 : (scaledPair a).1 * (((10 ^ denPow b) : Nat) : Int) -
+          (scaledPair b).1 * (((10 ^ denPow a) : Nat) : Int) ≤ 0 := by
+      unfold decLe at h
+      rw [hds a, hds b] at h
+      omega
+    have hP2 : (0 : Int) ≤ (((10 ^ denPow (subDec a b)) : Nat) : Int) := by omega
+    have h2 : ((scaledPair a).1 * (((10 ^ denPow b) : Nat) : Int) -
+          (scaledPair b).1 * (((10 ^ denPow a) : Nat) : Int)) *
+          (((10 ^ denPow (subDec a b)) : Nat) : Int) ≤ 0 := by
+      have hh := Int.mul_le_mul_of_nonneg_right h3 hP2
+      simpa using hh
+    have h1 : (scaledPair (subDec a b)).1 ≤ 0 := by
+      apply Int.le_of_mul_le_mul_right _ hpos1
+      rw [hkey]
+      simpa using h2
+    unfold decLe
+    simpa [scaledPair] using h1
+
 /- Coverage-counter model mirroring the differential harness row flags
 (`differential/run.py`): a row is executed when it is decidable and
 every lane produced a boolean; it counts toward semantic coverage
