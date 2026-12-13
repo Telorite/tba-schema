@@ -6853,6 +6853,52 @@ mod tests {
     }
 
     #[test]
+    fn first_arg_slice_conversion_unwrap_gate() {
+        // query->arg(...) wrapped in Slice/MutableSlice conversions
+        // still registers the Query-first callee; the same member
+        // call wrapped in a SliceBuilder construction must not
+        // (SliceBuilder never converts to Slice).
+        let helpers: HashMap<String, String> = HashMap::new();
+        let consts: BTreeMap<String, i64> = BTreeMap::new();
+        let typed = |name: &str, qt: &str| {
+            json!({"kind": "DeclRefExpr", "referencedDecl": {"name": name}, "type": {"qualType": qt}})
+        };
+        let member_arg = json!({"kind": "CXXMemberCallExpr", "type": {"qualType": "td::Slice"}, "inner": [
+            typed("qq", "const Query *"), strlit("sticker_type")
+        ]});
+        let wrap = |ty: &str, inner: Value| {
+            json!({"kind": "CXXConstructExpr", "type": {"qualType": ty}, "inner": [inner]})
+        };
+        let make_fixture = |arg: Value| {
+            vec![json!({"kind": "CXXMethodDecl", "name": "process_x_query", "inner": [
+                {"kind": "CompoundStmt", "inner": [
+                    call("update_allowed_update_types", vec![arg])
+                ]}
+            ]})]
+        };
+        let client_methods: BTreeSet<String> =
+            ["update_allowed_update_types".to_string()].into_iter().collect();
+        let slice_wrapped = wrap("td::Slice", wrap("td::MutableSlice", member_arg.clone()));
+        let facts = handler_facts_from_objs_cm(
+            &make_fixture(slice_wrapped), &helpers, &consts, &|_| None, &client_methods, true,
+        );
+        assert!(
+            facts.delegates.iter().any(|d| d == "update_allowed_update_types"),
+            "Slice-wrapped query->arg must register: {:?}",
+            facts.delegates
+        );
+        let builder_wrapped = wrap("td::SliceBuilder", member_arg);
+        let facts = handler_facts_from_objs_cm(
+            &make_fixture(builder_wrapped), &helpers, &consts, &|_| None, &client_methods, true,
+        );
+        assert!(
+            !facts.delegates.iter().any(|d| d == "update_allowed_update_types"),
+            "SliceBuilder-wrapped arg must not register: {:?}",
+            facts.delegates
+        );
+    }
+
+    #[test]
     fn variable_key_fields_slice_param_gate() {
         // A json_store_* delegate whose key parameter is Slice-typed
         // contributes variable keys from call-site literals; a
