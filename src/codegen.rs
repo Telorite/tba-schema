@@ -4,8 +4,8 @@
 //! type representations -> Teloxide-flavoured Rust source.
 //!
 //! The lowering layer knows nothing about HTML/C++/TDLib/Teloxide
-//! internals; the backend emits plain serde types and payload structs
-//! (no requester traits yet), which is the parity baseline slice.
+//! internals; the backend emits plain serde types, payload structs and
+//! Payload/Requester trait declarations (no transport implementation).
 
 use crate::contract::{Contract, Field, ObjectKind, Ty};
 use serde::Serialize;
@@ -137,7 +137,7 @@ const RUST_KEYWORDS: &[&str] = &[
     "as", "async", "await", "box", "break", "const", "continue", "crate", "dyn", "else", "enum",
     "extern", "false", "fn", "for", "if", "impl", "in", "let", "loop", "match", "mod", "move",
     "mut", "pub", "ref", "return", "self", "Self", "static", "struct", "super", "trait", "true",
-    "type", "unsafe", "use", "where", "while", "yield", "try",
+    "type", "unsafe", "use", "where", "while", "yield", "try", "gen",
 ];
 
 fn escape_ident(name: &str) -> String {
@@ -461,6 +461,13 @@ pub fn emit(contract: &Contract) -> EmitOutput {
             .iter()
             .map(|m| format!("{}Return", pascal_case(&m.name))),
     );
+    // Generated trait names are top-level definitions too: auxiliary
+    // enums must never claim them.
+    reserved.extend(
+        ["Payload", "MultipartPayload", "Requester"]
+            .iter()
+            .map(|s| s.to_string()),
+    );
     let mut lower = Lower {
         boxed_edges: cycle_edges(contract),
         reserved,
@@ -667,6 +674,32 @@ pub fn emit(contract: &Contract) -> EmitOutput {
         }
     }
 
+    fn snake_case(s: &str) -> String {
+        let mut out = String::new();
+        let chars: Vec<char> = s.chars().collect();
+        for (i, c) in chars.iter().enumerate() {
+            if c.is_uppercase() && i > 0 {
+                let prev = chars[i - 1];
+                let next_lower = chars.get(i + 1).is_some_and(|n| n.is_lowercase());
+                if prev.is_lowercase()
+                    || prev.is_ascii_digit()
+                    || (prev.is_uppercase() && next_lower)
+                {
+                    out.push('_');
+                }
+            }
+            out.extend(c.to_lowercase());
+        }
+        out
+    }
+    struct MethodInfo {
+        payload: String,
+        method: String,
+        ret: RsType,
+        multipart: bool,
+        required: Vec<(String, RsType)>,
+    }
+    let mut method_infos: Vec<MethodInfo> = Vec::new();
     for method in &contract.methods {
         let payload_name = pascal_case(&method.name);
         let field_tys = emit_struct(
@@ -733,7 +766,109 @@ pub fn emit(contract: &Contract) -> EmitOutput {
             ret_ty
         );
         let _ = writeln!(payloads);
+        // Payload constructor from required fields (mirrors the fork's
+        // impl_payload `new`): optional fields start unset.
+        let required: Vec<(String, RsType)> = method
+            .args
+            .iter()
+            .zip(&field_tys)
+            .filter(|(f, _)| f.required)
+            .map(|(f, ty)| (f.name.clone(), ty.clone()))
+            .collect();
+        {
+            let params = required
+                .iter()
+                .map(|(n, ty)| format!("{}: {}", escape_ident(n), ty))
+                .collect::<Vec<_>>()
+                .join(", ");
+            let _ = writeln!(payloads, "impl {} {{", escape_ident(&payload_name));
+            let _ = writeln!(payloads, "    pub fn new({params}) -> Self {{");
+            let _ = writeln!(payloads, "        Self {{");
+            for (field, ty) in method.args.iter().zip(&field_tys) {
+                if field.required {
+                    let _ = writeln!(
+                        payloads,
+                        "            {}: {},",
+                        escape_ident(&field.name),
+                        escape_ident(&field.name)
+                    );
+                } else {
+                    let _ = ty;
+                    let _ = writeln!(payloads, "            {}: None,", escape_ident(&field.name));
+                }
+            }
+            let _ = writeln!(payloads, "        }}");
+            let _ = writeln!(payloads, "    }}");
+            let _ = writeln!(payloads, "}}");
+            let _ = writeln!(payloads);
+        }
+        method_infos.push(MethodInfo {
+            payload: payload_name,
+            method: method.name.clone(),
+            ret: ret_ty,
+            multipart: method.multipart,
+            required,
+        });
     }
+
+    // Payload/Requester traits (experimental backend surface).
+    let mut traits = String::new();
+    let _ = writeln!(
+        traits,
+        "/// Payload of a Telegram Bot API method (experimental backend)."
+    );
+    let _ = writeln!(traits, "pub trait Payload {{");
+    let _ = writeln!(traits, "    type Output;");
+    let _ = writeln!(traits, "    const NAME: &'static str;");
+    let _ = writeln!(traits, "}}");
+    let _ = writeln!(traits);
+    let _ = writeln!(
+        traits,
+        "/// Marker for payloads sent as multipart/form-data (file-carrying methods)."
+    );
+    let _ = writeln!(traits, "pub trait MultipartPayload: Payload {{}}");
+    let _ = writeln!(traits);
+    for info in &method_infos {
+        let _ = writeln!(
+            traits,
+            "impl Payload for {} {{",
+            escape_ident(&info.payload)
+        );
+        let _ = writeln!(traits, "    type Output = {};", info.ret);
+        let _ = writeln!(traits, "    const NAME: &'static str = {:?};", info.method);
+        let _ = writeln!(traits, "}}");
+        if info.multipart {
+            let _ = writeln!(
+                traits,
+                "impl MultipartPayload for {} {{}}",
+                escape_ident(&info.payload)
+            );
+        }
+    }
+    let _ = writeln!(traits);
+    let _ = writeln!(
+        traits,
+        "/// Method dispatch surface (experimental; transport is out of scope)."
+    );
+    let _ = writeln!(traits, "pub trait Requester {{");
+    let _ = writeln!(traits, "    type Err: std::error::Error + Send;");
+    for info in &method_infos {
+        let params = info
+            .required
+            .iter()
+            .map(|(n, ty)| format!("{}: {}", escape_ident(n), ty))
+            .collect::<Vec<_>>()
+            .join(", ");
+        let sep = if params.is_empty() { "" } else { ", " };
+        let _ = writeln!(
+            traits,
+            "    fn {}(&self{sep}{params}) -> {};",
+            escape_ident(&snake_case(&info.method)),
+            escape_ident(&info.payload)
+        );
+    }
+    let _ = writeln!(traits, "}}");
+    let _ = writeln!(traits);
 
     let mut lib = String::new();
     let _ = writeln!(
@@ -743,15 +878,15 @@ pub fn emit(contract: &Contract) -> EmitOutput {
     let _ = writeln!(lib, "//!");
     let _ = writeln!(
         lib,
-        "//! Experimental backend output: response types and method payloads"
+        "//! Experimental backend output: response types, method payloads,"
     );
     let _ = writeln!(
         lib,
-        "//! with serde mappings. Requester traits and transport are not"
+        "//! Payload/Requester traits (no transport implementation), and"
     );
     let _ = writeln!(
         lib,
-        "//! part of this slice; see docs/codegen.md for boundaries."
+        "//! multipart payload markers. See docs/codegen.md for boundaries."
     );
     let _ = writeln!(lib);
     let _ = writeln!(lib, "use serde::{{Deserialize, Serialize}};");
@@ -782,6 +917,7 @@ pub fn emit(contract: &Contract) -> EmitOutput {
     }
     lib.push_str(&body);
     lib.push_str(&payloads);
+    lib.push_str(&traits);
 
     EmitOutput {
         files: vec![("lib.rs".to_string(), lib)],
@@ -1056,6 +1192,63 @@ mod tests {
         assert!(lib.contains("#[serde(tag = \"type\")]"), "{lib}");
         // Inline variants for Shared in both unions (no Shared(Shared) newtype).
         assert_eq!(lib.matches("Shared(Shared)").count(), 0, "{lib}");
+    }
+
+    #[test]
+    fn emit_payload_and_requester_traits_with_constructors() {
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[
+              {"name":"sendThing","return_type":{"kind":"bool"},"hasMultipart":true,"args":[
+                {"name":"chat_id","required":true,"type":{"kind":"integer"}},
+                {"name":"note","required":false,"type":{"kind":"string"}}
+              ]},
+              {"name":"getMe","return_type":{"kind":"bool"},"args":[]}
+            ],"objects":[]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let out = emit(&contract);
+        let lib = &out.files[0].1;
+        assert!(lib.contains("pub trait Payload"), "{lib}");
+        assert!(lib.contains("type Output = bool"), "{lib}");
+        assert!(
+            lib.contains("const NAME: &'static str = \"sendThing\""),
+            "{lib}"
+        );
+        assert!(lib.contains("impl MultipartPayload for SendThing"), "{lib}");
+        assert!(
+            lib.contains("fn send_thing(&self, chat_id: i64) -> SendThing;"),
+            "{lib}"
+        );
+        assert!(lib.contains("fn get_me(&self) -> GetMe;"), "{lib}");
+        assert!(
+            lib.contains("pub fn new() -> Self"),
+            "zero-required payloads also get new(): {lib}"
+        );
+        assert!(lib.contains("pub fn new(chat_id: i64) -> Self"), "{lib}");
+        assert!(lib.contains("note: None"), "{lib}");
+    }
+
+    #[test]
+    fn emit_aux_name_never_claims_generated_trait_names() {
+        // Object Multipart + field payload -> aux ctx would be
+        // MultipartPayload, which is a generated trait name: the aux
+        // enum must be suffixed instead of colliding with the trait.
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[],"objects":[{"name":"Multipart","data":{"kind":"fields","fields":[
+              {"name":"payload","required":true,"type":{"kind":"string","one_of":["a","b"]}}
+            ]}}]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let out = emit(&contract);
+        let lib = &out.files[0].1;
+        assert!(lib.contains("pub trait MultipartPayload"), "{lib}");
+        assert!(
+            lib.contains("pub enum MultipartPayload2 {"),
+            "aux suffixed away from trait: {lib}"
+        );
+        assert!(!lib.contains("pub enum MultipartPayload {"), "{lib}");
     }
 
     #[test]

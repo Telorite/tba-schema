@@ -420,6 +420,24 @@ fn valid_field_name(name: &str) -> bool {
     }
 }
 
+const TRAIT_NAMES: &[&str] = &["Payload", "MultipartPayload", "Requester"];
+
+fn snake_contract_name(s: &str) -> String {
+    let mut out = String::new();
+    let chars: Vec<char> = s.chars().collect();
+    for (i, c) in chars.iter().enumerate() {
+        if c.is_uppercase() && i > 0 {
+            let prev = chars[i - 1];
+            let next_lower = chars.get(i + 1).is_some_and(|n| n.is_lowercase());
+            if prev.is_lowercase() || prev.is_ascii_digit() || (prev.is_uppercase() && next_lower) {
+                out.push('_');
+            }
+        }
+        out.extend(c.to_lowercase());
+    }
+    out
+}
+
 fn pascal_contract_name(s: &str) -> String {
     if s.chars().any(|c| !c.is_ascii_alphanumeric()) {
         let mut out = String::new();
@@ -592,6 +610,12 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
         if !valid_type_name(&o.name) {
             errors.push(format!("invalid object name {:?}", o.name));
         }
+        if TRAIT_NAMES.contains(&o.name.as_str()) {
+            errors.push(format!(
+                "object name {:?} collides with a generated trait name",
+                o.name
+            ));
+        }
         if !object_names.insert(o.name.as_str()) {
             errors.push(format!("duplicate object name {:?}", o.name));
         }
@@ -599,6 +623,7 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
     let mut method_names: BTreeSet<&str> = BTreeSet::new();
     let mut payload_names: BTreeSet<String> = BTreeSet::new();
     let mut alias_names: BTreeSet<String> = BTreeSet::new();
+    let mut snake_names: BTreeSet<String> = BTreeSet::new();
     for m in &doc.methods {
         if !valid_type_name(&m.name) {
             errors.push(format!("invalid method name {:?}", m.name));
@@ -607,6 +632,25 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
             errors.push(format!("duplicate method name {:?}", m.name));
         }
         let payload = pascal_contract_name(&m.name);
+        if TRAIT_NAMES.contains(&payload.as_str()) {
+            errors.push(format!(
+                "payload type name {payload:?} (from method {:?}) collides with a generated trait name",
+                m.name
+            ));
+        }
+        if payload == "Self" {
+            errors.push(format!(
+                "payload type name {payload:?} (from method {:?}) is a reserved Rust type name",
+                m.name
+            ));
+        }
+        let snake = snake_contract_name(&m.name);
+        if !snake_names.insert(snake.clone()) {
+            errors.push(format!(
+                "duplicate Requester method name {snake:?} (from method {:?})",
+                m.name
+            ));
+        }
         if !payload_names.insert(payload.clone()) {
             errors.push(format!(
                 "duplicate payload type name {payload:?} (from method {:?})",
@@ -992,6 +1036,38 @@ mod tests {
             c.objects[0].kind,
             ObjectKind::TaggedUnion { ref tag_field, .. } if tag_field == "type"
         ));
+    }
+
+    #[test]
+    fn resolve_rejects_snake_and_trait_name_collisions() {
+        // getMe/getME: distinct Pascal payloads, same snake Requester name.
+        let err = resolve(&doc(r#"{"version":"0","methods":[
+              {"name":"getMe","return_type":{"kind":"bool"},"args":[]},
+              {"name":"getME","return_type":{"kind":"bool"},"args":[]}
+            ],"objects":[]}"#))
+        .expect_err("snake collision must fail");
+        assert!(
+            err.iter().any(|e| e.contains("Requester method name")),
+            "{err:?}"
+        );
+        // Object named like a generated trait.
+        let err2 = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"Payload","data":{"kind":"fields","fields":[]}}]}"#,
+        ))
+        .expect_err("trait-name collision must fail");
+        assert!(err2.iter().any(|e| e.contains("trait name")), "{err2:?}");
+    }
+
+    #[test]
+    fn resolve_rejects_self_payload_name() {
+        let err = resolve(&doc(
+            r#"{"version":"0","methods":[{"name":"_self","return_type":{"kind":"bool"},"args":[]}],"objects":[]}"#,
+        ))
+        .expect_err("Self payload must fail");
+        assert!(
+            err.iter().any(|e| e.contains("reserved Rust type name")),
+            "{err:?}"
+        );
     }
 
     #[test]

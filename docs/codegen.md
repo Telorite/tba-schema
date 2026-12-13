@@ -111,11 +111,14 @@ Expressiveness gaps found while building the first backend:
   generated-only defs (471: 194 return aliases, 243 auxiliary enums, and
   those 34 objects).
   No semantic parity claim is made beyond this measured baseline; wire
-  behaviour comparison is a later slice. Known intentional differences:
-  no `Requester` traits/transport, no multipart request encoding (flags
-  are preserved in the contract/report only), 4 untagged unions without
-  a uniform discriminator, placeholder types for the 10 unknown-kind
-  objects.
+  behaviour comparison is a later slice. The backend now also emits
+  `Payload`/`MultipartPayload` marker traits, a `Requester` dispatch
+  trait (required-arg methods returning concrete payloads), and payload
+  `new(...)` constructors — declarations only, with no transport, no
+  `Into` conversions, and no multipart encoding yet (multipart payloads
+  are marked and listed in the report). Known remaining differences:
+  4 untagged unions without a uniform discriminator, placeholder types
+  for the 10 unknown-kind objects.
 
 ## Boundaries of what is proven
 
