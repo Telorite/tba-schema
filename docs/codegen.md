@@ -150,9 +150,13 @@ Expressiveness gaps found while building the first backend:
   files ride as ordinary text fields. Any top-level serialized string
   starting with `attach://` is dropped from the text parts (it is
   expected to be a file reference; String-typed media fields therefore
-  lose `attach://` values entirely — see the limitation below). No HTTP
-  transport/body writer is emitted (reading Path variants from disk is
-  the transport's job). Collection covers
+  lose `attach://` values entirely — see the limitation below).
+  `multipart_body(boundary)` renders those parts as a byte-level
+  multipart/form-data body (reading Path variants from disk; file
+  names are the sanitized attachment basenames; failing closed on
+  invalid boundaries — RFC 2046 charset, 1–70 chars — unsafe names,
+  boundary collisions inside part content, and unreadable paths); no
+  HTTP transport is emitted. Collection covers
   `InputFile`-typed positions only: media fields the IR types as plain
   `String` (e.g. `InputMedia*.media`, which may still carry
   `attach://` references at runtime) are not collected — an IR typing

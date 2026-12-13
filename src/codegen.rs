@@ -1094,8 +1094,108 @@ pub trait MultipartPayload: Payload + InputFileCollect {
         }
         out
     }
-}
 
+    /// Renders `form_fields()` as a multipart/form-data body with the
+    /// given boundary (reading Path variants from disk). Opposite of
+    /// `files()`: this is the byte-level encoding a transport sends;
+    /// no HTTP client is involved. Fail-closed: the boundary must be
+    /// 1-70 RFC 2046 boundary characters and must not appear inside
+    /// any part content; part/file names must be non-empty and free of
+    /// quotes, backslashes, CR/LF and control characters. Caller still
+    /// owns choosing an unguessable boundary.
+    fn multipart_body(&self, boundary: &str) -> Result<Vec<u8>, std::io::Error>
+    where
+        Self: Serialize,
+    {
+        fn esc(s: &str) -> Result<String, std::io::Error> {
+            if s.is_empty()
+                || s.chars()
+                    .any(|c| c == '"' || c == '\\' || (c as u32) < 0x20 || c as u32 == 0x7f)
+            {
+                Err(std::io::Error::new(
+                    std::io::ErrorKind::InvalidInput,
+                    "unsafe multipart name",
+                ))
+            } else {
+                Ok(s.to_string())
+            }
+        }
+        fn invalid(msg: &'static str) -> std::io::Error {
+            std::io::Error::new(std::io::ErrorKind::InvalidInput, msg)
+        }
+        if boundary.is_empty()
+            || boundary.len() > 70
+            || boundary.ends_with(' ')
+            || !boundary.chars().all(|c| {
+                c.is_ascii_alphanumeric()
+                    || matches!(c, '\'' | '(' | ')' | '+' | '_' | ',' | '-' | '.' | '/' | ':' | '=' | '?' | ' ')
+            })
+        {
+            return Err(invalid("unsafe multipart boundary"));
+        }
+        let marker = format!("--{boundary}");
+        fn contains_marker(data: &[u8], marker: &[u8]) -> bool {
+            !marker.is_empty()
+                && data
+                    .windows(marker.len())
+                    .any(|w| w == marker)
+        }
+        let mut body = Vec::new();
+        for (name, part) in self.form_fields() {
+            match part {
+                MultipartField::Text(value) => {
+                    if contains_marker(value.as_bytes(), marker.as_bytes()) {
+                        return Err(invalid("boundary appears in part content"));
+                    }
+                    body.extend_from_slice(
+                        format!(
+                            "--{boundary}\r\nContent-Disposition: form-data; name=\"{}\"\r\n\r\n{value}\r\n",
+                            esc(&name)?
+                        )
+                        .as_bytes(),
+                    );
+                }
+                MultipartField::File(file) => {
+                    let (fname, data) = match &file {
+                        InputFile::Bytes { data, .. } => (
+                            file.attachment_name()
+                                .ok_or_else(|| invalid("file has no usable attachment name"))?,
+                            data.clone(),
+                        ),
+                        InputFile::Path(path) => {
+                            let fname = path
+                                .file_name()
+                                .and_then(|n| n.to_str())
+                                .map(str::to_string)
+                                .ok_or_else(|| invalid("path has no usable file name"))?;
+                            (fname, std::fs::read(path)?)
+                        }
+                        _ => {
+                            return Err(invalid(
+                                "FileId/Url cannot be a multipart file part",
+                            ));
+                        }
+                    };
+                    if contains_marker(&data, marker.as_bytes()) {
+                        return Err(invalid("boundary appears in part content"));
+                    }
+                    body.extend_from_slice(
+                        format!(
+                            "--{boundary}\r\nContent-Disposition: form-data; name=\"{}\"; filename=\"{}\"\r\nContent-Type: application/octet-stream\r\n\r\n",
+                            esc(&name)?,
+                            esc(&fname)?
+                        )
+                        .as_bytes(),
+                    );
+                    body.extend_from_slice(&data);
+                    body.extend_from_slice(b"\r\n");
+                }
+            }
+        }
+        body.extend_from_slice(format!("{marker}--\r\n").as_bytes());
+        Ok(body)
+    }
+}
 "#,
     );
     for info in &method_infos {
@@ -2239,6 +2339,12 @@ mod tests {
             lib.contains("attach://"),
             "attach skip in form_fields: {lib}"
         );
+        assert!(
+            lib.contains("fn multipart_body(&self, boundary: &str)"),
+            "{lib}"
+        );
+        assert!(lib.contains("Content-Disposition: form-data;"), "{lib}");
+        assert!(lib.contains("application/octet-stream"), "{lib}");
     }
 
     #[test]
