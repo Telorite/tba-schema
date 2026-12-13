@@ -62,3 +62,4 @@ import TbaSchema
 #print axioms TbaSchema.valEq_addDec_congr
 #print axioms TbaSchema.valEq_normalizeDec_addDec
 #print axioms TbaSchema.normalizeDec_addDec_normalized
+#print axioms TbaSchema.decLe_mulDec_mono

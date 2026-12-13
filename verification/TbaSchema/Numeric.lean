@@ -1281,6 +1281,125 @@ theorem normalizeDec_addDec_normalized (a b : Dec) :
     (valEq_addDec_congr (valEq_symm (decimal_normalize_preserves_valEq a))
       (valEq_symm (decimal_normalize_preserves_valEq b)))
 
+theorem signedCoeff_mulDec (a c : Dec) :
+    signedCoeff (mulDec a c) = signedCoeff a * signedCoeff c := by
+  cases a with
+  | mk an ac ae =>
+    cases c with
+    | mk cn cc ce =>
+      cases an <;> cases cn <;>
+        simp [signedCoeff, mulDec, Int.mul_assoc, Int.mul_comm, Int.neg_mul, Int.mul_neg, Int.neg_neg]
+
+theorem scaledPair_fst_eq (d : Dec) :
+    (scaledPair d).1 = signedCoeff d * (((10 ^ numPow d) : Nat) : Int) := by
+  simp only [scaledPair_num_den]
+  rfl
+
+theorem mulDec_master (a c : Dec) :
+    (scaledPair (mulDec a c)).1 *
+        ((((scaledPair a).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int)) =
+      ((scaledPair a).1 * (scaledPair c).1) *
+        (((10 ^ denPow (mulDec a c)) : Nat) : Int) := by
+  have hds : ∀ d : Dec, (((scaledPair d).2 : Nat) : Int) =
+      (((10 ^ denPow d) : Nat) : Int) := by
+    intro d
+    simp only [scaledPair_num_den]
+  have hexp : numPow (mulDec a c) + denPow a + denPow c =
+      numPow a + numPow c + denPow (mulDec a c) := by
+    rw [numPow_eq_toNat (mulDec a c), denPow_eq_toNat_neg a,
+      denPow_eq_toNat_neg c, numPow_eq_toNat a, numPow_eq_toNat c,
+      denPow_eq_toNat_neg (mulDec a c)]
+    simp only [mulDec]
+    omega
+  have hexp' : numPow (mulDec a c) + (denPow a + denPow c) =
+      numPow a + (numPow c + denPow (mulDec a c)) := by omega
+  calc (scaledPair (mulDec a c)).1 *
+          ((((scaledPair a).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int))
+      = (signedCoeff a * signedCoeff c) *
+          ((((10 ^ numPow (mulDec a c)) : Nat) : Int) *
+            ((((10 ^ denPow a) : Nat) : Int) *
+              (((10 ^ denPow c) : Nat) : Int))) := by
+        rw [scaledPair_fst_eq, signedCoeff_mulDec, hds a, hds c]
+        ac_rfl
+    _ = (signedCoeff a * signedCoeff c) *
+          (((10 ^ (numPow (mulDec a c) + (denPow a + denPow c))) : Nat) : Int) := by
+        simp only [← Int.ofNat_mul, ← Nat.pow_add]
+    _ = (signedCoeff a * signedCoeff c) *
+          (((10 ^ (numPow a + (numPow c + denPow (mulDec a c)))) : Nat) : Int) := by
+        rw [hexp']
+    _ = ((signedCoeff a * (((10 ^ numPow a) : Nat) : Int)) *
+          (signedCoeff c * (((10 ^ numPow c) : Nat) : Int))) *
+          (((10 ^ denPow (mulDec a c)) : Nat) : Int) := by
+        rw [Nat.pow_add, Nat.pow_add]
+        simp only [Int.ofNat_mul]
+        ac_rfl
+    _ = ((scaledPair a).1 * (scaledPair c).1) *
+          (((10 ^ denPow (mulDec a c)) : Nat) : Int) := by
+        rw [scaledPair_fst_eq a, scaledPair_fst_eq c]
+
+theorem decLe_mulDec_mono {a b c : Dec} (hc : decLe ⟨false, 0, 0⟩ c)
+    (h : decLe a b) : decLe (mulDec a c) (mulDec b c) := by
+  have hds : ∀ d : Dec, (((scaledPair d).2 : Nat) : Int) =
+      (((10 ^ denPow d) : Nat) : Int) := by
+    intro d
+    simp only [scaledPair_num_den]
+  have hVc : (0 : Int) ≤ (scaledPair c).1 := by
+    unfold decLe at hc
+    simpa [scaledPair] using hc
+  have hF2 : (0 : Int) ≤ (scaledPair c).1 *
+      (((10 ^ denPow (mulDec a c)) : Nat) : Int) *
+      (((10 ^ denPow (mulDec b c)) : Nat) : Int) *
+      (((scaledPair c).2 : Nat) : Int) := by
+    have hdc := scaledPair_den_pos c
+    refine Int.mul_nonneg ?_ (by omega)
+    refine Int.mul_nonneg ?_ (Int.ofNat_nonneg _)
+    exact Int.mul_nonneg hVc (Int.ofNat_nonneg _)
+  have hpos : (0 : Int) < ((((scaledPair a).2 : Nat) : Int) *
+        (((scaledPair c).2 : Nat) : Int)) *
+      ((((scaledPair b).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int)) :=
+    Int.mul_pos (Int.mul_pos (scaledPair_den_pos a) (scaledPair_den_pos c))
+      (Int.mul_pos (scaledPair_den_pos b) (scaledPair_den_pos c))
+  unfold decLe at h ⊢
+  apply Int.le_of_mul_le_mul_right _ hpos
+  calc (scaledPair (mulDec a c)).1 *
+          (((scaledPair (mulDec b c)).2 : Nat) : Int) *
+          (((((scaledPair a).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int)) *
+            ((((scaledPair b).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int)))
+      = ((scaledPair (mulDec a c)).1 *
+            ((((scaledPair a).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int))) *
+          ((((scaledPair (mulDec b c)).2 : Nat) : Int) *
+            ((((scaledPair b).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int))) := by
+        ac_rfl
+    _ = (((scaledPair a).1 * (scaledPair c).1) *
+            (((10 ^ denPow (mulDec a c)) : Nat) : Int)) *
+          ((((scaledPair (mulDec b c)).2 : Nat) : Int) *
+            ((((scaledPair b).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int))) := by
+        rw [mulDec_master]
+    _ = ((scaledPair c).1 *
+            (((10 ^ denPow (mulDec a c)) : Nat) : Int) *
+            (((10 ^ denPow (mulDec b c)) : Nat) : Int) *
+            (((scaledPair c).2 : Nat) : Int)) *
+          ((scaledPair a).1 * (((scaledPair b).2 : Nat) : Int)) := by
+        rw [hds (mulDec b c)]
+        ac_rfl
+    _ ≤ ((scaledPair c).1 *
+            (((10 ^ denPow (mulDec a c)) : Nat) : Int) *
+            (((10 ^ denPow (mulDec b c)) : Nat) : Int) *
+            (((scaledPair c).2 : Nat) : Int)) *
+          ((scaledPair b).1 * (((scaledPair a).2 : Nat) : Int)) :=
+        Int.mul_le_mul_of_nonneg_left h hF2
+    _ = ((scaledPair (mulDec b c)).1 *
+            ((((scaledPair b).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int))) *
+          ((((scaledPair (mulDec a c)).2 : Nat) : Int) *
+            ((((scaledPair a).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int))) := by
+        rw [mulDec_master, hds (mulDec a c)]
+        ac_rfl
+    _ = (scaledPair (mulDec b c)).1 *
+          (((scaledPair (mulDec a c)).2 : Nat) : Int) *
+          (((((scaledPair a).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int)) *
+            ((((scaledPair b).2 : Nat) : Int) * (((scaledPair c).2 : Nat) : Int))) := by
+        ac_rfl
+
 /- Coverage-counter model mirroring the differential harness row flags
 (`differential/run.py`): a row is executed when it is decidable and
 every lane produced a boolean; it counts toward semantic coverage
