@@ -55,6 +55,9 @@ struct AuxEnum {
     name: String,
     untagged: bool,
     variants: Vec<(String, String, RsType)>, // (variant ident, serde rename, type)
+    // Non-empty for integer-literal enums: manual i64 Serialize/Deserialize
+    // impls are emitted instead of derived string-rename serde.
+    int_literals: Vec<i64>,
 }
 
 #[derive(Default)]
@@ -206,6 +209,7 @@ impl Lower {
         name: &str,
         untagged: bool,
         variants: Vec<(String, String, RsType)>,
+        int_literals: Vec<i64>,
     ) -> RsType {
         // Same name + identical variants reuses the enum (including a
         // previously suffixed candidate); different variants or a
@@ -222,7 +226,8 @@ impl Lower {
                 None => break,
                 Some(&idx)
                     if self.aux_enums[idx].variants == variants
-                        && self.aux_enums[idx].untagged == untagged =>
+                        && self.aux_enums[idx].untagged == untagged
+                        && self.aux_enums[idx].int_literals == int_literals =>
                 {
                     return RsType::Named(candidate);
                 }
@@ -238,6 +243,7 @@ impl Lower {
             name: candidate.clone(),
             untagged,
             variants,
+            int_literals,
         });
         RsType::Named(candidate)
     }
@@ -245,6 +251,26 @@ impl Lower {
     fn lower(&mut self, ty: &Ty, owner: Option<&str>, ctx_name: &str) -> RsType {
         match ty {
             Ty::Bool { .. } => RsType::Named("bool".to_string()),
+            Ty::Int { literals, .. } if !literals.is_empty() => {
+                let mut dedup: Vec<i64> = Vec::new();
+                for n in literals {
+                    if !dedup.contains(n) {
+                        dedup.push(*n);
+                    }
+                }
+                let variants = dedup
+                    .iter()
+                    .map(|n| {
+                        let ident = if *n >= 0 {
+                            format!("V{n}")
+                        } else {
+                            format!("Neg{}", n.unsigned_abs())
+                        };
+                        (ident, n.to_string(), RsType::Named("()".to_string()))
+                    })
+                    .collect();
+                self.register_enum(ctx_name, false, variants, dedup)
+            }
             Ty::Int { .. } => RsType::Named("i64".to_string()),
             Ty::Float => RsType::Named("f64".to_string()),
             Ty::Str { one_of, .. } if one_of.is_empty() => RsType::Named("String".to_string()),
@@ -256,7 +282,7 @@ impl Lower {
                     .zip(names)
                     .map(|(value, ident)| (ident, value, RsType::Named("()".to_string())))
                     .collect();
-                self.register_enum(ctx_name, false, variants)
+                self.register_enum(ctx_name, false, variants, Vec::new())
             }
             Ty::Ref(name) => {
                 let named = RsType::Named(name.clone());
@@ -293,7 +319,7 @@ impl Lower {
                     // A single-alternative or-type is just that type.
                     return variants.into_iter().next().unwrap().2;
                 }
-                self.register_enum(ctx_name, true, variants)
+                self.register_enum(ctx_name, true, variants, Vec::new())
             }
             Ty::Unsupported(_) => RsType::Named("serde_json::Value".to_string()),
         }
@@ -351,8 +377,32 @@ fn default_literal(field: &Field, lowered: &RsType, lower: &Lower) -> Option<Str
     let literal = match &field.ty {
         Ty::Bool { default: Some(b) } => Some(b.to_string()),
         Ty::Int {
-            default: Some(v), ..
-        } => Some(v.to_string()),
+            default: Some(v),
+            literals,
+            ..
+        } => {
+            if literals.is_empty() {
+                Some(v.to_string())
+            } else {
+                // Integer-literal enum: default is the variant whose
+                // literal matches, resolved like string-literal enums.
+                let enum_name = match lowered {
+                    RsType::Named(n) => Some(n.clone()),
+                    RsType::Generic(_, args) if args.len() == 1 => match &args[0] {
+                        RsType::Named(n) => Some(n.clone()),
+                        _ => None,
+                    },
+                    _ => None,
+                }?;
+                let aux = lower.aux_enums.get(*lower.aux_by_name.get(&enum_name)?)?;
+                let variant = aux
+                    .variants
+                    .iter()
+                    .find(|(_, rename, _)| rename == &v.to_string())
+                    .map(|(ident, _, _)| ident.clone())?;
+                Some(format!("{}::{}", aux.name, variant))
+            }
+        }
         Ty::Str {
             default: Some(s),
             one_of,
@@ -1810,9 +1860,15 @@ impl<T: Transport> Client<T> {
             &mut lib,
             &format!("Generated from the `{}` contract type.", aux.name),
         );
+        let is_int = !aux.int_literals.is_empty();
         let _ = writeln!(
             lib,
-            "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]"
+            "#[derive(Clone, Debug, PartialEq{})]",
+            if is_int {
+                ""
+            } else {
+                ", Serialize, Deserialize"
+            }
         );
         if aux.untagged {
             let _ = writeln!(lib, "#[serde(untagged)]");
@@ -1821,12 +1877,100 @@ impl<T: Transport> Client<T> {
         for (ident, rename, ty) in &aux.variants {
             if aux.untagged {
                 let _ = writeln!(lib, "    {}({}),", ident, ty);
+            } else if is_int {
+                let _ = writeln!(lib, "    {},", ident);
             } else {
                 let _ = writeln!(lib, "    #[serde(rename = {:?})]", rename);
                 let _ = writeln!(lib, "    {},", ident);
             }
         }
         let _ = writeln!(lib, "}}");
+        if is_int {
+            let ename = escape_ident(&aux.name);
+            let _ = writeln!(lib, "impl {} {{", ename);
+            let _ = writeln!(lib, "    pub fn value(&self) -> i64 {{");
+            let _ = writeln!(lib, "        match self {{");
+            for (ident, rename, _) in &aux.variants {
+                let _ = writeln!(lib, "            {}::{} => {},", ename, ident, rename);
+            }
+            let _ = writeln!(lib, "        }}");
+            let _ = writeln!(lib, "    }}");
+            let _ = writeln!(lib, "}}");
+            let _ = writeln!(lib, "impl Serialize for {} {{", ename);
+            let _ = writeln!(
+                lib,
+                "    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {{"
+            );
+            let _ = writeln!(lib, "        serializer.serialize_i64(self.value())");
+            let _ = writeln!(lib, "    }}");
+            let _ = writeln!(lib, "}}");
+            let _ = writeln!(lib, "impl<'de> Deserialize<'de> for {} {{", ename);
+            let _ = writeln!(
+                lib,
+                "    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error>"
+            );
+            let _ = writeln!(lib, "    where");
+            let _ = writeln!(lib, "        D: serde::Deserializer<'de>,");
+            let _ = writeln!(lib, "    {{");
+            let _ = writeln!(lib, "        struct V;");
+            let _ = writeln!(lib, "        impl<'de> serde::de::Visitor<'de> for V {{");
+            let _ = writeln!(lib, "            type Value = {};", ename);
+            let _ = writeln!(
+                lib,
+                "            fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {{"
+            );
+            let _ = writeln!(
+                lib,
+                "                write!(f, \"one of the documented integer literals\")"
+            );
+            let _ = writeln!(lib, "            }}");
+            let _ = writeln!(
+                lib,
+                "            fn visit_i64<E: serde::de::Error>(self, v: i64) -> Result<{}, E> {{",
+                ename
+            );
+            let _ = writeln!(lib, "                match v {{");
+            for (ident, rename, _) in &aux.variants {
+                let _ = writeln!(
+                    lib,
+                    "                    {} => Ok({}::{}),",
+                    rename, ename, ident
+                );
+            }
+            let _ = writeln!(
+                lib,
+                "                    _ => Err(serde::de::Error::custom(\"unexpected integer literal\")),"
+            );
+            let _ = writeln!(lib, "                }}");
+            let _ = writeln!(lib, "            }}");
+            let _ = writeln!(
+                lib,
+                "            fn visit_u64<E: serde::de::Error>(self, v: u64) -> Result<{}, E> {{",
+                ename
+            );
+            let _ = writeln!(lib, "                match v {{");
+            for (ident, rename, _) in &aux.variants {
+                if let Ok(n) = rename.parse::<i64>() {
+                    if n >= 0 {
+                        let _ = writeln!(
+                            lib,
+                            "                    {}u64 => Ok({}::{}),",
+                            n, ename, ident
+                        );
+                    }
+                }
+            }
+            let _ = writeln!(
+                lib,
+                "                    _ => Err(serde::de::Error::custom(\"unexpected integer literal\")),"
+            );
+            let _ = writeln!(lib, "                }}");
+            let _ = writeln!(lib, "            }}");
+            let _ = writeln!(lib, "        }}");
+            let _ = writeln!(lib, "        deserializer.deserialize_i64(V)");
+            let _ = writeln!(lib, "    }}");
+            let _ = writeln!(lib, "}}");
+        }
         let _ = writeln!(lib);
     }
     lib.push_str(&body);
@@ -2715,6 +2859,40 @@ mod tests {
         assert!(
             lib.contains("impl InputFileCollect for GetMe"),
             "every payload gets a collect impl: {lib}"
+        );
+    }
+
+    #[test]
+    fn emit_int_literal_enums_with_manual_serde() {
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[
+              {"name":"sendThing","return_type":{"kind":"bool"},"args":[
+                {"name":"level","required":true,"type":{"kind":"integer","one_of":[1,10],"default":10}}
+              ]}
+            ],"objects":[
+              {"name":"Holder","data":{"kind":"fields","fields":[
+                {"name":"mode","required":true,"type":{"kind":"integer","one_of":[0]}}
+              ]}}
+            ]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let lib = &emit(&contract).files[0].1;
+        assert!(lib.contains("pub enum SendThingLevel {"), "{lib}");
+        assert!(lib.contains("    V1,"), "{lib}");
+        assert!(lib.contains("    V10,"), "{lib}");
+        assert!(
+            lib.contains("serializer.serialize_i64(self.value())"),
+            "{lib}"
+        );
+        assert!(lib.contains("10 => Ok(SendThingLevel::V10)"), "{lib}");
+        assert!(lib.contains("10u64 => Ok(SendThingLevel::V10)"), "{lib}");
+        assert!(lib.contains("pub enum HolderMode {"), "{lib}");
+        assert!(lib.contains("    V0,"), "{lib}");
+        // Default literal resolves to the enum variant, not a bare 10.
+        assert!(
+            lib.contains("SendThingLevel::V10"),
+            "default variant: {lib}"
         );
     }
 

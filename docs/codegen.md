@@ -81,10 +81,13 @@ Expressiveness gaps found while building the first backend:
   (no discriminator), RichText (mixed non-reference variants),
   InlineQueryResult (duplicate discriminator literals, diagnosed), and
   InputMessageContent (no uniform const field).
-- **Integer literal sets and bounds are metadata, not types.** `one_of`
-  integer sets (8 occurrences) and min/max/length constraints are preserved
-  in the resolved contract and counted in the report, but not yet lowered
-  to validated newtypes/enums. Integer defaults and bool/string defaults
+- **Integer literal sets are lowered to enums; bounds remain metadata.**
+  `one_of` integer sets (8 occurrences on the pinned IR) lower to
+  auxiliary enums with manual `Serialize`/`Deserialize` i64 impls
+  (non-literal values rejected) and a `value()` accessor. Min/max/length
+  constraints are preserved in the resolved contract and counted in the
+  report, but not yet lowered to validated newtypes. Integer defaults
+  and bool/string defaults
   *are* lowered (payload `Default` impls where every field is
   defaulted-or-optional; `report.defaults` counts every default literal
   in the IR including method-return bool defaults, while
@@ -118,7 +121,7 @@ Expressiveness gaps found while building the first backend:
   renamed/flattened fields on the fork side (e.g. fork `Message` is
   common metadata + a flattened `kind` enum whose variants carry the
   content fields our flat struct carries directly), and our
-  generated-only defs (474: 194 return aliases, 243 auxiliary enums,
+  generated-only defs (482: 194 return aliases, 251 auxiliary enums,
   the `MultipartField`/`CallError` backend enums, `Client`, and those
   34 objects).
   No semantic parity claim is made beyond this measured baseline.
