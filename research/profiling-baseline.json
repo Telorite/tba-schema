@@ -25,11 +25,11 @@
           "sha256": "34850989de034a8b49469ebf409c9ade078b03023eef1e29adbfe1b162c80246"
         }
       },
-      "peak_rss_mib": 917.3,
+      "peak_rss_mib": 656.4,
       "stderr_tail": [],
-      "sys_seconds": 0.484,
-      "user_seconds": 9.215,
-      "wall_seconds": 4.469
+      "sys_seconds": 0.262,
+      "user_seconds": 8.148,
+      "wall_seconds": 4.731
     },
     {
       "command": "/home/chechulin/Projects/tba-fix4/target/debug/tba-codegen --input /home/chechulin/Projects/tba-fix4/research/p0/cpp/documented-ir.json --out /home/chechulin/Projects/tba-fix4/target/profile-run/codegen",
@@ -43,23 +43,23 @@
       "label": "codegen-debug",
       "outputs": {
         "/home/chechulin/Projects/tba-fix4/target/profile-run/codegen/lib.rs": {
-          "bytes": 950636,
-          "sha256": "aa2830ce6d3aec9f2ed81c9162fd4587ea6414dbced15fdfc6247b4661afc182"
+          "bytes": 994828,
+          "sha256": "1ca078f84b81bd4540a2c4758ac0f4bf0bc1ca4296f6eef4242109684f2b0d36"
         },
         "/home/chechulin/Projects/tba-fix4/target/profile-run/codegen/report.json": {
           "bytes": 3193,
           "sha256": "7a22e56f163cc29a371639fd72b1864d3e6758f1e544b45d3e1e20a80ed87a12"
         }
       },
-      "peak_rss_mib": 12.4,
+      "peak_rss_mib": 12.6,
       "stderr_tail": [
         "diagnostic: DisabledButton: unsupported object kind \"unknown\" (placeholder type emitted)",
         "diagnostic: InlineQueryResult: duplicate discriminator literals in union, keeping untagged",
         "diagnostic: CallbackGame: unsupported object kind \"unknown\" (placeholder type emitted)"
       ],
-      "sys_seconds": 0.005,
-      "user_seconds": 0.075,
-      "wall_seconds": 0.082
+      "sys_seconds": 0.006,
+      "user_seconds": 0.082,
+      "wall_seconds": 0.15
     }
   ],
   "scope": "resource baseline on pinned inputs (extractor cached dumps, no --refresh; codegen from documented IR)"

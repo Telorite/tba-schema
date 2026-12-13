@@ -4966,9 +4966,12 @@ fn git_head(dir: &Path) -> String {
 }
 
 fn parse_extractor_workers(raw: Option<String>) -> usize {
+    // Default 4: repeated interleaved measurements on the pinned
+    // corpus showed ~26% lower peak RSS than 8 workers (median
+    // 656 vs 885 MiB) at ~15% wall cost (see docs/profiling.md).
     raw.and_then(|v| v.parse::<usize>().ok())
         .filter(|n| *n >= 1)
-        .unwrap_or(8)
+        .unwrap_or(4)
         .min(64)
 }
 
@@ -6794,15 +6797,16 @@ mod tests {
 
     #[test]
     fn parse_extractor_workers_bounds() {
-        assert_eq!(parse_extractor_workers(None), 8);
+        assert_eq!(parse_extractor_workers(None), 4);
+        assert_eq!(parse_extractor_workers(Some("8".into())), 8);
         assert_eq!(parse_extractor_workers(Some("4".into())), 4);
-        assert_eq!(parse_extractor_workers(Some("0".into())), 8);
-        assert_eq!(parse_extractor_workers(Some("garbage".into())), 8);
+        assert_eq!(parse_extractor_workers(Some("0".into())), 4);
+        assert_eq!(parse_extractor_workers(Some("garbage".into())), 4);
         assert_eq!(parse_extractor_workers(Some("999".into())), 64);
-        assert_eq!(parse_extractor_workers(Some(" 4".into())), 8);
-        assert_eq!(parse_extractor_workers(Some("-3".into())), 8);
-        assert_eq!(parse_extractor_workers(Some("".into())), 8);
-        assert_eq!(parse_extractor_workers(Some("99999999999999999999999".into())), 8);
+        assert_eq!(parse_extractor_workers(Some(" 4".into())), 4);
+        assert_eq!(parse_extractor_workers(Some("-3".into())), 4);
+        assert_eq!(parse_extractor_workers(Some("".into())), 4);
+        assert_eq!(parse_extractor_workers(Some("99999999999999999999999".into())), 4);
     }
 
     #[test]
