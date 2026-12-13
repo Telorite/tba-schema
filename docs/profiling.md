@@ -59,5 +59,8 @@ dumps loaded concurrently), not handlers/downstream. Any future
 bounded-residency work should start there. Removing the serializer
 phase's subtree/dump clones (borrowed scoped subtrees, moved delegate
 dumps) was measured HWM-neutral (662248 vs 663008 KiB in the same
-session): the peak is concurrent dump residency itself, so further
-gains need concurrency bound by dump size, not clone removal.
+session): the peak is concurrent dump residency itself. A size-aware
+variant (classes with >4 MiB cached dumps processed sequentially
+first, rest parallel) was also measured and rejected: serializers HWM
+rose to 702336–702660 KiB over two runs (allocator retention/interleave
+effects dominate the concurrency saving), so it was reverted.
