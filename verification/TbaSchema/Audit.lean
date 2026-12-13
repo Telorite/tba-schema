@@ -20,3 +20,4 @@ import TbaSchema
 #print axioms TbaSchema.zero_case_uniqueness
 #print axioms TbaSchema.normalized_unique
 #print axioms TbaSchema.normalizeDec_unique
+#print axioms TbaSchema.normalizeDec_eq_iff_valEq

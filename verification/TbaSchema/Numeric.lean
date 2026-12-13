@@ -482,6 +482,16 @@ theorem normalizeDec_unique {a b : Dec} (hab : valEq a b) :
       (valEq_trans hab (valEq_symm (decimal_normalize_preserves_valEq b))))
     (decimal_normalize_idempotent a) (decimal_normalize_idempotent b)
 
+theorem normalizeDec_eq_iff_valEq {a b : Dec} :
+    normalizeDec a = normalizeDec b ↔ valEq a b := by
+  constructor
+  · intro h
+    exact valEq_trans (valEq_symm (decimal_normalize_preserves_valEq a))
+      (valEq_trans (by rw [h]; exact valEq_refl _)
+        (decimal_normalize_preserves_valEq b))
+  · intro hab
+    exact normalizeDec_unique hab
+
 def gateOk (decidable executed semantic : Nat) (baseline : Bool) : Bool :=
   decide (0 < decidable) && decide (0 < executed) && decide (0 < semantic) && baseline
 
