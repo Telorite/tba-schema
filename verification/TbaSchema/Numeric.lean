@@ -1875,6 +1875,18 @@ theorem valEq_addDec_negDec_left {a b : Dec} :
   have h := valEq_negDec_addDec (a := a) (b := negDec b)
   rwa [negDec_negDec] at h
 
+theorem decLe_mulDec_mono_left {a b c : Dec} (hc : decLe ⟨false, 0, 0⟩ c)
+    (h : decLe a b) : decLe (mulDec c a) (mulDec c b) := by
+  rw [mulDec_comm c a, mulDec_comm c b]
+  exact decLe_mulDec_mono hc h
+
+theorem valEq_mulDec_addDec_distrib_left {a b c : Dec} :
+    valEq (mulDec (addDec a b) c) (addDec (mulDec a c) (mulDec b c)) := by
+  have h := valEq_mulDec_addDec_distrib (a := c) (b := a) (c := b)
+  rw [mulDec_comm c a, mulDec_comm c b] at h
+  rw [mulDec_comm (addDec a b) c]
+  exact h
+
 /- Coverage-counter model mirroring the differential harness row flags
 (`differential/run.py`): a row is executed when it is decidable and
 every lane produced a boolean; it counts toward semantic coverage

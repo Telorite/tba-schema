@@ -70,3 +70,5 @@ import TbaSchema
 #print axioms TbaSchema.negDec_mulDec
 #print axioms TbaSchema.valEq_negDec_addDec
 #print axioms TbaSchema.valEq_addDec_negDec_left
+#print axioms TbaSchema.decLe_mulDec_mono_left
+#print axioms TbaSchema.valEq_mulDec_addDec_distrib_left
