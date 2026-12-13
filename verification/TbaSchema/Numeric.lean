@@ -2243,6 +2243,39 @@ theorem decLt_mulDec_mono_left {a b c : Dec} (hc : decLe ⟨false, 0, 0⟩ c)
   ⟨decLe_mulDec_mono_left hc h.1,
     fun hv => h.2 (valEq_mulDec_cancel_left hc0 hv)⟩
 
+theorem mulDec_negDec_right (a c : Dec) :
+    mulDec a (negDec c) = negDec (mulDec a c) := by
+  rw [mulDec_comm a (negDec c), ← negDec_mulDec, mulDec_comm c a]
+
+theorem decLe_mulDec_mono_neg_right {a b c : Dec} (hc : decLe c ⟨false, 0, 0⟩)
+    (h : decLe a b) : decLe (mulDec b c) (mulDec a c) := by
+  have h2 : decLe (negDec ⟨false, 0, 0⟩) (negDec c) :=
+    decLe_negDec_iff.mpr hc
+  have hz : valEq (⟨false, 0, 0⟩ : Dec) (negDec ⟨false, 0, 0⟩) := by
+    show valEq ⟨false, 0, 0⟩ ⟨true, 0, 0⟩
+    exact (decimal_zero_valEq true 0).symm
+  have hneg : decLe ⟨false, 0, 0⟩ (negDec c) :=
+    decLe_trans (valEq_decLe hz).1 h2
+  have hmono := decLe_mulDec_mono hneg h
+  rw [mulDec_negDec_right, mulDec_negDec_right] at hmono
+  exact decLe_negDec_iff.mp hmono
+
+theorem decLt_mulDec_mono_neg_right {a b c : Dec} (hc : decLe c ⟨false, 0, 0⟩)
+    (hc0 : c.coeff ≠ 0) (h : decLt a b) :
+    decLt (mulDec b c) (mulDec a c) :=
+  ⟨decLe_mulDec_mono_neg_right hc h.1,
+    fun hv => h.2 (valEq_mulDec_cancel_right hc0 hv).symm⟩
+
+theorem decLt_subDec_mono_right {a b c : Dec} (h : decLt a b) :
+    decLt (subDec a c) (subDec b c) :=
+  ⟨decLe_subDec_mono_right h.1,
+    fun hv => h.2 (valEq_addDec_cancel_right hv)⟩
+
+theorem decLt_subDec_mono_left_rev {a b c : Dec} (h : decLt a b) :
+    decLt (subDec c b) (subDec c a) :=
+  ⟨decLe_subDec_mono_left_rev h.1,
+    fun hv => h.2 ((valEq_negDec_iff.mp (valEq_addDec_cancel_left hv)).symm)⟩
+
 /- Coverage-counter model mirroring the differential harness row flags
 (`differential/run.py`): a row is executed when it is decidable and
 every lane produced a boolean; it counts toward semantic coverage
