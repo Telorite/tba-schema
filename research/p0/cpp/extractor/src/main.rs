@@ -6899,6 +6899,82 @@ mod tests {
     }
 
     #[test]
+    fn serializer_scope_write_requires_exact_token() {
+        // In variable-key expansion, an operator() write inside the
+        // delegate counts only when its callee type carries the exact
+        // JsonObjectScope token (no string-literal fallback here since
+        // the key is a parameter). A MyJsonObjectScopeWrapper-typed
+        // operator() must not produce a variable key.
+        let make_delegate = |scope_ty: &str| {
+            vec![json!({"kind": "CXXMethodDecl", "name": "json_store_x", "inner": [
+                {"kind": "ParmVarDecl", "name": "key", "type": {"qualType": "td::Slice"}},
+                {"kind": "ParmVarDecl", "name": "value", "type": {"qualType": "int"}},
+                {"kind": "CompoundStmt", "inner": [
+                    {"kind": "CXXOperatorCallExpr", "inner": [
+                        {"kind": "ImplicitCastExpr", "inner": [
+                            {"kind": "DeclRefExpr", "referencedDecl": {"name": "operator()"},
+                             "type": {"qualType": scope_ty}}
+                        ]},
+                        declref("object"), declref("key"), declref("value")
+                    ]}
+                ]}
+            ]})]
+        };
+        let scoped_site = call("json_store_x", vec![strlit("field_name"), declref("value")]);
+        let mut scoped_nodes: Vec<&Value> = Vec::new();
+        walk(&scoped_site, &mut scoped_nodes);
+        let fields = variable_key_fields(
+            &make_delegate("JsonObjectScope &(Slice, const long &)"),
+            &scoped_nodes,
+            "json_store_x",
+            &|_| None,
+        );
+        assert_eq!(fields.len(), 1);
+        assert_eq!(fields[0].key, "field_name");
+        let fields = variable_key_fields(
+            &make_delegate("MyJsonObjectScopeWrapper &(Slice, const long &)"),
+            &scoped_nodes,
+            "json_store_x",
+            &|_| None,
+        );
+        assert!(fields.is_empty(), "wrapper-typed operator() must not count as scope write");
+
+        // Same gate at the collect_object_writes site: with no literal
+        // in the idx1/2 slots, only the exact-token callee type makes
+        // the write count (deep literal in arg 3 is then extracted).
+        let make_record = |scope_ty: &str| {
+            vec![json!({"kind": "CXXRecordDecl", "name": "JsonFake", "inner": [
+                {"kind": "CXXMethodDecl", "name": "store", "inner": [
+                    {"kind": "CompoundStmt", "inner": [
+                        {"kind": "CXXOperatorCallExpr", "inner": [
+                            {"kind": "ImplicitCastExpr", "inner": [
+                                {"kind": "DeclRefExpr", "referencedDecl": {"name": "operator()"},
+                                 "type": {"qualType": scope_ty}}
+                            ]},
+                            declref("dyn_key"), declref("dyn_value"), strlit("deep_key")
+                        ]}
+                    ]}
+                ]}
+            ]})]
+        };
+        let (fields, found, _) = serializer_fields_from_objs(
+            &make_record("JsonObjectScope &(Slice, const long &)"),
+            "JsonFake",
+            &|_| None,
+        );
+        assert!(found);
+        assert_eq!(fields.len(), 1);
+        assert_eq!(fields[0].key, "deep_key");
+        let (fields, found, _) = serializer_fields_from_objs(
+            &make_record("MyJsonObjectScopeWrapper &(Slice, const long &)"),
+            "JsonFake",
+            &|_| None,
+        );
+        assert!(found);
+        assert!(fields.is_empty(), "wrapper-typed operator() must not count as collect write");
+    }
+
+    #[test]
     fn variable_key_fields_slice_param_gate() {
         // A json_store_* delegate whose key parameter is Slice-typed
         // contributes variable keys from call-site literals; a
