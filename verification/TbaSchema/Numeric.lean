@@ -2535,6 +2535,11 @@ theorem decLt_mulDec_cancel_neg_left_iff {a b c : Dec}
   · intro h
     exact decLt_mulDec_mono_neg_left hc hc0 h
 
+theorem valEq_normalizeDec_negDec (a : Dec) :
+    valEq (normalizeDec (negDec a)) (negDec (normalizeDec a)) :=
+  valEq_trans (decimal_normalize_preserves_valEq (negDec a))
+    (valEq_negDec_iff.mpr (valEq_symm (decimal_normalize_preserves_valEq a)))
+
 /- Coverage-counter model mirroring the differential harness row flags
 (`differential/run.py`): a row is executed when it is decidable and
 every lane produced a boolean; it counts toward semantic coverage
