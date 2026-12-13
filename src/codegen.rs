@@ -484,8 +484,8 @@ impl serde::Serialize for InputFile {
 }
 
 impl InputFileCollect for InputFile {
-    fn collect_files(&self, out: &mut Vec<InputFile>) {
-        out.push(self.clone());
+    fn collect_named_files(&self, prefix: &str, out: &mut Vec<(String, InputFile)>) {
+        out.push((prefix.to_string(), self.clone()));
     }
 }
 
@@ -547,29 +547,32 @@ fn rs_contains_file(ty: &RsType, containing: &std::collections::BTreeSet<String>
     }
 }
 
-fn collect_stmts(
+/// Collection statements for `collect_named_files`. Convention: a local
+/// `__path: String` (the dotted/indexed field path of `place`) is in
+/// scope at every call site; Vec loops rebind it per element.
+fn collect_named_stmts(
     ty: &RsType,
     place: &str,
     containing: &std::collections::BTreeSet<String>,
 ) -> Vec<String> {
     match ty {
         RsType::Named(name) if name == "InputFile" && containing.contains(name) => {
-            vec![format!("out.push((*{place}).clone());")]
+            vec![format!("out.push((__path.clone(), (*{place}).clone()));")]
         }
         RsType::Named(name) if containing.contains(name) => {
-            // Parenthesize: `&self.field.collect_files(..)` would parse
-            // as `&(self.field.collect_files(..))` (unused borrow).
-            vec![format!("({place}).collect_files(out);")]
+            // Parenthesize: `&self.field.collect_named_files(..)` would
+            // parse as `&(self.field.collect_named_files(..))`.
+            vec![format!("({place}).collect_named_files(&__path, out);")]
         }
         RsType::Named(_) => Vec::new(),
         RsType::Generic(base, args) if base == "Box" && args.len() == 1 => match &args[0] {
             RsType::Named(n) if n == "InputFile" && containing.contains(n) => {
-                vec![format!("out.push((*{place}).clone());")]
+                vec![format!("out.push((__path.clone(), (*{place}).clone()));")]
             }
-            inner => collect_stmts(inner, place, containing),
+            inner => collect_named_stmts(inner, place, containing),
         },
         RsType::Generic(base, args) if base == "Option" && args.len() == 1 => {
-            let inner = collect_stmts(&args[0], "v", containing);
+            let inner = collect_named_stmts(&args[0], "v", containing);
             if inner.is_empty() {
                 Vec::new()
             } else {
@@ -580,18 +583,39 @@ fn collect_stmts(
             }
         }
         RsType::Generic(base, args) if base == "Vec" && args.len() == 1 => {
-            let inner = collect_stmts(&args[0], "item", containing);
+            let inner = collect_named_stmts(&args[0], "item", containing);
             if inner.is_empty() {
                 Vec::new()
             } else {
-                vec![format!("for item in {place} {{ {} }}", inner.join(" "))]
+                vec![format!(
+                    "for (i, item) in ({place}).iter().enumerate() {{ let __path = format!(\"{{__path}}[{{i}}]\"); {} }}",
+                    inner.join(" ")
+                )]
             }
         }
         RsType::Generic(_, args) => args
             .iter()
-            .flat_map(|a| collect_stmts(a, place, containing))
+            .flat_map(|a| collect_named_stmts(a, place, containing))
             .collect(),
     }
+}
+
+/// Wrap a field's collection statements with its `__path` binding:
+/// root fields are bare wire names, nested fields extend the prefix.
+fn collect_named_field_stmts(
+    ty: &RsType,
+    place: &str,
+    wire_name: &str,
+    containing: &std::collections::BTreeSet<String>,
+) -> Vec<String> {
+    let inner = collect_named_stmts(ty, place, containing);
+    if inner.is_empty() {
+        return Vec::new();
+    }
+    vec![format!(
+        "{{ let __path = if prefix.is_empty() {{ \"{wire_name}\".to_string() }} else {{ format!(\"{{prefix}}.{wire_name}\") }}; {} }}",
+        inner.join(" ")
+    )]
 }
 
 #[derive(Debug)]
@@ -622,6 +646,7 @@ pub fn emit(contract: &Contract) -> EmitOutput {
             "Requester",
             "InputFileCollect",
             "InputFile",
+            "MultipartField",
         ]
         .iter()
         .map(|s| s.to_string()),
@@ -1005,32 +1030,74 @@ pub fn emit(contract: &Contract) -> EmitOutput {
     let _ = writeln!(traits, "    const NAME: &'static str;");
     let _ = writeln!(traits, "}}");
     let _ = writeln!(traits);
-    let _ = writeln!(
-        traits,
-        "/// Collects every InputFile contained in a value (generated per type)."
+    traits.push_str(
+        r#"/// Collects every InputFile contained in a value, with dotted field
+/// paths (generated per type; Vec elements use `[i]` suffixes).
+pub trait InputFileCollect {
+    fn collect_named_files(&self, prefix: &str, out: &mut Vec<(String, InputFile)>);
+    fn collect_files(&self, out: &mut Vec<InputFile>) {
+        let mut named = Vec::new();
+        self.collect_named_files("", &mut named);
+        out.extend(named.into_iter().map(|(_, f)| f));
+    }
+}
+
+/// One part of a multipart/form-data payload.
+#[derive(Clone, Debug, PartialEq)]
+pub enum MultipartField {
+    Text(String),
+    File(InputFile),
+}
+
+/// Payloads sent as multipart/form-data (file-carrying methods).
+pub trait MultipartPayload: Payload + InputFileCollect {
+    fn files(&self) -> Vec<InputFile> {
+        let mut out = Vec::new();
+        self.collect_files(&mut out);
+        out
+    }
+
+    /// Form parts for a multipart body builder (transport reads Path
+    /// variants from disk): serialized non-file fields as text (plain
+    /// strings unquoted, complex values JSON-encoded; any top-level
+    /// string starting with `attach://` is dropped as a presumed file
+    /// reference), then one File part per collected Path/Bytes
+    /// InputFile under its field path. FileId/Url files ride along as
+    /// ordinary text fields.
+    fn form_fields(&self) -> Vec<(String, MultipartField)>
+    where
+        Self: Serialize,
+    {
+        let mut out = Vec::new();
+        if let Ok(serde_json::Value::Object(map)) = serde_json::to_value(self) {
+            for (key, value) in map {
+                match &value {
+                    serde_json::Value::String(s) if s.starts_with("attach://") => {}
+                    serde_json::Value::String(s) => {
+                        out.push((key, MultipartField::Text(s.clone())))
+                    }
+                    other => out.push((
+                        key,
+                        MultipartField::Text(
+                            serde_json::to_string(other).unwrap_or_default(),
+                        ),
+                    )),
+                }
+            }
+        }
+        let mut named = Vec::new();
+        self.collect_named_files("", &mut named);
+        for (path, file) in named {
+            if matches!(file, InputFile::Path(_) | InputFile::Bytes { .. }) {
+                out.push((path, MultipartField::File(file)));
+            }
+        }
+        out
+    }
+}
+
+"#,
     );
-    let _ = writeln!(traits, "pub trait InputFileCollect {{");
-    let _ = writeln!(
-        traits,
-        "    fn collect_files(&self, out: &mut Vec<InputFile>);"
-    );
-    let _ = writeln!(traits, "}}");
-    let _ = writeln!(traits);
-    let _ = writeln!(
-        traits,
-        "/// Payloads sent as multipart/form-data (file-carrying methods)."
-    );
-    let _ = writeln!(
-        traits,
-        "pub trait MultipartPayload: Payload + InputFileCollect {{"
-    );
-    let _ = writeln!(traits, "    fn files(&self) -> Vec<InputFile> {{");
-    let _ = writeln!(traits, "        let mut out = Vec::new();");
-    let _ = writeln!(traits, "        self.collect_files(&mut out);");
-    let _ = writeln!(traits, "        out");
-    let _ = writeln!(traits, "    }}");
-    let _ = writeln!(traits, "}}");
-    let _ = writeln!(traits);
     for info in &method_infos {
         let _ = writeln!(
             traits,
@@ -1136,16 +1203,17 @@ pub fn emit(contract: &Contract) -> EmitOutput {
                 );
                 let _ = writeln!(
                     collect_impls,
-                    "    fn collect_files(&self, out: &mut Vec<InputFile>) {{"
+                    "    fn collect_named_files(&self, prefix: &str, out: &mut Vec<(String, InputFile)>) {{"
                 );
                 for field in fields.iter().filter(|f| {
                     tag_fields.get(&object.name).map(|s| s.as_str()) != Some(f.name.as_str())
                 }) {
                     let ctx = format!("{}{}", object.name, pascal_case(&field.name));
                     let ty = field_type(&mut lower, field, &object.name, &ctx);
-                    for stmt in collect_stmts(
+                    for stmt in collect_named_field_stmts(
                         &ty,
                         &format!("&self.{}", escape_ident(&field.name)),
+                        &field.name,
                         &containing,
                     ) {
                         let _ = writeln!(collect_impls, "        {stmt}");
@@ -1163,8 +1231,9 @@ pub fn emit(contract: &Contract) -> EmitOutput {
                 );
                 let _ = writeln!(
                     collect_impls,
-                    "    fn collect_files(&self, out: &mut Vec<InputFile>) {{"
+                    "    fn collect_named_files(&self, prefix: &str, out: &mut Vec<(String, InputFile)>) {{"
                 );
+                let _ = writeln!(collect_impls, "        let __path = prefix.to_string();");
                 let _ = writeln!(collect_impls, "        match self {{");
                 let mut seen: Vec<String> = Vec::new();
                 for (i, variant) in variants.iter().enumerate() {
@@ -1188,7 +1257,7 @@ pub fn emit(contract: &Contract) -> EmitOutput {
                     seen.push(ident.clone());
                     let ctx = format!("{}{}", object.name, pascal_case(&ident));
                     let ty = lower.lower(variant, Some(&object.name), &ctx);
-                    let stmts = collect_stmts(&ty, "v", &containing);
+                    let stmts = collect_named_stmts(&ty, "v", &containing);
                     if stmts.is_empty() {
                         let _ = writeln!(collect_impls, "            Self::{ident}(_) => {{}}");
                     } else {
@@ -1215,8 +1284,9 @@ pub fn emit(contract: &Contract) -> EmitOutput {
                 );
                 let _ = writeln!(
                     collect_impls,
-                    "    fn collect_files(&self, out: &mut Vec<InputFile>) {{"
+                    "    fn collect_named_files(&self, prefix: &str, out: &mut Vec<(String, InputFile)>) {{"
                 );
+                let _ = writeln!(collect_impls, "        let __path = prefix.to_string();");
                 let _ = writeln!(collect_impls, "        match self {{");
                 let mut seen: Vec<String> = Vec::new();
                 for (_, target) in variants {
@@ -1232,7 +1302,7 @@ pub fn emit(contract: &Contract) -> EmitOutput {
                         if containing.contains(target) {
                             let _ = writeln!(
                                 collect_impls,
-                                "            Self::{ident}(v) => v.collect_files(out),"
+                                "            Self::{ident}(v) => v.collect_named_files(&__path, out),"
                             );
                         } else {
                             // Member carries no files: no collect impl to call.
@@ -1247,16 +1317,17 @@ pub fn emit(contract: &Contract) -> EmitOutput {
                             _ => None,
                         })
                     {
-                        // A member field literally named `out` would
-                        // shadow the collector parameter in the pattern;
-                        // bind it under a generated alias instead.
+                        // Member fields named like the collector's own
+                        // identifiers (`out`, `prefix`, `__path`) would
+                        // shadow them in the pattern; bind those under
+                        // generated aliases instead.
                         let alias_for = |field_name: &str| -> String {
                             let ident = escape_ident(field_name);
-                            if ident == "out" {
-                                let mut alias = "__collect_out".to_string();
+                            if ["out", "prefix", "__path"].contains(&ident.as_str()) {
+                                let mut alias = format!("__collect_{ident}");
                                 let mut n = 2;
                                 while member.iter().any(|f| escape_ident(&f.name) == alias) {
-                                    alias = format!("__collect_out{n}");
+                                    alias = format!("__collect_{ident}{n}");
                                     n += 1;
                                 }
                                 alias
@@ -1268,7 +1339,12 @@ pub fn emit(contract: &Contract) -> EmitOutput {
                         for field in member.iter().filter(|f| f.name != *tag_field) {
                             let ctx = format!("{}{}", target, pascal_case(&field.name));
                             let ty = field_type(&mut lower, field, target, &ctx);
-                            stmts.extend(collect_stmts(&ty, &alias_for(&field.name), &containing));
+                            stmts.extend(collect_named_field_stmts(
+                                &ty,
+                                &alias_for(&field.name),
+                                &field.name,
+                                &containing,
+                            ));
                         }
                         if stmts.is_empty() {
                             let _ = writeln!(
@@ -1319,11 +1395,12 @@ pub fn emit(contract: &Contract) -> EmitOutput {
         );
         let _ = writeln!(
             collect_impls,
-            "    fn collect_files(&self, out: &mut Vec<InputFile>) {{"
+            "    fn collect_named_files(&self, prefix: &str, out: &mut Vec<(String, InputFile)>) {{"
         );
+        let _ = writeln!(collect_impls, "        let __path = prefix.to_string();");
         let _ = writeln!(collect_impls, "        match self {{");
         for (ident, _, ty) in &aux.variants {
-            let stmts = collect_stmts(ty, "v", &containing);
+            let stmts = collect_named_stmts(ty, "v", &containing);
             if stmts.is_empty() {
                 let _ = writeln!(collect_impls, "            Self::{ident}(_) => {{}}");
             } else {
@@ -1345,16 +1422,21 @@ pub fn emit(contract: &Contract) -> EmitOutput {
         for field in &method.args {
             let ctx = format!("{}{}", payload_name, pascal_case(&field.name));
             let ty = field_type(&mut lower, field, &payload_name, &ctx);
-            stmts.extend(collect_stmts(
+            stmts.extend(collect_named_field_stmts(
                 &ty,
                 &format!("&self.{}", escape_ident(&field.name)),
+                &field.name,
                 &containing,
             ));
         }
         if stmts.is_empty() && !method.multipart {
             continue;
         }
-        let param = if stmts.is_empty() { "_out" } else { "out" };
+        let (prefix_param, param) = if stmts.is_empty() {
+            ("_prefix", "_out")
+        } else {
+            ("prefix", "out")
+        };
         let _ = writeln!(
             collect_impls,
             "impl InputFileCollect for {} {{",
@@ -1362,7 +1444,7 @@ pub fn emit(contract: &Contract) -> EmitOutput {
         );
         let _ = writeln!(
             collect_impls,
-            "    fn collect_files(&self, {param}: &mut Vec<InputFile>) {{"
+            "    fn collect_named_files(&self, {prefix_param}: &str, {param}: &mut Vec<(String, InputFile)>) {{"
         );
         for stmt in &stmts {
             let _ = writeln!(collect_impls, "        {stmt}");
@@ -1817,11 +1899,12 @@ mod tests {
             "struct collect impl: {lib}"
         );
         assert!(
-            lib.contains("(&self.album).collect_files(out);"),
+            lib.contains("(&self.album).collect_named_files(&__path, out);"),
             "parenthesized receiver in collect stmts: {lib}"
         );
         assert!(
-            !lib.contains("&self.album.collect_files(out);"),
+            !lib.contains("&self.album.collect_files(out);")
+                && !lib.contains("&self.album.collect_named_files(out);"),
             "unparenthesized receiver would parse as borrow of result: {lib}"
         );
         assert!(
@@ -1873,7 +1956,7 @@ mod tests {
         let out = emit(&contract);
         let lib = &out.files[0].1;
         assert!(
-            !lib.contains("Self::TB(v) => v.collect_files(out)"),
+            !lib.contains("Self::TB(v) => v.collect_named_files(&__path, out)"),
             "file-free stripped member must not be called: {lib}"
         );
         assert!(
@@ -1885,7 +1968,7 @@ mod tests {
             "out field bound under alias: {lib}"
         );
         assert!(
-            lib.contains("out.push((*__collect_out).clone());"),
+            lib.contains("out.push((__path.clone(), (*__collect_out).clone()));"),
             "alias used in collect stmt: {lib}"
         );
     }
@@ -2122,6 +2205,88 @@ mod tests {
             ok_cases >= 150,
             "structured fuzz must resolve many cases, got {ok_cases}"
         );
+    }
+
+    #[test]
+    fn emit_multipart_form_fields_surface() {
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[
+              {"name":"sendPhoto","return_type":{"kind":"bool"},"hasMultipart":true,"args":[
+                {"name":"chat_id","required":true,"type":{"kind":"integer"}},
+                {"name":"photo","required":true,"type":{"kind":"reference","name":"InputFile"}}
+              ]}
+            ],"objects":[{"name":"InputFile","data":{"kind":"unknown"}}]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let out = emit(&contract);
+        let lib = &out.files[0].1;
+        assert!(lib.contains("pub enum MultipartField"), "{lib}");
+        assert!(lib.contains("fn form_fields(&self)"), "{lib}");
+        assert!(
+            lib.contains("fn collect_named_files(&self, prefix: &str"),
+            "{lib}"
+        );
+        assert!(
+            lib.contains("fn collect_files(&self, out: &mut Vec<InputFile>)"),
+            "default collect_files retained: {lib}"
+        );
+        assert!(
+            lib.contains("format!(\"{prefix}.photo\")"),
+            "dotted path join: {lib}"
+        );
+        assert!(
+            lib.contains("attach://"),
+            "attach skip in form_fields: {lib}"
+        );
+    }
+
+    #[test]
+    fn emit_tagged_inline_aliases_prefix_and_path_fields() {
+        // Inline member fields named `prefix`/`__path` must not shadow
+        // the collector's own identifiers in the pattern.
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[],"objects":[
+              {"name":"InputFile","data":{"kind":"unknown"}},
+              {"name":"TU","data":{"kind":"elements","items":[
+                {"kind":"reference","name":"IA"},{"kind":"reference","name":"IB"}
+              ]}},
+              {"name":"IA","data":{"kind":"fields","fields":[
+                {"name":"type","required":true,"type":{"kind":"string","const":"a"}},
+                {"name":"prefix","required":true,"type":{"kind":"reference","name":"InputFile"}},
+                {"name":"__path","required":true,"type":{"kind":"reference","name":"InputFile"}}
+              ]}},
+              {"name":"IB","data":{"kind":"fields","fields":[
+                {"name":"type","required":true,"type":{"kind":"string","const":"b"}}
+              ]}},
+              {"name":"Holder2","data":{"kind":"fields","fields":[
+                {"name":"ia","required":true,"type":{"kind":"reference","name":"IA"}}
+              ]}}
+            ]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let lib = &emit(&contract).files[0].1;
+        assert!(lib.contains("prefix: __collect_prefix"), "{lib}");
+        assert!(lib.contains("__path: __collect___path"), "{lib}");
+        assert!(lib.contains("(*__collect_prefix).clone()"), "{lib}");
+        assert!(lib.contains("(*__collect___path).clone()"), "{lib}");
+    }
+
+    #[test]
+    fn emit_aux_name_never_claims_multipart_field() {
+        // Object Multipart + field `field` -> aux ctx MultipartField,
+        // which is the generated backend enum: must suffix away.
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[],"objects":[{"name":"Multipart","data":{"kind":"fields","fields":[
+              {"name":"field","required":true,"type":{"kind":"string","one_of":["a","b"]}}
+            ]}}]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let lib = &emit(&contract).files[0].1;
+        assert!(lib.contains("pub enum MultipartField {"), "{lib}");
+        assert!(lib.contains("pub enum MultipartField2 {"), "{lib}");
     }
 
     #[test]

@@ -425,6 +425,7 @@ const TRAIT_NAMES: &[&str] = &[
     "MultipartPayload",
     "Requester",
     "InputFileCollect",
+    "MultipartField",
 ];
 
 fn snake_contract_name(s: &str) -> String {
@@ -1090,6 +1091,17 @@ mod tests {
             err5.iter().any(|e| e.contains("InputFile enum")),
             "{err5:?}"
         );
+        // Object/payload named like the generated MultipartField enum.
+        let err6 = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"MultipartField","data":{"kind":"fields","fields":[]}}]}"#,
+        ))
+        .expect_err("MultipartField object must fail");
+        assert!(err6.iter().any(|e| e.contains("trait name")), "{err6:?}");
+        let err7 = resolve(&doc(
+            r#"{"version":"0","methods":[{"name":"multipartField","return_type":{"kind":"bool"},"args":[]}],"objects":[]}"#,
+        ))
+        .expect_err("MultipartField payload must fail");
+        assert!(err7.iter().any(|e| e.contains("trait name")), "{err7:?}");
     }
 
     #[test]

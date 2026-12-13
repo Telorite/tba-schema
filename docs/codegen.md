@@ -118,8 +118,8 @@ Expressiveness gaps found while building the first backend:
   renamed/flattened fields on the fork side (e.g. fork `Message` is
   common metadata + a flattened `kind` enum whose variants carry the
   content fields our flat struct carries directly), and our
-  generated-only defs (471: 194 return aliases, 243 auxiliary enums, and
-  those 34 objects).
+  generated-only defs (472: 194 return aliases, 243 auxiliary enums,
+  the `MultipartField` backend enum, and those 34 objects).
   No semantic parity claim is made beyond this measured baseline.
   Wire-level payload parity is measured separately by
   `scripts/wire_parity.py` (report at
@@ -138,11 +138,21 @@ Expressiveness gaps found while building the first backend:
   `Payload`/`MultipartPayload` marker traits, a `Requester` dispatch
   trait (required-arg methods returning concrete payloads), and payload
   `new(...)` constructors — declarations only, with no transport and no
-  `Into` conversions. Multipart support is collection-level: multipart
-  payloads implement `MultipartPayload` (which extends
+  `Into` conversions. Multipart support is collection/form-level:
+  multipart payloads implement `MultipartPayload` (which extends
   `InputFileCollect`) and expose `files()` returning every contained
-  `InputFile` (31 methods on the pinned IR, listed in the report); no
-  multipart/form-data body builder is emitted yet. Collection covers
+  `InputFile`, plus `form_fields()` returning
+  `(field_path, MultipartField)` parts in deterministic order
+  (serialized-field map order, then file parts) — serialized non-file
+  fields as `Text` (strings unquoted, complex values JSON-encoded) and
+  one `File` part per collected Path/Bytes file under its
+  dotted/indexed field path (`photo`, `album.files[2]`); FileId/Url
+  files ride as ordinary text fields. Any top-level serialized string
+  starting with `attach://` is dropped from the text parts (it is
+  expected to be a file reference; String-typed media fields therefore
+  lose `attach://` values entirely — see the limitation below). No HTTP
+  transport/body writer is emitted (reading Path variants from disk is
+  the transport's job). Collection covers
   `InputFile`-typed positions only: media fields the IR types as plain
   `String` (e.g. `InputMedia*.media`, which may still carry
   `attach://` references at runtime) are not collected — an IR typing
