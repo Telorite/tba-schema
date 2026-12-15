@@ -8,7 +8,7 @@
 use clap::Parser;
 use std::path::PathBuf;
 use std::process::ExitCode;
-use tba_schema::contract::{DocumentedIr, resolve, resolve_strict};
+use tba_schema::contract::{DocumentedIr, parse_teloxide_ir, resolve, resolve_strict};
 
 #[derive(Parser)]
 #[command(
@@ -41,11 +41,28 @@ fn main() -> ExitCode {
             return ExitCode::from(2);
         }
     };
-    let doc: DocumentedIr = match serde_json::from_str(&text) {
-        Ok(d) => d,
-        Err(e) => {
-            eprintln!("error: invalid documented IR: {e}");
-            return ExitCode::from(2);
+    // Format auto-detection: teloxide `tba-dom-ir/1` envelopes go
+    // through the adapter into the same DocumentedIr/Contract.
+    let is_teloxide_ir = serde_json::from_str::<serde_json::Value>(&text)
+        .ok()
+        .and_then(|v| v.get("format").and_then(|f| f.as_str()).map(str::to_string))
+        .as_deref()
+        == Some("tba-dom-ir/1");
+    let doc: DocumentedIr = if is_teloxide_ir {
+        match parse_teloxide_ir(&text) {
+            Ok(d) => d,
+            Err(e) => {
+                eprintln!("error: invalid teloxide IR: {e}");
+                return ExitCode::from(2);
+            }
+        }
+    } else {
+        match serde_json::from_str(&text) {
+            Ok(d) => d,
+            Err(e) => {
+                eprintln!("error: invalid documented IR: {e}");
+                return ExitCode::from(2);
+            }
         }
     };
     let contract = match if args.strict {

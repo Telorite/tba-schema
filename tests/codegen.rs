@@ -252,6 +252,37 @@ fn strict_mode_rejects_incoherent_ir_that_research_lowering_accepts() {
 }
 
 #[test]
+fn cli_accepts_teloxide_ir_format() {
+    let dir: PathBuf = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(format!(
+        "target/test-tmp/codegen-teloxide-fmt-{}",
+        std::process::id()
+    ));
+    std::fs::create_dir_all(&dir).unwrap();
+    let input = dir.join("teloxide-ir.json");
+    std::fs::write(
+        &input,
+        r#"{"format":"tba-dom-ir/1","source":{"api_version":"10.5.0","html_sha256":"abc123","provider_ref":"test@1","recent_changes":{"year":2026,"month":11,"day":22}},"counts":{"methods":1,"objects":1},
+        "methods":[{"name":"getMe","description":"d","description_md":"d","docs_link":"https://core.telegram.org/bots/api#getme","links":[],"return_type":{"kind":"reference","name":"User"},"multipart":false,"args":[]}],
+        "objects":[{"name":"User","description":"d","description_md":"d","docs_link":"","links":[],"kind":"fields","fields":[{"name":"id","required":true,"description":"","description_md":"","links":[],"type":{"kind":"integer","default":null,"min":null,"max":null,"one_of":[]}}],"elements":[]}]}"#,
+    )
+    .unwrap();
+    let out = dir.join("out");
+    let o = run_codegen(&input.to_string_lossy(), &out);
+    assert!(
+        o.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&o.stderr)
+    );
+    let report: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(out.join("report.json")).unwrap()).unwrap();
+    assert_eq!(report["ir_format"], "tba-dom-ir/1");
+    assert_eq!(report["source_html_sha256"], "abc123");
+    assert_eq!(report["source_provider_ref"], "test@1");
+    assert_eq!(report["recent_changes"], "2026-11-22");
+    assert_eq!(report["api_version"], "10.5.0");
+}
+
+#[test]
 fn generated_sdk_compiles_on_full_pinned_ir() {
     // Acceptance: generation alone is not evidence — the generated
     // crate for the full pinned IR must compile standalone.

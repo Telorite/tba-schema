@@ -188,7 +188,6 @@ pub struct DocType {
 struct TeloxideIr {
     format: String,
     source: TeloxideSource,
-    #[serde(default)]
     counts: TeloxideCounts,
     #[serde(default)]
     methods: Vec<TeloxideMethod>,
@@ -197,10 +196,9 @@ struct TeloxideIr {
 }
 
 #[derive(Debug, Deserialize, Default)]
+#[serde(deny_unknown_fields)]
 struct TeloxideCounts {
-    #[serde(default)]
     methods: usize,
-    #[serde(default)]
     objects: usize,
 }
 
@@ -256,7 +254,7 @@ struct TeloxideObject {
     #[serde(default)]
     links: Vec<DocLink>,
     #[serde(default, rename = "string_alternative")]
-    string_alternative: bool,
+    string_alternative: Option<bool>,
     #[serde(default)]
     fields: Vec<TeloxideField>,
     #[serde(default)]
@@ -335,13 +333,34 @@ fn teloxide_type_to_doc(t: &TeloxideType) -> DocType {
 }
 
 fn teloxide_field_to_doc(f: &TeloxideField) -> DocField {
+    let ty = f.ty.as_ref().map(|t| {
+        let mut doc_ty = teloxide_type_to_doc(t);
+        // Legacy teloxide IR (pre-sync provider) encodes string
+        // discriminators as `default` with empty `one_of` and no
+        // `const` key. On required fields that shape is exactly the
+        // collapsed-const encoding (verified: 184 such fields, all
+        // discriminators; zero legitimate required string defaults
+        // with empty one_of in either pinned IR). Promote it back
+        // to const so tagged-union detection works on both eras.
+        // The documented path never needs this (its consts are
+        // already separate) and promotion applies only here.
+        if f.required
+            && doc_ty.kind == "string"
+            && doc_ty.const_value.is_none()
+            && doc_ty.one_of.is_empty()
+            && doc_ty.default.as_ref().and_then(|d| d.as_str()).is_some()
+        {
+            doc_ty.const_value = doc_ty.default.take();
+        }
+        doc_ty
+    });
     DocField {
         name: f.name.clone(),
         required: f.required,
         description: f.description.clone(),
         description_md: f.description_md.clone(),
         links: f.links.clone(),
-        ty: f.ty.as_ref().map(teloxide_type_to_doc),
+        ty,
     }
 }
 
@@ -353,9 +372,7 @@ pub fn parse_teloxide_ir(text: &str) -> Result<DocumentedIr, String> {
     if ir.format != "tba-dom-ir/1" {
         return Err(format!("unsupported teloxide IR format {:?}", ir.format));
     }
-    if (ir.counts.methods != 0 && ir.counts.methods != ir.methods.len())
-        || (ir.counts.objects != 0 && ir.counts.objects != ir.objects.len())
-    {
+    if ir.counts.methods != ir.methods.len() || ir.counts.objects != ir.objects.len() {
         return Err(format!(
             "teloxide IR counts ({} methods, {} objects) disagree with arrays ({} methods, {} objects)",
             ir.counts.methods,
@@ -378,10 +395,37 @@ pub fn parse_teloxide_ir(text: &str) -> Result<DocumentedIr, String> {
             return_type: m.return_type.as_ref().map(teloxide_type_to_doc),
         })
         .collect();
+    let mut diagnostics = Vec::new();
     let objects = ir
         .objects
         .iter()
         .map(|o| {
+            // Parallel data on the non-canonical side of an object
+            // is dropped by conversion; diagnose it (input-level
+            // diagnostic, strict-gated) instead of losing it silently.
+            let parallel = match o.kind.as_str() {
+                "elements" if !o.fields.is_empty() => Some("fields"),
+                "fields" if !o.elements.is_empty() => Some("elements"),
+                other
+                    if other != "fields"
+                        && other != "elements"
+                        && (!o.fields.is_empty() || !o.elements.is_empty()) =>
+                {
+                    Some("fields/elements")
+                }
+                _ => None,
+            };
+            if let Some(side) = parallel {
+                diagnostics.push(DocDiagnostic {
+                    kind: "parallel-data-dropped".to_string(),
+                    owner: o.name.clone(),
+                    field: String::new(),
+                    message: format!(
+                        "{} present on {} object are dropped by teloxide IR adaptation",
+                        side, o.kind
+                    ),
+                });
+            }
             let data = match o.kind.as_str() {
                 "elements" => DocData {
                     kind: "elements".to_string(),
@@ -407,7 +451,13 @@ pub fn parse_teloxide_ir(text: &str) -> Result<DocumentedIr, String> {
                 description_md: o.description_md.clone(),
                 docs_link: o.docs_link.clone(),
                 links: o.links.clone(),
-                string_alternative: o.string_alternative,
+                // Teloxide IR has no string_alternative key; the
+                // provider derives it from this exact description
+                // phrase (semantics::string_alternative).
+                string_alternative: o.string_alternative.unwrap_or_else(|| {
+                    o.description
+                        .contains("String can be used instead of this object")
+                }),
                 data,
             }
         })
@@ -419,7 +469,7 @@ pub fn parse_teloxide_ir(text: &str) -> Result<DocumentedIr, String> {
             "{:04}-{:02}-{:02}",
             recent.year, recent.month, recent.day
         )),
-        diagnostics: Vec::new(),
+        diagnostics,
         ir_format: Some(ir.format.clone()),
         source_html_sha256: Some(ir.source.html_sha256.clone()),
         source_provider_ref: Some(ir.source.provider_ref.clone()),
@@ -614,6 +664,19 @@ fn wrong_slots<'a>(t: &DocType, candidates: &[&'a str]) -> Vec<&'a str> {
         .collect()
 }
 
+fn collect_doc_rules(t: &DocType, out: &mut Vec<String>) {
+    out.extend(t.rules.iter().cloned());
+    match &t.items {
+        Some(DocItems::Single(inner)) => collect_doc_rules(inner, out),
+        Some(DocItems::List(list)) => {
+            for i in list {
+                collect_doc_rules(i, out);
+            }
+        }
+        None => {}
+    }
+}
+
 fn lower_type(
     t: &DocType,
     refs: &mut BTreeSet<String>,
@@ -629,6 +692,12 @@ fn lower_type(
         diagnostics.push(format!(
             "{owner}: default on {} type is not carried by the contract, dropped",
             t.kind
+        ));
+    }
+    if depth > 0 && !t.rules.is_empty() {
+        diagnostics.push(format!(
+            "{owner}: nested rules {:?} on {} type are not carried, dropped",
+            t.rules, t.kind
         ));
     }
     if depth > 0 && t.default.is_some() && matches!(t.kind.as_str(), "bool" | "integer" | "string")
@@ -1572,6 +1641,16 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
 
     for m in &doc.methods {
         let args = lower_fields(&m.args, &mut refs, &mut diagnostics, &m.name, &mut errors);
+        if let Some(t) = &m.return_type {
+            let mut return_rules = Vec::new();
+            collect_doc_rules(t, &mut return_rules);
+            if !return_rules.is_empty() {
+                diagnostics.push(format!(
+                    "{}.<return>: rules {return_rules:?} on return type are not carried, dropped",
+                    m.name
+                ));
+            }
+        }
         let return_ty = match &m.return_type {
             Some(t) => lower_type(
                 t,
@@ -2605,6 +2684,23 @@ mod tests {
                 const_value: None,
                 default: None
             }
+        );
+        // Legacy teloxide IR encodes the discriminator as a required
+        // string `default` with empty one_of: adapter promotes it
+        // to const so tagged-union detection sees the literal.
+        let owner = c
+            .objects
+            .iter()
+            .find(|o| o.name == "ChatMemberOwner")
+            .unwrap();
+        let ObjectKind::Struct(ofields) = &owner.kind else {
+            panic!("ChatMemberOwner must be a struct");
+        };
+        let status = ofields.iter().find(|f| f.name == "status").unwrap();
+        assert!(
+            matches!(&status.ty, Ty::Str { const_value: Some(c), default: None, .. } if c == "creator"),
+            "legacy discriminator must promote to const: {:?}",
+            status.ty
         );
         let media_doc = c
             .objects
