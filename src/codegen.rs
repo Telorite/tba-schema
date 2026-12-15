@@ -677,6 +677,9 @@ impl<'de> serde::Deserialize<'de> for False {
 #[derive(Debug, Serialize)]
 pub struct Report {
     pub api_version: String,
+    pub ir_format: Option<String>,
+    pub source_html_sha256: Option<String>,
+    pub source_provider_ref: Option<String>,
     pub recent_changes: Option<String>,
     pub input_diagnostics: Vec<crate::contract::DocDiagnostic>,
     pub objects: usize,
@@ -2096,6 +2099,9 @@ impl<T: Transport> Client<T> {
         files: vec![("lib.rs".to_string(), lib)],
         report: Report {
             api_version: contract.api_version.clone(),
+            ir_format: contract.ir_format.clone(),
+            source_html_sha256: contract.source_html_sha256.clone(),
+            source_provider_ref: contract.source_provider_ref.clone(),
             recent_changes: contract.recent_changes.clone(),
             input_diagnostics: contract.input_diagnostics.clone(),
             objects: contract.objects.len(),

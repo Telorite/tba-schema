@@ -1,0 +1,1053 @@
+{
+  "counts": {
+    "methods": 3,
+    "objects": 15
+  },
+  "format": "tba-dom-ir/1",
+  "methods": [
+    {
+      "args": [],
+      "description": "A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in form of a BotFullInfo object.",
+      "description_md": "A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in form of a [BotFullInfo] object.",
+      "docs_link": "https://core.telegram.org/bots/api#getme",
+      "links": [
+        {
+          "href": "#botfullinfo",
+          "text": "BotFullInfo"
+        }
+      ],
+      "multipart": false,
+      "name": "getMe",
+      "return_type": {
+        "kind": "reference",
+        "name": "BotFullInfo"
+      }
+    },
+    {
+      "args": [
+        {
+          "description": "Unique identifier of the business connection on behalf of which the message will be sent",
+          "description_md": "Unique identifier of the business connection on behalf of which the message will be sent",
+          "links": [],
+          "name": "business_connection_id",
+          "required": false,
+          "type": {
+            "default": null,
+            "kind": "string",
+            "max_len": null,
+            "min_len": null,
+            "one_of": [],
+            "rules": []
+          }
+        },
+        {
+          "description": "Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query",
+          "description_md": "Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query",
+          "links": [],
+          "name": "chat_id",
+          "required": false,
+          "type": {
+            "items": [
+              {
+                "default": null,
+                "kind": "integer",
+                "max": null,
+                "min": null,
+                "one_of": []
+              },
+              {
+                "default": null,
+                "kind": "string",
+                "max_len": null,
+                "min_len": null,
+                "one_of": []
+              }
+            ],
+            "kind": "or",
+            "rules": [
+              "RequiredUnlessEphemeralReply"
+            ]
+          }
+        },
+        {
+          "description": "Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only",
+          "description_md": "Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only",
+          "links": [],
+          "name": "message_thread_id",
+          "required": false,
+          "type": {
+            "default": null,
+            "kind": "integer",
+            "max": null,
+            "min": null,
+            "one_of": [],
+            "rules": []
+          }
+        },
+        {
+          "description": "Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat",
+          "description_md": "Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat",
+          "links": [],
+          "name": "direct_messages_topic_id",
+          "required": false,
+          "type": {
+            "default": null,
+            "kind": "integer",
+            "max": null,
+            "min": null,
+            "one_of": [],
+            "rules": [
+              "RequiredWhen(DestinationIsDirectMessagesChat)"
+            ]
+          }
+        },
+        {
+          "description": "A JSON-serialized object containing the parameters of the ephemeral message to send",
+          "description_md": "A JSON-serialized object containing the parameters of the ephemeral message to send",
+          "links": [],
+          "name": "ephemeral_message_parameters",
+          "required": false,
+          "type": {
+            "kind": "reference",
+            "name": "EphemeralMessageParameters",
+            "rules": []
+          }
+        },
+        {
+          "description": "Photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a photo from the Internet, or upload a new photo using multipart/form-data. The photo must be at most 10 MB in size. The photo's width and height must not exceed 10000 in total. Width and height ratio must be at most 20. More information on Sending Files »",
+          "description_md": "Photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a photo from the Internet, or upload a new photo using multipart/form-data. The photo must be at most 10 MB in size. The photo's width and height must not exceed 10000 in total. Width and height ratio must be at most 20. [More information on Sending Files »]",
+          "links": [
+            {
+              "href": "#sending-files",
+              "text": "More information on Sending Files »"
+            }
+          ],
+          "name": "photo",
+          "required": true,
+          "type": {
+            "items": [
+              {
+                "kind": "reference",
+                "name": "InputFile"
+              },
+              {
+                "default": null,
+                "kind": "string",
+                "max_len": null,
+                "min_len": null,
+                "one_of": []
+              }
+            ],
+            "kind": "or",
+            "rules": []
+          }
+        },
+        {
+          "description": "Photo caption (may also be used when resending photos by file_id), 0-1024 characters after entities parsing",
+          "description_md": "Photo caption (may also be used when resending photos by _file_id_), 0-1024 characters after entities parsing",
+          "links": [],
+          "name": "caption",
+          "required": false,
+          "type": {
+            "default": null,
+            "kind": "string",
+            "max_len": 1024,
+            "min_len": 0,
+            "one_of": [],
+            "rules": []
+          }
+        },
+        {
+          "description": "Mode for parsing entities in the photo caption. See formatting options for more details.",
+          "description_md": "Mode for parsing entities in the photo caption. See [formatting options] for more details.",
+          "links": [
+            {
+              "href": "#formatting-options",
+              "text": "formatting options"
+            }
+          ],
+          "name": "parse_mode",
+          "required": false,
+          "type": {
+            "default": null,
+            "kind": "string",
+            "max_len": null,
+            "min_len": null,
+            "one_of": [],
+            "rules": []
+          }
+        },
+        {
+          "description": "A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode",
+          "description_md": "A JSON-serialized list of special entities that appear in the caption, which can be specified instead of _parse_mode_",
+          "links": [],
+          "name": "caption_entities",
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "reference",
+              "name": "MessageEntity"
+            },
+            "kind": "array",
+            "rules": []
+          }
+        },
+        {
+          "description": "Pass True if the caption must be shown above the message media",
+          "description_md": "Pass _True_ if the caption must be shown above the message media",
+          "links": [],
+          "name": "show_caption_above_media",
+          "required": false,
+          "type": {
+            "kind": "bool",
+            "rules": []
+          }
+        },
+        {
+          "description": "Pass True if the photo needs to be covered with a spoiler animation",
+          "description_md": "Pass _True_ if the photo needs to be covered with a spoiler animation",
+          "links": [],
+          "name": "has_spoiler",
+          "required": false,
+          "type": {
+            "kind": "bool",
+            "rules": []
+          }
+        },
+        {
+          "description": "Sends the message silently. Users will receive a notification with no sound.",
+          "description_md": "Sends the message [silently]. Users will receive a notification with no sound.",
+          "links": [
+            {
+              "href": "https://telegram.org/blog/channels-2-0#silent-messages",
+              "text": "silently"
+            }
+          ],
+          "name": "disable_notification",
+          "required": false,
+          "type": {
+            "kind": "bool",
+            "rules": []
+          }
+        },
+        {
+          "description": "Protects the contents of the sent message from forwarding and saving",
+          "description_md": "Protects the contents of the sent message from forwarding and saving",
+          "links": [],
+          "name": "protect_content",
+          "required": false,
+          "type": {
+            "kind": "bool",
+            "rules": []
+          }
+        },
+        {
+          "description": "Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.",
+          "description_md": "Pass _True_ to allow up to 1000 messages per second, ignoring [broadcasting limits] for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.",
+          "links": [
+            {
+              "href": "https://core.telegram.org/bots/faq#how-can-i-message-all-of-my-bot-39s-subscribers-at-once",
+              "text": "broadcasting limits"
+            }
+          ],
+          "name": "allow_paid_broadcast",
+          "required": false,
+          "type": {
+            "kind": "bool",
+            "rules": []
+          }
+        },
+        {
+          "description": "Unique identifier of the message effect to be added to the message; for private chats only",
+          "description_md": "Unique identifier of the message effect to be added to the message; for private chats only",
+          "links": [],
+          "name": "message_effect_id",
+          "required": false,
+          "type": {
+            "default": null,
+            "kind": "string",
+            "max_len": null,
+            "min_len": null,
+            "one_of": [],
+            "rules": []
+          }
+        },
+        {
+          "description": "A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.",
+          "description_md": "A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.",
+          "links": [],
+          "name": "suggested_post_parameters",
+          "required": false,
+          "type": {
+            "kind": "reference",
+            "name": "SuggestedPostParameters",
+            "rules": []
+          }
+        },
+        {
+          "description": "Description of the message to reply to",
+          "description_md": "Description of the message to reply to",
+          "links": [],
+          "name": "reply_parameters",
+          "required": false,
+          "type": {
+            "kind": "reference",
+            "name": "ReplyParameters",
+            "rules": []
+          }
+        },
+        {
+          "description": "Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.",
+          "description_md": "Additional interface options. A JSON-serialized object for an [inline keyboard], [custom reply keyboard], instructions to remove a reply keyboard or to force a reply from the user.",
+          "links": [
+            {
+              "href": "/bots/features#inline-keyboards",
+              "text": "inline keyboard"
+            },
+            {
+              "href": "/bots/features#keyboards",
+              "text": "custom reply keyboard"
+            }
+          ],
+          "name": "reply_markup",
+          "required": false,
+          "type": {
+            "items": [
+              {
+                "kind": "reference",
+                "name": "InlineKeyboardMarkup"
+              },
+              {
+                "kind": "reference",
+                "name": "ReplyKeyboardMarkup"
+              },
+              {
+                "kind": "reference",
+                "name": "ReplyKeyboardRemove"
+              },
+              {
+                "kind": "reference",
+                "name": "ForceReply"
+              }
+            ],
+            "kind": "or",
+            "rules": []
+          }
+        }
+      ],
+      "description": "Use this method to send photos. On success, the sent Message is returned.",
+      "description_md": "Use this method to send photos. On success, the sent [Message] is returned.",
+      "docs_link": "https://core.telegram.org/bots/api#sendphoto",
+      "links": [
+        {
+          "href": "#message",
+          "text": "Message"
+        }
+      ],
+      "multipart": true,
+      "name": "sendPhoto",
+      "return_type": {
+        "kind": "reference",
+        "name": "Message"
+      }
+    },
+    {
+      "args": [
+        {
+          "description": "Pass True to enable inline mode for the bot or False to disable it",
+          "description_md": "Pass _True_ to enable [inline mode] for the bot or _False_ to disable it",
+          "links": [
+            {
+              "href": "#inline-mode",
+              "text": "inline mode"
+            }
+          ],
+          "name": "supports_inline_queries",
+          "required": false,
+          "type": {
+            "kind": "bool",
+            "rules": []
+          }
+        },
+        {
+          "description": "New placeholder for inline queries, which is shown in the input field after the bot's username. Pass an empty string to use the default placeholder.",
+          "description_md": "New placeholder for inline queries, which is shown in the input field after the bot's username. Pass an empty string to use the default placeholder.",
+          "links": [],
+          "name": "inline_query_placeholder",
+          "required": false,
+          "type": {
+            "default": null,
+            "kind": "string",
+            "max_len": null,
+            "min_len": null,
+            "one_of": [],
+            "rules": []
+          }
+        },
+        {
+          "description": "Pass True to request the location of the user with every inline query to the bot or False to stop requesting it",
+          "description_md": "Pass _True_ to request the location of the user with every inline query to the bot or _False_ to stop requesting it",
+          "links": [],
+          "name": "needs_inline_query_location",
+          "required": false,
+          "type": {
+            "kind": "bool",
+            "rules": []
+          }
+        },
+        {
+          "description": "Denominator of the share of chosen inline results received by the bot; the bot receives 1 out of inline_feedback_share_denominator chosen results. Must be one of 1, 10, 100, or 1000. Pass 0 to stop receiving chosen inline results.",
+          "description_md": "Denominator of the share of [chosen inline results] received by the bot; the bot receives 1 out of _inline_feedback_share_denominator_ chosen results. Must be one of 1, 10, 100, or 1000. Pass 0 to stop receiving chosen inline results.",
+          "links": [
+            {
+              "href": "#choseninlineresult",
+              "text": "chosen inline results"
+            }
+          ],
+          "name": "inline_feedback_share_denominator",
+          "required": false,
+          "type": {
+            "default": null,
+            "kind": "integer",
+            "max": null,
+            "min": null,
+            "one_of": [
+              1,
+              10,
+              100,
+              1000
+            ],
+            "rules": []
+          }
+        },
+        {
+          "description": "Pass True to allow adding the bot to groups or False to disallow it",
+          "description_md": "Pass _True_ to allow adding the bot to groups or _False_ to disallow it",
+          "links": [],
+          "name": "can_join_groups",
+          "required": false,
+          "type": {
+            "kind": "bool",
+            "rules": []
+          }
+        },
+        {
+          "description": "Pass True to disable privacy mode for the bot or False to enable it",
+          "description_md": "Pass _True_ to disable [privacy mode] for the bot or _False_ to enable it",
+          "links": [
+            {
+              "href": "/bots/features#privacy-mode",
+              "text": "privacy mode"
+            }
+          ],
+          "name": "can_read_all_group_messages",
+          "required": false,
+          "type": {
+            "kind": "bool",
+            "rules": []
+          }
+        },
+        {
+          "description": "Pass True to allow connecting the bot to user accounts to manage them or False to disallow it",
+          "description_md": "Pass _True_ to allow connecting the bot to user accounts to manage them or _False_ to disallow it",
+          "links": [],
+          "name": "can_connect_to_business",
+          "required": false,
+          "type": {
+            "kind": "bool",
+            "rules": []
+          }
+        },
+        {
+          "description": "Pass True to allow creating other bots that will be controlled by the bot or False to disallow it",
+          "description_md": "Pass _True_ to allow creating other bots that will be controlled by the bot or _False_ to disallow it",
+          "links": [],
+          "name": "can_manage_bots",
+          "required": false,
+          "type": {
+            "kind": "bool",
+            "rules": []
+          }
+        },
+        {
+          "description": "Pass True to allow guest queries to the bot from chats it isn't a member of or False to disallow them",
+          "description_md": "Pass _True_ to allow guest queries to the bot from chats it isn't a member of or _False_ to disallow them",
+          "links": [],
+          "name": "supports_guest_queries",
+          "required": false,
+          "type": {
+            "kind": "bool",
+            "rules": []
+          }
+        },
+        {
+          "description": "Pass True to allow assigning the bot to process join request queries or False to disallow it",
+          "description_md": "Pass _True_ to allow assigning the bot to process join request queries or _False_ to disallow it",
+          "links": [],
+          "name": "supports_join_request_queries",
+          "required": false,
+          "type": {
+            "kind": "bool",
+            "rules": []
+          }
+        },
+        {
+          "description": "Pass True to enable forum topic mode in private chats with the bot or False to disable it",
+          "description_md": "Pass _True_ to enable forum topic mode in private chats with the bot or _False_ to disable it",
+          "links": [],
+          "name": "has_topics_enabled",
+          "required": false,
+          "type": {
+            "kind": "bool",
+            "rules": []
+          }
+        },
+        {
+          "description": "Pass True to allow users to create and delete topics in private chats with the bot or False to disallow it",
+          "description_md": "Pass _True_ to allow users to create and delete topics in private chats with the bot or _False_ to disallow it",
+          "links": [],
+          "name": "allows_users_to_create_topics",
+          "required": false,
+          "type": {
+            "kind": "bool",
+            "rules": []
+          }
+        },
+        {
+          "description": "Pass True to show topics in private chats with the bot in a sidebar or False to stop showing them in a sidebar",
+          "description_md": "Pass _True_ to show topics in private chats with the bot in a sidebar or _False_ to stop showing them in a sidebar",
+          "links": [],
+          "name": "has_topic_sidebar",
+          "required": false,
+          "type": {
+            "kind": "bool",
+            "rules": []
+          }
+        },
+        {
+          "description": "Pass True to allow the bot to communicate with other bots in groups, private chats, and through business accounts or False to disallow it",
+          "description_md": "Pass _True_ to allow the bot to communicate with other bots in groups, private chats, and through business accounts or _False_ to disallow it",
+          "links": [],
+          "name": "can_communicate_with_bots",
+          "required": false,
+          "type": {
+            "kind": "bool",
+            "rules": []
+          }
+        },
+        {
+          "description": "Mode in which the bot receives callback queries from buttons in messages sent by the bot. Must be one of “default” (the field message is always used and contains an InaccessibleMessage if the message is inaccessible to the bot), “auto” (the field inline_message_id is used instead of the field message if the message is inaccessible to the bot; the field message can still contain an inaccessible message if the message has just been deleted), or “inline” (the field inline_message_id is always used instead of the field message).",
+          "description_md": "Mode in which the bot receives [callback queries] from buttons in messages sent by the bot. Must be one of “default” (the field _message_ is always used and contains an [InaccessibleMessage] if the message is inaccessible to the bot), “auto” (the field _inline_message_id_ is used instead of the field _message_ if the message is inaccessible to the bot; the field _message_ can still contain an inaccessible message if the message has just been deleted), or “inline” (the field _inline_message_id_ is always used instead of the field _message_).",
+          "links": [
+            {
+              "href": "#callbackquery",
+              "text": "callback queries"
+            },
+            {
+              "href": "#inaccessiblemessage",
+              "text": "InaccessibleMessage"
+            }
+          ],
+          "name": "callback_query_mode",
+          "required": false,
+          "type": {
+            "default": null,
+            "kind": "string",
+            "max_len": null,
+            "min_len": null,
+            "one_of": [
+              "default",
+              "auto",
+              "inline"
+            ],
+            "rules": []
+          }
+        }
+      ],
+      "description": "Use this method to change settings of the bot. Settings that aren't specified remain unchanged. Returns True on success.",
+      "description_md": "Use this method to change settings of the bot. Settings that aren't specified remain unchanged. Returns _True_ on success.",
+      "docs_link": "https://core.telegram.org/bots/api#setmysettings",
+      "links": [],
+      "multipart": false,
+      "name": "setMySettings",
+      "return_type": {
+        "const": true,
+        "kind": "bool"
+      }
+    }
+  ],
+  "objects": [
+    {
+      "description": "This object represents a Telegram user or bot.",
+      "description_md": "This object represents a Telegram user or bot.",
+      "docs_link": "https://core.telegram.org/bots/api#user",
+      "elements": [],
+      "fields": [
+        {
+          "description": "Unique identifier for this user or bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier.",
+          "description_md": "Unique identifier for this user or bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier.",
+          "links": [],
+          "name": "id",
+          "required": true,
+          "type": {
+            "default": null,
+            "kind": "integer",
+            "max": null,
+            "min": null,
+            "one_of": [],
+            "rules": []
+          }
+        },
+        {
+          "description": "True, if this user is a bot",
+          "description_md": "_True_, if this user is a bot",
+          "links": [],
+          "name": "is_bot",
+          "required": true,
+          "type": {
+            "kind": "bool",
+            "rules": []
+          }
+        },
+        {
+          "description": "User's or bot's first name",
+          "description_md": "User's or bot's first name",
+          "links": [],
+          "name": "first_name",
+          "required": true,
+          "type": {
+            "default": null,
+            "kind": "string",
+            "max_len": null,
+            "min_len": null,
+            "one_of": [],
+            "rules": []
+          }
+        },
+        {
+          "description": "Optional. User's or bot's last name",
+          "description_md": "_Optional_. User's or bot's last name",
+          "links": [],
+          "name": "last_name",
+          "required": false,
+          "type": {
+            "default": null,
+            "kind": "string",
+            "max_len": null,
+            "min_len": null,
+            "one_of": [],
+            "rules": []
+          }
+        },
+        {
+          "description": "Optional. User's or bot's username",
+          "description_md": "_Optional_. User's or bot's username",
+          "links": [],
+          "name": "username",
+          "required": false,
+          "type": {
+            "default": null,
+            "kind": "string",
+            "max_len": null,
+            "min_len": null,
+            "one_of": [],
+            "rules": []
+          }
+        },
+        {
+          "description": "Optional. IETF language tag of the user's language",
+          "description_md": "_Optional_. [IETF language tag] of the user's language",
+          "links": [
+            {
+              "href": "https://en.wikipedia.org/wiki/IETF_language_tag",
+              "text": "IETF language tag"
+            }
+          ],
+          "name": "language_code",
+          "required": false,
+          "type": {
+            "default": null,
+            "kind": "string",
+            "max_len": null,
+            "min_len": null,
+            "one_of": [],
+            "rules": []
+          }
+        },
+        {
+          "description": "Optional. True, if this user is a Telegram Premium user",
+          "description_md": "_Optional_. _True_, if this user is a Telegram Premium user",
+          "links": [],
+          "name": "is_premium",
+          "required": false,
+          "type": {
+            "const": true,
+            "kind": "bool",
+            "rules": []
+          }
+        },
+        {
+          "description": "Optional. True, if this user added the bot to the attachment menu",
+          "description_md": "_Optional_. _True_, if this user added the bot to the attachment menu",
+          "links": [],
+          "name": "added_to_attachment_menu",
+          "required": false,
+          "type": {
+            "const": true,
+            "kind": "bool",
+            "rules": []
+          }
+        }
+      ],
+      "kind": "fields",
+      "links": [],
+      "name": "User"
+    },
+    {
+      "description": "Represents a chat member that owns the chat and has all administrator privileges.",
+      "description_md": "Represents a [chat member] that owns the chat and has all administrator privileges.",
+      "docs_link": "https://core.telegram.org/bots/api#chatmemberowner",
+      "elements": [],
+      "fields": [
+        {
+          "description": "The member's status in the chat, always “creator”",
+          "description_md": "The member's status in the chat, always “creator”",
+          "links": [],
+          "name": "status",
+          "required": true,
+          "type": {
+            "default": "creator",
+            "kind": "string",
+            "max_len": null,
+            "min_len": null,
+            "one_of": [],
+            "rules": []
+          }
+        },
+        {
+          "description": "Information about the user",
+          "description_md": "Information about the user",
+          "links": [],
+          "name": "user",
+          "required": true,
+          "type": {
+            "kind": "reference",
+            "name": "User",
+            "rules": []
+          }
+        },
+        {
+          "description": "True, if the user's presence in the chat is hidden",
+          "description_md": "_True_, if the user's presence in the chat is hidden",
+          "links": [],
+          "name": "is_anonymous",
+          "required": true,
+          "type": {
+            "kind": "bool",
+            "rules": []
+          }
+        },
+        {
+          "description": "Optional. Custom title for this user",
+          "description_md": "_Optional_. Custom title for this user",
+          "links": [],
+          "name": "custom_title",
+          "required": false,
+          "type": {
+            "default": null,
+            "kind": "string",
+            "max_len": null,
+            "min_len": null,
+            "one_of": [],
+            "rules": []
+          }
+        }
+      ],
+      "kind": "fields",
+      "links": [
+        {
+          "href": "#chatmember",
+          "text": "chat member"
+        }
+      ],
+      "name": "ChatMemberOwner"
+    },
+    {
+      "description": "Represents a general file to be sent.",
+      "description_md": "Represents a general file to be sent.",
+      "docs_link": "https://core.telegram.org/bots/api#inputmediadocument",
+      "elements": [],
+      "fields": [
+        {
+          "description": "Type of the media, must be document",
+          "description_md": "Type of the media, must be _document_",
+          "links": [],
+          "name": "type",
+          "required": true,
+          "type": {
+            "default": "document",
+            "kind": "string",
+            "max_len": null,
+            "min_len": null,
+            "one_of": [],
+            "rules": []
+          }
+        },
+        {
+          "description": "File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »",
+          "description_md": "File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. [More information on Sending Files »]",
+          "links": [
+            {
+              "href": "#sending-files",
+              "text": "More information on Sending Files »"
+            }
+          ],
+          "name": "media",
+          "required": true,
+          "type": {
+            "default": null,
+            "kind": "string",
+            "max_len": null,
+            "min_len": null,
+            "one_of": [],
+            "rules": [
+              "MultipartReference"
+            ]
+          }
+        },
+        {
+          "description": "Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »",
+          "description_md": "_Optional_. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »]",
+          "links": [
+            {
+              "href": "#sending-files",
+              "text": "More information on Sending Files »"
+            }
+          ],
+          "name": "thumbnail",
+          "required": false,
+          "type": {
+            "default": null,
+            "kind": "string",
+            "max_len": null,
+            "min_len": null,
+            "one_of": [],
+            "rules": [
+              "MultipartReference"
+            ]
+          }
+        },
+        {
+          "description": "Optional. Caption of the document to be sent, 0-1024 characters after entities parsing",
+          "description_md": "_Optional_. Caption of the document to be sent, 0-1024 characters after entities parsing",
+          "links": [],
+          "name": "caption",
+          "required": false,
+          "type": {
+            "default": null,
+            "kind": "string",
+            "max_len": 1024,
+            "min_len": 0,
+            "one_of": [],
+            "rules": []
+          }
+        },
+        {
+          "description": "Optional. Mode for parsing entities in the document caption. See formatting options for more details.",
+          "description_md": "_Optional_. Mode for parsing entities in the document caption. See [formatting options] for more details.",
+          "links": [
+            {
+              "href": "#formatting-options",
+              "text": "formatting options"
+            }
+          ],
+          "name": "parse_mode",
+          "required": false,
+          "type": {
+            "default": null,
+            "kind": "string",
+            "max_len": null,
+            "min_len": null,
+            "one_of": [],
+            "rules": []
+          }
+        },
+        {
+          "description": "Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode",
+          "description_md": "_Optional_. List of special entities that appear in the caption, which can be specified instead of _parse_mode_",
+          "links": [],
+          "name": "caption_entities",
+          "required": false,
+          "type": {
+            "items": {
+              "kind": "reference",
+              "name": "MessageEntity"
+            },
+            "kind": "array",
+            "rules": []
+          }
+        },
+        {
+          "description": "Optional. Disables automatic server-side content type detection for files uploaded using multipart/form-data. Always True, if the document is sent as part of an album.",
+          "description_md": "_Optional_. Disables automatic server-side content type detection for files uploaded using multipart/form-data. Always _True_, if the document is sent as part of an album.",
+          "links": [],
+          "name": "disable_content_type_detection",
+          "required": false,
+          "type": {
+            "kind": "bool",
+            "rules": []
+          }
+        }
+      ],
+      "kind": "fields",
+      "links": [],
+      "name": "InputMediaDocument"
+    },
+    {
+      "description": "A placeholder, currently holds no information. Use BotFather to set up your game.",
+      "description_md": "A placeholder, currently holds no information. Use [BotFather] to set up your game.",
+      "docs_link": "https://core.telegram.org/bots/api#callbackgame",
+      "elements": [],
+      "fields": [],
+      "kind": "unknown",
+      "links": [
+        {
+          "href": "https://t.me/botfather",
+          "text": "BotFather"
+        }
+      ],
+      "name": "CallbackGame"
+    },
+    {
+      "description": "",
+      "description_md": "",
+      "docs_link": "",
+      "elements": [],
+      "fields": [],
+      "kind": "unknown",
+      "links": [],
+      "name": "BotFullInfo",
+      "string_alternative": false
+    },
+    {
+      "description": "",
+      "description_md": "",
+      "docs_link": "",
+      "elements": [],
+      "fields": [],
+      "kind": "unknown",
+      "links": [],
+      "name": "EphemeralMessageParameters",
+      "string_alternative": false
+    },
+    {
+      "description": "",
+      "description_md": "",
+      "docs_link": "",
+      "elements": [],
+      "fields": [],
+      "kind": "unknown",
+      "links": [],
+      "name": "ForceReply",
+      "string_alternative": false
+    },
+    {
+      "description": "",
+      "description_md": "",
+      "docs_link": "",
+      "elements": [],
+      "fields": [],
+      "kind": "unknown",
+      "links": [],
+      "name": "InlineKeyboardMarkup",
+      "string_alternative": false
+    },
+    {
+      "description": "",
+      "description_md": "",
+      "docs_link": "",
+      "elements": [],
+      "fields": [],
+      "kind": "unknown",
+      "links": [],
+      "name": "InputFile",
+      "string_alternative": false
+    },
+    {
+      "description": "",
+      "description_md": "",
+      "docs_link": "",
+      "elements": [],
+      "fields": [],
+      "kind": "unknown",
+      "links": [],
+      "name": "Message",
+      "string_alternative": false
+    },
+    {
+      "description": "",
+      "description_md": "",
+      "docs_link": "",
+      "elements": [],
+      "fields": [],
+      "kind": "unknown",
+      "links": [],
+      "name": "MessageEntity",
+      "string_alternative": false
+    },
+    {
+      "description": "",
+      "description_md": "",
+      "docs_link": "",
+      "elements": [],
+      "fields": [],
+      "kind": "unknown",
+      "links": [],
+      "name": "ReplyKeyboardMarkup",
+      "string_alternative": false
+    },
+    {
+      "description": "",
+      "description_md": "",
+      "docs_link": "",
+      "elements": [],
+      "fields": [],
+      "kind": "unknown",
+      "links": [],
+      "name": "ReplyKeyboardRemove",
+      "string_alternative": false
+    },
+    {
+      "description": "",
+      "description_md": "",
+      "docs_link": "",
+      "elements": [],
+      "fields": [],
+      "kind": "unknown",
+      "links": [],
+      "name": "ReplyParameters",
+      "string_alternative": false
+    },
+    {
+      "description": "",
+      "description_md": "",
+      "docs_link": "",
+      "elements": [],
+      "fields": [],
+      "kind": "unknown",
+      "links": [],
+      "name": "SuggestedPostParameters",
+      "string_alternative": false
+    }
+  ],
+  "source": {
+    "api_version": "10.5.0",
+    "html_sha256": "2d8be93c21e827d3c9fba747a31f50ed83587a452ede07172f6a25321552bcb1",
+    "provider_ref": "Mar2ianen/tba-schema research/dom-provider-10-5@be70b7bcd4503dec8718676035e8ffa4743954d2",
+    "recent_changes": {
+      "day": 22,
+      "month": 11,
+      "year": 2026
+    }
+  }
+}

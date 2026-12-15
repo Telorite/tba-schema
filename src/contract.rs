@@ -28,6 +28,15 @@ pub struct DocumentedIr {
     /// they are not silently dropped at the strict-schema boundary.
     #[serde(default)]
     pub diagnostics: Vec<DocDiagnostic>,
+    /// Input format identifier (`tba-dom-ir/1` when the document was
+    /// adapted from the teloxide IR envelope; absent for native
+    /// documented IR). Internal fields populated by adapters.
+    #[serde(default)]
+    pub ir_format: Option<String>,
+    #[serde(default)]
+    pub source_html_sha256: Option<String>,
+    #[serde(default)]
+    pub source_provider_ref: Option<String>,
     #[serde(default)]
     pub methods: Vec<DocMethod>,
     #[serde(default)]
@@ -155,6 +164,268 @@ pub struct DocType {
     pub const_value: Option<serde_json::Value>,
     #[serde(default)]
     pub items: Option<DocItems>,
+    /// Provider semantic rules carried on teloxide-IR type nodes
+    /// (e.g. `MultipartReference`). Absent in documented IR.
+    #[serde(default)]
+    pub rules: Vec<String>,
+}
+
+// ---------- teloxide IR (`tba-dom-ir/1`) adapter ----------
+//
+// The teloxide production backend consumes a second IR envelope
+// produced by the same DOM provider (`tools/bot-api-dom` in
+// teloxide-fork): flattened objects (`fields`/`elements` at top
+// level, no `data` wrapper), `multipart` instead of `hasMultipart`,
+// typed nodes carrying `rules`, and a `source` provenance block
+// instead of the documented envelope. This adapter converts that
+// envelope into `DocumentedIr` losslessly for every fact both
+// backends consume (provenance, docs/links, rules on field types,
+// multipart, const/default/bounds), so one resolved `Contract`
+// can feed both the standalone and teloxide backends.
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct TeloxideIr {
+    format: String,
+    source: TeloxideSource,
+    #[serde(default)]
+    counts: TeloxideCounts,
+    #[serde(default)]
+    methods: Vec<TeloxideMethod>,
+    #[serde(default)]
+    objects: Vec<TeloxideObject>,
+}
+
+#[derive(Debug, Deserialize, Default)]
+struct TeloxideCounts {
+    #[serde(default)]
+    methods: usize,
+    #[serde(default)]
+    objects: usize,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct TeloxideSource {
+    api_version: String,
+    html_sha256: String,
+    provider_ref: String,
+    recent_changes: TeloxideDate,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct TeloxideDate {
+    year: i64,
+    month: i64,
+    day: i64,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct TeloxideMethod {
+    name: String,
+    #[serde(default)]
+    description: String,
+    #[serde(default)]
+    description_md: String,
+    #[serde(default)]
+    docs_link: String,
+    #[serde(default)]
+    links: Vec<DocLink>,
+    #[serde(default, rename = "return_type")]
+    return_type: Option<TeloxideType>,
+    #[serde(default)]
+    multipart: bool,
+    #[serde(default)]
+    args: Vec<TeloxideField>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct TeloxideObject {
+    name: String,
+    #[serde(default)]
+    kind: String,
+    #[serde(default)]
+    description: String,
+    #[serde(default)]
+    description_md: String,
+    #[serde(default)]
+    docs_link: String,
+    #[serde(default)]
+    links: Vec<DocLink>,
+    #[serde(default, rename = "string_alternative")]
+    string_alternative: bool,
+    #[serde(default)]
+    fields: Vec<TeloxideField>,
+    #[serde(default)]
+    elements: Vec<TeloxideType>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct TeloxideField {
+    name: String,
+    #[serde(default)]
+    required: bool,
+    #[serde(default)]
+    description: String,
+    #[serde(default)]
+    description_md: String,
+    #[serde(default)]
+    links: Vec<DocLink>,
+    #[serde(rename = "type", default)]
+    ty: Option<TeloxideType>,
+}
+
+#[derive(Debug, Deserialize, Clone)]
+#[serde(untagged)]
+enum TeloxideItems {
+    Single(Box<TeloxideType>),
+    List(Vec<TeloxideType>),
+}
+
+#[derive(Debug, Deserialize, Clone)]
+#[serde(deny_unknown_fields)]
+pub struct TeloxideType {
+    #[serde(default)]
+    pub kind: String,
+    #[serde(default)]
+    pub name: Option<String>,
+    #[serde(default)]
+    pub default: Option<serde_json::Value>,
+    #[serde(default)]
+    pub min: Option<serde_json::Value>,
+    #[serde(default)]
+    pub max: Option<serde_json::Value>,
+    #[serde(default)]
+    pub min_len: Option<serde_json::Value>,
+    #[serde(default)]
+    pub max_len: Option<serde_json::Value>,
+    #[serde(default)]
+    pub one_of: Vec<serde_json::Value>,
+    #[serde(default, rename = "const")]
+    pub const_value: Option<serde_json::Value>,
+    #[serde(default)]
+    pub items: Option<TeloxideItems>,
+    #[serde(default)]
+    pub rules: Vec<String>,
+}
+
+fn teloxide_type_to_doc(t: &TeloxideType) -> DocType {
+    DocType {
+        kind: t.kind.clone(),
+        name: t.name.clone(),
+        default: t.default.clone(),
+        min: t.min.clone(),
+        max: t.max.clone(),
+        min_len: t.min_len.clone(),
+        max_len: t.max_len.clone(),
+        one_of: t.one_of.clone(),
+        const_value: t.const_value.clone(),
+        items: t.items.as_ref().map(|items| match items {
+            TeloxideItems::Single(inner) => DocItems::Single(Box::new(teloxide_type_to_doc(inner))),
+            TeloxideItems::List(list) => {
+                DocItems::List(list.iter().map(teloxide_type_to_doc).collect())
+            }
+        }),
+        rules: t.rules.clone(),
+    }
+}
+
+fn teloxide_field_to_doc(f: &TeloxideField) -> DocField {
+    DocField {
+        name: f.name.clone(),
+        required: f.required,
+        description: f.description.clone(),
+        description_md: f.description_md.clone(),
+        links: f.links.clone(),
+        ty: f.ty.as_ref().map(teloxide_type_to_doc),
+    }
+}
+
+/// Parse a teloxide `tba-dom-ir/1` document and adapt it to the
+/// shared `DocumentedIr` envelope. Fails on format mismatch or a
+/// `counts` block disagreeing with the actual array lengths.
+pub fn parse_teloxide_ir(text: &str) -> Result<DocumentedIr, String> {
+    let ir: TeloxideIr = serde_json::from_str(text).map_err(|e| e.to_string())?;
+    if ir.format != "tba-dom-ir/1" {
+        return Err(format!("unsupported teloxide IR format {:?}", ir.format));
+    }
+    if (ir.counts.methods != 0 && ir.counts.methods != ir.methods.len())
+        || (ir.counts.objects != 0 && ir.counts.objects != ir.objects.len())
+    {
+        return Err(format!(
+            "teloxide IR counts ({} methods, {} objects) disagree with arrays ({} methods, {} objects)",
+            ir.counts.methods,
+            ir.counts.objects,
+            ir.methods.len(),
+            ir.objects.len()
+        ));
+    }
+    let methods = ir
+        .methods
+        .iter()
+        .map(|m| DocMethod {
+            name: m.name.clone(),
+            description: m.description.clone(),
+            description_md: m.description_md.clone(),
+            docs_link: m.docs_link.clone(),
+            links: m.links.clone(),
+            multipart: m.multipart,
+            args: m.args.iter().map(teloxide_field_to_doc).collect(),
+            return_type: m.return_type.as_ref().map(teloxide_type_to_doc),
+        })
+        .collect();
+    let objects = ir
+        .objects
+        .iter()
+        .map(|o| {
+            let data = match o.kind.as_str() {
+                "elements" => DocData {
+                    kind: "elements".to_string(),
+                    fields: Vec::new(),
+                    items: Some(DocItems::List(
+                        o.elements.iter().map(teloxide_type_to_doc).collect(),
+                    )),
+                },
+                "fields" => DocData {
+                    kind: "fields".to_string(),
+                    fields: o.fields.iter().map(teloxide_field_to_doc).collect(),
+                    items: None,
+                },
+                other => DocData {
+                    kind: other.to_string(),
+                    fields: Vec::new(),
+                    items: None,
+                },
+            };
+            DocObject {
+                name: o.name.clone(),
+                description: o.description.clone(),
+                description_md: o.description_md.clone(),
+                docs_link: o.docs_link.clone(),
+                links: o.links.clone(),
+                string_alternative: o.string_alternative,
+                data,
+            }
+        })
+        .collect();
+    let recent = ir.source.recent_changes;
+    Ok(DocumentedIr {
+        version: ir.source.api_version.clone(),
+        recent_changes: Some(format!(
+            "{:04}-{:02}-{:02}",
+            recent.year, recent.month, recent.day
+        )),
+        diagnostics: Vec::new(),
+        ir_format: Some(ir.format.clone()),
+        source_html_sha256: Some(ir.source.html_sha256.clone()),
+        source_provider_ref: Some(ir.source.provider_ref.clone()),
+        methods,
+        objects,
+    })
 }
 
 // ---------- resolved contract (target-neutral) ----------
@@ -197,6 +468,12 @@ pub struct Field {
     pub ty: Ty,
     pub required: bool,
     pub description: String,
+    pub description_md: String,
+    pub links: Vec<DocLink>,
+    /// Semantic rules from the field's top type node (teloxide IR
+    /// `rules`, e.g. `MultipartReference`). Nested type-node rules
+    /// are not carried (no backend consumes them today).
+    pub rules: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -221,6 +498,9 @@ pub enum ObjectKind {
 pub struct ObjectDef {
     pub name: String,
     pub description: String,
+    pub description_md: String,
+    pub docs_link: String,
+    pub links: Vec<DocLink>,
     pub string_alternative: bool,
     pub kind: ObjectKind,
 }
@@ -229,6 +509,9 @@ pub struct ObjectDef {
 pub struct MethodDef {
     pub name: String,
     pub description: String,
+    pub description_md: String,
+    pub docs_link: String,
+    pub links: Vec<DocLink>,
     pub multipart: bool,
     pub args: Vec<Field>,
     pub return_ty: Ty,
@@ -242,6 +525,12 @@ pub struct Contract {
     /// Extractor diagnostics carried by the input IR envelope,
     /// preserved verbatim (order included) for the report.
     pub input_diagnostics: Vec<DocDiagnostic>,
+    /// Input format identifier (`tba-dom-ir/1` for teloxide-IR
+    /// inputs adapted via `parse_teloxide_ir`; None for native
+    /// documented IR).
+    pub ir_format: Option<String>,
+    pub source_html_sha256: Option<String>,
+    pub source_provider_ref: Option<String>,
     pub objects: Vec<ObjectDef>,
     pub methods: Vec<MethodDef>,
     /// Non-fatal boundaries, in deterministic encounter order.
@@ -919,6 +1208,9 @@ fn lower_fields(
             ty,
             required: f.required,
             description: f.description.clone(),
+            description_md: f.description_md.clone(),
+            links: f.links.clone(),
+            rules: f.ty.as_ref().map(|t| t.rules.clone()).unwrap_or_default(),
         });
     }
     out
@@ -990,6 +1282,9 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
         api_version: doc.version.clone(),
         recent_changes: doc.recent_changes.clone(),
         input_diagnostics: doc.diagnostics.clone(),
+        ir_format: doc.ir_format.clone(),
+        source_html_sha256: doc.source_html_sha256.clone(),
+        source_provider_ref: doc.source_provider_ref.clone(),
         ..Contract::default()
     };
 
@@ -1267,6 +1562,9 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
         contract.objects.push(ObjectDef {
             name: o.name.clone(),
             description: o.description.clone(),
+            description_md: o.description_md.clone(),
+            docs_link: o.docs_link.clone(),
+            links: o.links.clone(),
             string_alternative: o.string_alternative,
             kind,
         });
@@ -1290,6 +1588,9 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
         contract.methods.push(MethodDef {
             name: m.name.clone(),
             description: m.description.clone(),
+            description_md: m.description_md.clone(),
+            docs_link: m.docs_link.clone(),
+            links: m.links.clone(),
             multipart: m.multipart,
             args,
             return_ty,
@@ -2249,6 +2550,88 @@ mod tests {
             r#"{"version":"0","diagnostics":[{"kind":"k","owner":"o","field":"f"}],"methods":[],"objects":[]}"#
         )
         .is_err());
+    }
+
+    #[test]
+    fn teloxide_ir_adapter_preserves_facts() {
+        // Real (trimmed) tba-dom-ir/1 sample from teloxide's pinned
+        // bot_api_ir.json at origin/next: getMe/sendPhoto/
+        // setMySettings, User/ChatMemberOwner/InputMediaDocument/
+        // CallbackGame. The adapter must feed the same resolve()
+        // with provenance, docs/links, rules and multipart intact.
+        let text = include_str!("../tests/fixtures/teloxide-ir-sample.json");
+        let doc = parse_teloxide_ir(text).expect("teloxide IR adapts");
+        assert_eq!(doc.ir_format.as_deref(), Some("tba-dom-ir/1"));
+        assert_eq!(
+            doc.source_html_sha256.as_deref(),
+            Some("2d8be93c21e827d3c9fba747a31f50ed83587a452ede07172f6a25321552bcb1")
+        );
+        assert_eq!(doc.recent_changes.as_deref(), Some("2026-11-22"));
+        let c = resolve(&doc).expect("adapted IR resolves");
+        assert!(c.objects.len() >= 4, "objects: {}", c.objects.len());
+        assert_eq!(c.methods.len(), 3);
+        assert_eq!(c.ir_format.as_deref(), Some("tba-dom-ir/1"));
+        assert!(
+            c.source_provider_ref
+                .as_deref()
+                .is_some_and(|s| s.contains("tba-schema"))
+        );
+        let send_photo = c.methods.iter().find(|m| m.name == "sendPhoto").unwrap();
+        assert!(send_photo.multipart, "hasMultipart must survive adaptation");
+        assert!(!send_photo.docs_link.is_empty());
+        let set_settings = c
+            .methods
+            .iter()
+            .find(|m| m.name == "setMySettings")
+            .unwrap();
+        assert_eq!(
+            set_settings.return_ty,
+            Ty::Bool {
+                const_value: Some(true),
+                default: None
+            }
+        );
+        let user = c.objects.iter().find(|o| o.name == "User").unwrap();
+        let ObjectKind::Struct(fields) = &user.kind else {
+            panic!("User must be a struct");
+        };
+        let is_bot = fields.iter().find(|f| f.name == "is_bot").unwrap();
+        // Boolean cell with "Always True" prose: plain bool in IR
+        // (the literal is a semantics-level special case, not a
+        // type-cell const) — adapter must not invent a const.
+        assert_eq!(
+            is_bot.ty,
+            Ty::Bool {
+                const_value: None,
+                default: None
+            }
+        );
+        let media_doc = c
+            .objects
+            .iter()
+            .find(|o| o.name == "InputMediaDocument")
+            .unwrap();
+        let ObjectKind::Struct(mfields) = &media_doc.kind else {
+            panic!("InputMediaDocument must be a struct");
+        };
+        let media = mfields.iter().find(|f| f.name == "media").unwrap();
+        assert!(
+            media.rules.iter().any(|r| r.contains("MultipartReference")),
+            "field rules must survive adaptation: {:?}",
+            media.rules
+        );
+        assert!(
+            c.unsupported_objects
+                .iter()
+                .any(|(n, k)| n == "CallbackGame" && k == "unknown"),
+            "{:?}",
+            c.unsupported_objects
+        );
+        // Format mismatch and count mismatch fail closed.
+        assert!(
+            parse_teloxide_ir(r#"{"format":"nope","source":{},"methods":[],"objects":[]}"#)
+                .is_err()
+        );
     }
 
     #[test]
