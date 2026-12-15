@@ -92,6 +92,7 @@ fn method_parts(m: &super::Method, force_bci: bool) -> (String, String, String) 
 
 /// Generate `src/requests/requester.rs` with the `requester_methods`
 /// block replaced (post-rustfmt contents).
+#[allow(clippy::format_collect)]
 pub fn generate_requester_methods_contents(
     schema: &Schema,
     existing_requester_rs: &str,
@@ -129,6 +130,7 @@ fn {method} {generics} (&self, {args}) -> Self::{Method}{where_clause};
 
 /// Generate `src/local_macros.rs` with the
 /// `requester_forward_at_method` block replaced (post-rustfmt).
+#[allow(clippy::format_collect)]
 pub fn generate_requester_forward_contents(
     schema: &Schema,
     existing_local_macros_rs: &str,
