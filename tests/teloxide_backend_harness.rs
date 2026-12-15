@@ -106,6 +106,19 @@ fn teloxide_generated_files_match_tree() {
     if ours_forward != existing_macros {
         diffs.push("src/local_macros.rs".to_string());
     }
+    let expected_types_check = fs::read_to_string(
+        tree.join("crates/teloxide-core/src/codegen/schema_check/rust_types_check_tests.rs"),
+    )
+    .unwrap_or_default();
+    let ours_types_check = tba_schema::teloxide_backend::types_check::generate_types_check_contents(
+        &contract, &rustfmt, &toml,
+    );
+    if ours_types_check != expected_types_check {
+        if let Ok(path) = std::env::var("TBA_DUMP_OURS") {
+            let _ = fs::write(&path, &ours_types_check);
+        }
+        diffs.push("src/codegen/schema_check/rust_types_check_tests.rs".to_string());
+    }
     assert!(
         diffs.is_empty(),
         "generated file diffs vs teloxide tree: {diffs:?}"

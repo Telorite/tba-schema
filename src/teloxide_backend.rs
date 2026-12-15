@@ -154,6 +154,7 @@ pub fn convert_for(ty: &Type) -> Convert {
 
 pub mod payloads;
 pub mod requester;
+pub mod types_check;
 
 // ---------- generation infra (ported from teloxide codegen.rs) ----------
 
