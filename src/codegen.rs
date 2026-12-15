@@ -1230,7 +1230,8 @@ pub trait MultipartPayload: Payload + InputFileCollect {
     /// variants from disk): serialized non-file fields as text (plain
     /// strings unquoted, complex values JSON-encoded; any top-level
     /// string starting with `attach://` is dropped as a presumed file
-    /// reference), then one File part per collected Path/Bytes
+    /// reference — `multipart_body` fails closed unless a collected
+    /// file part carries that attachment name), then one File part per collected Path/Bytes
     /// InputFile under its field path. FileId/Url files ride along as
     /// ordinary text fields.
     fn form_fields(&self) -> Vec<(String, MultipartField)>
@@ -1308,6 +1309,52 @@ pub trait MultipartPayload: Payload + InputFileCollect {
                 && data
                     .windows(marker.len())
                     .any(|w| w == marker)
+        }
+        // Fail closed on unresolved attach:// references: every
+        // whole-string `attach://<name>` value anywhere in the
+        // serialized payload (top-level or nested in JSON text
+        // parts) must match a collected Path/Bytes file part by
+        // attachment name. String-typed media fields (e.g.
+        // InputMedia*.media) can carry attach:// references the
+        // collector cannot originate; without this check they
+        // would vanish from text parts or dangle silently.
+        {
+            fn collect_attach_refs(v: &serde_json::Value, out: &mut Vec<String>) {
+                match v {
+                    serde_json::Value::String(s) if s.starts_with("attach://") => {
+                        out.push(s["attach://".len()..].to_string())
+                    }
+                    serde_json::Value::Array(items) => {
+                        for i in items {
+                            collect_attach_refs(i, out);
+                        }
+                    }
+                    serde_json::Value::Object(map) => {
+                        for val in map.values() {
+                            collect_attach_refs(val, out);
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            let fields = self.form_fields();
+            let mut file_names: Vec<String> = Vec::new();
+            for (_, part) in &fields {
+                if let MultipartField::File(f) = part {
+                    if let Some(n) = f.attachment_name() {
+                        file_names.push(n);
+                    }
+                }
+            }
+            let mut refs = Vec::new();
+            if let Ok(v) = serde_json::to_value(self) {
+                collect_attach_refs(&v, &mut refs);
+            }
+            for r in refs {
+                if !file_names.iter().any(|n| n == &r) {
+                    return Err(invalid("unresolved attach:// reference"));
+                }
+            }
         }
         let mut body = Vec::new();
         for (name, part) in self.form_fields() {

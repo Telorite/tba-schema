@@ -323,4 +323,49 @@ fn generated_sdk_compiles_on_full_pinned_ir() {
         String::from_utf8_lossy(&output.stdout),
         String::from_utf8_lossy(&output.stderr)
     );
+    // Runtime wire behaviour in the generated crate: attach://
+    // references fail closed unless a collected file part carries
+    // the attachment name (no silent loss of String-typed refs).
+    let tests_dir = sdk.join("tests");
+    std::fs::create_dir_all(&tests_dir).unwrap();
+    std::fs::write(
+        tests_dir.join("attach_refs.rs"),
+        r#"
+use tba_generated_sdk::*;
+
+#[test]
+fn unresolved_attach_ref_fails_closed() {
+    let payload = SendPhoto::new(SendPhotoPhoto::V1("attach://nope.png".to_string()));
+    let err = payload.multipart_body("boundary42").unwrap_err();
+    assert_eq!(err.to_string(), "unresolved attach:// reference");
+}
+
+#[test]
+fn resolved_attach_ref_renders_file_part() {
+    let payload = SendPhoto::new(SendPhotoPhoto::InputFile(InputFile::bytes(
+        "pic.png",
+        b"abc".to_vec(),
+    )));
+    let body = payload.multipart_body("boundary42").expect("matched attach ref renders");
+    let text = String::from_utf8_lossy(&body);
+    assert!(text.contains("filename=\"pic.png\""), "{text}");
+    assert!(!text.contains("attach://pic.png"), "ref must not ride as text: {text}");
+}
+"#,
+    )
+    .unwrap();
+    let output = Command::new("cargo")
+        .args(["test", "--offline", "--manifest-path"])
+        .arg(sdk.join("Cargo.toml"))
+        .env("CARGO_NET_OFFLINE", "true")
+        .env("CARGO_TARGET_DIR", &target_dir)
+        .env("TMPDIR", &target_dir)
+        .output()
+        .expect("cargo test generated SDK attach refs");
+    assert!(
+        output.status.success(),
+        "generated SDK attach:// runtime test must pass\nstdout: {}\nstderr: {}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
 }

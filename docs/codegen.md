@@ -222,10 +222,14 @@ Expressiveness gaps found while building the first backend:
   fields as `Text` (strings unquoted, complex values JSON-encoded) and
   one `File` part per collected Path/Bytes file under its
   dotted/indexed field path (`photo`, `album.files[2]`); FileId/Url
-  files ride as ordinary text fields. Any top-level serialized string
-  starting with `attach://` is dropped from the text parts (it is
-  expected to be a file reference; String-typed media fields therefore
-  lose `attach://` values entirely — see the limitation below).
+  files ride as ordinary text fields. Top-level serialized strings
+  starting with `attach://` are dropped from the text parts because
+  the corresponding file part carries the bytes; `multipart_body`
+  then fails closed (`unresolved attach:// reference`) unless every
+  `attach://` reference anywhere in the serialized payload matches
+  a collected file part by attachment name — String-typed media
+  references that no collector originates surface as an error
+  instead of vanishing (see below).
   `multipart_body(boundary)` renders those parts as a byte-level
   multipart/form-data body (reading Path variants from disk; file
   names are the sanitized attachment basenames; failing closed on
@@ -237,7 +241,10 @@ Expressiveness gaps found while building the first backend:
   `InputFile`-typed positions only: media fields the IR types as plain
   `String` (e.g. `InputMedia*.media`, which may still carry
   `attach://` references at runtime) are not collected — an IR typing
-  limitation, recorded here rather than guessed around. Known remaining
+  limitation. Such references now fail closed in `multipart_body`
+  (unresolved attach:// reference) instead of being silently dropped
+  or dangling; to attach bytes, use the `InputFile`-typed positions.
+  Known remaining
   differences: 4 untagged unions without a uniform discriminator,
   placeholder types for the 9 remaining unknown-kind objects.
 
