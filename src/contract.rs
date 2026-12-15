@@ -36,19 +36,26 @@ pub struct DocumentedIr {
 
 /// One extractor diagnostic in the documented-IR envelope. The
 /// producer always emits all four keys (`kind`, `owner`, `field`,
-/// `message`); missing keys default to empty rather than failing the
-/// whole parse, unknown keys are rejected by the strict schema.
+/// `message`) and all four are required: an entry missing any of
+/// them (including an empty `{}`) is rejected by the strict schema.
 #[derive(Debug, Deserialize, Serialize, Clone, PartialEq, Eq, Default)]
 #[serde(deny_unknown_fields)]
 pub struct DocDiagnostic {
-    #[serde(default)]
     pub kind: String,
-    #[serde(default)]
     pub owner: String,
-    #[serde(default)]
     pub field: String,
-    #[serde(default)]
     pub message: String,
+}
+
+/// One documentation link carried on methods/objects/fields.
+/// Both keys are producer-emitted and required; unknown keys are
+/// rejected. Links are descriptive metadata: accepted by the strict
+/// schema, not carried into the resolved contract.
+#[derive(Debug, Deserialize, Serialize, Clone, PartialEq, Eq, Default)]
+#[serde(deny_unknown_fields)]
+pub struct DocLink {
+    pub text: String,
+    pub href: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -62,7 +69,7 @@ pub struct DocMethod {
     #[serde(default)]
     pub docs_link: String,
     #[serde(default)]
-    pub links: Vec<serde_json::Value>,
+    pub links: Vec<DocLink>,
     #[serde(default, rename = "hasMultipart")]
     pub multipart: bool,
     #[serde(default)]
@@ -82,7 +89,7 @@ pub struct DocField {
     #[serde(default)]
     pub description_md: String,
     #[serde(default)]
-    pub links: Vec<serde_json::Value>,
+    pub links: Vec<DocLink>,
     #[serde(rename = "type", default)]
     pub ty: Option<DocType>,
 }
@@ -98,7 +105,7 @@ pub struct DocObject {
     #[serde(default)]
     pub docs_link: String,
     #[serde(default)]
-    pub links: Vec<serde_json::Value>,
+    pub links: Vec<DocLink>,
     #[serde(default, rename = "string_alternative")]
     pub string_alternative: bool,
     pub data: DocData,
@@ -141,8 +148,11 @@ pub struct DocType {
     pub max_len: Option<serde_json::Value>,
     #[serde(default)]
     pub one_of: Vec<serde_json::Value>,
+    /// Literal constraint: a string for `kind: "string"`, a bool for
+    /// `kind: "bool"` (the `True` cell). Typed per-kind at lowering;
+    /// a wrong JSON type is diagnosed and dropped there.
     #[serde(default, rename = "const")]
-    pub const_value: Option<String>,
+    pub const_value: Option<serde_json::Value>,
     #[serde(default)]
     pub items: Option<DocItems>,
 }
@@ -152,6 +162,13 @@ pub struct DocType {
 #[derive(Debug, Clone, PartialEq)]
 pub enum Ty {
     Bool {
+        /// Literal constraint from a `True`/`False` type cell:
+        /// when present, the value is exactly this. Distinct from
+        /// `default`, which only fills absence. Invariant after
+        /// lowering: `const_value.is_some()` implies
+        /// `default.is_none()` (a conflicting default is diagnosed
+        /// and dropped; an agreeing one is redundant and dropped).
+        const_value: Option<bool>,
         default: Option<bool>,
     },
     Int {
@@ -325,6 +342,18 @@ fn lower_type(
             t.kind
         ));
     }
+    if depth > 0 && t.default.is_some() && matches!(t.kind.as_str(), "bool" | "integer" | "string")
+    {
+        // A scalar default nested inside an array/or item type is
+        // counted in `defaults` but emission cannot lower it (no
+        // Default impl carries item defaults; object fields never
+        // carry defaults). Diagnose the loss instead of dropping
+        // it silently; the value stays in the resolved type.
+        diagnostics.push(format!(
+            "{owner}: nested default on {} type is not lowered by emission, dropped",
+            t.kind
+        ));
+    }
     // Wrong-slot data (e.g. `min` on a string, `items` on an integer)
     // is diagnosed and dropped; its subtrees are still walked for
     // references so a dangling ref hidden there still fails resolve.
@@ -332,7 +361,7 @@ fn lower_type(
         "bool" => wrong_slots(
             t,
             &[
-                "name", "min", "max", "min_len", "max_len", "one_of", "const", "items",
+                "name", "min", "max", "min_len", "max_len", "one_of", "items",
             ],
         ),
         "integer" => wrong_slots(t, &["name", "min_len", "max_len", "const", "items"]),
@@ -378,7 +407,17 @@ fn lower_type(
     }
     match t.kind.as_str() {
         "bool" => {
-            let default = match &t.default {
+            let const_value = match &t.const_value {
+                None => None,
+                Some(serde_json::Value::Bool(b)) => Some(*b),
+                Some(other) => {
+                    diagnostics.push(format!(
+                        "{owner}: bool const has wrong JSON type {other}, dropped"
+                    ));
+                    None
+                }
+            };
+            let mut default = match &t.default {
                 None => None,
                 Some(serde_json::Value::Bool(b)) => Some(*b),
                 Some(other) => {
@@ -389,7 +428,20 @@ fn lower_type(
                     None
                 }
             };
-            Ty::Bool { default }
+            if let (Some(c), Some(d)) = (const_value, default) {
+                if c != d {
+                    diagnostics.push(format!(
+                        "{owner}: bool default {d} contradicts const {c}, dropped"
+                    ));
+                }
+                // Agreeing default is redundant next to the const;
+                // either way the const wins and default is dropped.
+                default = None;
+            }
+            Ty::Bool {
+                const_value,
+                default,
+            }
         }
         "integer" => {
             let mut literals = Vec::new();
@@ -513,7 +565,19 @@ fn lower_type(
                     }
                 }
             }
-            if let (Some(c), Some(d)) = (&t.const_value, &default) {
+            let raw_const: Option<String> = match &t.const_value {
+                None => None,
+                Some(v) => match v.as_str() {
+                    Some(s) => Some(s.to_string()),
+                    None => {
+                        diagnostics.push(format!(
+                            "{owner}: string const has wrong JSON type {v}, dropped"
+                        ));
+                        None
+                    }
+                },
+            };
+            if let (Some(c), Some(d)) = (&raw_const, &default) {
                 if c != d {
                     diagnostics.push(format!(
                         "{owner}: string default {d:?} contradicts const {c:?}, dropped"
@@ -566,7 +630,7 @@ fn lower_type(
             // not cloned unconditionally: a const outside the one_of
             // set is dropped; a const definitely outside the surviving
             // length bounds drops the bounds (mirroring one_of entries).
-            let mut const_value = t.const_value.clone();
+            let mut const_value = raw_const;
             if let Some(c) = &const_value {
                 if !one_of.is_empty() && !one_of.iter().any(|x| x == c) {
                     diagnostics.push(format!(
@@ -692,6 +756,8 @@ const TRAIT_NAMES: &[&str] = &[
     "Transport",
     "Client",
     "CallError",
+    "True",
+    "False",
 ];
 
 /// Type names that would shadow Rust prelude items or names the
@@ -881,11 +947,17 @@ fn collect_counts(
             const_value: Some(_),
             ..
         } => *const_fields += 1,
+        Ty::Bool {
+            const_value: Some(_),
+            ..
+        } => *const_fields += 1,
         Ty::Int { literals, .. } if !literals.is_empty() => *int_literal_sets += 1,
         _ => {}
     }
     match ty {
-        Ty::Bool { default: Some(_) }
+        Ty::Bool {
+            default: Some(_), ..
+        }
         | Ty::Int {
             default: Some(_), ..
         }
@@ -1098,7 +1170,10 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
                                 .filter_map(|f| {
                                     let t = f.ty.as_ref()?;
                                     if t.kind == "string" {
-                                        t.const_value.as_ref().map(|c| (f.name.clone(), c.clone()))
+                                        t.const_value
+                                            .as_ref()
+                                            .and_then(|c| c.as_str())
+                                            .map(|c| (f.name.clone(), c.to_string()))
                                     } else {
                                         None
                                     }
@@ -1277,6 +1352,23 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
         Ok(contract)
     } else {
         Err(errors)
+    }
+}
+
+/// Strict-mode resolve: the research lowering (`resolve`) diagnoses
+/// and drops incoherent/dropped-slot data so a backend can still be
+/// generated for exploration. Strict mode is the release gate: any
+/// diagnostic (dropped bounds/defaults, wrong-slot data, nested
+/// defaults, unsupported kinds) fails validation instead of silently
+/// widening the accepted value set.
+pub fn resolve_strict(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
+    match resolve(doc) {
+        Ok(contract) if !contract.diagnostics.is_empty() => Err(contract
+            .diagnostics
+            .iter()
+            .map(|d| format!("strict: {d}"))
+            .collect()),
+        other => other,
     }
 }
 
@@ -1932,6 +2024,183 @@ mod tests {
                 "bogus key at {level} level must be rejected"
             );
         }
+    }
+
+    #[test]
+    fn bool_const_and_default_stay_separate() {
+        // True cell: const only, no default.
+        let c = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[
+              {"name":"b","required":true,"type":{"kind":"bool","const":true}}
+            ]}}]}"#,
+        ))
+        .expect("resolve");
+        let ObjectKind::Struct(fields) = &c.objects[0].kind else {
+            panic!("expected struct");
+        };
+        assert_eq!(
+            fields[0].ty,
+            Ty::Bool {
+                const_value: Some(true),
+                default: None
+            }
+        );
+        assert_eq!(c.const_fields, 1);
+        // True + agreeing default: const kept, redundant default dropped.
+        let c = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[
+              {"name":"b","required":false,"type":{"kind":"bool","const":true,"default":true}}
+            ]}}]}"#,
+        ))
+        .expect("resolve");
+        let ObjectKind::Struct(fields) = &c.objects[0].kind else {
+            panic!("expected struct");
+        };
+        assert_eq!(
+            fields[0].ty,
+            Ty::Bool {
+                const_value: Some(true),
+                default: None
+            }
+        );
+        assert!(
+            !c.diagnostics
+                .iter()
+                .any(|d| d.contains("contradicts const")),
+            "{:?}",
+            c.diagnostics
+        );
+        // True + conflicting default false: diagnosed, const kept.
+        let c = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[
+              {"name":"b","required":false,"type":{"kind":"bool","const":true,"default":false}}
+            ]}}]}"#,
+        ))
+        .expect("resolve");
+        assert!(
+            c.diagnostics
+                .iter()
+                .any(|d| d.contains("bool default false contradicts const true")),
+            "{:?}",
+            c.diagnostics
+        );
+        let ObjectKind::Struct(fields) = &c.objects[0].kind else {
+            panic!("expected struct");
+        };
+        assert_eq!(
+            fields[0].ty,
+            Ty::Bool {
+                const_value: Some(true),
+                default: None
+            }
+        );
+        // Wrong-typed const (string on bool): diagnosed and dropped.
+        let c = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[
+              {"name":"b","required":true,"type":{"kind":"bool","const":"yes"}}
+            ]}}]}"#,
+        ))
+        .expect("resolve");
+        assert!(
+            c.diagnostics
+                .iter()
+                .any(|d| d.contains("bool const has wrong JSON type")),
+            "{:?}",
+            c.diagnostics
+        );
+        // Nested bool const inside or/array items survives lowering.
+        let c = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[
+              {"name":"b","required":true,"type":{"kind":"or","items":[{"kind":"bool","const":true},{"kind":"string"}]}},
+              {"name":"c","required":true,"type":{"kind":"array","items":{"kind":"bool","const":true}}}
+            ]}}]}"#,
+        ))
+        .expect("resolve");
+        let ObjectKind::Struct(fields) = &c.objects[0].kind else {
+            panic!("expected struct");
+        };
+        assert!(matches!(
+            &fields[0].ty,
+            Ty::Or(items) if matches!(items[0], Ty::Bool { const_value: Some(true), default: None })
+        ));
+        assert!(matches!(
+            &fields[1].ty,
+            Ty::Array(inner) if matches!(&**inner, Ty::Bool { const_value: Some(true), default: None })
+        ));
+    }
+
+    #[test]
+    fn strict_mode_rejects_diagnosed_lowering() {
+        // Research lowering drops the incoherent default with a
+        // diagnostic; strict mode must fail instead.
+        let incoherent = doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[
+              {"name":"x","required":false,"type":{"kind":"integer","one_of":[1,2],"default":999}}
+            ]}}]}"#,
+        );
+        let research = resolve(&incoherent).expect("research lowering proceeds");
+        assert!(!research.diagnostics.is_empty());
+        let err = resolve_strict(&incoherent).expect_err("strict must fail");
+        assert!(
+            err.iter()
+                .any(|e| e.contains("strict:") && e.contains("not in one_of set")),
+            "{err:?}"
+        );
+        // Nested default inside array items is diagnosed at resolve.
+        let c = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[
+              {"name":"xs","required":true,"type":{"kind":"array","items":{"kind":"integer","default":7}}}
+            ]}}]}"#,
+        ))
+        .expect("resolve");
+        assert!(
+            c.diagnostics
+                .iter()
+                .any(|d| d.contains("nested default on integer type")),
+            "{:?}",
+            c.diagnostics
+        );
+        assert!(resolve_strict(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[
+              {"name":"xs","required":true,"type":{"kind":"array","items":{"kind":"integer","default":7}}}
+            ]}}]}"#
+        ))
+        .is_err());
+    }
+
+    #[test]
+    fn links_are_typed_and_diagnostic_fields_required() {
+        let parsed = doc(
+            r#"{"version":"0","methods":[{"name":"getMe","links":[{"text":"getMe","href":"getme"}],"return_type":{"kind":"bool"},"args":[]}],"objects":[]}"#,
+        );
+        assert_eq!(parsed.methods[0].links.len(), 1);
+        assert_eq!(parsed.methods[0].links[0].text, "getMe");
+        assert_eq!(parsed.methods[0].links[0].href, "getme");
+        // Unknown key inside a link entry: rejected.
+        assert!(
+            serde_json::from_str::<DocumentedIr>(
+                r#"{"version":"0","methods":[{"name":"getMe","links":[{"text":"x","href":"y","bogus":1}],"return_type":{"kind":"bool"},"args":[]}],"objects":[]}"#
+            )
+            .is_err()
+        );
+        // Missing href: rejected.
+        assert!(
+            serde_json::from_str::<DocumentedIr>(
+                r#"{"version":"0","methods":[{"name":"getMe","links":[{"text":"x"}],"return_type":{"kind":"bool"},"args":[]}],"objects":[]}"#
+            )
+            .is_err()
+        );
+        // Diagnostic entries require all four fields; {} is invalid.
+        assert!(
+            serde_json::from_str::<DocumentedIr>(
+                r#"{"version":"0","diagnostics":[{}],"methods":[],"objects":[]}"#
+            )
+            .is_err()
+        );
+        assert!(serde_json::from_str::<DocumentedIr>(
+            r#"{"version":"0","diagnostics":[{"kind":"k","owner":"o","field":"f"}],"methods":[],"objects":[]}"#
+        )
+        .is_err());
     }
 
     #[test]

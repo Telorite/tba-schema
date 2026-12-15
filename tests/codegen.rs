@@ -2,6 +2,19 @@
 use std::path::PathBuf;
 use std::process::Command;
 
+fn run_codegen_strict(input: &str, out: &std::path::Path) -> std::process::Output {
+    Command::new(env!("CARGO_BIN_EXE_tba-codegen"))
+        .args([
+            "--strict",
+            "--input",
+            input,
+            "--out",
+            &out.to_string_lossy(),
+        ])
+        .output()
+        .expect("run tba-codegen --strict")
+}
+
 fn run_codegen(input: &str, out: &std::path::Path) -> std::process::Output {
     Command::new(env!("CARGO_BIN_EXE_tba-codegen"))
         .args(["--input", input, "--out", &out.to_string_lossy()])
@@ -146,4 +159,103 @@ fn codegen_accepts_pinned_documented_ir_unchanged() {
     ] {
         assert!(lib1.contains(needle), "missing {needle}");
     }
+    // True-cell returns lower to the literal True type, not bool.
+    assert!(
+        lib1.contains("pub type SetMySettingsReturn = True;"),
+        "True return lowered"
+    );
+    assert!(lib1.contains("pub struct True;"), "True type definition");
+}
+
+#[test]
+fn strict_mode_rejects_incoherent_ir_that_research_lowering_accepts() {
+    let dir: PathBuf = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(format!(
+        "target/test-tmp/codegen-strict-{}",
+        std::process::id()
+    ));
+    std::fs::create_dir_all(&dir).unwrap();
+    let bad = dir.join("incoherent.json");
+    std::fs::write(
+        &bad,
+        r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[
+          {"name":"x","required":false,"type":{"kind":"integer","one_of":[1,2],"default":999}}
+        ]}}]}"#,
+    )
+    .unwrap();
+    // Research lowering: succeeds with a diagnostic.
+    let o = run_codegen(&bad.to_string_lossy(), &dir.join("research-out"));
+    assert!(
+        o.status.success(),
+        "research: {}",
+        String::from_utf8_lossy(&o.stderr)
+    );
+    // Strict gate: exit 2, no output contract accepted.
+    let o = run_codegen_strict(&bad.to_string_lossy(), &dir.join("strict-out"));
+    assert_eq!(
+        o.status.code(),
+        Some(2),
+        "stderr: {}",
+        String::from_utf8_lossy(&o.stderr)
+    );
+    assert!(
+        String::from_utf8_lossy(&o.stderr).contains("strict:"),
+        "stderr: {}",
+        String::from_utf8_lossy(&o.stderr)
+    );
+    // Clean IR passes strict.
+    let good = dir.join("clean.json");
+    std::fs::write(
+        &good,
+        r#"{"version":"0","methods":[{"name":"getMe","return_type":{"kind":"bool"},"args":[]}],"objects":[]}"#,
+    )
+    .unwrap();
+    let o = run_codegen_strict(&good.to_string_lossy(), &dir.join("clean-out"));
+    assert!(
+        o.status.success(),
+        "strict clean: {}",
+        String::from_utf8_lossy(&o.stderr)
+    );
+}
+
+#[test]
+fn generated_sdk_compiles_on_full_pinned_ir() {
+    // Acceptance: generation alone is not evidence — the generated
+    // crate for the full pinned IR must compile standalone.
+    let manifest = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let input = manifest.join("research/p0/cpp/documented-ir.json");
+    let dir = manifest.join(format!(
+        "target/test-tmp/codegen-sdk-compile-{}",
+        std::process::id()
+    ));
+    let generated = dir.join("generated");
+    let o = run_codegen(&input.to_string_lossy(), &generated);
+    assert!(
+        o.status.success(),
+        "codegen: {}",
+        String::from_utf8_lossy(&o.stderr)
+    );
+    let sdk = dir.join("sdk");
+    let src = sdk.join("src");
+    std::fs::create_dir_all(&src).unwrap();
+    std::fs::copy(generated.join("lib.rs"), src.join("lib.rs")).unwrap();
+    std::fs::write(
+        sdk.join("Cargo.toml"),
+        "[package]\nname = \"tba-generated-sdk\"\nversion = \"0.0.0\"\nedition = \"2021\"\n\n[dependencies]\nserde = { version = \"=1.0.228\", features = [\"derive\"] }\nserde_json = \"=1.0.145\"\n\n[workspace]\n",
+    )
+    .unwrap();
+    let target_dir = dir.join("sdk-target");
+    let output = Command::new("cargo")
+        .args(["check", "--offline", "--manifest-path"])
+        .arg(sdk.join("Cargo.toml"))
+        .env("CARGO_NET_OFFLINE", "true")
+        .env("CARGO_TARGET_DIR", &target_dir)
+        .env("TMPDIR", &target_dir)
+        .output()
+        .expect("cargo check generated SDK");
+    assert!(
+        output.status.success(),
+        "generated SDK must compile on pinned IR\nstdout: {}\nstderr: {}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
 }

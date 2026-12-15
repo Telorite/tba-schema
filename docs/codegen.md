@@ -133,15 +133,30 @@ Expressiveness gaps found while building the first backend:
   `input_diagnostics`) and emitted in `report.json`, so the strict
   schema accepts the pinned Bot API 10.5.0 IR unchanged while still
   rejecting unknown keys at every level. Descriptive metadata
-  (`description_md`, `docs_link`, `links` on methods/objects/fields)
-  is *accepted* by the strict schema but not carried into the
-  resolved contract or report, and keys inside `links` entries
-  (`Vec<Value>`) are not checked. Trimmed fixtures without
+  (`description_md`, `docs_link`, typed `links` on
+  methods/objects/fields) is *accepted* by the strict schema but
+  not carried into the resolved contract or report. Diagnostic
+  entries require all four fields; an entry missing any key is
+  rejected. Trimmed fixtures without
   the envelope fields keep working (`recent_changes: null`, empty
   `input_diagnostics`). The `codegen_accepts_pinned_documented_ir_unchanged`
   integration test pins this against
   `research/p0/cpp/documented-ir.json` itself (426 objects, 194
   methods, two byte-identical runs), not a trimmed fixture.
+- **Bool literals and defaults are separate facts.** A `True` type
+  cell lowers to `{"kind":"bool","const":true}` (generated type
+  `True`, rejecting `false`); a prose default lowers to `"default"`.
+  A default contradicting a `const` is diagnosed and dropped
+  keeping the const; nested defaults inside array/or items are
+  diagnosed at resolve (counted in `defaults`, not lowered).
+- **Research vs strict lowering.** `resolve` (default CLI mode) is
+  the research lowering: incoherent/dropped-slot data is diagnosed
+  and dropped so exploration can proceed. `resolve_strict`
+  (`tba-codegen --strict`) is the release gate: any diagnostic
+  fails validation with exit 2 instead of widening the accepted
+  value set. The pinned IR carries known unsupported-object
+  diagnostics, so it is not strict-clean; strict mode is for
+  inputs claimed complete.
 
 ## Parity status
 
@@ -153,7 +168,8 @@ Expressiveness gaps found while building the first backend:
   declarations changes output order but not the emitted content set.
 - Baseline structural parity is measured by `scripts/codegen_parity.py`
   (report committed at `research/codegen-parity-report.json`, fork commit
-  recorded inside): 403 shared type names, 194/205 fork payloads shared,
+  recorded inside; re-measured 2026-12-15 against teloxide-fork `next`
+  at `f6418318`): 405 shared type names, 194/205 fork payloads shared,
   103 shared types and 11 shared payloads with field-name diffs.
   Categories visible in the baseline: 34 documented objects with no
   top-level fork type (union variants the fork folds into parent enums,
@@ -169,7 +185,9 @@ Expressiveness gaps found while building the first backend:
   No semantic parity claim is made beyond this measured baseline.
   Wire-level payload parity is measured separately by
   `scripts/wire_parity.py` (report at
-  `research/wire-parity-report.json`): 41 incidents over the 194 shared
+  `research/wire-parity-report.json`, re-measured 2026-12-15 against
+  teloxide-fork `next` at `f6418318` — the incident set is identical
+  to the previous `bdffaf8` baseline): 41 incidents over the 194 shared
   payloads — 11 fork payloads with no IR method (either-or `*Inline`
   splits and renames such as `KickChatMember`), 9 generated-only wire
   fields and 21 required/optional mismatches concentrated in the

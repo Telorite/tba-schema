@@ -216,6 +216,7 @@
     },
     "ExternalReplyInfo": {
       "only_fork": [
+        "api_kwargs",
         "kind"
       ],
       "only_generated": [
@@ -1051,10 +1052,10 @@
       ]
     }
   },
-  "fork_commit": "bdffaf8fca9c1d3d1c88938492def6ac44c2eea0",
+  "fork_commit": "f64183183897a34fc5a7af8c29db7eac52f27b53",
   "fork_payloads": 205,
-  "fork_types": 608,
-  "generated_defs": 1079,
+  "fork_types": 612,
+  "generated_defs": 1081,
   "generated_return_aliases": [
     "AddStickerToSetReturn",
     "AnswerCallbackQueryReturn",
@@ -1303,7 +1304,7 @@
   "payloads_only_in_generated": [],
   "scope": "structural name/field parity baseline: generated SDK vs teloxide-fork public API surface (not wire semantics)",
   "shared_payload_names": 194,
-  "shared_type_names": 403,
+  "shared_type_names": 405,
   "types_only_in_fork": [
     "AddedUserId",
     "Administrator",
@@ -1353,8 +1354,9 @@
     "EncryptedPassportElementUtilityBill",
     "EntityParseError",
     "EntityRangeError",
+    "ExternalReplyInfoApiKwargs",
     "ExternalReplyInfoKind",
-    "False",
+    "FileDownloadPathError",
     "FileId",
     "FileMeta",
     "FileUniqueId",
@@ -1478,6 +1480,7 @@
     "QuarantinedUpdate",
     "Recipient",
     "ReplyMarkup",
+    "ReportedUpdate",
     "RequestId",
     "Restricted",
     "Rgb",
@@ -1502,13 +1505,13 @@
     "TransactionPartnerUserKind",
     "TransactionPartnerUserPaidMediaPayment",
     "TransactionPartnerUserPremiumPurchase",
-    "True",
     "UniqueGiftOrigin",
     "UnknownMessageContent",
     "UntilDate",
     "UpdateId",
     "UpdateKind",
     "UserId",
+    "UserIdOutOfChatRange",
     "Utf16OffsetMap"
   ],
   "types_only_in_generated": [

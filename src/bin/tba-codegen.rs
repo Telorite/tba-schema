@@ -8,7 +8,7 @@
 use clap::Parser;
 use std::path::PathBuf;
 use std::process::ExitCode;
-use tba_schema::contract::{DocumentedIr, resolve};
+use tba_schema::contract::{DocumentedIr, resolve, resolve_strict};
 
 #[derive(Parser)]
 #[command(
@@ -22,6 +22,11 @@ struct Args {
     /// Output directory (created if missing)
     #[arg(long)]
     out: PathBuf,
+    /// Strict release gate: any contract diagnostic (dropped or
+    /// incoherent data) fails with exit 2 instead of being reported
+    /// while generation proceeds (research lowering).
+    #[arg(long)]
+    strict: bool,
 }
 
 fn main() -> ExitCode {
@@ -40,7 +45,11 @@ fn main() -> ExitCode {
             return ExitCode::from(2);
         }
     };
-    let contract = match resolve(&doc) {
+    let contract = match if args.strict {
+        resolve_strict(&doc)
+    } else {
+        resolve(&doc)
+    } {
         Ok(c) => c,
         Err(errors) => {
             for e in &errors {

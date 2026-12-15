@@ -291,6 +291,14 @@ impl Lower {
 
     fn lower(&mut self, ty: &Ty, owner: Option<&str>, ctx_name: &str) -> RsType {
         match ty {
+            Ty::Bool {
+                const_value: Some(true),
+                ..
+            } => RsType::Named("True".to_string()),
+            Ty::Bool {
+                const_value: Some(false),
+                ..
+            } => RsType::Named("False".to_string()),
             Ty::Bool { .. } => RsType::Named("bool".to_string()),
             Ty::Int { literals, .. } if !literals.is_empty() => {
                 let mut dedup: Vec<i64> = Vec::new();
@@ -399,7 +407,7 @@ fn serde_attrs(field: &Field, payload: bool) -> String {
 /// inside array/or types (which emission cannot lower).
 fn ty_has_any_default(ty: &Ty) -> bool {
     match ty {
-        Ty::Bool { default } => default.is_some(),
+        Ty::Bool { default, .. } => default.is_some(),
         Ty::Int { default, .. } => default.is_some(),
         Ty::Str { default, .. } => default.is_some(),
         Ty::Array(inner) => ty_has_any_default(inner),
@@ -410,7 +418,9 @@ fn ty_has_any_default(ty: &Ty) -> bool {
 
 fn default_literal(field: &Field, lowered: &RsType, lower: &Lower) -> Option<String> {
     let literal = match &field.ty {
-        Ty::Bool { default: Some(b) } => Some(b.to_string()),
+        Ty::Bool {
+            default: Some(b), ..
+        } => Some(b.to_string()),
         Ty::Int {
             default: Some(v),
             literals,
@@ -597,6 +607,61 @@ impl<'de> serde::Deserialize<'de> for InputFile {
 
 "#;
 
+const BOOL_CONST_CODE: &str = r#"/// Literal `true` returned by methods whose documented result type
+/// is exactly `True`. Deserialization accepts only `true`.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub struct True;
+
+impl serde::Serialize for True {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(true)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for True {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        struct Visitor;
+        impl serde::de::Visitor<'_> for Visitor {
+            type Value = True;
+            fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+                f.write_str("true")
+            }
+            fn visit_bool<E: serde::de::Error>(self, v: bool) -> Result<True, E> {
+                if v { Ok(True) } else { Err(E::custom("expected true")) }
+            }
+        }
+        deserializer.deserialize_bool(Visitor)
+    }
+}
+
+/// Literal `false` result type. Deserialization accepts only `false`.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub struct False;
+
+impl serde::Serialize for False {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(false)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for False {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        struct Visitor;
+        impl serde::de::Visitor<'_> for Visitor {
+            type Value = False;
+            fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+                f.write_str("false")
+            }
+            fn visit_bool<E: serde::de::Error>(self, v: bool) -> Result<False, E> {
+                if v { Err(E::custom("expected false")) } else { Ok(False) }
+            }
+        }
+        deserializer.deserialize_bool(Visitor)
+    }
+}
+
+"#;
+
 #[derive(Debug, Serialize)]
 pub struct Report {
     pub api_version: String,
@@ -738,6 +803,8 @@ pub fn emit(contract: &Contract) -> EmitOutput {
             "Transport",
             "Client",
             "CallError",
+            "True",
+            "False",
         ]
         .iter()
         .map(|s| s.to_string()),
@@ -840,6 +907,7 @@ pub fn emit(contract: &Contract) -> EmitOutput {
     if input_file_object.is_none() {
         body.push_str(INPUT_FILE_CODE);
     }
+    body.push_str(BOOL_CONST_CODE);
 
     for object in &contract.objects {
         match &object.kind {
@@ -2159,6 +2227,29 @@ mod tests {
         assert!(lib.contains("impl Default for SendBatch"), "{lib}");
         assert_eq!(out.report.defaults_emitted, 1);
         assert_eq!(out.report.payloads_without_default_impl, vec!["SendBatch"]);
+    }
+
+    #[test]
+    fn emit_bool_const_lowers_to_true_literal_type() {
+        // A `True`-cell return must lower to the literal `True`
+        // type (rejects `false`), not to unrestricted `bool`.
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[{"name":"setFlag","return_type":{"kind":"bool","const":true},"args":[
+              {"name":"enabled","required":false,"type":{"kind":"bool","const":true}}
+            ]}],
+            "objects":[{"name":"Info","data":{"kind":"fields","fields":[
+              {"name":"is_bot","required":true,"type":{"kind":"bool","const":true}}
+            ]}}]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let out = emit(&contract);
+        let lib = &out.files[0].1;
+        assert!(lib.contains("pub struct True;"), "{lib}");
+        assert!(lib.contains("pub type SetFlagReturn = True;"), "{lib}");
+        assert!(lib.contains("pub is_bot: True"), "{lib}");
+        assert!(lib.contains("pub enabled: Option<True>"), "{lib}");
+        assert_eq!(out.report.const_fields, 3);
     }
 
     #[test]
