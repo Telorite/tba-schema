@@ -48,6 +48,19 @@ jobs:
         run: cargo build --locked --offline --example _p0_official_suite_oracle
       - name: Run full official Draft 7 gate (offline, pinned lanes)
         run: .venv/bin/python differential/run_official.py --rust-bin target/debug/examples/_p0_official_suite_oracle --report artifacts/official-draft7-report.json
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: Mar2ianen/teloxide-fork
+          ref: be8d14bd5940b0be26fac7a94b94c63302e82d8a
+          path: teloxide-tree
+          persist-credentials: false
+      - name: Teloxide backend byte-parity harness (Schema + generated files)
+        run: |
+          rustup toolchain install nightly-2026-04-01 --profile minimal --component rustfmt
+          export TBA_RUSTFMT="$(rustup which --toolchain nightly-2026-04-01 rustfmt)"
+          export TBA_REQUIRE_PINNED_RUSTFMT=1
+          export TBA_TELOXIDE_TREE="$PWD/teloxide-tree"
+          cargo test --locked --offline --test teloxide_backend_harness -- --nocapture
       - name: Evidence check (typed-evidence gate on committed artifacts)
         run: |
           cargo fetch --locked --manifest-path research/p0/cpp/extractor/Cargo.toml

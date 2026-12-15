@@ -349,7 +349,30 @@ fn resolved_attach_ref_renders_file_part() {
     let body = payload.multipart_body("boundary42").expect("matched attach ref renders");
     let text = String::from_utf8_lossy(&body);
     assert!(text.contains("filename=\"pic.png\""), "{text}");
+    assert!(text.contains("abc"), "file bytes must be in body: {text}");
     assert!(!text.contains("attach://pic.png"), "ref must not ride as text: {text}");
+}
+
+#[test]
+fn nested_unresolved_attach_ref_fails_closed() {
+    // String-typed media inside a JSON text part: the collector
+    // cannot originate this reference, so it must fail closed
+    // instead of dangling inside the media JSON.
+    let photo = InputMediaPhoto {
+        r#type: InputMediaPhotoType::Photo,
+        media: "attach://nope.png".to_string(),
+        caption: None,
+        parse_mode: None,
+        caption_entities: None,
+        show_caption_above_media: None,
+        has_spoiler: None,
+    };
+    let payload = SendMediaGroup::new(
+        SendMediaGroupChatId::V0(7),
+        vec![SendMediaGroupMedia::InputMediaPhoto(photo)],
+    );
+    let err = payload.multipart_body("boundary42").unwrap_err();
+    assert_eq!(err.to_string(), "unresolved attach:// reference");
 }
 "#,
     )

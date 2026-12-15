@@ -1310,6 +1310,7 @@ pub trait MultipartPayload: Payload + InputFileCollect {
                     .windows(marker.len())
                     .any(|w| w == marker)
         }
+        let fields = self.form_fields();
         // Fail closed on unresolved attach:// references: every
         // whole-string `attach://<name>` value anywhere in the
         // serialized payload (top-level or nested in JSON text
@@ -1337,19 +1338,19 @@ pub trait MultipartPayload: Payload + InputFileCollect {
                     _ => {}
                 }
             }
-            let fields = self.form_fields();
             let mut file_names: Vec<String> = Vec::new();
             for (_, part) in &fields {
                 if let MultipartField::File(f) = part {
-                    if let Some(n) = f.attachment_name() {
-                        file_names.push(n);
+                    match f.attachment_name() {
+                        Some(n) => file_names.push(n),
+                        None => return Err(invalid("file has no usable attachment name")),
                     }
                 }
             }
             let mut refs = Vec::new();
-            if let Ok(v) = serde_json::to_value(self) {
-                collect_attach_refs(&v, &mut refs);
-            }
+            let serialized = serde_json::to_value(self)
+                .map_err(|_| invalid("payload serialization failed"))?;
+            collect_attach_refs(&serialized, &mut refs);
             for r in refs {
                 if !file_names.iter().any(|n| n == &r) {
                     return Err(invalid("unresolved attach:// reference"));
@@ -1357,7 +1358,7 @@ pub trait MultipartPayload: Payload + InputFileCollect {
             }
         }
         let mut body = Vec::new();
-        for (name, part) in self.form_fields() {
+        for (name, part) in fields {
             match part {
                 MultipartField::Text(value) => {
                     if contains_marker(value.as_bytes(), marker.as_bytes()) {

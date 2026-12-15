@@ -664,19 +664,6 @@ fn wrong_slots<'a>(t: &DocType, candidates: &[&'a str]) -> Vec<&'a str> {
         .collect()
 }
 
-fn collect_doc_rules(t: &DocType, out: &mut Vec<String>) {
-    out.extend(t.rules.iter().cloned());
-    match &t.items {
-        Some(DocItems::Single(inner)) => collect_doc_rules(inner, out),
-        Some(DocItems::List(list)) => {
-            for i in list {
-                collect_doc_rules(i, out);
-            }
-        }
-        None => {}
-    }
-}
-
 fn lower_type(
     t: &DocType,
     refs: &mut BTreeSet<String>,
@@ -1642,12 +1629,12 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
     for m in &doc.methods {
         let args = lower_fields(&m.args, &mut refs, &mut diagnostics, &m.name, &mut errors);
         if let Some(t) = &m.return_type {
-            let mut return_rules = Vec::new();
-            collect_doc_rules(t, &mut return_rules);
-            if !return_rules.is_empty() {
+            // Top-node return rules only: nested ones are already
+            // diagnosed by lower_type's depth>0 check.
+            if !t.rules.is_empty() {
                 diagnostics.push(format!(
-                    "{}.<return>: rules {return_rules:?} on return type are not carried, dropped",
-                    m.name
+                    "{}.<return>: rules {:?} on return type are not carried, dropped",
+                    m.name, t.rules
                 ));
             }
         }

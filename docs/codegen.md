@@ -226,7 +226,7 @@ Expressiveness gaps found while building the first backend:
   starting with `attach://` are dropped from the text parts because
   the corresponding file part carries the bytes; `multipart_body`
   then fails closed (`unresolved attach:// reference`) unless every
-  `attach://` reference anywhere in the serialized payload matches
+  whole-string `attach://` value anywhere in the serialized payload matches
   a collected file part by attachment name — String-typed media
   references that no collector originates surface as an error
   instead of vanishing (see below).

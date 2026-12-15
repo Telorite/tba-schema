@@ -1,59 +1,100 @@
 // SPDX-License-Identifier: MIT
-//! Byte-parity harness for the teloxide backend skeleton: lowering
-//! the shared Contract (from teloxide's own pinned IR) plus the
-//! typed compatibility profile must reproduce teloxide's `Schema`
-//! exactly (parsed-JSON equality; object key order is not semantic
-//! for `tg_categories`/`md_links` maps).
+//! Byte-parity harness for the teloxide backend: lowering the
+//! shared Contract (from teloxide's own pinned IR) plus the typed
+//! compatibility profile must reproduce teloxide's `Schema` and
+//! generated files exactly. Fixtures are committed under
+//! `tests/fixtures/teloxide/` (see its README for provenance);
+//! env vars `TBA_TELOXIDE_IR` / `TBA_TELOXIDE_OVERRIDES` /
+//! `TBA_TELOXIDE_SCHEMA_GOLDEN` / `TBA_TELOXIDE_TREE` override the
+//! fixture locations for local runs against a teloxide checkout.
 //!
-//! Ignored by default because the full teloxide inputs are large
-//! and live in the teloxide repo; run locally with:
-//!   TBA_TELOXIDE_IR=/path/bot_api_ir.json \
-//!   TBA_TELOXIDE_OVERRIDES=/path/schema_overrides.json \
-//!   TBA_TELOXIDE_SCHEMA_GOLDEN=/path/schema-golden.json \
-//!   cargo test --test teloxide_backend_harness -- --ignored
+//! The generated-files test additionally needs teloxide's pinned
+//! nightly rustfmt (`TBA_RUSTFMT`); without a nightly rustfmt it
+//! skips locally, and CI sets `TBA_REQUIRE_PINNED_RUSTFMT=1` to
+//! make a missing/wrong formatter a hard failure.
 
 use std::fs;
+use std::path::{Path, PathBuf};
+use std::process::Command;
 
-#[test]
-#[ignore = "requires teloxide IR/overrides/golden via env (see file doc)"]
-fn teloxide_backend_schema_matches_teloxide_golden() {
-    let ir_text = fs::read_to_string(std::env::var("TBA_TELOXIDE_IR").unwrap()).unwrap();
-    let overrides_text =
-        fs::read_to_string(std::env::var("TBA_TELOXIDE_OVERRIDES").unwrap()).unwrap();
-    let golden_text =
-        fs::read_to_string(std::env::var("TBA_TELOXIDE_SCHEMA_GOLDEN").unwrap()).unwrap();
+fn fixture_or_env(var: &str, rel: &str) -> String {
+    match std::env::var(var) {
+        Ok(v) => fs::read_to_string(v).unwrap(),
+        Err(_) => {
+            let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(rel);
+            fs::read_to_string(&path).unwrap_or_else(|e| panic!("read {}: {e}", path.display()))
+        }
+    }
+}
 
+fn load_schema() -> (
+    tba_schema::contract::Contract,
+    tba_schema::teloxide_backend::Schema,
+    Vec<String>,
+) {
+    let ir_text = fixture_or_env("TBA_TELOXIDE_IR", "tests/fixtures/teloxide/bot_api_ir.json");
+    let overrides_text = fixture_or_env(
+        "TBA_TELOXIDE_OVERRIDES",
+        "tests/fixtures/teloxide/schema_overrides.json",
+    );
     let doc = tba_schema::contract::parse_teloxide_ir(&ir_text).expect("teloxide IR adapts");
     let contract = tba_schema::contract::resolve(&doc).expect("adapted IR resolves");
     let profile = tba_schema::teloxide_backend::parse_profile(&overrides_text)
         .expect("overrides parse into typed profile");
     let (schema, fallbacks) =
         tba_schema::teloxide_backend::get_schema(&contract, &profile).expect("schema builds");
-    eprintln!("teloxide-backend fallback diagnostics: {}", fallbacks.len());
-
-    let ours: serde_json::Value = serde_json::to_value(&schema).expect("schema serializes");
-    let golden: serde_json::Value = serde_json::from_str(&golden_text).expect("golden parses");
-    assert_eq!(ours, golden, "teloxide Schema mismatch vs teloxide golden");
+    (contract, schema, fallbacks)
 }
 
 #[test]
-#[ignore = "requires teloxide checkout via env (see file doc)"]
+fn teloxide_backend_schema_matches_teloxide_golden() {
+    let (_contract, schema, fallbacks) = load_schema();
+    let golden_text = fixture_or_env(
+        "TBA_TELOXIDE_SCHEMA_GOLDEN",
+        "tests/fixtures/teloxide/schema-golden.json",
+    );
+    let ours: serde_json::Value = serde_json::to_value(&schema).expect("schema serializes");
+    let golden: serde_json::Value = serde_json::from_str(&golden_text).expect("golden parses");
+    assert_eq!(ours, golden, "teloxide Schema mismatch vs teloxide golden");
+    assert!(
+        fallbacks.is_empty(),
+        "no silent fallbacks expected on pinned inputs: {fallbacks:?}"
+    );
+}
+
+#[test]
 fn teloxide_generated_files_match_tree() {
-    // TBA_TELOXIDE_TREE: teloxide checkout whose generated files are
-    // the oracle (origin/next tree). TBA_RUSTFMT: pinned rustfmt
-    // binary (teloxide CI uses nightly-2026-04-01's rustfmt).
-    let tree = std::path::PathBuf::from(std::env::var("TBA_TELOXIDE_TREE").unwrap());
+    let tree_env = std::env::var("TBA_TELOXIDE_TREE").ok();
     let rustfmt = std::env::var("TBA_RUSTFMT").unwrap_or_else(|_| "rustfmt".to_string());
+    let version = Command::new(&rustfmt)
+        .arg("--version")
+        .output()
+        .map(|o| String::from_utf8_lossy(&o.stdout).into_owned())
+        .unwrap_or_default();
+    if !version.contains("nightly") {
+        if std::env::var_os("TBA_REQUIRE_PINNED_RUSTFMT").is_some() {
+            panic!("TBA_REQUIRE_PINNED_RUSTFMT set but rustfmt is not nightly: {version}");
+        }
+        eprintln!(
+            "skipping generated-files parity (rustfmt is not nightly; set TBA_RUSTFMT to teloxide's pinned nightly rustfmt)"
+        );
+        return;
+    }
+    let tree: PathBuf = match tree_env {
+        Some(t) => PathBuf::from(t),
+        None => {
+            // Fall back to the fixture IR's sibling tree layout is not
+            // available in-repo; the tree checkout is required for
+            // expected generated files.
+            if std::env::var_os("TBA_REQUIRE_PINNED_RUSTFMT").is_some() {
+                panic!("TBA_TELOXIDE_TREE is required in this environment");
+            }
+            eprintln!("skipping generated-files parity (TBA_TELOXIDE_TREE unset)");
+            return;
+        }
+    };
     let toml = tree.join("rustfmt.toml");
-    let ir_text = fs::read_to_string(std::env::var("TBA_TELOXIDE_IR").unwrap()).unwrap();
-    let overrides_text =
-        fs::read_to_string(std::env::var("TBA_TELOXIDE_OVERRIDES").unwrap()).unwrap();
-    let doc = tba_schema::contract::parse_teloxide_ir(&ir_text).expect("teloxide IR adapts");
-    let contract = tba_schema::contract::resolve(&doc).expect("adapted IR resolves");
-    let profile = tba_schema::teloxide_backend::parse_profile(&overrides_text)
-        .expect("overrides parse into typed profile");
-    let (schema, _) =
-        tba_schema::teloxide_backend::get_schema(&contract, &profile).expect("schema builds");
+    let (_contract, schema, _) = load_schema();
 
     let mut diffs = Vec::new();
     let expected_setters =
@@ -90,7 +131,7 @@ fn teloxide_generated_files_match_tree() {
             &schema,
             &existing_requester,
             &rustfmt,
-            &toml,
+            &Path::new(&toml),
         );
     if ours_requester != existing_requester {
         diffs.push("src/requests/requester.rs".to_string());
@@ -101,7 +142,7 @@ fn teloxide_generated_files_match_tree() {
         &schema,
         &existing_macros,
         &rustfmt,
-        &toml,
+        &Path::new(&toml),
     );
     if ours_forward != existing_macros {
         diffs.push("src/local_macros.rs".to_string());
@@ -110,6 +151,7 @@ fn teloxide_generated_files_match_tree() {
         tree.join("crates/teloxide-core/src/codegen/schema_check/rust_types_check_tests.rs"),
     )
     .unwrap_or_default();
+    let (contract, _, _) = load_schema();
     let ours_types_check = tba_schema::teloxide_backend::types_check::generate_types_check_contents(
         &contract, &rustfmt, &toml,
     );

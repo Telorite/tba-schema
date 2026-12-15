@@ -313,7 +313,12 @@ pub fn generate_payload_mods_contents(
 // ---------- compatibility profile (typed schema_overrides.json) ----------
 
 #[derive(Debug, Deserialize, Default)]
+#[serde(deny_unknown_fields)]
 pub struct TeloxideProfile {
+    #[serde(default, rename = "_provenance")]
+    pub provenance: Option<serde_json::Value>,
+    #[serde(default)]
+    pub patch_ty: Vec<PatchTyEntry>,
     #[serde(default)]
     pub api_version: ProfileApiVersion,
     #[serde(default)]
@@ -328,9 +333,111 @@ pub struct TeloxideProfile {
     pub doc_patch_link_keys: Vec<String>,
     #[serde(default)]
     pub tg_categories: HashMap<String, String>,
-    // `_provenance` and the `patch_ty` table are provenance mirrors
-    // in the canonical overrides file; patch_ty is applied from the
-    // typed table in patch.rs below (applying both would double-apply).
+    // `_provenance` is documentation only. `patch_ty` is *not*
+    // applied from the profile (applying both tables would
+    // double-apply and panic on the from-type assertion); instead
+    // `validate_profile_patch_ty` cross-checks it against the
+    // hardcoded table in `patch_ty()` so edits to either side are
+    // caught instead of silently diverging.
+}
+
+/// One `patch_ty` entry from the overrides file (method in camelCase).
+#[derive(Debug, Deserialize, Clone, PartialEq)]
+#[serde(deny_unknown_fields)]
+pub struct PatchTyEntry {
+    pub method: String,
+    pub param: String,
+    pub from: Type,
+    pub to: Type,
+}
+
+/// The hardcoded patch table `patch_ty()` applies, expressed in the
+/// overrides file's own terms (camelCase method names).
+fn expected_patch_ty() -> Vec<PatchTyEntry> {
+    let e = |method: &str, param: &str, from: Type, to: Type| PatchTyEntry {
+        method: method.to_string(),
+        param: param.to_string(),
+        from,
+        to,
+    };
+    let opt = |t: Type| Type::Option(Box::new(t));
+    vec![
+        e("setWebhook", "url", Type::String, Type::Url),
+        e(
+            "answerCallbackQuery",
+            "url",
+            opt(Type::String),
+            opt(Type::Url),
+        ),
+        e(
+            "sendInvoice",
+            "photo_url",
+            opt(Type::String),
+            opt(Type::Url),
+        ),
+        e(
+            "sendPoll",
+            "close_date",
+            opt(Type::u64),
+            opt(Type::DateTime),
+        ),
+        e(
+            "banChatMember",
+            "until_date",
+            opt(Type::u64),
+            opt(Type::DateTime),
+        ),
+        e(
+            "kickChatMember",
+            "until_date",
+            opt(Type::u64),
+            opt(Type::DateTime),
+        ),
+        e(
+            "restrictChatMember",
+            "until_date",
+            opt(Type::u64),
+            opt(Type::DateTime),
+        ),
+        e(
+            "approveSuggestedPost",
+            "send_date",
+            opt(Type::u64),
+            opt(Type::DateTime),
+        ),
+        e(
+            "createChatInviteLink",
+            "expire_date",
+            opt(Type::i64),
+            opt(Type::DateTime),
+        ),
+        e(
+            "editChatInviteLink",
+            "expire_date",
+            opt(Type::i64),
+            opt(Type::DateTime),
+        ),
+        e(
+            "setUserEmojiStatus",
+            "emoji_status_expiration_date",
+            opt(Type::i64),
+            opt(Type::DateTime),
+        ),
+    ]
+}
+
+fn validate_profile_patch_ty(profile: &TeloxideProfile) -> Result<(), String> {
+    let mut want = expected_patch_ty();
+    let mut got = profile.patch_ty.clone();
+    let key = |e: &PatchTyEntry| (e.method.clone(), e.param.clone());
+    want.sort_by_key(key);
+    got.sort_by_key(key);
+    if want != got {
+        return Err(format!(
+            "profile patch_ty diverges from hardcoded patch table: profile={got:?} hardcoded={want:?}"
+        ));
+    }
+    Ok(())
 }
 
 #[derive(Debug, Deserialize, Default)]
@@ -553,6 +660,17 @@ pub fn build_schema(
     contract: &Contract,
     profile: &TeloxideProfile,
 ) -> Result<(Schema, Vec<String>), String> {
+    // Profile consistency: a sibling pointer must resolve to a
+    // synthetic method, otherwise descriptions silently fall back.
+    for (mname, ov) in &profile.methods {
+        if let Some(sib) = &ov.sibling {
+            if !profile.synthetic_methods.contains_key(sib) {
+                return Err(format!(
+                    "method {mname}: sibling {sib:?} has no synthetic_methods entry"
+                ));
+            }
+        }
+    }
     let mut fallbacks: Vec<String> = Vec::new();
 
     // Sibling params must match exactly, docs included (ron_check):
@@ -720,6 +838,7 @@ pub fn get_schema(
     contract: &Contract,
     profile: &TeloxideProfile,
 ) -> Result<(Schema, Vec<String>), String> {
+    validate_profile_patch_ty(profile)?;
     let (schema, fallbacks) = build_schema(contract, profile)?;
     let schema = patch_schema(schema);
     let schema = patch_ty(schema);
