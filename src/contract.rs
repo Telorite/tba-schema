@@ -8,25 +8,61 @@
 //! known unsupported object kinds are preserved as explicit
 //! `Unsupported` definitions with diagnostics, never silently dropped.
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 
 // ---------- input (documented IR subset, permissive) ----------
 
 #[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct DocumentedIr {
     pub version: String,
+    /// Date stamp of the `recent_changes` section the extractor read
+    /// (producer-emitted on real IR, e.g. `"2026-11-22"`). Absent on
+    /// trimmed fixtures; carried through resolve, never invented.
+    #[serde(default)]
+    pub recent_changes: Option<String>,
+    /// Extractor diagnostics emitted alongside the IR (producer-side
+    /// boundaries such as facts-on-unsupported-type). Absent on
+    /// trimmed fixtures. Carried through resolve into the report so
+    /// they are not silently dropped at the strict-schema boundary.
+    #[serde(default)]
+    pub diagnostics: Vec<DocDiagnostic>,
     #[serde(default)]
     pub methods: Vec<DocMethod>,
     #[serde(default)]
     pub objects: Vec<DocObject>,
 }
 
+/// One extractor diagnostic in the documented-IR envelope. The
+/// producer always emits all four keys (`kind`, `owner`, `field`,
+/// `message`); missing keys default to empty rather than failing the
+/// whole parse, unknown keys are rejected by the strict schema.
+#[derive(Debug, Deserialize, Serialize, Clone, PartialEq, Eq, Default)]
+#[serde(deny_unknown_fields)]
+pub struct DocDiagnostic {
+    #[serde(default)]
+    pub kind: String,
+    #[serde(default)]
+    pub owner: String,
+    #[serde(default)]
+    pub field: String,
+    #[serde(default)]
+    pub message: String,
+}
+
 #[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct DocMethod {
     pub name: String,
     #[serde(default)]
     pub description: String,
+    #[serde(default)]
+    pub description_md: String,
+    #[serde(default)]
+    pub docs_link: String,
+    #[serde(default)]
+    pub links: Vec<serde_json::Value>,
     #[serde(default, rename = "hasMultipart")]
     pub multipart: bool,
     #[serde(default)]
@@ -36,27 +72,40 @@ pub struct DocMethod {
 }
 
 #[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct DocField {
     pub name: String,
     #[serde(default)]
     pub required: bool,
     #[serde(default)]
     pub description: String,
+    #[serde(default)]
+    pub description_md: String,
+    #[serde(default)]
+    pub links: Vec<serde_json::Value>,
     #[serde(rename = "type", default)]
     pub ty: Option<DocType>,
 }
 
 #[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct DocObject {
     pub name: String,
     #[serde(default)]
     pub description: String,
+    #[serde(default)]
+    pub description_md: String,
+    #[serde(default)]
+    pub docs_link: String,
+    #[serde(default)]
+    pub links: Vec<serde_json::Value>,
     #[serde(default, rename = "string_alternative")]
     pub string_alternative: bool,
     pub data: DocData,
 }
 
 #[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct DocData {
     #[serde(default)]
     pub kind: String,
@@ -74,6 +123,7 @@ pub enum DocItems {
 }
 
 #[derive(Debug, Deserialize, Clone)]
+#[serde(deny_unknown_fields)]
 pub struct DocType {
     #[serde(default)]
     pub kind: String,
@@ -170,6 +220,11 @@ pub struct MethodDef {
 #[derive(Debug, Default)]
 pub struct Contract {
     pub api_version: String,
+    /// Envelope `recent_changes` stamp from the input IR, if present.
+    pub recent_changes: Option<String>,
+    /// Extractor diagnostics carried by the input IR envelope,
+    /// preserved verbatim (order included) for the report.
+    pub input_diagnostics: Vec<DocDiagnostic>,
     pub objects: Vec<ObjectDef>,
     pub methods: Vec<MethodDef>,
     /// Non-fatal boundaries, in deterministic encounter order.
@@ -208,6 +263,51 @@ fn bound_i64(
     }
 }
 
+/// True only when `s` is outside the length bounds under *every*
+/// candidate unit. The IR does not pin the unit of `min_len`/`max_len`
+/// (bytes vs Unicode scalars vs UTF-16 code units — see
+/// `spec/project-v0.1.ru.md` on string length unit), and the three
+/// measures disagree on non-ASCII text (e.g. U+1F600 is 4 bytes,
+/// 2 UTF-16 units, 1 scalar). Byte length alone would falsely drop
+/// conforming non-ASCII defaults/literals; scalar count alone would
+/// falsely keep ones Telegram might reject. So: definitely outside
+/// only when *every* candidate measure (scalars, UTF-16 units, bytes)
+/// falls outside the interval — this also covers a narrow interval
+/// sitting between measures (e.g. U+1F600 at 1/2/4 with
+/// `min_len == max_len == 3` fits no unit). Ambiguous cases keep both
+/// bounds and value.
+fn string_len_definitely_outside(s: &str, min_len: Option<i64>, max_len: Option<i64>) -> bool {
+    let measures = [
+        s.chars().count() as i64,
+        s.encode_utf16().count() as i64,
+        s.len() as i64,
+    ];
+    measures
+        .iter()
+        .all(|n| min_len.is_some_and(|lo| *n < lo) || max_len.is_some_and(|hi| *n > hi))
+}
+
+/// Returns the present-but-irrelevant slots (by JSON key) for this
+/// kind among `candidates`; the caller supplies the per-kind
+/// candidate list.
+fn wrong_slots<'a>(t: &DocType, candidates: &[&'a str]) -> Vec<&'a str> {
+    candidates
+        .iter()
+        .copied()
+        .filter(|s| match *s {
+            "name" => t.name.is_some(),
+            "min" => t.min.is_some(),
+            "max" => t.max.is_some(),
+            "min_len" => t.min_len.is_some(),
+            "max_len" => t.max_len.is_some(),
+            "one_of" => !t.one_of.is_empty(),
+            "const" => t.const_value.is_some(),
+            "items" => t.items.is_some(),
+            _ => false,
+        })
+        .collect()
+}
+
 fn lower_type(
     t: &DocType,
     refs: &mut BTreeSet<String>,
@@ -224,6 +324,57 @@ fn lower_type(
             "{owner}: default on {} type is not carried by the contract, dropped",
             t.kind
         ));
+    }
+    // Wrong-slot data (e.g. `min` on a string, `items` on an integer)
+    // is diagnosed and dropped; its subtrees are still walked for
+    // references so a dangling ref hidden there still fails resolve.
+    let wrong: Vec<&str> = match t.kind.as_str() {
+        "bool" => wrong_slots(
+            t,
+            &[
+                "name", "min", "max", "min_len", "max_len", "one_of", "const", "items",
+            ],
+        ),
+        "integer" => wrong_slots(t, &["name", "min_len", "max_len", "const", "items"]),
+        "float" => wrong_slots(
+            t,
+            &["name", "min_len", "max_len", "one_of", "const", "items"],
+        ),
+        "string" => wrong_slots(t, &["name", "min", "max", "items"]),
+        "reference" => wrong_slots(
+            t,
+            &[
+                "min", "max", "min_len", "max_len", "one_of", "const", "items",
+            ],
+        ),
+        "array" | "or" => wrong_slots(
+            t,
+            &[
+                "name", "min", "max", "min_len", "max_len", "one_of", "const",
+            ],
+        ),
+        _ => Vec::new(),
+    };
+    if !wrong.is_empty() {
+        diagnostics.push(format!(
+            "{owner}: {} not carried on {} type, dropped",
+            wrong.join(", "),
+            t.kind
+        ));
+    }
+    if !matches!(t.kind.as_str(), "array" | "or") {
+        if let Some(items) = &t.items {
+            match items {
+                DocItems::Single(inner) => {
+                    let _ = lower_type(inner, refs, diagnostics, owner, depth + 1);
+                }
+                DocItems::List(list) => {
+                    for i in list {
+                        let _ = lower_type(i, refs, diagnostics, owner, depth + 1);
+                    }
+                }
+            }
+        }
     }
     match t.kind.as_str() {
         "bool" => {
@@ -255,7 +406,7 @@ fn lower_type(
                     if bad_literals == 1 { "y" } else { "ies" }
                 ));
             }
-            let default = match &t.default {
+            let mut default = match &t.default {
                 None => None,
                 Some(v) => match v.as_i64() {
                     Some(n) => Some(n),
@@ -267,11 +418,50 @@ fn lower_type(
                     }
                 },
             };
+            let mut min = bound_i64(&t.min, owner, "min", diagnostics);
+            let mut max = bound_i64(&t.max, owner, "max", diagnostics);
+            if let (Some(lo), Some(hi)) = (min, max) {
+                if lo > hi {
+                    diagnostics.push(format!(
+                        "{owner}: integer bounds min {lo} > max {hi}, dropped"
+                    ));
+                    min = None;
+                    max = None;
+                }
+            }
+            if !literals.is_empty() {
+                if let Some(d) = &default {
+                    if !literals.contains(d) {
+                        diagnostics.push(format!(
+                            "{owner}: integer default {d} is not in one_of set, dropped"
+                        ));
+                        default = None;
+                    }
+                }
+                let outside = literals
+                    .iter()
+                    .any(|n| min.is_some_and(|lo| *n < lo) || max.is_some_and(|hi| *n > hi));
+                if outside {
+                    diagnostics.push(format!(
+                        "{owner}: integer one_of literals outside bounds, bounds dropped"
+                    ));
+                    min = None;
+                    max = None;
+                }
+            }
+            if let Some(d) = default {
+                if min.is_some_and(|lo| d < lo) || max.is_some_and(|hi| d > hi) {
+                    diagnostics.push(format!(
+                        "{owner}: integer default {d} outside bounds, dropped"
+                    ));
+                    default = None;
+                }
+            }
             Ty::Int {
                 default,
                 literals,
-                min: bound_i64(&t.min, owner, "min", diagnostics),
-                max: bound_i64(&t.max, owner, "max", diagnostics),
+                min,
+                max,
             }
         }
         "float" => {
@@ -323,12 +513,80 @@ fn lower_type(
                     }
                 }
             }
+            if let (Some(c), Some(d)) = (&t.const_value, &default) {
+                if c != d {
+                    diagnostics.push(format!(
+                        "{owner}: string default {d:?} contradicts const {c:?}, dropped"
+                    ));
+                    default = None;
+                }
+            }
+            let mut min_len = bound_i64(&t.min_len, owner, "min_len", diagnostics);
+            let mut max_len = bound_i64(&t.max_len, owner, "max_len", diagnostics);
+            if let Some(n) = min_len {
+                if n < 0 {
+                    diagnostics.push(format!("{owner}: negative min_len {n}, dropped"));
+                    min_len = None;
+                }
+            }
+            if let Some(n) = max_len {
+                if n < 0 {
+                    diagnostics.push(format!("{owner}: negative max_len {n}, dropped"));
+                    max_len = None;
+                }
+            }
+            if let (Some(lo), Some(hi)) = (min_len, max_len) {
+                if lo > hi {
+                    diagnostics.push(format!(
+                        "{owner}: string length bounds min_len {lo} > max_len {hi}, dropped"
+                    ));
+                    min_len = None;
+                    max_len = None;
+                }
+            }
+            if one_of
+                .iter()
+                .any(|s| string_len_definitely_outside(s, min_len, max_len))
+            {
+                diagnostics.push(format!(
+                    "{owner}: string one_of entries outside length bounds, bounds dropped"
+                ));
+                min_len = None;
+                max_len = None;
+            }
+            if let Some(d) = &default {
+                if string_len_definitely_outside(d, min_len, max_len) {
+                    diagnostics.push(format!(
+                        "{owner}: string default {d:?} outside length bounds, dropped"
+                    ));
+                    default = None;
+                }
+            }
+            // `const` is coherence-checked like a literal definition,
+            // not cloned unconditionally: a const outside the one_of
+            // set is dropped; a const definitely outside the surviving
+            // length bounds drops the bounds (mirroring one_of entries).
+            let mut const_value = t.const_value.clone();
+            if let Some(c) = &const_value {
+                if !one_of.is_empty() && !one_of.iter().any(|x| x == c) {
+                    diagnostics.push(format!(
+                        "{owner}: string const {c:?} is not in one_of set, dropped"
+                    ));
+                    const_value = None;
+                } else if string_len_definitely_outside(c, min_len, max_len) {
+                    diagnostics.push(format!(
+                        "{owner}: string const {c:?} outside length bounds, bounds dropped"
+                    ));
+                    min_len = None;
+                    max_len = None;
+                }
+            }
             Ty::Str {
                 one_of,
-                const_value: t.const_value.clone(),
+                const_value,
                 default,
-                min_len: bound_i64(&t.min_len, owner, "min_len", diagnostics),
-                max_len: bound_i64(&t.max_len, owner, "max_len", diagnostics),
+                min_len,
+                max_len,
             }
         }
         "reference" => match &t.name {
@@ -654,6 +912,8 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
     let mut refs: BTreeSet<String> = BTreeSet::new();
     let mut contract = Contract {
         api_version: doc.version.clone(),
+        recent_changes: doc.recent_changes.clone(),
+        input_diagnostics: doc.diagnostics.clone(),
         ..Contract::default()
     };
 
@@ -1297,6 +1557,381 @@ mod tests {
             err.iter().any(|e| e.contains("invalid field name")),
             "{err:?}"
         );
+    }
+
+    #[test]
+    fn unknown_ir_keys_are_rejected() {
+        let err = serde_json::from_str::<DocumentedIr>(
+            r#"{"version":"0","methods":[],"objects":[],"bogus":1}"#,
+        )
+        .expect_err("unknown keys must fail");
+        assert!(err.to_string().contains("unknown field"), "{err}");
+    }
+
+    #[test]
+    fn int_default_outside_one_of_is_dropped_with_diagnostic() {
+        let c = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[
+              {"name":"x","required":false,"type":{"kind":"integer","one_of":[1,2],"default":999}}
+            ]}}]}"#,
+        ))
+        .expect("resolve");
+        assert!(
+            c.diagnostics
+                .iter()
+                .any(|d| d.contains("integer default 999 is not in one_of set")),
+            "{:?}",
+            c.diagnostics
+        );
+        let ObjectKind::Struct(fields) = &c.objects[0].kind else {
+            panic!("expected struct");
+        };
+        assert_eq!(
+            fields[0].ty,
+            Ty::Int {
+                default: None,
+                literals: vec![1, 2],
+                min: None,
+                max: None
+            }
+        );
+    }
+
+    #[test]
+    fn incoherent_bounds_and_const_default_are_dropped() {
+        let c = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[
+              {"name":"x","required":true,"type":{"kind":"integer","min":5,"max":1}},
+              {"name":"s","required":true,"type":{"kind":"string","const":"a","default":"b"}}
+            ]}}]}"#,
+        ))
+        .expect("resolve");
+        assert!(
+            c.diagnostics
+                .iter()
+                .any(|d| d.contains("integer bounds min 5 > max 1")),
+            "{:?}",
+            c.diagnostics
+        );
+        assert!(
+            c.diagnostics
+                .iter()
+                .any(|d| d.contains("contradicts const")),
+            "{:?}",
+            c.diagnostics
+        );
+        let ObjectKind::Struct(fields) = &c.objects[0].kind else {
+            panic!("expected struct");
+        };
+        assert_eq!(
+            fields[0].ty,
+            Ty::Int {
+                default: None,
+                literals: vec![],
+                min: None,
+                max: None
+            }
+        );
+        assert_eq!(
+            fields[1].ty,
+            Ty::Str {
+                one_of: vec![],
+                const_value: Some("a".to_string()),
+                default: None,
+                min_len: None,
+                max_len: None
+            }
+        );
+    }
+
+    #[test]
+    fn string_const_coherence_is_checked() {
+        // const definitely outside length bounds (and equal to the
+        // default): default dropped against kept bounds, then bounds
+        // dropped against the const — resolved type stays coherent.
+        let c = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[
+              {"name":"s","required":true,"type":{"kind":"string","const":"abcd","default":"abcd","max_len":2}}
+            ]}}]}"#,
+        ))
+        .expect("resolve");
+        assert!(
+            c.diagnostics
+                .iter()
+                .any(|d| d.contains("string const \"abcd\" outside length bounds")),
+            "{:?}",
+            c.diagnostics
+        );
+        let ObjectKind::Struct(fields) = &c.objects[0].kind else {
+            panic!("expected struct");
+        };
+        assert_eq!(
+            fields[0].ty,
+            Ty::Str {
+                one_of: vec![],
+                const_value: Some("abcd".to_string()),
+                default: None,
+                min_len: None,
+                max_len: None
+            }
+        );
+        // const not a member of the one_of set: const dropped.
+        let c = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[
+              {"name":"s","required":true,"type":{"kind":"string","const":"a","one_of":["b"]}}
+            ]}}]}"#,
+        ))
+        .expect("resolve");
+        assert!(
+            c.diagnostics
+                .iter()
+                .any(|d| d.contains("string const \"a\" is not in one_of set")),
+            "{:?}",
+            c.diagnostics
+        );
+        let ObjectKind::Struct(fields) = &c.objects[0].kind else {
+            panic!("expected struct");
+        };
+        assert!(
+            matches!(
+                &fields[0].ty,
+                Ty::Str {
+                    const_value: None,
+                    ..
+                }
+            ),
+            "{:?}",
+            fields[0].ty
+        );
+    }
+
+    #[test]
+    fn wrong_slot_items_refs_still_resolve() {
+        // A dangling reference hidden in a wrong-slot `items` must
+        // still fail resolve (diagnostics are discarded on Err).
+        let err = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[
+              {"name":"x","required":true,"type":{"kind":"integer","items":{"kind":"reference","name":"Missing"}}}
+            ]}}]}"#,
+        ))
+        .expect_err("dangling ref in wrong slot must fail");
+        assert!(err.iter().any(|e| e.contains("Missing")), "{err:?}");
+    }
+
+    #[test]
+    fn wrong_slot_data_is_diagnosed() {
+        let c = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[
+              {"name":"s","required":true,"type":{"kind":"string","min":5}}
+            ]}}]}"#,
+        ))
+        .expect("resolve");
+        assert!(
+            c.diagnostics
+                .iter()
+                .any(|d| d.contains("not carried on string type")),
+            "{:?}",
+            c.diagnostics
+        );
+    }
+
+    #[test]
+    fn envelope_fields_are_described_and_carried() {
+        // Real documented IR carries top-level `recent_changes` and
+        // `diagnostics`; the strict schema must describe them and
+        // resolve must preserve them, not reject the whole input.
+        let c = resolve(&doc(
+            r#"{"version":"10.5.0","recent_changes":"2026-11-22",
+              "diagnostics":[{"kind":"conflicting-const","field":"allow_sending_without_reply","owner":"ReplyParameters","message":"conflicting const candidates"}],
+              "methods":[],"objects":[]}"#,
+        ))
+        .expect("envelope resolves");
+        assert_eq!(c.recent_changes.as_deref(), Some("2026-11-22"));
+        assert_eq!(c.input_diagnostics.len(), 1);
+        assert_eq!(c.input_diagnostics[0].kind, "conflicting-const");
+        assert_eq!(c.input_diagnostics[0].owner, "ReplyParameters");
+        assert_eq!(c.input_diagnostics[0].field, "allow_sending_without_reply");
+        // Absent envelope fields stay absent (trimmed fixtures).
+        let c2 = resolve(&doc(r#"{"version":"0","methods":[],"objects":[]}"#)).expect("resolves");
+        assert_eq!(c2.recent_changes, None);
+        assert!(c2.input_diagnostics.is_empty());
+        // Unknown keys inside a diagnostic entry are still rejected.
+        let err = serde_json::from_str::<DocumentedIr>(
+            r#"{"version":"0","diagnostics":[{"kind":"k","bogus":1}],"methods":[],"objects":[]}"#,
+        )
+        .expect_err("unknown diagnostic keys must fail");
+        assert!(err.to_string().contains("unknown field"), "{err}");
+    }
+
+    #[test]
+    fn string_length_coherence_uses_definite_unicode_outside_only() {
+        // ASCII definitely outside max_len: default dropped.
+        let c = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[
+              {"name":"s","required":false,"type":{"kind":"string","max_len":2,"default":"abcd"}}
+            ]}}]}"#,
+        ))
+        .expect("resolve");
+        let ObjectKind::Struct(fields) = &c.objects[0].kind else {
+            panic!("expected struct");
+        };
+        assert_eq!(
+            fields[0].ty,
+            Ty::Str {
+                one_of: vec![],
+                const_value: None,
+                default: None,
+                min_len: None,
+                max_len: Some(2),
+            }
+        );
+        // Non-ASCII definitely outside under every unit (3 scalars >
+        // max_len 2): default dropped.
+        let c = resolve(&doc(
+            "{\"version\":\"0\",\"methods\":[],\"objects\":[{\"name\":\"A\",\"data\":{\"kind\":\"fields\",\"fields\":[{\"name\":\"s\",\"required\":false,\"type\":{\"kind\":\"string\",\"max_len\":2,\"default\":\"\\u00e9\\u00e9\\u00e9\"}}]}}]}",
+        ))
+        .expect("resolve");
+        let ObjectKind::Struct(fields) = &c.objects[0].kind else {
+            panic!("expected struct");
+        };
+        assert!(
+            matches!(
+                &fields[0].ty,
+                Ty::Str {
+                    default: None,
+                    max_len: Some(2),
+                    ..
+                }
+            ),
+            "{:?}",
+            fields[0].ty
+        );
+        // Ambiguous across units: U+1F600 is 1 scalar / 2 UTF-16 units /
+        // 4 bytes, so max_len=1 cannot be judged outside without a
+        // pinned unit; default and bounds are kept (byte-length check
+        // would have falsely dropped them).
+        let c = resolve(&doc(
+            "{\"version\":\"0\",\"methods\":[],\"objects\":[{\"name\":\"A\",\"data\":{\"kind\":\"fields\",\"fields\":[{\"name\":\"s\",\"required\":false,\"type\":{\"kind\":\"string\",\"max_len\":1,\"default\":\"\\ud83d\\ude00\"}}]}}]}",
+        ))
+        .expect("resolve");
+        let ObjectKind::Struct(fields) = &c.objects[0].kind else {
+            panic!("expected struct");
+        };
+        assert!(
+            matches!(
+                &fields[0].ty,
+                Ty::Str { default: Some(d), max_len: Some(1), .. } if d == "\u{1f600}"
+            ),
+            "{:?}",
+            fields[0].ty
+        );
+        assert!(
+            !c.diagnostics
+                .iter()
+                .any(|d| d.contains("outside length bounds")),
+            "{:?}",
+            c.diagnostics
+        );
+        // min_len definite: "ab" is below 5 under every unit, dropped.
+        let c = resolve(&doc(
+            r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[
+              {"name":"s","required":false,"type":{"kind":"string","min_len":5,"default":"ab"}}
+            ]}}]}"#,
+        ))
+        .expect("resolve");
+        let ObjectKind::Struct(fields) = &c.objects[0].kind else {
+            panic!("expected struct");
+        };
+        assert!(
+            matches!(
+                &fields[0].ty,
+                Ty::Str {
+                    default: None,
+                    min_len: Some(5),
+                    ..
+                }
+            ),
+            "{:?}",
+            fields[0].ty
+        );
+        // min_len ambiguous: "éé" is 2 scalars / 2 UTF-16 / 4 bytes
+        // against min_len 3 — kept, bounds kept.
+        let c = resolve(&doc(
+            "{\"version\":\"0\",\"methods\":[],\"objects\":[{\"name\":\"A\",\"data\":{\"kind\":\"fields\",\"fields\":[{\"name\":\"s\",\"required\":false,\"type\":{\"kind\":\"string\",\"min_len\":3,\"default\":\"\\u00e9\\u00e9\"}}]}}]}",
+        ))
+        .expect("resolve");
+        let ObjectKind::Struct(fields) = &c.objects[0].kind else {
+            panic!("expected struct");
+        };
+        assert!(
+            matches!(
+                &fields[0].ty,
+                Ty::Str { default: Some(d), min_len: Some(3), .. } if d == "\u{e9}\u{e9}"
+            ),
+            "{:?}",
+            fields[0].ty
+        );
+        // Joint gap: U+1F600 measures 1 scalar / 2 UTF-16 / 4 bytes,
+        // none inside [3, 3], so it is outside under every unit and
+        // the default is dropped even though no single bound convicts.
+        let c = resolve(&doc(
+            "{\"version\":\"0\",\"methods\":[],\"objects\":[{\"name\":\"A\",\"data\":{\"kind\":\"fields\",\"fields\":[{\"name\":\"s\",\"required\":false,\"type\":{\"kind\":\"string\",\"min_len\":3,\"max_len\":3,\"default\":\"\\ud83d\\ude00\"}}]}}]}",
+        ))
+        .expect("resolve");
+        let ObjectKind::Struct(fields) = &c.objects[0].kind else {
+            panic!("expected struct");
+        };
+        assert!(
+            matches!(
+                &fields[0].ty,
+                Ty::Str {
+                    default: None,
+                    min_len: Some(3),
+                    max_len: Some(3),
+                    ..
+                }
+            ),
+            "{:?}",
+            fields[0].ty
+        );
+    }
+
+    #[test]
+    fn unknown_keys_rejected_at_every_level() {
+        // Strict schema: a bogus key at any level must fail parsing
+        // (message text only asserted where serde guarantees it).
+        let cases: &[(&str, &str)] = &[
+            (
+                "method",
+                r#"{"version":"0","methods":[{"name":"getMe","bogus":1}],"objects":[]}"#,
+            ),
+            (
+                "object",
+                r#"{"version":"0","methods":[],"objects":[{"name":"A","bogus":1,"data":{"kind":"fields","fields":[]}}]}"#,
+            ),
+            (
+                "data",
+                r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","bogus":1,"fields":[]}}]}"#,
+            ),
+            (
+                "field",
+                r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[{"name":"x","bogus":1,"type":{"kind":"string"}}]}}]}"#,
+            ),
+            (
+                "type",
+                r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[{"name":"x","type":{"kind":"string","bogus":1}}]}}]}"#,
+            ),
+            (
+                "items-type",
+                r#"{"version":"0","methods":[],"objects":[{"name":"A","data":{"kind":"fields","fields":[{"name":"x","type":{"kind":"array","items":{"kind":"string","bogus":1}}}]}}]}"#,
+            ),
+        ];
+        for (level, json) in cases {
+            assert!(
+                serde_json::from_str::<DocumentedIr>(json).is_err(),
+                "bogus key at {level} level must be rejected"
+            );
+        }
     }
 
     #[test]

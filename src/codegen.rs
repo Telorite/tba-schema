@@ -395,19 +395,17 @@ fn serde_attrs(field: &Field, payload: bool) -> String {
     }
 }
 
-fn has_default(field: &Field) -> bool {
-    matches!(
-        field.ty,
-        Ty::Bool { default: Some(_) }
-            | Ty::Int {
-                default: Some(_),
-                ..
-            }
-            | Ty::Str {
-                default: Some(_),
-                ..
-            }
-    )
+/// Any default literal anywhere in the type, including nested
+/// inside array/or types (which emission cannot lower).
+fn ty_has_any_default(ty: &Ty) -> bool {
+    match ty {
+        Ty::Bool { default } => default.is_some(),
+        Ty::Int { default, .. } => default.is_some(),
+        Ty::Str { default, .. } => default.is_some(),
+        Ty::Array(inner) => ty_has_any_default(inner),
+        Ty::Or(items) => items.iter().any(ty_has_any_default),
+        _ => false,
+    }
 }
 
 fn default_literal(field: &Field, lowered: &RsType, lower: &Lower) -> Option<String> {
@@ -602,6 +600,8 @@ impl<'de> serde::Deserialize<'de> for InputFile {
 #[derive(Debug, Serialize)]
 pub struct Report {
     pub api_version: String,
+    pub recent_changes: Option<String>,
+    pub input_diagnostics: Vec<crate::contract::DocDiagnostic>,
     pub objects: usize,
     pub methods: usize,
     pub unsupported_objects: Vec<String>,
@@ -1032,7 +1032,20 @@ pub fn emit(contract: &Contract) -> EmitOutput {
             let _ = writeln!(payloads, "    }}");
             let _ = writeln!(payloads, "}}");
             let _ = writeln!(payloads);
-        } else if method.args.iter().any(has_default) {
+        } else if method.args.iter().any(|f| ty_has_any_default(&f.ty)) {
+            payloads_without_default_impl.push(payload_name.clone());
+        }
+        if can_default
+            && any_literal
+            && method
+                .args
+                .iter()
+                .zip(&literals)
+                .any(|(f, lit)| lit.is_none() && ty_has_any_default(&f.ty))
+        {
+            // A Default impl was emitted, but nested defaults inside
+            // array/or arg types were not lowered into it; list the
+            // payload so the drop is visible in the report.
             payloads_without_default_impl.push(payload_name.clone());
         }
         // Return-type alias: method returns are part of the contract,
@@ -2003,6 +2016,8 @@ impl<T: Transport> Client<T> {
         files: vec![("lib.rs".to_string(), lib)],
         report: Report {
             api_version: contract.api_version.clone(),
+            recent_changes: contract.recent_changes.clone(),
+            input_diagnostics: contract.input_diagnostics.clone(),
             objects: contract.objects.len(),
             methods: contract.methods.len(),
             unsupported_objects: contract
@@ -2113,6 +2128,37 @@ mod tests {
         let lib = &out.files[0].1;
         assert!(lib.contains("V1abc("), "{lib}");
         assert!(!lib.contains(" 1abc("), "{lib}");
+    }
+
+    #[test]
+    fn nested_arg_defaults_are_listed_not_silently_dropped() {
+        // A default nested inside an array arg type cannot be lowered
+        // into the payload Default impl; the payload must be listed.
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[{"name":"sendBatch","return_type":{"kind":"bool"},"args":[
+              {"name":"values","required":true,"type":{"kind":"array","items":{"kind":"integer","default":7}}}
+            ]}],"objects":[]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let out = emit(&contract);
+        assert_eq!(out.report.defaults, 1, "{:?}", out.report);
+        assert_eq!(out.report.defaults_emitted, 0);
+        assert_eq!(out.report.payloads_without_default_impl, vec!["SendBatch"]);
+        // Mixed scalar + nested: impl emitted, still listed.
+        let doc: DocumentedIr = serde_json::from_str(
+            r#"{"version":"0","methods":[{"name":"sendBatch","return_type":{"kind":"bool"},"args":[
+              {"name":"limit","required":false,"type":{"kind":"integer","default":3}},
+              {"name":"values","required":false,"type":{"kind":"array","items":{"kind":"integer","default":7}}}
+            ]}],"objects":[]}"#,
+        )
+        .expect("fixture");
+        let contract = resolve(&doc).expect("resolve");
+        let out = emit(&contract);
+        let lib = &out.files[0].1;
+        assert!(lib.contains("impl Default for SendBatch"), "{lib}");
+        assert_eq!(out.report.defaults_emitted, 1);
+        assert_eq!(out.report.payloads_without_default_impl, vec!["SendBatch"]);
     }
 
     #[test]

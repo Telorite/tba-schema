@@ -64,3 +64,86 @@ fn codegen_emits_deterministic_sdk_and_rejects_dangling_refs() {
     );
     assert!(String::from_utf8_lossy(&ob.stderr).contains("Missing"));
 }
+
+#[test]
+fn codegen_accepts_pinned_documented_ir_unchanged() {
+    // Regression pin: the strict schema must accept the real,
+    // untrimmed Bot API 10.5.0 documented IR committed in this repo
+    // (top-level `recent_changes` + `diagnostics` envelope included),
+    // twice, byte-identically (lib.rs and report.json).
+    let manifest = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let input = manifest.join("research/p0/cpp/documented-ir.json");
+    assert!(input.is_file(), "pinned IR missing at {}", input.display());
+    let dir = manifest.join(format!(
+        "target/test-tmp/codegen-real-ir-{}",
+        std::process::id()
+    ));
+    std::fs::create_dir_all(&dir).unwrap();
+    let out1 = dir.join("out1");
+    let out2 = dir.join("out2");
+    for out in [&out1, &out2] {
+        let o = run_codegen(&input.to_string_lossy(), out);
+        assert!(
+            o.status.success(),
+            "real IR rejected, stderr: {}",
+            String::from_utf8_lossy(&o.stderr)
+        );
+    }
+    let lib1 = std::fs::read_to_string(out1.join("lib.rs")).unwrap();
+    let lib2 = std::fs::read_to_string(out2.join("lib.rs")).unwrap();
+    assert_eq!(lib1, lib2, "real-IR generation must be deterministic");
+    assert_eq!(
+        std::fs::read_to_string(out1.join("report.json")).unwrap(),
+        std::fs::read_to_string(out2.join("report.json")).unwrap(),
+        "real-IR report must be deterministic"
+    );
+    let report: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(out1.join("report.json")).unwrap()).unwrap();
+    assert_eq!(report["api_version"], "10.5.0");
+    assert_eq!(report["recent_changes"], "2026-11-22");
+    assert_eq!(report["objects"], 426);
+    assert_eq!(report["methods"], 194);
+    assert_eq!(report["input_diagnostics"].as_array().unwrap().len(), 24);
+    assert_eq!(
+        report["input_diagnostics"][0]["kind"],
+        "facts-on-unsupported-type"
+    );
+    assert_eq!(report["input_diagnostics"][0]["owner"], "WebhookInfo");
+    assert_eq!(report["input_diagnostics"][0]["field"], "allowed_updates");
+    assert_eq!(
+        report["input_diagnostics"][0]["message"],
+        "semantic facts present but no supported type branch carries them; kept as prose"
+    );
+    // The pinned IR is coherence-clean: the strict cross-field checks
+    // must not diagnose-and-drop anything from it. Forbidden
+    // substrings cover every coherence diagnostic family (integer
+    // and string bounds, one_of/const/default drops, wrong-slot).
+    let forbidden = [
+        "outside length bounds",
+        "outside bounds",
+        "bounds min",
+        "length bounds",
+        "negative min_len",
+        "negative max_len",
+        "not carried on",
+        "contradicts const",
+        "not in one_of set",
+        "is not in one_of set",
+    ];
+    for d in report["diagnostics"].as_array().unwrap() {
+        let d = d.as_str().unwrap();
+        for f in forbidden {
+            assert!(!d.contains(f), "pinned IR coherence diagnostic ({f}): {d}");
+        }
+    }
+    // Representative payloads from the acceptance set are generated.
+    for needle in [
+        "pub struct GetMe",
+        "pub struct SendMessage",
+        "pub struct SendPhoto",
+        "pub struct GetGameHighScores",
+        "pub struct EditMessageText",
+    ] {
+        assert!(lib1.contains(needle), "missing {needle}");
+    }
+}

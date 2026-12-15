@@ -93,7 +93,9 @@ Expressiveness gaps found while building the first backend:
   in the IR including method-return bool defaults, while
   `defaults_emitted` counts only literals used in payload `Default`
   impls and `payloads_without_default_impl` lists payloads whose
-  defaults could not be lowered).
+  default literals could not be fully lowered — no `Default` impl,
+  or nested defaults inside array/or arg types that emission does
+  not carry).
 - **`string_alternative` is a single boolean** (KeyboardButton): the
   alternate string representation is not lowered; diagnostic recorded.
 - **`or` types have no variant names** in the IR; the backend synthesizes
@@ -107,6 +109,39 @@ Expressiveness gaps found while building the first backend:
   PascalCase payload would be empty or digit-led are rejected
   (exit 2). Keyword type names (`type`, `gen`, …) are accepted and
   escaped (`r#type`) at definitions and references alike.
+- **Cross-field coherence is checked at resolve.** Unknown IR keys
+  are rejected (`deny_unknown_fields`); wrong-slot type data (`min`
+  on a string, `items` on an integer, …) is diagnosed and dropped,
+  with references inside dropped type slots still resolved; defaults
+  outside `one_of` sets or contradicting `const`, `const` values
+  outside `one_of` sets or length bounds, and incoherent bounds
+  (inverted ranges, negative lengths, literals/defaults outside
+  bounds) are diagnosed and dropped. Dropped bounds are not counted
+  in `bounded_fields`. String-length coherence is unit-aware: the
+  IR does not pin whether `min_len`/`max_len` count bytes, Unicode
+  scalars or UTF-16 code units (they disagree on non-ASCII text),
+  so a literal/default/`const` is only dropped when every candidate
+  measure falls outside the bounds (including a narrow interval
+  between measures, e.g. `min_len == max_len == 3` for a character
+  measuring 1/2/4); ambiguous cases keep both the bounds and the
+  value.
+- **The IR envelope is part of the strict schema.** Real documented
+  IR carries top-level `recent_changes` (extractor date stamp) and
+  `diagnostics` (extractor boundary diagnostics, `{kind, owner,
+  field, message}` entries). Both are described on `DocumentedIr`,
+  carried through `resolve` (`Contract::recent_changes` /
+  `input_diagnostics`) and emitted in `report.json`, so the strict
+  schema accepts the pinned Bot API 10.5.0 IR unchanged while still
+  rejecting unknown keys at every level. Descriptive metadata
+  (`description_md`, `docs_link`, `links` on methods/objects/fields)
+  is *accepted* by the strict schema but not carried into the
+  resolved contract or report, and keys inside `links` entries
+  (`Vec<Value>`) are not checked. Trimmed fixtures without
+  the envelope fields keep working (`recent_changes: null`, empty
+  `input_diagnostics`). The `codegen_accepts_pinned_documented_ir_unchanged`
+  integration test pins this against
+  `research/p0/cpp/documented-ir.json` itself (426 objects, 194
+  methods, two byte-identical runs), not a trimmed fixture.
 
 ## Parity status
 
