@@ -286,7 +286,7 @@ enum TeloxideItems {
 
 #[derive(Debug, Deserialize, Clone)]
 #[serde(deny_unknown_fields)]
-pub struct TeloxideType {
+struct TeloxideType {
     #[serde(default)]
     pub kind: String,
     #[serde(default)]
@@ -306,7 +306,7 @@ pub struct TeloxideType {
     #[serde(default, rename = "const")]
     pub const_value: Option<serde_json::Value>,
     #[serde(default)]
-    pub items: Option<TeloxideItems>,
+    items: Option<TeloxideItems>,
     #[serde(default)]
     pub rules: Vec<String>,
 }
