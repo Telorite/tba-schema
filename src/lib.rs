@@ -5,3 +5,4 @@
 pub mod codegen;
 pub mod contract;
 pub mod evidence;
+pub mod teloxide_backend;
