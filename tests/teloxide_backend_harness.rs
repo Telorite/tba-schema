@@ -83,6 +83,29 @@ fn teloxide_generated_files_match_tree() {
             diffs.push(format!("src/payloads/{name}"));
         }
     }
+    let existing_requester =
+        fs::read_to_string(tree.join("crates/teloxide-core/src/requests/requester.rs")).unwrap();
+    let ours_requester =
+        tba_schema::teloxide_backend::requester::generate_requester_methods_contents(
+            &schema,
+            &existing_requester,
+            &rustfmt,
+            &toml,
+        );
+    if ours_requester != existing_requester {
+        diffs.push("src/requests/requester.rs".to_string());
+    }
+    let existing_macros =
+        fs::read_to_string(tree.join("crates/teloxide-core/src/local_macros.rs")).unwrap();
+    let ours_forward = tba_schema::teloxide_backend::requester::generate_requester_forward_contents(
+        &schema,
+        &existing_macros,
+        &rustfmt,
+        &toml,
+    );
+    if ours_forward != existing_macros {
+        diffs.push("src/local_macros.rs".to_string());
+    }
     assert!(
         diffs.is_empty(),
         "generated file diffs vs teloxide tree: {diffs:?}"
