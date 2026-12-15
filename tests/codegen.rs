@@ -116,7 +116,7 @@ fn codegen_accepts_pinned_documented_ir_unchanged() {
     assert_eq!(report["recent_changes"], "2026-11-22");
     assert_eq!(report["objects"], 426);
     assert_eq!(report["methods"], 194);
-    assert_eq!(report["input_diagnostics"].as_array().unwrap().len(), 24);
+    assert_eq!(report["input_diagnostics"].as_array().unwrap().len(), 29);
     assert_eq!(
         report["input_diagnostics"][0]["kind"],
         "facts-on-unsupported-type"

@@ -350,7 +350,7 @@ fn lower_type(
         // carry defaults). Diagnose the loss instead of dropping
         // it silently; the value stays in the resolved type.
         diagnostics.push(format!(
-            "{owner}: nested default on {} type is not lowered by emission, dropped",
+            "{owner}: nested default on {} type is not lowered by emission",
             t.kind
         ));
     }
@@ -433,9 +433,13 @@ fn lower_type(
                     diagnostics.push(format!(
                         "{owner}: bool default {d} contradicts const {c}, dropped"
                     ));
+                } else {
+                    diagnostics.push(format!(
+                        "{owner}: bool default {d} redundant with const {c}, dropped"
+                    ));
                 }
-                // Agreeing default is redundant next to the const;
-                // either way the const wins and default is dropped.
+                // Either way the const wins and default is dropped:
+                // a present value is already constrained by the const.
                 default = None;
             }
             Ty::Bool {
@@ -1142,7 +1146,10 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
                 match &o.data.items {
                     Some(DocItems::List(items)) => {
                         for item in items {
-                            let v = lower_type(item, &mut refs, &mut diagnostics, &o.name, 0);
+                            // Depth 1: a union variant's own type is already
+                            // one level inside the union, so nested-default
+                            // diagnosis applies to variant scalar defaults.
+                            let v = lower_type(item, &mut refs, &mut diagnostics, &o.name, 1);
                             if !variants.contains(&v) {
                                 variants.push(v);
                             }
@@ -2064,9 +2071,9 @@ mod tests {
             }
         );
         assert!(
-            !c.diagnostics
+            c.diagnostics
                 .iter()
-                .any(|d| d.contains("contradicts const")),
+                .any(|d| d.contains("redundant with const true")),
             "{:?}",
             c.diagnostics
         );

@@ -418,6 +418,15 @@ fn ty_has_any_default(ty: &Ty) -> bool {
 
 fn default_literal(field: &Field, lowered: &RsType, lower: &Lower) -> Option<String> {
     let literal = match &field.ty {
+        // A required bool-const arg trivially defaults to its literal.
+        Ty::Bool {
+            const_value: Some(true),
+            ..
+        } => Some("True".to_string()),
+        Ty::Bool {
+            const_value: Some(false),
+            ..
+        } => Some("False".to_string()),
         Ty::Bool {
             default: Some(b), ..
         } => Some(b.to_string()),
@@ -2235,7 +2244,7 @@ mod tests {
         // type (rejects `false`), not to unrestricted `bool`.
         let doc: DocumentedIr = serde_json::from_str(
             r#"{"version":"0","methods":[{"name":"setFlag","return_type":{"kind":"bool","const":true},"args":[
-              {"name":"enabled","required":false,"type":{"kind":"bool","const":true}}
+              {"name":"enabled","required":true,"type":{"kind":"bool","const":true}}
             ]}],
             "objects":[{"name":"Info","data":{"kind":"fields","fields":[
               {"name":"is_bot","required":true,"type":{"kind":"bool","const":true}}
@@ -2248,7 +2257,11 @@ mod tests {
         assert!(lib.contains("pub struct True;"), "{lib}");
         assert!(lib.contains("pub type SetFlagReturn = True;"), "{lib}");
         assert!(lib.contains("pub is_bot: True"), "{lib}");
-        assert!(lib.contains("pub enabled: Option<True>"), "{lib}");
+        assert!(lib.contains("pub enabled: True"), "{lib}");
+        // Required const arg lowers to a Default literal (True), so
+        // the payload gets a Default impl instead of silently none.
+        assert!(lib.contains("impl Default for SetFlag"), "{lib}");
+        assert!(lib.contains("enabled: True,"), "{lib}");
         assert_eq!(out.report.const_fields, 3);
     }
 

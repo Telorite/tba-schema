@@ -13,6 +13,12 @@
       "owner": "ReplyParameters"
     },
     {
+      "field": "replace_callback_query_message",
+      "kind": "facts-on-unsupported-type",
+      "message": "prose const false on bool type is not carried as a structured const; kept as prose",
+      "owner": "EphemeralMessageParameters"
+    },
+    {
       "field": "horizontal_accuracy",
       "kind": "facts-on-unsupported-type",
       "message": "semantic facts present but no supported type branch carries them; kept as prose",
@@ -41,6 +47,12 @@
       "kind": "facts-on-unsupported-type",
       "message": "semantic facts present but no supported type branch carries them; kept as prose",
       "owner": "AreaPosition"
+    },
+    {
+      "field": "disable_content_type_detection",
+      "kind": "facts-on-unsupported-type",
+      "message": "prose const true on bool type is not carried as a structured const; kept as prose",
+      "owner": "InputMediaDocument"
     },
     {
       "field": "horizontal_accuracy",
@@ -97,6 +109,12 @@
       "owner": "sendPoll"
     },
     {
+      "field": "revoke_messages",
+      "kind": "facts-on-unsupported-type",
+      "message": "prose const true on bool type is not carried as a structured const; kept as prose",
+      "owner": "banChatMember"
+    },
+    {
       "field": "can_restrict_members",
       "kind": "unresolved-conditional",
       "message": "conditional default (for) kept as prose, not a structured default",
@@ -125,6 +143,18 @@
       "kind": "facts-on-unsupported-type",
       "message": "semantic facts present but no supported type branch carries them; kept as prose",
       "owner": "setChatMenuButton"
+    },
+    {
+      "field": "exclude_unsaved",
+      "kind": "facts-on-unsupported-type",
+      "message": "prose const true on bool type is not carried as a structured const; kept as prose",
+      "owner": "getChatGifts"
+    },
+    {
+      "field": "exclude_saved",
+      "kind": "facts-on-unsupported-type",
+      "message": "prose const false on bool type is not carried as a structured const; kept as prose",
+      "owner": "getChatGifts"
     },
     {
       "field": "button",
