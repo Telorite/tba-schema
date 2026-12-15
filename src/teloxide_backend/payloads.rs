@@ -19,15 +19,15 @@ pub fn generate_payload_files(
         let file_name = format!("{}.rs", method.names.2);
         let path = file_name.clone();
 
-        let uses = uses(&method);
+        let uses = uses(method);
 
         let method_doc = render_doc(&method.doc, method.sibling.as_deref());
-        let eq_hash_derive = if eq_hash_suitable(&method) {
+        let eq_hash_derive = if eq_hash_suitable(method) {
             " Eq, Hash,"
         } else {
             ""
         };
-        let default_derive = if default_needed(&method) {
+        let default_derive = if default_needed(method) {
             " Default,"
         } else {
             ""
@@ -60,7 +60,7 @@ pub fn generate_payload_files(
             _ => format!("\n        optional {{\n{optional}\n        }}"),
         };
 
-        let multipart = multipart_input_file_fields(&method)
+        let multipart = multipart_input_file_fields(method)
             .map(|field| format!("    @[multipart = {}]\n", field.join(", ")))
             .unwrap_or_default();
 
@@ -70,7 +70,7 @@ pub fn generate_payload_files(
             .map(|function| format!("    @[validate = {function}]\n"))
             .unwrap_or_default();
 
-        let derive = if !multipart.is_empty() || !partial_eq_suitable(&method) {
+        let derive = if !multipart.is_empty() || !partial_eq_suitable(method) {
             "#[derive(Debug, Clone, Serialize)]".to_owned()
         } else {
             format!("#[derive(Debug, PartialEq,{eq_hash_derive}{default_derive} Clone, Serialize)]")
@@ -1560,6 +1560,7 @@ fn uses(method: &Method) -> String {
     }
 }
 
+#[allow(clippy::format_collect)]
 fn render_doc(doc: &Doc, sibling: Option<&str>) -> String {
     let links = match &doc.md_links {
         links if links.is_empty() => String::new(),
@@ -1621,7 +1622,7 @@ fn eq_hash_suitable(method: &Method) -> bool {
     fn ty_eq_hash_suitable(ty: &Type) -> bool {
         match ty {
             Type::f64 => false,
-            Type::Option(inner) | Type::ArrayOf(inner) => ty_eq_hash_suitable(&*inner),
+            Type::Option(inner) | Type::ArrayOf(inner) => ty_eq_hash_suitable(inner),
 
             Type::True
             | Type::u8
