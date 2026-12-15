@@ -418,15 +418,18 @@ fn ty_has_any_default(ty: &Ty) -> bool {
 
 fn default_literal(field: &Field, lowered: &RsType, lower: &Lower) -> Option<String> {
     let literal = match &field.ty {
-        // A required bool-const arg trivially defaults to its literal.
+        // A const restricts the value *when present*; it does not
+        // require presence. Only a required const arg trivially
+        // defaults to its literal — an optional const without an
+        // explicit default must stay absent (None), never Some(True).
         Ty::Bool {
             const_value: Some(true),
             ..
-        } => Some("True".to_string()),
+        } if field.required => Some("True".to_string()),
         Ty::Bool {
             const_value: Some(false),
             ..
-        } => Some("False".to_string()),
+        } if field.required => Some("False".to_string()),
         Ty::Bool {
             default: Some(b), ..
         } => Some(b.to_string()),
@@ -2245,6 +2248,9 @@ mod tests {
         let doc: DocumentedIr = serde_json::from_str(
             r#"{"version":"0","methods":[{"name":"setFlag","return_type":{"kind":"bool","const":true},"args":[
               {"name":"enabled","required":true,"type":{"kind":"bool","const":true}}
+            ]},{"name":"optFlag","return_type":{"kind":"bool"},"args":[
+              {"name":"enabled","required":false,"type":{"kind":"bool","const":true}},
+              {"name":"limit","required":false,"type":{"kind":"integer","default":3}}
             ]}],
             "objects":[{"name":"Info","data":{"kind":"fields","fields":[
               {"name":"is_bot","required":true,"type":{"kind":"bool","const":true}}
@@ -2262,7 +2268,13 @@ mod tests {
         // the payload gets a Default impl instead of silently none.
         assert!(lib.contains("impl Default for SetFlag"), "{lib}");
         assert!(lib.contains("enabled: True,"), "{lib}");
-        assert_eq!(out.report.const_fields, 3);
+        // Optional const without a default stays absent: the const
+        // restricts the value when present, it must not manufacture
+        // Some(True) in the Default impl.
+        assert!(lib.contains("impl Default for OptFlag"), "{lib}");
+        assert!(lib.contains("enabled: Default::default(),"), "{lib}");
+        assert!(!lib.contains("enabled: Some(True)"), "{lib}");
+        assert_eq!(out.report.const_fields, 4);
     }
 
     #[test]

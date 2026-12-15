@@ -1362,19 +1362,45 @@ pub fn resolve(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
     }
 }
 
+/// Extractor diagnostic kinds accepted in strict mode: recorded
+/// extraction boundaries (facts kept as prose, conditional
+/// defaults) whose upstream incidents already carry dispositions.
+/// Everything else (conflicts, unresolved semantics) fails.
+pub const STRICT_INPUT_DIAGNOSTIC_ALLOWLIST: &[&str] =
+    &["facts-on-unsupported-type", "unresolved-conditional"];
+
 /// Strict-mode resolve: the research lowering (`resolve`) diagnoses
 /// and drops incoherent/dropped-slot data so a backend can still be
 /// generated for exploration. Strict mode is the release gate: any
-/// diagnostic (dropped bounds/defaults, wrong-slot data, nested
-/// defaults, unsupported kinds) fails validation instead of silently
-/// widening the accepted value set.
+/// contract diagnostic (dropped bounds/defaults, wrong-slot data,
+/// nested defaults, unsupported kinds) fails validation instead of
+/// silently widening the accepted value set, and any input
+/// (extractor) diagnostic outside `STRICT_INPUT_DIAGNOSTIC_ALLOWLIST`
+/// fails as an unclassified semantic loss at extraction level.
+/// Emit-level losses are gated by the CLI (report diagnostics and
+/// unsupported objects), the third level.
 pub fn resolve_strict(doc: &DocumentedIr) -> Result<Contract, Vec<String>> {
     match resolve(doc) {
-        Ok(contract) if !contract.diagnostics.is_empty() => Err(contract
-            .diagnostics
-            .iter()
-            .map(|d| format!("strict: {d}"))
-            .collect()),
+        Ok(contract) => {
+            let mut errors: Vec<String> = contract
+                .diagnostics
+                .iter()
+                .map(|d| format!("strict: {d}"))
+                .collect();
+            for d in &contract.input_diagnostics {
+                if !STRICT_INPUT_DIAGNOSTIC_ALLOWLIST.contains(&d.kind.as_str()) {
+                    errors.push(format!(
+                        "strict input diagnostic {} (owner={} field={}): {}",
+                        d.kind, d.owner, d.field, d.message
+                    ));
+                }
+            }
+            if errors.is_empty() {
+                Ok(contract)
+            } else {
+                Err(errors)
+            }
+        }
         other => other,
     }
 }
@@ -2173,6 +2199,21 @@ mod tests {
             ]}}]}"#
         ))
         .is_err());
+        // Input-level diagnostics: allowlisted kinds pass strict,
+        // conflicting-const (unclassified semantic loss) fails.
+        let allowed = doc(
+            r#"{"version":"0","diagnostics":[{"kind":"facts-on-unsupported-type","owner":"A","field":"x","message":"m"}],"methods":[],"objects":[]}"#,
+        );
+        assert!(resolve_strict(&allowed).is_ok());
+        let blocked = doc(
+            r#"{"version":"0","diagnostics":[{"kind":"conflicting-const","owner":"A","field":"x","message":"m"}],"methods":[],"objects":[]}"#,
+        );
+        let err = resolve_strict(&blocked).expect_err("conflicting-const must fail strict");
+        assert!(
+            err.iter()
+                .any(|e| e.contains("strict input diagnostic conflicting-const")),
+            "{err:?}"
+        );
     }
 
     #[test]

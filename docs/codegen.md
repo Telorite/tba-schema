@@ -152,11 +152,16 @@ Expressiveness gaps found while building the first backend:
 - **Research vs strict lowering.** `resolve` (default CLI mode) is
   the research lowering: incoherent/dropped-slot data is diagnosed
   and dropped so exploration can proceed. `resolve_strict`
-  (`tba-codegen --strict`) is the release gate: any diagnostic
-  fails validation with exit 2 instead of widening the accepted
-  value set. The pinned IR carries known unsupported-object
-  diagnostics, so it is not strict-clean; strict mode is for
-  inputs claimed complete.
+  (`tba-codegen --strict`) is the release gate with three explicit
+  diagnostic levels: (1) contract diagnostics — any fails;
+  (2) input (extractor) diagnostics — only the allowlisted kinds
+  `facts-on-unsupported-type` and `unresolved-conditional` pass
+  (recorded boundaries with dispositions), everything else fails;
+  (3) emit diagnostics and unsupported objects in the report —
+  any emit-added diagnostic fails before anything is written.
+  The pinned IR carries known unsupported-object diagnostics, so
+  it is not strict-clean; strict mode is for inputs claimed
+  complete.
 
 ## Parity status
 

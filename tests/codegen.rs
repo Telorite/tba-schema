@@ -215,6 +215,40 @@ fn strict_mode_rejects_incoherent_ir_that_research_lowering_accepts() {
         "strict clean: {}",
         String::from_utf8_lossy(&o.stderr)
     );
+    // Emit-level loss (level 3): InputFile as a real struct is
+    // contract-clean but not lowered by the backend enum — strict
+    // must fail after emit, before writing, with exit 2.
+    let emit_loss = dir.join("emit-loss.json");
+    std::fs::write(
+        &emit_loss,
+        r#"{"version":"0","methods":[],"objects":[{"name":"InputFile","data":{"kind":"fields","fields":[
+          {"name":"id","required":true,"type":{"kind":"string"}}
+        ]}}]}"#,
+    )
+    .unwrap();
+    let o = run_codegen(&emit_loss.to_string_lossy(), &dir.join("emit-research-out"));
+    assert!(
+        o.status.success(),
+        "research: {}",
+        String::from_utf8_lossy(&o.stderr)
+    );
+    let strict_out = dir.join("emit-strict-out");
+    let o = run_codegen_strict(&emit_loss.to_string_lossy(), &strict_out);
+    assert_eq!(
+        o.status.code(),
+        Some(2),
+        "stderr: {}",
+        String::from_utf8_lossy(&o.stderr)
+    );
+    assert!(
+        String::from_utf8_lossy(&o.stderr).contains("strict emit diagnostic"),
+        "stderr: {}",
+        String::from_utf8_lossy(&o.stderr)
+    );
+    assert!(
+        !strict_out.join("lib.rs").exists(),
+        "strict must not write output"
+    );
 }
 
 #[test]

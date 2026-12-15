@@ -22,9 +22,12 @@ struct Args {
     /// Output directory (created if missing)
     #[arg(long)]
     out: PathBuf,
-    /// Strict release gate: any contract diagnostic (dropped or
-    /// incoherent data) fails with exit 2 instead of being reported
-    /// while generation proceeds (research lowering).
+    /// Strict release gate (three levels): contract diagnostics
+    /// and non-allowlisted input (extractor) diagnostics fail via
+    /// resolve_strict, and emit-level losses (new report
+    /// diagnostics or unsupported objects) fail before anything is
+    /// written — all with exit 2 instead of being reported while
+    /// generation proceeds (research lowering).
     #[arg(long)]
     strict: bool,
 }
@@ -59,6 +62,30 @@ fn main() -> ExitCode {
         }
     };
     let output = tba_schema::codegen::emit(&contract);
+    if args.strict {
+        // Level 3 (emit): losses visible only at generation time
+        // must not exit SUCCESS. Contract diagnostics were already
+        // gated by resolve_strict; anything new in the report is
+        // an emit-level loss. Nothing is written on failure.
+        let mut failed = false;
+        for d in &output.report.diagnostics {
+            if !contract.diagnostics.contains(d) {
+                eprintln!("error: strict emit diagnostic: {d}");
+                failed = true;
+            }
+        }
+        if !output.report.unsupported_objects.is_empty() {
+            eprintln!(
+                "error: strict: {} unsupported objects at emit level: {:?}",
+                output.report.unsupported_objects.len(),
+                output.report.unsupported_objects
+            );
+            failed = true;
+        }
+        if failed {
+            return ExitCode::from(2);
+        }
+    }
     if let Err(e) = std::fs::create_dir_all(&args.out) {
         eprintln!("error: cannot create {}: {e}", args.out.display());
         return ExitCode::from(2);
