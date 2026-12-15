@@ -365,7 +365,8 @@
       ],
       "name": "setWebhook",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -395,7 +396,8 @@
       ],
       "name": "deleteWebhook",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -448,7 +450,8 @@
       "links": [],
       "name": "logOut",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -461,7 +464,8 @@
       "links": [],
       "name": "close",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -7264,7 +7268,8 @@
       ],
       "name": "sendMessageDraft",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -7400,7 +7405,8 @@
       ],
       "name": "sendChatAction",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -7479,7 +7485,8 @@
       "links": [],
       "name": "setMessageReaction",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -7662,7 +7669,8 @@
       ],
       "name": "setUserEmojiStatus",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -7783,7 +7791,8 @@
       ],
       "name": "banChatMember",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -7848,7 +7857,8 @@
       "links": [],
       "name": "unbanChatMember",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -7938,7 +7948,8 @@
       "links": [],
       "name": "restrictChatMember",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -8190,7 +8201,8 @@
       "links": [],
       "name": "promoteChatMember",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -8258,7 +8270,8 @@
       "links": [],
       "name": "setChatAdministratorCustomTitle",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -8326,7 +8339,8 @@
       "links": [],
       "name": "setChatMemberTag",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -8385,7 +8399,8 @@
       ],
       "name": "banChatSenderChat",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -8439,7 +8454,8 @@
       "links": [],
       "name": "unbanChatSenderChat",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -8501,7 +8517,8 @@
       "links": [],
       "name": "setChatPermissions",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -9045,7 +9062,8 @@
       "links": [],
       "name": "approveChatJoinRequest",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -9099,7 +9117,8 @@
       "links": [],
       "name": "declineChatJoinRequest",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -9145,7 +9164,8 @@
       "links": [],
       "name": "answerChatJoinRequestQuery",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -9197,7 +9217,8 @@
       ],
       "name": "sendChatJoinRequestWebApp",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -9248,7 +9269,8 @@
       "links": [],
       "name": "setChatPhoto",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -9288,7 +9310,8 @@
       "links": [],
       "name": "deleteChatPhoto",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -9342,7 +9365,8 @@
       "links": [],
       "name": "setChatTitle",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -9396,7 +9420,8 @@
       "links": [],
       "name": "setChatDescription",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -9475,7 +9500,8 @@
       "links": [],
       "name": "pinChatMessage",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -9543,7 +9569,8 @@
       "links": [],
       "name": "unpinChatMessage",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -9583,7 +9610,8 @@
       "links": [],
       "name": "unpinAllChatMessages",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -9623,7 +9651,8 @@
       "links": [],
       "name": "leaveChat",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -9956,7 +9985,8 @@
       ],
       "name": "setChatStickerSet",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -10001,7 +10031,8 @@
       ],
       "name": "deleteChatStickerSet",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -10208,7 +10239,8 @@
       "links": [],
       "name": "editForumTopic",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -10262,7 +10294,8 @@
       "links": [],
       "name": "closeForumTopic",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -10316,7 +10349,8 @@
       "links": [],
       "name": "reopenForumTopic",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -10370,7 +10404,8 @@
       "links": [],
       "name": "deleteForumTopic",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -10424,7 +10459,8 @@
       "links": [],
       "name": "unpinAllForumTopicMessages",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -10478,7 +10514,8 @@
       "links": [],
       "name": "editGeneralForumTopic",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -10518,7 +10555,8 @@
       "links": [],
       "name": "closeGeneralForumTopic",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -10558,7 +10596,8 @@
       "links": [],
       "name": "reopenGeneralForumTopic",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -10598,7 +10637,8 @@
       "links": [],
       "name": "hideGeneralForumTopic",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -10638,7 +10678,8 @@
       "links": [],
       "name": "unhideGeneralForumTopic",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -10678,7 +10719,8 @@
       "links": [],
       "name": "unpinAllGeneralForumTopicMessages",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -10785,7 +10827,8 @@
       ],
       "name": "answerCallbackQuery",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -10836,7 +10879,8 @@
       ],
       "name": "answerWidgetQuery",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -11123,7 +11167,8 @@
       "links": [],
       "name": "setManagedBotAccessSettings",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -11345,7 +11390,8 @@
       "links": [],
       "name": "setMySettings",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -11408,7 +11454,8 @@
       ],
       "name": "setMyCommands",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -11457,7 +11504,8 @@
       ],
       "name": "deleteMyCommands",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -11551,7 +11599,8 @@
       "links": [],
       "name": "setMyName",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -11626,7 +11675,8 @@
       "links": [],
       "name": "setMyDescription",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -11701,7 +11751,8 @@
       "links": [],
       "name": "setMyShortDescription",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -11759,7 +11810,8 @@
       "links": [],
       "name": "setMyProfilePhoto",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -11772,7 +11824,8 @@
       "links": [],
       "name": "removeMyProfilePhoto",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -11816,7 +11869,8 @@
       "links": [],
       "name": "setChatMenuButton",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -11885,7 +11939,8 @@
       "links": [],
       "name": "setMyDefaultAdministratorRights",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -12059,7 +12114,8 @@
       "links": [],
       "name": "sendGift",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -12166,7 +12222,8 @@
       "links": [],
       "name": "giftPremiumSubscription",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -12246,7 +12303,8 @@
       ],
       "name": "verifyUser",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -12338,7 +12396,8 @@
       ],
       "name": "verifyChat",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -12371,7 +12430,8 @@
       ],
       "name": "removeUserVerification",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -12416,7 +12476,8 @@
       ],
       "name": "removeChatVerification",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -12472,7 +12533,8 @@
       "links": [],
       "name": "readBusinessMessage",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -12522,7 +12584,8 @@
       "links": [],
       "name": "deleteBusinessMessages",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -12578,7 +12641,8 @@
       "links": [],
       "name": "setBusinessAccountName",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -12620,7 +12684,8 @@
       "links": [],
       "name": "setBusinessAccountUsername",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -12662,7 +12727,8 @@
       "links": [],
       "name": "setBusinessAccountBio",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -12712,7 +12778,8 @@
       "links": [],
       "name": "setBusinessAccountProfilePhoto",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -12751,7 +12818,8 @@
       "links": [],
       "name": "removeBusinessAccountProfilePhoto",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -12801,7 +12869,8 @@
       "links": [],
       "name": "setBusinessAccountGiftSettings",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -12876,7 +12945,8 @@
       "links": [],
       "name": "transferBusinessAccountStars",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -13388,7 +13458,8 @@
       "links": [],
       "name": "convertGiftToStars",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -13455,7 +13526,8 @@
       "links": [],
       "name": "upgradeGift",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -13525,7 +13597,8 @@
       "links": [],
       "name": "transferGift",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -13572,7 +13645,8 @@
       ],
       "name": "deleteBusinessAccountGift",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -13981,7 +14055,8 @@
       "links": [],
       "name": "deleteStory",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -14343,7 +14418,8 @@
             "name": "Message"
           },
           {
-            "default": true,
+            "const": true,
+            "default": null,
             "kind": "bool"
           }
         ],
@@ -14513,7 +14589,8 @@
             "name": "Message"
           },
           {
-            "default": true,
+            "const": true,
+            "default": null,
             "kind": "bool"
           }
         ],
@@ -14636,7 +14713,8 @@
             "name": "Message"
           },
           {
-            "default": true,
+            "const": true,
+            "default": null,
             "kind": "bool"
           }
         ],
@@ -14824,7 +14902,8 @@
             "name": "Message"
           },
           {
-            "default": true,
+            "const": true,
+            "default": null,
             "kind": "bool"
           }
         ],
@@ -14936,7 +15015,8 @@
             "name": "Message"
           },
           {
-            "default": true,
+            "const": true,
+            "default": null,
             "kind": "bool"
           }
         ],
@@ -15135,7 +15215,8 @@
       "links": [],
       "name": "editMessageWidgetData",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -15191,7 +15272,8 @@
       "links": [],
       "name": "editSharedWidgetData",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -15300,7 +15382,8 @@
             "name": "Message"
           },
           {
-            "default": true,
+            "const": true,
+            "default": null,
             "kind": "bool"
           }
         ],
@@ -15545,7 +15628,8 @@
       "links": [],
       "name": "editEphemeralMessageText",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -15640,7 +15724,8 @@
       "links": [],
       "name": "editEphemeralMessageMedia",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -15782,7 +15867,8 @@
       "links": [],
       "name": "editEphemeralMessageCaption",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -15866,7 +15952,8 @@
       "links": [],
       "name": "editEphemeralMessageReplyMarkup",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -15922,7 +16009,8 @@
       "links": [],
       "name": "approveSuggestedPost",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -15978,7 +16066,8 @@
       "links": [],
       "name": "declineSuggestedPost",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -16032,7 +16121,8 @@
       "links": [],
       "name": "deleteMessage",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -16094,7 +16184,8 @@
       "links": [],
       "name": "deleteMessages",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -16162,7 +16253,8 @@
       "links": [],
       "name": "deleteEphemeralMessage",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -16244,7 +16336,8 @@
       "links": [],
       "name": "deleteMessageReaction",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -16312,7 +16405,8 @@
       "links": [],
       "name": "deleteAllMessageReactions",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -16834,7 +16928,8 @@
       "links": [],
       "name": "createNewStickerSet",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -16887,7 +16982,8 @@
       "links": [],
       "name": "addStickerToSet",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -16929,7 +17025,8 @@
       "links": [],
       "name": "setStickerPositionInSet",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -16957,7 +17054,8 @@
       "links": [],
       "name": "deleteStickerFromSet",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -17037,7 +17135,8 @@
       ],
       "name": "replaceStickerInSet",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -17082,7 +17181,8 @@
       "links": [],
       "name": "setStickerEmojiList",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -17127,7 +17227,8 @@
       "links": [],
       "name": "setStickerKeywords",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -17171,7 +17272,8 @@
       ],
       "name": "setStickerMaskPosition",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -17213,7 +17315,8 @@
       "links": [],
       "name": "setStickerSetTitle",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -17317,7 +17420,8 @@
       "links": [],
       "name": "setStickerSetThumbnail",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -17359,7 +17463,8 @@
       "links": [],
       "name": "setCustomEmojiStickerSetThumbnail",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -17387,7 +17492,8 @@
       "links": [],
       "name": "deleteStickerSet",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -17711,7 +17817,8 @@
       ],
       "name": "sendRichMessageDraft",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -17803,7 +17910,8 @@
       "links": [],
       "name": "answerInlineQuery",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -18767,7 +18875,8 @@
       ],
       "name": "answerShippingQuery",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -18825,7 +18934,8 @@
       ],
       "name": "answerPreCheckoutQuery",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -18937,7 +19047,8 @@
       ],
       "name": "refundStarPayment",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -18990,7 +19101,8 @@
       "links": [],
       "name": "editUserStarSubscription",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -19032,7 +19144,8 @@
       "links": [],
       "name": "setPassportDataErrors",
       "return_type": {
-        "default": true,
+        "const": true,
+        "default": null,
         "kind": "bool"
       }
     },
@@ -19325,7 +19438,8 @@
             "name": "Message"
           },
           {
-            "default": true,
+            "const": true,
+            "default": null,
             "kind": "bool"
           }
         ],
@@ -19954,7 +20068,8 @@
             "name": "is_bot",
             "required": true,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -20265,7 +20380,8 @@
             "name": "is_premium",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -20276,7 +20392,8 @@
             "name": "added_to_attachment_menu",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           }
@@ -20394,7 +20511,8 @@
             "name": "is_forum",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -20405,7 +20523,8 @@
             "name": "is_direct_messages",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           }
@@ -20523,7 +20642,8 @@
             "name": "is_forum",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -20534,7 +20654,8 @@
             "name": "is_direct_messages",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -20785,7 +20906,8 @@
             "name": "has_private_forwards",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -20796,7 +20918,8 @@
             "name": "has_restricted_voice_and_video_messages",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -20807,7 +20930,8 @@
             "name": "join_to_send_messages",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -20818,7 +20942,8 @@
             "name": "join_by_request",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -20890,7 +21015,8 @@
             "name": "can_send_paid_media",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -20943,7 +21069,8 @@
             "name": "has_aggressive_anti_spam_enabled",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -20954,7 +21081,8 @@
             "name": "has_hidden_members",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -20965,7 +21093,8 @@
             "name": "has_protected_content",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -20976,7 +21105,8 @@
             "name": "has_visible_history",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -21001,7 +21131,8 @@
             "name": "can_set_sticker_set",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -21354,7 +21485,8 @@
             "name": "is_topic_message",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -21365,7 +21497,8 @@
             "name": "is_automatic_forward",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -21500,7 +21633,8 @@
             "name": "has_protected_content",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -21511,7 +21645,8 @@
             "name": "is_from_offline",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -21522,7 +21657,8 @@
             "name": "is_paid_post",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -21818,7 +21954,8 @@
             "name": "show_caption_above_media",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -21829,7 +21966,8 @@
             "name": "has_media_spoiler",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -21997,7 +22135,8 @@
             "name": "delete_chat_photo",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -22008,7 +22147,8 @@
             "name": "group_chat_created",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -22019,7 +22159,8 @@
             "name": "supergroup_chat_created",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -22030,7 +22171,8 @@
             "name": "channel_chat_created",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -23074,7 +23216,8 @@
             "name": "is_manual",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           }
@@ -23285,7 +23428,8 @@
             "name": "has_media_spoiler",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -26675,7 +26819,8 @@
             "name": "others_can_add_tasks",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -26686,7 +26831,8 @@
             "name": "others_can_mark_tasks_as_done",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           }
@@ -27890,7 +28036,8 @@
             "name": "is_blurred",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -27901,7 +28048,8 @@
             "name": "is_moving",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           }
@@ -27978,7 +28126,8 @@
             "name": "is_inverted",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -27989,7 +28138,8 @@
             "name": "is_moving",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           }
@@ -28288,7 +28438,8 @@
             "name": "is_name_implicit",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           }
@@ -29249,7 +29400,8 @@
             "name": "only_new_members",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -29260,7 +29412,8 @@
             "name": "has_public_winners",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -29471,7 +29624,8 @@
             "name": "only_new_members",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -29482,7 +29636,8 @@
             "name": "was_refunded",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -29559,7 +29714,8 @@
             "name": "is_star_giveaway",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           }
@@ -30644,7 +30800,8 @@
             "name": "remove_keyboard",
             "required": true,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -31799,7 +31956,8 @@
             "name": "force_reply",
             "required": true,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -35507,7 +35665,8 @@
             "name": "is_name_implicit",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           }
@@ -35639,7 +35798,8 @@
             "name": "is_premium",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -35650,7 +35810,8 @@
             "name": "has_colors",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -36229,7 +36390,8 @@
             "name": "is_premium",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -36240,7 +36402,8 @@
             "name": "is_burned",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -36251,7 +36414,8 @@
             "name": "is_from_blockchain",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -36350,7 +36514,8 @@
             "name": "is_upgrade_separate",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -36361,7 +36526,8 @@
             "name": "can_be_upgraded",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -36400,7 +36566,8 @@
             "name": "is_private",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -36502,7 +36669,8 @@
             "name": "is_private",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -36724,7 +36892,8 @@
             "name": "is_private",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -36735,7 +36904,8 @@
             "name": "is_saved",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -36746,7 +36916,8 @@
             "name": "can_be_upgraded",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -36757,7 +36928,8 @@
             "name": "was_refunded",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -36796,7 +36968,8 @@
             "name": "is_upgrade_separate",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -36906,7 +37079,8 @@
             "name": "is_saved",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -36917,7 +37091,8 @@
             "name": "can_be_transferred",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -38054,7 +38229,8 @@
             "name": "is_unclaimed",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           }
@@ -38317,7 +38493,8 @@
             "name": "can_reply",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -38328,7 +38505,8 @@
             "name": "can_read_messages",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -38339,7 +38517,8 @@
             "name": "can_delete_sent_messages",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -38350,7 +38529,8 @@
             "name": "can_delete_all_messages",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -38361,7 +38541,8 @@
             "name": "can_edit_name",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -38372,7 +38553,8 @@
             "name": "can_edit_bio",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -38383,7 +38565,8 @@
             "name": "can_edit_profile_photo",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -38394,7 +38577,8 @@
             "name": "can_edit_username",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -38405,7 +38589,8 @@
             "name": "can_change_gift_settings",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -38416,7 +38601,8 @@
             "name": "can_view_gifts_and_stars",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -38427,7 +38613,8 @@
             "name": "can_convert_gifts_to_stars",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -38438,7 +38625,8 @@
             "name": "can_transfer_and_upgrade_gifts",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -38449,7 +38637,8 @@
             "name": "can_transfer_stars",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -38460,7 +38649,8 @@
             "name": "can_manage_stories",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           }
@@ -41016,7 +41206,8 @@
             "name": "needs_repainting",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -43325,7 +43516,8 @@
             "name": "is_header",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -43441,7 +43633,8 @@
             "name": "has_checkbox",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -43452,7 +43645,8 @@
             "name": "is_checked",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -44376,7 +44570,8 @@
             "name": "is_bordered",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -44387,7 +44582,8 @@
             "name": "is_striped",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -44398,7 +44594,8 @@
             "name": "is_compact",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -44475,7 +44672,8 @@
             "name": "is_open",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           }
@@ -44683,7 +44881,8 @@
             "name": "has_spoiler",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -44853,7 +45052,8 @@
             "name": "has_spoiler",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -44916,7 +45116,8 @@
             "name": "has_spoiler",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -45080,7 +45281,8 @@
             "name": "has_checkbox",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -45091,7 +45293,8 @@
             "name": "is_checked",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -46015,7 +46218,8 @@
             "name": "is_bordered",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -46026,7 +46230,8 @@
             "name": "is_striped",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -46037,7 +46242,8 @@
             "name": "is_compact",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -46114,7 +46320,8 @@
             "name": "is_open",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           }
@@ -52150,7 +52357,8 @@
             "name": "is_recurring",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
@@ -52161,7 +52369,8 @@
             "name": "is_first_recurring",
             "required": false,
             "type": {
-              "default": true,
+              "const": true,
+              "default": null,
               "kind": "bool"
             }
           },
