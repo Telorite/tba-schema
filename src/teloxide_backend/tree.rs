@@ -568,7 +568,11 @@ pub fn generate_teloxide_tree_with_type_layout(
     );
     add(
         "types/chat_full_info.rs",
-        chat_full::generate_chat_full_file(c, inputs.chat_full_profile, rustfmt, toml)?,
+        if current_types {
+            chat_full::generate_current_chat_full_file(c, inputs.chat_full_profile, rustfmt, toml)?
+        } else {
+            chat_full::generate_chat_full_file(c, inputs.chat_full_profile, rustfmt, toml)?
+        },
     );
     add(
         "types/chat_member.rs",

@@ -13,7 +13,7 @@ use std::collections::BTreeMap;
 
 use crate::contract::{Contract, ObjectKind};
 
-#[derive(Debug, Deserialize, Default)]
+#[derive(Debug, Deserialize, Clone, Default)]
 #[serde(deny_unknown_fields)]
 pub struct ChatFullProfile {
     #[serde(default)]
@@ -509,4 +509,80 @@ pub fn generate_chat_full_file(
     out.push('\n');
 
     Ok(super::reformat(out, rustfmt, rustfmt_toml))
+}
+
+/// Retain the Bot API protection flag for private chats in the current
+/// Teloxide layout. The archived profile deliberately remains unchanged.
+pub fn generate_current_chat_full_file(
+    contract: &Contract,
+    profile: &ChatFullProfile,
+    rustfmt: &str,
+    rustfmt_toml: &std::path::Path,
+) -> Result<String, String> {
+    let mut profile = profile.clone();
+    let protected = item(&profile, "ChatFullInfoPublic")?
+        .fields
+        .get("has_protected_content")
+        .ok_or("ChatFullInfoPublic: missing protection field")?
+        .clone();
+    let private = profile
+        .items
+        .iter_mut()
+        .find(|item| item.name == "ChatFullInfoPrivate")
+        .ok_or("ChatFullInfoPrivate: missing current target")?;
+    let key = "has_protected_content";
+    let anchor = private
+        .field_order
+        .iter()
+        .position(|field| field == "has_private_forwards")
+        .ok_or("ChatFullInfoPrivate: missing private-forward field")?;
+    if private.field_order.iter().any(|field| field == key)
+        || private.fields.insert(key.into(), protected).is_some()
+    {
+        return Err("ChatFullInfoPrivate: archived protection policy changed".into());
+    }
+    private.field_order.insert(anchor + 1, key.into());
+
+    fn replace_exact(
+        source: &mut String,
+        from: &str,
+        to: &str,
+        count: usize,
+    ) -> Result<(), String> {
+        if source.matches(from).count() != count {
+            return Err(format!(
+                "ChatFullInfo: archived profile anchor changed: {from:?}"
+            ));
+        }
+        *source = source.replace(from, to);
+        Ok(())
+    }
+
+    let getters = profile
+        .impl_blocks
+        .get_mut(1)
+        .ok_or("ChatFullInfo: getters missing")?;
+    replace_exact(
+        getters,
+        "ChatFullInfoKind::Public(this) => this.has_protected_content,\n            _ => false,",
+        "ChatFullInfoKind::Public(this) => this.has_protected_content,\n            ChatFullInfoKind::Private(this) => this.has_protected_content,",
+        1,
+    )?;
+    replace_exact(
+        &mut profile.serde_helper,
+        "        has_private_forwards: bool,",
+        concat!(
+            "        has_private_forwards: bool,\n",
+            "        #[serde(default, skip_serializing_if = \"std::ops::Not::not\")]\n",
+            "        has_protected_content: bool,"
+        ),
+        1,
+    )?;
+    replace_exact(
+        &mut profile.serde_helper,
+        "                has_private_forwards,",
+        "                has_private_forwards,\n                has_protected_content,",
+        4,
+    )?;
+    generate_chat_full_file(contract, &profile, rustfmt, rustfmt_toml)
 }
