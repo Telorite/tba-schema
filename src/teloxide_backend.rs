@@ -8459,7 +8459,8 @@ mod tests {
     fn typed_argument_roles_preserve_shape_and_requiredness() {
         let text = Ty::Str {
             default: None,
-            literals: vec![],
+            one_of: vec![],
+            const_value: None,
             min_len: None,
             max_len: None,
         };
