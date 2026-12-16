@@ -386,6 +386,8 @@ pub struct TeloxideProfile {
     /// BC-021-09: use a signed ChatId for SetGameScore in this profile.
     #[serde(default)]
     pub signed_game_score_chat_id: bool,
+    #[serde(default)]
+    pub derive_inline_reply_markup: bool,
     // `_provenance` is documentation only. `patch_ty` is *not*
     // applied from the profile (applying both tables would
     // double-apply and panic on the from-type assertion); instead
@@ -7140,6 +7142,17 @@ pub const CONDITIONAL_BARE_OVERRIDES: &[(&str, &str)] = &[
     ("stopMessageLiveLocation", "message_id"),
 ];
 
+fn inline_markup_method(name: &str) -> bool {
+    matches!(
+        name,
+        "sendChecklist"
+            | "editMessageChecklist"
+            | "sendGame"
+            | "editMessageLiveLocation"
+            | "stopMessageLiveLocation"
+    )
+}
+
 pub fn build_schema(
     contract: &Contract,
     profile: &TeloxideProfile,
@@ -7454,6 +7467,34 @@ pub fn build_schema(
             // patch_ty intentionally NOT applied here (see patch.rs
             // application in get_schema, exactly once).
             let ty = match ov.param_ty.get(&pname) {
+                Some(_)
+                    if profile.derive_inline_reply_markup
+                        && pname == "reply_markup"
+                        && inline_markup_method(&method.name) =>
+                {
+                    return Err(format!(
+                        "{}.reply_markup must be derived from IR",
+                        method.name
+                    ));
+                }
+                None if profile.derive_inline_reply_markup
+                    && pname == "reply_markup"
+                    && inline_markup_method(&method.name) =>
+                {
+                    let ty = dom_base(
+                        &arg.ty,
+                        &format!("{}.reply_markup", method.name),
+                        &mut fallbacks,
+                    );
+                    if arg.required || ty != Type::RawTy("InlineKeyboardMarkup".into()) {
+                        return Err(format!(
+                            "{}.reply_markup must be optional InlineKeyboardMarkup in IR",
+                            method.name
+                        ));
+                    }
+                    consumed_param_ty_pins.insert((method.name.clone(), pname.clone()));
+                    Type::Option(Box::new(ty))
+                }
                 Some(t) => {
                     check_override_precondition(
                         &format!("{}.{}", method.name, pname),
@@ -7718,7 +7759,17 @@ pub fn build_schema(
                 .find(|(m, pp, _)| *m == name.as_str() && *pp == p.name)
             {
                 Some((_, _, pin)) => {
-                    if p.ty.to_string() != *pin {
+                    let pin = if profile.derive_inline_reply_markup
+                        && p.name == "reply_markup"
+                        && matches!(
+                            name.as_str(),
+                            "editMessageLiveLocationInline" | "stopMessageLiveLocationInline"
+                        ) {
+                        "Option<InlineKeyboardMarkup>"
+                    } else {
+                        *pin
+                    };
+                    if p.ty.to_string() != pin {
                         return Err(format!(
                             "build_schema: synthetic {}.{} ty {} != pinned {pin}",
                             spec.names[0], p.name, p.ty
