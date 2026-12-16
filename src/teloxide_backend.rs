@@ -1567,6 +1567,90 @@ fn derive_album_parameter(ty: &Ty, required: bool) -> Result<Type, String> {
     ))
 }
 
+/// Rust naming/representation choices, not Bot API wire overrides.
+/// These bindings only name an existing contract shape; explicit
+/// method-specific exceptions and their stricter pins remain in force.
+#[derive(Clone, Copy)]
+enum RustArgumentRole {
+    ChatRecipient,
+    BusinessConnection,
+    MessageEffect,
+    ParseMode,
+}
+
+impl RustArgumentRole {
+    fn for_parameter(name: &str) -> Option<Self> {
+        match name {
+            "chat_id" | "from_chat_id" => Some(Self::ChatRecipient),
+            "business_connection_id" => Some(Self::BusinessConnection),
+            "message_effect_id" => Some(Self::MessageEffect),
+            "parse_mode"
+            | "custom_description_parse_mode"
+            | "description_parse_mode"
+            | "explanation_parse_mode"
+            | "question_parse_mode"
+            | "text_parse_mode" => Some(Self::ParseMode),
+            _ => None,
+        }
+    }
+
+    fn bind(self, ty: &Ty, required: bool) -> Option<Type> {
+        let rust_name = match (self, ty) {
+            (Self::ChatRecipient, Ty::Or(alternatives))
+                if alternatives.len() == 2
+                    && alternatives.iter().any(|ty| matches!(ty, Ty::Int { .. }))
+                    && alternatives.iter().any(|ty| matches!(ty, Ty::Str { .. })) =>
+            {
+                "Recipient"
+            }
+            (Self::BusinessConnection, Ty::Str { .. }) => "BusinessConnectionId",
+            (Self::MessageEffect, Ty::Str { .. }) => "EffectId",
+            (Self::ParseMode, Ty::Str { .. }) => "ParseMode",
+            _ => return None,
+        };
+        let bound = Type::RawTy(rust_name.into());
+        Some(if required {
+            bound
+        } else {
+            Type::Option(Box::new(bound))
+        })
+    }
+}
+
+/// The historical fixture is deliberately kept intact for comparison.
+/// The current profile must express these repeated names in the typed
+/// layer rather than by reintroducing field-level overrides.
+pub fn check_no_redundant_rust_argument_bindings(
+    contract: &Contract,
+    profile: &TeloxideProfile,
+) -> Result<(), String> {
+    for method in &contract.methods {
+        let Some(overrides) = profile.methods.get(&method.name) else {
+            continue;
+        };
+        for arg in &method.args {
+            // The IR member is the lookup key. Never infer from an
+            // override's desired type or from a method-name prefix.
+            let Some(bound) = RustArgumentRole::for_parameter(&arg.name)
+                .and_then(|role| role.bind(&arg.ty, arg.required))
+            else {
+                continue;
+            };
+            if overrides
+                .param_ty
+                .get(&arg.name)
+                .is_some_and(|ty| ty.to_string() == bound.to_string())
+            {
+                return Err(format!(
+                    "{}.{} repeats the typed Rust binding {bound}; remove its param_ty override",
+                    method.name, arg.name
+                ));
+            }
+        }
+    }
+    Ok(())
+}
+
 fn override_compatible(contract_ty: &Ty, ov: &Type) -> bool {
     fn raw_name(t: &Type) -> Option<&str> {
         match t {
@@ -7408,15 +7492,33 @@ pub fn build_schema(
                     derive_album_parameter(&arg.ty, arg.required)?
                 }
                 None => {
-                    let base = dom_base(
-                        &arg.ty,
-                        &format!("{}.{}", method.name, pname),
-                        &mut fallbacks,
-                    );
-                    if arg.required {
-                        base
+                    if let Some(bound) = RustArgumentRole::for_parameter(&pname)
+                        .and_then(|role| role.bind(&arg.ty, arg.required))
+                    {
+                        let historical_pin = PARAM_TY_PINS
+                            .iter()
+                            .find(|(m, p, _)| *m == method.name && *p == pname);
+                        if let Some((_, _, pin)) = historical_pin {
+                            if bound.to_string() != *pin {
+                                return Err(format!(
+                                    "build_schema: {}.{}: derived Rust binding {bound} != pinned exception {pin}",
+                                    method.name, pname
+                                ));
+                            }
+                            consumed_param_ty_pins.insert((method.name.clone(), pname.clone()));
+                        }
+                        bound
                     } else {
-                        Type::Option(Box::new(base))
+                        let base = dom_base(
+                            &arg.ty,
+                            &format!("{}.{}", method.name, pname),
+                            &mut fallbacks,
+                        );
+                        if arg.required {
+                            base
+                        } else {
+                            Type::Option(Box::new(base))
+                        }
                     }
                 }
             };
@@ -8353,6 +8455,50 @@ mod tests {
 
     /// P0-4 semantic preconditions: an unchanged profile override
     /// must fail when the contract Ty it replaces mutates.
+    #[test]
+    fn typed_argument_roles_preserve_shape_and_requiredness() {
+        let text = Ty::Str {
+            default: None,
+            literals: vec![],
+            min_len: None,
+            max_len: None,
+        };
+        let integer = Ty::Int {
+            default: None,
+            literals: vec![],
+            min: None,
+            max: None,
+        };
+        let render = |name, ty: &Ty, required| {
+            RustArgumentRole::for_parameter(name)
+                .and_then(|role| role.bind(ty, required))
+                .map(|t| t.to_string())
+        };
+        assert_eq!(
+            render("business_connection_id", &text, false).as_deref(),
+            Some("Option<BusinessConnectionId>")
+        );
+        assert_eq!(
+            render("business_connection_id", &text, true).as_deref(),
+            Some("BusinessConnectionId")
+        );
+        assert_eq!(
+            render("message_effect_id", &text, false).as_deref(),
+            Some("Option<EffectId>")
+        );
+        assert_eq!(
+            render("explanation_parse_mode", &text, false).as_deref(),
+            Some("Option<ParseMode>")
+        );
+        assert_eq!(render("explanation_parse_mode", &integer, false), None);
+        assert_eq!(render("example_parse_mode", &text, false), None);
+        assert_eq!(render("chat_id", &integer, true), None);
+        assert_eq!(
+            render("chat_id", &Ty::Or(vec![text, integer]), true).as_deref(),
+            Some("Recipient")
+        );
+    }
+
     #[test]
     fn derives_album_type_only_from_the_exact_required_contract() {
         let members = ALBUM_MEDIA_TYPES;

@@ -389,6 +389,11 @@ fn run_teloxide(args: &Args) -> ExitCode {
         }
         let mut profile = tba_schema::teloxide_backend::parse_profile(&read_or_err(&ov_path)?)?;
         profile.strict_pins = true;
+        if args.teloxide_current_types {
+            tba_schema::teloxide_backend::check_no_redundant_rust_argument_bindings(
+                &contract, &profile,
+            )?;
+        }
         if args.teloxide_current_types
             && profile
                 .methods
