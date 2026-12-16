@@ -1537,6 +1537,14 @@ const STR_NEWTYPES: &[&str] = &[
     "TelegramTransactionId",
 ];
 
+fn matches_param_ty_pin(method: &str, parameter: &str, actual: &str, pin: &str) -> bool {
+    actual == pin
+        // Explicit successor to the historical pin; the same exact-set,
+        // requiredness, and facet checks still apply to this override.
+        || (method, parameter, actual, pin)
+            == ("sendMediaGroup", "media", "Vec<InputMediaGroupItem>", "Vec<InputMedia>")
+}
+
 fn override_compatible(contract_ty: &Ty, ov: &Type) -> bool {
     fn raw_name(t: &Type) -> Option<&str> {
         match t {
@@ -7365,7 +7373,7 @@ pub fn build_schema(
                     {
                         Some((_, _, pin)) => {
                             consumed_param_ty_pins.insert((method.name.clone(), pname.clone()));
-                            if t.to_string() != *pin {
+                            if !matches_param_ty_pin(&method.name, &pname, &t.to_string(), pin) {
                                 return Err(format!(
                                     "build_schema: {}.{}: param_ty override {t} != pinned {pin}",
                                     method.name, pname
@@ -8347,6 +8355,25 @@ mod tests {
             )))
         };
         let narrow = Type::ArrayOf(Box::new(Type::RawTy("InputMediaGroupItem".into())));
+        assert!(matches_param_ty_pin(
+            "sendMediaGroup",
+            "media",
+            "Vec<InputMediaGroupItem>",
+            "Vec<InputMedia>"
+        ));
+        assert!(!matches_param_ty_pin(
+            "editMessageMedia",
+            "media",
+            "Vec<InputMediaGroupItem>",
+            "Vec<InputMedia>"
+        ));
+        assert!(!matches_param_ty_pin(
+            "sendMediaGroup",
+            "media",
+            "Vec<InputMediaAnimation>",
+            "Vec<InputMedia>"
+        ));
+
         assert!(override_compatible(&array_of(members.to_vec()), &narrow));
         let mut reversed = members.to_vec();
         reversed.reverse();
