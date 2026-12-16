@@ -1537,12 +1537,34 @@ const STR_NEWTYPES: &[&str] = &[
     "TelegramTransactionId",
 ];
 
-fn matches_param_ty_pin(method: &str, parameter: &str, actual: &str, pin: &str) -> bool {
-    actual == pin
-        // Explicit successor to the historical pin; the same exact-set,
-        // requiredness, and facet checks still apply to this override.
-        || (method, parameter, actual, pin)
-            == ("sendMediaGroup", "media", "Vec<InputMediaGroupItem>", "Vec<InputMedia>")
+const ALBUM_MEDIA_TYPES: [&str; 5] = [
+    "InputMediaAudio",
+    "InputMediaDocument",
+    "InputMediaLivePhoto",
+    "InputMediaPhoto",
+    "InputMediaVideo",
+];
+
+fn exact_album_members(items: &[Ty]) -> bool {
+    items.len() == ALBUM_MEDIA_TYPES.len()
+        && ALBUM_MEDIA_TYPES.iter().all(|member| {
+            items
+                .iter()
+                .any(|item| matches!(item, Ty::Ref(name) if name == member))
+        })
+}
+
+fn derive_album_parameter(ty: &Ty, required: bool) -> Result<Type, String> {
+    if required
+        && matches!(ty, Ty::Array(items) if matches!(items.as_ref(), Ty::Or(members) if exact_album_members(members)))
+    {
+        return Ok(Type::ArrayOf(Box::new(Type::RawTy(
+            "InputMediaGroupItem".into(),
+        ))));
+    }
+    Err(format!(
+        "sendMediaGroup.media: cannot lower changed album contract {ty:?} (required={required}) to InputMediaGroupItem"
+    ))
 }
 
 fn override_compatible(contract_ty: &Ty, ov: &Type) -> bool {
@@ -1622,22 +1644,9 @@ fn override_compatible(contract_ty: &Ty, ov: &Type) -> bool {
                         .iter()
                         .any(|t| matches!(t, Ty::Ref(n) if n == "InputFile"));
             }
-            // The broad Rust InputMedia is kept for historical pins.
-            // New SendMediaGroup payloads use the exact same five
-            // protocol variants in the narrower InputMediaGroupItem.
-            if matches!(raw, Some("InputMedia" | "InputMediaGroupItem")) {
-                return items.len() == 5
-                    && all_refs
-                    && ref_set
-                        == [
-                            "InputMediaAudio",
-                            "InputMediaDocument",
-                            "InputMediaLivePhoto",
-                            "InputMediaPhoto",
-                            "InputMediaVideo",
-                        ]
-                        .into_iter()
-                        .collect::<std::collections::BTreeSet<_>>();
+            // Only historical override profiles use the broad Rust union.
+            if raw == Some("InputMedia") {
+                return exact_album_members(items);
             }
             if raw == Some("Message") {
                 return items.len() == 2
@@ -7373,7 +7382,7 @@ pub fn build_schema(
                     {
                         Some((_, _, pin)) => {
                             consumed_param_ty_pins.insert((method.name.clone(), pname.clone()));
-                            if !matches_param_ty_pin(&method.name, &pname, &t.to_string(), pin) {
+                            if t.to_string() != *pin {
                                 return Err(format!(
                                     "build_schema: {}.{}: param_ty override {t} != pinned {pin}",
                                     method.name, pname
@@ -7390,6 +7399,13 @@ pub fn build_schema(
                         }
                     }
                     t.clone()
+                }
+                None if method.name == "sendMediaGroup" && pname == "media" => {
+                    // This derived type supersedes the historical override pin
+                    // for this one argument; the official type and requiredness
+                    // are still checked above and in the derivation.
+                    consumed_param_ty_pins.insert((method.name.clone(), pname.clone()));
+                    derive_album_parameter(&arg.ty, arg.required)?
                 }
                 None => {
                     let base = dom_base(
@@ -8338,14 +8354,8 @@ mod tests {
     /// P0-4 semantic preconditions: an unchanged profile override
     /// must fail when the contract Ty it replaces mutates.
     #[test]
-    fn album_override_requires_all_and_only_the_documented_union_members() {
-        let members = [
-            "InputMediaAudio",
-            "InputMediaDocument",
-            "InputMediaLivePhoto",
-            "InputMediaPhoto",
-            "InputMediaVideo",
-        ];
+    fn derives_album_type_only_from_the_exact_required_contract() {
+        let members = ALBUM_MEDIA_TYPES;
         let array_of = |members: Vec<&str>| {
             Ty::Array(Box::new(Ty::Or(
                 members
@@ -8355,42 +8365,31 @@ mod tests {
             )))
         };
         let narrow = Type::ArrayOf(Box::new(Type::RawTy("InputMediaGroupItem".into())));
-        assert!(matches_param_ty_pin(
-            "sendMediaGroup",
-            "media",
-            "Vec<InputMediaGroupItem>",
-            "Vec<InputMedia>"
-        ));
-        assert!(!matches_param_ty_pin(
-            "editMessageMedia",
-            "media",
-            "Vec<InputMediaGroupItem>",
-            "Vec<InputMedia>"
-        ));
-        assert!(!matches_param_ty_pin(
-            "sendMediaGroup",
-            "media",
-            "Vec<InputMediaAnimation>",
-            "Vec<InputMedia>"
-        ));
-
-        assert!(override_compatible(&array_of(members.to_vec()), &narrow));
+        assert_eq!(
+            derive_album_parameter(&array_of(members.to_vec()), true)
+                .unwrap()
+                .to_string(),
+            narrow.to_string()
+        );
+        assert!(derive_album_parameter(&array_of(members.to_vec()), false).is_err());
         let mut reversed = members.to_vec();
         reversed.reverse();
-        assert!(override_compatible(&array_of(reversed), &narrow));
-        assert!(!override_compatible(
-            &array_of(members[..4].to_vec()),
-            &narrow
-        ));
+        assert_eq!(
+            derive_album_parameter(&array_of(reversed), true)
+                .unwrap()
+                .to_string(),
+            narrow.to_string()
+        );
+        assert!(derive_album_parameter(&array_of(members[..4].to_vec()), true).is_err());
         let mut broadened = members.to_vec();
         broadened.push("InputMediaAnimation");
-        assert!(!override_compatible(&array_of(broadened), &narrow));
+        assert!(derive_album_parameter(&array_of(broadened), true).is_err());
         let mut replaced = members.to_vec();
         replaced[4] = "InputMediaAnimation";
-        assert!(!override_compatible(&array_of(replaced), &narrow));
+        assert!(derive_album_parameter(&array_of(replaced), true).is_err());
         let mut duplicate = members.to_vec();
         duplicate[4] = duplicate[0];
-        assert!(!override_compatible(&array_of(duplicate), &narrow));
+        assert!(derive_album_parameter(&array_of(duplicate), true).is_err());
     }
 
     #[test]

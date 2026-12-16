@@ -389,6 +389,14 @@ fn run_teloxide(args: &Args) -> ExitCode {
         }
         let mut profile = tba_schema::teloxide_backend::parse_profile(&read_or_err(&ov_path)?)?;
         profile.strict_pins = true;
+        if args.teloxide_current_types
+            && profile
+                .methods
+                .get("sendMediaGroup")
+                .is_some_and(|method| method.param_ty.contains_key("media"))
+        {
+            return Err("sendMediaGroup.media is derived from the official IR; remove its param_ty override".into());
+        }
         let object_profile = tba_schema::teloxide_backend::objects::parse_object_profile(&load(
             "teloxide-object-profile.json",
         )?)?;
