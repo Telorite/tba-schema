@@ -383,6 +383,9 @@ pub struct TeloxideProfile {
     /// leave it off and get the generic relation check only).
     #[serde(default)]
     pub strict_pins: bool,
+    /// BC-021-09: use a signed ChatId for SetGameScore in this profile.
+    #[serde(default)]
+    pub signed_game_score_chat_id: bool,
     // `_provenance` is documentation only. `patch_ty` is *not*
     // applied from the profile (applying both tables would
     // double-apply and panic on the from-type assertion); instead
@@ -7466,7 +7469,15 @@ pub fn build_schema(
                     {
                         Some((_, _, pin)) => {
                             consumed_param_ty_pins.insert((method.name.clone(), pname.clone()));
-                            if t.to_string() != *pin {
+                            let pin = if profile.signed_game_score_chat_id
+                                && method.name == "setGameScore"
+                                && pname == "chat_id"
+                            {
+                                "ChatId"
+                            } else {
+                                *pin
+                            };
+                            if t.to_string() != pin {
                                 return Err(format!(
                                     "build_schema: {}.{}: param_ty override {t} != pinned {pin}",
                                     method.name, pname
@@ -8591,6 +8602,24 @@ mod tests {
             r#","destination_overrides":{"getThing":{"drop":[],"add":[{"name":"chat_id","ty":"u32","descr":{"md":"","md_links":{}}}]}}"#,
         );
         assert!(build_schema(&override_contract(int_ty, true, int_ty), &dest_prof).is_err());
+    }
+
+    #[test]
+    fn game_score_chat_id_pin_is_explicit_and_backward_compatible() {
+        let c = fixture_contract();
+        let mut p = parse_profile(&fixture_text("teloxide/schema_overrides.json")).unwrap();
+        p.strict_pins = true;
+        assert!(build_schema(&c, &p).is_ok());
+        p.signed_game_score_chat_id = true;
+        assert!(build_schema(&c, &p).unwrap_err().contains("pinned ChatId"));
+        let overrides = &mut p.methods.get_mut("setGameScore").unwrap().param_ty;
+        overrides.insert(
+            "chat_id".to_string(),
+            serde_json::from_str(r#"{"RawTy":"ChatId"}"#).unwrap(),
+        );
+        assert!(build_schema(&c, &p).is_ok());
+        p.signed_game_score_chat_id = false;
+        assert!(build_schema(&c, &p).unwrap_err().contains("pinned u32"));
     }
 
     /// Exact-set Or semantics, facet pins, strict pin existence,
