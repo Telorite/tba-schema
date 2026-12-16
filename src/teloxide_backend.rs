@@ -859,7 +859,7 @@ pub(crate) fn pin_unbounded(owner: &str, fields: &[Field], names: &[&str]) -> Re
             },
             _ => false,
         };
-        if bounded {
+        if bounded && !matches_documented_object_range(owner, f) {
             return Err(format!(
                 "{owner}.{name}: contract gained bounds/literals/default {:?} but profile pins an unbounded Rust type; needs review",
                 f.ty
@@ -1264,12 +1264,86 @@ pub(crate) fn pin_string_len(
     }
 }
 
+/// Newly documented numeric bounds. Historical profiles still exercise
+/// the original signatures; the current profile requires the exact bounds.
+type ObjectRangePin = (&'static str, &'static str, i64, i64, Option<i64>);
+const DOCUMENTED_OBJECT_RANGE_PINS: &[ObjectRangePin] = &[
+    ("BackgroundFillGradient", "rotation_angle", 0, 359, None),
+    ("BackgroundTypeFill", "dark_theme_dimming", 0, 100, None),
+    ("BackgroundTypePattern", "intensity", 0, 100, None),
+    (
+        "BackgroundTypeWallpaper",
+        "dark_theme_dimming",
+        0,
+        100,
+        None,
+    ),
+    ("Birthdate", "day", 1, 31, None),
+    ("Birthdate", "month", 1, 12, None),
+    (
+        "BusinessOpeningHoursInterval",
+        "closing_minute",
+        0,
+        11520,
+        None,
+    ),
+    (
+        "BusinessOpeningHoursInterval",
+        "opening_minute",
+        0,
+        10080,
+        None,
+    ),
+    ("ChatInviteLink", "member_limit", 1, 99999, None),
+    ("InlineQueryResultLocation", "heading", 1, 360, None),
+    (
+        "InlineQueryResultLocation",
+        "proximity_alert_radius",
+        1,
+        100000,
+        None,
+    ),
+    ("InputLocationMessageContent", "heading", 1, 360, None),
+    (
+        "InputLocationMessageContent",
+        "proximity_alert_radius",
+        1,
+        100000,
+        None,
+    ),
+    ("InputRichBlockMap", "height", 0, 10000, None),
+    ("InputRichBlockMap", "width", 0, 10000, None),
+    ("InputRichBlockMap", "zoom", 0, 24, None),
+    ("InputRichBlockSectionHeading", "size", 1, 6, None),
+    ("KeyboardButtonRequestUsers", "max_quantity", 1, 10, Some(1)),
+    ("Location", "heading", 1, 360, None),
+    ("RichBlockSectionHeading", "size", 1, 6, None),
+    ("StarTransaction", "nanostar_amount", 0, 999999999, None),
+];
+
+fn matches_documented_object_range(owner: &str, field: &Field) -> bool {
+    DOCUMENTED_OBJECT_RANGE_PINS
+        .iter()
+        .any(|&(object, name, lo, hi, value)| {
+            object == owner
+                && name == field.name
+                && matches!(
+                    &field.ty,
+                    Ty::Int { min: Some(min), max: Some(max), default, literals }
+                        if *min == lo && *max == hi && *default == value && literals.is_empty()
+                )
+        })
+}
+
 /// Facet precondition for object fields: every field's facet
 /// signature must equal its pinned signature (additions,
 /// deletions, and changes all fail). Used by `pin_field_kinds`
 /// and by modules with manual field loops.
 pub(crate) fn check_object_facets(owner: &str, fields: &[Field]) -> Result<(), String> {
     for f in fields {
+        if matches_documented_object_range(owner, f) {
+            continue;
+        }
         let sig = facet_signature(&f.ty);
         let pinned = OBJECT_FACET_PINS
             .iter()
@@ -7284,6 +7358,25 @@ fn check_documented_numeric_rules(contract: &Contract) -> Result<(), String> {
             ],
         ),
     ];
+    for &(owner, name, lo, hi, _) in DOCUMENTED_OBJECT_RANGE_PINS {
+        let field = contract
+            .objects
+            .iter()
+            .find(|object| object.name == owner)
+            .and_then(|object| match &object.kind {
+                ObjectKind::Struct(fields) => fields.iter().find(|field| field.name == name),
+                _ => None,
+            })
+            .ok_or_else(|| {
+                format!("build_schema: {owner}.{name}: documented range field missing")
+            })?;
+        if !matches_documented_object_range(owner, field) {
+            return Err(format!(
+                "build_schema: {owner}.{name}: expected reviewed bounds {lo}..={hi}, got {:?}",
+                field.ty
+            ));
+        }
+    }
     for &(owner, name, expected) in RULES {
         let fields = contract
             .methods
@@ -9091,6 +9184,26 @@ mod tests {
         )];
         assert!(pin_unbounded("T", &bounded, &["n"]).is_err());
         assert!(pin_unbounded("T", &fields, &["id"]).is_ok());
+    }
+
+    #[test]
+    fn exact_documented_object_ranges_only_relax_the_named_historical_precondition() {
+        let field = |max| {
+            fld(
+                "size",
+                Ty::Int {
+                    default: None,
+                    literals: vec![],
+                    min: Some(1),
+                    max: Some(max),
+                },
+                true,
+            )
+        };
+        let same_bound_other_surface = [field(6)];
+        assert!(check_object_facets("RichBlockSectionHeading", &same_bound_other_surface).is_ok());
+        assert!(check_object_facets("RichBlockSectionHeading", &[field(7)]).is_err());
+        assert!(check_object_facets("UnreviewedObject", &same_bound_other_surface).is_err());
     }
 
     fn fixture_contract() -> Contract {
