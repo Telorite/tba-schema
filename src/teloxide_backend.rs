@@ -391,6 +391,10 @@ pub struct TeloxideProfile {
     /// Selects the corrected frozen IR for the documented numeric literal sets.
     #[serde(default)]
     pub complete_documented_literals: bool,
+    /// Selects the documented ranges, sentinels and subscription domains
+    /// in the newer frozen IR. Historical profiles remain unchanged.
+    #[serde(default)]
+    pub documented_numeric_domains: bool,
     // `_provenance` is documentation only. `patch_ty` is *not*
     // applied from the profile (applying both tables would
     // double-apply and panic on the from-type assertion); instead
@@ -1938,9 +1942,65 @@ pub fn param_signature(ty: &Ty) -> String {
 fn method_parameter_pin(
     method: &str,
     param: &str,
-    complete_documented_literals: bool,
+    profile: &TeloxideProfile,
 ) -> Option<&'static str> {
-    if complete_documented_literals {
+    if profile.documented_numeric_domains {
+        match (method, param) {
+            ("createChatInviteLink", "member_limit") => {
+                return Some("int[min=1 max=99999 default=- literals=-]|opt");
+            }
+            ("createChatSubscriptionInviteLink", "subscription_period") => {
+                return Some("int[min=- max=- default=- literals=2592000]|req");
+            }
+            ("createChatSubscriptionInviteLink", "subscription_price") => {
+                return Some("int[min=1 max=10000 default=- literals=-]|req");
+            }
+            ("createInvoiceLink", "subscription_period") => {
+                return Some("int[min=- max=- default=- literals=2592000]|opt");
+            }
+            ("editChatInviteLink", "member_limit") => {
+                return Some("int[min=1 max=99999 default=- literals=-]|opt");
+            }
+            ("editMessageLiveLocation", "heading") => {
+                return Some("int[min=1 max=360 default=- literals=-]|opt");
+            }
+            ("editMessageLiveLocation", "proximity_alert_radius") => {
+                return Some("int[min=1 max=100000 default=- literals=-]|opt");
+            }
+            ("editSharedWidgetData", "cache_time") => {
+                return Some("int[min=5 max=3600 default=- literals=-]|opt");
+            }
+            ("getBusinessAccountGifts", "limit") => {
+                return Some("int[min=1 max=100 default=100 literals=-]|opt");
+            }
+            ("getChatGifts", "limit") => {
+                return Some("int[min=1 max=100 default=100 literals=-]|opt");
+            }
+            ("getUserGifts", "limit") => {
+                return Some("int[min=1 max=100 default=100 literals=-]|opt");
+            }
+            ("getUserPersonalChatMessages", "limit") => {
+                return Some("int[min=1 max=20 default=- literals=-]|req");
+            }
+            ("sendLocation", "heading") => {
+                return Some("int[min=1 max=360 default=- literals=-]|opt");
+            }
+            ("sendLocation", "proximity_alert_radius") => {
+                return Some("int[min=1 max=100000 default=- literals=-]|opt");
+            }
+            ("sendPaidMedia", "star_count") => {
+                return Some("int[min=1 max=25000 default=- literals=-]|req");
+            }
+            ("sendPoll", "open_period") => {
+                return Some("int[min=5 max=2628000 default=- literals=-]|opt");
+            }
+            ("transferBusinessAccountStars", "star_count") => {
+                return Some("int[min=1 max=10000 default=- literals=-]|req");
+            }
+            _ => {}
+        }
+    }
+    if profile.complete_documented_literals {
         match (method, param) {
             ("setMySettings", "inline_feedback_share_denominator") => {
                 return Some("int[min=- max=- default=- literals=0,1,10,100,1000]|opt");
@@ -1964,7 +2024,7 @@ fn check_override_precondition(
     contract_ty: &Ty,
     required: bool,
     ov: &Type,
-    complete_documented_literals: bool,
+    profile: &TeloxideProfile,
 ) -> Result<(), String> {
     let (wrapped, base) = match ov {
         Type::Option(inner) => (true, inner.as_ref()),
@@ -2006,7 +2066,7 @@ fn check_override_precondition(
             .find(|(m, _)| *m == method)
             .map(|(_, s)| *s)
     } else {
-        method_parameter_pin(method, param, complete_documented_literals)
+        method_parameter_pin(method, param, profile)
     };
     if let Some(pin_sig) = pinned {
         if pin_sig != sig {
@@ -7176,10 +7236,94 @@ fn inline_markup_method(name: &str) -> bool {
     )
 }
 
+// These audit-only wire rules are intentionally not used to insert runtime
+// validation or to switch public Rust types. Missing/changed provenance facts
+// nevertheless must fail the generation gate before output is written.
+fn check_documented_numeric_rules(contract: &Contract) -> Result<(), String> {
+    const RULES: &[(&str, &str, &[&str])] = &[
+        (
+            "setWebhook",
+            "max_connections",
+            &["IntegerRangeWhen { min: 1, max: 100, condition: HostedBotApi }"],
+        ),
+        (
+            "createInvoiceLink",
+            "subscription_period",
+            &[
+                "RequiresStringFieldValue { name: \"currency\", value: \"XTR\" }",
+                "RequiresSiblingSumAtMost { name: \"prices\", item_field: \"amount\", max: 10000 }",
+            ],
+        ),
+        (
+            "sendLocation",
+            "live_period",
+            &[
+                "IntegerRangeOrSpecial { min: 60, max: 86400, special: 2147483647, ephemeral_only: Some(0) }",
+            ],
+        ),
+        (
+            "InlineQueryResultLocation",
+            "live_period",
+            &[
+                "IntegerRangeOrSpecial { min: 60, max: 86400, special: 2147483647, ephemeral_only: None }",
+            ],
+        ),
+        (
+            "InputLocationMessageContent",
+            "live_period",
+            &[
+                "IntegerRangeOrSpecial { min: 60, max: 86400, special: 2147483647, ephemeral_only: None }",
+            ],
+        ),
+        (
+            "SuggestedPostPrice",
+            "amount",
+            &[
+                "IntegerRangeWhen { min: 5, max: 100000, condition: StringField { name: \"currency\", value: \"XTR\" } }",
+                "IntegerRangeWhen { min: 10000000, max: 10000000000000, condition: StringField { name: \"currency\", value: \"TON\" } }",
+            ],
+        ),
+    ];
+    for &(owner, name, expected) in RULES {
+        let fields = contract
+            .methods
+            .iter()
+            .find(|method| method.name == owner)
+            .map(|method| method.args.as_slice())
+            .or_else(|| {
+                match &contract
+                    .objects
+                    .iter()
+                    .find(|object| object.name == owner)?
+                    .kind
+                {
+                    ObjectKind::Struct(fields) => Some(fields.as_slice()),
+                    _ => None,
+                }
+            });
+        let Some(field) = fields.and_then(|fields| fields.iter().find(|field| field.name == name))
+        else {
+            return Err(format!(
+                "build_schema: {owner}.{name}: documented numeric field missing"
+            ));
+        };
+        if !matches!(field.ty, Ty::Int { .. }) || field.rules != expected {
+            return Err(format!(
+                "build_schema: {owner}.{name}: numeric IR rules {:?} != documented {expected:?}",
+                field.rules,
+            ));
+        }
+    }
+    Ok(())
+}
+
 pub fn build_schema(
     contract: &Contract,
     profile: &TeloxideProfile,
 ) -> Result<(Schema, Vec<String>), String> {
+    if profile.documented_numeric_domains {
+        check_documented_numeric_rules(contract)?;
+    }
     // Profile consistency: a sibling pointer must resolve to a
     // synthetic method, otherwise descriptions silently fall back.
     for (mname, ov) in &profile.methods {
@@ -7365,7 +7509,7 @@ pub fn build_schema(
                     &method.return_ty,
                     true,
                     t,
-                    profile.complete_documented_literals,
+                    profile,
                 )?;
                 match RETURN_TY_PINS.iter().find(|(m, _)| *m == method.name) {
                     Some((_, pin)) => {
@@ -7462,11 +7606,7 @@ pub fn build_schema(
                     param_signature(&arg.ty),
                     if arg.required { "req" } else { "opt" }
                 );
-                match method_parameter_pin(
-                    &method.name,
-                    &pname,
-                    profile.complete_documented_literals,
-                ) {
+                match method_parameter_pin(&method.name, &pname, profile) {
                     Some(pin) if pin == sig => {
                         consumed_params.insert((method.name.clone(), pname.clone()));
                     }
@@ -7526,7 +7666,7 @@ pub fn build_schema(
                         &arg.ty,
                         arg.required,
                         t,
-                        profile.complete_documented_literals,
+                        profile,
                     )?;
                     match PARAM_TY_PINS
                         .iter()
