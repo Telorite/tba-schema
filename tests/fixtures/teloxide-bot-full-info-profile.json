@@ -1,0 +1,126 @@
+{
+ "alias_doc": "Backwards-compatible name for [`BotFullInfo`].",
+ "alias_name": "Me",
+ "header_blank_after": [
+  0,
+  1,
+  2
+ ],
+ "header_uses": [
+  "use std::ops::Deref;",
+  "use serde::{Deserialize, Serialize};",
+  "use crate::types::User;"
+ ],
+ "method_docs": {
+  "mention": "Returns a username mention of this bot.",
+  "mention_opt": "Returns the mention if a username is available.",
+  "tme_url": "Returns an URL that links to this bot in the form of `t.me/<...>`.",
+  "tme_url_opt": "Returns a `t.me` URL only if a username is available.",
+  "username": "Returns the username of the bot.",
+  "username_opt": "Returns the username if Telegram provided one; never panics."
+ },
+ "struct": {
+  "field_order": [
+   "user",
+   "can_join_groups",
+   "can_read_all_group_messages",
+   "supports_inline_queries",
+   "active_usernames",
+   "inline_query_placeholder",
+   "needs_inline_query_location",
+   "can_connect_to_business",
+   "supports_guest_queries",
+   "supports_join_request_queries",
+   "has_topics_enabled",
+   "allows_users_to_create_topics",
+   "has_topic_sidebar",
+   "can_manage_bots",
+   "has_main_web_app"
+  ],
+  "fields": {
+   "active_usernames": {
+    "blank_before": true,
+    "doc": "Active usernames of the bot, if it has any.",
+    "type": "Option<Vec<String>>"
+   },
+   "allows_users_to_create_topics": {
+    "blank_before": true,
+    "doc": "`true`, if the bot allows users to create and delete topics in private\nchats.",
+    "type": "bool"
+   },
+   "can_connect_to_business": {
+    "blank_before": true,
+    "doc": "`true`, if the bot can be connected to a Telegram Business account to\nreceive its messages.",
+    "type": "bool"
+   },
+   "can_join_groups": {
+    "blank_before": true,
+    "doc": "`true`, if the bot can be invited to groups.",
+    "type": "bool"
+   },
+   "can_manage_bots": {
+    "blank_before": true,
+    "doc": "`true`, if other bots can be created to be controlled by this bot.",
+    "type": "bool"
+   },
+   "can_read_all_group_messages": {
+    "blank_before": true,
+    "doc": "`true`, if [privacy mode] is disabled for the bot.\n\n[privacy mode]: https://core.telegram.org/bots#privacy-mode",
+    "type": "bool"
+   },
+   "has_main_web_app": {
+    "blank_before": true,
+    "doc": "`true`, if the bot has a main Web App.",
+    "type": "bool"
+   },
+   "has_topic_sidebar": {
+    "blank_before": true,
+    "doc": "`true`, if topics in private chats with the bot are shown in a sidebar.",
+    "type": "bool"
+   },
+   "has_topics_enabled": {
+    "blank_before": true,
+    "doc": "`true`, if the bot has forum topic mode enabled in private chats.",
+    "type": "bool"
+   },
+   "inline_query_placeholder": {
+    "blank_before": true,
+    "doc": "Placeholder shown in the input field after the bot's username for\ninline queries. Omitted when Telegram uses the default placeholder.",
+    "type": "Option<String>"
+   },
+   "needs_inline_query_location": {
+    "blank_before": true,
+    "doc": "`true`, if the bot requests the user's location with every inline query.",
+    "type": "bool"
+   },
+   "supports_guest_queries": {
+    "blank_before": true,
+    "doc": "`true`, if the bot supports guest queries from chats it is not a member\nof.",
+    "type": "bool"
+   },
+   "supports_inline_queries": {
+    "blank_before": true,
+    "doc": "`true`, if the bot supports inline queries.",
+    "type": "bool"
+   },
+   "supports_join_request_queries": {
+    "blank_before": true,
+    "doc": "`true`, if the bot supports chat join request queries.",
+    "type": "bool"
+   },
+   "user": {
+    "attrs": [
+     "#[serde(flatten)]"
+    ],
+    "blank_before": false,
+    "type": "User"
+   }
+  },
+  "struct_attrs": [
+   "#[serde_with::skip_serializing_none]",
+   "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+  ],
+  "struct_doc": "Full information about the bot itself, returned by [`GetMe`].\n\n[`GetMe`]: crate::payloads::GetMe"
+ }
+}

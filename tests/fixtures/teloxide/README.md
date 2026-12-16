@@ -15,5 +15,18 @@ Copied from teloxide-fork at `origin/next@be8d14bd5940b0be26fac7a94b94c63302e82d
   same commit, sha256
   `c089878e3a2268e14f92a35b17326fb8e2025c7f33269d894a0a14727aa83dea`.
 
+Golden regeneration procedure (the dump test is intentionally not
+committed to this repo; it lives only in a scratch teloxide
+worktree): add a temporary `#[test]` in the teloxide checkout that
+serializes `teloxide_core::codegen::schema::get()` with
+`serde_json::to_string_pretty`, run it with the pinned toolchain
+(`nightly-2026-04-01`), and capture stdout to `schema-golden.json`.
+Then run this repo's harness schema test against the new golden
+and classify every delta before committing. The 30+
+`teloxide-*-profile.json` files in the parent directory are
+extracted by the `research/p3_extract_*.py` scripts from the same
+commit (segment profiles by `research/p3_extract_segments.py`);
+`PROVENANCE.json` carries sha256 for every fixture file.
+
 Regenerate deliberately only: update all three from the same
 teloxide commit and classify every semantic delta in the PR.

@@ -1,0 +1,1186 @@
+{
+ "file_order": [
+  "PassportElementError",
+  "PassportElementErrorDataField",
+  "PassportElementErrorFrontSide",
+  "PassportElementErrorReverseSide",
+  "PassportElementErrorSelfie",
+  "PassportElementErrorFile",
+  "PassportElementErrorFiles",
+  "PassportElementErrorTranslationFile",
+  "PassportElementErrorTranslationFiles",
+  "PassportElementErrorUnspecified"
+ ],
+ "kind_attrs": [
+  "#[derive(Clone, Debug, Hash, Eq, PartialEq, Serialize, Deserialize)]",
+  "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+  "#[serde(rename_all = \"snake_case\")]",
+  "#[serde(tag = \"source\")]"
+ ],
+ "kind_enum_name": "PassportElementErrorKind",
+ "kind_variants": [
+  {
+   "rename": "#[serde(rename = \"data\")]",
+   "type": "PassportElementErrorDataField",
+   "variant": "DataField"
+  },
+  {
+   "type": "PassportElementErrorFrontSide",
+   "variant": "FrontSide"
+  },
+  {
+   "type": "PassportElementErrorReverseSide",
+   "variant": "ReverseSide"
+  },
+  {
+   "type": "PassportElementErrorSelfie",
+   "variant": "Selfie"
+  },
+  {
+   "type": "PassportElementErrorFile",
+   "variant": "File"
+  },
+  {
+   "type": "PassportElementErrorFiles",
+   "variant": "Files"
+  },
+  {
+   "type": "PassportElementErrorTranslationFile",
+   "variant": "TranslationFile"
+  },
+  {
+   "type": "PassportElementErrorTranslationFiles",
+   "variant": "TranslationFiles"
+  },
+  {
+   "type": "PassportElementErrorUnspecified",
+   "variant": "Unspecified"
+  }
+ ],
+ "members": {
+  "PassportElementError": {
+   "field_order": [
+    "message",
+    "kind"
+   ],
+   "fields": {
+    "kind": {
+     "attrs": [
+      "#[serde(flatten)]"
+     ],
+     "blank_before": true,
+     "raw": false,
+     "type": "PassportElementErrorKind"
+    },
+    "message": {
+     "blank_before": false,
+     "doc": "Error message.",
+     "raw": false,
+     "type": "String"
+    }
+   },
+   "impl": {
+    "new": {
+     "generics": "S",
+     "init": [
+      {
+       "expr": "message.into()",
+       "field": "message"
+      },
+      {
+       "field": "kind"
+      }
+     ],
+     "params": [
+      {
+       "name": "message",
+       "raw": false,
+       "type": "S"
+      },
+      {
+       "name": "kind",
+       "raw": false,
+       "type": "PassportElementErrorKind"
+      }
+     ],
+     "where_clause": "S: Into<String>"
+    },
+    "setter_order": [
+     "message",
+     "kind"
+    ],
+    "setters": {
+     "kind": {
+      "assigns": [
+       {
+        "expr": "val",
+        "field": "kind"
+       }
+      ],
+      "must_use": true,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "PassportElementErrorKind"
+      },
+      "raw_name": false
+     },
+     "message": {
+      "assigns": [
+       {
+        "expr": "val.into()",
+        "field": "message"
+       }
+      ],
+      "generics": "S",
+      "must_use": false,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "S"
+      },
+      "raw_name": false,
+      "where_clause": "S: Into<String>"
+     }
+    }
+   },
+   "official_link": "https://core.telegram.org/bots/api#passportelementerror",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Hash, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "This object represents an error in the Telegram Passport element which was\nsubmitted that should be resolved by the user."
+  },
+  "PassportElementErrorDataField": {
+   "field_order": [
+    "type",
+    "field_name",
+    "data_hash"
+   ],
+   "fields": {
+    "data_hash": {
+     "blank_before": true,
+     "doc": "Base64-encoded data hash.",
+     "raw": false,
+     "type": "String"
+    },
+    "field_name": {
+     "blank_before": true,
+     "doc": "Name of the data field which has the error.",
+     "raw": false,
+     "type": "String"
+    },
+    "type": {
+     "blank_before": false,
+     "doc": "The section of the user's Telegram Passport which has the error.",
+     "raw": true,
+     "type": "PassportElementErrorDataFieldType"
+    }
+   },
+   "impl": {
+    "new": {
+     "generics": "S1, S2",
+     "init": [
+      {
+       "field": "type"
+      },
+      {
+       "expr": "field_name.into()",
+       "field": "field_name"
+      },
+      {
+       "expr": "data_hash.into()",
+       "field": "data_hash"
+      }
+     ],
+     "params": [
+      {
+       "name": "type",
+       "raw": true,
+       "type": "PassportElementErrorDataFieldType"
+      },
+      {
+       "name": "field_name",
+       "raw": false,
+       "type": "S1"
+      },
+      {
+       "name": "data_hash",
+       "raw": false,
+       "type": "S2"
+      }
+     ],
+     "where_clause": "S1: Into<String>, S2: Into<String>"
+    },
+    "setter_order": [
+     "type",
+     "field_name",
+     "data_hash"
+    ],
+    "setters": {
+     "data_hash": {
+      "assigns": [
+       {
+        "expr": "val.into()",
+        "field": "data_hash"
+       }
+      ],
+      "generics": "S",
+      "must_use": false,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "S"
+      },
+      "raw_name": false,
+      "where_clause": "S: Into<String>"
+     },
+     "field_name": {
+      "assigns": [
+       {
+        "expr": "val.into()",
+        "field": "field_name"
+       }
+      ],
+      "generics": "S",
+      "must_use": false,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "S"
+      },
+      "raw_name": false,
+      "where_clause": "S: Into<String>"
+     },
+     "type": {
+      "assigns": [
+       {
+        "expr": "val",
+        "field": "type"
+       }
+      ],
+      "must_use": true,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "PassportElementErrorDataFieldType"
+      },
+      "raw_name": true
+     }
+    }
+   },
+   "official_link": "https://core.telegram.org/bots/api#passportelementerrordatafield",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Hash, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents an issue in one of the data fields that was provided by the\nuser.\n\nThe error is considered resolved when the field's value changes."
+  },
+  "PassportElementErrorFile": {
+   "field_order": [
+    "type",
+    "file_hash"
+   ],
+   "fields": {
+    "file_hash": {
+     "blank_before": true,
+     "doc": "Base64-encoded file hash.",
+     "raw": false,
+     "type": "String"
+    },
+    "type": {
+     "blank_before": false,
+     "doc": "The section of the user's Telegram Passport which has the issue.",
+     "raw": true,
+     "type": "PassportElementErrorFileType"
+    }
+   },
+   "impl": {
+    "new": {
+     "generics": "S",
+     "init": [
+      {
+       "field": "type"
+      },
+      {
+       "expr": "file_hash.into()",
+       "field": "file_hash"
+      }
+     ],
+     "params": [
+      {
+       "name": "type",
+       "raw": true,
+       "type": "PassportElementErrorFileType"
+      },
+      {
+       "name": "file_hash",
+       "raw": false,
+       "type": "S"
+      }
+     ],
+     "where_clause": "S: Into<String>"
+    },
+    "setter_order": [
+     "type",
+     "file_hash"
+    ],
+    "setters": {
+     "file_hash": {
+      "assigns": [
+       {
+        "expr": "val.into()",
+        "field": "file_hash"
+       }
+      ],
+      "generics": "S",
+      "must_use": false,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "S"
+      },
+      "raw_name": false,
+      "where_clause": "S: Into<String>"
+     },
+     "type": {
+      "assigns": [
+       {
+        "expr": "val",
+        "field": "type"
+       }
+      ],
+      "must_use": true,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "PassportElementErrorFileType"
+      },
+      "raw_name": true
+     }
+    }
+   },
+   "official_link": "https://core.telegram.org/bots/api#passportelementerrorfile",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Hash, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents an issue with a document scan.\n\nThe error is considered resolved when the file with the document scan\nchanges."
+  },
+  "PassportElementErrorFiles": {
+   "field_order": [
+    "type",
+    "file_hashes"
+   ],
+   "fields": {
+    "file_hashes": {
+     "blank_before": true,
+     "doc": "List of base64-encoded file hashes.",
+     "raw": false,
+     "type": "Vec<String>"
+    },
+    "type": {
+     "blank_before": false,
+     "doc": "The section of the user's Telegram Passport which has the issue.",
+     "raw": true,
+     "type": "PassportElementErrorFilesType"
+    }
+   },
+   "impl": {
+    "new": {
+     "generics": "S",
+     "init": [
+      {
+       "field": "type"
+      },
+      {
+       "expr": "file_hashes.into_iter().collect()",
+       "field": "file_hashes"
+      }
+     ],
+     "params": [
+      {
+       "name": "type",
+       "raw": true,
+       "type": "PassportElementErrorFilesType"
+      },
+      {
+       "name": "file_hashes",
+       "raw": false,
+       "type": "S"
+      }
+     ],
+     "where_clause": "S: IntoIterator<Item = String>"
+    },
+    "setter_order": [
+     "type",
+     "file_hashes"
+    ],
+    "setters": {
+     "file_hashes": {
+      "assigns": [
+       {
+        "expr": "val.into_iter().collect()",
+        "field": "file_hashes"
+       }
+      ],
+      "generics": "S",
+      "must_use": false,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "S"
+      },
+      "raw_name": false,
+      "where_clause": "S: IntoIterator<Item = String>"
+     },
+     "type": {
+      "assigns": [
+       {
+        "expr": "val",
+        "field": "type"
+       }
+      ],
+      "must_use": true,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "PassportElementErrorFilesType"
+      },
+      "raw_name": true
+     }
+    }
+   },
+   "official_link": "https://core.telegram.org/bots/api#passportelementerrorfiles",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Hash, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents an issue with a list of scans.\n\nThe error is considered resolved when the list of files containing the scans\nchanges."
+  },
+  "PassportElementErrorFrontSide": {
+   "field_order": [
+    "type",
+    "file_hash"
+   ],
+   "fields": {
+    "file_hash": {
+     "blank_before": true,
+     "doc": "Base64-encoded hash of the file with the front side of the\ndocument.",
+     "raw": false,
+     "type": "String"
+    },
+    "type": {
+     "blank_before": false,
+     "doc": "The section of the user's Telegram Passport which has the issue.",
+     "raw": true,
+     "type": "PassportElementErrorFrontSideType"
+    }
+   },
+   "impl": {
+    "new": {
+     "generics": "S",
+     "init": [
+      {
+       "field": "type"
+      },
+      {
+       "expr": "file_hash.into()",
+       "field": "file_hash"
+      }
+     ],
+     "params": [
+      {
+       "name": "type",
+       "raw": true,
+       "type": "PassportElementErrorFrontSideType"
+      },
+      {
+       "name": "file_hash",
+       "raw": false,
+       "type": "S"
+      }
+     ],
+     "where_clause": "S: Into<String>"
+    },
+    "setter_order": [
+     "type",
+     "file_hash"
+    ],
+    "setters": {
+     "file_hash": {
+      "assigns": [
+       {
+        "expr": "val.into()",
+        "field": "file_hash"
+       }
+      ],
+      "generics": "S",
+      "must_use": false,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "S"
+      },
+      "raw_name": false,
+      "where_clause": "S: Into<String>"
+     },
+     "type": {
+      "assigns": [
+       {
+        "expr": "val",
+        "field": "type"
+       }
+      ],
+      "must_use": true,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "PassportElementErrorFrontSideType"
+      },
+      "raw_name": true
+     }
+    }
+   },
+   "official_link": "https://core.telegram.org/bots/api#passportelementerrorfrontside",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Hash, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents an issue with the front side of a document.\n\nThe error is considered resolved when the file with the front side of the\ndocument changes."
+  },
+  "PassportElementErrorReverseSide": {
+   "field_order": [
+    "type",
+    "file_hash"
+   ],
+   "fields": {
+    "file_hash": {
+     "blank_before": true,
+     "doc": "/ Base64-encoded hash of the file with the reverse side of the\n/ document.",
+     "raw": false,
+     "type": "String"
+    },
+    "type": {
+     "blank_before": false,
+     "doc": "The section of the user's Telegram Passport which has the issue.",
+     "raw": true,
+     "type": "PassportElementErrorReverseSideType"
+    }
+   },
+   "impl": {
+    "new": {
+     "generics": "S",
+     "init": [
+      {
+       "field": "type"
+      },
+      {
+       "expr": "file_hash.into()",
+       "field": "file_hash"
+      }
+     ],
+     "params": [
+      {
+       "name": "type",
+       "raw": true,
+       "type": "PassportElementErrorReverseSideType"
+      },
+      {
+       "name": "file_hash",
+       "raw": false,
+       "type": "S"
+      }
+     ],
+     "where_clause": "S: Into<String>"
+    },
+    "setter_order": [
+     "type",
+     "file_hash"
+    ],
+    "setters": {
+     "file_hash": {
+      "assigns": [
+       {
+        "expr": "val.into()",
+        "field": "file_hash"
+       }
+      ],
+      "generics": "S",
+      "must_use": false,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "S"
+      },
+      "raw_name": false,
+      "where_clause": "S: Into<String>"
+     },
+     "type": {
+      "assigns": [
+       {
+        "expr": "val",
+        "field": "type"
+       }
+      ],
+      "must_use": true,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "PassportElementErrorReverseSideType"
+      },
+      "raw_name": true
+     }
+    }
+   },
+   "official_link": "https://core.telegram.org/bots/api#passportelementerrorreverseside",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Hash, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents an issue with the reverse side of a document.\n\nThe error is considered resolved when the file with reverse side of the\ndocument changes."
+  },
+  "PassportElementErrorSelfie": {
+   "field_order": [
+    "type",
+    "file_hash"
+   ],
+   "fields": {
+    "file_hash": {
+     "blank_before": true,
+     "doc": "Base64-encoded hash of the file with the selfie.",
+     "raw": false,
+     "type": "String"
+    },
+    "type": {
+     "blank_before": false,
+     "doc": "The section of the user's Telegram Passport which has the issue.",
+     "raw": true,
+     "type": "PassportElementErrorSelfieType"
+    }
+   },
+   "impl": {
+    "new": {
+     "generics": "S",
+     "init": [
+      {
+       "field": "type"
+      },
+      {
+       "expr": "file_hash.into()",
+       "field": "file_hash"
+      }
+     ],
+     "params": [
+      {
+       "name": "type",
+       "raw": true,
+       "type": "PassportElementErrorSelfieType"
+      },
+      {
+       "name": "file_hash",
+       "raw": false,
+       "type": "S"
+      }
+     ],
+     "where_clause": "S: Into<String>"
+    },
+    "setter_order": [
+     "type",
+     "file_hash"
+    ],
+    "setters": {
+     "file_hash": {
+      "assigns": [
+       {
+        "expr": "val.into()",
+        "field": "file_hash"
+       }
+      ],
+      "generics": "S",
+      "must_use": false,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "S"
+      },
+      "raw_name": false,
+      "where_clause": "S: Into<String>"
+     },
+     "type": {
+      "assigns": [
+       {
+        "expr": "val",
+        "field": "type"
+       }
+      ],
+      "must_use": true,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "PassportElementErrorSelfieType"
+      },
+      "raw_name": true
+     }
+    }
+   },
+   "official_link": "https://core.telegram.org/bots/api#passportelementerrorselfie",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Hash, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents an issue with the selfie with a document.\n\nThe error is considered resolved when the file with the selfie changes."
+  },
+  "PassportElementErrorTranslationFile": {
+   "field_order": [
+    "type",
+    "file_hash"
+   ],
+   "fields": {
+    "file_hash": {
+     "blank_before": true,
+     "doc": "Base64-encoded file hash.",
+     "raw": false,
+     "type": "String"
+    },
+    "type": {
+     "blank_before": false,
+     "doc": "Type of element of the user's Telegram Passport which has the\nissue.",
+     "raw": true,
+     "type": "PassportElementErrorTranslationFileType"
+    }
+   },
+   "impl": {
+    "new": {
+     "generics": "S",
+     "init": [
+      {
+       "field": "type"
+      },
+      {
+       "expr": "file_hash.into()",
+       "field": "file_hash"
+      }
+     ],
+     "params": [
+      {
+       "name": "type",
+       "raw": true,
+       "type": "PassportElementErrorTranslationFileType"
+      },
+      {
+       "name": "file_hash",
+       "raw": false,
+       "type": "S"
+      }
+     ],
+     "where_clause": "S: Into<String>"
+    },
+    "setter_order": [
+     "type",
+     "file_hash"
+    ],
+    "setters": {
+     "file_hash": {
+      "assigns": [
+       {
+        "expr": "val.into()",
+        "field": "file_hash"
+       }
+      ],
+      "generics": "S",
+      "must_use": false,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "S"
+      },
+      "raw_name": false,
+      "where_clause": "S: Into<String>"
+     },
+     "type": {
+      "assigns": [
+       {
+        "expr": "val",
+        "field": "type"
+       }
+      ],
+      "must_use": true,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "PassportElementErrorTranslationFileType"
+      },
+      "raw_name": true
+     }
+    }
+   },
+   "official_link": "https://core.telegram.org/bots/api#passportelementerrortranslationfile",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Hash, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents an issue with one of the files that constitute the\ntranslation of a document.\n\nThe error is considered resolved when the file changes."
+  },
+  "PassportElementErrorTranslationFiles": {
+   "field_order": [
+    "type",
+    "file_hashes"
+   ],
+   "fields": {
+    "file_hashes": {
+     "blank_before": true,
+     "doc": "List of base64-encoded file hashes",
+     "raw": false,
+     "type": "Vec<String>"
+    },
+    "type": {
+     "blank_before": false,
+     "doc": "Type of element of the user's Telegram Passport which has the issue",
+     "raw": true,
+     "type": "PassportElementErrorTranslationFilesType"
+    }
+   },
+   "impl": {
+    "new": {
+     "generics": "S",
+     "init": [
+      {
+       "field": "type"
+      },
+      {
+       "expr": "file_hashes.into_iter().collect()",
+       "field": "file_hashes"
+      }
+     ],
+     "params": [
+      {
+       "name": "type",
+       "raw": true,
+       "type": "PassportElementErrorTranslationFilesType"
+      },
+      {
+       "name": "file_hashes",
+       "raw": false,
+       "type": "S"
+      }
+     ],
+     "where_clause": "S: IntoIterator<Item = String>"
+    },
+    "setter_order": [
+     "type",
+     "file_hashes"
+    ],
+    "setters": {
+     "file_hashes": {
+      "assigns": [
+       {
+        "expr": "val.into_iter().collect()",
+        "field": "file_hashes"
+       }
+      ],
+      "generics": "S",
+      "must_use": false,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "S"
+      },
+      "raw_name": false,
+      "where_clause": "S: IntoIterator<Item = String>"
+     },
+     "type": {
+      "assigns": [
+       {
+        "expr": "val",
+        "field": "type"
+       }
+      ],
+      "must_use": true,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "PassportElementErrorTranslationFilesType"
+      },
+      "raw_name": true
+     }
+    }
+   },
+   "official_link": "https://core.telegram.org/bots/api#passportelementerrortranslationfiles",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Hash, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents an issue with the translated version of a document.\n\nThe error is considered resolved when a file with the document translation\nchange."
+  },
+  "PassportElementErrorUnspecified": {
+   "field_order": [
+    "type",
+    "element_hash"
+   ],
+   "fields": {
+    "element_hash": {
+     "blank_before": true,
+     "doc": "Base64-encoded element hash.",
+     "raw": false,
+     "type": "String"
+    },
+    "type": {
+     "blank_before": false,
+     "doc": "Type of element of the user's Telegram Passport which has the\nissue.",
+     "raw": true,
+     "type": "PassportElementErrorUnspecifiedType"
+    }
+   },
+   "impl": {
+    "new": {
+     "generics": "S",
+     "init": [
+      {
+       "field": "type"
+      },
+      {
+       "expr": "file_hash.into()",
+       "field": "element_hash"
+      }
+     ],
+     "params": [
+      {
+       "name": "type",
+       "raw": true,
+       "type": "PassportElementErrorUnspecifiedType"
+      },
+      {
+       "name": "file_hash",
+       "raw": false,
+       "type": "S"
+      }
+     ],
+     "where_clause": "S: Into<String>"
+    },
+    "setter_order": [
+     "type",
+     "element_hash"
+    ],
+    "setters": {
+     "element_hash": {
+      "assigns": [
+       {
+        "expr": "val.into()",
+        "field": "element_hash"
+       }
+      ],
+      "generics": "S",
+      "must_use": false,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "S"
+      },
+      "raw_name": false,
+      "where_clause": "S: Into<String>"
+     },
+     "type": {
+      "assigns": [
+       {
+        "expr": "val",
+        "field": "type"
+       }
+      ],
+      "must_use": true,
+      "no_param": false,
+      "param": {
+       "name": "val",
+       "raw": false,
+       "type": "PassportElementErrorUnspecifiedType"
+      },
+      "raw_name": true
+     }
+    }
+   },
+   "official_link": "https://core.telegram.org/bots/api#passportelementerrorunspecified",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Hash, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents an issue in an unspecified place.\n\nThe error is considered resolved when new data is added."
+  }
+ },
+ "type_enum_order": [
+  "PassportElementErrorDataFieldType",
+  "PassportElementErrorFrontSideType",
+  "PassportElementErrorReverseSideType",
+  "PassportElementErrorSelfieType",
+  "PassportElementErrorFileType",
+  "PassportElementErrorFilesType",
+  "PassportElementErrorTranslationFileType",
+  "PassportElementErrorTranslationFilesType",
+  "PassportElementErrorUnspecifiedType"
+ ],
+ "type_enums": {
+  "PassportElementErrorDataFieldType": {
+   "attrs": [
+    "#[derive(Clone, Copy, Debug, Hash, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(rename_all = \"snake_case\")]"
+   ],
+   "variants": [
+    "PersonalDetails",
+    "Passport",
+    "DriverLicense",
+    "IdentityCard",
+    "InternalPassport",
+    "Address"
+   ]
+  },
+  "PassportElementErrorFileType": {
+   "attrs": [
+    "#[derive(Clone, Copy, Debug, Hash, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(rename_all = \"snake_case\")]"
+   ],
+   "variants": [
+    "UtilityBill",
+    "BankStatement",
+    "RentalAgreement",
+    "PassportRegistration",
+    "TemporaryRegistration"
+   ]
+  },
+  "PassportElementErrorFilesType": {
+   "attrs": [
+    "#[derive(Clone, Copy, Debug, Hash, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(rename_all = \"snake_case\")]"
+   ],
+   "variants": [
+    "UtilityBill",
+    "BankStatement",
+    "RentalAgreement",
+    "PassportRegistration",
+    "TemporaryRegistration"
+   ]
+  },
+  "PassportElementErrorFrontSideType": {
+   "attrs": [
+    "#[derive(Clone, Copy, Debug, Hash, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(rename_all = \"snake_case\")]"
+   ],
+   "variants": [
+    "Passport",
+    "DriverLicense",
+    "IdentityCard",
+    "InternalPassport"
+   ]
+  },
+  "PassportElementErrorReverseSideType": {
+   "attrs": [
+    "#[derive(Clone, Copy, Debug, Hash, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(rename_all = \"snake_case\")]"
+   ],
+   "variants": [
+    "DriverLicense",
+    "IdentityCard"
+   ]
+  },
+  "PassportElementErrorSelfieType": {
+   "attrs": [
+    "#[derive(Clone, Copy, Debug, Hash, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(rename_all = \"snake_case\")]"
+   ],
+   "variants": [
+    "Passport",
+    "DriverLicense",
+    "IdentityCard",
+    "InternalPassport"
+   ]
+  },
+  "PassportElementErrorTranslationFileType": {
+   "attrs": [
+    "#[derive(Clone, Copy, Debug, Hash, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(rename_all = \"snake_case\")]"
+   ],
+   "variants": [
+    "Passport",
+    "DriverLicense",
+    "IdentityCard",
+    "InternalPassport",
+    "UtilityBill",
+    "BankStatement",
+    "RentalAgreement",
+    "PassportRegistration",
+    "TemporaryRegistration"
+   ]
+  },
+  "PassportElementErrorTranslationFilesType": {
+   "attrs": [
+    "#[derive(Clone, Copy, Debug, Hash, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(rename_all = \"snake_case\")]"
+   ],
+   "variants": [
+    "Passport",
+    "DriverLicense",
+    "IdentityCard",
+    "InternalPassport",
+    "UtilityBill",
+    "BankStatement",
+    "RentalAgreement",
+    "PassportRegistration",
+    "TemporaryRegistration"
+   ]
+  },
+  "PassportElementErrorUnspecifiedType": {
+   "attrs": [
+    "#[derive(Clone, Copy, Debug, Hash, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(rename_all = \"snake_case\")]"
+   ],
+   "variants": [
+    "DataField",
+    "FrontSide",
+    "ReverseSide",
+    "Selfie",
+    "File",
+    "Files",
+    "TranslationFile",
+    "TranslationFiles",
+    "Unspecified"
+   ]
+  }
+ }
+}

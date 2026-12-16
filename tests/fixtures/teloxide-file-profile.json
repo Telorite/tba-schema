@@ -1,0 +1,137 @@
+{
+ "deref_doc": "Allows access to [`FileMeta`]'s fields for [`File`].\n\n## Examples\n\n```rust\nuse teloxide_core::types::{File, FileId, FileUniqueId};\n#\n# let get_file = || File { meta: teloxide_core::types::FileMeta { id: FileId(String::new()), unique_id: FileUniqueId(String::new()), size: Some(0) }, path: None };\nlet file: File = get_file();\n\nlet file_id: &FileId = &file.id;\nlet file_unique_id: &FileUniqueId = &file.unique_id;\nlet file_size: Option<u64> = file.size;\n#\n# let _ = (file_id, file_unique_id, file_size);\n```",
+ "deserialize_slots": [
+  {
+   "slot": "id",
+   "wire": "file_id"
+  },
+  {
+   "slot": "unique_id",
+   "wire": "file_unique_id"
+  },
+  {
+   "slot": "size",
+   "wire": "file_size"
+  },
+  {
+   "slot": "path",
+   "wire": "file_path"
+  }
+ ],
+ "download_error": {
+  "official_link": "",
+  "struct_attrs": [
+   "#[derive(Clone, Copy, Debug, Eq, PartialEq, thiserror::Error)]",
+   "#[non_exhaustive]"
+  ],
+  "struct_doc": "Why a Telegram file cannot be downloaded by its recorded path.",
+  "variants": [
+   {
+    "attrs": [
+     "#[error(\"Telegram did not provide a file path\")]"
+    ],
+    "doc": "Telegram did not supply a file path.",
+    "variant": "Missing"
+   },
+   {
+    "attrs": [
+     "#[error(\"Telegram provided an empty file path\")]"
+    ],
+    "doc": "Telegram supplied an empty file path.",
+    "variant": "Empty"
+   }
+  ]
+ },
+ "download_path_doc": "Returns the recorded path or a typed error before invoking a transport.\nThis does not open a file, check its existence, or choose a download\nbackend.",
+ "file": {
+  "field_order": [
+   "meta",
+   "path"
+  ],
+  "fields": {
+   "meta": {
+    "attrs": [
+     "#[serde(flatten)]"
+    ],
+    "blank_before": false,
+    "doc": "Metadata of the file.\n\nNote that [`FileMeta`]'s fields are available on `File` too (via deref\ncoercion).",
+    "type": "FileMeta"
+   },
+   "path": {
+    "attrs": [
+     "#[serde(default, rename = \"file_path\", skip_serializing_if = \"Option::is_none\")]"
+    ],
+    "blank_before": true,
+    "doc": "An absent or null path decodes as `None`. An explicit empty string is\npreserved but cannot be used to download this file.",
+    "type": "Option<String>"
+   }
+  },
+  "official_link": "https://core.telegram.org/bots/api#file",
+  "struct_attrs": [
+   "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+  ],
+  "struct_doc": "Represents file metadata returned by Telegram.\n\nWhen a download path is provided, obtain it with [`File::download_path`].\nA path returned by [`GetFile`] is guaranteed to remain valid for at least\none hour. Call [`GetFile`] again when it expires.\n\n```compile_fail,E0308\nuse teloxide_core::types::File;\nfn old(file: &File) -> &str { &file.path }\n```\n```\nuse teloxide_core::types::{File, FileDownloadPathError};\nfn migrated(file: &File) -> Result<&str, FileDownloadPathError> {\n    file.download_path()\n}\n```\n\n[The official docs](https://core.telegram.org/bots/api#file).\n\n[`GetFile`]: crate::payloads::GetFile"
+ },
+ "file_meta": {
+  "field_order": [
+   "id",
+   "unique_id",
+   "size"
+  ],
+  "fields": {
+   "id": {
+    "attrs": [
+     "#[serde(rename = \"file_id\")]"
+    ],
+    "blank_before": false,
+    "doc": "Identifier for this file.",
+    "type": "FileId"
+   },
+   "size": {
+    "attrs": [
+     "#[serde(default, rename = \"file_size\", skip_serializing_if = \"Option::is_none\")]"
+    ],
+    "blank_before": true,
+    "doc": "File size in bytes, if provided by Telegram.\n\n```compile_fail,E0308\nuse teloxide_core::types::FileMeta;\nfn old(meta: FileMeta) -> u32 { meta.size }\n```\n```\nuse teloxide_core::types::FileMeta;\nfn migrated(meta: FileMeta) -> Option<u64> {\n    meta.size\n}\n```\n\nThe Bot API documents sizes with up to 52 significant bits for several\nfile objects. An explicit size of zero is distinct from an absent size.\nDecoding also tolerates JSON `null` as absent; it is not a documented\nsize value and is never serialized as `null`.",
+    "type": "Option<u64>"
+   },
+   "unique_id": {
+    "attrs": [
+     "#[serde(rename = \"file_unique_id\")]"
+    ],
+    "blank_before": true,
+    "doc": "Unique identifier for this file, which is supposed to be the same over\ntime and for different bots. Can't be used to download or reuse the\nfile.",
+    "type": "FileUniqueId"
+   }
+  },
+  "official_link": "",
+  "struct_attrs": [
+   "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+  ],
+  "struct_doc": "Metadata of a [`File`]."
+ },
+ "newtypes": {
+  "FileId": {
+   "official_link": "",
+   "struct_attrs": [
+    "#[derive(\n    Default,\n    Clone,\n    Debug,\n    derive_more::Display,\n    PartialEq,\n    Eq,\n    Hash,\n    Serialize,\n    Deserialize,\n    From\n)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(transparent)]",
+    "#[from(&'static str, String)]"
+   ],
+   "struct_doc": "Identifier for a file"
+  },
+  "FileUniqueId": {
+   "official_link": "",
+   "struct_attrs": [
+    "#[derive(\n    Default,\n    Clone,\n    Debug,\n    derive_more::Display,\n    PartialEq,\n    Eq,\n    Hash,\n    Serialize,\n    Deserialize,\n    From\n)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(transparent)]",
+    "#[from(&'static str, String)]"
+   ],
+   "struct_doc": "Unique identifier for a file, which is supposed to be the same over\ntime and for different bots. Can't be used to download or reuse the\nfile."
+  }
+ }
+}

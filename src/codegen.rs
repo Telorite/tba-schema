@@ -1331,7 +1331,10 @@ pub trait MultipartPayload: Payload + InputFileCollect {
                         }
                     }
                     serde_json::Value::Object(map) => {
-                        for val in map.values() {
+                        for (key, val) in map {
+                            if key.starts_with("attach://") {
+                                out.push(key["attach://".len()..].to_string());
+                            }
                             collect_attach_refs(val, out);
                         }
                     }

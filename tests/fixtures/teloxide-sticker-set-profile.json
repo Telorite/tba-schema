@@ -1,0 +1,59 @@
+{
+ "deref_doc": "This allows calling [`StickerType`]'s methods directly on [`StickerSet`].\n\n```no_run\nuse teloxide_core::types::StickerSet;\n\nlet sticker: StickerSet = todo!();\n\nlet _ = sticker.is_mask();\nlet _ = sticker.kind.is_mask();\n```",
+ "header_blank_after": [
+  0,
+  1,
+  2
+ ],
+ "header_uses": [
+  "use std::ops::Deref;",
+  "use serde::{Deserialize, Serialize};",
+  "use crate::types::{PhotoSize, Sticker, StickerType};"
+ ],
+ "struct": {
+  "field_order": [
+   "name",
+   "title",
+   "kind",
+   "stickers",
+   "thumbnail"
+  ],
+  "fields": {
+   "kind": {
+    "attrs": [
+     "#[serde(flatten)]"
+    ],
+    "blank_before": true,
+    "doc": "Sticker type shared by all stickers in this set.",
+    "type": "StickerType"
+   },
+   "name": {
+    "blank_before": false,
+    "doc": "Sticker set name.",
+    "type": "String"
+   },
+   "stickers": {
+    "blank_before": true,
+    "doc": "List of all set stickers.",
+    "type": "Vec<Sticker>"
+   },
+   "thumbnail": {
+    "blank_before": true,
+    "doc": "Sticker set thumbnail in the `.webp`, `.tgs` or `.webm` format.",
+    "type": "Option<PhotoSize>"
+   },
+   "title": {
+    "blank_before": true,
+    "doc": "Sticker set title.",
+    "type": "String"
+   }
+  },
+  "official_link": "https://core.telegram.org/bots/api#stickerset",
+  "struct_attrs": [
+   "#[serde_with::skip_serializing_none]",
+   "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+  ],
+  "struct_doc": "This object represents a sticker set."
+ }
+}

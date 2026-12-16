@@ -1,0 +1,12 @@
+{
+ "attrs": [
+  "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+  "#[serde(rename_all = \"lowercase\")]",
+  "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+ ],
+ "enum_name": "PollType",
+ "variants": [
+  "Quiz",
+  "Regular"
+ ]
+}

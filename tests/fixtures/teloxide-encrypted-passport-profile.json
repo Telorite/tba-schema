@@ -1,0 +1,475 @@
+{
+ "header_blank_after": [
+  0,
+  1
+ ],
+ "header_uses": [
+  "use serde::{Deserialize, Serialize};",
+  "use super::PassportFile;"
+ ],
+ "kind_attrs": [
+  "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+  "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+  "#[serde(rename_all = \"snake_case\", untagged)]",
+  "#[allow(clippy::large_enum_variant)]"
+ ],
+ "kind_variants": [
+  {
+   "type": "EncryptedPassportElementPersonalDetails",
+   "variant": "PersonalDetails"
+  },
+  {
+   "type": "EncryptedPassportElementPassport",
+   "variant": "Passport"
+  },
+  {
+   "type": "EncryptedPassportElementDriverLicense",
+   "variant": "DriverLicense"
+  },
+  {
+   "type": "EncryptedPassportElementIdentityCard",
+   "variant": "IdentityCard"
+  },
+  {
+   "type": "EncryptedPassportElementInternalPassport",
+   "variant": "InternalPassport"
+  },
+  {
+   "type": "EncryptedPassportElementAddress",
+   "variant": "Address"
+  },
+  {
+   "type": "EncryptedPassportElementUtilityBill",
+   "variant": "UtilityBill"
+  },
+  {
+   "type": "EncryptedPassportElementBankStatement",
+   "variant": "BankStatement"
+  },
+  {
+   "type": "EncryptedPassportElementRentalAgreement",
+   "variant": "RentalAgreement"
+  },
+  {
+   "type": "EncryptedPassportElementPassportRegistration",
+   "variant": "PassportRegistration"
+  },
+  {
+   "type": "EncryptedPassportElementTemporaryRegistration",
+   "variant": "EncryptedPassportElement"
+  },
+  {
+   "type": "EncryptedPassportElementPhoneNumber",
+   "variant": "PhoneNumber"
+  },
+  {
+   "type": "EncryptedPassportElementEmail",
+   "variant": "Email"
+  }
+ ],
+ "member_order": [
+  "EncryptedPassportElementPersonalDetails",
+  "EncryptedPassportElementPassport",
+  "EncryptedPassportElementDriverLicense",
+  "EncryptedPassportElementIdentityCard",
+  "EncryptedPassportElementInternalPassport",
+  "EncryptedPassportElementAddress",
+  "EncryptedPassportElementUtilityBill",
+  "EncryptedPassportElementBankStatement",
+  "EncryptedPassportElementRentalAgreement",
+  "EncryptedPassportElementPassportRegistration",
+  "EncryptedPassportElementTemporaryRegistration",
+  "EncryptedPassportElementPhoneNumber",
+  "EncryptedPassportElementEmail"
+ ],
+ "members": {
+  "EncryptedPassportElementAddress": {
+   "field_order": [
+    "data"
+   ],
+   "fields": {
+    "data": {
+     "blank_before": false,
+     "doc": " Base64-encoded encrypted Telegram Passport element data provided\nby the user, available for `personal_details`, `passport`,\n`driver_license`, `identity_card`, `internal_passport` and\n`address` types. Can be decrypted and verified using the\naccompanying [`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "String"
+    }
+   },
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "EncryptedPassportElementBankStatement": {
+   "field_order": [
+    "files",
+    "translation"
+   ],
+   "fields": {
+    "files": {
+     "blank_before": false,
+     "doc": "Array of encrypted files with documents provided by the user,\navailable for `utility_bill`, `bank_statement`, `rental_agreement`,\n`passport_registration` and `temporary_registration` types. Files\ncan be decrypted and verified using the accompanying\n[`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "Vec<PassportFile>"
+    },
+    "translation": {
+     "blank_before": true,
+     "doc": "Array of encrypted files with translated versions of documents\nprovided by the user. Available if requested for `passport`,\n`driver_license`, `identity_card`, `internal_passport`,\n`utility_bill`, `bank_statement`, `rental_agreement`,\n`passport_registration` and `temporary_registration` types. Files\ncan be decrypted and verified using the accompanying\n[`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "Option<Vec<PassportFile>>"
+    }
+   },
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "EncryptedPassportElementDriverLicense": {
+   "field_order": [
+    "data",
+    "front_side",
+    "reverse_side",
+    "selfie",
+    "translation"
+   ],
+   "fields": {
+    "data": {
+     "blank_before": false,
+     "doc": " Base64-encoded encrypted Telegram Passport element data provided\nby the user, available for `personal_details`, `passport`,\n`driver_license`, `identity_card`, `internal_passport` and\n`address` types. Can be decrypted and verified using the\naccompanying [`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "String"
+    },
+    "front_side": {
+     "blank_before": true,
+     "doc": "Encrypted file with the front side of the document, provided by the\nuser. Available for `passport`, `driver_license`, `identity_card`\nand `internal_passport`. The file can be decrypted and verified\nusing the accompanying [`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "PassportFile"
+    },
+    "reverse_side": {
+     "blank_before": true,
+     "doc": "Encrypted file with the reverse side of the document, provided by\nthe user. Available for `driver_license` and `identity_card`. The\nfile can be decrypted and verified using the accompanying\n[`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "PassportFile"
+    },
+    "selfie": {
+     "blank_before": true,
+     "doc": "Encrypted file with the selfie of the user holding a document,\nprovided by the user; available for `passport`, `driver_license`,\n`identity_card` and `internal_passport`. The file can be decrypted\nand verified using the accompanying [`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "PassportFile"
+    },
+    "translation": {
+     "blank_before": true,
+     "doc": "Array of encrypted files with translated versions of documents\nprovided by the user. Available if requested for `passport`,\n`driver_license`, `identity_card`, `internal_passport`,\n`utility_bill`, `bank_statement`, `rental_agreement`,\n`passport_registration` and `temporary_registration` types. Files\ncan be decrypted and verified using the accompanying\n[`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "Option<Vec<PassportFile>>"
+    }
+   },
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "EncryptedPassportElementEmail": {
+   "field_order": [
+    "email"
+   ],
+   "fields": {
+    "email": {
+     "blank_before": false,
+     "doc": "User's verified email address, available only for `email` type.",
+     "type": "String"
+    }
+   },
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "EncryptedPassportElementIdentityCard": {
+   "field_order": [
+    "data",
+    "front_side",
+    "reverse_side",
+    "selfie",
+    "translation"
+   ],
+   "fields": {
+    "data": {
+     "blank_before": false,
+     "doc": " Base64-encoded encrypted Telegram Passport element data provided\nby the user, available for `personal_details`, `passport`,\n`driver_license`, `identity_card`, `internal_passport` and\n`address` types. Can be decrypted and verified using the\naccompanying [`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "String"
+    },
+    "front_side": {
+     "blank_before": true,
+     "doc": "Encrypted file with the front side of the document, provided by the\nuser. Available for `passport`, `driver_license`, `identity_card`\nand `internal_passport`. The file can be decrypted and verified\nusing the accompanying [`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "PassportFile"
+    },
+    "reverse_side": {
+     "blank_before": true,
+     "doc": "Encrypted file with the reverse side of the document, provided by\nthe user. Available for `driver_license` and `identity_card`. The\nfile can be decrypted and verified using the accompanying\n[`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "PassportFile"
+    },
+    "selfie": {
+     "blank_before": true,
+     "doc": "Encrypted file with the selfie of the user holding a document,\nprovided by the user; available for `passport`, `driver_license`,\n`identity_card` and `internal_passport`. The file can be decrypted\nand verified using the accompanying [`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "PassportFile"
+    },
+    "translation": {
+     "blank_before": true,
+     "doc": "Array of encrypted files with translated versions of documents\nprovided by the user. Available if requested for `passport`,\n`driver_license`, `identity_card`, `internal_passport`,\n`utility_bill`, `bank_statement`, `rental_agreement`,\n`passport_registration` and `temporary_registration` types. Files\ncan be decrypted and verified using the accompanying\n[`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "Option<Vec<PassportFile>>"
+    }
+   },
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "EncryptedPassportElementInternalPassport": {
+   "field_order": [
+    "data",
+    "front_side",
+    "selfie",
+    "translation"
+   ],
+   "fields": {
+    "data": {
+     "blank_before": false,
+     "doc": " Base64-encoded encrypted Telegram Passport element data provided\nby the user, available for `personal_details`, `passport`,\n`driver_license`, `identity_card`, `internal_passport` and\n`address` types. Can be decrypted and verified using the\naccompanying [`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "String"
+    },
+    "front_side": {
+     "blank_before": true,
+     "doc": "Encrypted file with the front side of the document, provided by the\nuser. Available for `passport`, `driver_license`, `identity_card`\nand `internal_passport`. The file can be decrypted and verified\nusing the accompanying [`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "PassportFile"
+    },
+    "selfie": {
+     "blank_before": true,
+     "doc": "Encrypted file with the selfie of the user holding a document,\nprovided by the user; available for `passport`, `driver_license`,\n`identity_card` and `internal_passport`. The file can be decrypted\nand verified using the accompanying [`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "PassportFile"
+    },
+    "translation": {
+     "blank_before": true,
+     "doc": "Array of encrypted files with translated versions of documents\nprovided by the user. Available if requested for `passport`,\n`driver_license`, `identity_card`, `internal_passport`,\n`utility_bill`, `bank_statement`, `rental_agreement`,\n`passport_registration` and `temporary_registration` types. Files\ncan be decrypted and verified using the accompanying\n[`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "Option<Vec<PassportFile>>"
+    }
+   },
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "EncryptedPassportElementPassport": {
+   "field_order": [
+    "data",
+    "front_side",
+    "selfie",
+    "translation"
+   ],
+   "fields": {
+    "data": {
+     "blank_before": false,
+     "doc": " Base64-encoded encrypted Telegram Passport element data provided\nby the user, available for `personal_details`, `passport`,\n`driver_license`, `identity_card`, `internal_passport` and\n`address` types. Can be decrypted and verified using the\naccompanying [`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "String"
+    },
+    "front_side": {
+     "blank_before": true,
+     "doc": "Encrypted file with the front side of the document, provided by the\nuser. Available for `passport`, `driver_license`, `identity_card`\nand `internal_passport`. The file can be decrypted and verified\nusing the accompanying [`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "PassportFile"
+    },
+    "selfie": {
+     "blank_before": true,
+     "doc": "Encrypted file with the selfie of the user holding a document,\nprovided by the user; available for `passport`, `driver_license`,\n`identity_card` and `internal_passport`. The file can be decrypted\nand verified using the accompanying [`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "PassportFile"
+    },
+    "translation": {
+     "blank_before": true,
+     "doc": "Array of encrypted files with translated versions of documents\nprovided by the user. Available if requested for `passport`,\n`driver_license`, `identity_card`, `internal_passport`,\n`utility_bill`, `bank_statement`, `rental_agreement`,\n`passport_registration` and `temporary_registration` types. Files\ncan be decrypted and verified using the accompanying\n[`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "Option<Vec<PassportFile>>"
+    }
+   },
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "EncryptedPassportElementPassportRegistration": {
+   "field_order": [
+    "files",
+    "translation"
+   ],
+   "fields": {
+    "files": {
+     "blank_before": false,
+     "doc": "Array of encrypted files with documents provided by the user,\navailable for `utility_bill`, `bank_statement`, `rental_agreement`,\n`passport_registration` and `temporary_registration` types. Files\ncan be decrypted and verified using the accompanying\n[`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "Vec<PassportFile>"
+    },
+    "translation": {
+     "blank_before": true,
+     "doc": "Array of encrypted files with translated versions of documents\nprovided by the user. Available if requested for `passport`,\n`driver_license`, `identity_card`, `internal_passport`,\n`utility_bill`, `bank_statement`, `rental_agreement`,\n`passport_registration` and `temporary_registration` types. Files\ncan be decrypted and verified using the accompanying\n[`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "Option<Vec<PassportFile>>"
+    }
+   },
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "EncryptedPassportElementPersonalDetails": {
+   "field_order": [
+    "data"
+   ],
+   "fields": {
+    "data": {
+     "blank_before": false,
+     "doc": " Base64-encoded encrypted Telegram Passport element data provided\nby the user, available for `personal_details`, `passport`,\n`driver_license`, `identity_card`, `internal_passport` and\n`address` types. Can be decrypted and verified using the\naccompanying [`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "String"
+    }
+   },
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "EncryptedPassportElementPhoneNumber": {
+   "field_order": [
+    "phone_number"
+   ],
+   "fields": {
+    "phone_number": {
+     "blank_before": false,
+     "doc": "User's verified phone number, available only for `phone_number`\ntype.",
+     "type": "String"
+    }
+   },
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "EncryptedPassportElementRentalAgreement": {
+   "field_order": [
+    "files",
+    "translation"
+   ],
+   "fields": {
+    "files": {
+     "blank_before": false,
+     "doc": "Array of encrypted files with documents provided by the user,\navailable for `utility_bill`, `bank_statement`, `rental_agreement`,\n`passport_registration` and `temporary_registration` types. Files\ncan be decrypted and verified using the accompanying\n[`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "Vec<PassportFile>"
+    },
+    "translation": {
+     "blank_before": true,
+     "doc": "Array of encrypted files with translated versions of documents\nprovided by the user. Available if requested for `passport`,\n`driver_license`, `identity_card`, `internal_passport`,\n`utility_bill`, `bank_statement`, `rental_agreement`,\n`passport_registration` and `temporary_registration` types. Files\ncan be decrypted and verified using the accompanying\n[`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "Option<Vec<PassportFile>>"
+    }
+   },
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "EncryptedPassportElementTemporaryRegistration": {
+   "field_order": [
+    "files",
+    "translation"
+   ],
+   "fields": {
+    "files": {
+     "blank_before": false,
+     "doc": "Array of encrypted files with documents provided by the user,\navailable for `utility_bill`, `bank_statement`, `rental_agreement`,\n`passport_registration` and `temporary_registration` types. Files\ncan be decrypted and verified using the accompanying\n[`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "Vec<PassportFile>"
+    },
+    "translation": {
+     "blank_before": true,
+     "doc": "Array of encrypted files with translated versions of documents\nprovided by the user. Available if requested for `passport`,\n`driver_license`, `identity_card`, `internal_passport`,\n`utility_bill`, `bank_statement`, `rental_agreement`,\n`passport_registration` and `temporary_registration` types. Files\ncan be decrypted and verified using the accompanying\n[`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "Option<Vec<PassportFile>>"
+    }
+   },
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "EncryptedPassportElementUtilityBill": {
+   "field_order": [
+    "files",
+    "translation"
+   ],
+   "fields": {
+    "files": {
+     "blank_before": false,
+     "doc": "Array of encrypted files with documents provided by the user,\navailable for `utility_bill`, `bank_statement`, `rental_agreement`,\n`passport_registration` and `temporary_registration` types. Files\ncan be decrypted and verified using the accompanying\n[`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "Vec<PassportFile>"
+    },
+    "translation": {
+     "blank_before": true,
+     "doc": "Array of encrypted files with translated versions of documents\nprovided by the user. Available if requested for `passport`,\n`driver_license`, `identity_card`, `internal_passport`,\n`utility_bill`, `bank_statement`, `rental_agreement`,\n`passport_registration` and `temporary_registration` types. Files\ncan be decrypted and verified using the accompanying\n[`EncryptedCredentials`].\n\n[`EncryptedCredentials`]:\ncrate::types::EncryptedCredentials",
+     "type": "Option<Vec<PassportFile>>"
+    }
+   },
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  }
+ },
+ "wrapper": {
+  "field_order": [
+   "hash",
+   "kind"
+  ],
+  "fields": {
+   "hash": {
+    "blank_before": false,
+    "doc": "Base64-encoded element hash for using in\n[`PassportElementErrorKind::Unspecified`].\n\n[`PassportElementErrorKind::Unspecified`]:\ncrate::types::PassportElementErrorKind::Unspecified",
+    "type": "String"
+   },
+   "kind": {
+    "attrs": [
+     "#[serde(flatten)]"
+    ],
+    "blank_before": true,
+    "type": "EncryptedPassportElementKind"
+   }
+  },
+  "official_link": "https://core.telegram.org/bots/api#encryptedpassportelement",
+  "struct_attrs": [
+   "#[serde_with::skip_serializing_none]",
+   "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+  ],
+  "struct_doc": "Contains information about documents or other Telegram Passport elements\nshared with the bot by the user."
+ }
+}

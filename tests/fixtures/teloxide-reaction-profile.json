@@ -1,0 +1,152 @@
+{
+ "actor_context": "Reaction",
+ "actor_de_attrs": [
+  "#[derive(Deserialize)]"
+ ],
+ "actor_de_field_order": [
+  "user",
+  "actor_chat"
+ ],
+ "actor_de_fields": {
+  "actor_chat": {
+   "blank_before": false,
+   "doc": "The chat on behalf of which the reaction was changed, if the user is\nanonymous",
+   "is_pub": false,
+   "type": "Option<Chat>"
+  },
+  "user": {
+   "blank_before": false,
+   "doc": "The user that changed the reaction, if the user isn't anonymous",
+   "is_pub": false,
+   "type": "Option<User>"
+  }
+ },
+ "chat_getter_doc": "",
+ "error_message": "message reaction update has neither `actor_chat` nor `user`",
+ "header_blank_after": [
+  1,
+  2
+ ],
+ "header_uses": [
+  "use chrono::{DateTime, Utc};",
+  "use serde::{de::Error as _, Deserialize, Deserializer, Serialize};",
+  "use crate::types::{\n    wire_policy::ActorContext, Chat, MaybeAnonymousUser, MaybeAnonymousUserWire, MessageId,\n    ReactionType, User,\n};"
+ ],
+ "struct": {
+  "field_order": [
+   "chat",
+   "message_id",
+   "actor",
+   "date",
+   "old_reaction",
+   "new_reaction"
+  ],
+  "fields": {
+   "actor": {
+    "attrs": [
+     "#[serde(deserialize_with = \"deserialize_actor\", flatten)]"
+    ],
+    "blank_before": true,
+    "doc": "The [`MaybeAnonymousUser::User`] that changed the reaction, if the user\nisn't anonymous or the [`MaybeAnonymousUser::Chat`] on behalf of\nwhich the reaction was changed, if the user is anonymous",
+    "is_pub": true,
+    "type": "MaybeAnonymousUser"
+   },
+   "chat": {
+    "blank_before": false,
+    "doc": "The chat containing the message the user reacted to",
+    "is_pub": true,
+    "type": "Chat"
+   },
+   "date": {
+    "attrs": [
+     "#[serde(with = \"crate::types::serde_date_from_unix_timestamp\")]",
+     "#[cfg_attr(test, schemars(with = \"i64\"))]"
+    ],
+    "blank_before": true,
+    "doc": "Date of the change in Unix time",
+    "is_pub": true,
+    "type": "DateTime<Utc>"
+   },
+   "message_id": {
+    "attrs": [
+     "#[serde(flatten)]"
+    ],
+    "blank_before": true,
+    "doc": "Unique identifier of the message inside the chat",
+    "is_pub": true,
+    "type": "MessageId"
+   },
+   "new_reaction": {
+    "blank_before": true,
+    "doc": "New list of reaction types that have been set by the user",
+    "is_pub": true,
+    "type": "Vec<ReactionType>"
+   },
+   "old_reaction": {
+    "blank_before": true,
+    "doc": "Previous list of reaction types that were set by the user",
+    "is_pub": true,
+    "type": "Vec<ReactionType>"
+   }
+  },
+  "struct_attrs": [
+   "#[serde_with::skip_serializing_none]",
+   "#[derive(Clone, Debug, PartialEq, Deserialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+  ],
+  "struct_doc": "This object represents a change of a reaction on a message performed by a\nuser."
+ },
+ "user_getter_doc": "",
+ "wire_attrs": [
+  "#[derive(Serialize)]"
+ ],
+ "wire_field_order": [
+  "chat",
+  "message_id",
+  "actor",
+  "date",
+  "old_reaction",
+  "new_reaction"
+ ],
+ "wire_fields": {
+  "actor": {
+   "attrs": [
+    "#[serde(flatten)]"
+   ],
+   "blank_before": false,
+   "is_pub": false,
+   "type": "MaybeAnonymousUserWire<'a>"
+  },
+  "chat": {
+   "blank_before": false,
+   "is_pub": false,
+   "type": "&'a Chat"
+  },
+  "date": {
+   "attrs": [
+    "#[serde(with = \"crate::types::serde_date_from_unix_timestamp\")]"
+   ],
+   "blank_before": false,
+   "is_pub": false,
+   "type": "&'a DateTime<Utc>"
+  },
+  "message_id": {
+   "attrs": [
+    "#[serde(flatten)]"
+   ],
+   "blank_before": false,
+   "is_pub": false,
+   "type": "&'a MessageId"
+  },
+  "new_reaction": {
+   "blank_before": false,
+   "is_pub": false,
+   "type": "&'a [ReactionType]"
+  },
+  "old_reaction": {
+   "blank_before": false,
+   "is_pub": false,
+   "type": "&'a [ReactionType]"
+  }
+ }
+}

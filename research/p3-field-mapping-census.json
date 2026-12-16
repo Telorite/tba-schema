@@ -1,0 +1,2688 @@
+{
+ "InlineQueryResultArticle": {
+  "file": "inline_query_result_article.rs",
+  "int_map": {
+   "thumbnail_height": "Option<u32>",
+   "thumbnail_width": "Option<u32>"
+  },
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "id",
+    "string",
+    true
+   ],
+   [
+    "title",
+    "string",
+    true
+   ],
+   [
+    "input_message_content",
+    "reference",
+    true
+   ],
+   [
+    "reply_markup",
+    "reference",
+    false
+   ],
+   [
+    "url",
+    "string",
+    false
+   ],
+   [
+    "description",
+    "string",
+    false
+   ],
+   [
+    "thumbnail_url",
+    "string",
+    false
+   ],
+   [
+    "thumbnail_width",
+    "integer",
+    false
+   ],
+   [
+    "thumbnail_height",
+    "integer",
+    false
+   ]
+  ],
+  "str_map": {
+   "description": "Option<String>",
+   "id": "String",
+   "thumbnail_url": "Option<reqwest::Url>",
+   "title": "String",
+   "url": "Option<reqwest::Url>"
+  },
+  "tel_fields": [
+   "id",
+   "title",
+   "input_message_content",
+   "reply_markup",
+   "url",
+   "description",
+   "thumbnail_url",
+   "thumbnail_width",
+   "thumbnail_height"
+  ]
+ },
+ "InlineQueryResultAudio": {
+  "file": "inline_query_result_audio.rs",
+  "int_map": {
+   "audio_duration": "Option<Seconds>"
+  },
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "id",
+    "string",
+    true
+   ],
+   [
+    "audio_url",
+    "string",
+    true
+   ],
+   [
+    "title",
+    "string",
+    true
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "performer",
+    "string",
+    false
+   ],
+   [
+    "audio_duration",
+    "integer",
+    false
+   ],
+   [
+    "reply_markup",
+    "reference",
+    false
+   ],
+   [
+    "input_message_content",
+    "reference",
+    false
+   ]
+  ],
+  "str_map": {
+   "audio_url": "reqwest::Url",
+   "caption": "Option<String>",
+   "id": "String",
+   "parse_mode": "Option<ParseMode>",
+   "performer": "Option<String>",
+   "title": "String"
+  },
+  "tel_fields": [
+   "id",
+   "audio_url",
+   "title",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "performer",
+   "audio_duration",
+   "reply_markup",
+   "input_message_content"
+  ]
+ },
+ "InlineQueryResultCachedAudio": {
+  "file": "inline_query_result_cached_audio.rs",
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "id",
+    "string",
+    true
+   ],
+   [
+    "audio_file_id",
+    "string",
+    true
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "reply_markup",
+    "reference",
+    false
+   ],
+   [
+    "input_message_content",
+    "reference",
+    false
+   ]
+  ],
+  "str_map": {
+   "audio_file_id": "FileId",
+   "caption": "Option<String>",
+   "id": "String",
+   "parse_mode": "Option<ParseMode>"
+  },
+  "tel_fields": [
+   "id",
+   "audio_file_id",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "reply_markup",
+   "input_message_content"
+  ]
+ },
+ "InlineQueryResultCachedDocument": {
+  "file": "inline_query_result_cached_document.rs",
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "id",
+    "string",
+    true
+   ],
+   [
+    "title",
+    "string",
+    true
+   ],
+   [
+    "document_file_id",
+    "string",
+    true
+   ],
+   [
+    "description",
+    "string",
+    false
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "reply_markup",
+    "reference",
+    false
+   ],
+   [
+    "input_message_content",
+    "reference",
+    false
+   ]
+  ],
+  "str_map": {
+   "caption": "Option<String>",
+   "description": "Option<String>",
+   "document_file_id": "FileId",
+   "id": "String",
+   "parse_mode": "Option<ParseMode>",
+   "title": "String"
+  },
+  "tel_fields": [
+   "id",
+   "title",
+   "document_file_id",
+   "description",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "reply_markup",
+   "input_message_content"
+  ]
+ },
+ "InlineQueryResultCachedGif": {
+  "file": "inline_query_result_cached_gif.rs",
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "id",
+    "string",
+    true
+   ],
+   [
+    "gif_file_id",
+    "string",
+    true
+   ],
+   [
+    "title",
+    "string",
+    false
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "show_caption_above_media",
+    "bool",
+    false
+   ],
+   [
+    "reply_markup",
+    "reference",
+    false
+   ],
+   [
+    "input_message_content",
+    "reference",
+    false
+   ]
+  ],
+  "str_map": {
+   "caption": "Option<String>",
+   "gif_file_id": "FileId",
+   "id": "String",
+   "parse_mode": "Option<ParseMode>",
+   "title": "Option<String>"
+  },
+  "tel_fields": [
+   "id",
+   "gif_file_id",
+   "title",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "show_caption_above_media",
+   "reply_markup",
+   "input_message_content"
+  ]
+ },
+ "InlineQueryResultCachedMpeg4Gif": {
+  "file": "inline_query_result_cached_mpeg4_gif.rs",
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "id",
+    "string",
+    true
+   ],
+   [
+    "mpeg4_file_id",
+    "string",
+    true
+   ],
+   [
+    "title",
+    "string",
+    false
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "show_caption_above_media",
+    "bool",
+    false
+   ],
+   [
+    "reply_markup",
+    "reference",
+    false
+   ],
+   [
+    "input_message_content",
+    "reference",
+    false
+   ]
+  ],
+  "str_map": {
+   "caption": "Option<String>",
+   "id": "String",
+   "mpeg4_file_id": "FileId",
+   "parse_mode": "Option<ParseMode>",
+   "title": "Option<String>"
+  },
+  "tel_fields": [
+   "id",
+   "mpeg4_file_id",
+   "title",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "show_caption_above_media",
+   "reply_markup",
+   "input_message_content"
+  ]
+ },
+ "InlineQueryResultCachedPhoto": {
+  "file": "inline_query_result_cached_photo.rs",
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "id",
+    "string",
+    true
+   ],
+   [
+    "photo_file_id",
+    "string",
+    true
+   ],
+   [
+    "title",
+    "string",
+    false
+   ],
+   [
+    "description",
+    "string",
+    false
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "show_caption_above_media",
+    "bool",
+    false
+   ],
+   [
+    "reply_markup",
+    "reference",
+    false
+   ],
+   [
+    "input_message_content",
+    "reference",
+    false
+   ]
+  ],
+  "str_map": {
+   "caption": "Option<String>",
+   "description": "Option<String>",
+   "id": "String",
+   "parse_mode": "Option<ParseMode>",
+   "photo_file_id": "FileId",
+   "title": "Option<String>"
+  },
+  "tel_fields": [
+   "id",
+   "photo_file_id",
+   "title",
+   "description",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "show_caption_above_media",
+   "reply_markup",
+   "input_message_content"
+  ]
+ },
+ "InlineQueryResultCachedSticker": {
+  "file": "inline_query_result_cached_sticker.rs",
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "id",
+    "string",
+    true
+   ],
+   [
+    "sticker_file_id",
+    "string",
+    true
+   ],
+   [
+    "reply_markup",
+    "reference",
+    false
+   ],
+   [
+    "input_message_content",
+    "reference",
+    false
+   ]
+  ],
+  "str_map": {
+   "id": "String",
+   "sticker_file_id": "FileId"
+  },
+  "tel_fields": [
+   "id",
+   "sticker_file_id",
+   "reply_markup",
+   "input_message_content"
+  ]
+ },
+ "InlineQueryResultCachedVideo": {
+  "file": "inline_query_result_cached_video.rs",
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "id",
+    "string",
+    true
+   ],
+   [
+    "video_file_id",
+    "string",
+    true
+   ],
+   [
+    "title",
+    "string",
+    true
+   ],
+   [
+    "description",
+    "string",
+    false
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "show_caption_above_media",
+    "bool",
+    false
+   ],
+   [
+    "reply_markup",
+    "reference",
+    false
+   ],
+   [
+    "input_message_content",
+    "reference",
+    false
+   ]
+  ],
+  "str_map": {
+   "caption": "Option<String>",
+   "description": "Option<String>",
+   "id": "String",
+   "parse_mode": "Option<ParseMode>",
+   "title": "String",
+   "video_file_id": "FileId"
+  },
+  "tel_fields": [
+   "id",
+   "video_file_id",
+   "title",
+   "description",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "show_caption_above_media",
+   "reply_markup",
+   "input_message_content"
+  ]
+ },
+ "InlineQueryResultCachedVoice": {
+  "file": "inline_query_result_cached_voice.rs",
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "id",
+    "string",
+    true
+   ],
+   [
+    "voice_file_id",
+    "string",
+    true
+   ],
+   [
+    "title",
+    "string",
+    true
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "reply_markup",
+    "reference",
+    false
+   ],
+   [
+    "input_message_content",
+    "reference",
+    false
+   ]
+  ],
+  "str_map": {
+   "caption": "Option<String>",
+   "id": "String",
+   "parse_mode": "Option<ParseMode>",
+   "title": "String",
+   "voice_file_id": "FileId"
+  },
+  "tel_fields": [
+   "id",
+   "voice_file_id",
+   "title",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "reply_markup",
+   "input_message_content"
+  ]
+ },
+ "InlineQueryResultContact": {
+  "file": "inline_query_result_contact.rs",
+  "int_map": {
+   "thumbnail_height": "Option<u32>",
+   "thumbnail_width": "Option<u32>"
+  },
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "id",
+    "string",
+    true
+   ],
+   [
+    "phone_number",
+    "string",
+    true
+   ],
+   [
+    "first_name",
+    "string",
+    true
+   ],
+   [
+    "last_name",
+    "string",
+    false
+   ],
+   [
+    "vcard",
+    "string",
+    false
+   ],
+   [
+    "reply_markup",
+    "reference",
+    false
+   ],
+   [
+    "input_message_content",
+    "reference",
+    false
+   ],
+   [
+    "thumbnail_url",
+    "string",
+    false
+   ],
+   [
+    "thumbnail_width",
+    "integer",
+    false
+   ],
+   [
+    "thumbnail_height",
+    "integer",
+    false
+   ]
+  ],
+  "str_map": {
+   "first_name": "String",
+   "id": "String",
+   "last_name": "Option<String>",
+   "phone_number": "String",
+   "thumbnail_url": "Option<reqwest::Url>",
+   "vcard": "Option<String>"
+  },
+  "tel_fields": [
+   "id",
+   "phone_number",
+   "first_name",
+   "last_name",
+   "vcard",
+   "reply_markup",
+   "input_message_content",
+   "thumbnail_url",
+   "thumbnail_width",
+   "thumbnail_height"
+  ]
+ },
+ "InlineQueryResultDocument": {
+  "file": "inline_query_result_document.rs",
+  "int_map": {
+   "thumbnail_height": "Option<u32>",
+   "thumbnail_width": "Option<u32>"
+  },
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "id",
+    "string",
+    true
+   ],
+   [
+    "title",
+    "string",
+    true
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "document_url",
+    "string",
+    true
+   ],
+   [
+    "mime_type",
+    "string",
+    true
+   ],
+   [
+    "description",
+    "string",
+    false
+   ],
+   [
+    "reply_markup",
+    "reference",
+    false
+   ],
+   [
+    "input_message_content",
+    "reference",
+    false
+   ],
+   [
+    "thumbnail_url",
+    "string",
+    false
+   ],
+   [
+    "thumbnail_width",
+    "integer",
+    false
+   ],
+   [
+    "thumbnail_height",
+    "integer",
+    false
+   ]
+  ],
+  "str_map": {
+   "caption": "Option<String>",
+   "description": "Option<String>",
+   "document_url": "reqwest::Url",
+   "id": "String",
+   "mime_type": "Mime",
+   "parse_mode": "Option<ParseMode>",
+   "thumbnail_url": "Option<reqwest::Url>",
+   "title": "String"
+  },
+  "tel_fields": [
+   "id",
+   "title",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "document_url",
+   "mime_type",
+   "description",
+   "reply_markup",
+   "input_message_content",
+   "thumbnail_url",
+   "thumbnail_width",
+   "thumbnail_height"
+  ]
+ },
+ "InlineQueryResultGame": {
+  "file": "inline_query_result_game.rs",
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "id",
+    "string",
+    true
+   ],
+   [
+    "game_short_name",
+    "string",
+    true
+   ],
+   [
+    "reply_markup",
+    "reference",
+    false
+   ]
+  ],
+  "str_map": {
+   "game_short_name": "String",
+   "id": "String"
+  },
+  "tel_fields": [
+   "id",
+   "game_short_name",
+   "reply_markup"
+  ]
+ },
+ "InlineQueryResultGif": {
+  "file": "inline_query_result_gif.rs",
+  "int_map": {
+   "gif_duration": "Option<Seconds>",
+   "gif_height": "Option<u32>",
+   "gif_width": "Option<u32>"
+  },
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "id",
+    "string",
+    true
+   ],
+   [
+    "gif_url",
+    "string",
+    true
+   ],
+   [
+    "gif_width",
+    "integer",
+    false
+   ],
+   [
+    "gif_height",
+    "integer",
+    false
+   ],
+   [
+    "gif_duration",
+    "integer",
+    false
+   ],
+   [
+    "thumbnail_url",
+    "string",
+    true
+   ],
+   [
+    "thumbnail_mime_type",
+    "string",
+    false
+   ],
+   [
+    "title",
+    "string",
+    false
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "show_caption_above_media",
+    "bool",
+    false
+   ],
+   [
+    "reply_markup",
+    "reference",
+    false
+   ],
+   [
+    "input_message_content",
+    "reference",
+    false
+   ]
+  ],
+  "str_map": {
+   "caption": "Option<String>",
+   "gif_url": "reqwest::Url",
+   "id": "String",
+   "parse_mode": "Option<ParseMode>",
+   "thumbnail_mime_type": "Option<String>",
+   "thumbnail_url": "reqwest::Url",
+   "title": "Option<String>"
+  },
+  "tel_fields": [
+   "id",
+   "gif_url",
+   "gif_width",
+   "gif_height",
+   "gif_duration",
+   "thumbnail_url",
+   "thumbnail_mime_type",
+   "title",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "show_caption_above_media",
+   "reply_markup",
+   "input_message_content"
+  ]
+ },
+ "InlineQueryResultLocation": {
+  "file": "inline_query_result_location.rs",
+  "int_map": {
+   "heading": "Option<u16>",
+   "live_period": "Option<LivePeriod>",
+   "proximity_alert_radius": "Option<u32>",
+   "thumbnail_height": "Option<u32>",
+   "thumbnail_width": "Option<u32>"
+  },
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "id",
+    "string",
+    true
+   ],
+   [
+    "latitude",
+    "float",
+    true
+   ],
+   [
+    "longitude",
+    "float",
+    true
+   ],
+   [
+    "title",
+    "string",
+    true
+   ],
+   [
+    "horizontal_accuracy",
+    "float",
+    false
+   ],
+   [
+    "live_period",
+    "integer",
+    false
+   ],
+   [
+    "heading",
+    "integer",
+    false
+   ],
+   [
+    "proximity_alert_radius",
+    "integer",
+    false
+   ],
+   [
+    "reply_markup",
+    "reference",
+    false
+   ],
+   [
+    "input_message_content",
+    "reference",
+    false
+   ],
+   [
+    "thumbnail_url",
+    "string",
+    false
+   ],
+   [
+    "thumbnail_width",
+    "integer",
+    false
+   ],
+   [
+    "thumbnail_height",
+    "integer",
+    false
+   ]
+  ],
+  "str_map": {
+   "id": "String",
+   "thumbnail_url": "Option<reqwest::Url>",
+   "title": "String"
+  },
+  "tel_fields": [
+   "id",
+   "latitude",
+   "longitude",
+   "title",
+   "horizontal_accuracy",
+   "live_period",
+   "heading",
+   "proximity_alert_radius",
+   "reply_markup",
+   "input_message_content",
+   "thumbnail_url",
+   "thumbnail_width",
+   "thumbnail_height"
+  ]
+ },
+ "InlineQueryResultMpeg4Gif": {
+  "file": "inline_query_result_mpeg4_gif.rs",
+  "int_map": {
+   "mpeg4_duration": "Option<Seconds>",
+   "mpeg4_height": "Option<u32>",
+   "mpeg4_width": "Option<u32>"
+  },
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "id",
+    "string",
+    true
+   ],
+   [
+    "mpeg4_url",
+    "string",
+    true
+   ],
+   [
+    "mpeg4_width",
+    "integer",
+    false
+   ],
+   [
+    "mpeg4_height",
+    "integer",
+    false
+   ],
+   [
+    "mpeg4_duration",
+    "integer",
+    false
+   ],
+   [
+    "thumbnail_url",
+    "string",
+    true
+   ],
+   [
+    "thumbnail_mime_type",
+    "string",
+    false
+   ],
+   [
+    "title",
+    "string",
+    false
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "show_caption_above_media",
+    "bool",
+    false
+   ],
+   [
+    "reply_markup",
+    "reference",
+    false
+   ],
+   [
+    "input_message_content",
+    "reference",
+    false
+   ]
+  ],
+  "str_map": {
+   "caption": "Option<String>",
+   "id": "String",
+   "mpeg4_url": "reqwest::Url",
+   "parse_mode": "Option<ParseMode>",
+   "thumbnail_mime_type": "Option<String>",
+   "thumbnail_url": "reqwest::Url",
+   "title": "Option<String>"
+  },
+  "tel_fields": [
+   "id",
+   "mpeg4_url",
+   "mpeg4_width",
+   "mpeg4_height",
+   "mpeg4_duration",
+   "thumbnail_url",
+   "thumbnail_mime_type",
+   "title",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "show_caption_above_media",
+   "reply_markup",
+   "input_message_content"
+  ]
+ },
+ "InlineQueryResultPhoto": {
+  "file": "inline_query_result_photo.rs",
+  "int_map": {
+   "photo_height": "Option<u32>",
+   "photo_width": "Option<u32>"
+  },
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "id",
+    "string",
+    true
+   ],
+   [
+    "photo_url",
+    "string",
+    true
+   ],
+   [
+    "thumbnail_url",
+    "string",
+    true
+   ],
+   [
+    "photo_width",
+    "integer",
+    false
+   ],
+   [
+    "photo_height",
+    "integer",
+    false
+   ],
+   [
+    "title",
+    "string",
+    false
+   ],
+   [
+    "description",
+    "string",
+    false
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "show_caption_above_media",
+    "bool",
+    false
+   ],
+   [
+    "reply_markup",
+    "reference",
+    false
+   ],
+   [
+    "input_message_content",
+    "reference",
+    false
+   ]
+  ],
+  "str_map": {
+   "caption": "Option<String>",
+   "description": "Option<String>",
+   "id": "String",
+   "parse_mode": "Option<ParseMode>",
+   "photo_url": "reqwest::Url",
+   "thumbnail_url": "reqwest::Url",
+   "title": "Option<String>"
+  },
+  "tel_fields": [
+   "id",
+   "photo_url",
+   "thumbnail_url",
+   "photo_width",
+   "photo_height",
+   "title",
+   "description",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "show_caption_above_media",
+   "reply_markup",
+   "input_message_content"
+  ]
+ },
+ "InlineQueryResultVenue": {
+  "file": "inline_query_result_venue.rs",
+  "int_map": {
+   "thumbnail_height": "Option<u32>",
+   "thumbnail_width": "Option<u32>"
+  },
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "id",
+    "string",
+    true
+   ],
+   [
+    "latitude",
+    "float",
+    true
+   ],
+   [
+    "longitude",
+    "float",
+    true
+   ],
+   [
+    "title",
+    "string",
+    true
+   ],
+   [
+    "address",
+    "string",
+    true
+   ],
+   [
+    "foursquare_id",
+    "string",
+    false
+   ],
+   [
+    "foursquare_type",
+    "string",
+    false
+   ],
+   [
+    "google_place_id",
+    "string",
+    false
+   ],
+   [
+    "google_place_type",
+    "string",
+    false
+   ],
+   [
+    "reply_markup",
+    "reference",
+    false
+   ],
+   [
+    "input_message_content",
+    "reference",
+    false
+   ],
+   [
+    "thumbnail_url",
+    "string",
+    false
+   ],
+   [
+    "thumbnail_width",
+    "integer",
+    false
+   ],
+   [
+    "thumbnail_height",
+    "integer",
+    false
+   ]
+  ],
+  "str_map": {
+   "address": "String",
+   "foursquare_id": "Option<String>",
+   "foursquare_type": "Option<String>",
+   "google_place_id": "Option<String>",
+   "google_place_type": "Option<String>",
+   "id": "String",
+   "thumbnail_url": "Option<reqwest::Url>",
+   "title": "String"
+  },
+  "tel_fields": [
+   "id",
+   "latitude",
+   "longitude",
+   "title",
+   "address",
+   "foursquare_id",
+   "foursquare_type",
+   "google_place_id",
+   "google_place_type",
+   "reply_markup",
+   "input_message_content",
+   "thumbnail_url",
+   "thumbnail_width",
+   "thumbnail_height"
+  ]
+ },
+ "InlineQueryResultVideo": {
+  "file": "inline_query_result_video.rs",
+  "int_map": {
+   "video_duration": "Option<Seconds>",
+   "video_height": "Option<u32>",
+   "video_width": "Option<u32>"
+  },
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "id",
+    "string",
+    true
+   ],
+   [
+    "video_url",
+    "string",
+    true
+   ],
+   [
+    "mime_type",
+    "string",
+    true
+   ],
+   [
+    "thumbnail_url",
+    "string",
+    true
+   ],
+   [
+    "title",
+    "string",
+    true
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "show_caption_above_media",
+    "bool",
+    false
+   ],
+   [
+    "video_width",
+    "integer",
+    false
+   ],
+   [
+    "video_height",
+    "integer",
+    false
+   ],
+   [
+    "video_duration",
+    "integer",
+    false
+   ],
+   [
+    "description",
+    "string",
+    false
+   ],
+   [
+    "reply_markup",
+    "reference",
+    false
+   ],
+   [
+    "input_message_content",
+    "reference",
+    false
+   ]
+  ],
+  "str_map": {
+   "caption": "Option<String>",
+   "description": "Option<String>",
+   "id": "String",
+   "mime_type": "Mime",
+   "parse_mode": "Option<ParseMode>",
+   "thumbnail_url": "reqwest::Url",
+   "title": "String",
+   "video_url": "reqwest::Url"
+  },
+  "tel_fields": [
+   "id",
+   "video_url",
+   "mime_type",
+   "thumbnail_url",
+   "title",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "show_caption_above_media",
+   "video_width",
+   "video_height",
+   "video_duration",
+   "description",
+   "reply_markup",
+   "input_message_content"
+  ]
+ },
+ "InlineQueryResultVoice": {
+  "file": "inline_query_result_voice.rs",
+  "int_map": {
+   "voice_duration": "Option<Seconds>"
+  },
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "id",
+    "string",
+    true
+   ],
+   [
+    "voice_url",
+    "string",
+    true
+   ],
+   [
+    "title",
+    "string",
+    true
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "voice_duration",
+    "integer",
+    false
+   ],
+   [
+    "reply_markup",
+    "reference",
+    false
+   ],
+   [
+    "input_message_content",
+    "reference",
+    false
+   ]
+  ],
+  "str_map": {
+   "caption": "Option<String>",
+   "id": "String",
+   "parse_mode": "Option<ParseMode>",
+   "title": "String",
+   "voice_url": "reqwest::Url"
+  },
+  "tel_fields": [
+   "id",
+   "voice_url",
+   "title",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "voice_duration",
+   "reply_markup",
+   "input_message_content"
+  ]
+ },
+ "InputMediaAnimation": {
+  "file": "input_media.rs",
+  "int_map": {
+   "duration": "Option<u32> => Option<u32>",
+   "height": "Option<u32> => Option<u32>",
+   "width": "Option<u32> => Option<u32>"
+  },
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "media",
+    "string",
+    true
+   ],
+   [
+    "thumbnail",
+    "string",
+    false
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "show_caption_above_media",
+    "bool",
+    false
+   ],
+   [
+    "width",
+    "integer",
+    false
+   ],
+   [
+    "height",
+    "integer",
+    false
+   ],
+   [
+    "duration",
+    "integer",
+    false
+   ],
+   [
+    "has_spoiler",
+    "bool",
+    false
+   ]
+  ],
+  "str_map": {
+   "caption": "Option<String> => Option<String>",
+   "media": "InputFile => WireFileReference",
+   "parse_mode": "Option<ParseMode> => Option<ParseMode>",
+   "thumbnail": "Option<InputFile> => WireOptionalFileReference"
+  },
+  "tel_fields": [
+   "media",
+   "thumbnail",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "show_caption_above_media",
+   "width",
+   "height",
+   "duration",
+   "has_spoiler"
+  ]
+ },
+ "InputMediaAudio": {
+  "file": "input_media.rs",
+  "int_map": {
+   "duration": "Option<u32> => Option<u32>"
+  },
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "media",
+    "string",
+    true
+   ],
+   [
+    "thumbnail",
+    "string",
+    false
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "duration",
+    "integer",
+    false
+   ],
+   [
+    "performer",
+    "string",
+    false
+   ],
+   [
+    "title",
+    "string",
+    false
+   ]
+  ],
+  "str_map": {
+   "caption": "Option<String> => Option<String>",
+   "media": "InputFile => WireFileReference",
+   "parse_mode": "Option<ParseMode> => Option<ParseMode>",
+   "performer": "Option<String> => Option<String>",
+   "thumbnail": "Option<InputFile> => WireOptionalFileReference",
+   "title": "Option<String> => Option<String>"
+  },
+  "tel_fields": [
+   "media",
+   "thumbnail",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "duration",
+   "performer",
+   "title"
+  ]
+ },
+ "InputMediaDocument": {
+  "file": "input_media.rs",
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "media",
+    "string",
+    true
+   ],
+   [
+    "thumbnail",
+    "string",
+    false
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "disable_content_type_detection",
+    "bool",
+    false
+   ]
+  ],
+  "str_map": {
+   "caption": "Option<String> => Option<String>",
+   "media": "InputFile => WireFileReference",
+   "parse_mode": "Option<ParseMode> => Option<ParseMode>",
+   "thumbnail": "Option<InputFile> => WireOptionalFileReference"
+  },
+  "tel_fields": [
+   "media",
+   "thumbnail",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "disable_content_type_detection"
+  ]
+ },
+ "InputMediaLivePhoto": {
+  "file": "input_media.rs",
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "media",
+    "string",
+    true
+   ],
+   [
+    "photo",
+    "string",
+    true
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "show_caption_above_media",
+    "bool",
+    false
+   ],
+   [
+    "has_spoiler",
+    "bool",
+    false
+   ]
+  ],
+  "str_map": {
+   "caption": "Option<String>",
+   "media": "InputFile",
+   "parse_mode": "Option<ParseMode>",
+   "photo": "InputFile"
+  },
+  "tel_fields": [
+   "media",
+   "photo",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "show_caption_above_media",
+   "has_spoiler"
+  ]
+ },
+ "InputMediaPhoto": {
+  "file": "input_media.rs",
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "media",
+    "string",
+    true
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "show_caption_above_media",
+    "bool",
+    false
+   ],
+   [
+    "has_spoiler",
+    "bool",
+    false
+   ]
+  ],
+  "str_map": {
+   "caption": "Option<String> => Option<String>",
+   "media": "InputFile => WireFileReference",
+   "parse_mode": "Option<ParseMode> => Option<ParseMode>"
+  },
+  "tel_fields": [
+   "media",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "show_caption_above_media",
+   "has_spoiler"
+  ]
+ },
+ "InputMediaVideo": {
+  "file": "input_media.rs",
+  "int_map": {
+   "duration": "Option<u32> => Option<u32>",
+   "height": "Option<u32> => Option<u32>",
+   "start_timestamp": "Option<Seconds> => Option<Seconds>",
+   "width": "Option<u32> => Option<u32>"
+  },
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "media",
+    "string",
+    true
+   ],
+   [
+    "thumbnail",
+    "string",
+    false
+   ],
+   [
+    "cover",
+    "string",
+    false
+   ],
+   [
+    "start_timestamp",
+    "integer",
+    false
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "show_caption_above_media",
+    "bool",
+    false
+   ],
+   [
+    "width",
+    "integer",
+    false
+   ],
+   [
+    "height",
+    "integer",
+    false
+   ],
+   [
+    "duration",
+    "integer",
+    false
+   ],
+   [
+    "supports_streaming",
+    "bool",
+    false
+   ],
+   [
+    "has_spoiler",
+    "bool",
+    false
+   ]
+  ],
+  "str_map": {
+   "caption": "Option<String> => Option<String>",
+   "cover": "Option<InputFile> => WireOptionalFileReference",
+   "media": "InputFile => WireFileReference",
+   "parse_mode": "Option<ParseMode> => Option<ParseMode>",
+   "thumbnail": "Option<InputFile> => WireOptionalFileReference"
+  },
+  "tel_fields": [
+   "media",
+   "thumbnail",
+   "cover",
+   "start_timestamp",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "show_caption_above_media",
+   "width",
+   "height",
+   "duration",
+   "supports_streaming",
+   "has_spoiler"
+  ]
+ },
+ "InputMediaVoiceNote": {
+  "file": "input_rich_message.rs",
+  "int_map": {
+   "duration": "Option<u32> => Option<u32> => rich_identity;"
+  },
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "media",
+    "string",
+    true
+   ],
+   [
+    "caption",
+    "string",
+    false
+   ],
+   [
+    "parse_mode",
+    "string",
+    false
+   ],
+   [
+    "caption_entities",
+    "array",
+    false
+   ],
+   [
+    "duration",
+    "integer",
+    false
+   ]
+  ],
+  "str_map": {
+   "caption": "Option<String> => Option<String> => rich_identity;",
+   "media": "InputFile => super::input_media::WireFileReference => std::convert::Into::into;",
+   "parse_mode": "Option<ParseMode> => Option<ParseMode> => rich_identity;"
+  },
+  "tel_fields": [
+   "media",
+   "caption",
+   "parse_mode",
+   "caption_entities",
+   "duration"
+  ]
+ },
+ "KeyboardButtonPollType": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    false
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextAnchor": {
+  "file": "rich_message.rs",
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "name",
+    "string",
+    true
+   ]
+  ],
+  "str_map": {
+   "name": "String"
+  },
+  "tel_fields": [
+   "name"
+  ]
+ },
+ "RichTextAnchorLink": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ],
+   [
+    "anchor_name",
+    "string",
+    true
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextBankCardNumber": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ],
+   [
+    "bank_card_number",
+    "string",
+    true
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextBold": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextBotCommand": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ],
+   [
+    "bot_command",
+    "string",
+    true
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextButton": {
+  "file": "rich_message.rs",
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "button",
+    "reference",
+    true
+   ]
+  ],
+  "tel_fields": [
+   "button"
+  ]
+ },
+ "RichTextCashtag": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ],
+   [
+    "cashtag",
+    "string",
+    true
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextCode": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextCustomEmoji": {
+  "file": "rich_message.rs",
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "custom_emoji_id",
+    "string",
+    true
+   ],
+   [
+    "alternative_text",
+    "string",
+    true
+   ]
+  ],
+  "str_map": {
+   "alternative_text": "String",
+   "custom_emoji_id": "String"
+  },
+  "tel_fields": [
+   "custom_emoji_id",
+   "alternative_text"
+  ]
+ },
+ "RichTextDateTime": {
+  "file": "rich_message.rs",
+  "int_map": {
+   "unix_time": "i64"
+  },
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ],
+   [
+    "unix_time",
+    "integer",
+    true
+   ],
+   [
+    "date_time_format",
+    "string",
+    true
+   ]
+  ],
+  "str_map": {
+   "date_time_format": "String"
+  },
+  "tel_fields": [
+   "text",
+   "unix_time",
+   "date_time_format"
+  ]
+ },
+ "RichTextEmailAddress": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ],
+   [
+    "email_address",
+    "string",
+    true
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextHashtag": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ],
+   [
+    "hashtag",
+    "string",
+    true
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextItalic": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextMarked": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextMathematicalExpression": {
+  "file": "rich_message.rs",
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "expression",
+    "string",
+    true
+   ]
+  ],
+  "str_map": {
+   "expression": "String"
+  },
+  "tel_fields": [
+   "expression"
+  ]
+ },
+ "RichTextMention": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ],
+   [
+    "username",
+    "string",
+    true
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextPhoneNumber": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ],
+   [
+    "phone_number",
+    "string",
+    true
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextReference": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ],
+   [
+    "name",
+    "string",
+    true
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextReferenceLink": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ],
+   [
+    "reference_name",
+    "string",
+    true
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextSpoiler": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextStrikethrough": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextSubscript": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextSuperscript": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextTextMention": {
+  "file": "rich_message.rs",
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ],
+   [
+    "user",
+    "reference",
+    true
+   ]
+  ],
+  "tel_fields": [
+   "text",
+   "user"
+  ]
+ },
+ "RichTextTonAddress": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ],
+   [
+    "address",
+    "string",
+    true
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextUnderline": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ]
+  ],
+  "tel_fields": []
+ },
+ "RichTextUrl": {
+  "file": null,
+  "ir_fields": [
+   [
+    "type",
+    "string",
+    true
+   ],
+   [
+    "text",
+    "reference",
+    true
+   ],
+   [
+    "url",
+    "string",
+    true
+   ]
+  ],
+  "tel_fields": []
+ }
+}

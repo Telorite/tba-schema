@@ -51,6 +51,11 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: Mar2ianen/teloxide-fork
+          # Same SHA the parity fixtures were extracted at
+          # (tests/fixtures/teloxide/README.md provenance). The P3
+          # object profiles were extracted at f6418318; the trees are
+          # byte-identical for all checked paths (types/codegen/
+          # payloads/requests/rustfmt.toml) between the two commits.
           ref: be8d14bd5940b0be26fac7a94b94c63302e82d8a
           path: teloxide-tree
           persist-credentials: false

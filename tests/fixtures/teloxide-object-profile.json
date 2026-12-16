@@ -1,0 +1,2082 @@
+{
+ "objects": {
+  "Animation": {
+   "field_attrs": {
+    "mime_type": [
+     "#[serde(default, with = \"crate::types::non_telegram_types::mime::opt_deser\")]",
+     "#[cfg_attr(test, schemars(with = \"Option<String>\"))]"
+    ]
+   },
+   "field_docs": {
+    "duration": "A duration of the video in seconds as defined by a sender.",
+    "file_name": "An original animation filename as defined by a sender.",
+    "height": "A video height as defined by a sender.",
+    "mime_type": "A MIME type of the file as defined by a sender.",
+    "thumbnail": "An animation thumbnail as defined by a sender.",
+    "width": "A video width as defined by a sender."
+   },
+   "fields": {
+    "duration": "Seconds",
+    "file_name": "Option<String>",
+    "height": "u32",
+    "mime_type": "Option<Mime>",
+    "thumbnail": "Option<PhotoSize>",
+    "width": "u32"
+   },
+   "file": "animation.rs",
+   "flatten_file_meta": {
+    "attrs": [
+     "#[serde(flatten)]"
+    ],
+    "doc": "Metadata of the animation file.",
+    "field_name": "file",
+    "type": "FileMeta"
+   },
+   "new_generics": "none",
+   "official_link": "https://core.telegram.org/bots/api#animation",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "This object represents an animation file (GIF or H.264/MPEG-4 AVC video\nwithout sound)."
+  },
+  "Audio": {
+   "field_attrs": {
+    "mime_type": [
+     "#[serde(default, with = \"crate::types::non_telegram_types::mime::opt_deser\")]",
+     "#[cfg_attr(test, schemars(with = \"Option<String>\"))]"
+    ]
+   },
+   "field_docs": {
+    "duration": "A duration of the audio in seconds as defined by a sender.",
+    "file_name": "Original filename as defined by sender",
+    "mime_type": "A MIME type of the file as defined by a sender.",
+    "performer": "A performer of the audio as defined by a sender or by audio tags.",
+    "thumbnail": "A thumbnail of the album cover to which the music file belongs.",
+    "title": "A title of the audio as defined by sender or by audio tags."
+   },
+   "fields": {
+    "duration": "Seconds",
+    "file_name": "Option<String>",
+    "mime_type": "Option<Mime>",
+    "performer": "Option<String>",
+    "thumbnail": "Option<PhotoSize>",
+    "title": "Option<String>"
+   },
+   "file": "audio.rs",
+   "flatten_file_meta": {
+    "attrs": [
+     "#[serde(flatten)]"
+    ],
+    "doc": "Metadata of the audio file.",
+    "field_name": "file",
+    "type": "FileMeta"
+   },
+   "new_generics": "none",
+   "official_link": "https://core.telegram.org/bots/api#audio",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "This object represents an audio file to be treated as music by the Telegram\nclients."
+  },
+  "Document": {
+   "field_attrs": {
+    "mime_type": [
+     "#[serde(default, with = \"crate::types::non_telegram_types::mime::opt_deser\")]",
+     "#[cfg_attr(test, schemars(with = \"Option<String>\"))]"
+    ]
+   },
+   "field_docs": {
+    "file_name": "An original filename as defined by a sender.",
+    "mime_type": "A MIME type of the file as defined by a sender.",
+    "thumbnail": "A document thumbnail as defined by a sender."
+   },
+   "fields": {
+    "file_name": "Option<String>",
+    "mime_type": "Option<Mime>",
+    "thumbnail": "Option<PhotoSize>"
+   },
+   "file": "document.rs",
+   "flatten_file_meta": {
+    "attrs": [
+     "#[serde(flatten)]"
+    ],
+    "doc": "Metadata of the document file.",
+    "field_name": "file",
+    "type": "FileMeta"
+   },
+   "new_generics": "none",
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "This object represents a general file (as opposed to [photos], [voice\nmessages] and [audio files]).\n\n[The official docs](https://core.telegram.org/bots/api#document).\n\n[photos]: https://core.telegram.org/bots/api#photosize\n[voice messages]: https://core.telegram.org/bots/api#voice\n[audio files]: https://core.telegram.org/bots/api#audio"
+  },
+  "ForumTopic": {
+   "field_attrs": {
+    "thread_id": [
+     "#[serde(rename = \"message_thread_id\")]"
+    ]
+   },
+   "field_docs": {
+    "icon_color": "Color of the topic icon in RGB format.",
+    "icon_custom_emoji_id": "Unique identifier of the custom emoji shown as the topic icon.",
+    "is_name_implicit": "`true`, if the name of the topic wasn't specified explicitly by its\ncreator and likely needs to be changed by the bot.",
+    "name": "Name of the topic.",
+    "thread_id": "Unique identifier of the forum topic"
+   },
+   "field_renames": {
+    "message_thread_id": "thread_id"
+   },
+   "fields": {
+    "icon_color": "Rgb",
+    "icon_custom_emoji_id": "Option<CustomEmojiId>",
+    "is_name_implicit": "Option<crate::types::True>",
+    "name": "String",
+    "thread_id": "ThreadId"
+   },
+   "file": "forum_topic.rs",
+   "new_generics": "none",
+   "official_link": "https://core.telegram.org/bots/api#forumtopiccreated",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "This object represents a forum topic."
+  },
+  "InlineQueryResultArticle": {
+   "field_docs": {
+    "description": "Short description of the result.",
+    "id": "Unique identifier for this result, 1-64 Bytes.",
+    "input_message_content": "Content of the message to be sent.",
+    "reply_markup": "Inline keyboard attached to the message.",
+    "thumbnail_height": "Thumbnail height.",
+    "thumbnail_url": "Url of the thumbnail for the result.",
+    "thumbnail_width": "Thumbnail width.",
+    "title": "Title of the result.",
+    "url": "URL of the result."
+   },
+   "fields": {
+    "description": "Option<String>",
+    "id": "String",
+    "input_message_content": "InputMessageContent",
+    "reply_markup": "Option<InlineKeyboardMarkup>",
+    "thumbnail_height": "Option<u32>",
+    "thumbnail_url": "Option<reqwest::Url>",
+    "thumbnail_width": "Option<u32>",
+    "title": "String",
+    "url": "Option<reqwest::Url>"
+   },
+   "file": "inline_query_result_article.rs",
+   "new_generics": "numbered",
+   "new_init_order": [
+    "id",
+    "title",
+    "input_message_content",
+    "reply_markup",
+    "url",
+    "description",
+    "thumbnail_url",
+    "thumbnail_width",
+    "thumbnail_height"
+   ],
+   "new_params": [
+    "id",
+    "title",
+    "input_message_content"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inlinequeryresultarticle",
+   "setter_must_use": {
+    "description": false,
+    "id": false,
+    "input_message_content": true,
+    "reply_markup": true,
+    "thumbnail_height": true,
+    "thumbnail_url": true,
+    "thumbnail_width": true,
+    "title": false,
+    "url": true
+   },
+   "setters": [
+    "id",
+    "title",
+    "input_message_content",
+    "reply_markup",
+    "url",
+    "description",
+    "thumbnail_url",
+    "thumbnail_width",
+    "thumbnail_height"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a link to an article or web page."
+  },
+  "InlineQueryResultAudio": {
+   "field_docs": {
+    "audio_duration": "Audio duration in seconds.",
+    "audio_url": "A valid URL for the audio file.",
+    "caption": "Caption, 0-1024 characters.",
+    "caption_entities": "List of special entities that appear in the caption, which can be\nspecified instead of `parse_mode`.",
+    "id": "Unique identifier for this result, 1-64 bytes.",
+    "input_message_content": "Content of the message to be sent instead of the audio.",
+    "parse_mode": "Send [Markdown] or [HTML], if you want Telegram apps to show [bold,\nitalic, fixed-width text or inline URLs] in the media caption.\n\n[Markdown]: https://core.telegram.org/bots/api#markdown-style\n[HTML]: https://core.telegram.org/bots/api#html-style\n[bold, italic, fixed-width text or inline URLs]: https://core.telegram.org/bots/api#formatting-options",
+    "performer": "Performer.",
+    "reply_markup": "[Inline keyboard] attached to the message.\n\n[Inline keyboard]: https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating",
+    "title": "Title."
+   },
+   "fields": {
+    "audio_duration": "Option<Seconds>",
+    "audio_url": "reqwest::Url",
+    "caption": "Option<String>",
+    "caption_entities": "Option<Vec<MessageEntity>>",
+    "id": "String",
+    "input_message_content": "Option<InputMessageContent>",
+    "parse_mode": "Option<ParseMode>",
+    "performer": "Option<String>",
+    "reply_markup": "Option<InlineKeyboardMarkup>",
+    "title": "String"
+   },
+   "file": "inline_query_result_audio.rs",
+   "new_generics": "numbered",
+   "new_init_order": [
+    "id",
+    "audio_url",
+    "title",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "performer",
+    "audio_duration",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "new_params": [
+    "id",
+    "audio_url",
+    "title"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inlinequeryresultaudio",
+   "setter_must_use": {
+    "audio_duration": false,
+    "audio_url": true,
+    "caption": false,
+    "caption_entities": false,
+    "id": false,
+    "input_message_content": true,
+    "parse_mode": true,
+    "performer": false,
+    "reply_markup": true,
+    "title": false
+   },
+   "setters": [
+    "id",
+    "audio_url",
+    "title",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "performer",
+    "audio_duration",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a link to an MP3 audio file. By default, this audio file will be\nsent by the user.\n\nAlternatively, you can use `input_message_content` to send a message with\nthe specified content instead of the audio."
+  },
+  "InlineQueryResultCachedAudio": {
+   "field_docs": {
+    "audio_file_id": "A valid file identifier for the audio file.",
+    "caption": "Caption, 0-1024 characters.",
+    "caption_entities": "List of special entities that appear in the caption, which can be\nspecified instead of `parse_mode`.",
+    "id": "Unique identifier for this result, 1-64 bytes.",
+    "input_message_content": "Content of the message to be sent instead of the audio.",
+    "parse_mode": "Send [Markdown] or [HTML], if you want Telegram apps to show [bold,\nitalic, fixed-width text or inline URLs] in the media caption.\n\n[Markdown]: https://core.telegram.org/bots/api#markdown-style\n[HTML]: https://core.telegram.org/bots/api#html-style\n[bold, italic, fixed-width text or inline URLs]: https://core.telegram.org/bots/api#formatting-options",
+    "reply_markup": "[Inline keyboard] attached to the message.\n\n[Inline keyboard]: https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating"
+   },
+   "fields": {
+    "audio_file_id": "FileId",
+    "caption": "Option<String>",
+    "caption_entities": "Option<Vec<MessageEntity>>",
+    "id": "String",
+    "input_message_content": "Option<InputMessageContent>",
+    "parse_mode": "Option<ParseMode>",
+    "reply_markup": "Option<InlineKeyboardMarkup>"
+   },
+   "file": "inline_query_result_cached_audio.rs",
+   "new_generics": "numbered",
+   "new_init_order": [
+    "id",
+    "audio_file_id",
+    "caption",
+    "parse_mode",
+    "reply_markup",
+    "caption_entities",
+    "input_message_content"
+   ],
+   "new_params": [
+    "id",
+    "audio_file_id"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inlinequeryresultcachedaudio",
+   "setter_must_use": {
+    "audio_file_id": false,
+    "caption": false,
+    "caption_entities": false,
+    "id": false,
+    "input_message_content": true,
+    "parse_mode": true,
+    "reply_markup": true
+   },
+   "setters": [
+    "id",
+    "audio_file_id",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a link to an MP3 audio file stored on the Telegram servers.\n\nBy default, this audio file will be sent by the user. Alternatively, you can\nuse `input_message_content` to send a message with the specified content\ninstead of the audio."
+  },
+  "InlineQueryResultCachedDocument": {
+   "field_docs": {
+    "caption": "Caption of the document to be sent, 0-1024 characters.",
+    "caption_entities": "List of special entities that appear in the caption, which can be\nspecified instead of `parse_mode`.",
+    "description": "Short description of the result.",
+    "document_file_id": "A valid file identifier for the file.",
+    "id": "Unique identifier for this result, 1-64 bytes.",
+    "input_message_content": "Content of the message to be sent instead of the file.",
+    "parse_mode": "Send [Markdown] or [HTML], if you want Telegram apps to show [bold,\nitalic, fixed-width text or inline URLs] in the media caption.\n\n[Markdown]: https://core.telegram.org/bots/api#markdown-style\n[HTML]: https://core.telegram.org/bots/api#html-style\n[bold, italic, fixed-width text or inline URLs]: https://core.telegram.org/bots/api#formatting-options",
+    "reply_markup": "[Inline keyboard] attached to the message.\n\n[Inline keyboard]: https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating",
+    "title": "Title for the result."
+   },
+   "fields": {
+    "caption": "Option<String>",
+    "caption_entities": "Option<Vec<MessageEntity>>",
+    "description": "Option<String>",
+    "document_file_id": "FileId",
+    "id": "String",
+    "input_message_content": "Option<InputMessageContent>",
+    "parse_mode": "Option<ParseMode>",
+    "reply_markup": "Option<InlineKeyboardMarkup>",
+    "title": "String"
+   },
+   "file": "inline_query_result_cached_document.rs",
+   "new_generics": "numbered",
+   "new_init_order": [
+    "id",
+    "title",
+    "document_file_id",
+    "description",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "new_params": [
+    "id",
+    "title",
+    "document_file_id"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inlinequeryresultcacheddocument",
+   "setter_must_use": {
+    "caption": false,
+    "caption_entities": false,
+    "description": false,
+    "document_file_id": false,
+    "id": false,
+    "input_message_content": true,
+    "parse_mode": true,
+    "reply_markup": true,
+    "title": false
+   },
+   "setters": [
+    "id",
+    "title",
+    "document_file_id",
+    "description",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a link to a file stored on the Telegram servers.\n\nBy default, this file will be sent by the user with an optional caption.\nAlternatively, you can use `input_message_content` to send a message with\nthe specified content instead of the file."
+  },
+  "InlineQueryResultCachedGif": {
+   "field_attrs": {
+    "show_caption_above_media": [
+     "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+    ]
+   },
+   "field_docs": {
+    "caption": "Caption of the GIF file to be sent, 0-1024 characters.",
+    "caption_entities": "List of special entities that appear in the caption, which can be\nspecified instead of `parse_mode`.",
+    "gif_file_id": "A valid file identifier for the GIF file.",
+    "id": "Unique identifier for this result, 1-64 bytes.",
+    "input_message_content": "Content of the message to be sent instead of the GIF animation.",
+    "parse_mode": "Send [`ParseMode::Markdown`] or [`ParseMode::Html`], if you want\nTelegram apps to show [bold, italic, fixed-width text or inline\nURLs] in the media caption.\n\n[`ParseMode::Markdown`]: crate::types::ParseMode::Markdown\n[`ParseMode::Html`]: crate::types::ParseMode::Html\n[bold, italic, fixed-width text or inline URLs]: https://core.telegram.org/bots/api#formatting-options",
+    "reply_markup": "[Inline keyboard] attached to the message.\n\n[Inline keyboard]: https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating",
+    "show_caption_above_media": "Pass `true`, if the caption must be shown above the message media.",
+    "title": "Title for the result."
+   },
+   "fields": {
+    "caption": "Option<String>",
+    "caption_entities": "Option<Vec<MessageEntity>>",
+    "gif_file_id": "FileId",
+    "id": "String",
+    "input_message_content": "Option<InputMessageContent>",
+    "parse_mode": "Option<ParseMode>",
+    "reply_markup": "Option<InlineKeyboardMarkup>",
+    "show_caption_above_media": "bool",
+    "title": "Option<String>"
+   },
+   "file": "inline_query_result_cached_gif.rs",
+   "new_generics": "numbered",
+   "new_init_order": [
+    "id",
+    "gif_file_id",
+    "title",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "new_params": [
+    "id",
+    "gif_file_id"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inlinequeryresultcachedgif",
+   "setter_must_use": {
+    "caption": false,
+    "caption_entities": false,
+    "gif_file_id": false,
+    "id": false,
+    "input_message_content": true,
+    "parse_mode": true,
+    "reply_markup": true,
+    "show_caption_above_media": false,
+    "title": false
+   },
+   "setters": [
+    "id",
+    "gif_file_id",
+    "title",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a link to an animated GIF file stored on the Telegram servers.\n\nBy default, this animated GIF file will be sent by the user with an optional\ncaption. Alternatively, you can use `input_message_content` to send a\nmessage with specified content instead of the animation."
+  },
+  "InlineQueryResultCachedMpeg4Gif": {
+   "field_attrs": {
+    "show_caption_above_media": [
+     "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+    ]
+   },
+   "field_docs": {
+    "caption": "Caption of the MPEG-4 file to be sent, 0-1024 characters.",
+    "caption_entities": "List of special entities that appear in the caption, which can be\nspecified instead of `parse_mode`.",
+    "id": "Unique identifier for this result, 1-64 bytes.",
+    "input_message_content": "Content of the message to be sent instead of the video animation.",
+    "mpeg4_file_id": "A valid file identifier for the MP4 file.",
+    "parse_mode": "Send [Markdown] or [HTML], if you want Telegram apps to show [bold,\nitalic, fixed-width text or inline URLs] in the media caption.\n\n[Markdown]: https://core.telegram.org/bots/api#markdown-style\n[HTML]: https://core.telegram.org/bots/api#html-style\n[bold, italic, fixed-width text or inline URLs]: https://core.telegram.org/bots/api#formatting-options",
+    "reply_markup": "[Inline keyboard] attached to the message.\n\n[Inline keyboard]: https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating",
+    "show_caption_above_media": "Pass `true`, if the caption must be shown above the message media.",
+    "title": "Title for the result."
+   },
+   "fields": {
+    "caption": "Option<String>",
+    "caption_entities": "Option<Vec<MessageEntity>>",
+    "id": "String",
+    "input_message_content": "Option<InputMessageContent>",
+    "mpeg4_file_id": "FileId",
+    "parse_mode": "Option<ParseMode>",
+    "reply_markup": "Option<InlineKeyboardMarkup>",
+    "show_caption_above_media": "bool",
+    "title": "Option<String>"
+   },
+   "file": "inline_query_result_cached_mpeg4_gif.rs",
+   "new_generics": "numbered",
+   "new_init_order": [
+    "id",
+    "mpeg4_file_id",
+    "title",
+    "caption",
+    "parse_mode",
+    "reply_markup",
+    "caption_entities",
+    "show_caption_above_media",
+    "input_message_content"
+   ],
+   "new_params": [
+    "id",
+    "mpeg4_file_id"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inlinequeryresultcachedmpeg4gif",
+   "setter_must_use": {
+    "caption": false,
+    "caption_entities": false,
+    "id": false,
+    "input_message_content": true,
+    "parse_mode": true,
+    "reply_markup": true,
+    "show_caption_above_media": false,
+    "title": false
+   },
+   "setters": [
+    "id",
+    "title",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a link to a video animation (H.264/MPEG-4 AVC video without\nsound) stored on the Telegram servers.\n\nBy default, this animated MPEG-4 file will be sent by the user with an\noptional caption. Alternatively, you can use `input_message_content` to send\na message with the specified content instead of the animation."
+  },
+  "InlineQueryResultCachedPhoto": {
+   "field_attrs": {
+    "show_caption_above_media": [
+     "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+    ]
+   },
+   "field_docs": {
+    "caption": "Caption of the photo to be sent, 0-1024 characters.",
+    "caption_entities": "List of special entities that appear in the caption, which can be\nspecified instead of `parse_mode`.",
+    "description": "Short description of the result.",
+    "id": "Unique identifier for this result, 1-64 bytes.",
+    "input_message_content": "Content of the message to be sent instead of the photo.",
+    "parse_mode": "Send [Markdown] or [HTML], if you want Telegram apps to show [bold,\nitalic, fixed-width text or inline URLs] in the media caption.\n\n[Markdown]: https://core.telegram.org/bots/api#markdown-style\n[HTML]: https://core.telegram.org/bots/api#html-style\n[bold, italic, fixed-width text or inline URLs]: https://core.telegram.org/bots/api#formatting-options",
+    "photo_file_id": "A valid file identifier of the photo.",
+    "reply_markup": "[Inline keyboard] attached to the message.\n\n[Inline keyboard]: https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating",
+    "show_caption_above_media": "Pass `true`, if the caption must be shown above the message media.",
+    "title": "Title for the result."
+   },
+   "fields": {
+    "caption": "Option<String>",
+    "caption_entities": "Option<Vec<MessageEntity>>",
+    "description": "Option<String>",
+    "id": "String",
+    "input_message_content": "Option<InputMessageContent>",
+    "parse_mode": "Option<ParseMode>",
+    "photo_file_id": "FileId",
+    "reply_markup": "Option<InlineKeyboardMarkup>",
+    "show_caption_above_media": "bool",
+    "title": "Option<String>"
+   },
+   "file": "inline_query_result_cached_photo.rs",
+   "new_generics": "numbered",
+   "new_init_order": [
+    "id",
+    "photo_file_id",
+    "title",
+    "description",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "new_params": [
+    "id",
+    "photo_file_id"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inlinequeryresultcachedphoto",
+   "setter_must_use": {
+    "caption": false,
+    "caption_entities": false,
+    "description": false,
+    "id": false,
+    "input_message_content": true,
+    "parse_mode": true,
+    "photo_file_id": false,
+    "reply_markup": true,
+    "show_caption_above_media": false,
+    "title": false
+   },
+   "setters": [
+    "id",
+    "photo_file_id",
+    "title",
+    "description",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a link to a photo stored on the Telegram servers.\n\nBy default, this photo will be sent by the user with an optional caption.\nAlternatively, you can use `input_message_content` to send a message with\nthe specified content instead of the photo."
+  },
+  "InlineQueryResultCachedSticker": {
+   "field_docs": {
+    "id": "Unique identifier for this result, 1-64 bytes.",
+    "input_message_content": "Content of the message to be sent instead of the sticker.",
+    "reply_markup": "[Inline keyboard] attached to the message.\n\n[Inline keyboard]: https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating",
+    "sticker_file_id": "A valid file identifier of the sticker."
+   },
+   "fields": {
+    "id": "String",
+    "input_message_content": "Option<InputMessageContent>",
+    "reply_markup": "Option<InlineKeyboardMarkup>",
+    "sticker_file_id": "FileId"
+   },
+   "file": "inline_query_result_cached_sticker.rs",
+   "new_generics": "numbered",
+   "new_init_order": [
+    "id",
+    "sticker_file_id",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "new_params": [
+    "id",
+    "sticker_file_id"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inlinequeryresultcachedsticker",
+   "setter_must_use": {
+    "id": false,
+    "input_message_content": true,
+    "reply_markup": true,
+    "sticker_file_id": false
+   },
+   "setters": [
+    "id",
+    "sticker_file_id",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a link to a sticker stored on the Telegram servers.\n\nBy default, this sticker will be sent by the user. Alternatively, you can\nuse `input_message_content` to send a message with the specified content\ninstead of the sticker."
+  },
+  "InlineQueryResultCachedVideo": {
+   "field_attrs": {
+    "show_caption_above_media": [
+     "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+    ]
+   },
+   "field_docs": {
+    "caption": "Caption of the video to be sent, 0-1024 characters.",
+    "caption_entities": "List of special entities that appear in the caption, which can be\nspecified instead of `parse_mode`.",
+    "description": "Short description of the result.",
+    "id": "Unique identifier for this result, 1-64 bytes.",
+    "input_message_content": "Content of the message to be sent instead of the video.",
+    "parse_mode": "Send [Markdown] or [HTML], if you want Telegram apps to show [bold,\nitalic, fixed-width text or inline URLs] in the media caption.\n\n[Markdown]: https://core.telegram.org/bots/api#markdown-style\n[HTML]: https://core.telegram.org/bots/api#html-style\n[bold, italic, fixed-width text or inline URLs]: https://core.telegram.org/bots/api#formatting-options",
+    "reply_markup": "[Inline keyboard] attached to the message.\n\n[Inline keyboard]: https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating",
+    "show_caption_above_media": "Pass `true`, if the caption must be shown above the message media.",
+    "title": "Title for each result.",
+    "video_file_id": "A valid file identifier for the video file."
+   },
+   "fields": {
+    "caption": "Option<String>",
+    "caption_entities": "Option<Vec<MessageEntity>>",
+    "description": "Option<String>",
+    "id": "String",
+    "input_message_content": "Option<InputMessageContent>",
+    "parse_mode": "Option<ParseMode>",
+    "reply_markup": "Option<InlineKeyboardMarkup>",
+    "show_caption_above_media": "bool",
+    "title": "String",
+    "video_file_id": "FileId"
+   },
+   "file": "inline_query_result_cached_video.rs",
+   "new_generics": "numbered",
+   "new_init_order": [
+    "id",
+    "video_file_id",
+    "title",
+    "description",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "new_params": [
+    "id",
+    "video_file_id",
+    "title"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inlinequeryresultcachedvideo",
+   "setter_must_use": {
+    "caption": false,
+    "caption_entities": false,
+    "description": false,
+    "id": false,
+    "input_message_content": true,
+    "parse_mode": true,
+    "reply_markup": true,
+    "show_caption_above_media": false,
+    "title": false,
+    "video_file_id": false
+   },
+   "setters": [
+    "id",
+    "video_file_id",
+    "title",
+    "description",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a link to a video file stored on the Telegram servers.\n\nBy default, this video file will be sent by the user with an optional\ncaption. Alternatively, you can use `input_message_content` to send a\nmessage with the specified content instead of the video."
+  },
+  "InlineQueryResultCachedVoice": {
+   "field_docs": {
+    "caption": "Caption, 0-1024 characters.",
+    "caption_entities": "List of special entities that appear in the caption, which can be\nspecified instead of `parse_mode`.",
+    "id": "Unique identifier for this result, 1-64 bytes.",
+    "input_message_content": "Content of the message to be sent instead of the voice message.",
+    "parse_mode": "Send [Markdown] or [HTML], if you want Telegram apps to show [bold,\nitalic, fixed-width text or inline URLs] in the media caption.\n\n[Markdown]: https://core.telegram.org/bots/api#markdown-style\n[HTML]: https://core.telegram.org/bots/api#html-style\n[bold, italic, fixed-width text or inline URLs]: https://core.telegram.org/bots/api#formatting-options",
+    "reply_markup": "[Inline keyboard] attached to the message.\n\n[Inline keyboard]: https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating",
+    "title": "Voice message title.",
+    "voice_file_id": "A valid file identifier for the voice message."
+   },
+   "fields": {
+    "caption": "Option<String>",
+    "caption_entities": "Option<Vec<MessageEntity>>",
+    "id": "String",
+    "input_message_content": "Option<InputMessageContent>",
+    "parse_mode": "Option<ParseMode>",
+    "reply_markup": "Option<InlineKeyboardMarkup>",
+    "title": "String",
+    "voice_file_id": "FileId"
+   },
+   "file": "inline_query_result_cached_voice.rs",
+   "new_generics": "numbered",
+   "new_init_order": [
+    "id",
+    "voice_file_id",
+    "title",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "new_params": [
+    "id",
+    "voice_file_id",
+    "title"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inlinequeryresultcachedvideo",
+   "setter_must_use": {
+    "caption": false,
+    "caption_entities": false,
+    "id": false,
+    "input_message_content": true,
+    "parse_mode": true,
+    "reply_markup": true,
+    "title": false,
+    "voice_file_id": false
+   },
+   "setters": [
+    "id",
+    "voice_file_id",
+    "title",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a link to a voice message stored on the Telegram servers.\n\nBy default, this voice message will be sent by the user. Alternatively, you\ncan use `input_message_content` to send a message with the specified content\ninstead of the voice message."
+  },
+  "InlineQueryResultContact": {
+   "field_docs": {
+    "first_name": "Contact's first name.",
+    "id": "Unique identifier for this result, 1-64 Bytes.",
+    "input_message_content": "Content of the message to be sent instead of the contact.",
+    "last_name": "Contact's last name.",
+    "phone_number": "Contact's phone number.",
+    "reply_markup": "[Inline keyboard] attached to the message.\n\n[Inline keyboard]: https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating",
+    "thumbnail_height": "Thumbnail height.",
+    "thumbnail_url": "Url of the thumbnail for the result.",
+    "thumbnail_width": "Thumbnail width.",
+    "vcard": "Additional data about the contact in the form of a [vCard], 0-2048\nbytes.\n\n[VCard]: https://en.wikipedia.org/wiki/VCard"
+   },
+   "fields": {
+    "first_name": "String",
+    "id": "String",
+    "input_message_content": "Option<InputMessageContent>",
+    "last_name": "Option<String>",
+    "phone_number": "String",
+    "reply_markup": "Option<InlineKeyboardMarkup>",
+    "thumbnail_height": "Option<u32>",
+    "thumbnail_url": "Option<reqwest::Url>",
+    "thumbnail_width": "Option<u32>",
+    "vcard": "Option<String>"
+   },
+   "file": "inline_query_result_contact.rs",
+   "new_generics": "numbered",
+   "new_init_order": [
+    "id",
+    "phone_number",
+    "first_name",
+    "last_name",
+    "vcard",
+    "reply_markup",
+    "input_message_content",
+    "thumbnail_url",
+    "thumbnail_width",
+    "thumbnail_height"
+   ],
+   "new_params": [
+    "id",
+    "phone_number",
+    "first_name"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inlinequeryresultcachedvideo",
+   "setter_must_use": {
+    "first_name": false,
+    "id": false,
+    "input_message_content": true,
+    "last_name": false,
+    "phone_number": false,
+    "reply_markup": true,
+    "thumbnail_height": true,
+    "thumbnail_url": true,
+    "thumbnail_width": true,
+    "vcard": false
+   },
+   "setters": [
+    "id",
+    "phone_number",
+    "first_name",
+    "last_name",
+    "vcard",
+    "reply_markup",
+    "input_message_content",
+    "thumbnail_url",
+    "thumbnail_width",
+    "thumbnail_height"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a contact with a phone number.\n\nBy default, this contact will be sent by the user. Alternatively, you can\nuse `input_message_content` to send a message with the specified content\ninstead of the contact."
+  },
+  "InlineQueryResultDocument": {
+   "field_attrs": {
+    "mime_type": [
+     "#[serde(with = \"crate::types::non_telegram_types::mime::deser\")]",
+     "#[cfg_attr(test, schemars(with = \"String\"))]"
+    ]
+   },
+   "field_docs": {
+    "caption": "Caption of the document to be sent, 0-1024 characters.",
+    "caption_entities": "List of special entities that appear in the caption, which can be\nspecified instead of `parse_mode`.",
+    "description": "Short description of the result.",
+    "document_url": "A valid URL for the file.",
+    "id": "Unique identifier for this result, 1-64 bytes.",
+    "input_message_content": "Content of the message to be sent instead of the file.",
+    "mime_type": "Mime type of the content of the file, either `application/pdf` or\n`application/zip`.",
+    "parse_mode": "Send [Markdown] or [HTML], if you want Telegram apps to show [bold,\nitalic, fixed-width text or inline URLs] in the media caption.\n\n[Markdown]: https://core.telegram.org/bots/api#markdown-style\n[HTML]: https://core.telegram.org/bots/api#html-style\n[bold, italic, fixed-width text or inline URLs]: https://core.telegram.org/bots/api#formatting-options",
+    "reply_markup": "Inline keyboard attached to the message.",
+    "thumbnail_height": "Thumbnail height.",
+    "thumbnail_url": "URL of the thumbnail (jpeg only) for the file.",
+    "thumbnail_width": "Thumbnail width.",
+    "title": "Title for the result."
+   },
+   "fields": {
+    "caption": "Option<String>",
+    "caption_entities": "Option<Vec<MessageEntity>>",
+    "description": "Option<String>",
+    "document_url": "reqwest::Url",
+    "id": "String",
+    "input_message_content": "Option<InputMessageContent>",
+    "mime_type": "Mime",
+    "parse_mode": "Option<ParseMode>",
+    "reply_markup": "Option<InlineKeyboardMarkup>",
+    "thumbnail_height": "Option<u32>",
+    "thumbnail_url": "Option<reqwest::Url>",
+    "thumbnail_width": "Option<u32>",
+    "title": "String"
+   },
+   "file": "inline_query_result_document.rs",
+   "new_generics": "none",
+   "official_link": "https://core.telegram.org/bots/api#inlinequeryresultdocument",
+   "setter_must_use": {
+    "caption": false,
+    "caption_entities": false,
+    "description": false,
+    "document_url": true,
+    "id": false,
+    "input_message_content": true,
+    "mime_type": true,
+    "parse_mode": true,
+    "reply_markup": true,
+    "thumbnail_height": true,
+    "thumbnail_url": true,
+    "thumbnail_width": true,
+    "title": false
+   },
+   "setters": [
+    "id",
+    "title",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "document_url",
+    "mime_type",
+    "description",
+    "reply_markup",
+    "input_message_content",
+    "thumbnail_url",
+    "thumbnail_width",
+    "thumbnail_height"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a link to a file.\n\nBy default, this file will be sent by the user with an optional caption.\nAlternatively, you can use `input_message_content` to send a message with\nthe specified content instead of the file. Currently, only **.PDF** and\n**.ZIP** files can be sent using this method."
+  },
+  "InlineQueryResultGame": {
+   "field_docs": {
+    "game_short_name": "Short name of the game.",
+    "id": "Unique identifier for this result, 1-64 bytes.",
+    "reply_markup": "[Inline keyboard] attached to the message.\n\n[Inline keyboard]: https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating"
+   },
+   "fields": {
+    "game_short_name": "String",
+    "id": "String",
+    "reply_markup": "Option<InlineKeyboardMarkup>"
+   },
+   "file": "inline_query_result_game.rs",
+   "new_generics": "numbered",
+   "new_init_order": [
+    "id",
+    "game_short_name",
+    "reply_markup"
+   ],
+   "new_params": [
+    "id",
+    "game_short_name"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inlinequeryresultgame",
+   "setter_must_use": {
+    "game_short_name": false,
+    "id": false,
+    "reply_markup": true
+   },
+   "setters": [
+    "id",
+    "game_short_name",
+    "reply_markup"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a [game].\n\n[The official docs](https://core.telegram.org/bots/api#inlinequeryresultgame).\n\n[game]: https://core.telegram.org/bots/api#games"
+  },
+  "InlineQueryResultGif": {
+   "field_attrs": {
+    "show_caption_above_media": [
+     "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+    ]
+   },
+   "field_docs": {
+    "caption": "Caption of the GIF file to be sent, 0-1024 characters.",
+    "caption_entities": "List of special entities that appear in the caption, which can be\nspecified instead of `parse_mode`.",
+    "gif_duration": "Duration of the GIF.",
+    "gif_height": "Height of the GIF.",
+    "gif_url": "A valid URL for the GIF file. File size must not exceed 1MB.",
+    "gif_width": "Width of the GIF.",
+    "id": "Unique identifier for this result, 1-64 bytes.",
+    "input_message_content": "Content of the message to be sent instead of the GIF animation.",
+    "parse_mode": "Send [Markdown] or [HTML], if you want Telegram apps to show [bold,\nitalic, fixed-width text or inline URLs] in the media caption.\n\n[Markdown]: https://core.telegram.org/bots/api#markdown-style\n[HTML]: https://core.telegram.org/bots/api#html-style\n[bold, italic, fixed-width text or inline URLs]: https://core.telegram.org/bots/api#formatting-options",
+    "reply_markup": "[Inline keyboard] attached to the message.\n\n[Inline keyboard]: https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating",
+    "show_caption_above_media": "Pass `true`, if the caption must be shown above the message media.",
+    "thumbnail_mime_type": "MIME type of the thumbnail, must be one of \u201cimage/jpeg\u201d,\n\u201cimage/gif\u201d, or \u201cvideo/mp4\u201d. Defaults to \u201cimage/jpeg\u201d",
+    "thumbnail_url": "URL of the static (JPEG or GIF) or animated (MPEG4) thumbnail for the\nresult",
+    "title": "Title for the result."
+   },
+   "field_leading_comments": {
+    "thumbnail_mime_type": "FIXME: maybe make dedicated enum for the mime type?"
+   },
+   "fields": {
+    "caption": "Option<String>",
+    "caption_entities": "Option<Vec<MessageEntity>>",
+    "gif_duration": "Option<Seconds>",
+    "gif_height": "Option<u32>",
+    "gif_url": "reqwest::Url",
+    "gif_width": "Option<u32>",
+    "id": "String",
+    "input_message_content": "Option<InputMessageContent>",
+    "parse_mode": "Option<ParseMode>",
+    "reply_markup": "Option<InlineKeyboardMarkup>",
+    "show_caption_above_media": "bool",
+    "thumbnail_mime_type": "Option<String>",
+    "thumbnail_url": "reqwest::Url",
+    "title": "Option<String>"
+   },
+   "file": "inline_query_result_gif.rs",
+   "new_generics": "plain",
+   "new_init_order": [
+    "id",
+    "gif_url",
+    "gif_width",
+    "gif_height",
+    "gif_duration",
+    "thumbnail_url",
+    "thumbnail_mime_type",
+    "title",
+    "caption",
+    "parse_mode",
+    "reply_markup",
+    "input_message_content",
+    "caption_entities",
+    "show_caption_above_media"
+   ],
+   "new_params": [
+    "id",
+    "gif_url",
+    "thumbnail_url"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inlinequeryresultgif",
+   "setter_must_use": {
+    "caption": false,
+    "caption_entities": false,
+    "gif_duration": true,
+    "gif_height": true,
+    "gif_url": true,
+    "gif_width": true,
+    "id": false,
+    "input_message_content": true,
+    "parse_mode": true,
+    "reply_markup": true,
+    "show_caption_above_media": false,
+    "thumbnail_url": true,
+    "title": false
+   },
+   "setters": [
+    "id",
+    "gif_url",
+    "gif_width",
+    "gif_height",
+    "gif_duration",
+    "thumbnail_url",
+    "title",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a link to an animated GIF file.\n\nBy default, this animated GIF file will be sent by the user with optional\ncaption. Alternatively, you can use `input_message_content` to send a\nmessage with the specified content instead of the animation."
+  },
+  "InlineQueryResultLocation": {
+   "field_docs": {
+    "heading": "For live locations, a direction in which the user is moving, in degrees.\nMust be between 1 and 360 if specified.",
+    "horizontal_accuracy": "The radius of uncertainty for the location, measured in meters; 0-1500",
+    "id": "Unique identifier for this result, 1-64 Bytes.",
+    "input_message_content": "Content of the message to be sent instead of the location.",
+    "latitude": "Location latitude in degrees.",
+    "live_period": "Period in seconds for which the location can be updated, should be\nbetween 60 and 86400, or 0x7FFFFFFF for live locations that can be\nedited indefinitely.",
+    "longitude": "Location longitude in degrees.",
+    "proximity_alert_radius": "For live locations, a maximum distance for proximity alerts about\napproaching another chat member, in meters. Must be between 1 and 100000\nif specified.",
+    "reply_markup": "[Inline keyboard] attached to the message.\n\n[Inline keyboard]: https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating",
+    "thumbnail_height": "Thumbnail height.",
+    "thumbnail_url": "Url of the thumbnail for the result.",
+    "thumbnail_width": "Thumbnail width.",
+    "title": "Location title."
+   },
+   "fields": {
+    "heading": "Option<u16>",
+    "horizontal_accuracy": "Option<f64>",
+    "id": "String",
+    "input_message_content": "Option<InputMessageContent>",
+    "latitude": "f64",
+    "live_period": "Option<LivePeriod>",
+    "longitude": "f64",
+    "proximity_alert_radius": "Option<u32>",
+    "reply_markup": "Option<InlineKeyboardMarkup>",
+    "thumbnail_height": "Option<u32>",
+    "thumbnail_url": "Option<reqwest::Url>",
+    "thumbnail_width": "Option<u32>",
+    "title": "String"
+   },
+   "file": "inline_query_result_location.rs",
+   "new_generics": "numbered",
+   "new_init_order": [
+    "id",
+    "title",
+    "latitude",
+    "longitude",
+    "live_period",
+    "reply_markup",
+    "input_message_content",
+    "thumbnail_url",
+    "thumbnail_width",
+    "thumbnail_height",
+    "horizontal_accuracy",
+    "heading",
+    "proximity_alert_radius"
+   ],
+   "new_params": [
+    "id",
+    "title",
+    "latitude",
+    "longitude"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inlinequeryresultlocation",
+   "setter_docs": {
+    "horizontal_accuracy": "Sets the result's horizontal accuracy.\n\n```compile_fail,E0107\nuse teloxide_core::types::InlineQueryResultLocation;\nfn old(value: InlineQueryResultLocation) -> InlineQueryResultLocation {\n    value.horizontal_accuracy::<()>(10.5)\n}\n```\n```\nuse teloxide_core::types::InlineQueryResultLocation;\nfn migrated(value: InlineQueryResultLocation) -> InlineQueryResultLocation {\n    value.horizontal_accuracy(10.5)\n}\n```"
+   },
+   "setter_must_use": {
+    "heading": true,
+    "horizontal_accuracy": true,
+    "id": false,
+    "input_message_content": true,
+    "latitude": true,
+    "live_period": true,
+    "longitude": true,
+    "proximity_alert_radius": true,
+    "reply_markup": true,
+    "thumbnail_height": true,
+    "thumbnail_url": true,
+    "thumbnail_width": true,
+    "title": false
+   },
+   "setters": [
+    "id",
+    "latitude",
+    "longitude",
+    "title",
+    "horizontal_accuracy",
+    "live_period",
+    "heading",
+    "proximity_alert_radius",
+    "reply_markup",
+    "input_message_content",
+    "thumbnail_url",
+    "thumbnail_width",
+    "thumbnail_height"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a location on a map.\n\nBy default, the location will be sent by the user. Alternatively, you can\nuse `input_message_content` to send a message with the specified content\ninstead of the location."
+  },
+  "InlineQueryResultMpeg4Gif": {
+   "field_attrs": {
+    "show_caption_above_media": [
+     "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+    ]
+   },
+   "field_docs": {
+    "caption": "Caption of the MPEG-4 file to be sent, 0-1024 characters.",
+    "caption_entities": "List of special entities that appear in the caption, which can be\nspecified instead of `parse_mode`.",
+    "id": "Unique identifier for this result, 1-64 bytes.",
+    "input_message_content": "Content of the message to be sent instead of the video animation.",
+    "mpeg4_duration": "Video duration.",
+    "mpeg4_height": "Video height.",
+    "mpeg4_url": "A valid URL for the MP4 file. File size must not exceed 1MB.",
+    "mpeg4_width": "Video width.",
+    "parse_mode": "Send [Markdown] or [HTML], if you want Telegram apps to show [bold,\nitalic, fixed-width text or inline URLs] in the media caption.\n\n[Markdown]: https://core.telegram.org/bots/api#markdown-style\n[HTML]: https://core.telegram.org/bots/api#html-style\n[bold, italic, fixed-width text or inline URLs]: https://core.telegram.org/bots/api#formatting-options",
+    "reply_markup": "[Inline keyboard] attached to the message.\n\n[Inline keyboard]: https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating",
+    "show_caption_above_media": "Pass `true`, if the caption must be shown above the message media.",
+    "thumbnail_mime_type": "MIME type of the thumbnail, must be one of \u201cimage/jpeg\u201d, \u201cimage/gif\u201d, or\n\u201cvideo/mp4\u201d. Defaults to \u201cimage/jpeg\u201d",
+    "thumbnail_url": "URL of the static (JPEG or GIF) or animated (MPEG4) thumbnail for the\nresult",
+    "title": "Title for the result."
+   },
+   "field_leading_comments": {
+    "mpeg4_url": "FIXME: rename everything so that it doesn't have `mpeg4_` (and similarly for other\n`InlineQueryResult*`)",
+    "thumbnail_mime_type": "FIXME: maybe make dedicated enum for the mime type?"
+   },
+   "fields": {
+    "caption": "Option<String>",
+    "caption_entities": "Option<Vec<MessageEntity>>",
+    "id": "String",
+    "input_message_content": "Option<InputMessageContent>",
+    "mpeg4_duration": "Option<Seconds>",
+    "mpeg4_height": "Option<u32>",
+    "mpeg4_url": "reqwest::Url",
+    "mpeg4_width": "Option<u32>",
+    "parse_mode": "Option<ParseMode>",
+    "reply_markup": "Option<InlineKeyboardMarkup>",
+    "show_caption_above_media": "bool",
+    "thumbnail_mime_type": "Option<String>",
+    "thumbnail_url": "reqwest::Url",
+    "title": "Option<String>"
+   },
+   "file": "inline_query_result_mpeg4_gif.rs",
+   "new_generics": "plain",
+   "new_init_order": [
+    "id",
+    "mpeg4_url",
+    "thumbnail_url",
+    "thumbnail_mime_type",
+    "mpeg4_width",
+    "mpeg4_height",
+    "mpeg4_duration",
+    "title",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "new_params": [
+    "id",
+    "mpeg4_url",
+    "thumbnail_url"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inlinequeryresultmpeg4gif",
+   "setter_must_use": {
+    "caption": false,
+    "caption_entities": false,
+    "id": false,
+    "input_message_content": true,
+    "mpeg4_duration": true,
+    "mpeg4_height": true,
+    "mpeg4_url": true,
+    "mpeg4_width": true,
+    "parse_mode": true,
+    "reply_markup": true,
+    "show_caption_above_media": false,
+    "thumbnail_url": true,
+    "title": false
+   },
+   "setters": [
+    "id",
+    "mpeg4_url",
+    "mpeg4_width",
+    "mpeg4_height",
+    "mpeg4_duration",
+    "thumbnail_url",
+    "title",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a link to a video animation (H.264/MPEG-4 AVC video without\nsound).\n\nBy default, this animated MPEG-4 file will be sent by the user with optional\ncaption. Alternatively, you can use `input_message_content` to send\na message with the specified content instead of the animation."
+  },
+  "InlineQueryResultPhoto": {
+   "field_attrs": {
+    "show_caption_above_media": [
+     "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+    ]
+   },
+   "field_docs": {
+    "caption": "Caption of the photo to be sent, 0-1024 characters.",
+    "caption_entities": "List of special entities that appear in the caption, which can be\nspecified instead of `parse_mode`.",
+    "description": "Short description of the result.",
+    "id": "Unique identifier for this result, 1-64 bytes.",
+    "input_message_content": "Content of the message to be sent instead of the photo.",
+    "parse_mode": "Send [Markdown] or [HTML], if you want Telegram apps to show [bold,\nitalic, fixed-width text or inline URLs] in the media caption.\n\n[Markdown]: https://core.telegram.org/bots/api#markdown-style\n[HTML]: https://core.telegram.org/bots/api#html-style\n[bold, italic, fixed-width text or inline URLs]: https://core.telegram.org/bots/api#formatting-options",
+    "photo_height": "Height of the photo.",
+    "photo_url": "A valid URL of the photo. Photo must be in **jpeg** format. Photo size\nmust not exceed 5MB.",
+    "photo_width": "Width of the photo.",
+    "reply_markup": "[Inline keyboard] attached to the message.\n\n[Inline keyboard]: https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating",
+    "show_caption_above_media": "Pass `true`, if the caption must be shown above the message media.",
+    "thumbnail_url": "URL of the thumbnail for the photo.",
+    "title": "Title for the result."
+   },
+   "fields": {
+    "caption": "Option<String>",
+    "caption_entities": "Option<Vec<MessageEntity>>",
+    "description": "Option<String>",
+    "id": "String",
+    "input_message_content": "Option<InputMessageContent>",
+    "parse_mode": "Option<ParseMode>",
+    "photo_height": "Option<u32>",
+    "photo_url": "reqwest::Url",
+    "photo_width": "Option<u32>",
+    "reply_markup": "Option<InlineKeyboardMarkup>",
+    "show_caption_above_media": "bool",
+    "thumbnail_url": "reqwest::Url",
+    "title": "Option<String>"
+   },
+   "file": "inline_query_result_photo.rs",
+   "new_generics": "plain",
+   "new_init_order": [
+    "id",
+    "photo_url",
+    "thumbnail_url",
+    "photo_width",
+    "photo_height",
+    "title",
+    "description",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "new_params": [
+    "id",
+    "photo_url",
+    "thumbnail_url"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inlinequeryresultphoto",
+   "setter_docs": {
+    "thumbnail_url": "Sets the result's thumbnail url.\n\n```compile_fail,E0107\nuse teloxide_core::types::InlineQueryResultPhoto;\nfn old(value: InlineQueryResultPhoto) -> InlineQueryResultPhoto {\n    value.thumbnail_url::<()>(\"https://example.test/thumb\".parse().unwrap())\n}\n```\n```\nuse teloxide_core::types::InlineQueryResultPhoto;\nfn migrated(value: InlineQueryResultPhoto) -> InlineQueryResultPhoto {\n    value.thumbnail_url(\"https://example.test/thumb\".parse().unwrap())\n}\n```"
+   },
+   "setter_must_use": {
+    "caption": false,
+    "caption_entities": false,
+    "description": false,
+    "id": false,
+    "input_message_content": true,
+    "parse_mode": true,
+    "photo_height": true,
+    "photo_url": true,
+    "photo_width": true,
+    "reply_markup": true,
+    "show_caption_above_media": false,
+    "thumbnail_url": true,
+    "title": false
+   },
+   "setters": [
+    "id",
+    "photo_url",
+    "thumbnail_url",
+    "photo_width",
+    "photo_height",
+    "title",
+    "description",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a link to a photo.\n\nBy default, this photo will be sent by the user with optional caption.\nAlternatively, you can use `input_message_content` to send a message with\nthe specified content instead of the photo."
+  },
+  "InlineQueryResultVenue": {
+   "field_docs": {
+    "address": "Address of the venue.",
+    "foursquare_id": "Foursquare identifier of the venue if known.",
+    "foursquare_type": "Foursquare type of the venue, if known. (For example,\n`arts_entertainment/default`, `arts_entertainment/aquarium` or\n`food/icecream`.)",
+    "google_place_id": "Google Places identifier of the venue.",
+    "google_place_type": "Google Places type of the venue. (See [supported types].)\n\n[supported types]: https://developers.google.com/places/web-service/supported_types",
+    "id": "Unique identifier for this result, 1-64 Bytes.",
+    "input_message_content": "Content of the message to be sent instead of the venue.",
+    "latitude": "Latitude of the venue location in degrees.",
+    "longitude": "Longitude of the venue location in degrees.",
+    "reply_markup": "[Inline keyboard] attached to the message.\n\n[Inline keyboard]: https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating",
+    "thumbnail_height": "Thumbnail height.",
+    "thumbnail_url": "Url of the thumbnail for the result.",
+    "thumbnail_width": "Thumbnail width.",
+    "title": "Title of the venue."
+   },
+   "fields": {
+    "address": "String",
+    "foursquare_id": "Option<String>",
+    "foursquare_type": "Option<String>",
+    "google_place_id": "Option<String>",
+    "google_place_type": "Option<String>",
+    "id": "String",
+    "input_message_content": "Option<InputMessageContent>",
+    "latitude": "f64",
+    "longitude": "f64",
+    "reply_markup": "Option<InlineKeyboardMarkup>",
+    "thumbnail_height": "Option<u32>",
+    "thumbnail_url": "Option<reqwest::Url>",
+    "thumbnail_width": "Option<u32>",
+    "title": "String"
+   },
+   "file": "inline_query_result_venue.rs",
+   "new_generics": "numbered",
+   "new_init_order": [
+    "id",
+    "latitude",
+    "longitude",
+    "title",
+    "address",
+    "foursquare_id",
+    "foursquare_type",
+    "google_place_id",
+    "google_place_type",
+    "reply_markup",
+    "input_message_content",
+    "thumbnail_url",
+    "thumbnail_width",
+    "thumbnail_height"
+   ],
+   "new_params": [
+    "id",
+    "latitude",
+    "longitude",
+    "title",
+    "address"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inlinequeryresultvenue",
+   "setter_must_use": {
+    "address": false,
+    "foursquare_id": false,
+    "foursquare_type": false,
+    "google_place_id": false,
+    "google_place_type": false,
+    "id": false,
+    "input_message_content": true,
+    "latitude": true,
+    "longitude": true,
+    "reply_markup": true,
+    "thumbnail_height": true,
+    "thumbnail_url": true,
+    "thumbnail_width": true,
+    "title": false
+   },
+   "setters": [
+    "id",
+    "latitude",
+    "longitude",
+    "title",
+    "address",
+    "foursquare_id",
+    "foursquare_type",
+    "google_place_id",
+    "google_place_type",
+    "reply_markup",
+    "input_message_content",
+    "thumbnail_url",
+    "thumbnail_width",
+    "thumbnail_height"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a venue.\n\nBy default, the venue will be sent by the user. Alternatively, you can use\n`input_message_content` to send a message with the specified content instead\nof the venue."
+  },
+  "InlineQueryResultVideo": {
+   "field_attrs": {
+    "mime_type": [
+     "#[serde(with = \"crate::types::non_telegram_types::mime::deser\")]",
+     "#[cfg_attr(test, schemars(with = \"String\"))]"
+    ],
+    "show_caption_above_media": [
+     "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+    ]
+   },
+   "field_docs": {
+    "caption": "Caption of the video to be sent, 0-1024 characters.",
+    "caption_entities": "List of special entities that appear in the caption, which can be\nspecified instead of `parse_mode`.",
+    "description": "Short description of the result.",
+    "id": "Unique identifier for this result, 1-64 bytes.",
+    "input_message_content": "Content of the message to be sent instead of the video. This field is\n**required** if [`InlineQueryResultVideo`] is used to send an HTML-page\nas a result (e.g., a YouTube video).\n\n[`InlineQueryResultVideo`]:\ncrate::types::InlineQueryResultVideo",
+    "mime_type": "Mime type of the content of video url, `text/html` or `video/mp4`.",
+    "parse_mode": "Send [Markdown] or [HTML], if you want Telegram apps to show [bold,\nitalic, fixed-width text or inline URLs] in the media caption.\n\n[Markdown]: https://core.telegram.org/bots/api#markdown-style\n[HTML]: https://core.telegram.org/bots/api#html-style\n[bold, italic, fixed-width text or inline URLs]: https://core.telegram.org/bots/api#formatting-options",
+    "reply_markup": "[Inline keyboard] attached to the message.\n\n[Inline keyboard]: https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating",
+    "show_caption_above_media": "Pass `true`, if the caption must be shown above the message media.",
+    "thumbnail_url": "URL of the thumbnail (jpeg only) for the video.",
+    "title": "Title for the result.",
+    "video_duration": "Video duration in seconds.",
+    "video_height": "Video height.",
+    "video_url": "A valid URL for the embedded video player or video file.",
+    "video_width": "Video width."
+   },
+   "fields": {
+    "caption": "Option<String>",
+    "caption_entities": "Option<Vec<MessageEntity>>",
+    "description": "Option<String>",
+    "id": "String",
+    "input_message_content": "Option<InputMessageContent>",
+    "mime_type": "Mime",
+    "parse_mode": "Option<ParseMode>",
+    "reply_markup": "Option<InlineKeyboardMarkup>",
+    "show_caption_above_media": "bool",
+    "thumbnail_url": "reqwest::Url",
+    "title": "String",
+    "video_duration": "Option<Seconds>",
+    "video_height": "Option<u32>",
+    "video_url": "reqwest::Url",
+    "video_width": "Option<u32>"
+   },
+   "file": "inline_query_result_video.rs",
+   "new_generics": "numbered",
+   "new_init_order": [
+    "id",
+    "video_url",
+    "mime_type",
+    "thumbnail_url",
+    "title",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "video_width",
+    "video_height",
+    "video_duration",
+    "description",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "new_params": [
+    "id",
+    "video_url",
+    "mime_type",
+    "thumbnail_url",
+    "title"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inlinequeryresultvideo",
+   "setter_must_use": {
+    "caption": false,
+    "caption_entities": false,
+    "description": false,
+    "id": false,
+    "input_message_content": true,
+    "mime_type": true,
+    "parse_mode": true,
+    "reply_markup": true,
+    "show_caption_above_media": false,
+    "thumbnail_url": true,
+    "title": false,
+    "video_duration": true,
+    "video_height": true,
+    "video_url": true,
+    "video_width": true
+   },
+   "setters": [
+    "id",
+    "video_url",
+    "mime_type",
+    "thumbnail_url",
+    "title",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "video_width",
+    "video_height",
+    "video_duration",
+    "description",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a link to a page containing an embedded video player or a video\nfile.\n\nBy default, this video file will be sent by the user with an optional\ncaption. Alternatively, you can use `input_messaage_content` to send a\nmessage with the specified content instead of the video."
+  },
+  "InlineQueryResultVoice": {
+   "field_docs": {
+    "caption": "Caption, 0-1024 characters.",
+    "caption_entities": "List of special entities that appear in the caption, which can be\nspecified instead of `parse_mode`.",
+    "id": "Unique identifier for this result, 1-64 bytes.",
+    "input_message_content": "Content of the message to be sent instead of the voice recording.",
+    "parse_mode": "Send [Markdown] or [HTML], if you want Telegram apps to show [bold,\nitalic, fixed-width text or inline URLs] in the media caption.\n\n[Markdown]: https://core.telegram.org/bots/api#markdown-style\n[HTML]: https://core.telegram.org/bots/api#html-style\n[bold, italic, fixed-width text or inline URLs]: https://core.telegram.org/bots/api#formatting-options",
+    "reply_markup": "[Inline keyboard] attached to the message.\n\n[Inline keyboard]: https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating",
+    "title": "Recording title.",
+    "voice_duration": "Recording duration in seconds.",
+    "voice_url": "A valid URL for the voice recording."
+   },
+   "fields": {
+    "caption": "Option<String>",
+    "caption_entities": "Option<Vec<MessageEntity>>",
+    "id": "String",
+    "input_message_content": "Option<InputMessageContent>",
+    "parse_mode": "Option<ParseMode>",
+    "reply_markup": "Option<InlineKeyboardMarkup>",
+    "title": "String",
+    "voice_duration": "Option<Seconds>",
+    "voice_url": "reqwest::Url"
+   },
+   "file": "inline_query_result_voice.rs",
+   "new_generics": "numbered",
+   "new_init_order": [
+    "id",
+    "voice_url",
+    "title",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "voice_duration",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "new_params": [
+    "id",
+    "voice_url",
+    "title"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inlinequeryresultvoice",
+   "setter_must_use": {
+    "caption": false,
+    "caption_entities": false,
+    "id": false,
+    "input_message_content": true,
+    "parse_mode": true,
+    "reply_markup": true,
+    "title": false,
+    "voice_duration": true,
+    "voice_url": true
+   },
+   "setter_params": {
+    "voice_duration": "value"
+   },
+   "setters": [
+    "id",
+    "voice_url",
+    "title",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "voice_duration",
+    "reply_markup",
+    "input_message_content"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a link to a voice recording in an .ogg container encoded with\nOPUS.\n\nBy default, this voice recording will be sent by the user. Alternatively,\nyou can use `input_message_content` to send a message with the specified\ncontent instead of the the voice message."
+  },
+  "PassportFile": {
+   "external_uses": [
+    "use chrono::{DateTime, Utc};",
+    "use derive_more::Deref;"
+   ],
+   "field_attrs": {
+    "date": [
+     "#[serde(with = \"crate::types::serde_date_from_unix_timestamp\")]",
+     "#[serde(rename = \"file_date\")]",
+     "#[cfg_attr(test, schemars(with = \"i64\"))]"
+    ]
+   },
+   "field_docs": {
+    "date": "Time when the file was uploaded."
+   },
+   "field_renames": {
+    "file_date": "date"
+   },
+   "fields": {
+    "date": "DateTime<Utc>"
+   },
+   "file": "passport_file.rs",
+   "flatten_file_meta": {
+    "attrs": [
+     "#[deref]",
+     "#[serde(flatten)]"
+    ],
+    "doc": "Metadata of the passport file.\n\nThe Bot API documents its file size as required. The server uses a\nshared serializer that omits a zero size, so decoding tolerates a\nmissing size here instead of inventing one.",
+    "field_name": "file",
+    "type": "FileMeta"
+   },
+   "new_generics": "none",
+   "official_link": "https://core.telegram.org/bots/api#passportfile",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize, Deref)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "This object represents a file uploaded to Telegram Passport.\n\nCurrently all Telegram Passport files are in JPEG format when decrypted and\ndon't exceed 10MB."
+  },
+  "PhotoSize": {
+   "field_docs": {
+    "height": "Photo height.",
+    "width": "Photo width."
+   },
+   "fields": {
+    "height": "u32",
+    "width": "u32"
+   },
+   "file": "photo_size.rs",
+   "flatten_file_meta": {
+    "attrs": [
+     "#[serde(flatten)]"
+    ],
+    "doc": "Metadata of the photo file.",
+    "field_name": "file",
+    "type": "FileMeta"
+   },
+   "new_generics": "none",
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]"
+   ],
+   "struct_doc": "This object represents one size of a photo or a [file]/[sticker] thumbnail.\n\n[file]: crate::types::Document\n[sticker]: crate::types::Sticker"
+  },
+  "Video": {
+   "field_attrs": {
+    "mime_type": [
+     "#[serde(default, with = \"crate::types::non_telegram_types::mime::opt_deser\")]",
+     "#[cfg_attr(test, schemars(with = \"Option<String>\"))]"
+    ]
+   },
+   "field_docs": {
+    "cover": "Available sizes of the cover of the video in the message",
+    "duration": "Duration of the video in seconds as defined by sender.",
+    "file_name": "Original filename as defined by sender",
+    "height": "Video height as defined by sender.",
+    "mime_type": "Mime type of a file as defined by sender.",
+    "qualities": "List of available qualities of the video.",
+    "start_timestamp": "Timestamp in seconds from which the video will play in the message",
+    "thumbnail": "Video thumbnail.",
+    "width": "Video width as defined by sender."
+   },
+   "fields": {
+    "cover": "Option<Vec<PhotoSize>>",
+    "duration": "Seconds",
+    "file_name": "Option<String>",
+    "height": "u32",
+    "mime_type": "Option<Mime>",
+    "qualities": "Option<Vec<VideoQuality>>",
+    "start_timestamp": "Option<Seconds>",
+    "thumbnail": "Option<PhotoSize>",
+    "width": "u32"
+   },
+   "file": "video.rs",
+   "flatten_file_meta": {
+    "attrs": [
+     "#[serde(flatten)]"
+    ],
+    "doc": "Metadata of the video file.",
+    "field_name": "file",
+    "type": "FileMeta"
+   },
+   "new_generics": "none",
+   "official_link": "https://core.telegram.org/bots/api#video",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "This object represents a video file."
+  },
+  "VideoChatEnded": {
+   "field_docs": {
+    "duration": "Video chat duration in seconds."
+   },
+   "fields": {
+    "duration": "Seconds"
+   },
+   "file": "video_chat_ended.rs",
+   "getters": {
+    "duration": {
+     "const_fn": true,
+     "doc": "Returns the video chat duration in seconds.",
+     "name": "duration",
+     "ret_ty": "Seconds"
+    }
+   },
+   "new_generics": "none",
+   "official_link": "",
+   "private_fields": [
+    "duration"
+   ],
+   "struct_attrs": [
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "This object represents a service message about a video chat ended in the\nchat."
+  },
+  "VideoNote": {
+   "field_docs": {
+    "duration": "Duration of the video in seconds as defined by sender.",
+    "length": "Video width and height (diameter of the video message) as defined by\nsender.",
+    "thumbnail": "Video thumbnail."
+   },
+   "fields": {
+    "duration": "Seconds",
+    "length": "u32",
+    "thumbnail": "Option<PhotoSize>"
+   },
+   "file": "video_note.rs",
+   "flatten_file_meta": {
+    "attrs": [
+     "#[serde(flatten)]"
+    ],
+    "doc": "Metadata of the video note file.",
+    "field_name": "file",
+    "type": "FileMeta"
+   },
+   "new_generics": "none",
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "This object represents a [video message] (available in Telegram apps as of\n[v.4.0]).\n\n[The official docs](https://core.telegram.org/bots/api#videonote).\n\n[video message]: https://telegram.org/blog/video-messages-and-telescope\n[v4.0]: https://telegram.org/blog/video-messages-and-telescope"
+  },
+  "Voice": {
+   "field_attrs": {
+    "mime_type": [
+     "#[serde(default, with = \"crate::types::non_telegram_types::mime::opt_deser\")]",
+     "#[cfg_attr(test, schemars(with = \"Option<String>\"))]"
+    ]
+   },
+   "field_docs": {
+    "duration": "Duration of the audio in seconds as defined by sender.",
+    "mime_type": "MIME type of the file as defined by sender."
+   },
+   "fields": {
+    "duration": "Seconds",
+    "mime_type": "Option<Mime>"
+   },
+   "file": "voice.rs",
+   "flatten_file_meta": {
+    "attrs": [
+     "#[serde(flatten)]"
+    ],
+    "doc": "Metadata of the voice file.",
+    "field_name": "file",
+    "type": "FileMeta"
+   },
+   "new_generics": "none",
+   "official_link": "https://core.telegram.org/bots/api#voice",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "This object represents a voice note."
+  }
+ },
+ "skipped": [
+  {
+   "reason": "no teloxide file",
+   "type": "InputMediaAnimation"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "InputMediaAudio"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "InputMediaDocument"
+  },
+  {
+   "file": "input_media.rs",
+   "reason": "not standalone struct file",
+   "type": "InputMediaLivePhoto"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "InputMediaPhoto"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "InputMediaVideo"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "InputMediaVoiceNote"
+  },
+  {
+   "file": "keyboard_button_poll_type.rs",
+   "reason": "not standalone struct file",
+   "type": "KeyboardButtonPollType"
+  },
+  {
+   "file": "rich_message.rs",
+   "reason": "not standalone struct file",
+   "type": "RichTextAnchor"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextAnchorLink"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextBankCardNumber"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextBold"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextBotCommand"
+  },
+  {
+   "file": "rich_message.rs",
+   "reason": "not standalone struct file",
+   "type": "RichTextButton"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextCashtag"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextCode"
+  },
+  {
+   "file": "rich_message.rs",
+   "reason": "not standalone struct file",
+   "type": "RichTextCustomEmoji"
+  },
+  {
+   "file": "rich_message.rs",
+   "reason": "not standalone struct file",
+   "type": "RichTextDateTime"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextEmailAddress"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextHashtag"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextItalic"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextMarked"
+  },
+  {
+   "file": "rich_message.rs",
+   "reason": "not standalone struct file",
+   "type": "RichTextMathematicalExpression"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextMention"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextPhoneNumber"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextReference"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextReferenceLink"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextSpoiler"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextStrikethrough"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextSubscript"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextSuperscript"
+  },
+  {
+   "file": "rich_message.rs",
+   "reason": "not standalone struct file",
+   "type": "RichTextTextMention"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextTonAddress"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextUnderline"
+  },
+  {
+   "reason": "no teloxide file",
+   "type": "RichTextUrl"
+  }
+ ],
+ "source": "teloxide types/** at parity fork commit (see research/p3-object-inventory.json)"
+}

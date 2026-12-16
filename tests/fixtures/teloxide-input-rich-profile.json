@@ -1,0 +1,1087 @@
+{
+ "InputRichMessage": {
+  "field_order": [
+   "blocks",
+   "html",
+   "markdown",
+   "media",
+   "is_rtl",
+   "skip_entity_detection"
+  ],
+  "fields": {
+   "blocks": {
+    "blank_before": false,
+    "is_pub": false,
+    "type": "Option<Vec<InputRichBlock>>"
+   },
+   "html": {
+    "blank_before": false,
+    "is_pub": false,
+    "type": "Option<String>"
+   },
+   "is_rtl": {
+    "blank_before": false,
+    "doc": "Show the rich message right-to-left.",
+    "is_pub": true,
+    "type": "Option<bool>"
+   },
+   "markdown": {
+    "blank_before": false,
+    "is_pub": false,
+    "type": "Option<String>"
+   },
+   "media": {
+    "blank_before": false,
+    "doc": "Media referenced by `tg://photo`, `tg://video`, `tg://audio`, or\n`tg://document` links.",
+    "is_pub": true,
+    "type": "Option<Vec<InputRichMessageMedia>>"
+   },
+   "skip_entity_detection": {
+    "blank_before": false,
+    "doc": "Skip automatic entity detection.",
+    "is_pub": true,
+    "type": "Option<bool>"
+   }
+  },
+  "struct_attrs": [
+   "#[serde_with::skip_serializing_none]",
+   "#[derive(Clone, Debug, PartialEq, Serialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+  ],
+  "struct_doc": "Describes a rich message to be sent.\n\nThe source fields are private, so every constructor selects exactly one of\nHTML, Markdown, or typed blocks. Method-specific static constraints can be\nchecked with [`ValidateWith<RichMessageContext>`] before dispatch. This\nvalidation does not prove that Telegram will accept permissions or other\nserver-side capabilities.\n\nJSON decoding is supported through [`crate::types::InputMessageContent`]. It\ncannot recover local upload bytes or resolve `attach://` references.\n\n[`ValidateWith<RichMessageContext>`]: crate::requests::ValidateWith\n[`RichMessageContext`]: crate::requests::RichMessageContext"
+ },
+ "InputRichMessageContent": {
+  "field_order": [
+   "rich_message"
+  ],
+  "fields": {
+   "rich_message": {
+    "blank_before": false,
+    "doc": "Rich message payload.",
+    "is_pub": true,
+    "type": "InputRichMessage"
+   }
+  },
+  "struct_attrs": [
+   "#[derive(Clone, Debug, PartialEq, Serialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+  ],
+  "struct_doc": "Rich message content used by inline, guest, and Web App query results."
+ },
+ "header_blank_after": [
+  1
+ ],
+ "header_uses": [
+  "use crate::types::{\n    InputFile, InputFileLike, InputMediaAnimation, InputMediaAudio, InputMediaDocument,\n    InputMediaPhoto, InputMediaVideo, Location, MessageEntity, ParseMode, RichBlockCaption,\n    RichBlockTableCell, RichMessageButton, RichText,\n};",
+  "use serde::{de, Deserialize, Deserializer, Serialize};"
+ ],
+ "impl_docs": {
+  "InputRichBlockButtons": {
+   "align": "Sets the native alignment for the buttons block.",
+   "new": "Creates a rich-message buttons block."
+  },
+  "InputRichMessage": {
+   "blocks": "Creates a rich message from typed blocks.\n\nFiles nested in media blocks are collected for multipart uploads.",
+   "blocks_ref": "Returns the block source, if this message was constructed from blocks.",
+   "html": "Creates a rich message from HTML.",
+   "html_ref": "Returns the HTML source, if this message was constructed from HTML.",
+   "markdown": "Creates a rich message from Markdown.",
+   "markdown_ref": "Returns the Markdown source, if this message was constructed from\nMarkdown.",
+   "media": "Sets media referenced by rich-message links.",
+   "rtl": "Sets right-to-left display.",
+   "skip_entity_detection": "Controls automatic entity detection."
+  }
+ },
+ "query_result_enum": {
+  "attrs": [
+   "#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq, Serialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+   "#[serde(rename_all = \"snake_case\")]"
+  ],
+  "doc": "Result of a chat join request query.",
+  "variants": [
+   "Approve",
+   "Decline",
+   "Queue"
+  ]
+ },
+ "tagged_inputs": [
+  {
+   "doc": "Media kinds supported inside rich messages.",
+   "name": "InputRichMessageMediaContent",
+   "variants": [
+    {
+     "payload": "InputMediaAnimation => super::input_media::WireInputMediaAnimation",
+     "raw": "        Animation(InputMediaAnimation => super::input_media::WireInputMediaAnimation) => \"animation\",",
+     "tag": "animation",
+     "variant": "Animation"
+    },
+    {
+     "payload": "InputMediaAudio => super::input_media::WireInputMediaAudio",
+     "raw": "        Audio(InputMediaAudio => super::input_media::WireInputMediaAudio) => \"audio\",",
+     "tag": "audio",
+     "variant": "Audio"
+    },
+    {
+     "payload": "InputMediaDocument => super::input_media::WireInputMediaDocument",
+     "raw": "        Document(InputMediaDocument => super::input_media::WireInputMediaDocument) => \"document\",",
+     "tag": "document",
+     "variant": "Document"
+    },
+    {
+     "payload": "InputMediaPhoto => super::input_media::WireInputMediaPhoto",
+     "raw": "        Photo(InputMediaPhoto => super::input_media::WireInputMediaPhoto) => \"photo\",",
+     "tag": "photo",
+     "variant": "Photo"
+    },
+    {
+     "payload": "InputMediaVideo => super::input_media::WireInputMediaVideo",
+     "raw": "        Video(InputMediaVideo => super::input_media::WireInputMediaVideo) => \"video\",",
+     "tag": "video",
+     "variant": "Video"
+    },
+    {
+     "payload": "InputMediaVoiceNote => WireInputMediaVoiceNote",
+     "raw": "        VoiceNote(InputMediaVoiceNote => WireInputMediaVoiceNote) => \"voice_note\",",
+     "tag": "voice_note",
+     "variant": "VoiceNote"
+    }
+   ],
+   "wire_name": "WireInputRichMessageMediaContent"
+  },
+  {
+   "doc": "A block in an outgoing rich message.",
+   "name": "InputRichBlock",
+   "variants": [
+    {
+     "payload": "InputRichBlockParagraph => WireInputRichBlockParagraph",
+     "raw": "        Paragraph(InputRichBlockParagraph => WireInputRichBlockParagraph) => \"paragraph\",",
+     "tag": "paragraph",
+     "variant": "Paragraph"
+    },
+    {
+     "payload": "InputRichBlockSectionHeading => WireInputRichBlockSectionHeading",
+     "raw": "        Heading(InputRichBlockSectionHeading => WireInputRichBlockSectionHeading) => \"heading\",",
+     "tag": "heading",
+     "variant": "Heading"
+    },
+    {
+     "payload": "InputRichBlockPreformatted => WireInputRichBlockPreformatted",
+     "raw": "        Pre(InputRichBlockPreformatted => WireInputRichBlockPreformatted) => \"pre\",",
+     "tag": "pre",
+     "variant": "Pre"
+    },
+    {
+     "payload": "InputRichBlockFooter => WireInputRichBlockFooter",
+     "raw": "        Footer(InputRichBlockFooter => WireInputRichBlockFooter) => \"footer\",",
+     "tag": "footer",
+     "variant": "Footer"
+    },
+    {
+     "payload": "InputRichBlockDivider => WireInputRichBlockDivider",
+     "raw": "        Divider(InputRichBlockDivider => WireInputRichBlockDivider) => \"divider\",",
+     "tag": "divider",
+     "variant": "Divider"
+    },
+    {
+     "payload": " InputRichBlockMathematicalExpression => WireInputRichBlockMathematicalExpression ",
+     "raw": "        MathematicalExpression(\n            InputRichBlockMathematicalExpression => WireInputRichBlockMathematicalExpression\n        ) => \"mathematical_expression\",",
+     "tag": "mathematical_expression",
+     "variant": "MathematicalExpression"
+    },
+    {
+     "payload": "InputRichBlockAnchor => WireInputRichBlockAnchor",
+     "raw": "        Anchor(InputRichBlockAnchor => WireInputRichBlockAnchor) => \"anchor\",",
+     "tag": "anchor",
+     "variant": "Anchor"
+    },
+    {
+     "payload": "InputRichBlockList => WireInputRichBlockList",
+     "raw": "        List(InputRichBlockList => WireInputRichBlockList) => \"list\",",
+     "tag": "list",
+     "variant": "List"
+    },
+    {
+     "payload": "InputRichBlockBlockQuotation => WireInputRichBlockBlockQuotation",
+     "raw": "        Blockquote(InputRichBlockBlockQuotation => WireInputRichBlockBlockQuotation) => \"blockquote\",",
+     "tag": "blockquote",
+     "variant": "Blockquote"
+    },
+    {
+     "payload": " InputRichBlockExpandableBlockQuotation => WireInputRichBlockExpandableBlockQuotation ",
+     "raw": "        ExpandableBlockquote(\n            InputRichBlockExpandableBlockQuotation => WireInputRichBlockExpandableBlockQuotation\n        ) => \"expandable_blockquote\",",
+     "tag": "expandable_blockquote",
+     "variant": "ExpandableBlockquote"
+    },
+    {
+     "payload": "InputRichBlockPullQuotation => WireInputRichBlockPullQuotation",
+     "raw": "        Pullquote(InputRichBlockPullQuotation => WireInputRichBlockPullQuotation) => \"pullquote\",",
+     "tag": "pullquote",
+     "variant": "Pullquote"
+    },
+    {
+     "payload": "InputRichBlockCollage => WireInputRichBlockCollage",
+     "raw": "        Collage(InputRichBlockCollage => WireInputRichBlockCollage) => \"collage\",",
+     "tag": "collage",
+     "variant": "Collage"
+    },
+    {
+     "payload": "InputRichBlockSlideshow => WireInputRichBlockSlideshow",
+     "raw": "        Slideshow(InputRichBlockSlideshow => WireInputRichBlockSlideshow) => \"slideshow\",",
+     "tag": "slideshow",
+     "variant": "Slideshow"
+    },
+    {
+     "payload": "InputRichBlockTable => WireInputRichBlockTable",
+     "raw": "        Table(InputRichBlockTable => WireInputRichBlockTable) => \"table\",",
+     "tag": "table",
+     "variant": "Table"
+    },
+    {
+     "payload": "InputRichBlockButtons => WireInputRichBlockButtons",
+     "raw": "        Buttons(InputRichBlockButtons => WireInputRichBlockButtons) => \"buttons\",",
+     "tag": "buttons",
+     "variant": "Buttons"
+    },
+    {
+     "payload": "InputRichBlockDocument => WireInputRichBlockDocument",
+     "raw": "        Document(InputRichBlockDocument => WireInputRichBlockDocument) => \"document\",",
+     "tag": "document",
+     "variant": "Document"
+    },
+    {
+     "payload": "InputRichBlockDetails => WireInputRichBlockDetails",
+     "raw": "        Details(InputRichBlockDetails => WireInputRichBlockDetails) => \"details\",",
+     "tag": "details",
+     "variant": "Details"
+    },
+    {
+     "payload": "InputRichBlockMap => WireInputRichBlockMap",
+     "raw": "        Map(InputRichBlockMap => WireInputRichBlockMap) => \"map\",",
+     "tag": "map",
+     "variant": "Map"
+    },
+    {
+     "payload": "InputRichBlockAnimation => WireInputRichBlockAnimation",
+     "raw": "        Animation(InputRichBlockAnimation => WireInputRichBlockAnimation) => \"animation\",",
+     "tag": "animation",
+     "variant": "Animation"
+    },
+    {
+     "payload": "InputRichBlockAudio => WireInputRichBlockAudio",
+     "raw": "        Audio(InputRichBlockAudio => WireInputRichBlockAudio) => \"audio\",",
+     "tag": "audio",
+     "variant": "Audio"
+    },
+    {
+     "payload": "InputRichBlockPhoto => WireInputRichBlockPhoto",
+     "raw": "        Photo(InputRichBlockPhoto => WireInputRichBlockPhoto) => \"photo\",",
+     "tag": "photo",
+     "variant": "Photo"
+    },
+    {
+     "payload": "InputRichBlockVideo => WireInputRichBlockVideo",
+     "raw": "        Video(InputRichBlockVideo => WireInputRichBlockVideo) => \"video\",",
+     "tag": "video",
+     "variant": "Video"
+    },
+    {
+     "payload": "InputRichBlockVoiceNote => WireInputRichBlockVoiceNote",
+     "raw": "        VoiceNote(InputRichBlockVoiceNote => WireInputRichBlockVoiceNote) => \"voice_note\",",
+     "tag": "voice_note",
+     "variant": "VoiceNote"
+    },
+    {
+     "doc": "Only valid when sending a rich message draft.",
+     "payload": "InputRichBlockThinking => WireInputRichBlockThinking",
+     "raw": "        Thinking(InputRichBlockThinking => WireInputRichBlockThinking) => \"thinking\",",
+     "tag": "thinking",
+     "variant": "Thinking"
+    }
+   ],
+   "wire_name": "WireInputRichBlock"
+  }
+ ],
+ "wire_structs": [
+  {
+   "field_order": [
+    "id",
+    "media"
+   ],
+   "fields": {
+    "id": {
+     "convert": "rich_identity",
+     "doc": "Identifier used by a `tg://photo`, `tg://video`, `tg://audio`, or\n`tg://document` link.",
+     "public_type": "String",
+     "raw": "        pub id: String => String => rich_identity;",
+     "wire_type": "String"
+    },
+    "media": {
+     "convert": "std::convert::Into::into",
+     "doc": "The referenced media.",
+     "public_type": "InputRichMessageMediaContent",
+     "raw": "        pub media: InputRichMessageMediaContent => WireInputRichMessageMediaContent\n            => std::convert::Into::into;",
+     "wire_type": "WireInputRichMessageMediaContent"
+    }
+   },
+   "name": "InputRichMessageMedia",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "A media element embedded in an outgoing rich message.",
+   "wire_name": "WireInputRichMessageMedia"
+  },
+  {
+   "field_order": [
+    "media",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "duration"
+   ],
+   "fields": {
+    "caption": {
+     "convert": "rich_identity",
+     "public_type": "Option<String>",
+     "raw": "        pub caption: Option<String> => Option<String> => rich_identity;",
+     "wire_type": "Option<String>"
+    },
+    "caption_entities": {
+     "convert": "rich_identity",
+     "public_type": "Option<Vec<MessageEntity>>",
+     "raw": "        pub caption_entities: Option<Vec<MessageEntity>> => Option<Vec<MessageEntity>>\n            => rich_identity;",
+     "wire_type": "Option<Vec<MessageEntity>>"
+    },
+    "duration": {
+     "convert": "rich_identity",
+     "public_type": "Option<u32>",
+     "raw": "        pub duration: Option<u32> => Option<u32> => rich_identity;",
+     "wire_type": "Option<u32>"
+    },
+    "media": {
+     "convert": "std::convert::Into::into",
+     "public_type": "InputFile",
+     "raw": "        pub media: InputFile => super::input_media::WireFileReference => std::convert::Into::into;",
+     "wire_type": "super::input_media::WireFileReference"
+    },
+    "parse_mode": {
+     "convert": "rich_identity",
+     "public_type": "Option<ParseMode>",
+     "raw": "        pub parse_mode: Option<ParseMode> => Option<ParseMode> => rich_identity;",
+     "wire_type": "Option<ParseMode>"
+    }
+   },
+   "name": "InputMediaVoiceNote",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "A voice-note media element used in a rich message.",
+   "wire_name": "WireInputMediaVoiceNote"
+  },
+  {
+   "field_order": [
+    "text"
+   ],
+   "fields": {
+    "text": {
+     "convert": "rich_identity",
+     "public_type": "RichText",
+     "raw": "        pub text: RichText => RichText => rich_identity;",
+     "wire_type": "RichText"
+    }
+   },
+   "name": "InputRichBlockParagraph",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockParagraph"
+  },
+  {
+   "field_order": [
+    "text"
+   ],
+   "fields": {
+    "text": {
+     "convert": "rich_identity",
+     "public_type": "RichText",
+     "raw": "        pub text: RichText => RichText => rich_identity;",
+     "wire_type": "RichText"
+    }
+   },
+   "name": "InputRichBlockFooter",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockFooter"
+  },
+  {
+   "field_order": [
+    "text",
+    "size"
+   ],
+   "fields": {
+    "size": {
+     "convert": "rich_identity",
+     "public_type": "u8",
+     "raw": "        pub size: u8 => u8 => rich_identity;",
+     "wire_type": "u8"
+    },
+    "text": {
+     "convert": "rich_identity",
+     "public_type": "RichText",
+     "raw": "        pub text: RichText => RichText => rich_identity;",
+     "wire_type": "RichText"
+    }
+   },
+   "name": "InputRichBlockSectionHeading",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockSectionHeading"
+  },
+  {
+   "field_order": [
+    "text",
+    "language"
+   ],
+   "fields": {
+    "language": {
+     "convert": "rich_identity",
+     "public_type": "Option<String>",
+     "raw": "        pub language: Option<String> => Option<String> => rich_identity;",
+     "wire_type": "Option<String>"
+    },
+    "text": {
+     "convert": "rich_identity",
+     "public_type": "RichText",
+     "raw": "        pub text: RichText => RichText => rich_identity;",
+     "wire_type": "RichText"
+    }
+   },
+   "name": "InputRichBlockPreformatted",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockPreformatted"
+  },
+  {
+   "field_order": [],
+   "fields": {},
+   "name": "InputRichBlockDivider",
+   "struct_attrs": [
+    "#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockDivider"
+  },
+  {
+   "field_order": [
+    "expression"
+   ],
+   "fields": {
+    "expression": {
+     "convert": "rich_identity",
+     "public_type": "String",
+     "raw": "        pub expression: String => String => rich_identity;",
+     "wire_type": "String"
+    }
+   },
+   "name": "InputRichBlockMathematicalExpression",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, Eq, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockMathematicalExpression"
+  },
+  {
+   "field_order": [
+    "name"
+   ],
+   "fields": {
+    "name": {
+     "convert": "rich_identity",
+     "public_type": "String",
+     "raw": "        pub name: String => String => rich_identity;",
+     "wire_type": "String"
+    }
+   },
+   "name": "InputRichBlockAnchor",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, Eq, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockAnchor"
+  },
+  {
+   "field_order": [
+    "items"
+   ],
+   "fields": {
+    "items": {
+     "convert": "rich_list_items_to_public",
+     "public_type": "Vec<InputRichBlockListItem>",
+     "raw": "        pub items: Vec<InputRichBlockListItem> => Vec<WireInputRichBlockListItem>\n            => rich_list_items_to_public;",
+     "wire_type": "Vec<WireInputRichBlockListItem>"
+    }
+   },
+   "name": "InputRichBlockList",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockList"
+  },
+  {
+   "field_order": [
+    "blocks",
+    "has_checkbox",
+    "is_checked",
+    "value",
+    "type_field"
+   ],
+   "fields": {
+    "blocks": {
+     "convert": "rich_blocks_to_public",
+     "public_type": "Vec<InputRichBlock>",
+     "raw": "        pub blocks: Vec<InputRichBlock> => Vec<WireInputRichBlock> => rich_blocks_to_public;",
+     "wire_type": "Vec<WireInputRichBlock>"
+    },
+    "has_checkbox": {
+     "convert": "rich_identity",
+     "public_type": "Option<bool>",
+     "raw": "        pub has_checkbox: Option<bool> => Option<bool> => rich_identity;",
+     "wire_type": "Option<bool>"
+    },
+    "is_checked": {
+     "convert": "rich_identity",
+     "public_type": "Option<bool>",
+     "raw": "        pub is_checked: Option<bool> => Option<bool> => rich_identity;",
+     "wire_type": "Option<bool>"
+    },
+    "type_field": {
+     "attrs": [
+      "#[serde(rename = \"type\")]"
+     ],
+     "convert": "rich_identity",
+     "public_type": "Option<String>",
+     "raw": "        pub type_field: Option<String> => Option<String> => rich_identity;",
+     "wire_type": "Option<String>"
+    },
+    "value": {
+     "convert": "rich_identity",
+     "public_type": "Option<i64>",
+     "raw": "        pub value: Option<i64> => Option<i64> => rich_identity;",
+     "wire_type": "Option<i64>"
+    }
+   },
+   "name": "InputRichBlockListItem",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockListItem"
+  },
+  {
+   "field_order": [
+    "blocks",
+    "credit"
+   ],
+   "fields": {
+    "blocks": {
+     "convert": "rich_blocks_to_public",
+     "public_type": "Vec<InputRichBlock>",
+     "raw": "        pub blocks: Vec<InputRichBlock> => Vec<WireInputRichBlock> => rich_blocks_to_public;",
+     "wire_type": "Vec<WireInputRichBlock>"
+    },
+    "credit": {
+     "attrs": [
+      "#[serde(skip_serializing_if = \"Option::is_none\")]"
+     ],
+     "convert": "rich_identity",
+     "public_type": "Option<RichText>",
+     "raw": "        pub credit: Option<RichText> => Option<RichText> => rich_identity;",
+     "wire_type": "Option<RichText>"
+    }
+   },
+   "name": "InputRichBlockBlockQuotation",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockBlockQuotation"
+  },
+  {
+   "field_order": [
+    "blocks",
+    "credit"
+   ],
+   "fields": {
+    "blocks": {
+     "convert": "rich_blocks_to_public",
+     "public_type": "Vec<InputRichBlock>",
+     "raw": "        pub blocks: Vec<InputRichBlock> => Vec<WireInputRichBlock> => rich_blocks_to_public;",
+     "wire_type": "Vec<WireInputRichBlock>"
+    },
+    "credit": {
+     "attrs": [
+      "#[serde(skip_serializing_if = \"Option::is_none\")]"
+     ],
+     "convert": "rich_identity",
+     "public_type": "Option<RichText>",
+     "raw": "        pub credit: Option<RichText> => Option<RichText> => rich_identity;",
+     "wire_type": "Option<RichText>"
+    }
+   },
+   "name": "InputRichBlockExpandableBlockQuotation",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockExpandableBlockQuotation"
+  },
+  {
+   "field_order": [
+    "text",
+    "credit"
+   ],
+   "fields": {
+    "credit": {
+     "attrs": [
+      "#[serde(skip_serializing_if = \"Option::is_none\")]"
+     ],
+     "convert": "rich_identity",
+     "public_type": "Option<RichText>",
+     "raw": "        pub credit: Option<RichText> => Option<RichText> => rich_identity;",
+     "wire_type": "Option<RichText>"
+    },
+    "text": {
+     "convert": "rich_identity",
+     "public_type": "RichText",
+     "raw": "        pub text: RichText => RichText => rich_identity;",
+     "wire_type": "RichText"
+    }
+   },
+   "name": "InputRichBlockPullQuotation",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockPullQuotation"
+  },
+  {
+   "field_order": [
+    "blocks",
+    "caption"
+   ],
+   "fields": {
+    "blocks": {
+     "convert": "rich_blocks_to_public",
+     "public_type": "Vec<InputRichBlock>",
+     "raw": "        pub blocks: Vec<InputRichBlock> => Vec<WireInputRichBlock> => rich_blocks_to_public;",
+     "wire_type": "Vec<WireInputRichBlock>"
+    },
+    "caption": {
+     "convert": "rich_identity",
+     "public_type": "Option<RichBlockCaption>",
+     "raw": "        pub caption: Option<RichBlockCaption> => Option<RichBlockCaption> => rich_identity;",
+     "wire_type": "Option<RichBlockCaption>"
+    }
+   },
+   "name": "InputRichBlockCollage",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockCollage"
+  },
+  {
+   "field_order": [
+    "blocks",
+    "caption"
+   ],
+   "fields": {
+    "blocks": {
+     "convert": "rich_blocks_to_public",
+     "public_type": "Vec<InputRichBlock>",
+     "raw": "        pub blocks: Vec<InputRichBlock> => Vec<WireInputRichBlock> => rich_blocks_to_public;",
+     "wire_type": "Vec<WireInputRichBlock>"
+    },
+    "caption": {
+     "convert": "rich_identity",
+     "public_type": "Option<RichBlockCaption>",
+     "raw": "        pub caption: Option<RichBlockCaption> => Option<RichBlockCaption> => rich_identity;",
+     "wire_type": "Option<RichBlockCaption>"
+    }
+   },
+   "name": "InputRichBlockSlideshow",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockSlideshow"
+  },
+  {
+   "field_order": [
+    "cells",
+    "is_bordered",
+    "is_striped",
+    "is_compact",
+    "caption"
+   ],
+   "fields": {
+    "caption": {
+     "convert": "rich_identity",
+     "public_type": "Option<RichText>",
+     "raw": "        pub caption: Option<RichText> => Option<RichText> => rich_identity;",
+     "wire_type": "Option<RichText>"
+    },
+    "cells": {
+     "convert": "rich_identity",
+     "public_type": "Vec<Vec<RichBlockTableCell>>",
+     "raw": "        pub cells: Vec<Vec<RichBlockTableCell>> => Vec<Vec<RichBlockTableCell>>\n            => rich_identity;",
+     "wire_type": "Vec<Vec<RichBlockTableCell>>"
+    },
+    "is_bordered": {
+     "convert": "rich_identity",
+     "public_type": "Option<bool>",
+     "raw": "        pub is_bordered: Option<bool> => Option<bool> => rich_identity;",
+     "wire_type": "Option<bool>"
+    },
+    "is_compact": {
+     "convert": "rich_identity",
+     "public_type": "Option<bool>",
+     "raw": "        pub is_compact: Option<bool> => Option<bool> => rich_identity;",
+     "wire_type": "Option<bool>"
+    },
+    "is_striped": {
+     "convert": "rich_identity",
+     "public_type": "Option<bool>",
+     "raw": "        pub is_striped: Option<bool> => Option<bool> => rich_identity;",
+     "wire_type": "Option<bool>"
+    }
+   },
+   "name": "InputRichBlockTable",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockTable"
+  },
+  {
+   "field_order": [
+    "buttons",
+    "align"
+   ],
+   "fields": {
+    "align": {
+     "convert": "rich_identity",
+     "public_type": "Option<String>",
+     "raw": "        pub align: Option<String> => Option<String> => rich_identity;",
+     "wire_type": "Option<String>"
+    },
+    "buttons": {
+     "convert": "rich_identity",
+     "public_type": "Vec<RichMessageButton>",
+     "raw": "        pub buttons: Vec<RichMessageButton> => Vec<RichMessageButton> => rich_identity;",
+     "wire_type": "Vec<RichMessageButton>"
+    }
+   },
+   "name": "InputRichBlockButtons",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockButtons"
+  },
+  {
+   "field_order": [
+    "document",
+    "caption"
+   ],
+   "fields": {
+    "caption": {
+     "convert": "rich_identity",
+     "public_type": "Option<RichBlockCaption>",
+     "raw": "        pub caption: Option<RichBlockCaption> => Option<RichBlockCaption> => rich_identity;",
+     "wire_type": "Option<RichBlockCaption>"
+    },
+    "document": {
+     "convert": "std::convert::Into::into",
+     "public_type": "InputMediaDocument",
+     "raw": "        pub document: InputMediaDocument => super::input_media::WireInputMediaDocument\n            => std::convert::Into::into;",
+     "wire_type": "super::input_media::WireInputMediaDocument"
+    }
+   },
+   "name": "InputRichBlockDocument",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockDocument"
+  },
+  {
+   "field_order": [
+    "summary",
+    "blocks",
+    "is_open"
+   ],
+   "fields": {
+    "blocks": {
+     "convert": "rich_blocks_to_public",
+     "public_type": "Vec<InputRichBlock>",
+     "raw": "        pub blocks: Vec<InputRichBlock> => Vec<WireInputRichBlock> => rich_blocks_to_public;",
+     "wire_type": "Vec<WireInputRichBlock>"
+    },
+    "is_open": {
+     "convert": "rich_identity",
+     "public_type": "Option<bool>",
+     "raw": "        pub is_open: Option<bool> => Option<bool> => rich_identity;",
+     "wire_type": "Option<bool>"
+    },
+    "summary": {
+     "convert": "rich_identity",
+     "public_type": "RichText",
+     "raw": "        pub summary: RichText => RichText => rich_identity;",
+     "wire_type": "RichText"
+    }
+   },
+   "name": "InputRichBlockDetails",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockDetails"
+  },
+  {
+   "field_order": [
+    "location",
+    "zoom",
+    "width",
+    "height",
+    "caption"
+   ],
+   "fields": {
+    "caption": {
+     "convert": "rich_identity",
+     "public_type": "Option<RichBlockCaption>",
+     "raw": "        pub caption: Option<RichBlockCaption> => Option<RichBlockCaption> => rich_identity;",
+     "wire_type": "Option<RichBlockCaption>"
+    },
+    "height": {
+     "convert": "rich_identity",
+     "public_type": "Option<u32>",
+     "raw": "        pub height: Option<u32> => Option<u32> => rich_identity;",
+     "wire_type": "Option<u32>"
+    },
+    "location": {
+     "convert": "rich_identity",
+     "public_type": "Location",
+     "raw": "        pub location: Location => Location => rich_identity;",
+     "wire_type": "Location"
+    },
+    "width": {
+     "convert": "rich_identity",
+     "public_type": "Option<u32>",
+     "raw": "        pub width: Option<u32> => Option<u32> => rich_identity;",
+     "wire_type": "Option<u32>"
+    },
+    "zoom": {
+     "convert": "rich_identity",
+     "public_type": "Option<u8>",
+     "raw": "        pub zoom: Option<u8> => Option<u8> => rich_identity;",
+     "wire_type": "Option<u8>"
+    }
+   },
+   "name": "InputRichBlockMap",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockMap"
+  },
+  {
+   "field_order": [
+    "animation",
+    "caption"
+   ],
+   "fields": {
+    "animation": {
+     "convert": "std::convert::Into::into",
+     "public_type": "InputMediaAnimation",
+     "raw": "        pub animation: InputMediaAnimation => super::input_media::WireInputMediaAnimation\n            => std::convert::Into::into;",
+     "wire_type": "super::input_media::WireInputMediaAnimation"
+    },
+    "caption": {
+     "convert": "rich_identity",
+     "public_type": "Option<RichBlockCaption>",
+     "raw": "        pub caption: Option<RichBlockCaption> => Option<RichBlockCaption> => rich_identity;",
+     "wire_type": "Option<RichBlockCaption>"
+    }
+   },
+   "name": "InputRichBlockAnimation",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockAnimation"
+  },
+  {
+   "field_order": [
+    "audio",
+    "caption"
+   ],
+   "fields": {
+    "audio": {
+     "convert": "std::convert::Into::into",
+     "public_type": "InputMediaAudio",
+     "raw": "        pub audio: InputMediaAudio => super::input_media::WireInputMediaAudio\n            => std::convert::Into::into;",
+     "wire_type": "super::input_media::WireInputMediaAudio"
+    },
+    "caption": {
+     "convert": "rich_identity",
+     "public_type": "Option<RichBlockCaption>",
+     "raw": "        pub caption: Option<RichBlockCaption> => Option<RichBlockCaption> => rich_identity;",
+     "wire_type": "Option<RichBlockCaption>"
+    }
+   },
+   "name": "InputRichBlockAudio",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockAudio"
+  },
+  {
+   "field_order": [
+    "photo",
+    "caption"
+   ],
+   "fields": {
+    "caption": {
+     "convert": "rich_identity",
+     "public_type": "Option<RichBlockCaption>",
+     "raw": "        pub caption: Option<RichBlockCaption> => Option<RichBlockCaption> => rich_identity;",
+     "wire_type": "Option<RichBlockCaption>"
+    },
+    "photo": {
+     "convert": "std::convert::Into::into",
+     "public_type": "InputMediaPhoto",
+     "raw": "        pub photo: InputMediaPhoto => super::input_media::WireInputMediaPhoto\n            => std::convert::Into::into;",
+     "wire_type": "super::input_media::WireInputMediaPhoto"
+    }
+   },
+   "name": "InputRichBlockPhoto",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockPhoto"
+  },
+  {
+   "field_order": [
+    "video",
+    "caption"
+   ],
+   "fields": {
+    "caption": {
+     "convert": "rich_identity",
+     "public_type": "Option<RichBlockCaption>",
+     "raw": "        pub caption: Option<RichBlockCaption> => Option<RichBlockCaption> => rich_identity;",
+     "wire_type": "Option<RichBlockCaption>"
+    },
+    "video": {
+     "convert": "std::convert::Into::into",
+     "public_type": "InputMediaVideo",
+     "raw": "        pub video: InputMediaVideo => super::input_media::WireInputMediaVideo\n            => std::convert::Into::into;",
+     "wire_type": "super::input_media::WireInputMediaVideo"
+    }
+   },
+   "name": "InputRichBlockVideo",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockVideo"
+  },
+  {
+   "field_order": [
+    "voice_note",
+    "caption"
+   ],
+   "fields": {
+    "caption": {
+     "convert": "rich_identity",
+     "public_type": "Option<RichBlockCaption>",
+     "raw": "        pub caption: Option<RichBlockCaption> => Option<RichBlockCaption> => rich_identity;",
+     "wire_type": "Option<RichBlockCaption>"
+    },
+    "voice_note": {
+     "convert": "std::convert::Into::into",
+     "public_type": "InputMediaVoiceNote",
+     "raw": "        pub voice_note: InputMediaVoiceNote => WireInputMediaVoiceNote => std::convert::Into::into;",
+     "wire_type": "WireInputMediaVoiceNote"
+    }
+   },
+   "name": "InputRichBlockVoiceNote",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "",
+   "wire_name": "WireInputRichBlockVoiceNote"
+  },
+  {
+   "field_order": [
+    "text"
+   ],
+   "fields": {
+    "text": {
+     "convert": "rich_identity",
+     "public_type": "RichText",
+     "raw": "        pub text: RichText => RichText => rich_identity;",
+     "wire_type": "RichText"
+    }
+   },
+   "name": "InputRichBlockThinking",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Only valid in `sendRichMessageDraft`.",
+   "wire_name": "WireInputRichBlockThinking"
+  }
+ ]
+}

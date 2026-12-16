@@ -1,0 +1,216 @@
+{
+ "header_blank_after": [
+  0,
+  1
+ ],
+ "header_uses": [
+  "use serde::{Deserialize, Serialize};",
+  "use crate::types::ChatId;"
+ ],
+ "items": [
+  {
+   "field_order": [
+    "id",
+    "kind"
+   ],
+   "fields": {
+    "id": {
+     "blank_before": false,
+     "doc": "A unique identifier for this chat.",
+     "type": "ChatId"
+    },
+    "kind": {
+     "attrs": [
+      "#[serde(flatten)]"
+     ],
+     "blank_before": true,
+     "type": "ChatKind"
+    }
+   },
+   "kind": "struct",
+   "name": "Chat",
+   "official_link": "https://core.telegram.org/bots/api#chat",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Eq, Hash)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "This object represents a chat."
+  },
+  {
+   "attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Eq, Hash)]",
+    "#[serde(untagged)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "doc": "",
+   "kind": "enum",
+   "name": "ChatKind",
+   "variants": [
+    {
+     "payload": "ChatPublic",
+     "variant": "Public"
+    },
+    {
+     "payload": "ChatPrivate",
+     "variant": "Private"
+    }
+   ]
+  },
+  {
+   "field_order": [
+    "title",
+    "kind"
+   ],
+   "fields": {
+    "kind": {
+     "attrs": [
+      "#[serde(flatten)]"
+     ],
+     "blank_before": true,
+     "type": "PublicChatKind"
+    },
+    "title": {
+     "blank_before": false,
+     "doc": "A title, for supergroups, channels and group chats.",
+     "type": "Option<String>"
+    }
+   },
+   "kind": "struct",
+   "name": "ChatPublic",
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Eq, Hash)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  {
+   "field_order": [
+    "username",
+    "first_name",
+    "last_name"
+   ],
+   "fields": {
+    "first_name": {
+     "blank_before": true,
+     "doc": "A first name of the other party in a private chat.",
+     "type": "Option<String>"
+    },
+    "last_name": {
+     "blank_before": true,
+     "doc": "A last name of the other party in a private chat.",
+     "type": "Option<String>"
+    },
+    "username": {
+     "blank_before": false,
+     "doc": "A username, for private chats, supergroups and channels if\navailable.",
+     "type": "Option<String>"
+    }
+   },
+   "kind": "struct",
+   "name": "ChatPrivate",
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Eq, Hash)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(from = \"serde_helper::ChatPrivate\", into = \"serde_helper::ChatPrivate\")]"
+   ],
+   "struct_doc": ""
+  },
+  {
+   "attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Eq, Hash)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(rename_all = \"snake_case\")]",
+    "#[serde(tag = \"type\")]"
+   ],
+   "doc": "",
+   "kind": "enum",
+   "name": "PublicChatKind",
+   "variants": [
+    {
+     "payload": "PublicChatChannel",
+     "variant": "Channel"
+    },
+    {
+     "variant": "Group"
+    },
+    {
+     "payload": "PublicChatSupergroup",
+     "variant": "Supergroup"
+    }
+   ]
+  },
+  {
+   "field_order": [
+    "username"
+   ],
+   "fields": {
+    "username": {
+     "blank_before": false,
+     "doc": "A username, for private chats, supergroups and channels if available.",
+     "type": "Option<String>"
+    }
+   },
+   "kind": "struct",
+   "name": "PublicChatChannel",
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  {
+   "field_order": [
+    "username",
+    "is_forum",
+    "is_direct_messages"
+   ],
+   "fields": {
+    "is_direct_messages": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "`true`, if the chat is the direct messages chat of a channel",
+     "type": "bool"
+    },
+    "is_forum": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "`true`, if the supergroup chat is a forum (has topics enabled).",
+     "type": "bool"
+    },
+    "username": {
+     "blank_before": false,
+     "doc": "A username, for private chats, supergroups and channels if\navailable.",
+     "type": "Option<String>"
+    }
+   },
+   "kind": "struct",
+   "name": "PublicChatSupergroup",
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Eq, Hash)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  }
+ ],
+ "method_docs": {
+  "first_name": "A first name of the other party in a private chat.",
+  "last_name": "A last name of the other party in a private chat.",
+  "title": "A title, for supergroups, channels and group chats.",
+  "username": "A username, for private chats, supergroups and channels if available."
+ }
+}

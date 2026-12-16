@@ -354,6 +354,16 @@ fn resolved_attach_ref_renders_file_part() {
 }
 
 #[test]
+fn unnamed_bytes_file_fails_with_clear_error() {
+    let payload = SendPhoto::new(SendPhotoPhoto::InputFile(InputFile::bytes(
+        "",
+        b"x".to_vec(),
+    )));
+    let err = payload.multipart_body("boundary42").unwrap_err();
+    assert_eq!(err.to_string(), "file has no usable attachment name");
+}
+
+#[test]
 fn nested_unresolved_attach_ref_fails_closed() {
     // String-typed media inside a JSON text part: the collector
     // cannot originate this reference, so it must fail closed
@@ -373,6 +383,120 @@ fn nested_unresolved_attach_ref_fails_closed() {
     );
     let err = payload.multipart_body("boundary42").unwrap_err();
     assert_eq!(err.to_string(), "unresolved attach:// reference");
+}
+"#,
+    )
+    .unwrap();
+    // Differential wire shapes for the 41 lexical wire-parity
+    // incidents: standalone emits one payload with optional
+    // either-or fields where teloxide splits payloads. Pin that
+    // the *wire* JSON for each teloxide variant shape is exactly
+    // reproducible from the standalone payload (API-shape diff,
+    // wire-equivalent), for every incident family.
+    std::fs::write(
+        tests_dir.join("wire_parity.rs"),
+        r#"
+use tba_generated_sdk::*;
+
+#[test]
+fn edit_message_text_wire_matches_teloxide_split_shapes() {
+    let mut chat = EditMessageText::new();
+    chat.chat_id = Some(EditMessageTextChatId::V0(7));
+    chat.message_id = Some(9);
+    chat.text = Some("hi".to_string());
+    assert_eq!(
+        serde_json::to_value(&chat).unwrap(),
+        serde_json::json!({"chat_id": 7, "message_id": 9, "text": "hi"})
+    );
+    let mut inline = EditMessageText::new();
+    inline.inline_message_id = Some("inline".to_string());
+    inline.text = Some("hi".to_string());
+    assert_eq!(
+        serde_json::to_value(&inline).unwrap(),
+        serde_json::json!({"inline_message_id": "inline", "text": "hi"})
+    );
+}
+
+#[test]
+fn edit_message_text_return_decodes_both_teloxide_variants() {
+    let msg: EditMessageTextReturnType = serde_json::from_value(serde_json::json!({
+        "message_id": 9, "date": 1700000000, "chat": {"id": 7, "type": "private"}
+    }))
+    .expect("chat variant decodes as Message");
+    assert!(matches!(msg, EditMessageTextReturnType::Message(_)), "{msg:?}");
+    let tru: EditMessageTextReturnType = serde_json::from_value(serde_json::json!(true))
+        .expect("inline variant decodes as True");
+    assert!(matches!(tru, EditMessageTextReturnType::V1(True)), "{tru:?}");
+    assert!(serde_json::from_value::<EditMessageTextReturnType>(serde_json::json!(false)).is_err());
+}
+
+#[test]
+fn edit_message_caption_wire_matches_teloxide_split_shapes() {
+    let mut chat = EditMessageCaption::new();
+    chat.chat_id = Some(EditMessageCaptionChatId::V0(7));
+    chat.message_id = Some(9);
+    chat.caption = Some("cap".to_string());
+    assert_eq!(
+        serde_json::to_value(&chat).unwrap(),
+        serde_json::json!({"chat_id": 7, "message_id": 9, "caption": "cap"})
+    );
+    let mut inline = EditMessageCaption::new();
+    inline.inline_message_id = Some("inline".to_string());
+    inline.caption = Some("cap".to_string());
+    assert_eq!(
+        serde_json::to_value(&inline).unwrap(),
+        serde_json::json!({"inline_message_id": "inline", "caption": "cap"})
+    );
+}
+
+#[test]
+fn get_game_high_scores_wire_matches_target_message_shapes() {
+    let mut common = GetGameHighScores::new(42);
+    common.chat_id = Some(7);
+    common.message_id = Some(9);
+    assert_eq!(
+        serde_json::to_value(&common).unwrap(),
+        serde_json::json!({"user_id": 42, "chat_id": 7, "message_id": 9})
+    );
+    let mut inline = GetGameHighScores::new(42);
+    inline.inline_message_id = Some("inline".to_string());
+    assert_eq!(
+        serde_json::to_value(&inline).unwrap(),
+        serde_json::json!({"user_id": 42, "inline_message_id": "inline"})
+    );
+}
+
+#[test]
+fn send_gift_wire_matches_teloxide_split_shapes() {
+    let mut by_user = SendGift::new("gift1".to_string());
+    by_user.user_id = Some(42);
+    assert_eq!(
+        serde_json::to_value(&by_user).unwrap(),
+        serde_json::json!({"user_id": 42, "gift_id": "gift1"})
+    );
+    let mut by_chat = SendGift::new("gift1".to_string());
+    by_chat.chat_id = Some(SendGiftChatId::V0(7));
+    assert_eq!(
+        serde_json::to_value(&by_chat).unwrap(),
+        serde_json::json!({"chat_id": 7, "gift_id": "gift1"})
+    );
+}
+
+#[test]
+fn set_game_score_wire_matches_teloxide_split_shapes() {
+    let mut chat = SetGameScore::new(42, 100);
+    chat.chat_id = Some(7);
+    chat.message_id = Some(9);
+    assert_eq!(
+        serde_json::to_value(&chat).unwrap(),
+        serde_json::json!({"user_id": 42, "score": 100, "chat_id": 7, "message_id": 9})
+    );
+    let mut inline = SetGameScore::new(42, 100);
+    inline.inline_message_id = Some("inline".to_string());
+    assert_eq!(
+        serde_json::to_value(&inline).unwrap(),
+        serde_json::json!({"user_id": 42, "score": 100, "inline_message_id": "inline"})
+    );
 }
 "#,
     )

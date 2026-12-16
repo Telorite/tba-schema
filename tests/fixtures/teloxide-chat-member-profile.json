@@ -1,0 +1,523 @@
+{
+ "header_blank_after": [
+  0,
+  1,
+  2
+ ],
+ "header_uses": [
+  "use std::ops::Deref;",
+  "use serde::{Deserialize, Serialize};",
+  "use crate::types::{UntilDate, User};"
+ ],
+ "impl_blocks": [
+  {
+   "for_type": "ChatMember",
+   "text": "/// This allows calling [`ChatMemberKind`]'s methods directly on [`ChatMember`].\n///\n/// ```no_run\n/// use teloxide_core::types::ChatMember;\n///\n/// let member: ChatMember = todo!();\n///\n/// let _ = member.status();\n/// let _ = member.kind.status();\n/// ```\nimpl Deref for ChatMember {\n    type Target = ChatMemberKind;\n\n    fn deref(&self) -> &Self::Target {\n        &self.kind\n    }\n}"
+  },
+  {
+   "for_type": "ChatMemberKind",
+   "text": "/// Simple methods for checking a user status.\nimpl ChatMemberKind {\n    /// Returns chat member status.\n    #[must_use]\n    pub fn status(&self) -> ChatMemberStatus {\n        match self {\n            ChatMemberKind::Owner(_) => ChatMemberStatus::Owner,\n            ChatMemberKind::Administrator(_) => ChatMemberStatus::Administrator,\n            ChatMemberKind::Member(_) => ChatMemberStatus::Member,\n            ChatMemberKind::Restricted(_) => ChatMemberStatus::Restricted,\n            ChatMemberKind::Left => ChatMemberStatus::Left,\n            ChatMemberKind::Banned(_) => ChatMemberStatus::Banned,\n        }\n    }\n\n    /// Returns `true` if the user is the [owner] of the given chat.\n    ///\n    /// [owner]: ChatMemberKind::Owner\n    #[must_use]\n    pub fn is_owner(&self) -> bool {\n        matches!(self, Self::Owner { .. })\n    }\n\n    /// Returns `true` if the user is an [administrator] of the given chat.\n    ///\n    /// [administrator]: ChatMemberKind::Administrator\n    ///\n    /// **Note**: this function **doesn't** return `true` if the user is the\n    /// owner of the given chat. See also: [`is_privileged`].\n    ///\n    /// [`is_privileged`]: ChatMemberKind::is_privileged\n    #[must_use]\n    pub fn is_administrator(&self) -> bool {\n        matches!(self, Self::Administrator { .. })\n    }\n\n    /// Returns `true` if the user is a common [member] of the given chat.\n    ///\n    /// \u26a0\ufe0f Don't confuse this with [`is_present`]. This method merely checks\n    /// for [`ChatMemberKind::Member`] variant which is not enough to determine\n    /// if the user is joinned to the chat. Use [`is_present`] for that instead.\n    ///\n    /// [member]: ChatMemberKind::Member\n    /// [`is_present`]: ChatMemberKind::is_present\n    #[must_use]\n    pub fn is_member(&self) -> bool {\n        matches!(self, Self::Member { .. })\n    }\n\n    /// Returns `true` if the user is [restricted] in the given chat.\n    ///\n    /// [restricted]: ChatMemberKind::Restricted\n    #[must_use]\n    pub fn is_restricted(&self) -> bool {\n        matches!(self, Self::Restricted { .. })\n    }\n\n    /// Returns `true` if the user [left] the given chat.\n    ///\n    /// \u26a0\ufe0f Don't confuse this with [`is_present`]. This method merely checks\n    /// for [`ChatMemberKind::Left`] variant which is not enough to determine\n    /// if the user is joinned to the chat. Use [`is_present`] for that instead.\n    ///\n    /// [left]: ChatMemberKind::Left\n    /// [`is_present`]: ChatMemberKind::is_present\n    #[must_use]\n    pub fn is_left(&self) -> bool {\n        matches!(self, Self::Left { .. })\n    }\n\n    /// Returns `true` if the user is [banned] in the given chat.\n    ///\n    /// [banned]: ChatMemberKind::Banned\n    #[must_use]\n    pub fn is_banned(&self) -> bool {\n        matches!(self, Self::Banned { .. })\n    }\n}"
+  },
+  {
+   "for_type": "ChatMemberKind",
+   "text": "/// Compound methods for checking a user status.\nimpl ChatMemberKind {\n    /// Returns `true` if the user is privileged in the given chat. i.e. if the\n    /// user is either the [owner] or an [administrator] in the given chat.\n    ///\n    /// [owner]: ChatMemberKind::Owner\n    /// [administrator]: ChatMemberKind::Administrator\n    #[must_use]\n    pub fn is_privileged(&self) -> bool {\n        self.is_administrator() || self.is_owner()\n    }\n\n    /// Returns `true` if the user is currently present in the chat. i.e. if the\n    /// user **hasn't** [left] or been [banned]. It also returns `false` if the\n    /// user left the chat, but was [restricted].\n    ///\n    /// [left]: ChatMemberKind::Left\n    /// [banned]: ChatMemberKind::Banned\n    /// [restricted]: ChatMemberKind::Restricted\n    #[must_use]\n    pub fn is_present(&self) -> bool {\n        let is_restricted_non_member =\n            matches!(self, Self::Restricted(Restricted { is_member: false, .. }));\n\n        !(self.is_left() || self.is_banned() || is_restricted_non_member)\n    }\n}"
+  },
+  {
+   "for_type": "ChatMemberKind",
+   "text": "impl ChatMemberKind {\n    /// Getter for [`Administrator::custom_title`] and [`Owner::custom_title`]\n    /// fields.\n    #[must_use]\n    pub fn custom_title(&self) -> Option<&str> {\n        match &self {\n            Self::Administrator(Administrator { custom_title, .. })\n            | Self::Owner(Owner { custom_title, .. }) => custom_title.as_deref(),\n            Self::Member(_) | Self::Restricted(_) | Self::Left | Self::Banned(_) => None,\n        }\n    }\n\n    /// Returns `true` if the user's presence in the chat is hidden.\n    ///\n    /// I.e. returns `true` if the user is the owner of the chat or an\n    /// administrator in the chat and has the [`can_manage_chat`] privilege.\n    /// Returns `false` otherwise.\n    ///\n    /// [`can_manage_chat`]: Administrator::can_manage_chat\n    #[must_use]\n    pub fn is_anonymous(&self) -> bool {\n        match self {\n            Self::Owner(Owner { is_anonymous, .. })\n            | Self::Administrator(Administrator { is_anonymous, .. }) => *is_anonymous,\n            Self::Member(_) | Self::Restricted(_) | Self::Left | Self::Banned(_) => false,\n        }\n    }\n\n    /// Getter for [`Restricted::until_date`], [`Banned::until_date`] and\n    /// [`Member::until_date`] fields.\n    #[must_use]\n    pub fn until_date(&self) -> Option<UntilDate> {\n        match &self {\n            Self::Owner(_)\n            | Self::Administrator(_)\n            | Self::Member(Member { until_date: None, .. })\n            | Self::Left => None,\n            Self::Restricted(Restricted { until_date, .. })\n            | Self::Member(Member { until_date: Some(until_date), .. })\n            | Self::Banned(Banned { until_date, .. }) => Some(*until_date),\n        }\n    }\n}"
+  },
+  {
+   "for_type": "ChatMemberKind",
+   "text": "/// Methods for checking admin privileges.\nimpl ChatMemberKind {\n    /// Returns `true` if the user is an administrator in the given chat and the\n    /// bot is allowed to edit administrator privileges of that user.\n    #[must_use]\n    pub fn can_be_edited(&self) -> bool {\n        match self {\n            Self::Administrator(Administrator { can_be_edited, .. }) => *can_be_edited,\n            // Owner can't ever be edited by any bot.\n            Self::Owner(_)\n            | Self::Member(_)\n            | Self::Restricted(_)\n            | Self::Left\n            | Self::Banned(_) => false,\n        }\n    }\n\n    /// Returns `true` if the user can access the chat event log, chat\n    /// statistics, message statistics in channels, see channel members, see\n    /// anonymous administrators in supergroups and ignore slow mode. Implied by\n    /// any other administrator privilege.\n    ///\n    /// I.e. returns `true` if the user\n    /// - is the owner of the chat\n    /// - is an administrator in the given chat and has [`can_manage_chat`]\n    ///   privilege.\n    ///\n    /// Returns `false` otherwise.\n    ///\n    /// [`can_manage_chat`]: Administrator::can_manage_chat\n    #[must_use]\n    pub fn can_manage_chat(&self) -> bool {\n        match self {\n            Self::Owner(_) => true,\n            Self::Administrator(Administrator { can_manage_chat, .. }) => *can_manage_chat,\n            Self::Member(_) | Self::Restricted(_) | Self::Left | Self::Banned(_) => false,\n        }\n    }\n\n    /// Returns `true` if the user can post in the channel, channels only.\n    ///\n    /// I.e. returns `true` if the user\n    /// - is the owner of the chat (even if the chat is not a channel)\n    /// - is an administrator in the given chat and has [`can_post_messages`]\n    ///   privilege.\n    ///\n    /// Returns `false` otherwise.\n    ///\n    /// [`can_post_messages`]: Administrator::can_post_messages\n    #[must_use]\n    pub fn can_post_messages(&self) -> bool {\n        match self {\n            Self::Owner(_) => true,\n            Self::Administrator(Administrator { can_post_messages, .. }) => *can_post_messages,\n            Self::Member(_) | Self::Restricted(_) | Self::Left | Self::Banned(_) => false,\n        }\n    }\n\n    /// Returns `true` if the user can edit messages of other users and can pin\n    /// messages, channels only.\n    ///\n    /// I.e. returns `true` if the user\n    /// - is the owner of the chat (even if the chat is not a channel)\n    /// - is an administrator in the given chat and has the\n    ///   [`can_edit_messages`] privilege.\n    ///\n    /// Returns `false` otherwise.\n    ///\n    /// [`can_edit_messages`]: Administrator::can_edit_messages\n    #[must_use]\n    pub fn can_edit_messages(&self) -> bool {\n        match self {\n            Self::Owner(_) => true,\n            Self::Administrator(Administrator { can_edit_messages, .. }) => *can_edit_messages,\n            Self::Member(_) | Self::Restricted(_) | Self::Left | Self::Banned(_) => false,\n        }\n    }\n\n    /// Returns `true` if the user can delete messages of other users.\n    ///\n    /// I.e. returns `true` if the user\n    /// - is the owner of the chat\n    /// - is an administrator in the given chat and has the\n    ///   [`can_delete_messages`] privilege.\n    ///\n    /// Returns `false` otherwise.\n    ///\n    /// [`can_delete_messages`]: Administrator::can_delete_messages\n    #[must_use]\n    pub fn can_delete_messages(&self) -> bool {\n        match self {\n            Self::Owner(_) => true,\n            Self::Administrator(Administrator { can_delete_messages, .. }) => *can_delete_messages,\n            Self::Member(_) | Self::Restricted(_) | Self::Left | Self::Banned(_) => false,\n        }\n    }\n\n    /// Returns `true` if the administrator can post stories to the chat.\n    ///\n    /// I.e. returns `true` if the user\n    /// - is the owner of the chat (even if the chat is not a channel)\n    /// - is an administrator in the given chat and has [`can_post_stories`]\n    ///   privilege.\n    ///\n    /// Returns `false` otherwise.\n    ///\n    /// [`can_post_stories`]: Administrator::can_post_stories\n    #[must_use]\n    pub fn can_post_stories(&self) -> bool {\n        match self {\n            Self::Owner(_) => true,\n            Self::Administrator(Administrator { can_post_stories, .. }) => *can_post_stories,\n            Self::Member(_) | Self::Restricted(_) | Self::Left | Self::Banned(_) => false,\n        }\n    }\n\n    /// Returns `true` if the administrator can edit stories posted by other\n    /// users.\n    ///\n    /// I.e. returns `true` if the user\n    /// - is the owner of the chat (even if the chat is not a channel)\n    /// - is an administrator in the given chat and has the [`can_edit_stories`]\n    ///   privilege.\n    ///\n    /// Returns `false` otherwise.\n    ///\n    /// [`can_edit_stories`]: Administrator::can_edit_stories\n    #[must_use]\n    pub fn can_edit_stories(&self) -> bool {\n        match self {\n            Self::Owner(_) => true,\n            Self::Administrator(Administrator { can_edit_stories, .. }) => *can_edit_stories,\n            Self::Member(_) | Self::Restricted(_) | Self::Left | Self::Banned(_) => false,\n        }\n    }\n\n    /// Returns `true` if the administrator can delete stories posted by other\n    /// users.\n    ///\n    /// I.e. returns `true` if the user\n    /// - is the owner of the chat\n    /// - is an administrator in the given chat and has the\n    ///   [`can_delete_stories`] privilege.\n    ///\n    /// Returns `false` otherwise.\n    ///\n    /// [`can_delete_stories`]: Administrator::can_delete_stories\n    #[must_use]\n    pub fn can_delete_stories(&self) -> bool {\n        match self {\n            Self::Owner(_) => true,\n            Self::Administrator(Administrator { can_delete_stories, .. }) => *can_delete_stories,\n            Self::Member(_) | Self::Restricted(_) | Self::Left | Self::Banned(_) => false,\n        }\n    }\n\n    /// Returns `true` if the user can manage video chats.\n    ///\n    /// I.e. returns `true` if the user\n    /// - is the owner of the chat\n    /// - is an administrator in the given chat and has the\n    ///   [`can_manage_video_chats`] privilege.\n    ///\n    /// Returns `false` otherwise.\n    ///\n    /// [`can_manage_video_chats`]: Administrator::can_manage_video_chats\n    #[must_use]\n    pub fn can_manage_video_chats(&self) -> bool {\n        match self {\n            Self::Owner(_) => true,\n            Self::Administrator(Administrator { can_manage_video_chats, .. }) => {\n                *can_manage_video_chats\n            }\n            Self::Member(_) | Self::Restricted(_) | Self::Left | Self::Banned(_) => false,\n        }\n    }\n\n    /// Returns `true` if the user can restrict, ban or unban chat members.\n    ///\n    /// I.e. returns `true` if the user\n    /// - is the owner of the chat\n    /// - is an administrator in the given chat and has the\n    ///   [`can_restrict_members`] privilege.\n    ///\n    /// Returns `false` otherwise.\n    ///\n    /// [`can_restrict_members`]: Administrator::can_restrict_members\n    #[must_use]\n    pub fn can_restrict_members(&self) -> bool {\n        match self {\n            Self::Owner(_) => true,\n            Self::Administrator(Administrator { can_restrict_members, .. }) => {\n                *can_restrict_members\n            }\n            Self::Member(_) | Self::Restricted(_) | Self::Left | Self::Banned(_) => false,\n        }\n    }\n\n    /// Returns `true` if the user can add new administrators with a subset of\n    /// his own privileges or demote administrators that he has promoted,\n    /// directly or indirectly (promoted by administrators that were appointed\n    /// by the user).\n    ///\n    /// I.e. returns `true` if the user\n    /// - is the owner of the chat (even if the chat is not a channel)\n    /// - is an administrator in the given chat and has the\n    ///   [`can_promote_members`] privilege.\n    ///\n    /// Returns `false` otherwise.\n    ///\n    /// [`can_promote_members`]: Administrator::can_promote_members\n    #[must_use]\n    pub fn can_promote_members(&self) -> bool {\n        match self {\n            Self::Owner(_) => true,\n            Self::Administrator(Administrator { can_promote_members, .. }) => *can_promote_members,\n            Self::Member(_) | Self::Restricted(_) | Self::Left | Self::Banned(_) => false,\n        }\n    }\n}"
+  },
+  {
+   "for_type": "ChatMemberStatus",
+   "text": "/// Simple methods for checking a user status.\nimpl ChatMemberStatus {\n    /// Returns `true` if the user is the [owner] of the given chat.\n    ///\n    /// [owner]: ChatMemberKind::Owner\n    #[must_use]\n    pub fn is_owner(&self) -> bool {\n        matches!(self, Self::Owner { .. })\n    }\n\n    /// Returns `true` if the user is an [administrator] of the given chat.\n    ///\n    /// [administrator]: ChatMemberKind::Administrator\n    ///\n    /// **Note**: this function **doesn't** return `true` if the user is the\n    /// owner of the given chat. See also: [`is_privileged`].\n    ///\n    /// [`is_privileged`]: ChatMemberKind::is_privileged\n    #[must_use]\n    pub fn is_administrator(&self) -> bool {\n        matches!(self, Self::Administrator { .. })\n    }\n\n    /// Returns `true` if the user is a common [member] of the given chat.\n    ///\n    /// \u26a0\ufe0f Don't confuse this with [`is_present`]. This method merely checks\n    /// for [`ChatMemberStatus::Member`] variant which is not enough to\n    /// determine if the user is joinned to the chat. Use [`is_present`] for\n    /// that instead.\n    ///\n    /// [member]: ChatMemberKind::Member\n    /// [`is_present`]: ChatMemberKind::is_present\n    #[must_use]\n    pub fn is_member(&self) -> bool {\n        matches!(self, Self::Member { .. })\n    }\n\n    /// Returns `true` if the user is [restricted] in the given chat.\n    ///\n    /// [restricted]: ChatMemberKind::Restricted\n    #[must_use]\n    pub fn is_restricted(&self) -> bool {\n        matches!(self, Self::Restricted { .. })\n    }\n\n    /// Returns `true` if the user [left] the given chat.\n    ///\n    /// \u26a0\ufe0f Don't confuse this with [`is_present`]. This method merely checks\n    /// for [`ChatMemberStatus::Left`] variant which is not enough to determine\n    /// if the user is joinned to the chat. Use [`is_present`] for that instead.\n    ///\n    /// [left]: ChatMemberKind::Left\n    /// [`is_present`]: ChatMemberKind::is_present\n    #[must_use]\n    pub fn is_left(&self) -> bool {\n        matches!(self, Self::Left { .. })\n    }\n\n    /// Returns `true` if the user is [banned] in the given chat.\n    ///\n    /// [banned]: ChatMemberKind::Banned\n    #[must_use]\n    pub fn is_banned(&self) -> bool {\n        matches!(self, Self::Banned { .. })\n    }\n}"
+  },
+  {
+   "for_type": "ChatMemberStatus",
+   "text": "/// Compound methods for checking a user status.\nimpl ChatMemberStatus {\n    /// Returns `true` if the user is privileged in the given chat. i.e. if the\n    /// user is either the [owner] or an [administrator] in the given chat.\n    ///\n    /// [owner]: ChatMemberKind::Owner\n    /// [administrator]: ChatMemberKind::Administrator\n    #[must_use]\n    pub fn is_privileged(&self) -> bool {\n        self.is_administrator() || self.is_owner()\n    }\n}"
+  }
+ ],
+ "items": [
+  {
+   "field_order": [
+    "user",
+    "kind"
+   ],
+   "fields": {
+    "kind": {
+     "attrs": [
+      "#[serde(flatten)]"
+     ],
+     "blank_before": true,
+     "doc": "The member's status in the chat.",
+     "type": "ChatMemberKind"
+    },
+    "user": {
+     "blank_before": false,
+     "doc": "Information about the user.",
+     "type": "User"
+    }
+   },
+   "kind": "struct",
+   "name": "ChatMember",
+   "official_link": "https://core.telegram.org/bots/api#chatmember",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "This object contains information about one member of the chat."
+  },
+  {
+   "attrs": [
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(rename_all = \"snake_case\")]",
+    "#[serde(tag = \"status\")]"
+   ],
+   "doc": "",
+   "kind": "enum",
+   "name": "ChatMemberKind",
+   "variants": [
+    {
+     "attrs": [
+      "#[serde(rename = \"creator\")]"
+     ],
+     "payload": "Owner",
+     "variant": "Owner"
+    },
+    {
+     "payload": "Administrator",
+     "variant": "Administrator"
+    },
+    {
+     "payload": "Member",
+     "variant": "Member"
+    },
+    {
+     "payload": "Restricted",
+     "variant": "Restricted"
+    },
+    {
+     "variant": "Left"
+    },
+    {
+     "attrs": [
+      "#[serde(rename = \"kicked\")]"
+     ],
+     "payload": "Banned",
+     "variant": "Banned"
+    }
+   ]
+  },
+  {
+   "field_order": [
+    "custom_title",
+    "is_anonymous"
+   ],
+   "fields": {
+    "custom_title": {
+     "blank_before": false,
+     "doc": "Custom title for this user.",
+     "type": "Option<String>"
+    },
+    "is_anonymous": {
+     "blank_before": true,
+     "doc": "True, if the user's presence in the chat is hidden",
+     "type": "bool"
+    }
+   },
+   "kind": "struct",
+   "name": "Owner",
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Owner of the group. This struct is part of the [`ChatMemberKind`] enum."
+  },
+  {
+   "field_order": [
+    "custom_title",
+    "is_anonymous",
+    "can_be_edited",
+    "can_manage_chat",
+    "can_change_info",
+    "can_post_messages",
+    "can_edit_messages",
+    "can_delete_messages",
+    "can_post_stories",
+    "can_edit_stories",
+    "can_delete_stories",
+    "can_manage_video_chats",
+    "can_invite_users",
+    "can_restrict_members",
+    "can_pin_messages",
+    "can_manage_topics",
+    "can_manage_tags",
+    "can_manage_direct_messages",
+    "can_send_welcome_messages",
+    "can_promote_members"
+   ],
+   "fields": {
+    "can_be_edited": {
+     "blank_before": true,
+     "doc": "`true` if the bot is allowed to edit administrator privileges of that\nuser.",
+     "type": "bool"
+    },
+    "can_change_info": {
+     "blank_before": true,
+     "doc": "`true` if the administrator can change the chat title, photo and other\nsettings.",
+     "type": "bool"
+    },
+    "can_delete_messages": {
+     "blank_before": true,
+     "doc": "`true` if the administrator can delete messages of other users.",
+     "type": "bool"
+    },
+    "can_delete_stories": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": true,
+     "doc": "`true` if the administrator can delete stories posted by other users.",
+     "type": "bool"
+    },
+    "can_edit_messages": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": true,
+     "doc": "`true` if the administrator can edit messages of other users and can pin\nmessages, channels only.",
+     "type": "bool"
+    },
+    "can_edit_stories": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": true,
+     "doc": "`true` if the administrator can edit stories posted by other users.",
+     "type": "bool"
+    },
+    "can_invite_users": {
+     "blank_before": true,
+     "doc": "`true` if the administrator can invite new users to the chat.",
+     "type": "bool"
+    },
+    "can_manage_chat": {
+     "blank_before": true,
+     "doc": "`true` if the administrator can access the chat event log, chat\nstatistics, message statistics in channels, see channel members, see\nanonymous administrators in supergroups and ignore slow mode. Implied by\nany other administrator privilege",
+     "type": "bool"
+    },
+    "can_manage_direct_messages": {
+     "blank_before": true,
+     "doc": "`true`, if the administrator can manage direct messages of the channel\nand decline suggested posts; for channels only\n\n`None` means Telegram did not send the channel-only field.\n\n```compile_fail,E0308\nuse teloxide_core::types::Administrator;\nfn old(admin: &Administrator) -> bool { admin.can_manage_direct_messages }\n```\n\n```\nuse teloxide_core::types::Administrator;\nfn migrated(admin: &Administrator) -> bool {\n    admin.can_manage_direct_messages.unwrap_or(false)\n}\n```",
+     "type": "Option<bool>"
+    },
+    "can_manage_tags": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": true,
+     "doc": "`true`, if the administrator can edit the tags of regular members; for\ngroups and supergroups only.",
+     "type": "bool"
+    },
+    "can_manage_topics": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": true,
+     "doc": "`true`, if the user is allowed to create, rename, close, and reopen\nforum topics; supergroups only",
+     "type": "bool"
+    },
+    "can_manage_video_chats": {
+     "blank_before": true,
+     "doc": "`true` if the administrator can manage video chats.",
+     "type": "bool"
+    },
+    "can_pin_messages": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": true,
+     "doc": "`true` if the administrator can pin messages, supergroups only.",
+     "type": "bool"
+    },
+    "can_post_messages": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": true,
+     "doc": "`true` if the administrator can post in the channel, channels only.",
+     "type": "bool"
+    },
+    "can_post_stories": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": true,
+     "doc": "`true` if the administrator can post stories to the chat.",
+     "type": "bool"
+    },
+    "can_promote_members": {
+     "blank_before": true,
+     "doc": "`true` if the administrator can add new administrators with a subset of\nhis own privileges or demote administrators that he has promoted,\ndirectly or indirectly (promoted by administrators that were appointed\nby the user).",
+     "type": "bool"
+    },
+    "can_restrict_members": {
+     "blank_before": true,
+     "doc": "`true` if the administrator can restrict, ban or unban chat members.",
+     "type": "bool"
+    },
+    "can_send_welcome_messages": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": true,
+     "doc": "`true`, if the administrator can send welcome messages; groups and\nsupergroups only.",
+     "type": "bool"
+    },
+    "custom_title": {
+     "blank_before": false,
+     "doc": "Custom title for this user.",
+     "type": "Option<String>"
+    },
+    "is_anonymous": {
+     "blank_before": true,
+     "doc": "`true` if the user's presence in the chat is hidden",
+     "type": "bool"
+    }
+   },
+   "kind": "struct",
+   "name": "Administrator",
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Administrator of the group. This struct is part of the [`ChatMemberKind`]\nenum."
+  },
+  {
+   "field_order": [
+    "until_date",
+    "tag"
+   ],
+   "fields": {
+    "tag": {
+     "blank_before": true,
+     "doc": "Tag of the member.",
+     "type": "Option<String>"
+    },
+    "until_date": {
+     "blank_before": false,
+     "doc": "Date when the user's subscription will expire",
+     "type": "Option<UntilDate>"
+    }
+   },
+   "kind": "struct",
+   "name": "Member",
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a chat member that has no additional privileges or restrictions.\nThis struct is part of the [`ChatMemberKind`] enum."
+  },
+  {
+   "field_order": [
+    "until_date",
+    "is_member",
+    "can_send_messages",
+    "can_send_audios",
+    "can_send_documents",
+    "can_send_photos",
+    "can_send_videos",
+    "can_send_video_notes",
+    "can_send_voice_notes",
+    "can_send_other_messages",
+    "can_add_web_page_previews",
+    "can_change_info",
+    "can_invite_users",
+    "can_pin_messages",
+    "can_manage_topics",
+    "can_send_polls",
+    "can_react_to_messages",
+    "can_edit_tag",
+    "tag"
+   ],
+   "fields": {
+    "can_add_web_page_previews": {
+     "blank_before": true,
+     "doc": "`true` if the user is allowed to add web page previews to their\nmessages.",
+     "type": "bool"
+    },
+    "can_change_info": {
+     "blank_before": true,
+     "doc": "`true` if the user is allowed to change the chat title, photo\nand other settings.",
+     "type": "bool"
+    },
+    "can_edit_tag": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": true,
+     "doc": "`true`, if the user is allowed to edit their own tag.",
+     "type": "bool"
+    },
+    "can_invite_users": {
+     "blank_before": true,
+     "doc": "`true` if the user is allowed to invite new users to the chat.",
+     "type": "bool"
+    },
+    "can_manage_topics": {
+     "blank_before": true,
+     "doc": "`true`, if the user is allowed to create, rename, close, and reopen\nforum topics",
+     "type": "bool"
+    },
+    "can_pin_messages": {
+     "blank_before": true,
+     "doc": "`true` if the user is allowed to pin messages.",
+     "type": "bool"
+    },
+    "can_react_to_messages": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": true,
+     "doc": "`true`, if the user is allowed to react to messages.",
+     "type": "bool"
+    },
+    "can_send_audios": {
+     "blank_before": true,
+     "doc": "`true` if the user can send audios.",
+     "type": "bool"
+    },
+    "can_send_documents": {
+     "blank_before": true,
+     "doc": "`true` if the user can send documents.",
+     "type": "bool"
+    },
+    "can_send_messages": {
+     "blank_before": true,
+     "doc": "`true` if the user can send text messages, contacts, locations and\nvenues.",
+     "type": "bool"
+    },
+    "can_send_other_messages": {
+     "blank_before": true,
+     "doc": "`true` if the user is allowed to send animations, games, stickers,\nwidgets and use inline bots.",
+     "type": "bool"
+    },
+    "can_send_photos": {
+     "blank_before": true,
+     "doc": "`true` if the user can send photos.",
+     "type": "bool"
+    },
+    "can_send_polls": {
+     "blank_before": true,
+     "doc": "`true` if the user is allowed to send polls.",
+     "type": "bool"
+    },
+    "can_send_video_notes": {
+     "blank_before": true,
+     "doc": "`true` if the user can send video notes.",
+     "type": "bool"
+    },
+    "can_send_videos": {
+     "blank_before": true,
+     "doc": "`true` if the user can send videos.",
+     "type": "bool"
+    },
+    "can_send_voice_notes": {
+     "blank_before": true,
+     "doc": "`true` if the user can send voice notes.",
+     "type": "bool"
+    },
+    "is_member": {
+     "blank_before": true,
+     "doc": "`true` if the user is a member of the chat at the moment of the request.",
+     "type": "bool"
+    },
+    "tag": {
+     "blank_before": true,
+     "doc": "Tag of the member.",
+     "type": "Option<String>"
+    },
+    "until_date": {
+     "blank_before": false,
+     "doc": "Date when restrictions will be lifted for this user.",
+     "type": "UntilDate"
+    }
+   },
+   "kind": "struct",
+   "name": "Restricted",
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "User, restricted in the group. This struct is part of the [`ChatMemberKind`]\nenum."
+  },
+  {
+   "field_order": [
+    "until_date"
+   ],
+   "fields": {
+    "until_date": {
+     "blank_before": false,
+     "doc": "Date when restrictions will be lifted for this user.",
+     "type": "UntilDate"
+    }
+   },
+   "kind": "struct",
+   "name": "Banned",
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "User that was banned in the chat and can't return to it or view chat\nmessages. This struct is part of the [`ChatMemberKind`] enum."
+  },
+  {
+   "attrs": [
+    "#[derive(Copy, Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[serde(rename_all = \"snake_case\")]"
+   ],
+   "doc": "",
+   "kind": "enum",
+   "name": "ChatMemberStatus",
+   "variants": [
+    {
+     "attrs": [
+      "#[serde(rename = \"creator\")]"
+     ],
+     "variant": "Owner"
+    },
+    {
+     "variant": "Administrator"
+    },
+    {
+     "variant": "Member"
+    },
+    {
+     "variant": "Restricted"
+    },
+    {
+     "variant": "Left"
+    },
+    {
+     "attrs": [
+      "#[serde(rename = \"kicked\")]"
+     ],
+     "variant": "Banned"
+    }
+   ]
+  }
+ ]
+}

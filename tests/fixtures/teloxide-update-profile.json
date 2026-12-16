@@ -1,0 +1,634 @@
+{
+ "header_blank_after": [
+  2,
+  4
+ ],
+ "header_uses": [
+  "#![allow(clippy::large_enum_variant)]",
+  "use serde::{\n    de::{Error as _, IgnoredAny, MapAccess, Visitor},\n    ser::Error as _,\n    Deserialize, Deserializer as _, Serialize, Serializer,\n};",
+  "use serde_json::{value::RawValue, Value};",
+  "use super::update_policy::{self, StoredUpdateAction, StoredUpdateWireKind, UpdateIdState};",
+  "use crate::types::{\n    BotSubscriptionUpdated, BusinessConnection, BusinessMessagesDeleted, CallbackQuery, Chat,\n    ChatBoostRemoved, ChatBoostUpdated, ChatJoinRequest, ChatMemberUpdated, ChosenInlineResult,\n    InlineQuery, ManagedBotUpdated, Message, MessageGenerationStopped, MessageReactionCountUpdated,\n    MessageReactionUpdated, PaidMediaPurchased, Poll, PollAnswer, PreCheckoutQuery,\n    SharedWidgetQuery, ShippingQuery, UniqueJsonValue, User, WidgetQuery,\n};"
+ ],
+ "segments": [
+  {
+   "blank_before": false,
+   "field_order": [
+    "id",
+    "kind"
+   ],
+   "fields": {
+    "id": {
+     "attrs": [
+      "#[serde(rename = \"update_id\")]"
+     ],
+     "blank_before": false,
+     "doc": "The update\u2018s unique identifier. Update identifiers start from a certain\npositive number and increase sequentially. This ID becomes especially\nhandy if you\u2019re using webhooks, since it allows you to ignore\nrepeated updates or to restore the correct update sequence, should\nthey get out of order. If there are no new updates for at least a\nweek, then identifier of the next update will be chosen randomly\ninstead of sequentially.",
+     "is_pub": true,
+     "type": "UpdateId"
+    },
+    "kind": {
+     "attrs": [
+      "#[serde(flatten)]"
+     ],
+     "blank_before": true,
+     "is_pub": true,
+     "type": "UpdateKind"
+    }
+   },
+   "is_pub": true,
+   "kind": "struct",
+   "lifetime": "",
+   "name": "Update",
+   "official_link": "https://core.telegram.org/bots/api#update",
+   "prefix": [
+    "/// This [object] represents an incoming update.",
+    "///",
+    "/// [The official docs](https://core.telegram.org/bots/api#update).",
+    "///",
+    "/// [object]: https://core.telegram.org/bots/api#available-types",
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize)]"
+   ],
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize)]"
+   ],
+   "struct_doc": "This [object] represents an incoming update.\n\n\n[object]: https://core.telegram.org/bots/api#available-types",
+   "trailing_comments": []
+  },
+  {
+   "blank_before": true,
+   "kind": "raw",
+   "name": "unknown",
+   "prefix": [],
+   "text": "impl<'de> Deserialize<'de> for Update {\n    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>\n    where\n        D: serde::Deserializer<'de>,\n    {\n        struct UpdateVisitor;\n\n        impl<'de> Visitor<'de> for UpdateVisitor {\n            type Value = Update;\n\n            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {\n                formatter.write_str(\"an update object with one valid update_id\")\n            }\n\n            fn visit_map<A>(self, mut map: A) -> Result<Self::Value, A::Error>\n            where\n                A: MapAccess<'de>,\n            {\n                let mut id_state = UpdateIdState::Missing;\n                let mut fields = serde_json::Map::new();\n                while let Some(key) = map.next_key::<String>()? {\n                    if key == \"update_id\" {\n                        if !update_policy::update_id_may_be_set(id_state) {\n                            return Err(A::Error::custom(\"duplicate decoded JSON object key\"));\n                        }\n                        let id = map.next_value::<UpdateId>()?;\n                        id_state = update_policy::observe_update_id(id_state, id.0);\n                    } else {\n                        if fields.contains_key(&key) {\n                            return Err(A::Error::custom(\"duplicate decoded JSON object key\"));\n                        }\n                        let UniqueJsonValue(value) = map.next_value::<UniqueJsonValue>()?;\n                        fields.insert(key, value);\n                    }\n                }\n\n                let id = update_policy::update_id_value(id_state)\n                    .ok_or_else(|| A::Error::custom(\"an update is missing update_id\"))?;\n                Ok(Update { id: UpdateId(id), kind: decode_update_kind(fields) })\n            }\n        }\n\n        stacker::maybe_grow(256 * 1024, 1024 * 1024, || deserializer.deserialize_map(UpdateVisitor))\n    }\n}"
+  },
+  {
+   "blank_before": true,
+   "kind": "raw",
+   "name": "UpdateId",
+   "prefix": [
+    "/// An identifier of a telegram update.",
+    "///",
+    "/// See [`Update::id`] for more information.",
+    "#[derive(Clone, Copy)]",
+    "#[derive(Debug)]",
+    "#[derive(PartialEq, Eq, PartialOrd, Ord, Hash)]",
+    "#[derive(Serialize, Deserialize)]",
+    "#[serde(transparent)]"
+   ],
+   "text": "pub struct UpdateId(pub u32);"
+  },
+  {
+   "attrs": [
+    "#[derive(Clone, PartialEq)]"
+   ],
+   "blank_before": true,
+   "doc": "",
+   "is_pub": true,
+   "kind": "enum",
+   "name": "UpdateKind",
+   "prefix": [
+    "#[derive(Clone, PartialEq)]"
+   ],
+   "variants": [
+    {
+     "blank_before": false,
+     "doc": "New incoming message of any kind \u2014 text, photo, sticker, etc.",
+     "leading_comments": "NB: When adding new variants, don't forget to update\n    - `AllowedUpdate`\n    - `Update::user`\n    - `Update::chat`\n    - `DpHandlerDescription::full_set`\n    - `dispatching/filter_ext.rs`",
+     "payload": "Message",
+     "variant": "Message"
+    },
+    {
+     "blank_before": true,
+     "doc": "New version of a message that is known to the bot and was edited.",
+     "payload": "Message",
+     "variant": "EditedMessage"
+    },
+    {
+     "blank_before": true,
+     "doc": "New incoming channel post of any kind \u2014 text, photo, sticker, etc.",
+     "payload": "Message",
+     "variant": "ChannelPost"
+    },
+    {
+     "blank_before": true,
+     "doc": "New version of a channel post that is known to the bot and was edited.",
+     "payload": "Message",
+     "variant": "EditedChannelPost"
+    },
+    {
+     "blank_before": true,
+     "doc": "New guest message.",
+     "payload": "Message",
+     "variant": "GuestMessage"
+    },
+    {
+     "blank_before": true,
+     "doc": "The bot was connected to or disconnected from a business account, or a\nuser edited an existing connection with the bot",
+     "payload": "BusinessConnection",
+     "variant": "BusinessConnection"
+    },
+    {
+     "blank_before": true,
+     "doc": "New non-service message from a connected business account",
+     "payload": "Message",
+     "variant": "BusinessMessage"
+    },
+    {
+     "blank_before": true,
+     "doc": "New version of a message from a connected business account",
+     "payload": "Message",
+     "variant": "EditedBusinessMessage"
+    },
+    {
+     "blank_before": true,
+     "doc": "Messages were deleted from a connected business account",
+     "payload": "BusinessMessagesDeleted",
+     "variant": "DeletedBusinessMessages"
+    },
+    {
+     "blank_before": true,
+     "doc": "A managed bot was created, or token or owner of a managed bot was\nchanged.",
+     "payload": "ManagedBotUpdated",
+     "variant": "ManagedBot"
+    },
+    {
+     "blank_before": true,
+     "doc": "A user payment subscription changed.",
+     "payload": "BotSubscriptionUpdated",
+     "variant": "Subscription"
+    },
+    {
+     "blank_before": true,
+     "doc": "A reaction to a message was changed by a user. The bot must be an\nadministrator in the chat and must explicitly specify\n[`AllowedUpdate::MessageReaction`] in the list of `allowed_updates`\nto receive these updates. The update isn't received for reactions\nset by bots.\n\n[`AllowedUpdate::MessageReaction`]: crate::types::AllowedUpdate::MessageReaction",
+     "payload": "MessageReactionUpdated",
+     "variant": "MessageReaction"
+    },
+    {
+     "blank_before": true,
+     "doc": "Reactions to a message with anonymous reactions were changed. The bot\nmust be an administrator in the chat and must explicitly specify\n[`AllowedUpdate::MessageReactionCount`] in the list of `allowed_updates`\nto receive these updates. The updates are grouped and can be sent\nwith delay up to a few minutes.\n\n[`AllowedUpdate::MessageReactionCount`]: crate::types::AllowedUpdate::MessageReactionCount",
+     "payload": "MessageReactionCountUpdated",
+     "variant": "MessageReactionCount"
+    },
+    {
+     "blank_before": true,
+     "doc": "New incoming [inline] query.\n\n[inline]: https://core.telegram.org/bots/api#inline-mode",
+     "payload": "InlineQuery",
+     "variant": "InlineQuery"
+    },
+    {
+     "blank_before": true,
+     "doc": "The result of an [inline] query that was chosen by a user and sent to\ntheir chat partner. Please see our documentation on the [feedback\ncollecting] for details on how to enable these updates for your bot.\n\n[inline]: https://core.telegram.org/bots/api#inline-mode\n[feedback collecting]: https://core.telegram.org/bots/inline#collecting-feedback",
+     "payload": "ChosenInlineResult",
+     "variant": "ChosenInlineResult"
+    },
+    {
+     "blank_before": true,
+     "doc": "New incoming callback query.",
+     "payload": "CallbackQuery",
+     "variant": "CallbackQuery"
+    },
+    {
+     "blank_before": true,
+     "doc": "New incoming shipping query. Only for invoices with flexible price.",
+     "payload": "ShippingQuery",
+     "variant": "ShippingQuery"
+    },
+    {
+     "blank_before": true,
+     "doc": "New incoming pre-checkout query. Contains full information about\ncheckout.",
+     "payload": "PreCheckoutQuery",
+     "variant": "PreCheckoutQuery"
+    },
+    {
+     "blank_before": true,
+     "doc": "A user purchased paid media with a non-empty payload sent by the bot in\na non-channel chat",
+     "payload": "PaidMediaPurchased",
+     "variant": "PurchasedPaidMedia"
+    },
+    {
+     "blank_before": true,
+     "doc": "New poll state. Bots receive only updates about stopped polls and\npolls, which are sent by the bot.",
+     "payload": "Poll",
+     "variant": "Poll"
+    },
+    {
+     "blank_before": true,
+     "doc": "A user changed their answer in a non-anonymous poll. Bots receive new\nvotes only in polls that were sent by the bot itself.",
+     "payload": "PollAnswer",
+     "variant": "PollAnswer"
+    },
+    {
+     "blank_before": true,
+     "doc": "The bot's chat member status was updated in a chat. For private chats,\nthis update is received only when the bot is blocked or unblocked by the\nuser.",
+     "payload": "ChatMemberUpdated",
+     "variant": "MyChatMember"
+    },
+    {
+     "blank_before": true,
+     "doc": "A chat member's status was updated in a chat. The bot must be an\nadministrator in the chat and must explicitly specify\n[`AllowedUpdate::ChatMember`] in the list of `allowed_updates` to\nreceive these updates.\n\n[`AllowedUpdate::ChatMember`]: crate::types::AllowedUpdate::ChatMember",
+     "payload": "ChatMemberUpdated",
+     "variant": "ChatMember"
+    },
+    {
+     "blank_before": true,
+     "doc": "A request to join the chat has been sent. The bot must have the\ncan_invite_users administrator right in the chat to receive these\nupdates.",
+     "payload": "ChatJoinRequest",
+     "variant": "ChatJoinRequest"
+    },
+    {
+     "blank_before": true,
+     "doc": "A chat boost was added or changed. The bot must be an administrator in\nthe chat to receive these updates.",
+     "payload": "ChatBoostUpdated",
+     "variant": "ChatBoost"
+    },
+    {
+     "blank_before": true,
+     "doc": "A boost was removed from a chat. The bot must be an administrator in the\nchat to receive these updates.",
+     "payload": "ChatBoostRemoved",
+     "variant": "RemovedChatBoost"
+    },
+    {
+     "blank_before": true,
+     "doc": "A user stopped generation of a streamed message draft.",
+     "payload": "MessageGenerationStopped",
+     "variant": "StoppedMessageGeneration"
+    },
+    {
+     "blank_before": false,
+     "doc": "Query from a widget in a message sent by or via the bot.",
+     "payload": "WidgetQuery",
+     "variant": "WidgetQuery"
+    },
+    {
+     "blank_before": false,
+     "doc": "Query from a forwarded shared widget.",
+     "payload": "SharedWidgetQuery",
+     "variant": "SharedWidgetQuery"
+    },
+    {
+     "blank_before": true,
+     "doc": "An error that happened during deserialization.\n\nThis allows `teloxide` to continue working even if telegram adds a new\nkinds of updates.\n\nThe raw value is preserved for genuinely unknown update kinds and for\nmalformed payloads of known update kinds. In an `Update`, `update_id`\nremains stored in [`Update::id`] and is not duplicated in this value.",
+     "payload": "Value",
+     "variant": "Error"
+    },
+    {
+     "blank_before": true,
+     "doc": "A malformed update recovered from an HTTP polling response.\n\nThe original wire JSON is retained without decoding. This is not a\nTelegram update kind and cannot be serialized as an [`Update`]; use\n[`StoredUpdate`] to persist and restore it.\n\nThe default dispatcher logs and drops this variant without invoking the\nupdate handler; no custom handler or WAL is required. Consumers that\nneed durable retention should consume updates through the polling API\nand persist them as [`StoredUpdate`] before dispatching.",
+     "payload": "QuarantinedUpdate",
+     "variant": "Malformed"
+    }
+   ]
+  },
+  {
+   "blank_before": true,
+   "kind": "raw",
+   "name": "impl",
+   "prefix": [
+    "/// Manual `Debug` (audit B1-D21): derived output would print the retained",
+    "/// `Error` payload verbatim, which may carry passport/credential/payment",
+    "/// fields. The `Error` variant is summarized by shape only (object field",
+    "/// count / array length / scalar kind), mirroring the redacted `Debug`",
+    "/// of `MessageApiKwargs` and `QuarantinedUpdate`. All other variants keep",
+    "/// the derived tuple format."
+   ],
+   "text": "impl std::fmt::Debug for UpdateKind {\n    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {\n        match self {\n            Self::Error(value) => {\n                let summary = match value {\n                    serde_json::Value::Object(map) => format!(\"<object: {} fields>\", map.len()),\n                    serde_json::Value::Array(items) => format!(\"<array: {} items>\", items.len()),\n                    serde_json::Value::String(_) => \"<string>\".to_string(),\n                    serde_json::Value::Number(_) => \"<number>\".to_string(),\n                    serde_json::Value::Bool(_) => \"<bool>\".to_string(),\n                    serde_json::Value::Null => \"<null>\".to_string(),\n                };\n                formatter.debug_tuple(\"Error\").field(&summary).finish()\n            }\n            Self::Message(value) => formatter.debug_tuple(\"Message\").field(value).finish(),\n            Self::EditedMessage(value) => {\n                formatter.debug_tuple(\"EditedMessage\").field(value).finish()\n            }\n            Self::ChannelPost(value) => formatter.debug_tuple(\"ChannelPost\").field(value).finish(),\n            Self::EditedChannelPost(value) => {\n                formatter.debug_tuple(\"EditedChannelPost\").field(value).finish()\n            }\n            Self::GuestMessage(value) => {\n                formatter.debug_tuple(\"GuestMessage\").field(value).finish()\n            }\n            Self::BusinessConnection(value) => {\n                formatter.debug_tuple(\"BusinessConnection\").field(value).finish()\n            }\n            Self::BusinessMessage(value) => {\n                formatter.debug_tuple(\"BusinessMessage\").field(value).finish()\n            }\n            Self::EditedBusinessMessage(value) => {\n                formatter.debug_tuple(\"EditedBusinessMessage\").field(value).finish()\n            }\n            Self::DeletedBusinessMessages(value) => {\n                formatter.debug_tuple(\"DeletedBusinessMessages\").field(value).finish()\n            }\n            Self::ManagedBot(value) => formatter.debug_tuple(\"ManagedBot\").field(value).finish(),\n            Self::Subscription(value) => {\n                formatter.debug_tuple(\"Subscription\").field(value).finish()\n            }\n            Self::MessageReaction(value) => {\n                formatter.debug_tuple(\"MessageReaction\").field(value).finish()\n            }\n            Self::MessageReactionCount(value) => {\n                formatter.debug_tuple(\"MessageReactionCount\").field(value).finish()\n            }\n            Self::InlineQuery(value) => formatter.debug_tuple(\"InlineQuery\").field(value).finish(),\n            Self::ChosenInlineResult(value) => {\n                formatter.debug_tuple(\"ChosenInlineResult\").field(value).finish()\n            }\n            Self::CallbackQuery(value) => {\n                formatter.debug_tuple(\"CallbackQuery\").field(value).finish()\n            }\n            Self::ShippingQuery(value) => {\n                formatter.debug_tuple(\"ShippingQuery\").field(value).finish()\n            }\n            Self::PreCheckoutQuery(value) => {\n                formatter.debug_tuple(\"PreCheckoutQuery\").field(value).finish()\n            }\n            Self::PurchasedPaidMedia(value) => {\n                formatter.debug_tuple(\"PurchasedPaidMedia\").field(value).finish()\n            }\n            Self::Poll(value) => formatter.debug_tuple(\"Poll\").field(value).finish(),\n            Self::PollAnswer(value) => formatter.debug_tuple(\"PollAnswer\").field(value).finish(),\n            Self::MyChatMember(value) => {\n                formatter.debug_tuple(\"MyChatMember\").field(value).finish()\n            }\n            Self::ChatMember(value) => formatter.debug_tuple(\"ChatMember\").field(value).finish(),\n            Self::ChatJoinRequest(value) => {\n                formatter.debug_tuple(\"ChatJoinRequest\").field(value).finish()\n            }\n            Self::ChatBoost(value) => formatter.debug_tuple(\"ChatBoost\").field(value).finish(),\n            Self::RemovedChatBoost(value) => {\n                formatter.debug_tuple(\"RemovedChatBoost\").field(value).finish()\n            }\n            Self::StoppedMessageGeneration(value) => {\n                formatter.debug_tuple(\"StoppedMessageGeneration\").field(value).finish()\n            }\n            Self::WidgetQuery(value) => formatter.debug_tuple(\"WidgetQuery\").field(value).finish(),\n            Self::SharedWidgetQuery(value) => {\n                formatter.debug_tuple(\"SharedWidgetQuery\").field(value).finish()\n            }\n            Self::Malformed(value) => formatter.debug_tuple(\"Malformed\").field(value).finish(),\n        }\n    }\n}"
+  },
+  {
+   "blank_before": true,
+   "field_order": [
+    "id",
+    "raw"
+   ],
+   "fields": {
+    "id": {
+     "blank_before": false,
+     "is_pub": false,
+     "type": "UpdateId"
+    },
+    "raw": {
+     "blank_before": false,
+     "is_pub": false,
+     "type": "Box<RawValue>"
+    }
+   },
+   "is_pub": true,
+   "kind": "struct",
+   "lifetime": "",
+   "name": "QuarantinedUpdate",
+   "official_link": "",
+   "prefix": [
+    "/// Original wire JSON for a malformed update with a trustworthy identifier.",
+    "#[derive(Clone)]"
+   ],
+   "struct_attrs": [
+    "#[derive(Clone)]"
+   ],
+   "struct_doc": "Original wire JSON for a malformed update with a trustworthy identifier.",
+   "trailing_comments": []
+  },
+  {
+   "blank_before": true,
+   "kind": "raw",
+   "name": "impl",
+   "prefix": [],
+   "text": "impl PartialEq for QuarantinedUpdate {\n    fn eq(&self, other: &Self) -> bool {\n        self.id == other.id && self.raw.get() == other.raw.get()\n    }\n}"
+  },
+  {
+   "blank_before": true,
+   "kind": "raw",
+   "name": "impl",
+   "prefix": [],
+   "text": "impl Eq for QuarantinedUpdate {}"
+  },
+  {
+   "blank_before": true,
+   "kind": "raw",
+   "name": "impl",
+   "prefix": [],
+   "text": "impl QuarantinedUpdate {\n    /// Creates a quarantined update from its raw JSON payload.\n    ///\n    /// Succeeds only when the payload is a JSON object carrying exactly one\n    /// valid `update_id` (duplicates, a missing or mistyped identifier are\n    /// rejected). This validates only the identifier, not the rest of the\n    /// payload. Constructing this value does not acknowledge or persist a\n    /// delivery.\n    pub fn new(raw: Box<RawValue>) -> serde_json::Result<Self> {\n        let id = strict_update_id(&raw)?;\n        Ok(Self { id, raw })\n    }\n\n    /// Returns the identifier found in the original update payload.\n    #[must_use]\n    pub fn id(&self) -> UpdateId {\n        self.id\n    }\n\n    /// Returns the original JSON payload for this malformed update.\n    #[must_use]\n    pub fn raw(&self) -> &str {\n        self.raw.get()\n    }\n\n    /// Returns the size of the original JSON object in bytes.\n    #[must_use]\n    pub fn raw_len_bytes(&self) -> usize {\n        self.raw.get().len()\n    }\n}"
+  },
+  {
+   "blank_before": true,
+   "kind": "raw",
+   "name": "impl",
+   "prefix": [],
+   "text": "impl std::fmt::Debug for QuarantinedUpdate {\n    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {\n        formatter\n            .debug_struct(\"QuarantinedUpdate\")\n            .field(\"id\", &self.id)\n            .field(\"raw_len_bytes\", &self.raw_len_bytes())\n            .finish()\n    }\n}"
+  },
+  {
+   "blank_before": true,
+   "kind": "raw",
+   "name": "StoredUpdate",
+   "prefix": [
+    "/// A versioned JSON persistence representation for updates.",
+    "///",
+    "/// Unlike [`Update`], this type is not a Telegram Bot API wire format. Its",
+    "/// serialized representation has an explicit format name, version, and",
+    "/// discriminator so quarantined payloads cannot be mistaken for Telegram",
+    "/// updates. Quarantined JSON is stored as a string so JSONB normalization of",
+    "/// the surrounding envelope cannot change the original payload.",
+    "#[derive(Clone, Debug, PartialEq)]"
+   ],
+   "text": "pub struct StoredUpdate(StoredUpdateKind);"
+  },
+  {
+   "attrs": [
+    "#[derive(Clone, Debug, PartialEq)]"
+   ],
+   "blank_before": true,
+   "doc": "",
+   "is_pub": false,
+   "kind": "enum",
+   "name": "StoredUpdateKind",
+   "prefix": [
+    "#[derive(Clone, Debug, PartialEq)]"
+   ],
+   "variants": [
+    {
+     "blank_before": false,
+     "payload": "Update",
+     "variant": "Update"
+    },
+    {
+     "blank_before": false,
+     "field_order": [
+      "id",
+      "update"
+     ],
+     "fields": {
+      "id": {
+       "blank_before": false,
+       "is_pub": false,
+       "type": "UpdateId"
+      },
+      "update": {
+       "blank_before": false,
+       "is_pub": false,
+       "type": "QuarantinedUpdate"
+      }
+     },
+     "inline": true,
+     "variant": "Quarantined"
+    }
+   ]
+  },
+  {
+   "blank_before": true,
+   "kind": "raw",
+   "name": "impl",
+   "prefix": [],
+   "text": "impl StoredUpdate {\n    /// Converts an update to its persistence representation.\n    ///\n    /// Returns the original update in a `Box` if a manually constructed\n    /// malformed update has an identifier that differs from its payload.\n    #[must_use = \"persist or handle the returned update\"]\n    pub fn try_from_update(update: Update) -> Result<Self, Box<Update>> {\n        let Update { id, kind } = update;\n        match kind {\n            UpdateKind::Malformed(quarantined)\n                if update_policy::quarantine_ids_match(id.0, quarantined.id().0) =>\n            {\n                Ok(Self(StoredUpdateKind::Quarantined { id, update: quarantined }))\n            }\n            UpdateKind::Malformed(quarantined) => {\n                Err(Box::new(Update { id, kind: UpdateKind::Malformed(quarantined) }))\n            }\n            kind => Ok(Self(StoredUpdateKind::Update(Update { id, kind }))),\n        }\n    }\n\n    /// Restores the update represented by this persistence value.\n    #[must_use]\n    pub fn into_update(self) -> Update {\n        match self.0 {\n            StoredUpdateKind::Update(update) => update,\n            StoredUpdateKind::Quarantined { id, update } => {\n                Update { id, kind: UpdateKind::Malformed(update) }\n            }\n        }\n    }\n}"
+  },
+  {
+   "blank_before": true,
+   "kind": "raw",
+   "name": "const",
+   "prefix": [],
+   "text": "const STORED_UPDATE_FORMAT: &str = \"teloxide.stored-update\";"
+  },
+  {
+   "blank_before": false,
+   "kind": "raw",
+   "name": "const",
+   "prefix": [],
+   "text": "const STORED_UPDATE_VERSION: u8 = 1;"
+  },
+  {
+   "blank_before": true,
+   "field_order": [
+    "format",
+    "version",
+    "kind",
+    "update",
+    "update_id",
+    "raw"
+   ],
+   "fields": {
+    "format": {
+     "blank_before": false,
+     "is_pub": false,
+     "type": "&'static str"
+    },
+    "kind": {
+     "blank_before": false,
+     "is_pub": false,
+     "type": "&'static str"
+    },
+    "raw": {
+     "attrs": [
+      "#[serde(skip_serializing_if = \"Option::is_none\")]"
+     ],
+     "blank_before": false,
+     "is_pub": false,
+     "type": "Option<&'a str>"
+    },
+    "update": {
+     "attrs": [
+      "#[serde(skip_serializing_if = \"Option::is_none\")]"
+     ],
+     "blank_before": false,
+     "is_pub": false,
+     "type": "Option<&'a Update>"
+    },
+    "update_id": {
+     "attrs": [
+      "#[serde(skip_serializing_if = \"Option::is_none\")]"
+     ],
+     "blank_before": false,
+     "is_pub": false,
+     "type": "Option<UpdateId>"
+    },
+    "version": {
+     "blank_before": false,
+     "is_pub": false,
+     "type": "u8"
+    }
+   },
+   "is_pub": false,
+   "kind": "struct",
+   "lifetime": "<'a>",
+   "name": "StoredUpdateSerialize",
+   "official_link": "",
+   "prefix": [
+    "#[derive(Serialize)]"
+   ],
+   "struct_attrs": [
+    "#[derive(Serialize)]"
+   ],
+   "struct_doc": "",
+   "trailing_comments": []
+  },
+  {
+   "blank_before": true,
+   "field_order": [
+    "format",
+    "version",
+    "kind",
+    "update",
+    "update_id",
+    "raw"
+   ],
+   "fields": {
+    "format": {
+     "blank_before": false,
+     "is_pub": false,
+     "type": "String"
+    },
+    "kind": {
+     "blank_before": false,
+     "is_pub": false,
+     "type": "String"
+    },
+    "raw": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": false,
+     "is_pub": false,
+     "type": "Option<String>"
+    },
+    "update": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": false,
+     "is_pub": false,
+     "type": "Option<Box<RawValue>>"
+    },
+    "update_id": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": false,
+     "is_pub": false,
+     "type": "Option<UpdateId>"
+    },
+    "version": {
+     "blank_before": false,
+     "is_pub": false,
+     "type": "u8"
+    }
+   },
+   "is_pub": false,
+   "kind": "struct",
+   "lifetime": "",
+   "name": "StoredUpdateDeserialize",
+   "official_link": "",
+   "prefix": [
+    "#[derive(Deserialize)]",
+    "#[serde(deny_unknown_fields)]"
+   ],
+   "struct_attrs": [
+    "#[derive(Deserialize)]",
+    "#[serde(deny_unknown_fields)]"
+   ],
+   "struct_doc": "",
+   "trailing_comments": []
+  },
+  {
+   "blank_before": true,
+   "kind": "raw",
+   "name": "impl",
+   "prefix": [],
+   "text": "impl Serialize for StoredUpdate {\n    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>\n    where\n        S: Serializer,\n    {\n        match &self.0 {\n            StoredUpdateKind::Update(update) => StoredUpdateSerialize {\n                format: STORED_UPDATE_FORMAT,\n                version: STORED_UPDATE_VERSION,\n                kind: \"update\",\n                update: Some(update),\n                update_id: None,\n                raw: None,\n            }\n            .serialize(serializer),\n            StoredUpdateKind::Quarantined { id, update } => StoredUpdateSerialize {\n                format: STORED_UPDATE_FORMAT,\n                version: STORED_UPDATE_VERSION,\n                kind: \"quarantined\",\n                update: None,\n                update_id: Some(*id),\n                raw: Some(update.raw()),\n            }\n            .serialize(serializer),\n        }\n    }\n}"
+  },
+  {
+   "blank_before": true,
+   "kind": "raw",
+   "name": "unknown",
+   "prefix": [],
+   "text": "impl<'de> Deserialize<'de> for StoredUpdate {\n    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>\n    where\n        D: serde::Deserializer<'de>,\n    {\n        let stored = StoredUpdateDeserialize::deserialize(deserializer)?;\n        let kind = match stored.kind.as_str() {\n            \"update\" => StoredUpdateWireKind::Update,\n            \"quarantined\" => StoredUpdateWireKind::Quarantined,\n            _ => StoredUpdateWireKind::Other,\n        };\n        match update_policy::stored_update_action(\n            update_policy::stored_update_header_valid(stored.format.as_bytes(), stored.version),\n            kind,\n            stored.update.is_some(),\n            stored.update_id.is_some(),\n            stored.raw.is_some(),\n        ) {\n            StoredUpdateAction::DecodeUpdate => {\n                let raw = stored.update.expect(\"checked above\");\n                let update = serde_json::from_str(raw.get()).map_err(D::Error::custom)?;\n                Ok(Self(StoredUpdateKind::Update(update)))\n            }\n            StoredUpdateAction::DecodeQuarantined => {\n                let update_id = stored.update_id.expect(\"checked above\");\n                let raw = RawValue::from_string(stored.raw.expect(\"checked above\"))\n                    .map_err(D::Error::custom)?;\n                let update = QuarantinedUpdate::new(raw).map_err(D::Error::custom)?;\n                if !update_policy::quarantine_ids_match(update.id().0, update_id.0) {\n                    return Err(D::Error::custom(\n                        \"stored update_id does not match quarantined payload\",\n                    ));\n                }\n                Ok(Self(StoredUpdateKind::Quarantined { id: update_id, update }))\n            }\n            StoredUpdateAction::Reject => {\n                Err(D::Error::custom(\"invalid stored update discriminator or fields\"))\n            }\n        }\n    }\n}"
+  },
+  {
+   "blank_before": true,
+   "kind": "raw",
+   "name": "fn",
+   "prefix": [],
+   "text": "fn strict_update_id(raw: &RawValue) -> serde_json::Result<UpdateId> {\n    struct UpdateIdVisitor;\n\n    impl<'de> serde::de::Visitor<'de> for UpdateIdVisitor {\n        type Value = UpdateId;\n\n        fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {\n            formatter.write_str(\"an update object with one valid update_id\")\n        }\n\n        fn visit_map<A>(self, mut map: A) -> Result<Self::Value, A::Error>\n        where\n            A: MapAccess<'de>,\n        {\n            let mut id_state = UpdateIdState::Missing;\n            while let Some(key) = map.next_key::<String>()? {\n                if key == \"update_id\" {\n                    if !update_policy::update_id_may_be_set(id_state) {\n                        return Err(A::Error::custom(\"duplicate update_id\"));\n                    }\n                    let id = map.next_value::<UpdateId>()?;\n                    id_state = update_policy::observe_update_id(id_state, id.0);\n                } else {\n                    map.next_value::<IgnoredAny>()?;\n                }\n            }\n            update_policy::update_id_value(id_state)\n                .map(UpdateId)\n                .ok_or_else(|| A::Error::custom(\"missing update_id\"))\n        }\n    }\n\n    let mut deserializer = serde_json::Deserializer::from_str(raw.get());\n    let id = deserializer.deserialize_map(UpdateIdVisitor)?;\n    deserializer.end()?;\n    Ok(id)\n}"
+  },
+  {
+   "blank_before": true,
+   "kind": "raw",
+   "name": "impl",
+   "prefix": [],
+   "text": "impl Update {\n    /// Returns the user that performed the action that caused this update, if\n    /// known.\n    ///\n    /// This is generally the `from` field (except for `PollAnswer` where it's\n    /// `user` and `Poll` with `Error` which don't have such field at all).\n    #[must_use]\n    pub fn from(&self) -> Option<&User> {\n        use UpdateKind::*;\n\n        let from = match &self.kind {\n            Message(m)\n            | EditedMessage(m)\n            | ChannelPost(m)\n            | EditedChannelPost(m)\n            | GuestMessage(m)\n            | BusinessMessage(m)\n            | EditedBusinessMessage(m) => m.from.as_ref()?,\n\n            BusinessConnection(conn) => &conn.user,\n\n            CallbackQuery(query) => &query.from,\n            WidgetQuery(query) => &query.from,\n            SharedWidgetQuery(query) => &query.from,\n            ChosenInlineResult(chosen) => &chosen.from,\n            MessageReaction(reaction) => return reaction.user(),\n            InlineQuery(query) => &query.from,\n            ShippingQuery(query) => &query.from,\n            PreCheckoutQuery(query) => &query.from,\n            PurchasedPaidMedia(media) => &media.from,\n            PollAnswer(answer) => return answer.voter.user(),\n\n            MyChatMember(m) | ChatMember(m) => &m.from,\n            ChatJoinRequest(r) => &r.from,\n            ChatBoost(b) => return b.boost.source.user(),\n            RemovedChatBoost(b) => return b.source.user(),\n            ManagedBot(m) => &m.user,\n            Subscription(update) => &update.user,\n\n            MessageReactionCount(_)\n            | DeletedBusinessMessages(_)\n            | Poll(_)\n            | StoppedMessageGeneration(_)\n            | Error(_)\n            | Malformed(_) => return None,\n        };\n\n        Some(from)\n    }\n\n    /// Returns all users that are \"contained\" in this `Update` structure.\n    ///\n    /// This might be useful to track information about users.\n    ///\n    /// Note that this function may return quite a few users as it scans\n    /// replies, pinned messages, message entities, \"via bot\" fields and more.\n    /// Also note that this function can return duplicate users.\n    pub fn mentioned_users(&self) -> impl Iterator<Item = &User> {\n        use either::Either::{Left as L, Right as R};\n        use std::iter::once;\n\n        //          [root]\n        //         /      \\\n        // left - /        \\ - right\n        //       /          \\\n        //      /\\          /\\\n        //     /  \\        /  \\\n        //    /    \\      /    \\\n        //   0     /\\    /\\    /\\\n        //        /  \\  /  \\  /  \\\n        //       1    2 3  4  5  6\n        //\n        // 0 = LL\n        // 1 = LRL\n        // 2 = LRR\n        // 3 = RLL\n        // 4 = RLR\n        // 5 = RR\n\n        let i0 = |x| L(L(x));\n        let i1 = |x| L(R(L(x)));\n        let i2 = |x| L(R(R(x)));\n        let i3 = |x| R(L(L(x)));\n        let i4 = |x| R(L(R(x)));\n        fn direct_users(users: [Option<&User>; 2]) -> impl Iterator<Item = &User> {\n            users.into_iter().flatten()\n        }\n\n        let i5 = |x| R(R(x));\n\n        match &self.kind {\n            UpdateKind::Message(message)\n            | UpdateKind::EditedMessage(message)\n            | UpdateKind::ChannelPost(message)\n            | UpdateKind::EditedChannelPost(message)\n            | UpdateKind::GuestMessage(message)\n            | UpdateKind::BusinessMessage(message)\n            | UpdateKind::EditedBusinessMessage(message) => i0(message.mentioned_users()),\n\n            UpdateKind::MessageReaction(answer) => {\n                if let Some(user) = answer.user() {\n                    return i1(once(user));\n                }\n                i5(direct_users([None, None]))\n            }\n\n            UpdateKind::InlineQuery(query) => i1(once(&query.from)),\n            UpdateKind::WidgetQuery(query) => i1(once(&query.from)),\n            UpdateKind::SharedWidgetQuery(query) => i1(once(&query.from)),\n            UpdateKind::ChosenInlineResult(query) => i1(once(&query.from)),\n            UpdateKind::CallbackQuery(query) => i2(query.mentioned_users()),\n            UpdateKind::ShippingQuery(query) => i1(once(&query.from)),\n            UpdateKind::PreCheckoutQuery(query) => i1(once(&query.from)),\n            UpdateKind::PurchasedPaidMedia(media) => i1(once(&media.from)),\n            UpdateKind::Poll(poll) => i3(poll.mentioned_users()),\n\n            UpdateKind::PollAnswer(answer) => {\n                if let Some(user) = answer.voter.user() {\n                    return i1(once(user));\n                }\n                i5(direct_users([None, None]))\n            }\n\n            UpdateKind::MyChatMember(member) | UpdateKind::ChatMember(member) => {\n                i4(member.mentioned_users())\n            }\n\n            UpdateKind::ChatBoost(b) => {\n                if let Some(user) = b.boost.source.user() {\n                    return i1(once(user));\n                }\n                i5(direct_users([None, None]))\n            }\n            UpdateKind::RemovedChatBoost(b) => {\n                if let Some(user) = b.source.user() {\n                    return i1(once(user));\n                }\n                i5(direct_users([None, None]))\n            }\n\n            UpdateKind::ChatJoinRequest(request) => i5(direct_users([\n                Some(&request.from),\n                request.invite_link.as_ref().map(|link| &link.creator),\n            ])),\n            UpdateKind::BusinessConnection(connection) => i1(once(&connection.user)),\n            UpdateKind::ManagedBot(update) => {\n                i5(direct_users([Some(&update.user), Some(&update.bot)]))\n            }\n            UpdateKind::Subscription(update) => i1(once(&update.user)),\n\n            UpdateKind::MessageReactionCount(_)\n            | UpdateKind::DeletedBusinessMessages(_)\n            | UpdateKind::StoppedMessageGeneration(_)\n            | UpdateKind::Error(_)\n            | UpdateKind::Malformed(_) => i5(direct_users([None, None])),\n        }\n    }\n\n    /// Returns the chat in which is update has happened, if any.\n    #[must_use]\n    pub fn chat(&self) -> Option<&Chat> {\n        use UpdateKind::*;\n\n        let chat = match &self.kind {\n            Message(m)\n            | EditedMessage(m)\n            | ChannelPost(m)\n            | EditedChannelPost(m)\n            | GuestMessage(m)\n            | BusinessMessage(m)\n            | EditedBusinessMessage(m) => &m.chat,\n            CallbackQuery(q) => q.message.as_ref()?.chat(),\n            WidgetQuery(q) => return q.chat.as_ref(),\n            SharedWidgetQuery(_) => return None,\n            ChatMember(m) => &m.chat,\n            MyChatMember(m) => &m.chat,\n            ChatJoinRequest(c) => &c.chat,\n            MessageReaction(r) => &r.chat,\n            MessageReactionCount(r) => &r.chat,\n            ChatBoost(b) => &b.chat,\n            RemovedChatBoost(b) => &b.chat,\n            DeletedBusinessMessages(m) => &m.chat,\n            StoppedMessageGeneration(update) => &update.chat,\n\n            InlineQuery(_)\n            | BusinessConnection(_)\n            | ManagedBot(_)\n            | Subscription(_)\n            | ChosenInlineResult(_)\n            | ShippingQuery(_)\n            | PreCheckoutQuery(_)\n            | PurchasedPaidMedia(_)\n            | Poll(_)\n            | PollAnswer(_)\n            | Error(_)\n            | Malformed(_) => return None,\n        };\n\n        Some(chat)\n    }\n\n    /// Returns the chat ID, including the private user-chat ID of a business\n    /// connection.\n    ///\n    /// For other updates this is the ID from [`Update::chat`], if present. A\n    /// business user-chat ID that cannot be represented as a\n    /// [`crate::types::ChatId`] returns `None`. This accessor does not\n    /// change default dispatch or dialogue keys: the private chat ID is not\n    /// a business connection ID.\n    #[must_use]\n    pub fn chat_id_with_business(&self) -> Option<crate::types::ChatId> {\n        match &self.kind {\n            UpdateKind::BusinessConnection(connection) => {\n                i64::try_from(connection.user_chat_id.0).ok().map(crate::types::ChatId)\n            }\n            _ => self.chat().map(|chat| chat.id),\n        }\n    }\n}"
+  },
+  {
+   "blank_before": true,
+   "kind": "raw",
+   "name": "impl",
+   "prefix": [],
+   "text": "impl UpdateId {\n    /// Returns the offset for the **next** update that can be used for polling.\n    ///\n    /// I.e. `self.0 + 1`.\n    ///\n    /// The result is `i64` because `update_id` is a `u32`: the next offset\n    /// after `u32::MAX` (4294967296) does not fit in an `i32`, and a wrapped\n    /// negative value would be misread by Telegram as an offset from the end\n    /// of the update queue.\n    #[must_use]\n    pub fn as_offset(self) -> i64 {\n        self.0 as i64 + 1\n    }\n}"
+  },
+  {
+   "blank_before": true,
+   "kind": "raw",
+   "name": "unknown",
+   "prefix": [],
+   "text": "impl<'de> Deserialize<'de> for UpdateKind {\n    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>\n    where\n        D: serde::Deserializer<'de>,\n    {\n        stacker::maybe_grow(256 * 1024, 1024 * 1024, || {\n            let UniqueJsonValue(value) = UniqueJsonValue::deserialize(deserializer)?;\n            let Value::Object(raw) = value else {\n                return Err(D::Error::custom(\"an update kind must be a JSON object\"));\n            };\n            Ok(decode_update_kind(raw))\n        })\n    }\n}"
+  },
+  {
+   "blank_before": true,
+   "kind": "raw",
+   "name": "fn",
+   "prefix": [],
+   "text": "fn decode_update_kind(raw: serde_json::Map<String, Value>) -> UpdateKind {\n    if raw.keys().filter(|key| is_update_kind_key(key)).count() != 1 {\n        return UpdateKind::Error(Value::Object(raw));\n    }\n\n    let (key, value) = raw\n        .iter()\n        .find(|(key, _)| is_update_kind_key(key))\n        .expect(\"exactly one known update kind key\");\n\n    macro_rules! decode {\n        ($ty:ty, $variant:path) => {\n            match <$ty>::deserialize(value) {\n                Ok(value) => $variant(value),\n                Err(_) => UpdateKind::Error(Value::Object(raw)),\n            }\n        };\n    }\n\n    match key.as_str() {\n        \"message\" => decode!(Message, UpdateKind::Message),\n        \"edited_message\" => decode!(Message, UpdateKind::EditedMessage),\n        \"channel_post\" => decode!(Message, UpdateKind::ChannelPost),\n        \"edited_channel_post\" => decode!(Message, UpdateKind::EditedChannelPost),\n        \"guest_message\" => decode!(Message, UpdateKind::GuestMessage),\n        \"business_connection\" => decode!(BusinessConnection, UpdateKind::BusinessConnection),\n        \"business_message\" => decode!(Message, UpdateKind::BusinessMessage),\n        \"edited_business_message\" => decode!(Message, UpdateKind::EditedBusinessMessage),\n        \"deleted_business_messages\" => {\n            decode!(BusinessMessagesDeleted, UpdateKind::DeletedBusinessMessages)\n        }\n        \"managed_bot\" => decode!(ManagedBotUpdated, UpdateKind::ManagedBot),\n        \"subscription\" => decode!(BotSubscriptionUpdated, UpdateKind::Subscription),\n        \"message_reaction\" => decode!(MessageReactionUpdated, UpdateKind::MessageReaction),\n        \"message_reaction_count\" => {\n            decode!(MessageReactionCountUpdated, UpdateKind::MessageReactionCount)\n        }\n        \"inline_query\" => decode!(InlineQuery, UpdateKind::InlineQuery),\n        \"chosen_inline_result\" => decode!(ChosenInlineResult, UpdateKind::ChosenInlineResult),\n        \"callback_query\" => decode!(CallbackQuery, UpdateKind::CallbackQuery),\n        \"shipping_query\" => decode!(ShippingQuery, UpdateKind::ShippingQuery),\n        \"pre_checkout_query\" => decode!(PreCheckoutQuery, UpdateKind::PreCheckoutQuery),\n        \"purchased_paid_media\" => decode!(PaidMediaPurchased, UpdateKind::PurchasedPaidMedia),\n        \"poll\" => decode!(Poll, UpdateKind::Poll),\n        \"poll_answer\" => decode!(PollAnswer, UpdateKind::PollAnswer),\n        \"my_chat_member\" => decode!(ChatMemberUpdated, UpdateKind::MyChatMember),\n        \"chat_member\" => decode!(ChatMemberUpdated, UpdateKind::ChatMember),\n        \"chat_join_request\" => decode!(ChatJoinRequest, UpdateKind::ChatJoinRequest),\n        \"chat_boost\" => decode!(ChatBoostUpdated, UpdateKind::ChatBoost),\n        \"removed_chat_boost\" => decode!(ChatBoostRemoved, UpdateKind::RemovedChatBoost),\n        \"widget_query\" => decode!(WidgetQuery, UpdateKind::WidgetQuery),\n        \"shared_widget_query\" => decode!(SharedWidgetQuery, UpdateKind::SharedWidgetQuery),\n        \"stopped_message_generation\" => {\n            decode!(MessageGenerationStopped, UpdateKind::StoppedMessageGeneration)\n        }\n        _ => UpdateKind::Error(Value::Object(raw)),\n    }\n}"
+  },
+  {
+   "blank_before": true,
+   "kind": "raw",
+   "name": "impl",
+   "prefix": [],
+   "text": "impl Serialize for UpdateKind {\n    fn serialize<S>(&self, s: S) -> Result<S::Ok, S::Error>\n    where\n        S: Serializer,\n    {\n        let name = \"UpdateKind\";\n        match self {\n            UpdateKind::Message(v) => s.serialize_newtype_variant(name, 0, \"message\", v),\n            UpdateKind::EditedMessage(v) => {\n                s.serialize_newtype_variant(name, 1, \"edited_message\", v)\n            }\n            UpdateKind::ChannelPost(v) => s.serialize_newtype_variant(name, 2, \"channel_post\", v),\n            UpdateKind::EditedChannelPost(v) => {\n                s.serialize_newtype_variant(name, 3, \"edited_channel_post\", v)\n            }\n            UpdateKind::GuestMessage(v) => {\n                s.serialize_newtype_variant(name, 23, \"guest_message\", v)\n            }\n            UpdateKind::BusinessConnection(v) => {\n                s.serialize_newtype_variant(name, 4, \"business_connection\", v)\n            }\n            UpdateKind::BusinessMessage(v) => {\n                s.serialize_newtype_variant(name, 5, \"business_message\", v)\n            }\n            UpdateKind::EditedBusinessMessage(v) => {\n                s.serialize_newtype_variant(name, 6, \"edited_business_message\", v)\n            }\n            UpdateKind::DeletedBusinessMessages(v) => {\n                s.serialize_newtype_variant(name, 7, \"deleted_business_messages\", v)\n            }\n            UpdateKind::ManagedBot(v) => s.serialize_newtype_variant(name, 24, \"managed_bot\", v),\n            UpdateKind::Subscription(v) => s.serialize_newtype_variant(name, 25, \"subscription\", v),\n            UpdateKind::MessageReaction(v) => {\n                s.serialize_newtype_variant(name, 8, \"message_reaction\", v)\n            }\n            UpdateKind::MessageReactionCount(v) => {\n                s.serialize_newtype_variant(name, 9, \"message_reaction_count\", v)\n            }\n            UpdateKind::InlineQuery(v) => s.serialize_newtype_variant(name, 10, \"inline_query\", v),\n            UpdateKind::ChosenInlineResult(v) => {\n                s.serialize_newtype_variant(name, 11, \"chosen_inline_result\", v)\n            }\n            UpdateKind::CallbackQuery(v) => {\n                s.serialize_newtype_variant(name, 12, \"callback_query\", v)\n            }\n            UpdateKind::ShippingQuery(v) => {\n                s.serialize_newtype_variant(name, 13, \"shipping_query\", v)\n            }\n            UpdateKind::PreCheckoutQuery(v) => {\n                s.serialize_newtype_variant(name, 14, \"pre_checkout_query\", v)\n            }\n            UpdateKind::PurchasedPaidMedia(v) => {\n                s.serialize_newtype_variant(name, 15, \"purchased_paid_media\", v)\n            }\n            UpdateKind::Poll(v) => s.serialize_newtype_variant(name, 16, \"poll\", v),\n            UpdateKind::PollAnswer(v) => s.serialize_newtype_variant(name, 17, \"poll_answer\", v),\n            UpdateKind::MyChatMember(v) => {\n                s.serialize_newtype_variant(name, 18, \"my_chat_member\", v)\n            }\n            UpdateKind::ChatMember(v) => s.serialize_newtype_variant(name, 19, \"chat_member\", v),\n            UpdateKind::ChatJoinRequest(v) => {\n                s.serialize_newtype_variant(name, 20, \"chat_join_request\", v)\n            }\n            UpdateKind::ChatBoost(v) => s.serialize_newtype_variant(name, 21, \"chat_boost\", v),\n            UpdateKind::RemovedChatBoost(v) => {\n                s.serialize_newtype_variant(name, 22, \"removed_chat_boost\", v)\n            }\n            UpdateKind::StoppedMessageGeneration(v) => {\n                s.serialize_newtype_variant(name, 26, \"stopped_message_generation\", v)\n            }\n            UpdateKind::WidgetQuery(v) => s.serialize_newtype_variant(name, 27, \"widget_query\", v),\n            UpdateKind::SharedWidgetQuery(v) => {\n                s.serialize_newtype_variant(name, 28, \"shared_widget_query\", v)\n            }\n            UpdateKind::Error(v) => v.serialize(s),\n            UpdateKind::Malformed(_) => {\n                Err(S::Error::custom(\"malformed updates can only be serialized as StoredUpdate\"))\n            }\n        }\n    }\n}"
+  },
+  {
+   "blank_before": true,
+   "kind": "raw",
+   "name": "fn",
+   "prefix": [],
+   "text": "fn is_update_kind_key(key: &str) -> bool {\n    matches!(\n        key,\n        \"message\"\n            | \"edited_message\"\n            | \"channel_post\"\n            | \"edited_channel_post\"\n            | \"guest_message\"\n            | \"business_connection\"\n            | \"business_message\"\n            | \"edited_business_message\"\n            | \"deleted_business_messages\"\n            | \"managed_bot\"\n            | \"subscription\"\n            | \"message_reaction\"\n            | \"message_reaction_count\"\n            | \"inline_query\"\n            | \"chosen_inline_result\"\n            | \"callback_query\"\n            | \"shipping_query\"\n            | \"pre_checkout_query\"\n            | \"purchased_paid_media\"\n            | \"poll\"\n            | \"poll_answer\"\n            | \"my_chat_member\"\n            | \"chat_member\"\n            | \"chat_join_request\"\n            | \"chat_boost\"\n            | \"removed_chat_boost\"\n            | \"widget_query\"\n            | \"shared_widget_query\"\n            | \"stopped_message_generation\"\n    )\n}"
+  }
+ ]
+}

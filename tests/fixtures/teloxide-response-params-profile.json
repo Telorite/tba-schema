@@ -1,0 +1,30 @@
+{
+ "attrs": [
+  "#[derive(Copy, Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+  "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+  "#[serde(rename_all = \"snake_case\")]"
+ ],
+ "enum_doc": "Contains information about why a request was unsuccessful.",
+ "enum_name": "ResponseParameters",
+ "header_blank_after": [
+  0,
+  1
+ ],
+ "header_uses": [
+  "use serde::{Deserialize, Serialize};",
+  "use crate::types::{ChatId, Seconds};"
+ ],
+ "official_link": "https://core.telegram.org/bots/api#responseparameters",
+ "variants": [
+  {
+   "doc": "The group has been migrated to a supergroup with the specified\nidentifier.",
+   "payload": "ChatId",
+   "variant": "MigrateToChatId"
+  },
+  {
+   "doc": "In case of exceeding flood control, the number of seconds left to wait\nbefore the request can be repeated.",
+   "payload": "Seconds",
+   "variant": "RetryAfter"
+  }
+ ]
+}

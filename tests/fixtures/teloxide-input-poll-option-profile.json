@@ -1,0 +1,68 @@
+{
+ "field_order": [
+  "text",
+  "formatting",
+  "media"
+ ],
+ "fields": {
+  "formatting": {
+   "attrs": [
+    "#[serde(flatten, skip_serializing_if = \"Option::is_none\")]"
+   ],
+   "blank_before": true,
+   "type": "Option<InputPollOptionFormatting>"
+  },
+  "media": {
+   "attrs": [
+    "#[serde(skip_serializing_if = \"Option::is_none\")]"
+   ],
+   "blank_before": true,
+   "doc": "Media added to the poll option.\n\n**Send-only**: serializing a constructed option produces the\n`media` key, but this crate's `Deserialize` implementation for\n`InputPollOption` rejects any `media` key \u2014 file-based media\n(`InputFile`) cannot be reconstructed from JSON. Received poll\noptions deserialize as [`PollOption`](crate::types::PollOption),\nnot as this send-side input type (#547).",
+   "type": "Option<InputPollOptionMedia>"
+  },
+  "text": {
+   "blank_before": false,
+   "doc": "Option text, 1-100 characters.",
+   "type": "String"
+  }
+ },
+ "formatting_enum": {
+  "attrs": [
+   "#[derive(Clone, Debug)]",
+   "#[derive(PartialEq, Eq, Hash)]",
+   "#[derive(Serialize, Deserialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+   "#[serde(rename_all = \"snake_case\")]"
+  ],
+  "doc": "",
+  "variants": [
+   {
+    "doc": "Mode for parsing entities in the text. See [formatting options] for more\ndetails. Currently, only custom emoji entities are allowed.\n\n[formatting options]: https://core.telegram.org/bots/api#formatting-options",
+    "payload": "ParseMode",
+    "variant": "TextParseMode"
+   },
+   {
+    "doc": "A JSON-serialized list of special entities that appear in the poll\noption text. It can be specified instead of _text\\_parse\\_mode_.",
+    "payload": "Vec<MessageEntity>",
+    "variant": "TextEntities"
+   }
+  ]
+ },
+ "header_blank_after": [
+  0,
+  1
+ ],
+ "header_uses": [
+  "use serde::{de, Deserialize, Serialize};",
+  "use crate::types::{InputPollOptionMedia, MessageEntity, ParseMode};"
+ ],
+ "media_setter_doc": "Attaches media to the poll option (send-side only; see the\n`media` field docs \u2014 deserialization rejects `media`).",
+ "official_link": "https://core.telegram.org/bots/api#inputpolloption",
+ "reject_media_message": "deserializing InputPollOption media is not supported",
+ "struct_attrs": [
+  "#[derive(Clone, Debug)]",
+  "#[derive(Serialize)]",
+  "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+ ],
+ "struct_doc": "This object contains information about one answer option in a poll to send."
+}

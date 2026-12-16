@@ -1,0 +1,38 @@
+{
+ "enum_attrs": [
+  "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize)]",
+  "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+  "#[serde(rename_all = \"snake_case\")]",
+  "#[serde(tag = \"type\")]"
+ ],
+ "enum_doc": "This object represents type of a poll, which is allowed to be created and\nsent when the corresponding button is pressed.\n\nThe Bot API documents `type` as optional: when it is omitted \u2014 or carries a\nvalue the client does not know \u2014 any poll type is allowed. The pinned server\nresolves both cases to the unrestricted poll button.",
+ "enum_name": "KeyboardButtonPollType",
+ "fallback_variant": "Any",
+ "tag_literals": {
+  "Any": "",
+  "Quiz": "quiz",
+  "Regular": "regular"
+ },
+ "unknown_literals": [
+  "quiz",
+  "regular",
+  ""
+ ],
+ "variants": [
+  {
+   "doc": "If `Quiz` is passed, the user will be allowed to create only polls in\nthe quiz mode.",
+   "variant": "Quiz"
+  },
+  {
+   "doc": "If `Regular` is passed, only regular polls will be allowed.",
+   "variant": "Regular"
+  },
+  {
+   "attrs": [
+    "#[serde(rename = \"\")]"
+   ],
+   "doc": "If `Any` is passed, the user will be allowed to create a poll of any\ntype.",
+   "variant": "Any"
+  }
+ ]
+}

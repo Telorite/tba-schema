@@ -1,0 +1,105 @@
+{
+ "header_uses": [
+  "use crate::types::{MessageEntity, OwnedGiftId, UniqueGift};",
+  "use chrono::{DateTime, Utc};",
+  "use serde::{Deserialize, Serialize};"
+ ],
+ "origin_enum": {
+  "attrs": [
+   "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+   "#[serde(rename_all = \"snake_case\")]"
+  ],
+  "doc": "Origin of the gift. Currently, either `Upgrade` for gifts upgraded from\nregular gifts, `Transfer` for gifts transferred from other users or\nchannels, `Resale` for gifts bought from other users, `GiftedUpgrade`\nfor upgrades purchased after the gift was sent, or `Offer` for gifts\nbought or sold through gift purchase offers",
+  "name": "UniqueGiftOrigin",
+  "variants": [
+   "Upgrade",
+   "Transfer",
+   "Resale",
+   "GiftedUpgrade",
+   "Offer"
+  ]
+ },
+ "struct": {
+  "field_order": [
+   "gift",
+   "origin",
+   "last_resale_star_count",
+   "last_resale_currency",
+   "last_resale_amount",
+   "owned_gift_id",
+   "transfer_star_count",
+   "next_transfer_date",
+   "text",
+   "entities",
+   "is_private"
+  ],
+  "fields": {
+   "entities": {
+    "blank_before": true,
+    "doc": "Special entities that appear in the gift text.",
+    "type": "Option<Vec<MessageEntity>>"
+   },
+   "gift": {
+    "blank_before": false,
+    "doc": "Information about the gift",
+    "type": "UniqueGift"
+   },
+   "is_private": {
+    "blank_before": true,
+    "doc": "`true`, if the gift is only visible to the recipient.",
+    "type": "Option<bool>"
+   },
+   "last_resale_amount": {
+    "blank_before": true,
+    "doc": "For gifts bought from other users, the price paid for the gift in\neither Telegram Stars or nanotoncoins.",
+    "type": "Option<u64>"
+   },
+   "last_resale_currency": {
+    "blank_before": true,
+    "doc": "For gifts bought from other users, the currency in which the payment\nfor the gift was done.",
+    "type": "Option<String>"
+   },
+   "last_resale_star_count": {
+    "blank_before": true,
+    "doc": "For gifts bought from other users, the price paid for the gift",
+    "type": "Option<u32>"
+   },
+   "next_transfer_date": {
+    "attrs": [
+     "#[serde(default, with = \"crate::types::serde_opt_date_from_unix_timestamp\")]",
+     "#[cfg_attr(test, schemars(with = \"Option<i64>\"))]"
+    ],
+    "blank_before": true,
+    "doc": "Point in time when the gift can be transferred. If it is in the past,\nthen the gift can be transferred now",
+    "type": "Option<DateTime<Utc>>"
+   },
+   "origin": {
+    "blank_before": true,
+    "doc": "Origin of the gift. Currently, either `Upgrade` for gifts upgraded from\nregular gifts, `Transfer` for gifts transferred from other users or\nchannels, or `Resale` for gifts bought from other users",
+    "type": "UniqueGiftOrigin"
+   },
+   "owned_gift_id": {
+    "blank_before": true,
+    "doc": "Unique identifier of the received gift for the bot; only present for\ngifts received on behalf of business accounts",
+    "type": "Option<OwnedGiftId>"
+   },
+   "text": {
+    "blank_before": true,
+    "doc": "Text associated with the gift.",
+    "type": "Option<String>"
+   },
+   "transfer_star_count": {
+    "blank_before": true,
+    "doc": "Number of Telegram Stars that must be paid to transfer the gift; omitted\nif the bot cannot transfer the gift",
+    "type": "Option<u32>"
+   }
+  },
+  "struct_attrs": [
+   "#[serde_with::skip_serializing_none]",
+   "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+  ],
+  "struct_doc": "Describes a service message about a unique gift that was sent or received."
+ }
+}

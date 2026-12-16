@@ -1,0 +1,142 @@
+{
+ "header_blank_after": [
+  1
+ ],
+ "header_uses": [
+  "use crate::types::{\n    CallbackGame, CopyTextButton, CustomEmojiId, DisabledButton, LoginUrl,\n    SwitchInlineQueryChosenChat, True, WebAppInfo,\n};",
+  "use serde::{Deserialize, Serialize};"
+ ],
+ "kind_enum": {
+  "attrs": [
+   "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+   "#[serde(rename_all = \"snake_case\")]"
+  ],
+  "variants": [
+   {
+    "doc": "HTTP or `tg://` url to be opened when button is pressed.\n\nLinks in the form of `tg://user?id=<user_id>` can be used to mention a\nuser by their ID without using a username, if this is allowed by\ntheir privacy settings.",
+    "payload": "reqwest::Url",
+    "variant": "Url"
+   },
+   {
+    "doc": "An HTTPS URL used to automatically authorize the user. Can be used as a\nreplacement for the [Telegram Login Widget].\n\n[Telegram Login Widget]: https://core.telegram.org/widgets/login",
+    "payload": "LoginUrl",
+    "variant": "LoginUrl"
+   },
+   {
+    "doc": "Data to be sent in a [`CallbackQuery`] to the bot when button is\npressed, 1-64 bytes.\n\n[`CallbackQuery`]: crate::types::CallbackQuery",
+    "payload": "String",
+    "variant": "CallbackData"
+   },
+   {
+    "doc": "Description of the [Web App] that will be launched when the user presses\nthe button. The Web App will be able to send an arbitrary message on\nbehalf of the user using the method [`AnswerWebAppQuery`]. Available\nonly in private chats between a user and the bot. Not supported for\nmessages sent on behalf of a Telegram Business account.\n\n[Web App]: https://core.telegram.org/bots/webapps\n[`AnswerWebAppQuery`]: crate::payloads::AnswerWebAppQuery",
+    "payload": "WebAppInfo",
+    "variant": "WebApp"
+   },
+   {
+    "doc": "If set, pressing the button will prompt the user to select one of their\nchats, open that chat and insert the bot\u2018s username and the specified\ninline query in the input field. Can be empty, in which case just the\nbot\u2019s username will be inserted. Not supported for messages sent on\nbehalf of a Telegram Business account.\n\nNote: This offers an easy way for users to start using your bot in\n[inline mode] when they are currently in a private chat with it.\nEspecially useful when combined with [switch_pm\u2026] actions \u2013 in this\ncase the user will be automatically returned to the chat they\nswitched from, skipping the chat selection screen.\n\n[inline mode]: https://core.telegram.org/bots/inline\n[switch_pm\u2026]: crate::payloads::AnswerInlineQuery",
+    "payload": "String",
+    "variant": "SwitchInlineQuery"
+   },
+   {
+    "doc": "If set, pressing the button will insert the bot\u2018s username and the\nspecified inline query in the current chat's input field.\nCan be empty, in which case only the bot\u2019s username will be\ninserted.\n\nThis offers a quick way for the user to open your bot in inline mode in\nthe same chat \u2013 good for selecting something from multiple options. Not\nsupported in channels and for messages sent on behalf of a Telegram\nBusiness account.",
+    "payload": "String",
+    "variant": "SwitchInlineQueryCurrentChat"
+   },
+   {
+    "doc": "If set, pressing the button will prompt the user to select one of their\nchats of the specified type, open that chat and insert the bot's\nusername and the specified inline query in the input field. Not\nsupported for messages sent on behalf of a Telegram Business account.",
+    "payload": "SwitchInlineQueryChosenChat",
+    "variant": "SwitchInlineQueryChosenChat"
+   },
+   {
+    "doc": "Description of the button that copies the specified text to the\nclipboard.",
+    "payload": "CopyTextButton",
+    "variant": "CopyText"
+   },
+   {
+    "doc": "Description of the game that will be launched when the user presses the\nbutton.\n\n## Note\n\nThis type of button **must** always be the first button in the first\nrow.",
+    "payload": "CallbackGame",
+    "variant": "CallbackGame"
+   },
+   {
+    "doc": "Specify True, to send a [Pay button].\n\n## Note\n\nThis type of button **must** always be the first button in the first\nrow.\n\n[Pay button]: https://core.telegram.org/bots/api#payments",
+    "payload": "True",
+    "variant": "Pay"
+   },
+   {
+    "doc": "A disabled button which does nothing.",
+    "payload": "DisabledButton",
+    "variant": "Disabled"
+   }
+  ]
+ },
+ "method_docs": {
+  "callback": "Constructor for `InlineKeyboardButton` with [`CallbackData`] kind.\n\n[`CallbackData`]: InlineKeyboardButtonKind::CallbackData",
+  "callback_game": "Constructor for `InlineKeyboardButton` with [`CallbackGame`] kind.\n\n[`CallbackGame`]: InlineKeyboardButtonKind::CallbackGame",
+  "copy_text_button": "Constructor for `InlineKeyboardButton` with\n[`CopyText`] kind.\n\n[`CopyText`]: InlineKeyboardButtonKind::CopyText",
+  "disabled": "Creates a disabled button which does nothing.",
+  "icon_custom_emoji_id": "Sets the custom emoji displayed before the button text.",
+  "login": "Constructor for `InlineKeyboardButton` with [`LoginUrl`] kind.\n\n[`LoginUrl`]: InlineKeyboardButtonKind::LoginUrl",
+  "new": "Creates a new `InlineKeyboardButton`.",
+  "pay": "Constructor for `InlineKeyboardButton` with [`Pay`] kind.\n\n[`Pay`]: InlineKeyboardButtonKind::Pay",
+  "style": "Sets the native button style introduced by Bot API 10.3.",
+  "switch_inline_query": "Constructor for `InlineKeyboardButton` with [`SwitchInlineQuery`] kind.\n\n[`SwitchInlineQuery`]: InlineKeyboardButtonKind::SwitchInlineQuery",
+  "switch_inline_query_current_chat": "Constructor for `InlineKeyboardButton` with\n[`SwitchInlineQueryCurrentChat`] kind.\n\n[`SwitchInlineQueryCurrentChat`]: InlineKeyboardButtonKind::SwitchInlineQueryCurrentChat",
+  "url": "Constructor for `InlineKeyboardButton` with [`Url`] kind.\n\n[`Url`]: InlineKeyboardButtonKind::Url",
+  "web_app": "Constructor for `InlineKeyboardButton` with [`WebApp`] kind.\n\n[`WebApp`]: InlineKeyboardButtonKind::WebApp"
+ },
+ "method_order": [
+  "new",
+  "url",
+  "login",
+  "callback",
+  "web_app",
+  "switch_inline_query",
+  "switch_inline_query_current_chat",
+  "copy_text_button",
+  "callback_game",
+  "pay",
+  "disabled",
+  "style",
+  "icon_custom_emoji_id"
+ ],
+ "struct": {
+  "field_order": [
+   "text",
+   "kind",
+   "icon_custom_emoji_id",
+   "style"
+  ],
+  "fields": {
+   "icon_custom_emoji_id": {
+    "blank_before": true,
+    "doc": "Unique identifier of the custom emoji shown before the text of the\nbutton.",
+    "type": "Option<CustomEmojiId>"
+   },
+   "kind": {
+    "attrs": [
+     "#[serde(flatten)]"
+    ],
+    "blank_before": true,
+    "type": "InlineKeyboardButtonKind"
+   },
+   "style": {
+    "blank_before": true,
+    "doc": "Style of the button.",
+    "type": "Option<String>"
+   },
+   "text": {
+    "blank_before": false,
+    "doc": "Label text on the button.",
+    "type": "String"
+   }
+  },
+  "official_link": "https://core.telegram.org/bots/api#inlinekeyboardbutton",
+  "struct_attrs": [
+   "#[serde_with::skip_serializing_none]",
+   "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+  ],
+  "struct_doc": "This object represents one button of an inline keyboard."
+ }
+}

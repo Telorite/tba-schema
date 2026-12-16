@@ -1,0 +1,242 @@
+{
+ "header_uses": [
+  "use crate::types::{Chat, MessageEntity, PollMedia, PollType, Seconds, User};",
+  "use chrono::{DateTime, Utc};",
+  "use derive_more::derive::From;",
+  "use serde::{Deserialize, Serialize};"
+ ],
+ "mentioned_users_doc": "Returns all users that are \"contained\" in this `Poll`\nstructure.\n\nThis might be useful to track information about users.\n\nNote that this function can return duplicate users.\n\nUsers are yielded in field order: `question_entities`, then for\neach option its `text_entities` followed by `added_by_user`, then\n`explanation_entities`, then `description_entities`. Only users\ncarried by text-mention entities or option authors are yielded.\nThe `added_by_chat` field identifies a chat, not a user.",
+ "poll": {
+  "field_order": [
+   "id",
+   "question",
+   "question_entities",
+   "options",
+   "is_closed",
+   "total_voter_count",
+   "is_anonymous",
+   "poll_type",
+   "allows_multiple_answers",
+   "allows_revoting",
+   "members_only",
+   "country_codes",
+   "correct_option_id",
+   "correct_option_ids",
+   "explanation",
+   "explanation_entities",
+   "explanation_media",
+   "description",
+   "description_entities",
+   "media",
+   "open_period",
+   "close_date"
+  ],
+  "fields": {
+   "allows_multiple_answers": {
+    "blank_before": true,
+    "doc": "True, if the poll allows multiple answers",
+    "type": "bool"
+   },
+   "allows_revoting": {
+    "attrs": [
+     "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+    ],
+    "blank_before": true,
+    "doc": "True, if the poll allows to change the chosen answer options.",
+    "type": "bool"
+   },
+   "close_date": {
+    "attrs": [
+     "#[serde(default, with = \"crate::types::serde_opt_date_from_unix_timestamp\")]",
+     "#[cfg_attr(test, schemars(with = \"Option<i64>\"))]"
+    ],
+    "blank_before": true,
+    "doc": "Point in time when the poll will be automatically closed.",
+    "type": "Option<DateTime<Utc>>"
+   },
+   "correct_option_id": {
+    "blank_before": true,
+    "doc": "0-based identifier of the correct answer option. Available only for\npolls in the quiz mode, which are closed, or was sent (not\nforwarded) by the bot or to the private chat with the bot.",
+    "type": "Option<u8>"
+   },
+   "correct_option_ids": {
+    "blank_before": true,
+    "doc": "0-based identifiers of the correct answer options.",
+    "type": "Option<Vec<u8>>"
+   },
+   "country_codes": {
+    "blank_before": true,
+    "doc": "Two-letter ISO 3166-1 alpha-2 country codes indicating the countries\nfrom which users can vote.",
+    "type": "Option<Vec<String>>"
+   },
+   "description": {
+    "blank_before": true,
+    "doc": "Description of the poll.",
+    "type": "Option<String>"
+   },
+   "description_entities": {
+    "blank_before": true,
+    "doc": "Special entities that appear in the description.",
+    "type": "Option<Vec<MessageEntity>>"
+   },
+   "explanation": {
+    "blank_before": true,
+    "doc": "Text that is shown when a user chooses an incorrect answer or taps on\nthe lamp icon in a quiz-style poll, 0-200 characters.",
+    "type": "Option<String>"
+   },
+   "explanation_entities": {
+    "blank_before": true,
+    "doc": "Special entities like usernames, URLs, bot commands, etc. that appear in\nthe explanation.",
+    "type": "Option<Vec<MessageEntity>>"
+   },
+   "explanation_media": {
+    "blank_before": true,
+    "doc": "Media added to the quiz explanation.",
+    "type": "Option<PollMedia>"
+   },
+   "id": {
+    "blank_before": false,
+    "doc": "Unique poll identifier.",
+    "type": "PollId"
+   },
+   "is_anonymous": {
+    "blank_before": true,
+    "doc": "True, if the poll is anonymous",
+    "type": "bool"
+   },
+   "is_closed": {
+    "blank_before": true,
+    "doc": "`true`, if the poll is closed.",
+    "type": "bool"
+   },
+   "media": {
+    "blank_before": true,
+    "doc": "Media added to the poll description.",
+    "type": "Option<PollMedia>"
+   },
+   "members_only": {
+    "attrs": [
+     "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+    ],
+    "blank_before": true,
+    "doc": "True, if voting is limited to users who have been members of the chat\nwhere the poll was originally sent for more than 24 hours.",
+    "type": "bool"
+   },
+   "open_period": {
+    "blank_before": true,
+    "doc": "Amount of time in seconds the poll will be active after creation.",
+    "type": "Option<Seconds>"
+   },
+   "options": {
+    "blank_before": true,
+    "doc": "List of poll options.",
+    "type": "Vec<PollOption>"
+   },
+   "poll_type": {
+    "attrs": [
+     "#[serde(rename = \"type\")]"
+    ],
+    "blank_before": true,
+    "doc": "Poll type, currently can be \u201cregular\u201d or \u201cquiz\u201d",
+    "type": "PollType"
+   },
+   "question": {
+    "blank_before": true,
+    "doc": "Poll question, 1-300 characters.",
+    "type": "String"
+   },
+   "question_entities": {
+    "blank_before": true,
+    "doc": "Special entities that appear in the question. Currently, only custom\nemoji entities are allowed in poll questions",
+    "type": "Option<Vec<MessageEntity>>"
+   },
+   "total_voter_count": {
+    "blank_before": true,
+    "doc": "Total number of users that voted in the poll",
+    "type": "u32"
+   }
+  },
+  "official_link": "https://core.telegram.org/bots/api#poll",
+  "struct_attrs": [
+   "#[serde_with::skip_serializing_none]",
+   "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+  ],
+  "struct_doc": "This object contains information about a poll."
+ },
+ "poll_id": {
+  "inner_type": "String",
+  "struct_attrs": [
+   "#[derive(\n    Default,\n    Clone,\n    Debug,\n    derive_more::Display,\n    PartialEq,\n    Eq,\n    Hash,\n    Serialize,\n    Deserialize,\n    From\n)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+   "#[serde(transparent)]",
+   "#[from(&'static str, String)]"
+  ],
+  "struct_doc": "Unique poll identifier."
+ },
+ "poll_option": {
+  "field_order": [
+   "text",
+   "text_entities",
+   "voter_count",
+   "persistent_id",
+   "media",
+   "added_by_user",
+   "added_by_chat",
+   "addition_date"
+  ],
+  "fields": {
+   "added_by_chat": {
+    "blank_before": true,
+    "doc": "Chat that added the option.",
+    "type": "Option<Chat>"
+   },
+   "added_by_user": {
+    "blank_before": true,
+    "doc": "User who added the option.",
+    "type": "Option<User>"
+   },
+   "addition_date": {
+    "attrs": [
+     "#[serde(default, with = \"crate::types::serde_opt_date_from_unix_timestamp\")]",
+     "#[cfg_attr(test, schemars(with = \"Option<i64>\"))]"
+    ],
+    "blank_before": true,
+    "doc": "Point in time when the option was added.",
+    "type": "Option<DateTime<Utc>>"
+   },
+   "media": {
+    "blank_before": true,
+    "doc": "Media added to the poll option.",
+    "type": "Option<PollMedia>"
+   },
+   "persistent_id": {
+    "blank_before": true,
+    "doc": "Unique identifier of the option, persistent on option addition and\ndeletion.",
+    "type": "String"
+   },
+   "text": {
+    "blank_before": false,
+    "doc": "Option text, 1-100 characters.",
+    "type": "String"
+   },
+   "text_entities": {
+    "blank_before": true,
+    "doc": "Special entities that appear in the option text. Currently, only custom\nemoji entities are allowed in poll option texts",
+    "type": "Option<Vec<MessageEntity>>"
+   },
+   "voter_count": {
+    "blank_before": true,
+    "doc": "Number of users that voted for this option.",
+    "type": "u32"
+   }
+  },
+  "official_link": "https://core.telegram.org/bots/api#polloption",
+  "struct_attrs": [
+   "#[serde_with::skip_serializing_none]",
+   "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+  ],
+  "struct_doc": "This object contains information about one answer option in a poll."
+ }
+}

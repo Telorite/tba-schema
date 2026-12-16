@@ -1,0 +1,46 @@
+[
+  {
+    "index": 119,
+    "before": "61689101b9b433493e0918b7c97163ee81cbebd96af72c65b73201cc9bf0a7ec",
+    "after": "ff86d1123af957ee2f93ee3d5feb725692689489f85ba375f82b5104e8499d54",
+    "edits": [
+      {
+        "start": 6804,
+        "end": 6804,
+        "replacement": "                _ => None,\n            }\n        }\n\n        /// Consuming counterpart of\n        /// [`reply_to_message`](Self::reply_to_message):\n        /// moves the replied message out of this owned message instead of\n        /// cloning it. Used by the dispatcher's filter projections, which\n        /// receive an owned clone from dependency injection.\n        #[doc(hidden)]\n        #[must_use]\n        pub fn into_reply_to_message(self) -> Option<Message> {\n            match self.kind {\n                Common(mut common) => common.reply_to_message.take().map(|reply| *reply),\n                Unknown(mut content) => {\n                    content.metadata.reply_to_message.take().map(|reply| *reply)\n                }\n"
+      }
+    ]
+  },
+  {
+    "index": 121,
+    "before": "bdc7a56437410006204dd57dae67767f87c92272957251297c2f21dbc68fff70",
+    "after": "73e8cfbf92a6d288f20d9d96827d56020cad1f70dd80211c5896b4785f87adcc",
+    "edits": [
+      {
+        "start": 2482,
+        "end": 2522,
+        "replacement": "        // Delegates to the teloxide-url leaf (#215), which owns the\n        // t.me path grammar and validates the username; invalid wire\n        // usernames now yield `None` instead of a fabricated link.\n        match chat_username {\n"
+      },
+      {
+        "start": 2667,
+        "end": 2754,
+        "replacement": "            Some(username) => {\n                teloxide_url::message_url_username(username, message_id.0, None, None, None)\n            }\n"
+      },
+      {
+        "start": 2904,
+        "end": 3213,
+        "replacement": "            None => i64::try_from(chat_id).ok().and_then(|bare| {\n                teloxide_url::private_message_url(bare, message_id.0, None, None, None)\n            }),\n        }\n"
+      },
+      {
+        "start": 4873,
+        "end": 4944,
+        "replacement": "            url.query_pairs_mut().clear().append_pair(\"comment\", &comment_id.0.to_string());\n"
+      },
+      {
+        "start": 7107,
+        "end": 7188,
+        "replacement": "            url.query_pairs_mut()\n                .clear()\n                .append_pair(\"thread\", &thread_starter_msg_id.0.to_string());\n"
+      }
+    ]
+  }
+]

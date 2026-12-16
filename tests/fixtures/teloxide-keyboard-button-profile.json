@@ -1,0 +1,185 @@
+{
+ "header_blank_after": [
+  0,
+  1
+ ],
+ "header_uses": [
+  "use serde::{de, de::Error, Deserialize, Deserializer, Serialize, Serializer};",
+  "use crate::types::{\n    CustomEmojiId, KeyboardButtonPollType, KeyboardButtonRequestChat,\n    KeyboardButtonRequestManagedBot, KeyboardButtonRequestUsers, True, WebAppInfo,\n};"
+ ],
+ "raw": {
+  "attrs": [
+   "#[serde_with::skip_serializing_none]",
+   "#[derive(Serialize, Deserialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+  ],
+  "doc": "Helper struct for (de)serializing [`ButtonRequest`](ButtonRequest)",
+  "field_order": [
+   "contact",
+   "location",
+   "chat",
+   "users",
+   "managed_bot",
+   "poll",
+   "web_app"
+  ],
+  "fields": {
+   "chat": {
+    "attrs": [
+     "#[serde(rename = \"request_chat\")]"
+    ],
+    "blank_before": true,
+    "doc": "If specified, pressing the button will open a list of suitable chats.\nTapping on a chat will send its identifier to the bot in a \u201cchat_shared\u201d\nservice message. Available in private chats only.",
+    "type": "Option<KeyboardButtonRequestChat>"
+   },
+   "contact": {
+    "attrs": [
+     "#[serde(rename = \"request_contact\")]"
+    ],
+    "blank_before": false,
+    "doc": "If `true`, the user's phone number will be sent as a contact\nwhen the button is pressed. Available in private chats only.",
+    "type": "Option<True>"
+   },
+   "location": {
+    "attrs": [
+     "#[serde(rename = \"request_location\")]"
+    ],
+    "blank_before": true,
+    "doc": "If `true`, the user's current location will be sent when the\nbutton is pressed. Available in private chats only.",
+    "type": "Option<True>"
+   },
+   "managed_bot": {
+    "attrs": [
+     "#[serde(rename = \"request_managed_bot\")]"
+    ],
+    "blank_before": true,
+    "doc": "If specified, pressing the button will ask the user to create and share\na bot that will be managed by the current bot.",
+    "type": "Option<KeyboardButtonRequestManagedBot>"
+   },
+   "poll": {
+    "attrs": [
+     "#[serde(rename = \"request_poll\")]"
+    ],
+    "blank_before": true,
+    "doc": "If specified, the user will be asked to create a poll and\nsend it to the bot when the button is pressed. Available in private\nchats only.",
+    "type": "Option<KeyboardButtonPollType>"
+   },
+   "users": {
+    "attrs": [
+     "#[serde(rename = \"request_users\")]"
+    ],
+    "blank_before": true,
+    "doc": "If specified, pressing the button will open a list of suitable users.\nIdentifiers of selected users will be sent to the bot in a\n\u201cusers_shared\u201d service message. Available in private chats only.",
+    "type": "Option<KeyboardButtonRequestUsers>"
+   },
+   "web_app": {
+    "blank_before": true,
+    "doc": "If specified, the described Web App will be launched when the button is\npressed. The Web App will be able to send a \u201cweb_app_data\u201d service\nmessage. Available in private chats only.",
+    "type": "Option<WebAppInfo>"
+   }
+  }
+ },
+ "request_enum": {
+  "attrs": [
+   "#[derive(Clone, Debug, Eq, Hash, PartialEq /*, Serialize, Deserialize */)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+  ],
+  "doc": "Request something from user, when a button is pressed.\n\nSee individual variants documentation for more info.",
+  "variants": [
+   {
+    "attrs": [
+     "#[cfg_attr(test, schemars(rename = \"request_location\", with = \"bool\"))]"
+    ],
+    "doc": "If this variant is used, the user's current location will be sent when\nthe button is pressed.\n\n**Note:** this option will only work in Telegram versions released after\n9 April, 2016. Older clients will display unsupported message.",
+    "variant": "Location"
+   },
+   {
+    "attrs": [
+     "#[cfg_attr(test, schemars(rename = \"request_contact\", with = \"bool\"))]"
+    ],
+    "doc": "If this variant is used, the user's phone number will be sent as a\ncontact when the button is pressed.\n\n**Note:** this option will only work in Telegram versions released after\n9 April, 2016. Older clients will display unsupported message.",
+    "variant": "Contact"
+   },
+   {
+    "attrs": [
+     "#[cfg_attr(test, schemars(rename = \"request_chat\"))]"
+    ],
+    "doc": "If this variant is used, pressing the button will open a list of\nsuitable chats. Tapping on a chat will send its identifier to the bot in\na [`chat_shared`] service message.\n\n[`chat_shared`]: crate::types::MessageKind::ChatShared",
+    "payload": "KeyboardButtonRequestChat",
+    "variant": "RequestChat"
+   },
+   {
+    "attrs": [
+     "#[cfg_attr(test, schemars(rename = \"request_users\"))]"
+    ],
+    "doc": "If specified, pressing the button will open a list of suitable users.\nIdentifiers of selected users will be sent to the bot in a\n\u201cusers_shared\u201d service message. Available in private chats only.",
+    "payload": "KeyboardButtonRequestUsers",
+    "variant": "RequestUsers"
+   },
+   {
+    "attrs": [
+     "#[cfg_attr(test, schemars(rename = \"request_managed_bot\"))]"
+    ],
+    "doc": "If specified, pressing the button will ask the user to create and share\na bot that will be managed by the current bot.",
+    "payload": "KeyboardButtonRequestManagedBot",
+    "variant": "RequestManagedBot"
+   },
+   {
+    "attrs": [
+     "#[cfg_attr(test, schemars(rename = \"request_poll\"))]"
+    ],
+    "doc": "If this variant is used, the user will be asked to create a poll and\nsend it to the bot when the button is pressed.\n\n**Note:** this option will only work in Telegram versions released after\n23 January, 2020. Older clients will display unsupported message.",
+    "payload": "KeyboardButtonPollType",
+    "variant": "Poll"
+   },
+   {
+    "attrs": [
+     "#[cfg_attr(test, schemars(rename = \"web_app\"))]"
+    ],
+    "doc": "If this variant is used, the described Web App will be launched when the\nbutton is pressed. The Web App will be able to send a \u201cweb_app_data\u201d\nservice message.\n\n**Note:** this option will only work in Telegram versions released after\n16 April, 2022. Older clients will display unsupported message.",
+    "payload": "WebAppInfo",
+    "variant": "WebApp"
+   }
+  ]
+ },
+ "struct": {
+  "field_order": [
+   "text",
+   "request",
+   "icon_custom_emoji_id",
+   "style"
+  ],
+  "fields": {
+   "icon_custom_emoji_id": {
+    "blank_before": true,
+    "doc": "Unique identifier of the custom emoji shown before the text of the\nbutton.",
+    "type": "Option<CustomEmojiId>"
+   },
+   "request": {
+    "attrs": [
+     "#[serde(flatten)]"
+    ],
+    "blank_before": true,
+    "doc": "Request something from user. This is available in private chats only.\n\nSee [`ButtonRequest`] documentation for options on what can be\nrequested.",
+    "type": "Option<ButtonRequest>"
+   },
+   "style": {
+    "blank_before": true,
+    "doc": "Style of the button.\n\nThe Bot API documents `danger`, `success`, and `primary`,\nwith the app-specific default when omitted. Outgoing reply-keyboard\nvalidation also preserves the server's accepted spellings: ASCII\ncase variants, `\"default\"`, and the empty string. This does not\nchange the string on the wire or restrict what may be decoded.",
+    "type": "Option<String>"
+   },
+   "text": {
+    "blank_before": false,
+    "doc": "Text of the button. If none of the optional fields are used, it will\nbe sent as a message when the button is pressed.",
+    "type": "String"
+   }
+  },
+  "official_link": "https://core.telegram.org/bots/api#keyboardbutton",
+  "struct_attrs": [
+   "#[serde_with::skip_serializing_none]",
+   "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+  ],
+  "struct_doc": "This object represents one button of the reply keyboard.\n\nFor filter text buttons String can be used instead of this object to specify\ntext of the button."
+ }
+}

@@ -1,0 +1,1365 @@
+{
+ "block_macro_types": [
+  "RichBlockParagraph",
+  "RichBlockFooter",
+  "RichBlockThinking"
+ ],
+ "button_impl_docs": {
+  "callback": "Creates a rich-message callback button.",
+  "disabled": "Creates a disabled rich-message button.",
+  "new": "Creates a rich-message button without an action.",
+  "style": "Sets the native button style introduced by Bot API 10.3.",
+  "url": "Creates a rich-message URL button."
+ },
+ "from_invocations": [
+  {
+   "type": "RichTextDateTime",
+   "variant": "DateTime"
+  },
+  {
+   "type": "RichTextTextMention",
+   "variant": "TextMention"
+  },
+  {
+   "type": "RichTextCustomEmoji",
+   "variant": "CustomEmoji"
+  },
+  {
+   "type": "RichTextMathematicalExpression",
+   "variant": "MathematicalExpression"
+  },
+  {
+   "type": "RichTextButton",
+   "variant": "Button"
+  },
+  {
+   "type": "RichTextAnchor",
+   "variant": "Anchor"
+  }
+ ],
+ "header_blank_after": [
+  1,
+  2
+ ],
+ "header_uses": [
+  "use serde::{de, Deserialize, Deserializer, Serialize, Serializer};",
+  "use serde_json::Value;",
+  "use crate::types::{\n    Animation, Audio, CopyTextButton, DisabledButton, Document, Location, LoginUrl, PhotoSize,\n    SwitchInlineQueryChosenChat, User, Video, Voice, WebAppInfo,\n};"
+ ],
+ "known_block_literals": [
+  "paragraph",
+  "heading",
+  "pre",
+  "footer",
+  "divider",
+  "mathematical_expression",
+  "anchor",
+  "list",
+  "blockquote",
+  "expandable_blockquote",
+  "pullquote",
+  "collage",
+  "slideshow",
+  "table",
+  "buttons",
+  "document",
+  "details",
+  "map",
+  "animation",
+  "audio",
+  "photo",
+  "video",
+  "voice_note",
+  "thinking"
+ ],
+ "known_enum": {
+  "attrs": [
+   "#[derive(Deserialize)]",
+   "#[serde(tag = \"type\", rename_all = \"snake_case\")]"
+  ],
+  "variants": [
+   {
+    "payload": "RichTextBold",
+    "variant": "Bold"
+   },
+   {
+    "payload": "RichTextItalic",
+    "variant": "Italic"
+   },
+   {
+    "payload": "RichTextUnderline",
+    "variant": "Underline"
+   },
+   {
+    "payload": "RichTextStrikethrough",
+    "variant": "Strikethrough"
+   },
+   {
+    "payload": "RichTextSpoiler",
+    "variant": "Spoiler"
+   },
+   {
+    "payload": "RichTextDateTime",
+    "variant": "DateTime"
+   },
+   {
+    "payload": "Box<RichTextTextMention>",
+    "variant": "TextMention"
+   },
+   {
+    "payload": "RichTextSubscript",
+    "variant": "Subscript"
+   },
+   {
+    "payload": "RichTextSuperscript",
+    "variant": "Superscript"
+   },
+   {
+    "payload": "RichTextMarked",
+    "variant": "Marked"
+   },
+   {
+    "payload": "RichTextCode",
+    "variant": "Code"
+   },
+   {
+    "payload": "RichTextCustomEmoji",
+    "variant": "CustomEmoji"
+   },
+   {
+    "payload": "RichTextMathematicalExpression",
+    "variant": "MathematicalExpression"
+   },
+   {
+    "payload": "RichTextUrl",
+    "variant": "Url"
+   },
+   {
+    "payload": "RichTextEmailAddress",
+    "variant": "EmailAddress"
+   },
+   {
+    "payload": "RichTextPhoneNumber",
+    "variant": "PhoneNumber"
+   },
+   {
+    "payload": "RichTextBankCardNumber",
+    "variant": "BankCardNumber"
+   },
+   {
+    "payload": "RichTextTonAddress",
+    "variant": "TonAddress"
+   },
+   {
+    "payload": "RichTextMention",
+    "variant": "Mention"
+   },
+   {
+    "payload": "RichTextHashtag",
+    "variant": "Hashtag"
+   },
+   {
+    "payload": "RichTextCashtag",
+    "variant": "Cashtag"
+   },
+   {
+    "payload": "RichTextBotCommand",
+    "variant": "BotCommand"
+   },
+   {
+    "payload": "RichTextButton",
+    "variant": "Button"
+   },
+   {
+    "payload": "RichTextAnchor",
+    "variant": "Anchor"
+   },
+   {
+    "payload": "RichTextAnchorLink",
+    "variant": "AnchorLink"
+   },
+   {
+    "payload": "RichTextReference",
+    "variant": "Reference"
+   },
+   {
+    "payload": "RichTextReferenceLink",
+    "variant": "ReferenceLink"
+   }
+  ]
+ },
+ "known_literals": [
+  "bold",
+  "italic",
+  "underline",
+  "strikethrough",
+  "spoiler",
+  "date_time",
+  "text_mention",
+  "subscript",
+  "superscript",
+  "marked",
+  "code",
+  "custom_emoji",
+  "mathematical_expression",
+  "url",
+  "email_address",
+  "phone_number",
+  "bank_card_number",
+  "ton_address",
+  "mention",
+  "hashtag",
+  "cashtag",
+  "bot_command",
+  "button",
+  "anchor",
+  "anchor_link",
+  "reference",
+  "reference_link"
+ ],
+ "link_triples": [
+  {
+   "field": "url",
+   "type": "RichTextUrl",
+   "variant": "Url"
+  },
+  {
+   "field": "email_address",
+   "type": "RichTextEmailAddress",
+   "variant": "EmailAddress"
+  },
+  {
+   "field": "phone_number",
+   "type": "RichTextPhoneNumber",
+   "variant": "PhoneNumber"
+  },
+  {
+   "field": "bank_card_number",
+   "type": "RichTextBankCardNumber",
+   "variant": "BankCardNumber"
+  },
+  {
+   "field": "address",
+   "type": "RichTextTonAddress",
+   "variant": "TonAddress"
+  },
+  {
+   "field": "username",
+   "type": "RichTextMention",
+   "variant": "Mention"
+  },
+  {
+   "field": "hashtag",
+   "type": "RichTextHashtag",
+   "variant": "Hashtag"
+  },
+  {
+   "field": "cashtag",
+   "type": "RichTextCashtag",
+   "variant": "Cashtag"
+  },
+  {
+   "field": "bot_command",
+   "type": "RichTextBotCommand",
+   "variant": "BotCommand"
+  },
+  {
+   "field": "anchor_name",
+   "type": "RichTextAnchorLink",
+   "variant": "AnchorLink"
+  },
+  {
+   "field": "name",
+   "type": "RichTextReference",
+   "variant": "Reference"
+  },
+  {
+   "field": "reference_name",
+   "type": "RichTextReferenceLink",
+   "variant": "ReferenceLink"
+  }
+ ],
+ "rich_block_enum": {
+  "attrs": [
+   "#[derive(Clone, Debug, PartialEq)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+  ],
+  "doc": "A rich block returned by Telegram.\n\nUnknown block variants are preserved instead of failing deserialization of\nthe containing update.",
+  "variants": [
+   {
+    "doc": "A block whose type is supported by this version of teloxide.",
+    "payload": "Box<RichBlockKind>",
+    "variant": "Known"
+   },
+   {
+    "doc": "A future Telegram block type preserved as its original JSON value.",
+    "payload": "Value",
+    "variant": "Unknown"
+   }
+  ]
+ },
+ "rich_block_kind_enum": {
+  "attrs": [
+   "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+   "#[serde(tag = \"type\", rename_all = \"snake_case\")]"
+  ],
+  "doc": "The currently known rich-block variants.",
+  "variants": [
+   {
+    "payload": "RichBlockParagraph",
+    "variant": "Paragraph"
+   },
+   {
+    "payload": "RichBlockSectionHeading",
+    "variant": "Heading"
+   },
+   {
+    "payload": "RichBlockPreformatted",
+    "variant": "Pre"
+   },
+   {
+    "payload": "RichBlockFooter",
+    "variant": "Footer"
+   },
+   {
+    "payload": "RichBlockDivider",
+    "variant": "Divider"
+   },
+   {
+    "payload": "RichBlockMathematicalExpression",
+    "variant": "MathematicalExpression"
+   },
+   {
+    "payload": "RichBlockAnchor",
+    "variant": "Anchor"
+   },
+   {
+    "payload": "RichBlockList",
+    "variant": "List"
+   },
+   {
+    "payload": "RichBlockBlockQuotation",
+    "variant": "Blockquote"
+   },
+   {
+    "payload": "RichBlockExpandableBlockQuotation",
+    "variant": "ExpandableBlockquote"
+   },
+   {
+    "payload": "RichBlockPullQuotation",
+    "variant": "Pullquote"
+   },
+   {
+    "payload": "RichBlockCollage",
+    "variant": "Collage"
+   },
+   {
+    "payload": "RichBlockSlideshow",
+    "variant": "Slideshow"
+   },
+   {
+    "payload": "RichBlockTable",
+    "variant": "Table"
+   },
+   {
+    "payload": "RichBlockButtons",
+    "variant": "Buttons"
+   },
+   {
+    "payload": "RichBlockDocument",
+    "variant": "Document"
+   },
+   {
+    "payload": "RichBlockDetails",
+    "variant": "Details"
+   },
+   {
+    "payload": "RichBlockMap",
+    "variant": "Map"
+   },
+   {
+    "payload": "RichBlockAnimation",
+    "variant": "Animation"
+   },
+   {
+    "payload": "RichBlockAudio",
+    "variant": "Audio"
+   },
+   {
+    "payload": "RichBlockPhoto",
+    "variant": "Photo"
+   },
+   {
+    "payload": "RichBlockVideo",
+    "variant": "Video"
+   },
+   {
+    "payload": "RichBlockVoiceNote",
+    "variant": "VoiceNote"
+   },
+   {
+    "payload": "RichBlockThinking",
+    "variant": "Thinking"
+   }
+  ]
+ },
+ "rich_message": {
+  "field_order": [
+   "blocks",
+   "is_rtl"
+  ],
+  "fields": {
+   "blocks": {
+    "blank_before": false,
+    "type": "Vec<RichBlock>"
+   },
+   "is_rtl": {
+    "blank_before": false,
+    "type": "Option<bool>"
+   }
+  },
+  "struct_attrs": [
+   "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+  ],
+  "struct_doc": "A rich-formatted message returned by Telegram."
+ },
+ "rich_message_button": {
+  "field_order": [
+   "text",
+   "style",
+   "url",
+   "callback_data",
+   "web_app",
+   "login_url",
+   "switch_inline_query",
+   "switch_inline_query_current_chat",
+   "switch_inline_query_chosen_chat",
+   "copy_text",
+   "disabled"
+  ],
+  "fields": {
+   "callback_data": {
+    "blank_before": false,
+    "type": "Option<String>"
+   },
+   "copy_text": {
+    "blank_before": false,
+    "type": "Option<CopyTextButton>"
+   },
+   "disabled": {
+    "blank_before": false,
+    "type": "Option<DisabledButton>"
+   },
+   "login_url": {
+    "blank_before": false,
+    "type": "Option<LoginUrl>"
+   },
+   "style": {
+    "blank_before": false,
+    "type": "Option<String>"
+   },
+   "switch_inline_query": {
+    "blank_before": false,
+    "type": "Option<String>"
+   },
+   "switch_inline_query_chosen_chat": {
+    "blank_before": false,
+    "type": "Option<SwitchInlineQueryChosenChat>"
+   },
+   "switch_inline_query_current_chat": {
+    "blank_before": false,
+    "type": "Option<String>"
+   },
+   "text": {
+    "blank_before": false,
+    "type": "RichText"
+   },
+   "url": {
+    "blank_before": false,
+    "type": "Option<String>"
+   },
+   "web_app": {
+    "blank_before": false,
+    "type": "Option<WebAppInfo>"
+   }
+  },
+  "struct_attrs": [
+   "#[serde_with::skip_serializing_none]",
+   "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+  ],
+  "struct_doc": "A button embedded in a rich message."
+ },
+ "rich_text_enum": {
+  "attrs": [
+   "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+   "#[serde(untagged)]"
+  ],
+  "doc": "Rich-formatted inline text.",
+  "variants": [
+   {
+    "payload": "String",
+    "variant": "Text"
+   },
+   {
+    "payload": "Vec<Self>",
+    "variant": "List"
+   },
+   {
+    "payload": "RichTextObject",
+    "variant": "Object"
+   }
+  ]
+ },
+ "rich_text_object_enum": {
+  "attrs": [
+   "#[derive(Clone, Debug, Eq, Hash, PartialEq)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+  ],
+  "doc": "A typed rich-text object.",
+  "variants": [
+   {
+    "payload": "RichTextBold",
+    "variant": "Bold"
+   },
+   {
+    "payload": "RichTextItalic",
+    "variant": "Italic"
+   },
+   {
+    "payload": "RichTextUnderline",
+    "variant": "Underline"
+   },
+   {
+    "payload": "RichTextStrikethrough",
+    "variant": "Strikethrough"
+   },
+   {
+    "payload": "RichTextSpoiler",
+    "variant": "Spoiler"
+   },
+   {
+    "payload": "RichTextDateTime",
+    "variant": "DateTime"
+   },
+   {
+    "payload": "RichTextTextMention",
+    "variant": "TextMention"
+   },
+   {
+    "payload": "RichTextSubscript",
+    "variant": "Subscript"
+   },
+   {
+    "payload": "RichTextSuperscript",
+    "variant": "Superscript"
+   },
+   {
+    "payload": "RichTextMarked",
+    "variant": "Marked"
+   },
+   {
+    "payload": "RichTextCode",
+    "variant": "Code"
+   },
+   {
+    "payload": "RichTextCustomEmoji",
+    "variant": "CustomEmoji"
+   },
+   {
+    "payload": "RichTextMathematicalExpression",
+    "variant": "MathematicalExpression"
+   },
+   {
+    "payload": "RichTextUrl",
+    "variant": "Url"
+   },
+   {
+    "payload": "RichTextEmailAddress",
+    "variant": "EmailAddress"
+   },
+   {
+    "payload": "RichTextPhoneNumber",
+    "variant": "PhoneNumber"
+   },
+   {
+    "payload": "RichTextBankCardNumber",
+    "variant": "BankCardNumber"
+   },
+   {
+    "payload": "RichTextTonAddress",
+    "variant": "TonAddress"
+   },
+   {
+    "payload": "RichTextMention",
+    "variant": "Mention"
+   },
+   {
+    "payload": "RichTextHashtag",
+    "variant": "Hashtag"
+   },
+   {
+    "payload": "RichTextCashtag",
+    "variant": "Cashtag"
+   },
+   {
+    "payload": "RichTextBotCommand",
+    "variant": "BotCommand"
+   },
+   {
+    "payload": "RichTextButton",
+    "variant": "Button"
+   },
+   {
+    "payload": "RichTextAnchor",
+    "variant": "Anchor"
+   },
+   {
+    "payload": "RichTextAnchorLink",
+    "variant": "AnchorLink"
+   },
+   {
+    "payload": "RichTextReference",
+    "variant": "Reference"
+   },
+   {
+    "payload": "RichTextReferenceLink",
+    "variant": "ReferenceLink"
+   },
+   {
+    "doc": "A future rich-text object preserved as its original JSON value.",
+    "payload": "Value",
+    "variant": "Unknown"
+   }
+  ]
+ },
+ "standalone_structs": {
+  "RichBlockAnchor": {
+   "field_order": [
+    "name"
+   ],
+   "fields": {
+    "name": {
+     "blank_before": false,
+     "type": "String"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockAnimation": {
+   "field_order": [
+    "animation",
+    "has_spoiler",
+    "caption"
+   ],
+   "fields": {
+    "animation": {
+     "blank_before": false,
+     "type": "Animation"
+    },
+    "caption": {
+     "blank_before": false,
+     "type": "Option<RichBlockCaption>"
+    },
+    "has_spoiler": {
+     "blank_before": false,
+     "type": "Option<bool>"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockAudio": {
+   "field_order": [
+    "audio",
+    "caption"
+   ],
+   "fields": {
+    "audio": {
+     "blank_before": false,
+     "type": "Audio"
+    },
+    "caption": {
+     "blank_before": false,
+     "type": "Option<RichBlockCaption>"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockBlockQuotation": {
+   "field_order": [
+    "blocks",
+    "credit"
+   ],
+   "fields": {
+    "blocks": {
+     "blank_before": false,
+     "type": "Vec<RichBlock>"
+    },
+    "credit": {
+     "blank_before": false,
+     "type": "Option<RichText>"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockButtons": {
+   "field_order": [
+    "buttons",
+    "align"
+   ],
+   "fields": {
+    "align": {
+     "blank_before": false,
+     "type": "Option<String>"
+    },
+    "buttons": {
+     "blank_before": false,
+     "type": "Vec<RichMessageButton>"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockCaption": {
+   "field_order": [
+    "text",
+    "credit"
+   ],
+   "fields": {
+    "credit": {
+     "blank_before": false,
+     "type": "Option<RichText>"
+    },
+    "text": {
+     "blank_before": false,
+     "type": "RichText"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockCollage": {
+   "field_order": [
+    "blocks",
+    "caption"
+   ],
+   "fields": {
+    "blocks": {
+     "blank_before": false,
+     "type": "Vec<RichBlock>"
+    },
+    "caption": {
+     "blank_before": false,
+     "type": "Option<RichBlockCaption>"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockDetails": {
+   "field_order": [
+    "summary",
+    "blocks",
+    "is_open"
+   ],
+   "fields": {
+    "blocks": {
+     "blank_before": false,
+     "type": "Vec<RichBlock>"
+    },
+    "is_open": {
+     "blank_before": false,
+     "type": "Option<bool>"
+    },
+    "summary": {
+     "blank_before": false,
+     "type": "RichText"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockDivider": {
+   "field_order": [],
+   "fields": {},
+   "struct_attrs": [
+    "#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockDocument": {
+   "field_order": [
+    "document",
+    "caption"
+   ],
+   "fields": {
+    "caption": {
+     "blank_before": false,
+     "type": "Option<RichBlockCaption>"
+    },
+    "document": {
+     "blank_before": false,
+     "type": "Document"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockExpandableBlockQuotation": {
+   "field_order": [
+    "blocks",
+    "credit"
+   ],
+   "fields": {
+    "blocks": {
+     "blank_before": false,
+     "type": "Vec<RichBlock>"
+    },
+    "credit": {
+     "blank_before": false,
+     "type": "Option<RichText>"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockList": {
+   "field_order": [
+    "items"
+   ],
+   "fields": {
+    "items": {
+     "blank_before": false,
+     "type": "Vec<RichBlockListItem>"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockListItem": {
+   "field_order": [
+    "label",
+    "blocks",
+    "has_checkbox",
+    "is_checked",
+    "value",
+    "type_field"
+   ],
+   "fields": {
+    "blocks": {
+     "blank_before": false,
+     "type": "Vec<RichBlock>"
+    },
+    "has_checkbox": {
+     "blank_before": false,
+     "type": "Option<bool>"
+    },
+    "is_checked": {
+     "blank_before": false,
+     "type": "Option<bool>"
+    },
+    "label": {
+     "blank_before": false,
+     "type": "String"
+    },
+    "type_field": {
+     "attrs": [
+      "#[serde(rename = \"type\")]"
+     ],
+     "blank_before": false,
+     "type": "Option<String>"
+    },
+    "value": {
+     "blank_before": false,
+     "type": "Option<i64>"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockMap": {
+   "field_order": [
+    "location",
+    "zoom",
+    "width",
+    "height",
+    "caption"
+   ],
+   "fields": {
+    "caption": {
+     "blank_before": false,
+     "type": "Option<RichBlockCaption>"
+    },
+    "height": {
+     "blank_before": false,
+     "type": "u32"
+    },
+    "location": {
+     "blank_before": false,
+     "type": "Location"
+    },
+    "width": {
+     "blank_before": false,
+     "type": "u32"
+    },
+    "zoom": {
+     "blank_before": false,
+     "type": "u8"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockMathematicalExpression": {
+   "field_order": [
+    "expression"
+   ],
+   "fields": {
+    "expression": {
+     "blank_before": false,
+     "type": "String"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockPhoto": {
+   "field_order": [
+    "photo",
+    "has_spoiler",
+    "caption"
+   ],
+   "fields": {
+    "caption": {
+     "blank_before": false,
+     "type": "Option<RichBlockCaption>"
+    },
+    "has_spoiler": {
+     "blank_before": false,
+     "type": "Option<bool>"
+    },
+    "photo": {
+     "blank_before": false,
+     "type": "Vec<PhotoSize>"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockPreformatted": {
+   "field_order": [
+    "text",
+    "language"
+   ],
+   "fields": {
+    "language": {
+     "blank_before": false,
+     "type": "Option<String>"
+    },
+    "text": {
+     "blank_before": false,
+     "type": "RichText"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockPullQuotation": {
+   "field_order": [
+    "text",
+    "credit"
+   ],
+   "fields": {
+    "credit": {
+     "blank_before": false,
+     "type": "Option<RichText>"
+    },
+    "text": {
+     "blank_before": false,
+     "type": "RichText"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockSectionHeading": {
+   "field_order": [
+    "text",
+    "size"
+   ],
+   "fields": {
+    "size": {
+     "blank_before": false,
+     "type": "u8"
+    },
+    "text": {
+     "blank_before": false,
+     "type": "RichText"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockSlideshow": {
+   "field_order": [
+    "blocks",
+    "caption"
+   ],
+   "fields": {
+    "blocks": {
+     "blank_before": false,
+     "type": "Vec<RichBlock>"
+    },
+    "caption": {
+     "blank_before": false,
+     "type": "Option<RichBlockCaption>"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockTable": {
+   "field_order": [
+    "cells",
+    "is_bordered",
+    "is_striped",
+    "is_compact",
+    "caption"
+   ],
+   "fields": {
+    "caption": {
+     "blank_before": false,
+     "type": "Option<RichText>"
+    },
+    "cells": {
+     "blank_before": false,
+     "type": "Vec<Vec<RichBlockTableCell>>"
+    },
+    "is_bordered": {
+     "blank_before": false,
+     "type": "Option<bool>"
+    },
+    "is_compact": {
+     "blank_before": false,
+     "type": "Option<bool>"
+    },
+    "is_striped": {
+     "blank_before": false,
+     "type": "Option<bool>"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockTableCell": {
+   "field_order": [
+    "text",
+    "is_header",
+    "colspan",
+    "rowspan",
+    "align",
+    "valign"
+   ],
+   "fields": {
+    "align": {
+     "blank_before": false,
+     "type": "String"
+    },
+    "colspan": {
+     "blank_before": false,
+     "type": "Option<u32>"
+    },
+    "is_header": {
+     "blank_before": false,
+     "type": "Option<bool>"
+    },
+    "rowspan": {
+     "blank_before": false,
+     "type": "Option<u32>"
+    },
+    "text": {
+     "blank_before": false,
+     "type": "Option<RichText>"
+    },
+    "valign": {
+     "blank_before": false,
+     "type": "String"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockVideo": {
+   "field_order": [
+    "video",
+    "has_spoiler",
+    "caption"
+   ],
+   "fields": {
+    "caption": {
+     "blank_before": false,
+     "type": "Option<RichBlockCaption>"
+    },
+    "has_spoiler": {
+     "blank_before": false,
+     "type": "Option<bool>"
+    },
+    "video": {
+     "blank_before": false,
+     "type": "Video"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichBlockVoiceNote": {
+   "field_order": [
+    "voice_note",
+    "caption"
+   ],
+   "fields": {
+    "caption": {
+     "blank_before": false,
+     "type": "Option<RichBlockCaption>"
+    },
+    "voice_note": {
+     "blank_before": false,
+     "type": "Voice"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichTextAnchor": {
+   "field_order": [
+    "name"
+   ],
+   "fields": {
+    "name": {
+     "blank_before": false,
+     "type": "String"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichTextButton": {
+   "field_order": [
+    "button"
+   ],
+   "fields": {
+    "button": {
+     "blank_before": false,
+     "type": "Box<RichMessageButton>"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichTextCustomEmoji": {
+   "field_order": [
+    "custom_emoji_id",
+    "alternative_text"
+   ],
+   "fields": {
+    "alternative_text": {
+     "blank_before": false,
+     "type": "String"
+    },
+    "custom_emoji_id": {
+     "blank_before": false,
+     "type": "String"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichTextDateTime": {
+   "field_order": [
+    "text",
+    "unix_time",
+    "date_time_format"
+   ],
+   "fields": {
+    "date_time_format": {
+     "blank_before": false,
+     "type": "String"
+    },
+    "text": {
+     "blank_before": false,
+     "type": "Box<RichText>"
+    },
+    "unix_time": {
+     "blank_before": false,
+     "type": "i64"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichTextMathematicalExpression": {
+   "field_order": [
+    "expression"
+   ],
+   "fields": {
+    "expression": {
+     "blank_before": false,
+     "type": "String"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  "RichTextTextMention": {
+   "field_order": [
+    "text",
+    "user"
+   ],
+   "fields": {
+    "text": {
+     "blank_before": false,
+     "type": "Box<RichText>"
+    },
+    "user": {
+     "blank_before": false,
+     "type": "User"
+    }
+   },
+   "struct_attrs": [
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  }
+ },
+ "wrapper_pairs": [
+  {
+   "type": "RichTextBold",
+   "variant": "Bold"
+  },
+  {
+   "type": "RichTextItalic",
+   "variant": "Italic"
+  },
+  {
+   "type": "RichTextUnderline",
+   "variant": "Underline"
+  },
+  {
+   "type": "RichTextStrikethrough",
+   "variant": "Strikethrough"
+  },
+  {
+   "type": "RichTextSpoiler",
+   "variant": "Spoiler"
+  },
+  {
+   "type": "RichTextSubscript",
+   "variant": "Subscript"
+  },
+  {
+   "type": "RichTextSuperscript",
+   "variant": "Superscript"
+  },
+  {
+   "type": "RichTextMarked",
+   "variant": "Marked"
+  },
+  {
+   "type": "RichTextCode",
+   "variant": "Code"
+  }
+ ]
+}

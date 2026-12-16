@@ -1,0 +1,586 @@
+{
+ "custom_emoji_id": {
+  "inner_type": "String",
+  "struct_attrs": [
+   "#[derive(\n    Default,\n    Clone,\n    Debug,\n    derive_more::Display,\n    PartialEq,\n    Eq,\n    Hash,\n    Serialize,\n    Deserialize,\n    From\n)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+   "#[serde(transparent)]",
+   "#[from(&'static str, String)]"
+  ],
+  "struct_doc": "Custom emoji identifier."
+ },
+ "header_blank_after": [
+  2,
+  3
+ ],
+ "header_uses": [
+  "use chrono::{DateTime, Utc};",
+  "use derive_more::derive::From;",
+  "use serde::{Deserialize, Serialize};",
+  "use crate::types::{\n    AcceptedGiftTypes, Audio, Birthdate, BusinessIntro, BusinessLocation, BusinessOpeningHours,\n    Chat, ChatId, ChatLocation, ChatPermissions, ChatPhoto, Community, Message, ReactionType,\n    Seconds, UniqueGiftColors, User, UserRating,\n};"
+ ],
+ "impl_blocks": [
+  "impl ChatFullInfo {\n    #[must_use]\n    pub fn is_private(&self) -> bool {\n        matches!(self.kind, ChatFullInfoKind::Private(_))\n    }\n\n    /// Note that Group and Supergroup are two similar but still different types\n    /// of chat groups! Use [`is_group_chat`] to check if it's any kind of group\n    /// chat.\n    ///\n    /// See [blog post](https://telegram.org/blog/supergroups#supergroups)\n    ///\n    /// [`is_group_chat`]: Self::is_group_chat\n    #[must_use]\n    pub fn is_group(&self) -> bool {\n        if let ChatFullInfoKind::Public(chat_pub) = &self.kind {\n            matches!(**chat_pub, ChatFullInfoPublic { kind: ChatFullInfoPublicKind::Group(_), .. })\n        } else {\n            false\n        }\n    }\n\n    /// Note that Group and Supergroup are two similar but still different types\n    /// of chat groups! Use [`is_group_chat`] to check if it's any kind of group\n    /// chat.\n    ///\n    /// See [blog post](https://telegram.org/blog/supergroups#supergroups)\n    ///\n    /// [`is_group_chat`]: Self::is_group_chat\n    #[must_use]\n    pub fn is_supergroup(&self) -> bool {\n        if let ChatFullInfoKind::Public(chat_pub) = &self.kind {\n            matches!(\n                **chat_pub,\n                ChatFullInfoPublic { kind: ChatFullInfoPublicKind::Supergroup(_), .. }\n            )\n        } else {\n            false\n        }\n    }\n\n    #[must_use]\n    pub fn is_channel(&self) -> bool {\n        if let ChatFullInfoKind::Public(chat_pub) = &self.kind {\n            matches!(\n                **chat_pub,\n                ChatFullInfoPublic { kind: ChatFullInfoPublicKind::Channel(_), .. }\n            )\n        } else {\n            false\n        }\n    }\n\n    #[must_use]\n    pub fn is_chat(&self) -> bool {\n        self.is_private() || self.is_group() || self.is_supergroup()\n    }\n\n    #[must_use]\n    pub fn is_group_chat(&self) -> bool {\n        self.is_group() || self.is_supergroup()\n    }\n}",
+  "/// Getters\nimpl ChatFullInfo {\n    /// A title, for supergroups, channels and group chats.\n    #[must_use]\n    pub fn title(&self) -> Option<&str> {\n        match &self.kind {\n            ChatFullInfoKind::Public(this) => this.title.as_deref(),\n            _ => None,\n        }\n    }\n\n    /// A username, for private chats, supergroups and channels if available.\n    #[must_use]\n    pub fn username(&self) -> Option<&str> {\n        match &self.kind {\n            ChatFullInfoKind::Public(this) => match &this.kind {\n                ChatFullInfoPublicKind::Channel(ChatFullInfoPublicChannel { username, .. }) => {\n                    username.as_deref()\n                }\n                ChatFullInfoPublicKind::Supergroup(chat_full_info_public_supergroup) => {\n                    chat_full_info_public_supergroup.username.as_deref()\n                }\n                ChatFullInfoPublicKind::Group(_) => None,\n            },\n            ChatFullInfoKind::Private(this) => this.username.as_deref(),\n        }\n    }\n\n    /// All active usernames returned by `getChat`, including the primary\n    /// username. Older Bot API responses may omit this field.\n    #[must_use]\n    pub fn active_usernames(&self) -> Option<&[String]> {\n        match &self.kind {\n            ChatFullInfoKind::Private(this) => this.active_usernames.as_deref(),\n            ChatFullInfoKind::Public(this) => match &this.kind {\n                ChatFullInfoPublicKind::Channel(channel) => channel.active_usernames.as_deref(),\n                ChatFullInfoPublicKind::Supergroup(supergroup) => {\n                    supergroup.active_usernames.as_deref()\n                }\n                ChatFullInfoPublicKind::Group(_) => None,\n            },\n        }\n    }\n\n    /// Unique identifier for the linked chat, i.e. the discussion group\n    /// identifier for a channel and vice versa.\n    #[must_use]\n    pub fn linked_chat_id(&self) -> Option<i64> {\n        match &self.kind {\n            ChatFullInfoKind::Public(this) => match &this.kind {\n                ChatFullInfoPublicKind::Channel(ChatFullInfoPublicChannel {\n                    linked_chat_id,\n                    ..\n                }) => *linked_chat_id,\n                ChatFullInfoPublicKind::Supergroup(chat_full_info_public_supergroup) => {\n                    chat_full_info_public_supergroup.linked_chat_id\n                }\n                ChatFullInfoPublicKind::Group(_) => None,\n            },\n            _ => None,\n        }\n    }\n\n    /// A default chat member permissions, for groups and supergroups.\n    #[must_use]\n    pub fn permissions(&self) -> Option<ChatPermissions> {\n        if let ChatFullInfoKind::Public(this) = &self.kind {\n            if let ChatFullInfoPublicKind::Group(ChatFullInfoPublicGroup { permissions }) =\n                &this.kind\n            {\n                return permissions.clone();\n            } else if let ChatFullInfoPublicKind::Supergroup(chat_full_info_public_supergroup) =\n                &this.kind\n            {\n                return chat_full_info_public_supergroup.permissions.clone();\n            }\n        }\n\n        None\n    }\n\n    /// For supergroups, name of group sticker set.\n    #[must_use]\n    pub fn sticker_set_name(&self) -> Option<&str> {\n        if let ChatFullInfoKind::Public(this) = &self.kind {\n            if let ChatFullInfoPublicKind::Supergroup(this) = &this.kind {\n                return this.sticker_set_name.as_deref();\n            }\n        }\n\n        None\n    }\n\n    /// `true`, if the bot can change the group sticker set.\n    #[must_use]\n    pub fn can_set_sticker_set(&self) -> bool {\n        if let ChatFullInfoKind::Public(this) = &self.kind {\n            if let ChatFullInfoPublicKind::Supergroup(this) = &this.kind {\n                return this.can_set_sticker_set;\n            }\n        }\n\n        false\n    }\n\n    /// For supergroups, the name of the group's custom emoji sticker set.\n    /// Custom emoji from this set can be used by all users and bots in the\n    /// group.\n    #[must_use]\n    pub fn custom_emoji_sticker_set_name(&self) -> Option<&str> {\n        if let ChatFullInfoKind::Public(this) = &self.kind {\n            if let ChatFullInfoPublicKind::Supergroup(this) = &this.kind {\n                return this.custom_emoji_sticker_set_name.as_deref();\n            }\n        }\n\n        None\n    }\n\n    /// The minimum allowed delay between consecutive messages sent by each\n    /// unpriviledged user.\n    #[must_use]\n    pub fn slow_mode_delay(&self) -> Option<Seconds> {\n        if let ChatFullInfoKind::Public(this) = &self.kind {\n            if let ChatFullInfoPublicKind::Supergroup(this) = &this.kind {\n                return this.slow_mode_delay;\n            }\n        }\n\n        None\n    }\n\n    /// Unique identifier for the linked chat, i.e. the discussion group\n    /// identifier for a channel and vice versa.\n    #[must_use]\n    pub fn unrestrict_boost_count(&self) -> Option<u16> {\n        if let ChatFullInfoKind::Public(this) = &self.kind {\n            if let ChatFullInfoPublicKind::Supergroup(this) = &this.kind {\n                return this.unrestrict_boost_count;\n            }\n        }\n\n        None\n    }\n\n    /// The location to which the supergroup is connected.\n    #[must_use]\n    pub fn location(&self) -> Option<&ChatLocation> {\n        if let ChatFullInfoKind::Public(this) = &self.kind {\n            if let ChatFullInfoPublicKind::Supergroup(this) = &this.kind {\n                return this.location.as_ref();\n            }\n        }\n\n        None\n    }\n\n    /// `true`, if users need to join the supergroup before they can send\n    /// messages.\n    #[must_use]\n    pub fn join_to_send_messages(&self) -> bool {\n        if let ChatFullInfoKind::Public(this) = &self.kind {\n            if let ChatFullInfoPublicKind::Supergroup(this) = &this.kind {\n                return this.join_to_send_messages;\n            }\n        }\n\n        false\n    }\n\n    /// `true`, if all users directly joining the supergroup need to be approved\n    /// by supergroup administrators.\n    #[must_use]\n    pub fn join_by_request(&self) -> bool {\n        if let ChatFullInfoKind::Public(this) = &self.kind {\n            if let ChatFullInfoPublicKind::Supergroup(this) = &this.kind {\n                return this.join_by_request;\n            }\n        }\n\n        false\n    }\n\n    /// A description, for groups, supergroups and channel chats.\n    #[must_use]\n    pub fn description(&self) -> Option<&str> {\n        match &self.kind {\n            ChatFullInfoKind::Public(this) => this.description.as_deref(),\n            _ => None,\n        }\n    }\n\n    /// A chat invite link, for groups, supergroups and channel chats. Each\n    /// administrator in a chat generates their own invite links, so the\n    /// bot must first generate the link using\n    /// [`ExportChatInviteLink`].\n    ///\n    /// [`ExportChatInviteLink`]:\n    /// crate::payloads::ExportChatInviteLink\n    #[must_use]\n    pub fn invite_link(&self) -> Option<&str> {\n        match &self.kind {\n            ChatFullInfoKind::Public(this) => this.invite_link.as_deref(),\n            _ => None,\n        }\n    }\n\n    /// `true`, if messages from the chat can't be forwarded to other chats.\n    #[must_use]\n    pub fn has_protected_content(&self) -> bool {\n        match &self.kind {\n            ChatFullInfoKind::Public(this) => this.has_protected_content,\n            _ => false,\n        }\n    }\n\n    /// List of available reactions allowed in the chat. If omitted, then all\n    /// emoji reactions are allowed.\n    #[must_use]\n    pub fn available_reactions(&self) -> Option<&[ReactionType]> {\n        match &self.kind {\n            ChatFullInfoKind::Public(this) => this.available_reactions.as_deref(),\n            _ => None,\n        }\n    }\n\n    /// A first name of the other party in a private chat.\n    #[must_use]\n    pub fn first_name(&self) -> Option<&str> {\n        match &self.kind {\n            ChatFullInfoKind::Private(this) => this.first_name.as_deref(),\n            _ => None,\n        }\n    }\n\n    /// A last name of the other party in a private chat.\n    #[must_use]\n    pub fn last_name(&self) -> Option<&str> {\n        match &self.kind {\n            ChatFullInfoKind::Private(this) => this.last_name.as_deref(),\n            _ => None,\n        }\n    }\n\n    /// Bio of the other party in a private chat.\n    #[must_use]\n    pub fn bio(&self) -> Option<&str> {\n        match &self.kind {\n            ChatFullInfoKind::Private(this) => this.bio.as_deref(),\n            _ => None,\n        }\n    }\n\n    /// `true`, if privacy settings of the other party in the private chat\n    /// allows to use tg://user?id=<user_id> links only in chats with the\n    /// user.\n    #[must_use]\n    pub fn has_private_forwards(&self) -> bool {\n        match &self.kind {\n            ChatFullInfoKind::Private(this) => this.has_private_forwards,\n            _ => false,\n        }\n    }\n\n    /// Returns all users that are \"contained\" in this `Chat`\n    /// structure.\n    ///\n    /// This might be useful to track information about users.\n    ///\n    /// Note that this function can return duplicate users.\n    ///\n    /// Yields the pinned message's users first, then `guard_bot` (the\n    /// only other direct `User` field).\n    pub fn mentioned_users(&self) -> impl Iterator<Item = &User> {\n        crate::util::flatten(self.pinned_message.as_ref().map(|m| m.mentioned_users()))\n            .chain(self.guard_bot.as_ref())\n    }\n}"
+ ],
+ "items": [
+  {
+   "field_order": [
+    "id",
+    "kind",
+    "photo",
+    "pinned_message",
+    "guard_bot",
+    "community",
+    "ton_wallet_card",
+    "share_theme",
+    "message_auto_delete_time",
+    "has_hidden_members",
+    "has_aggressive_anti_spam_enabled",
+    "accepted_gift_types",
+    "accent_color_id",
+    "background_custom_emoji_id",
+    "unique_gift_colors",
+    "profile_accent_color_id",
+    "profile_background_custom_emoji_id",
+    "emoji_status_custom_emoji_id",
+    "emoji_status_expiration_date",
+    "has_visible_history",
+    "max_reaction_count",
+    "paid_message_star_count"
+   ],
+   "fields": {
+    "accent_color_id": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": true,
+     "doc": "Identifier of the accent color for the chat name and backgrounds of the\nchat photo, reply header, and link preview. See [accent colors] for more\ndetails.\n\n[accent colors]: https://core.telegram.org/bots/api#accent-colors",
+     "type": "u8"
+    },
+    "accepted_gift_types": {
+     "blank_before": true,
+     "doc": "Information about types of gifts that are accepted by the chat or by the\ncorresponding user for private chats",
+     "type": "AcceptedGiftTypes"
+    },
+    "background_custom_emoji_id": {
+     "blank_before": true,
+     "doc": "Custom emoji identifier of the emoji chosen by the chat for the reply\nheader and link preview background",
+     "type": "Option<CustomEmojiId>"
+    },
+    "community": {
+     "blank_before": true,
+     "doc": "Community to which the chat belongs, if any.",
+     "type": "Option<Community>"
+    },
+    "emoji_status_custom_emoji_id": {
+     "blank_before": true,
+     "doc": "Custom emoji identifier of emoji status of the other party in a private\nchat.",
+     "type": "Option<CustomEmojiId>"
+    },
+    "emoji_status_expiration_date": {
+     "attrs": [
+      "#[serde(default, with = \"crate::types::serde_opt_date_from_unix_timestamp\")]",
+      "#[cfg_attr(test, schemars(with = \"Option<i64>\"))]"
+     ],
+     "blank_before": true,
+     "doc": "Expiration date of the emoji status of the chat or the other party in a\nprivate chat, in Unix time, if any",
+     "type": "Option<DateTime<Utc>>"
+    },
+    "guard_bot": {
+     "blank_before": true,
+     "doc": "Guard bot configured for the chat, if any.",
+     "type": "Option<User>"
+    },
+    "has_aggressive_anti_spam_enabled": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "`true`, if aggressive anti-spam checks are enabled in the supergroup.\nThe field is only available to chat administrators.",
+     "type": "bool"
+    },
+    "has_hidden_members": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "`true`, if non-administrators can only get the list of bots and\nadministrators in the chat.",
+     "type": "bool"
+    },
+    "has_visible_history": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "True, if new chat members will have access to old messages; available\nonly to chat administrators.",
+     "type": "bool"
+    },
+    "id": {
+     "blank_before": false,
+     "doc": "A unique identifier for this chat.",
+     "type": "ChatId"
+    },
+    "kind": {
+     "attrs": [
+      "#[serde(flatten)]"
+     ],
+     "blank_before": true,
+     "type": "ChatFullInfoKind"
+    },
+    "max_reaction_count": {
+     "blank_before": true,
+     "doc": "The maximum number of reactions that can be set on a message in the\nchat",
+     "type": "u8"
+    },
+    "message_auto_delete_time": {
+     "blank_before": true,
+     "doc": "The time after which all messages sent to the chat will be automatically\ndeleted; in seconds.",
+     "type": "Option<Seconds>"
+    },
+    "paid_message_star_count": {
+     "blank_before": true,
+     "doc": "The number of Telegram Stars a general user has to pay to send a\nmessage to the chat.",
+     "type": "Option<u32>"
+    },
+    "photo": {
+     "blank_before": true,
+     "doc": "A chat photo.",
+     "type": "Option<ChatPhoto>"
+    },
+    "pinned_message": {
+     "blank_before": true,
+     "doc": "The most recent pinned message (by sending date).",
+     "type": "Option<Box<Message>>"
+    },
+    "profile_accent_color_id": {
+     "blank_before": true,
+     "doc": "Identifier of the accent color for the chat's profile background. See\n[profile accent colors] for more details.\n\n[profile accent colors]: https://core.telegram.org/bots/api#profile-accent-colors",
+     "type": "Option<u8>"
+    },
+    "profile_background_custom_emoji_id": {
+     "blank_before": true,
+     "doc": "Custom emoji identifier of the emoji chosen by the chat for its profile\nbackground",
+     "type": "Option<CustomEmojiId>"
+    },
+    "share_theme": {
+     "blank_before": false,
+     "doc": "Theme of the screen for sharing a link to the chat.",
+     "type": "Option<crate::types::ChatShareTheme>"
+    },
+    "ton_wallet_card": {
+     "blank_before": true,
+     "doc": "Public TON wallet card of the user.",
+     "type": "Option<crate::types::TonWalletCard>"
+    },
+    "unique_gift_colors": {
+     "blank_before": true,
+     "doc": "The color scheme based on a unique gift that must be used for the\nchat's name, message replies and link previews.",
+     "type": "Option<UniqueGiftColors>"
+    }
+   },
+   "kind": "struct",
+   "name": "ChatFullInfo",
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "This object contains full information about a chat."
+  },
+  {
+   "attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(untagged)]"
+   ],
+   "doc": "",
+   "kind": "enum",
+   "name": "ChatFullInfoKind",
+   "variants": [
+    {
+     "payload": "Box<ChatFullInfoPublic>",
+     "variant": "Public"
+    },
+    {
+     "payload": "Box<ChatFullInfoPrivate>",
+     "variant": "Private"
+    }
+   ]
+  },
+  {
+   "field_order": [
+    "title",
+    "kind",
+    "description",
+    "invite_link",
+    "has_protected_content",
+    "available_reactions"
+   ],
+   "fields": {
+    "available_reactions": {
+     "blank_before": true,
+     "doc": "List of available reactions allowed in the chat. If omitted, then all\nemoji reactions are allowed.",
+     "type": "Option<Vec<ReactionType>>"
+    },
+    "description": {
+     "blank_before": true,
+     "doc": "A description, for groups, supergroups and channel chats.",
+     "type": "Option<String>"
+    },
+    "has_protected_content": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "`true`, if messages from the chat can't be forwarded to other chats.",
+     "type": "bool"
+    },
+    "invite_link": {
+     "blank_before": true,
+     "doc": "A chat invite link, for groups, supergroups and channel chats. Each\nadministrator in a chat generates their own invite links, so the\nbot must first generate the link using\n[`ExportChatInviteLink`].\n\n[`ExportChatInviteLink`]:\ncrate::payloads::ExportChatInviteLink",
+     "type": "Option<String>"
+    },
+    "kind": {
+     "attrs": [
+      "#[serde(flatten)]"
+     ],
+     "blank_before": true,
+     "type": "ChatFullInfoPublicKind"
+    },
+    "title": {
+     "blank_before": false,
+     "doc": "A title, for supergroups, channels and group chats.",
+     "type": "Option<String>"
+    }
+   },
+   "kind": "struct",
+   "name": "ChatFullInfoPublic",
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  {
+   "field_order": [
+    "username",
+    "active_usernames",
+    "first_name",
+    "last_name",
+    "bio",
+    "has_private_forwards",
+    "has_restricted_voice_and_video_messages",
+    "personal_chat",
+    "rating",
+    "first_profile_audio",
+    "birthdate",
+    "business_intro",
+    "business_location",
+    "business_opening_hours"
+   ],
+   "fields": {
+    "active_usernames": {
+     "blank_before": true,
+     "doc": "If non-empty, all active usernames for the private chat. This may\ncontain additional usernames for a bot or user beyond `username`.",
+     "type": "Option<Vec<String>>"
+    },
+    "bio": {
+     "blank_before": true,
+     "doc": "Bio of the other party in a private chat.",
+     "type": "Option<String>"
+    },
+    "birthdate": {
+     "blank_before": true,
+     "doc": "For private chats, the date of birth of the user.",
+     "type": "Option<Birthdate>"
+    },
+    "business_intro": {
+     "blank_before": true,
+     "doc": "For private chats with business accounts, the intro of the business.",
+     "type": "Option<BusinessIntro>"
+    },
+    "business_location": {
+     "blank_before": true,
+     "doc": "For private chats with business accounts, the location of the business.",
+     "type": "Option<BusinessLocation>"
+    },
+    "business_opening_hours": {
+     "blank_before": true,
+     "doc": "For private chats with business accounts, the opening hours of the\nbusiness.",
+     "type": "Option<BusinessOpeningHours>"
+    },
+    "first_name": {
+     "blank_before": true,
+     "doc": "A first name of the other party in a private chat.",
+     "type": "Option<String>"
+    },
+    "first_profile_audio": {
+     "blank_before": true,
+     "doc": "For private chats, the first audio added to the profile of the user.",
+     "type": "Option<Audio>"
+    },
+    "has_private_forwards": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "`true`, if privacy settings of the other party in the private chat\nallows to use `tg://user?id=<user_id>` links only in chats with the\nuser.",
+     "type": "bool"
+    },
+    "has_restricted_voice_and_video_messages": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "`true`, if the privacy settings of the other party restrict sending\nvoice and video note messages in the private chat.",
+     "type": "bool"
+    },
+    "last_name": {
+     "blank_before": true,
+     "doc": "A last name of the other party in a private chat.",
+     "type": "Option<String>"
+    },
+    "personal_chat": {
+     "blank_before": true,
+     "doc": "For private chats, the personal channel of the user.",
+     "type": "Option<Box<Chat>>"
+    },
+    "rating": {
+     "blank_before": true,
+     "doc": "For private chats, the rating of the user if any.",
+     "type": "Option<UserRating>"
+    },
+    "username": {
+     "blank_before": false,
+     "doc": "A username, for private chats, supergroups and channels if\navailable.",
+     "type": "Option<String>"
+    }
+   },
+   "kind": "struct",
+   "name": "ChatFullInfoPrivate",
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(from = \"serde_helper::ChatPrivateFullInfo\", into = \"serde_helper::ChatPrivateFullInfo\")]"
+   ],
+   "struct_doc": ""
+  },
+  {
+   "attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(rename_all = \"snake_case\")]",
+    "#[serde(tag = \"type\")]"
+   ],
+   "doc": "",
+   "kind": "enum",
+   "name": "ChatFullInfoPublicKind",
+   "variants": [
+    {
+     "payload": "ChatFullInfoPublicChannel",
+     "variant": "Channel"
+    },
+    {
+     "payload": "ChatFullInfoPublicGroup",
+     "variant": "Group"
+    },
+    {
+     "payload": "Box<ChatFullInfoPublicSupergroup>",
+     "variant": "Supergroup"
+    }
+   ]
+  },
+  {
+   "field_order": [
+    "username",
+    "active_usernames",
+    "linked_chat_id",
+    "can_send_paid_media"
+   ],
+   "fields": {
+    "active_usernames": {
+     "blank_before": true,
+     "doc": "If non-empty, all active usernames for the channel.",
+     "type": "Option<Vec<String>>"
+    },
+    "can_send_paid_media": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "`true`, if paid media messages can be sent or forwarded to the channel\nchat. The field is available only for channel chats.",
+     "type": "bool"
+    },
+    "linked_chat_id": {
+     "blank_before": true,
+     "doc": "Unique identifier for the linked chat, i.e. the discussion group\nidentifier for a channel and vice versa.",
+     "leading_comments": "SMELL: TBA uses here Integer instead of ChatId so we do that too :c",
+     "type": "Option<i64>"
+    },
+    "username": {
+     "blank_before": false,
+     "doc": "A username, for private chats, supergroups and channels if available.",
+     "type": "Option<String>"
+    }
+   },
+   "kind": "struct",
+   "name": "ChatFullInfoPublicChannel",
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  {
+   "field_order": [
+    "permissions"
+   ],
+   "fields": {
+    "permissions": {
+     "blank_before": false,
+     "doc": "A default chat member permissions, for groups and supergroups.",
+     "type": "Option<ChatPermissions>"
+    }
+   },
+   "kind": "struct",
+   "name": "ChatFullInfoPublicGroup",
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  {
+   "field_order": [
+    "username",
+    "active_usernames",
+    "is_forum",
+    "is_direct_messages",
+    "parent_chat",
+    "sticker_set_name",
+    "can_set_sticker_set",
+    "custom_emoji_sticker_set_name",
+    "permissions",
+    "slow_mode_delay",
+    "unrestrict_boost_count",
+    "linked_chat_id",
+    "location",
+    "join_to_send_messages",
+    "join_by_request"
+   ],
+   "fields": {
+    "active_usernames": {
+     "blank_before": true,
+     "doc": "If non-empty, the list of all active chat usernames; for private chats,\nsupergroups and channels.",
+     "type": "Option<Vec<String>>"
+    },
+    "can_set_sticker_set": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "`true`, if the bot can change the group sticker set.",
+     "type": "bool"
+    },
+    "custom_emoji_sticker_set_name": {
+     "blank_before": true,
+     "doc": "For supergroups, the name of the group's custom emoji sticker set.\nCustom emoji from this set can be used by all users and bots in the\ngroup.",
+     "type": "Option<String>"
+    },
+    "is_direct_messages": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "`true`, if the chat is the direct messages chat of a channel",
+     "type": "bool"
+    },
+    "is_forum": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "`true`, if the supergroup chat is a forum (has topics enabled).",
+     "type": "bool"
+    },
+    "join_by_request": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "`true`, if all users directly joining the supergroup without using an\ninvite link need to be approved by supergroup administrators.",
+     "type": "bool"
+    },
+    "join_to_send_messages": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "`true`, if users need to join the supergroup before they can send\nmessages.",
+     "type": "bool"
+    },
+    "linked_chat_id": {
+     "blank_before": true,
+     "doc": "Unique identifier for the linked chat, i.e. the discussion group\nidentifier for a channel and vice versa.",
+     "type": "Option<i64>"
+    },
+    "location": {
+     "blank_before": true,
+     "doc": "The location to which the supergroup is connected.",
+     "type": "Option<ChatLocation>"
+    },
+    "parent_chat": {
+     "blank_before": true,
+     "doc": "Information about the corresponding channel chat; for direct messages\nchats only",
+     "type": "Option<Chat>"
+    },
+    "permissions": {
+     "blank_before": true,
+     "doc": "A default chat member permissions, for groups and supergroups.",
+     "type": "Option<ChatPermissions>"
+    },
+    "slow_mode_delay": {
+     "blank_before": true,
+     "doc": "For supergroups, the minimum allowed delay between consecutive messages\nsent by each unprivileged user.",
+     "type": "Option<Seconds>"
+    },
+    "sticker_set_name": {
+     "blank_before": true,
+     "doc": "For supergroups, name of group sticker set.",
+     "type": "Option<String>"
+    },
+    "unrestrict_boost_count": {
+     "blank_before": true,
+     "doc": "For supergroups, the minimum number of boosts that a non-administrator\nuser needs to add in order to ignore slow mode and chat permissions.",
+     "type": "Option<u16>"
+    },
+    "username": {
+     "blank_before": false,
+     "doc": "A username, for private chats, supergroups and channels if\navailable.",
+     "type": "Option<String>"
+    }
+   },
+   "kind": "struct",
+   "name": "ChatFullInfoPublicSupergroup",
+   "official_link": "",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  }
+ ],
+ "serde_helper": "mod serde_helper {\n    use crate::types::{\n        Audio, Birthdate, BusinessIntro, BusinessLocation, BusinessOpeningHours, Chat, UserRating,\n    };\n    use serde::{Deserialize, Serialize};\n\n    #[derive(Serialize, Deserialize)]\n    #[cfg_attr(test, derive(schemars::JsonSchema))]\n    #[serde(rename_all = \"snake_case\")]\n    enum Type {\n        Private,\n    }\n\n    #[serde_with::skip_serializing_none]\n    #[derive(Serialize, Deserialize)]\n    #[cfg_attr(test, derive(schemars::JsonSchema))]\n    pub(super) struct ChatPrivateFullInfo {\n        /// A dummy field. Used to ensure that the `type` field is equal to\n        /// `private`.\n        r#type: Type,\n\n        username: Option<String>,\n        active_usernames: Option<Vec<String>>,\n        first_name: Option<String>,\n        last_name: Option<String>,\n        bio: Option<String>,\n        #[serde(default, skip_serializing_if = \"std::ops::Not::not\")]\n        has_private_forwards: bool,\n        #[serde(default, skip_serializing_if = \"std::ops::Not::not\")]\n        has_restricted_voice_and_video_messages: bool,\n        personal_chat: Option<Box<Chat>>,\n        rating: Option<UserRating>,\n        first_profile_audio: Option<Audio>,\n        birthdate: Option<Birthdate>,\n        business_intro: Option<BusinessIntro>,\n        business_location: Option<BusinessLocation>,\n        business_opening_hours: Option<BusinessOpeningHours>,\n    }\n\n    impl From<ChatPrivateFullInfo> for super::ChatFullInfoPrivate {\n        fn from(\n            ChatPrivateFullInfo {\n                r#type: _,\n                username,\n                active_usernames,\n                first_name,\n                last_name,\n                bio,\n                has_private_forwards,\n                has_restricted_voice_and_video_messages,\n                personal_chat,\n                rating,\n                first_profile_audio,\n                birthdate,\n                business_intro,\n                business_location,\n                business_opening_hours,\n            }: ChatPrivateFullInfo,\n        ) -> Self {\n            Self {\n                username,\n                active_usernames,\n                first_name,\n                last_name,\n                bio,\n                has_private_forwards,\n                has_restricted_voice_and_video_messages,\n                personal_chat,\n                rating,\n                first_profile_audio,\n                birthdate,\n                business_intro,\n                business_location,\n                business_opening_hours,\n            }\n        }\n    }\n\n    impl From<super::ChatFullInfoPrivate> for ChatPrivateFullInfo {\n        fn from(\n            super::ChatFullInfoPrivate {\n                username,\n                active_usernames,\n                first_name,\n                last_name,\n                bio,\n                has_private_forwards,\n                has_restricted_voice_and_video_messages,\n                personal_chat,\n                birthdate,\n                business_intro,\n                business_location,\n                business_opening_hours,\n                rating,\n                first_profile_audio,\n            }: super::ChatFullInfoPrivate,\n        ) -> Self {\n            Self {\n                r#type: Type::Private,\n                username,\n                active_usernames,\n                first_name,\n                last_name,\n                bio,\n                has_private_forwards,\n                has_restricted_voice_and_video_messages,\n                personal_chat,\n                rating,\n                first_profile_audio,\n                birthdate,\n                business_intro,\n                business_location,\n                business_opening_hours,\n            }\n        }\n    }\n}"
+}

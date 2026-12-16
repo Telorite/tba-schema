@@ -1,0 +1,14 @@
+{
+ "inner_type": "i32",
+ "name": "MessageId",
+ "nb_comment": "N.B. we [de]serialize `MessageId` as `{\"message_id\":n}`, which means that if\n     you want just an integer, you need to special case it with something\n     like `serde(with = \"crate::types::option_msg_id_as_int\")]`\n\n     (we can't change the default format of `MessageId` because it's returned\n     by some methods and we can't change serialization there)\nIf you flatten `MessageId` within serde-multipart request, it will fail, see https://github.com/teloxide/teloxide/issues/1135\nTry to use `serde(with = \"crate::types::msg_id_as_int\")]` instead of\n`#[serde(flatten)]`",
+ "raw_field": "message_id",
+ "raw_field_type": "i32",
+ "raw_name": "MessageIdRaw",
+ "struct_attrs": [
+  "#[derive(\n    Default,\n    Clone,\n    Copy,\n    Debug,\n    derive_more::Display,\n    PartialEq,\n    Eq,\n    Hash,\n    Serialize,\n    Deserialize\n)]",
+  "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+  "#[serde(from = \"MessageIdRaw\", into = \"MessageIdRaw\")]"
+ ],
+ "struct_doc": "A unique message identifier."
+}

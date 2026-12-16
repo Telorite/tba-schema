@@ -1,0 +1,276 @@
+{
+ "deref_doc": "This allows calling [`StickerKind`]'s methods directly on [`Sticker`].\n\n```no_run\nuse teloxide_core::types::Sticker;\n\nlet sticker: Sticker = todo!();\n\nlet _ = sticker.is_regular();\nlet _ = sticker.kind.is_regular();\n\nlet _ = sticker.mask_position();\nlet _ = sticker.kind.mask_position();\n```",
+ "header_blank_after": [
+  0,
+  1,
+  2
+ ],
+ "header_uses": [
+  "use std::ops::Deref;",
+  "use serde::{Deserialize, Serialize};",
+  "use crate::types::{CustomEmojiId, File, FileMeta, MaskPosition, PhotoSize};"
+ ],
+ "impl_docs": {
+  "Sticker": {
+   "format": "Returns the format of the [`Sticker`] based on the [`self.flags`] values\n\n[`Sticker`]: Sticker\n[`self.flags`]: Sticker::flags",
+   "is_animated": "Returns `true` is this is an [animated] sticker.\n\nAlias to [`self.format().is_animated()`].\n\n[`self.format().is_animated()`]: StickerFormat::is_animated\n[animated]: https://telegram.org/blog/animated-stickers",
+   "is_static": "Returns `true` is this is a \"normal\" raster sticker.\n\nAlias to [`self.format().is_static()`].\n\n[`self.format().is_static()`]: StickerFormat::is_static",
+   "is_video": "Returns `true` is this is a [video] sticker.\n\nAlias to [`self.format().is_video()`].\n\n[`self.format().is_video()`]: StickerFormat::is_video\n[video]: https://telegram.org/blog/video-stickers-better-reactions"
+  },
+  "StickerFormat": {
+   "is_animated": "Returns `true` if the sticker format is [`Animated`].\n\n[`Animated`]: StickerFormat::Animated",
+   "is_static": "Returns `true` if the sticker format is [`Static`].\n\n[`Static`]: StickerFormat::Static",
+   "is_video": "Returns `true` if the sticker format is [`Video`].\n\n[`Video`]: StickerFormat::Video"
+  },
+  "StickerFormatFlags": {
+   "format": "Returns the sticker format without panicking on malformed Telegram data.\n\nIf both flags are present, video takes precedence. Use\n[`Self::try_format`] when the distinction between valid and\nmalformed flags matters.",
+   "try_format": "Returns the sticker format when the two Telegram flags are consistent."
+  },
+  "StickerKind": {
+   "custom_emoji_id": "Getter for [`StickerKind::CustomEmoji::custom_emoji_id`].",
+   "is_custom_emoji": "Returns `true` if the sticker kind is [`CustomEmoji`].\n\n[`CustomEmoji`]: StickerKind::CustomEmoji",
+   "is_mask": "Returns `true` if the sticker kind is [`Mask`].\n\n[`Mask`]: StickerKind::Mask",
+   "is_regular": "Returns `true` if the sticker kind is [`Regular`].\n\n[`Regular`]: StickerKind::Regular",
+   "mask_position": "Getter for [`StickerKind::Mask::mask_position`].",
+   "premium_animation": "Getter for [`StickerKind::Regular::premium_animation`].",
+   "type_": "Converts [`StickerKind`] to [`StickerType`]"
+  },
+  "StickerType": {
+   "is_custom_emoji": "Returns `true` if the sticker type is [`CustomEmoji`].\n\n[`CustomEmoji`]: StickerType::CustomEmoji",
+   "is_mask": "Returns `true` if the sticker type is [`Mask`].\n\n[`Mask`]: StickerType::Mask",
+   "is_regular": "Returns `true` if the sticker type is [`Regular`].\n\n[`Regular`]: StickerType::Regular"
+  }
+ },
+ "items": [
+  {
+   "field_order": [
+    "file",
+    "width",
+    "height",
+    "kind",
+    "flags",
+    "thumbnail",
+    "emoji",
+    "set_name",
+    "needs_repainting"
+   ],
+   "fields": {
+    "emoji": {
+     "blank_before": true,
+     "doc": "Emoji associated with the sticker.",
+     "type": "Option<String>"
+    },
+    "file": {
+     "attrs": [
+      "#[serde(flatten)]"
+     ],
+     "blank_before": false,
+     "doc": "Metadata of the sticker file.",
+     "type": "FileMeta"
+    },
+    "flags": {
+     "attrs": [
+      "#[serde(flatten)]"
+     ],
+     "blank_before": true,
+     "doc": "Format flags of this sticker:\n\n`(is_animated, is_video)` == `(false, false)` - raster/`.webp` or\n`is_animated == true` - animated/`.tgs` or\n`is_video == true` - video/`.webm`.\n\nIn other words this represents how the sticker is encoded.",
+     "type": "StickerFormatFlags"
+    },
+    "height": {
+     "blank_before": true,
+     "doc": "Sticker height, in pixels.\n\nYou can assume that `max(width, height) = 512`, `min(width, height) <=\n512`. In other words one dimension is exactly 512 pixels and the other\nis at most 512 pixels.",
+     "type": "u16"
+    },
+    "kind": {
+     "attrs": [
+      "#[serde(flatten)]"
+     ],
+     "blank_before": true,
+     "doc": "Kind of this sticker - regular, mask or custom emoji.\n\nIn other words this represent how the sticker is presented, as a big\npicture/video, as a mask while editing pictures or as a custom emoji in\nmessages.",
+     "type": "StickerKind"
+    },
+    "needs_repainting": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "True, if the sticker must be repainted to a text color in messages, the\ncolor of the Telegram Premium badge in emoji status, white color on\nchat photos, or another appropriate color in other places",
+     "type": "bool"
+    },
+    "set_name": {
+     "blank_before": true,
+     "doc": "Name of the sticker set to which the sticker belongs.",
+     "type": "Option<String>"
+    },
+    "thumbnail": {
+     "blank_before": true,
+     "doc": "Sticker thumbnail in the `.webp` or `.jpg` format.",
+     "type": "Option<PhotoSize>"
+    },
+    "width": {
+     "blank_before": true,
+     "doc": "Sticker width, in pixels.\n\nYou can assume that `max(width, height) = 512`, `min(width, height) <=\n512`. In other words one dimension is exactly 512 pixels and the other\nis at most 512 pixels.",
+     "type": "u16"
+    }
+   },
+   "kind": "struct",
+   "name": "Sticker",
+   "official_link": "https://core.telegram.org/bots/api#sticker",
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug)]",
+    "#[derive(PartialEq, Eq, Hash)]",
+    "#[derive(Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "This object represents a sticker."
+  },
+  {
+   "attrs": [
+    "#[derive(Clone, Debug)]",
+    "#[derive(PartialEq, Eq, Hash)]",
+    "#[derive(Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(tag = \"type\")]",
+    "#[serde(rename_all = \"snake_case\")]"
+   ],
+   "doc": "Kind of a [`Sticker`] - regular, mask or custom emoji.\n\nDataful version of [`StickerType`].\n\n```compile_fail,E0308\nuse teloxide_core::types::{CustomEmojiId, StickerKind};\nfn old(id: CustomEmojiId) -> StickerKind {\n    StickerKind::CustomEmoji { custom_emoji_id: id }\n}\n```\n```\nuse teloxide_core::types::{CustomEmojiId, StickerKind};\nfn migrated(id: CustomEmojiId) -> StickerKind {\n    StickerKind::CustomEmoji { custom_emoji_id: Some(id) }\n}\n```",
+   "kind": "enum",
+   "name": "StickerKind",
+   "variants": [
+    {
+     "doc": "\"Normal\", raster, animated or video sticker.",
+     "field_order": [
+      "premium_animation"
+     ],
+     "fields": {
+      "premium_animation": {
+       "attrs": [
+        "#[serde(skip_serializing_if = \"Option::is_none\")]"
+       ],
+       "blank_before": false,
+       "doc": "Premium animation for the sticker, if the sticker is premium.",
+       "type": "Option<File>"
+      }
+     },
+     "variant": "Regular"
+    },
+    {
+     "doc": "Mask sticker.",
+     "field_order": [
+      "mask_position"
+     ],
+     "fields": {
+      "mask_position": {
+       "attrs": [
+        "#[serde(default, skip_serializing_if = \"Option::is_none\")]"
+       ],
+       "blank_before": false,
+       "doc": "For mask stickers, the position where the mask should be placed.\n\nOptional in the Bot API 10.5 `Sticker` table (variant-specific\ndescription); absent values are preserved as `None` instead of\nfailing the whole sticker (#257).",
+       "type": "Option<MaskPosition>"
+      }
+     },
+     "variant": "Mask"
+    },
+    {
+     "doc": "Custom emoji sticker.",
+     "field_order": [
+      "custom_emoji_id"
+     ],
+     "fields": {
+      "custom_emoji_id": {
+       "attrs": [
+        "#[serde(default, skip_serializing_if = \"Option::is_none\")]"
+       ],
+       "blank_before": false,
+       "doc": "A unique identifier of the custom emoji.\n\nOptional in the Bot API 10.5 `Sticker` table (variant-specific\ndescription); absent values are preserved as `None` instead of\nfailing the whole sticker (#257).",
+       "type": "Option<CustomEmojiId>"
+      }
+     },
+     "variant": "CustomEmoji"
+    }
+   ]
+  },
+  {
+   "attrs": [
+    "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(tag = \"sticker_type\")]",
+    "#[serde(rename_all = \"snake_case\")]"
+   ],
+   "doc": "Type of a [`Sticker`] - regular, mask or custom emoji.\n\nDataless version of [`StickerType`].",
+   "kind": "enum",
+   "name": "StickerType",
+   "variants": [
+    {
+     "doc": "\"Normal\", raster, animated or video sticker.",
+     "variant": "Regular"
+    },
+    {
+     "doc": "Mask sticker.",
+     "variant": "Mask"
+    },
+    {
+     "doc": "Custom emoji sticker.",
+     "variant": "CustomEmoji"
+    }
+   ]
+  },
+  {
+   "field_order": [
+    "is_animated",
+    "is_video"
+   ],
+   "fields": {
+    "is_animated": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": false,
+     "doc": "True, if the sticker is animated",
+     "type": "bool"
+    },
+    "is_video": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": false,
+     "doc": "True, if the sticker is a video sticker",
+     "type": "bool"
+    }
+   },
+   "kind": "struct",
+   "name": "StickerFormatFlags",
+   "official_link": "",
+   "struct_attrs": [
+    "#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  {
+   "attrs": [
+    "#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(rename_all = \"snake_case\")]"
+   ],
+   "doc": "Format of a [`Sticker`] - regular/webp, animated/tgs or video/webm.",
+   "kind": "enum",
+   "name": "StickerFormat",
+   "variants": [
+    {
+     "doc": "Image in `.png` or `.webp` format.",
+     "variant": "Static"
+    },
+    {
+     "doc": "[Animated], `.tgs` sticker.\n\n[Animated]: https://telegram.org/blog/animated-stickers",
+     "variant": "Animated"
+    },
+    {
+     "doc": "[Video], `.webm` sticker.\n\n[Video]: https://telegram.org/blog/video-stickers-better-reactions",
+     "variant": "Video"
+    }
+   ]
+  }
+ ]
+}

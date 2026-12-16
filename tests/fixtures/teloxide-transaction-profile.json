@@ -1,0 +1,380 @@
+{
+ "deref_doc": "This allows calling [`TransactionPartnerUserKind`]'s methods directly on\n[`TransactionPartnerUser`].\n\n```no_run\nuse teloxide_core::types::TransactionPartnerUser;\n\nlet transaction: TransactionPartnerUser = todo!();\n\nlet _ = transaction.gift_purchase();\nlet _ = transaction.kind.gift_purchase();\n```",
+ "getter_docs": {
+  "gift_purchase": "Getter for [`TransactionPartnerUserGiftPurchase`]",
+  "gift_purchase_ref": "Borrowed getter for [`TransactionPartnerUserGiftPurchase`]; see\n[`gift_purchase`](Self::gift_purchase) for the owned variant.",
+  "invoice_payment": "Getter for [`TransactionPartnerUserInvoicePayment`]",
+  "invoice_payment_ref": "Borrowed getter for [`TransactionPartnerUserInvoicePayment`]; see\n[`invoice_payment`](Self::invoice_payment) for the owned variant.",
+  "paid_media_payment": "Getter for [`TransactionPartnerUserPaidMediaPayment`]",
+  "paid_media_payment_ref": "Borrowed getter for [`TransactionPartnerUserPaidMediaPayment`]; see\n[`paid_media_payment`](Self::paid_media_payment) for the owned variant.",
+  "premium_purchase": "Getter for [`TransactionPartnerUserPremiumPurchase`]",
+  "premium_purchase_ref": "Borrowed getter for [`TransactionPartnerUserPremiumPurchase`]; see\n[`premium_purchase`](Self::premium_purchase) for the owned variant."
+ },
+ "header_blank_after": [
+  0,
+  1,
+  2
+ ],
+ "header_uses": [
+  "use std::ops::Deref;",
+  "use serde::{Deserialize, Serialize};",
+  "use crate::types::{Chat, Gift, PaidMedia, RevenueWithdrawalState, Seconds, User};"
+ ],
+ "items": [
+  {
+   "attrs": [
+    "#[derive(Clone, Debug)]",
+    "#[derive(PartialEq, Eq, Hash)]",
+    "#[derive(Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(rename_all = \"snake_case\")]",
+    "#[serde(tag = \"type\")]"
+   ],
+   "doc": "This object describes the source of a transaction, or its recipient for\noutgoing transactions.",
+   "kind": "enum",
+   "name": "TransactionPartner",
+   "variants": [
+    {
+     "payload": "TransactionPartnerFragment",
+     "variant": "Fragment"
+    },
+    {
+     "payload": "Box<TransactionPartnerUser>",
+     "variant": "User"
+    },
+    {
+     "payload": "Box<TransactionPartnerChat>",
+     "variant": "Chat"
+    },
+    {
+     "payload": "TransactionPartnerAffiliateProgram",
+     "variant": "AffiliateProgram"
+    },
+    {
+     "variant": "TelegramAds"
+    },
+    {
+     "payload": "TransactionPartnerTelegramApi",
+     "variant": "TelegramApi"
+    },
+    {
+     "variant": "Other"
+    }
+   ]
+  },
+  {
+   "field_order": [
+    "withdrawal_state"
+   ],
+   "fields": {
+    "withdrawal_state": {
+     "blank_before": false,
+     "doc": "State of the transaction if the transaction is outgoing.",
+     "type": "Option<RevenueWithdrawalState>"
+    }
+   },
+   "kind": "struct",
+   "name": "TransactionPartnerFragment",
+   "struct_attrs": [
+    "#[derive(Clone, Debug)]",
+    "#[derive(PartialEq, Eq, Hash)]",
+    "#[derive(Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Describes a withdrawal transaction with Fragment."
+  },
+  {
+   "field_order": [
+    "user",
+    "kind"
+   ],
+   "fields": {
+    "kind": {
+     "attrs": [
+      "#[serde(flatten)]"
+     ],
+     "blank_before": true,
+     "doc": "Kind of transaction partner user",
+     "type": "TransactionPartnerUserKind"
+    },
+    "user": {
+     "blank_before": false,
+     "doc": "Information about the user.",
+     "type": "User"
+    }
+   },
+   "kind": "struct",
+   "name": "TransactionPartnerUser",
+   "struct_attrs": [
+    "#[derive(Clone, Debug)]",
+    "#[derive(PartialEq, Eq, Hash)]",
+    "#[derive(Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Describes a transaction with a user."
+  },
+  {
+   "attrs": [
+    "#[derive(Clone, Debug)]",
+    "#[derive(PartialEq, Eq, Hash)]",
+    "#[derive(Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]",
+    "#[serde(tag = \"transaction_type\", rename_all = \"snake_case\")]"
+   ],
+   "doc": "Kind of the transaction. `InvoicePayment` for payments via invoices,\n`PaidMediaPayment` for payments for paid media, `GiftPurchase` for gifts\nsent by the bot, `PremiumPurchase` for Telegram Premium subscriptions gifted\nby the bot, `BusinessAccountTransfer` for direct transfers from managed\nbusiness accounts",
+   "kind": "enum",
+   "name": "TransactionPartnerUserKind",
+   "variants": [
+    {
+     "payload": "TransactionPartnerUserInvoicePayment",
+     "variant": "InvoicePayment"
+    },
+    {
+     "payload": "TransactionPartnerUserPaidMediaPayment",
+     "variant": "PaidMediaPayment"
+    },
+    {
+     "payload": "TransactionPartnerUserGiftPurchase",
+     "variant": "GiftPurchase"
+    },
+    {
+     "payload": "TransactionPartnerUserPremiumPurchase",
+     "variant": "PremiumPurchase"
+    },
+    {
+     "variant": "BusinessAccountTransfer"
+    }
+   ]
+  },
+  {
+   "field_order": [
+    "affiliate",
+    "invoice_payload",
+    "subscription_period"
+   ],
+   "fields": {
+    "affiliate": {
+     "blank_before": false,
+     "doc": "Information about the affiliate that received a commission via this\ntransaction",
+     "type": "Option<AffiliateInfo>"
+    },
+    "invoice_payload": {
+     "blank_before": true,
+     "doc": "Bot-specified invoice payload.",
+     "type": "Option<String>"
+    },
+    "subscription_period": {
+     "blank_before": true,
+     "doc": "The duration of the paid subscription.",
+     "type": "Option<Seconds>"
+    }
+   },
+   "kind": "struct",
+   "name": "TransactionPartnerUserInvoicePayment",
+   "struct_attrs": [
+    "#[derive(Clone, Debug)]",
+    "#[derive(PartialEq, Eq, Hash)]",
+    "#[derive(Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  {
+   "field_order": [
+    "affiliate",
+    "paid_media",
+    "paid_media_payload"
+   ],
+   "fields": {
+    "affiliate": {
+     "blank_before": false,
+     "doc": "Information about the affiliate that received a commission via this\ntransaction",
+     "type": "Option<AffiliateInfo>"
+    },
+    "paid_media": {
+     "blank_before": true,
+     "doc": "Information about the paid media bought by the user.",
+     "type": "Option<Vec<PaidMedia>>"
+    },
+    "paid_media_payload": {
+     "blank_before": true,
+     "doc": "Bot-specified paid media payload",
+     "type": "Option<String>"
+    }
+   },
+   "kind": "struct",
+   "name": "TransactionPartnerUserPaidMediaPayment",
+   "struct_attrs": [
+    "#[derive(Clone, Debug)]",
+    "#[derive(PartialEq, Eq, Hash)]",
+    "#[derive(Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  {
+   "field_order": [
+    "gift"
+   ],
+   "fields": {
+    "gift": {
+     "blank_before": false,
+     "doc": "The gift sent to the user by the bot",
+     "type": "Option<Gift>"
+    }
+   },
+   "kind": "struct",
+   "name": "TransactionPartnerUserGiftPurchase",
+   "struct_attrs": [
+    "#[derive(Clone, Debug)]",
+    "#[derive(PartialEq, Eq, Hash)]",
+    "#[derive(Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  {
+   "field_order": [
+    "premium_subscription_duration"
+   ],
+   "fields": {
+    "premium_subscription_duration": {
+     "blank_before": false,
+     "doc": "Number of months the gifted Telegram Premium subscription will be active\nfor",
+     "type": "Option<u8>"
+    }
+   },
+   "kind": "struct",
+   "name": "TransactionPartnerUserPremiumPurchase",
+   "struct_attrs": [
+    "#[derive(Clone, Debug)]",
+    "#[derive(PartialEq, Eq, Hash)]",
+    "#[derive(Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": ""
+  },
+  {
+   "field_order": [
+    "chat",
+    "gift"
+   ],
+   "fields": {
+    "chat": {
+     "blank_before": false,
+     "doc": "Information about the chat",
+     "type": "Chat"
+    },
+    "gift": {
+     "blank_before": true,
+     "doc": "The gift sent to the chat by the bot",
+     "type": "Option<Gift>"
+    }
+   },
+   "kind": "struct",
+   "name": "TransactionPartnerChat",
+   "struct_attrs": [
+    "#[derive(Clone, Debug)]",
+    "#[derive(PartialEq, Eq, Hash)]",
+    "#[derive(Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Describes a transaction with a chat."
+  },
+  {
+   "field_order": [
+    "affiliate_user",
+    "affiliate_chat",
+    "commission_per_mille",
+    "amount",
+    "nanostar_amount"
+   ],
+   "fields": {
+    "affiliate_chat": {
+     "blank_before": true,
+     "doc": "The chat that received an affiliate commission if it was received by a\nchat",
+     "type": "Option<Chat>"
+    },
+    "affiliate_user": {
+     "blank_before": false,
+     "doc": "The bot or the user that received an affiliate commission if it was\nreceived by a bot or a user",
+     "type": "Option<User>"
+    },
+    "amount": {
+     "blank_before": true,
+     "doc": "Integer amount of Telegram Stars received by the affiliate from the\ntransaction, rounded to 0",
+     "trailing_comment": "Can be negative for refunds",
+     "type": "i32"
+    },
+    "commission_per_mille": {
+     "blank_before": true,
+     "doc": "The number of Telegram Stars received by the affiliate for each 1000\nTelegram Stars received by the bot from referred users",
+     "type": "u32"
+    },
+    "nanostar_amount": {
+     "blank_before": true,
+     "doc": "The number of 1/1000000000 shares of Telegram Stars received by the\naffiliate",
+     "trailing_comment": "Can be negative for refunds",
+     "type": "Option<i32>"
+    }
+   },
+   "kind": "struct",
+   "name": "AffiliateInfo",
+   "struct_attrs": [
+    "#[derive(Clone, Debug)]",
+    "#[derive(PartialEq, Eq, Hash)]",
+    "#[derive(Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Contains information about the affiliate that received a commission via this\ntransaction."
+  },
+  {
+   "field_order": [
+    "sponsor_user",
+    "commission_per_mille"
+   ],
+   "fields": {
+    "commission_per_mille": {
+     "blank_before": true,
+     "doc": "The number of Telegram Stars received by the bot for each 1000 Telegram\nStars received by the affiliate program sponsor from referred users",
+     "type": "u32"
+    },
+    "sponsor_user": {
+     "blank_before": false,
+     "doc": "Information about the bot that sponsored the affiliate program",
+     "type": "Option<User>"
+    }
+   },
+   "kind": "struct",
+   "name": "TransactionPartnerAffiliateProgram",
+   "struct_attrs": [
+    "#[derive(Clone, Debug)]",
+    "#[derive(PartialEq, Eq, Hash)]",
+    "#[derive(Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Describes the affiliate program that issued the affiliate commission\nreceived via this transaction."
+  },
+  {
+   "field_order": [
+    "request_count"
+   ],
+   "fields": {
+    "request_count": {
+     "blank_before": false,
+     "doc": "The number of successful requests that exceeded regular limits and were\ntherefore billed",
+     "type": "u32"
+    }
+   },
+   "kind": "struct",
+   "name": "TransactionPartnerTelegramApi",
+   "struct_attrs": [
+    "#[derive(Clone, Debug)]",
+    "#[derive(PartialEq, Eq, Hash)]",
+    "#[derive(Serialize, Deserialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Describes a transaction with payment for paid broadcasting."
+  }
+ ]
+}

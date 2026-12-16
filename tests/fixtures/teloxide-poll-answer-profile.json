@@ -1,0 +1,113 @@
+{
+ "actor_context": "Poll",
+ "error_message": "poll answer has neither `voter_chat` nor `user`",
+ "header_blank_after": [
+  0,
+  1
+ ],
+ "header_uses": [
+  "use serde::{de::Error as _, Deserialize, Deserializer, Serialize};",
+  "use crate::types::{\n    wire_policy::ActorContext, Chat, MaybeAnonymousUser, MaybeAnonymousUserWire, PollId, User,\n};"
+ ],
+ "struct": {
+  "field_order": [
+   "poll_id",
+   "voter",
+   "option_ids",
+   "option_persistent_ids"
+  ],
+  "fields": {
+   "option_ids": {
+    "blank_before": true,
+    "doc": "0-based identifiers of answer options, chosen by the user.\n\nMay be empty if the user retracted their vote.",
+    "is_pub": true,
+    "type": "Vec<u8>"
+   },
+   "option_persistent_ids": {
+    "attrs": [
+     "#[serde(default, skip_serializing_if = \"Vec::is_empty\")]"
+    ],
+    "blank_before": true,
+    "doc": "Persistent identifiers of the chosen answer options.",
+    "is_pub": true,
+    "type": "Vec<String>"
+   },
+   "poll_id": {
+    "blank_before": false,
+    "doc": "Unique poll identifier.",
+    "is_pub": true,
+    "type": "PollId"
+   },
+   "voter": {
+    "attrs": [
+     "#[serde(deserialize_with = \"deserialize_voter\", flatten)]"
+    ],
+    "blank_before": true,
+    "doc": "If the voter is anonymous, stores the chat that changed the answer to\nthe poll.\n\nIf the voter isn't anonymous, stores the user that changed\nthe answer to the poll",
+    "is_pub": true,
+    "type": "MaybeAnonymousUser"
+   }
+  },
+  "struct_attrs": [
+   "#[serde_with::skip_serializing_none]",
+   "#[derive(Clone, Debug, PartialEq, Deserialize)]",
+   "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+  ]
+ },
+ "voter_de_doc": "These fields `chat` and `user` from the original [`PollAnswer`] should be\nexclusive, but in cases when the `voter_chat` is presented the `user` isn't\n`None`, but rather actual value for backward compatibility, the field `user`\nin such objects will contain the user 136817688 (@Channel_Bot).",
+ "voter_de_field_order": [
+  "voter_chat",
+  "user"
+ ],
+ "voter_de_fields": {
+  "user": {
+   "blank_before": true,
+   "doc": "The user that changed the answer to the poll, if the voter isn't\nanonymous",
+   "is_pub": true,
+   "type": "Option<User>"
+  },
+  "voter_chat": {
+   "blank_before": false,
+   "doc": "The chat that changed the answer to the poll, if the voter is anonymous",
+   "is_pub": true,
+   "type": "Option<Chat>"
+  }
+ },
+ "wire_attrs": [
+  "#[derive(Serialize)]"
+ ],
+ "wire_field_order": [
+  "poll_id",
+  "voter",
+  "option_ids",
+  "option_persistent_ids"
+ ],
+ "wire_fields": {
+  "option_ids": {
+   "blank_before": false,
+   "is_pub": false,
+   "type": "&'a [u8]"
+  },
+  "option_persistent_ids": {
+   "attrs": [
+    "#[serde(skip_serializing_if = \"<[String]>::is_empty\")]"
+   ],
+   "blank_before": false,
+   "is_pub": false,
+   "type": "&'a [String]"
+  },
+  "poll_id": {
+   "blank_before": false,
+   "is_pub": false,
+   "type": "&'a PollId"
+  },
+  "voter": {
+   "attrs": [
+    "#[serde(flatten)]"
+   ],
+   "blank_before": false,
+   "is_pub": false,
+   "type": "MaybeAnonymousUserWire<'a>"
+  }
+ }
+}

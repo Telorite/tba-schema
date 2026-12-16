@@ -1,0 +1,1773 @@
+{
+ "enum_doc": "This object represents the content of a media message to be sent.",
+ "enum_file_fields": {
+  "Animation": [
+   "media"
+  ],
+  "Audio": [
+   "media"
+  ],
+  "Document": [
+   "media"
+  ],
+  "LivePhoto": [
+   "media",
+   "photo"
+  ],
+  "Photo": [
+   "media"
+  ],
+  "Video": [
+   "media"
+  ]
+ },
+ "enum_file_fields_move": {
+  "Animation": [
+   "media"
+  ],
+  "Audio": [
+   "media"
+  ],
+  "Document": [
+   "media"
+  ],
+  "LivePhoto": [
+   "media",
+   "photo"
+  ],
+  "Photo": [
+   "media"
+  ],
+  "Video": [
+   "media"
+  ]
+ },
+ "enum_official_link": "https://core.telegram.org/bots/api#inputmedia",
+ "enum_variants": [
+  {
+   "type": "InputMediaPhoto",
+   "variant": "Photo"
+  },
+  {
+   "type": "InputMediaVideo",
+   "variant": "Video"
+  },
+  {
+   "type": "InputMediaAnimation",
+   "variant": "Animation"
+  },
+  {
+   "type": "InputMediaAudio",
+   "variant": "Audio"
+  },
+  {
+   "type": "InputMediaDocument",
+   "variant": "Document"
+  },
+  {
+   "type": "InputMediaLivePhoto",
+   "variant": "LivePhoto"
+  }
+ ],
+ "file_like_order": [
+  "InputMediaPhoto",
+  "InputMediaVideo",
+  "InputMediaAnimation",
+  "InputMediaAudio",
+  "InputMediaDocument"
+ ],
+ "file_order": [
+  "InputMediaPhoto",
+  "InputMediaLivePhoto",
+  "InputMediaLocation",
+  "InputMediaLink",
+  "InputMediaSticker",
+  "InputMediaVenue",
+  "InputMediaVideo",
+  "InputMediaAnimation",
+  "InputMediaAudio",
+  "InputMediaDocument"
+ ],
+ "files_match_order": [
+  "Photo",
+  "LivePhoto",
+  "Document",
+  "Audio",
+  "Animation",
+  "Video"
+ ],
+ "from_arm_order": [
+  "Photo",
+  "Document",
+  "Audio",
+  "Animation",
+  "Video",
+  "LivePhoto"
+ ],
+ "types": {
+  "InputMediaAnimation": {
+   "field_order": [
+    "media",
+    "thumbnail",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "width",
+    "height",
+    "duration",
+    "has_spoiler"
+   ],
+   "fields": {
+    "caption": {
+     "blank_before": true,
+     "doc": "Caption of the animation to be sent, 0-1024 characters.",
+     "type": "Option<String>",
+     "wire_type": "Option<String>"
+    },
+    "caption_entities": {
+     "blank_before": true,
+     "doc": "List of special entities that appear in the caption, which can be\nspecified instead of `parse_mode`.",
+     "type": "Option<Vec<MessageEntity>>",
+     "wire_type": "Option<Vec<MessageEntity>>"
+    },
+    "duration": {
+     "blank_before": true,
+     "doc": "Animation duration.",
+     "type": "Option<u32>",
+     "wire_type": "Option<u32>"
+    },
+    "has_spoiler": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "Pass `true` if the animation needs to be covered with a spoiler\nanimation.",
+     "type": "bool",
+     "wire_type": "bool"
+    },
+    "height": {
+     "blank_before": true,
+     "doc": "Animation height.",
+     "type": "Option<u32>",
+     "wire_type": "Option<u32>"
+    },
+    "media": {
+     "blank_before": false,
+     "doc": "File to send.",
+     "type": "InputFile",
+     "wire_type": "WireFileReference"
+    },
+    "parse_mode": {
+     "blank_before": true,
+     "doc": "Send [Markdown] or [HTML], if you want Telegram apps to show [bold,\nitalic, fixed-width text or inline URLs] in the media caption.\n\n[Markdown]: https://core.telegram.org/bots/api#markdown-style\n[HTML]: https://core.telegram.org/bots/api#html-style\n[bold, italic, fixed-width text or inline URLs]: https://core.telegram.org/bots/api#formatting-options",
+     "type": "Option<ParseMode>",
+     "wire_type": "Option<ParseMode>"
+    },
+    "show_caption_above_media": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "Pass `true`, if the caption must be shown above the message media.",
+     "type": "bool",
+     "wire_type": "bool"
+    },
+    "thumbnail": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": true,
+     "doc": "Thumbnail of the file sent; can be ignored if thumbnail generation\nfor the file is supported server-side. The thumbnail should be in\nJPEG format and less than 200 kB in size. A thumbnail\u2018s width and\nheight should not exceed 320. Ignored if the file is not uploaded\nusing multipart/form-data.",
+     "type": "Option<InputFile>",
+     "wire_type": "WireOptionalFileReference"
+    },
+    "width": {
+     "blank_before": true,
+     "doc": "Animation width.",
+     "type": "Option<u32>",
+     "wire_type": "Option<u32>"
+    }
+   },
+   "file_fields": [
+    "media",
+    "thumbnail"
+   ],
+   "file_fields_move": [
+    "media",
+    "thumbnail"
+   ],
+   "kind": "wire",
+   "new_const": true,
+   "new_init": [
+    {
+     "field": "media"
+    },
+    {
+     "expr": "None",
+     "field": "thumbnail"
+    },
+    {
+     "expr": "None",
+     "field": "caption"
+    },
+    {
+     "expr": "None",
+     "field": "parse_mode"
+    },
+    {
+     "expr": "None",
+     "field": "width"
+    },
+    {
+     "expr": "None",
+     "field": "height"
+    },
+    {
+     "expr": "None",
+     "field": "duration"
+    },
+    {
+     "expr": "None",
+     "field": "caption_entities"
+    },
+    {
+     "expr": "false",
+     "field": "show_caption_above_media"
+    },
+    {
+     "expr": "false",
+     "field": "has_spoiler"
+    }
+   ],
+   "new_init_order": [
+    "media",
+    "thumbnail",
+    "caption",
+    "parse_mode",
+    "width",
+    "height",
+    "duration",
+    "caption_entities",
+    "show_caption_above_media",
+    "has_spoiler"
+   ],
+   "new_param_types": {
+    "media": "InputFile"
+   },
+   "new_params": [
+    "media"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inputmediaanimation",
+   "setter_order": [
+    "media",
+    "thumbnail",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "width",
+    "height",
+    "duration",
+    "spoiler"
+   ],
+   "setters": {
+    "caption": {
+     "assign_expr": "Some(val.into())",
+     "assign_field": "caption",
+     "assigns": [
+      {
+       "expr": "Some(val.into())",
+       "field": "caption"
+      }
+     ],
+     "const_fn": false,
+     "generics": "S",
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "S",
+     "where_clause": "S: Into<String>"
+    },
+    "caption_entities": {
+     "assign_expr": "Some(val.into_iter().collect())",
+     "assign_field": "caption_entities",
+     "assigns": [
+      {
+       "expr": "Some(val.into_iter().collect())",
+       "field": "caption_entities"
+      }
+     ],
+     "const_fn": false,
+     "generics": "C",
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "C",
+     "where_clause": "C: IntoIterator<Item = MessageEntity>"
+    },
+    "duration": {
+     "assign_expr": "Some(val)",
+     "assign_field": "duration",
+     "assigns": [
+      {
+       "expr": "Some(val)",
+       "field": "duration"
+      }
+     ],
+     "const_fn": true,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "u32"
+    },
+    "height": {
+     "assign_expr": "Some(val)",
+     "assign_field": "height",
+     "assigns": [
+      {
+       "expr": "Some(val)",
+       "field": "height"
+      }
+     ],
+     "const_fn": true,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "u32"
+    },
+    "media": {
+     "assign_expr": "val",
+     "assign_field": "media",
+     "assigns": [
+      {
+       "expr": "val",
+       "field": "media"
+      }
+     ],
+     "const_fn": false,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "InputFile"
+    },
+    "parse_mode": {
+     "assign_expr": "Some(val)",
+     "assign_field": "parse_mode",
+     "assigns": [
+      {
+       "expr": "Some(val)",
+       "field": "parse_mode"
+      }
+     ],
+     "const_fn": true,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "ParseMode"
+    },
+    "show_caption_above_media": {
+     "assign_expr": "val",
+     "assign_field": "show_caption_above_media",
+     "assigns": [
+      {
+       "expr": "val",
+       "field": "show_caption_above_media"
+      }
+     ],
+     "const_fn": false,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "bool"
+    },
+    "spoiler": {
+     "assign_expr": "true",
+     "assign_field": "has_spoiler",
+     "assigns": [
+      {
+       "expr": "true",
+       "field": "has_spoiler"
+      }
+     ],
+     "const_fn": false,
+     "doc": "Sets [`has_spoiler`] to `true`.\n\n[`has_spoiler`]: InputMediaAnimation::has_spoiler",
+     "must_use": false,
+     "no_param": true,
+     "param_name": "val",
+     "param_type": ""
+    },
+    "thumbnail": {
+     "assign_expr": "Some(val)",
+     "assign_field": "thumbnail",
+     "assigns": [
+      {
+       "expr": "Some(val)",
+       "field": "thumbnail"
+      }
+     ],
+     "const_fn": false,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "InputFile"
+    },
+    "width": {
+     "assign_expr": "Some(val)",
+     "assign_field": "width",
+     "assigns": [
+      {
+       "expr": "Some(val)",
+       "field": "width"
+      }
+     ],
+     "const_fn": true,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "u32"
+    }
+   },
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]"
+   ],
+   "struct_doc": "Represents an animation file (GIF or H.264/MPEG-4 AVC video without\nsound) to be sent.",
+   "wire_name": "WireInputMediaAnimation"
+  },
+  "InputMediaAudio": {
+   "field_order": [
+    "media",
+    "thumbnail",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "duration",
+    "performer",
+    "title"
+   ],
+   "fields": {
+    "caption": {
+     "blank_before": true,
+     "doc": "Caption of the audio to be sent, 0-1024 characters.",
+     "type": "Option<String>",
+     "wire_type": "Option<String>"
+    },
+    "caption_entities": {
+     "blank_before": true,
+     "doc": "List of special entities that appear in the caption, which can be\nspecified instead of `parse_mode`.",
+     "type": "Option<Vec<MessageEntity>>",
+     "wire_type": "Option<Vec<MessageEntity>>"
+    },
+    "duration": {
+     "blank_before": true,
+     "doc": "Duration of the audio in seconds.",
+     "type": "Option<u32>",
+     "wire_type": "Option<u32>"
+    },
+    "media": {
+     "blank_before": false,
+     "doc": "File to send.",
+     "type": "InputFile",
+     "wire_type": "WireFileReference"
+    },
+    "parse_mode": {
+     "blank_before": true,
+     "doc": "Send [Markdown] or [HTML], if you want Telegram apps to show [bold,\nitalic, fixed-width text or inline URLs] in the media caption.\n\n[Markdown]: https://core.telegram.org/bots/api#markdown-style\n[HTML]: https://core.telegram.org/bots/api#html-style\n[bold, italic, fixed-width text or inline URLs]: https://core.telegram.org/bots/api#formatting-options",
+     "type": "Option<ParseMode>",
+     "wire_type": "Option<ParseMode>"
+    },
+    "performer": {
+     "blank_before": true,
+     "doc": "Performer of the audio.",
+     "type": "Option<String>",
+     "wire_type": "Option<String>"
+    },
+    "thumbnail": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": true,
+     "doc": "Thumbnail of the file sent; can be ignored if thumbnail generation\nfor the file is supported server-side. The thumbnail should be in\nJPEG format and less than 200 kB in size. A thumbnail\u2018s width and\nheight should not exceed 320. Ignored if the file is not uploaded\nusing multipart/form-data.",
+     "type": "Option<InputFile>",
+     "wire_type": "WireOptionalFileReference"
+    },
+    "title": {
+     "blank_before": true,
+     "doc": "Title of the audio.",
+     "type": "Option<String>",
+     "wire_type": "Option<String>"
+    }
+   },
+   "file_fields": [
+    "media",
+    "thumbnail"
+   ],
+   "file_fields_move": [
+    "media",
+    "thumbnail"
+   ],
+   "kind": "wire",
+   "new_const": true,
+   "new_init": [
+    {
+     "field": "media"
+    },
+    {
+     "expr": "None",
+     "field": "thumbnail"
+    },
+    {
+     "expr": "None",
+     "field": "caption"
+    },
+    {
+     "expr": "None",
+     "field": "parse_mode"
+    },
+    {
+     "expr": "None",
+     "field": "performer"
+    },
+    {
+     "expr": "None",
+     "field": "title"
+    },
+    {
+     "expr": "None",
+     "field": "duration"
+    },
+    {
+     "expr": "None",
+     "field": "caption_entities"
+    }
+   ],
+   "new_init_order": [
+    "media",
+    "thumbnail",
+    "caption",
+    "parse_mode",
+    "performer",
+    "title",
+    "duration",
+    "caption_entities"
+   ],
+   "new_param_types": {
+    "media": "InputFile"
+   },
+   "new_params": [
+    "media"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inputmediaaudio",
+   "setter_order": [
+    "media",
+    "thumbnail",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "duration",
+    "performer",
+    "title"
+   ],
+   "setters": {
+    "caption": {
+     "assign_expr": "Some(val.into())",
+     "assign_field": "caption",
+     "assigns": [
+      {
+       "expr": "Some(val.into())",
+       "field": "caption"
+      }
+     ],
+     "const_fn": false,
+     "generics": "S",
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "S",
+     "where_clause": "S: Into<String>"
+    },
+    "caption_entities": {
+     "assign_expr": "Some(val.into_iter().collect())",
+     "assign_field": "caption_entities",
+     "assigns": [
+      {
+       "expr": "Some(val.into_iter().collect())",
+       "field": "caption_entities"
+      }
+     ],
+     "const_fn": false,
+     "generics": "C",
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "C",
+     "where_clause": "C: IntoIterator<Item = MessageEntity>"
+    },
+    "duration": {
+     "assign_expr": "Some(val)",
+     "assign_field": "duration",
+     "assigns": [
+      {
+       "expr": "Some(val)",
+       "field": "duration"
+      }
+     ],
+     "const_fn": true,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "u32"
+    },
+    "media": {
+     "assign_expr": "val",
+     "assign_field": "media",
+     "assigns": [
+      {
+       "expr": "val",
+       "field": "media"
+      }
+     ],
+     "const_fn": false,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "InputFile"
+    },
+    "parse_mode": {
+     "assign_expr": "Some(val)",
+     "assign_field": "parse_mode",
+     "assigns": [
+      {
+       "expr": "Some(val)",
+       "field": "parse_mode"
+      }
+     ],
+     "const_fn": true,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "ParseMode"
+    },
+    "performer": {
+     "assign_expr": "Some(val.into())",
+     "assign_field": "performer",
+     "assigns": [
+      {
+       "expr": "Some(val.into())",
+       "field": "performer"
+      }
+     ],
+     "const_fn": false,
+     "generics": "S",
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "S",
+     "where_clause": "S: Into<String>"
+    },
+    "thumbnail": {
+     "assign_expr": "Some(val)",
+     "assign_field": "thumbnail",
+     "assigns": [
+      {
+       "expr": "Some(val)",
+       "field": "thumbnail"
+      }
+     ],
+     "const_fn": false,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "InputFile"
+    },
+    "title": {
+     "assign_expr": "Some(val.into())",
+     "assign_field": "title",
+     "assigns": [
+      {
+       "expr": "Some(val.into())",
+       "field": "title"
+      }
+     ],
+     "const_fn": false,
+     "generics": "S",
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "S",
+     "where_clause": "S: Into<String>"
+    }
+   },
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]"
+   ],
+   "struct_doc": "Represents an audio file to be treated as music to be sent.",
+   "wire_name": "WireInputMediaAudio"
+  },
+  "InputMediaDocument": {
+   "field_order": [
+    "media",
+    "thumbnail",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "disable_content_type_detection"
+   ],
+   "fields": {
+    "caption": {
+     "blank_before": true,
+     "doc": "Caption of the document to be sent, 0-1024 characters.",
+     "type": "Option<String>",
+     "wire_type": "Option<String>"
+    },
+    "caption_entities": {
+     "blank_before": true,
+     "doc": "List of special entities that appear in the caption, which can be\nspecified instead of `parse_mode`.",
+     "type": "Option<Vec<MessageEntity>>",
+     "wire_type": "Option<Vec<MessageEntity>>"
+    },
+    "disable_content_type_detection": {
+     "blank_before": true,
+     "doc": "Disables automatic server-side content type detection for files uploaded\nusing multipart/form-data. Always true, if the document is sent as part\nof an album.",
+     "type": "Option<bool>",
+     "wire_type": "Option<bool>"
+    },
+    "media": {
+     "blank_before": false,
+     "doc": "File to send.",
+     "type": "InputFile",
+     "wire_type": "WireFileReference"
+    },
+    "parse_mode": {
+     "blank_before": true,
+     "doc": "Send [Markdown] or [HTML], if you want Telegram apps to show [bold,\nitalic, fixed-width text or inline URLs] in the media caption.\n\n[Markdown]: https://core.telegram.org/bots/api#markdown-style\n[HTML]: https://core.telegram.org/bots/api#html-style\n[bold, italic, fixed-width text or inline URLs]: https://core.telegram.org/bots/api#formatting-options",
+     "type": "Option<ParseMode>",
+     "wire_type": "Option<ParseMode>"
+    },
+    "thumbnail": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": true,
+     "doc": "Thumbnail of the file sent; can be ignored if thumbnail generation\nfor the file is supported server-side. The thumbnail should be in\nJPEG format and less than 200 kB in size. A thumbnail\u2018s width and\nheight should not exceed 320. Ignored if the file is not uploaded\nusing multipart/form-data.",
+     "type": "Option<InputFile>",
+     "wire_type": "WireOptionalFileReference"
+    }
+   },
+   "file_fields": [
+    "media",
+    "thumbnail"
+   ],
+   "file_fields_move": [
+    "media",
+    "thumbnail"
+   ],
+   "kind": "wire",
+   "new_const": true,
+   "new_init": [
+    {
+     "field": "media"
+    },
+    {
+     "expr": "None",
+     "field": "thumbnail"
+    },
+    {
+     "expr": "None",
+     "field": "caption"
+    },
+    {
+     "expr": "None",
+     "field": "parse_mode"
+    },
+    {
+     "expr": "None",
+     "field": "disable_content_type_detection"
+    },
+    {
+     "expr": "None",
+     "field": "caption_entities"
+    }
+   ],
+   "new_init_order": [
+    "media",
+    "thumbnail",
+    "caption",
+    "parse_mode",
+    "disable_content_type_detection",
+    "caption_entities"
+   ],
+   "new_param_types": {
+    "media": "InputFile"
+   },
+   "new_params": [
+    "media"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inputmediadocument",
+   "setter_order": [
+    "media",
+    "thumbnail",
+    "caption",
+    "parse_mode",
+    "caption_entities"
+   ],
+   "setters": {
+    "caption": {
+     "assign_expr": "Some(val.into())",
+     "assign_field": "caption",
+     "assigns": [
+      {
+       "expr": "Some(val.into())",
+       "field": "caption"
+      }
+     ],
+     "const_fn": false,
+     "generics": "S",
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "S",
+     "where_clause": "S: Into<String>"
+    },
+    "caption_entities": {
+     "assign_expr": "Some(val.into_iter().collect())",
+     "assign_field": "caption_entities",
+     "assigns": [
+      {
+       "expr": "Some(val.into_iter().collect())",
+       "field": "caption_entities"
+      }
+     ],
+     "const_fn": false,
+     "generics": "C",
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "C",
+     "where_clause": "C: IntoIterator<Item = MessageEntity>"
+    },
+    "media": {
+     "assign_expr": "val",
+     "assign_field": "media",
+     "assigns": [
+      {
+       "expr": "val",
+       "field": "media"
+      }
+     ],
+     "const_fn": false,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "InputFile"
+    },
+    "parse_mode": {
+     "assign_expr": "Some(val)",
+     "assign_field": "parse_mode",
+     "assigns": [
+      {
+       "expr": "Some(val)",
+       "field": "parse_mode"
+      }
+     ],
+     "const_fn": true,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "ParseMode"
+    },
+    "thumbnail": {
+     "assign_expr": "Some(val)",
+     "assign_field": "thumbnail",
+     "assigns": [
+      {
+       "expr": "Some(val)",
+       "field": "thumbnail"
+      }
+     ],
+     "const_fn": false,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "InputFile"
+    }
+   },
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]"
+   ],
+   "struct_doc": "Represents a general file to be sent.",
+   "wire_name": "WireInputMediaDocument"
+  },
+  "InputMediaLink": {
+   "field_order": [
+    "url"
+   ],
+   "fields": {
+    "url": {
+     "blank_before": false,
+     "type": "String"
+    }
+   },
+   "kind": "plain",
+   "official_link": "https://core.telegram.org/bots/api#inputmedialink",
+   "setters": {},
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a link to be sent."
+  },
+  "InputMediaLivePhoto": {
+   "field_order": [
+    "media",
+    "photo",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "has_spoiler"
+   ],
+   "fields": {
+    "caption": {
+     "blank_before": true,
+     "doc": "Caption of the live photo to be sent, 0-1024 characters.",
+     "type": "Option<String>"
+    },
+    "caption_entities": {
+     "blank_before": true,
+     "doc": "List of special entities that appear in the caption.",
+     "type": "Option<Vec<MessageEntity>>"
+    },
+    "has_spoiler": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "Pass `true` if the live photo needs to be covered with a spoiler\nanimation.",
+     "type": "bool"
+    },
+    "media": {
+     "blank_before": false,
+     "doc": "Video of the live photo to send.",
+     "type": "InputFile"
+    },
+    "parse_mode": {
+     "blank_before": true,
+     "doc": "Mode for parsing entities in the live photo caption.",
+     "type": "Option<ParseMode>"
+    },
+    "photo": {
+     "blank_before": true,
+     "doc": "Static photo to send.",
+     "type": "InputFile"
+    },
+    "show_caption_above_media": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "Pass `true`, if the caption must be shown above the message media.",
+     "type": "bool"
+    }
+   },
+   "kind": "plain",
+   "new_const": true,
+   "new_init": [
+    {
+     "field": "media"
+    },
+    {
+     "field": "photo"
+    },
+    {
+     "expr": "None",
+     "field": "caption"
+    },
+    {
+     "expr": "None",
+     "field": "parse_mode"
+    },
+    {
+     "expr": "None",
+     "field": "caption_entities"
+    },
+    {
+     "expr": "false",
+     "field": "show_caption_above_media"
+    },
+    {
+     "expr": "false",
+     "field": "has_spoiler"
+    }
+   ],
+   "new_init_order": [
+    "media",
+    "photo",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "has_spoiler"
+   ],
+   "new_param_types": {
+    "media": "InputFile",
+    "photo": "InputFile"
+   },
+   "new_params": [
+    "media",
+    "photo"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inputmedialivephoto",
+   "setter_order": [],
+   "setters": {},
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a live photo to be sent."
+  },
+  "InputMediaLocation": {
+   "field_order": [
+    "latitude",
+    "longitude",
+    "horizontal_accuracy"
+   ],
+   "fields": {
+    "horizontal_accuracy": {
+     "blank_before": false,
+     "type": "Option<f64>"
+    },
+    "latitude": {
+     "blank_before": false,
+     "type": "f64"
+    },
+    "longitude": {
+     "blank_before": false,
+     "type": "f64"
+    }
+   },
+   "kind": "plain",
+   "official_link": "https://core.telegram.org/bots/api#inputmedialocation",
+   "setters": {},
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a location to be sent."
+  },
+  "InputMediaPhoto": {
+   "field_order": [
+    "media",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "has_spoiler"
+   ],
+   "fields": {
+    "caption": {
+     "blank_before": true,
+     "doc": "Caption of the photo to be sent, 0-1024 characters.",
+     "type": "Option<String>",
+     "wire_type": "Option<String>"
+    },
+    "caption_entities": {
+     "blank_before": true,
+     "doc": "List of special entities that appear in the caption, which can be\nspecified instead of `parse_mode`.",
+     "type": "Option<Vec<MessageEntity>>",
+     "wire_type": "Option<Vec<MessageEntity>>"
+    },
+    "has_spoiler": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "Pass `true` if the photo needs to be covered with a spoiler animation.",
+     "type": "bool",
+     "wire_type": "bool"
+    },
+    "media": {
+     "blank_before": false,
+     "doc": "File to send.",
+     "type": "InputFile",
+     "wire_type": "WireFileReference"
+    },
+    "parse_mode": {
+     "blank_before": true,
+     "doc": "Send [Markdown] or [HTML], if you want Telegram apps to show [bold,\nitalic, fixed-width text or inline URLs] in the media caption.\n\n[Markdown]: https://core.telegram.org/bots/api#markdown-style\n[HTML]: https://core.telegram.org/bots/api#html-style\n[bold, italic, fixed-width text or inline URLs]: https://core.telegram.org/bots/api#formatting-options",
+     "type": "Option<ParseMode>",
+     "wire_type": "Option<ParseMode>"
+    },
+    "show_caption_above_media": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "Pass `true`, if the caption must be shown above the message media.",
+     "type": "bool",
+     "wire_type": "bool"
+    }
+   },
+   "file_fields": [
+    "media"
+   ],
+   "file_fields_move": [
+    "media"
+   ],
+   "kind": "wire",
+   "new_const": true,
+   "new_init": [
+    {
+     "field": "media"
+    },
+    {
+     "expr": "None",
+     "field": "caption"
+    },
+    {
+     "expr": "None",
+     "field": "parse_mode"
+    },
+    {
+     "expr": "None",
+     "field": "caption_entities"
+    },
+    {
+     "expr": "false",
+     "field": "show_caption_above_media"
+    },
+    {
+     "expr": "false",
+     "field": "has_spoiler"
+    }
+   ],
+   "new_init_order": [
+    "media",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "has_spoiler"
+   ],
+   "new_param_types": {
+    "media": "InputFile"
+   },
+   "new_params": [
+    "media"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inputmediaphoto",
+   "setter_order": [
+    "media",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "spoiler"
+   ],
+   "setters": {
+    "caption": {
+     "assign_expr": "Some(val.into())",
+     "assign_field": "caption",
+     "assigns": [
+      {
+       "expr": "Some(val.into())",
+       "field": "caption"
+      }
+     ],
+     "const_fn": false,
+     "generics": "S",
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "S",
+     "where_clause": "S: Into<String>"
+    },
+    "caption_entities": {
+     "assign_expr": "Some(val.into_iter().collect())",
+     "assign_field": "caption_entities",
+     "assigns": [
+      {
+       "expr": "Some(val.into_iter().collect())",
+       "field": "caption_entities"
+      }
+     ],
+     "const_fn": false,
+     "generics": "C",
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "C",
+     "where_clause": "C: IntoIterator<Item = MessageEntity>"
+    },
+    "media": {
+     "assign_expr": "val",
+     "assign_field": "media",
+     "assigns": [
+      {
+       "expr": "val",
+       "field": "media"
+      }
+     ],
+     "const_fn": false,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "InputFile"
+    },
+    "parse_mode": {
+     "assign_expr": "Some(val)",
+     "assign_field": "parse_mode",
+     "assigns": [
+      {
+       "expr": "Some(val)",
+       "field": "parse_mode"
+      }
+     ],
+     "const_fn": true,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "ParseMode"
+    },
+    "show_caption_above_media": {
+     "assign_expr": "val",
+     "assign_field": "show_caption_above_media",
+     "assigns": [
+      {
+       "expr": "val",
+       "field": "show_caption_above_media"
+      }
+     ],
+     "const_fn": false,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "bool"
+    },
+    "spoiler": {
+     "assign_expr": "true",
+     "assign_field": "has_spoiler",
+     "assigns": [
+      {
+       "expr": "true",
+       "field": "has_spoiler"
+      }
+     ],
+     "const_fn": false,
+     "doc": "Sets [`has_spoiler`] to `true`.\n\n[`has_spoiler`]: InputMediaPhoto::has_spoiler",
+     "must_use": false,
+     "no_param": true,
+     "param_name": "val",
+     "param_type": ""
+    }
+   },
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]"
+   ],
+   "struct_doc": "Represents a photo to be sent.",
+   "wire_name": "WireInputMediaPhoto"
+  },
+  "InputMediaSticker": {
+   "field_order": [
+    "media",
+    "emoji"
+   ],
+   "fields": {
+    "emoji": {
+     "blank_before": false,
+     "type": "Option<String>"
+    },
+    "media": {
+     "blank_before": false,
+     "type": "InputFile"
+    }
+   },
+   "kind": "plain",
+   "official_link": "https://core.telegram.org/bots/api#inputmediasticker",
+   "setters": {},
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a sticker file to be sent."
+  },
+  "InputMediaVenue": {
+   "field_order": [
+    "latitude",
+    "longitude",
+    "title",
+    "address",
+    "foursquare_id",
+    "foursquare_type",
+    "google_place_id",
+    "google_place_type"
+   ],
+   "fields": {
+    "address": {
+     "blank_before": false,
+     "type": "String"
+    },
+    "foursquare_id": {
+     "blank_before": false,
+     "type": "Option<String>"
+    },
+    "foursquare_type": {
+     "blank_before": false,
+     "type": "Option<String>"
+    },
+    "google_place_id": {
+     "blank_before": false,
+     "type": "Option<String>"
+    },
+    "google_place_type": {
+     "blank_before": false,
+     "type": "Option<String>"
+    },
+    "latitude": {
+     "blank_before": false,
+     "type": "f64"
+    },
+    "longitude": {
+     "blank_before": false,
+     "type": "f64"
+    },
+    "title": {
+     "blank_before": false,
+     "type": "String"
+    }
+   },
+   "kind": "plain",
+   "official_link": "https://core.telegram.org/bots/api#inputmediavenue",
+   "setters": {},
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]",
+    "#[derive(Clone, Debug, PartialEq, Serialize)]",
+    "#[cfg_attr(test, derive(schemars::JsonSchema))]"
+   ],
+   "struct_doc": "Represents a venue to be sent."
+  },
+  "InputMediaVideo": {
+   "field_order": [
+    "media",
+    "thumbnail",
+    "cover",
+    "start_timestamp",
+    "caption",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "width",
+    "height",
+    "duration",
+    "supports_streaming",
+    "has_spoiler"
+   ],
+   "fields": {
+    "caption": {
+     "blank_before": true,
+     "doc": "Caption of the video to be sent, 0-1024 characters.",
+     "type": "Option<String>",
+     "wire_type": "Option<String>"
+    },
+    "caption_entities": {
+     "blank_before": true,
+     "doc": "List of special entities that appear in the caption, which can be\nspecified instead of `parse_mode`.",
+     "type": "Option<Vec<MessageEntity>>",
+     "wire_type": "Option<Vec<MessageEntity>>"
+    },
+    "cover": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": true,
+     "doc": "Cover for the video in the message. Pass a file_id to send a file that\nexists on the Telegram servers (recommended), pass an HTTP URL for\nTelegram to get a file from the Internet, or pass\n\u201cattach://<file_attach_name>\u201d to upload a new one using\nmultipart/form-data under <file_attach_name> name",
+     "type": "Option<InputFile>",
+     "wire_type": "WireOptionalFileReference"
+    },
+    "duration": {
+     "blank_before": true,
+     "doc": "Video duration.",
+     "type": "Option<u32>",
+     "wire_type": "Option<u32>"
+    },
+    "has_spoiler": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "Pass `true` if the video needs to be covered with a spoiler animation.",
+     "type": "bool",
+     "wire_type": "bool"
+    },
+    "height": {
+     "blank_before": true,
+     "doc": "Video height.",
+     "type": "Option<u32>",
+     "wire_type": "Option<u32>"
+    },
+    "media": {
+     "blank_before": false,
+     "doc": "File to send.",
+     "type": "InputFile",
+     "wire_type": "WireFileReference"
+    },
+    "parse_mode": {
+     "blank_before": true,
+     "doc": "Send [Markdown] or [HTML], if you want Telegram apps to show [bold,\nitalic, fixed-width text or inline URLs] in the media caption.\n\n[Markdown]: https://core.telegram.org/bots/api#markdown-style\n[HTML]: https://core.telegram.org/bots/api#html-style\n[bold, italic, fixed-width text or inline URLs]: https://core.telegram.org/bots/api#formatting-options",
+     "type": "Option<ParseMode>",
+     "wire_type": "Option<ParseMode>"
+    },
+    "show_caption_above_media": {
+     "attrs": [
+      "#[serde(default, skip_serializing_if = \"std::ops::Not::not\")]"
+     ],
+     "blank_before": true,
+     "doc": "Pass `true`, if the caption must be shown above the message media.",
+     "type": "bool",
+     "wire_type": "bool"
+    },
+    "start_timestamp": {
+     "blank_before": true,
+     "doc": "Start timestamp for the video in the message",
+     "type": "Option<Seconds>",
+     "wire_type": "Option<Seconds>"
+    },
+    "supports_streaming": {
+     "blank_before": true,
+     "doc": "Pass `true`, if the uploaded video is suitable for streaming.",
+     "type": "Option<bool>",
+     "wire_type": "Option<bool>"
+    },
+    "thumbnail": {
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "blank_before": true,
+     "doc": "Thumbnail of the file sent; can be ignored if thumbnail generation\nfor the file is supported server-side. The thumbnail should be in\nJPEG format and less than 200 kB in size. A thumbnail\u2018s width and\nheight should not exceed 320. Ignored if the file is not uploaded\nusing multipart/form-data.",
+     "type": "Option<InputFile>",
+     "wire_type": "WireOptionalFileReference"
+    },
+    "width": {
+     "blank_before": true,
+     "doc": "Video width.",
+     "type": "Option<u32>",
+     "wire_type": "Option<u32>"
+    }
+   },
+   "file_fields": [
+    "media",
+    "thumbnail",
+    "cover"
+   ],
+   "file_fields_move": [
+    "media",
+    "thumbnail",
+    "cover"
+   ],
+   "kind": "wire",
+   "new_const": true,
+   "new_init": [
+    {
+     "field": "media"
+    },
+    {
+     "expr": "None",
+     "field": "thumbnail"
+    },
+    {
+     "expr": "None",
+     "field": "caption"
+    },
+    {
+     "expr": "None",
+     "field": "cover"
+    },
+    {
+     "expr": "None",
+     "field": "start_timestamp"
+    },
+    {
+     "expr": "None",
+     "field": "parse_mode"
+    },
+    {
+     "expr": "None",
+     "field": "caption_entities"
+    },
+    {
+     "expr": "false",
+     "field": "show_caption_above_media"
+    },
+    {
+     "expr": "None",
+     "field": "width"
+    },
+    {
+     "expr": "None",
+     "field": "height"
+    },
+    {
+     "expr": "None",
+     "field": "duration"
+    },
+    {
+     "expr": "None",
+     "field": "supports_streaming"
+    },
+    {
+     "expr": "false",
+     "field": "has_spoiler"
+    }
+   ],
+   "new_init_order": [
+    "media",
+    "thumbnail",
+    "caption",
+    "cover",
+    "start_timestamp",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "width",
+    "height",
+    "duration",
+    "supports_streaming",
+    "has_spoiler"
+   ],
+   "new_param_types": {
+    "media": "InputFile"
+   },
+   "new_params": [
+    "media"
+   ],
+   "official_link": "https://core.telegram.org/bots/api#inputmediavideo",
+   "setter_order": [
+    "media",
+    "thumbnail",
+    "caption",
+    "cover",
+    "start_timestamp",
+    "parse_mode",
+    "caption_entities",
+    "show_caption_above_media",
+    "width",
+    "height",
+    "duration",
+    "supports_streaming",
+    "spoiler"
+   ],
+   "setters": {
+    "caption": {
+     "assign_expr": "Some(val.into())",
+     "assign_field": "caption",
+     "assigns": [
+      {
+       "expr": "Some(val.into())",
+       "field": "caption"
+      }
+     ],
+     "const_fn": false,
+     "generics": "S",
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "S",
+     "where_clause": "S: Into<String>"
+    },
+    "caption_entities": {
+     "assign_expr": "Some(val.into_iter().collect())",
+     "assign_field": "caption_entities",
+     "assigns": [
+      {
+       "expr": "Some(val.into_iter().collect())",
+       "field": "caption_entities"
+      }
+     ],
+     "const_fn": false,
+     "generics": "C",
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "C",
+     "where_clause": "C: IntoIterator<Item = MessageEntity>"
+    },
+    "cover": {
+     "assign_expr": "Some(val)",
+     "assign_field": "cover",
+     "assigns": [
+      {
+       "expr": "Some(val)",
+       "field": "cover"
+      }
+     ],
+     "const_fn": false,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "InputFile"
+    },
+    "duration": {
+     "assign_expr": "Some(val)",
+     "assign_field": "duration",
+     "assigns": [
+      {
+       "expr": "Some(val)",
+       "field": "duration"
+      }
+     ],
+     "const_fn": true,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "u32"
+    },
+    "height": {
+     "assign_expr": "Some(val)",
+     "assign_field": "height",
+     "assigns": [
+      {
+       "expr": "Some(val)",
+       "field": "height"
+      }
+     ],
+     "const_fn": true,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "u32"
+    },
+    "media": {
+     "assign_expr": "val",
+     "assign_field": "media",
+     "assigns": [
+      {
+       "expr": "val",
+       "field": "media"
+      }
+     ],
+     "const_fn": false,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "InputFile"
+    },
+    "parse_mode": {
+     "assign_expr": "Some(val)",
+     "assign_field": "parse_mode",
+     "assigns": [
+      {
+       "expr": "Some(val)",
+       "field": "parse_mode"
+      }
+     ],
+     "const_fn": true,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "ParseMode"
+    },
+    "show_caption_above_media": {
+     "assign_expr": "val",
+     "assign_field": "show_caption_above_media",
+     "assigns": [
+      {
+       "expr": "val",
+       "field": "show_caption_above_media"
+      }
+     ],
+     "const_fn": false,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "bool"
+    },
+    "spoiler": {
+     "assign_expr": "true",
+     "assign_field": "has_spoiler",
+     "assigns": [
+      {
+       "expr": "true",
+       "field": "has_spoiler"
+      }
+     ],
+     "const_fn": false,
+     "doc": "Sets [`has_spoiler`] to `true`.\n\n[`has_spoiler`]: InputMediaVideo::has_spoiler",
+     "must_use": false,
+     "no_param": true,
+     "param_name": "val",
+     "param_type": ""
+    },
+    "start_timestamp": {
+     "assign_expr": "Some(val)",
+     "assign_field": "start_timestamp",
+     "assigns": [
+      {
+       "expr": "Some(val)",
+       "field": "start_timestamp"
+      }
+     ],
+     "const_fn": false,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "Seconds"
+    },
+    "supports_streaming": {
+     "assign_expr": "Some(val)",
+     "assign_field": "supports_streaming",
+     "assigns": [
+      {
+       "expr": "Some(val)",
+       "field": "supports_streaming"
+      }
+     ],
+     "const_fn": true,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "bool"
+    },
+    "thumbnail": {
+     "assign_expr": "Some(val)",
+     "assign_field": "thumbnail",
+     "assigns": [
+      {
+       "expr": "Some(val)",
+       "field": "thumbnail"
+      }
+     ],
+     "const_fn": false,
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "InputFile"
+    },
+    "width": {
+     "assign_expr": "Some(val)",
+     "assign_field": "width",
+     "assigns": [
+      {
+       "expr": "Some(val)",
+       "field": "width"
+      }
+     ],
+     "const_fn": true,
+     "doc": "Set the video width in pixels.\n\nAn existing typed `u16` must be widened explicitly:\n\n```compile_fail,E0308\nuse teloxide_core::types::{InputFile, InputMediaVideo};\nlet old_width: u16 = 640;\nlet video = InputMediaVideo::new(InputFile::file_id(\"id\".into()));\nlet _ = video.width(old_width);\n```\n\n```\nuse teloxide_core::types::{InputFile, InputMediaVideo};\nlet old_width: u16 = 640;\nlet video = InputMediaVideo::new(InputFile::file_id(\"id\".into()));\nassert_eq!(video.width(u32::from(old_width)).width, Some(640_u32));\n```",
+     "must_use": false,
+     "no_param": false,
+     "param_name": "val",
+     "param_type": "u32"
+    }
+   },
+   "struct_attrs": [
+    "#[serde_with::skip_serializing_none]"
+   ],
+   "struct_doc": "Represents a video to be sent.",
+   "wire_name": "WireInputMediaVideo"
+  }
+ }
+}
