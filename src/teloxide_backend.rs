@@ -8276,7 +8276,7 @@ mod tests {
     fn dom_base_mapping_and_or_fallback_diagnostic() {
         let c = contract_from(
             r#"{"version":"","methods":[{"name":"doThing","return_type":{"kind":"bool","const":true},"args":[
-              {"name":"chat_id","required":true,"type":{"kind":"or","items":[{"kind":"integer"},{"kind":"string"}]}},
+              {"name":"opaque_target","required":true,"type":{"kind":"or","items":[{"kind":"integer"},{"kind":"string"}]}},
               {"name":"note","required":false,"type":{"kind":"string"}}
             ]}],"objects":[]}"#,
         );
@@ -8301,7 +8301,7 @@ mod tests {
         assert!(
             fallbacks
                 .iter()
-                .any(|d| d.contains("doThing.chat_id") && d.contains("first alternative")),
+                .any(|d| d.contains("doThing.opaque_target") && d.contains("first alternative")),
             "{fallbacks:?}"
         );
     }
