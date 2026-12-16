@@ -1602,6 +1602,7 @@ fn partial_eq_suitable(method: &Method) -> bool {
                     | "InputProfilePhoto"
                     | "InputStoryContent"
                     | "InputMedia"
+                    | "InputMediaGroupItem"
                     | "InputPaidMedia"
                     | "InputPollMedia"
                     | "InputPollOption"

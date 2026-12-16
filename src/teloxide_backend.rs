@@ -1614,7 +1614,10 @@ fn override_compatible(contract_ty: &Ty, ov: &Type) -> bool {
                         .iter()
                         .any(|t| matches!(t, Ty::Ref(n) if n == "InputFile"));
             }
-            if raw == Some("InputMedia") {
+            // The broad Rust InputMedia is kept for historical pins.
+            // New SendMediaGroup payloads use the exact same five
+            // protocol variants in the narrower InputMediaGroupItem.
+            if matches!(raw, Some("InputMedia" | "InputMediaGroupItem")) {
                 return items.len() == 5
                     && all_refs
                     && ref_set
@@ -8326,6 +8329,43 @@ mod tests {
 
     /// P0-4 semantic preconditions: an unchanged profile override
     /// must fail when the contract Ty it replaces mutates.
+    #[test]
+    fn album_override_requires_all_and_only_the_documented_union_members() {
+        let members = [
+            "InputMediaAudio",
+            "InputMediaDocument",
+            "InputMediaLivePhoto",
+            "InputMediaPhoto",
+            "InputMediaVideo",
+        ];
+        let array_of = |members: Vec<&str>| {
+            Ty::Array(Box::new(Ty::Or(
+                members
+                    .into_iter()
+                    .map(|name| Ty::Ref(name.to_owned()))
+                    .collect(),
+            )))
+        };
+        let narrow = Type::ArrayOf(Box::new(Type::RawTy("InputMediaGroupItem".into())));
+        assert!(override_compatible(&array_of(members.to_vec()), &narrow));
+        let mut reversed = members.to_vec();
+        reversed.reverse();
+        assert!(override_compatible(&array_of(reversed), &narrow));
+        assert!(!override_compatible(
+            &array_of(members[..4].to_vec()),
+            &narrow
+        ));
+        let mut broadened = members.to_vec();
+        broadened.push("InputMediaAnimation");
+        assert!(!override_compatible(&array_of(broadened), &narrow));
+        let mut replaced = members.to_vec();
+        replaced[4] = "InputMediaAnimation";
+        assert!(!override_compatible(&array_of(replaced), &narrow));
+        let mut duplicate = members.to_vec();
+        duplicate[4] = duplicate[0];
+        assert!(!override_compatible(&array_of(duplicate), &narrow));
+    }
+
     #[test]
     fn param_override_precondition_mutations() {
         let int_ty = r#"{"kind":"integer"}"#;
