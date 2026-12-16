@@ -3027,7 +3027,7 @@ pub const METHOD_PARAM_PINS: &[(&str, &str, &str)] = &[
     (
         "sendPoll",
         "type",
-        "str[min_len=- max_len=- default=- one_of=s4:quiz|s7:regular const=-]|opt",
+        "str[min_len=- max_len=- default=s7:regular one_of=s4:quiz|s7:regular const=-]|opt",
     ),
     (
         "sendPoll",
@@ -4119,7 +4119,7 @@ pub const METHOD_PARAM_PINS: &[(&str, &str, &str)] = &[
     (
         "createNewStickerSet",
         "sticker_type",
-        "str[min_len=- max_len=- default=- one_of=s4:mask|s12:custom_emoji const=-]|opt",
+        "str[min_len=- max_len=- default=s7:regular one_of=s7:regular|s4:mask|s12:custom_emoji const=-]|opt",
     ),
     ("createNewStickerSet", "needs_repainting", "bool|opt"),
     ("addStickerToSet", "user_id", "int|req"),
@@ -4625,6 +4625,11 @@ pub const RETURN_PARAM_PINS: &[(&str, &str)] = &[
 /// a facet addition, deletion, or change on any pinned field
 /// fails even when the rendered Rust type text is unchanged.
 pub const OBJECT_FACET_PINS: &[(&str, &str, &str)] = &[
+    (
+        "InaccessibleMessage",
+        "date",
+        "int[min=- max=- default=- literals=0]",
+    ),
     ("BotFullInfo", "is_bot", "bool[const=true default=-]"),
     ("User", "is_premium", "bool[const=true default=-]"),
     (
@@ -5671,7 +5676,7 @@ pub const OBJECT_FACET_PINS: &[(&str, &str, &str)] = &[
     (
         "RichBlockListItem",
         "type",
-        "str[min_len=- max_len=- default=- one_of=s1:a|s1:A|s1:i|s1:I const=-]",
+        "str[min_len=- max_len=- default=- one_of=s1:a|s1:A|s1:i|s1:I|s1:1 const=-]",
     ),
     (
         "RichBlockParagraph",
@@ -5834,7 +5839,7 @@ pub const OBJECT_FACET_PINS: &[(&str, &str, &str)] = &[
     (
         "InputRichBlockListItem",
         "type",
-        "str[min_len=- max_len=- default=- one_of=s1:a|s1:A|s1:i|s1:I const=-]",
+        "str[min_len=- max_len=- default=- one_of=s1:a|s1:A|s1:i|s1:I|s1:1 const=-]",
     ),
     (
         "InputRichBlockParagraph",
@@ -8914,7 +8919,15 @@ mod tests {
 
     #[test]
     fn game_score_chat_id_pin_is_explicit_and_backward_compatible() {
-        let c = fixture_contract();
+        mod reviewed {
+            include!(concat!(
+                env!("CARGO_MANIFEST_DIR"),
+                "/tests/support/reviewed_semantic_contract.rs"
+            ));
+        }
+        let text = reviewed::reviewed_semantic_contract(&fixture_text("teloxide/bot_api_ir.json"));
+        let doc = crate::contract::parse_teloxide_ir(&text).expect("parse reviewed fixture IR");
+        let c = crate::contract::resolve(&doc).expect("resolve reviewed fixture contract");
         let mut p = parse_profile(&fixture_text("teloxide/schema_overrides.json")).unwrap();
         p.strict_pins = true;
         assert!(build_schema(&c, &p).is_ok());

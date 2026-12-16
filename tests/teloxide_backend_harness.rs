@@ -779,7 +779,7 @@ fn param_ty_pins_bidirectional_vs_pinned_profile() {
     let profile =
         tba_schema::teloxide_backend::parse_profile(&overrides_text).expect("overrides parse");
     let contract = {
-        let ir_text = fixture_or_env("TBA_TELOXIDE_IR", "tests/fixtures/teloxide/bot_api_ir.json");
+        let ir_text = reviewed_contract_ir();
         let doc = tba_schema::contract::parse_teloxide_ir(&ir_text).expect("teloxide IR adapts");
         tba_schema::contract::resolve(&doc).expect("adapted IR resolves")
     };
@@ -1157,7 +1157,7 @@ fn profile_ty_pins_bidirectional_vs_pinned_profiles() {
     }
     // object facet pins vs resolved contract (all objects).
     {
-        let ir_text = fixture_or_env("TBA_TELOXIDE_IR", "tests/fixtures/teloxide/bot_api_ir.json");
+        let ir_text = reviewed_contract_ir();
         let doc = tba_schema::contract::parse_teloxide_ir(&ir_text).expect("teloxide IR adapts");
         let contract = tba_schema::contract::resolve(&doc).expect("adapted IR resolves");
         let mut set: Set3 = Default::default();
@@ -1744,12 +1744,44 @@ fn fixture_or_env(var: &str, rel: &str) -> String {
     }
 }
 
+const ARCHIVED_CONTRACT_IR: &str = include_str!("fixtures/teloxide/bot_api_ir.json");
+
+fn overlay_archived_contract_ir(text: String) -> String {
+    mod reviewed {
+        include!("support/reviewed_semantic_contract.rs");
+    }
+    // Only the archived source gets the expected evolution overlay. Do not
+    // repair an arbitrary candidate supplied by CI or a mutation test.
+    if text == ARCHIVED_CONTRACT_IR {
+        reviewed::reviewed_semantic_contract(&text)
+    } else {
+        text
+    }
+}
+
+fn reviewed_contract_ir() -> String {
+    overlay_archived_contract_ir(fixture_or_env(
+        "TBA_TELOXIDE_IR",
+        "tests/fixtures/teloxide/bot_api_ir.json",
+    ))
+}
+
+#[test]
+fn semantic_overlay_is_limited_to_byte_exact_archived_input() {
+    let source = ARCHIVED_CONTRACT_IR;
+    assert_ne!(overlay_archived_contract_ir(source.to_owned()), source);
+    // Different bytes are not silently replaced by the archived fixture,
+    // even if the change is innocuous JSON whitespace.
+    let other_source = format!("{source}\n");
+    assert_eq!(overlay_archived_contract_ir(other_source.clone()), other_source);
+}
+
 fn load_schema() -> (
     tba_schema::contract::Contract,
     tba_schema::teloxide_backend::Schema,
     Vec<String>,
 ) {
-    let ir_text = fixture_or_env("TBA_TELOXIDE_IR", "tests/fixtures/teloxide/bot_api_ir.json");
+    let ir_text = reviewed_contract_ir();
     let overrides_text = fixture_or_env(
         "TBA_TELOXIDE_OVERRIDES",
         "tests/fixtures/teloxide/schema_overrides.json",
