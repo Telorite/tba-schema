@@ -395,6 +395,10 @@ pub struct TeloxideProfile {
     /// in the newer frozen IR. Historical profiles remain unchanged.
     #[serde(default)]
     pub documented_numeric_domains: bool,
+    /// The current neutral IR keeps qualified Boolean defaults in prose
+    /// rather than declaring them universal. Archived profiles stay exact.
+    #[serde(default)]
+    pub scoped_bool_defaults: bool,
     // `_provenance` is documentation only. `patch_ty` is *not*
     // applied from the profile (applying both tables would
     // double-apply and panic on the from-type assertion); instead
@@ -2018,6 +2022,14 @@ fn method_parameter_pin(
     param: &str,
     profile: &TeloxideProfile,
 ) -> Option<&'static str> {
+    if profile.scoped_bool_defaults
+        && matches!(
+            (method, param),
+            ("sendPoll", "allows_revoting") | ("promoteChatMember", "can_restrict_members")
+        )
+    {
+        return Some("bool|opt");
+    }
     if profile.documented_numeric_domains {
         match (method, param) {
             ("createChatInviteLink", "member_limit") => {

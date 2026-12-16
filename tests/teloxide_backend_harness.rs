@@ -1773,7 +1773,78 @@ fn semantic_overlay_is_limited_to_byte_exact_archived_input() {
     // Different bytes are not silently replaced by the archived fixture,
     // even if the change is innocuous JSON whitespace.
     let other_source = format!("{source}\n");
-    assert_eq!(overlay_archived_contract_ir(other_source.clone()), other_source);
+    assert_eq!(
+        overlay_archived_contract_ir(other_source.clone()),
+        other_source
+    );
+}
+
+#[test]
+fn scoped_bool_defaults_have_distinct_strict_profiles() {
+    use tba_schema::contract::{Contract, Ty, parse_teloxide_ir, resolve};
+    use tba_schema::teloxide_backend::{build_schema, parse_profile};
+
+    fn omit_default(contract: &mut Contract, method: &str, name: &str) {
+        let field = contract
+            .methods
+            .iter_mut()
+            .find(|m| m.name == method)
+            .unwrap()
+            .args
+            .iter_mut()
+            .find(|arg| arg.name == name)
+            .unwrap();
+        let Ty::Bool {
+            const_value: None,
+            default,
+        } = &mut field.ty
+        else {
+            panic!("expected plain Boolean: {method}.{name}");
+        };
+        assert!(
+            default.take().is_some(),
+            "archived default absent: {method}.{name}"
+        );
+    }
+
+    let text = overlay_archived_contract_ir(ARCHIVED_CONTRACT_IR.to_owned());
+    let archived = || resolve(&parse_teloxide_ir(&text).unwrap()).unwrap();
+    let mut profile =
+        parse_profile(include_str!("fixtures/teloxide/schema_overrides.json")).unwrap();
+    profile.strict_pins = true;
+    assert!(build_schema(&archived(), &profile).is_ok());
+
+    let cases = [
+        ("sendPoll", "allows_revoting"),
+        ("promoteChatMember", "can_restrict_members"),
+    ];
+    let mut current = archived();
+    for (method, field) in cases {
+        omit_default(&mut current, method, field);
+    }
+    assert!(
+        build_schema(&current, &profile).is_err(),
+        "historical mode stays exact"
+    );
+    profile.scoped_bool_defaults = true;
+    assert!(build_schema(&current, &profile).is_ok());
+    for (method, field) in cases {
+        let mut one_retained = archived();
+        let other = cases
+            .into_iter()
+            .find(|case| *case != (method, field))
+            .unwrap();
+        omit_default(&mut one_retained, other.0, other.1);
+        let Err(error) = build_schema(&one_retained, &profile) else {
+            panic!("retained default accepted: {method}.{field}");
+        };
+        assert!(error.contains(&format!("{method}.{field}")), "{error}");
+    }
+    omit_default(&mut current, "sendPoll", "is_anonymous");
+    let Err(error) = build_schema(&current, &profile) else {
+        panic!("lost universal default accepted");
+    };
+    assert!(error.contains("sendPoll.is_anonymous"), "{error}");
 }
 
 fn load_schema() -> (
