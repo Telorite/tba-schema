@@ -388,6 +388,9 @@ pub struct TeloxideProfile {
     pub signed_game_score_chat_id: bool,
     #[serde(default)]
     pub derive_inline_reply_markup: bool,
+    /// Selects the corrected frozen IR for the documented numeric literal sets.
+    #[serde(default)]
+    pub complete_documented_literals: bool,
     // `_provenance` is documentation only. `patch_ty` is *not*
     // applied from the profile (applying both tables would
     // double-apply and panic on the from-type assertion); instead
@@ -1932,6 +1935,28 @@ pub fn param_signature(ty: &Ty) -> String {
 /// facet signature must equal its pinned signature. Returns Err
 /// on violation — an IR mutation under an unchanged profile
 /// override is caught here even though override text is unchanged.
+fn method_parameter_pin(
+    method: &str,
+    param: &str,
+    complete_documented_literals: bool,
+) -> Option<&'static str> {
+    if complete_documented_literals {
+        match (method, param) {
+            ("setMySettings", "inline_feedback_share_denominator") => {
+                return Some("int[min=- max=- default=- literals=0,1,10,100,1000]|opt");
+            }
+            ("postStory" | "repostStory", "active_period") => {
+                return Some("int[min=- max=- default=- literals=21600,43200,86400,172800]|req");
+            }
+            _ => {}
+        }
+    }
+    METHOD_PARAM_PINS
+        .iter()
+        .find(|(m, p, _)| *m == method && *p == param)
+        .map(|(_, _, pin)| *pin)
+}
+
 fn check_override_precondition(
     owner: &str,
     method: &str,
@@ -1939,6 +1964,7 @@ fn check_override_precondition(
     contract_ty: &Ty,
     required: bool,
     ov: &Type,
+    complete_documented_literals: bool,
 ) -> Result<(), String> {
     let (wrapped, base) = match ov {
         Type::Option(inner) => (true, inner.as_ref()),
@@ -1980,10 +2006,7 @@ fn check_override_precondition(
             .find(|(m, _)| *m == method)
             .map(|(_, s)| *s)
     } else {
-        METHOD_PARAM_PINS
-            .iter()
-            .find(|(m, p, _)| *m == method && *p == param)
-            .map(|(_, _, s)| *s)
+        method_parameter_pin(method, param, complete_documented_literals)
     };
     if let Some(pin_sig) = pinned {
         if pin_sig != sig {
@@ -7342,6 +7365,7 @@ pub fn build_schema(
                     &method.return_ty,
                     true,
                     t,
+                    profile.complete_documented_literals,
                 )?;
                 match RETURN_TY_PINS.iter().find(|(m, _)| *m == method.name) {
                     Some((_, pin)) => {
@@ -7438,19 +7462,18 @@ pub fn build_schema(
                     param_signature(&arg.ty),
                     if arg.required { "req" } else { "opt" }
                 );
-                match METHOD_PARAM_PINS
-                    .iter()
-                    .find(|(m, p, _)| *m == method.name && *p == pname)
-                {
-                    Some((_, _, pin)) if *pin == sig => {
+                match method_parameter_pin(
+                    &method.name,
+                    &pname,
+                    profile.complete_documented_literals,
+                ) {
+                    Some(pin) if pin == sig => {
                         consumed_params.insert((method.name.clone(), pname.clone()));
                     }
                     other => {
                         return Err(format!(
                             "build_schema: {}.{}: param signature {sig} != pinned {:?} (strict pins)",
-                            method.name,
-                            pname,
-                            other.map(|(_, _, p)| *p)
+                            method.name, pname, other
                         ));
                     }
                 }
@@ -7503,6 +7526,7 @@ pub fn build_schema(
                         &arg.ty,
                         arg.required,
                         t,
+                        profile.complete_documented_literals,
                     )?;
                     match PARAM_TY_PINS
                         .iter()
