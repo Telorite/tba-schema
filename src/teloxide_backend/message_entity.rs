@@ -378,7 +378,11 @@ fn validate(contract: &Contract, profile: &MessageEntityProfile) -> Result<(), S
     Ok(())
 }
 
-fn emit_struct(out: &mut String, entry: &ItemEntry) {
+const ARCHIVED_ENTITY_DERIVE: &str =
+    "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]";
+const CURRENT_ENTITY_DERIVE: &str = "#[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize)]";
+
+fn emit_struct(out: &mut String, entry: &ItemEntry, current_entity: bool) {
     doc_lines(out, "", &entry.struct_doc);
     if !entry.official_link.is_empty() && !entry.struct_doc.contains("[The official docs](") {
         out.push_str("///\n");
@@ -388,7 +392,12 @@ fn emit_struct(out: &mut String, entry: &ItemEntry) {
         ));
     }
     for a in &entry.struct_attrs {
-        out.push_str(&format!("{a}\n"));
+        let attr = if current_entity && a == ARCHIVED_ENTITY_DERIVE {
+            CURRENT_ENTITY_DERIVE
+        } else {
+            a
+        };
+        out.push_str(&format!("{attr}\n"));
     }
     // MessageEntityRef has a lifetime parameter.
     let lifetime = if entry.name == "MessageEntityRef" {
@@ -420,7 +429,38 @@ pub fn generate_message_entity_file(
     rustfmt: &str,
     rustfmt_toml: &std::path::Path,
 ) -> Result<String, String> {
+    generate_message_entity_file_for_layout(contract, profile, rustfmt, rustfmt_toml, false)
+}
+
+/// Current Teloxide uses a handwritten archival codec. The archived profile
+/// still validates all 22 Bot API tags, their field union, and the old layout.
+pub fn generate_current_message_entity_file(
+    contract: &Contract,
+    profile: &MessageEntityProfile,
+    rustfmt: &str,
+    rustfmt_toml: &std::path::Path,
+) -> Result<String, String> {
+    generate_message_entity_file_for_layout(contract, profile, rustfmt, rustfmt_toml, true)
+}
+
+fn generate_message_entity_file_for_layout(
+    contract: &Contract,
+    profile: &MessageEntityProfile,
+    rustfmt: &str,
+    rustfmt_toml: &std::path::Path,
+    current_types: bool,
+) -> Result<String, String> {
     validate(contract, profile)?;
+    if current_types
+        && item(profile, "MessageEntity")?
+            .struct_attrs
+            .iter()
+            .filter(|attr| attr.as_str() == ARCHIVED_ENTITY_DERIVE)
+            .count()
+            != 1
+    {
+        return Err("MessageEntity: archive derive anchor changed".into());
+    }
     let mut out = String::new();
     for (i, line) in profile.header_uses.iter().enumerate() {
         out.push_str(line);
@@ -434,16 +474,40 @@ pub fn generate_message_entity_file(
     for entry in &profile.items {
         match entry.kind.as_str() {
             "struct" => {
-                emit_struct(&mut out, entry);
+                emit_struct(
+                    &mut out,
+                    entry,
+                    current_types && entry.name == "MessageEntity",
+                );
                 out.push('\n');
             }
             "enum" => {
+                let current_kind = current_types && entry.name == "MessageEntityKind";
                 doc_lines(&mut out, "", &entry.doc);
-                for a in &entry.attrs {
-                    out.push_str(&format!("{a}\n"));
+                if current_kind {
+                    out.push_str(concat!(
+                        "#[derive(Clone, Debug, Eq, Hash, PartialEq)]\n",
+                        "#[cfg_attr(test, derive(schemars::JsonSchema))]\n",
+                        "#[cfg_attr(test, serde(rename_all = \"snake_case\", tag = \"type\"))]\n",
+                    ));
+                } else {
+                    for a in &entry.attrs {
+                        out.push_str(&format!("{a}\n"));
+                    }
                 }
                 out.push_str(&format!("pub enum {} {{\n", entry.name));
                 for v in &entry.variants {
+                    if current_kind && v.variant == "Unknown" {
+                        out.push_str(concat!(
+                            "    /// Unknown Telegram entity retained for archival round-tripping.\n",
+                            "    ///\n",
+                            "    /// Typed Bot requests reject this variant. Map it to a recognized entity\n",
+                            "    /// explicitly, or omit it without modifying the surrounding text.\n",
+                            "    #[cfg_attr(test, schemars(with = \"()\"))]\n",
+                            "    Unknown(UnknownMessageEntityKind),\n",
+                        ));
+                        continue;
+                    }
                     if let Some(doc) = &v.doc {
                         doc_lines(&mut out, "    ", doc);
                     }
@@ -462,6 +526,11 @@ pub fn generate_message_entity_file(
                     }
                 }
                 out.push_str("}\n\n");
+                if current_kind {
+                    // Teloxide BC-021-27, runtime from a1edc9c11340. This is
+                    // SDK archival/egress logic, not the Telegram contract.
+                    out.push_str(include_str!("templates/message_entity_archive.rs"));
+                }
             }
             other => return Err(format!("unknown item kind {other}")),
         }

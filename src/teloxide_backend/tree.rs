@@ -580,12 +580,21 @@ pub fn generate_teloxide_tree_with_type_layout(
     );
     add(
         "types/message_entity.rs",
-        message_entity::generate_message_entity_file(
-            c,
-            inputs.message_entity_profile,
-            rustfmt,
-            toml,
-        )?,
+        if current_types {
+            message_entity::generate_current_message_entity_file(
+                c,
+                inputs.message_entity_profile,
+                rustfmt,
+                toml,
+            )?
+        } else {
+            message_entity::generate_message_entity_file(
+                c,
+                inputs.message_entity_profile,
+                rustfmt,
+                toml,
+            )?
+        },
     );
     add(
         "types/message.rs",
