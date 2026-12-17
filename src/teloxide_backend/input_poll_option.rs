@@ -251,7 +251,22 @@ pub fn generate_input_poll_option_file(
     rustfmt: &str,
     rustfmt_toml: &std::path::Path,
 ) -> Result<String, String> {
+    generate_input_poll_option_file_with_layout(contract, profile, rustfmt, rustfmt_toml, false)
+}
+
+pub(super) fn generate_input_poll_option_file_with_layout(
+    contract: &Contract,
+    profile: &InputPollOptionProfile,
+    rustfmt: &str,
+    rustfmt_toml: &std::path::Path,
+    current_types: bool,
+) -> Result<String, String> {
     validate(contract, profile)?;
+    let strict_formatting = current_types.then(|| {
+        include_str!("input_poll_option_strict_formatting.rs.inc")
+            .split_once("// REJECT_MEDIA_FROM_PROFILE\n")
+            .expect("strict poll formatting template has a reject-media insertion slot")
+    });
     let mut out = String::new();
     for (i, line) in profile.header_uses.iter().enumerate() {
         out.push_str(line);
@@ -291,12 +306,21 @@ pub fn generate_input_poll_option_file(
     out.push_str("}\n\n");
 
     // deserializer helper + rejector + Deserialize impl (fixed scaffolding)
-    out.push_str("#[derive(Deserialize)]\nstruct InputPollOptionDeserializer {\n    text: String,\n\n    #[serde(flatten)]\n    formatting: Option<InputPollOptionFormatting>,\n\n    #[serde(default, deserialize_with = \"reject_media\")]\n    media: (),\n}\n\n");
+    if let Some((helper, _)) = strict_formatting {
+        out.push_str(helper);
+    } else {
+        out.push_str("#[derive(Deserialize)]\nstruct InputPollOptionDeserializer {\n    text: String,\n\n    #[serde(flatten)]\n    formatting: Option<InputPollOptionFormatting>,\n\n    #[serde(default, deserialize_with = \"reject_media\")]\n    media: (),\n}\n\n");
+    }
     out.push_str(&format!(
         "fn reject_media<'de, D>(deserializer: D) -> Result<(), D::Error>\nwhere\n    D: de::Deserializer<'de>,\n{{\n    de::IgnoredAny::deserialize(deserializer)?;\n    Err(de::Error::custom({:?}))\n}}\n\n",
         profile.reject_media_message
     ));
-    out.push_str("impl<'de> Deserialize<'de> for InputPollOption {\n    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>\n    where\n        D: de::Deserializer<'de>,\n    {\n        let InputPollOptionDeserializer { text, formatting, media: () } =\n            InputPollOptionDeserializer::deserialize(deserializer)?;\n\n        Ok(Self { text, formatting, media: None })\n    }\n}\n\n");
+    if let Some((_, deserialize)) = strict_formatting {
+        out.push_str(deserialize);
+        out.push('\n');
+    } else {
+        out.push_str("impl<'de> Deserialize<'de> for InputPollOption {\n    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>\n    where\n        D: de::Deserializer<'de>,\n    {\n        let InputPollOptionDeserializer { text, formatting, media: () } =\n            InputPollOptionDeserializer::deserialize(deserializer)?;\n\n        Ok(Self { text, formatting, media: None })\n    }\n}\n\n");
+    }
 
     // formatting enum
     doc_lines(&mut out, "", &profile.formatting_enum.doc);

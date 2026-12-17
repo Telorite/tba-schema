@@ -430,11 +430,12 @@ pub fn generate_teloxide_tree_with_type_layout(
     );
     add(
         "types/input_poll_option.rs",
-        input_poll_option::generate_input_poll_option_file(
+        input_poll_option::generate_input_poll_option_file_with_layout(
             c,
             inputs.input_poll_option_profile,
             rustfmt,
             toml,
+            current_types,
         )?,
     );
     add(
