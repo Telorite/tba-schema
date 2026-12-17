@@ -451,6 +451,13 @@ const CURRENT_MESSAGE_EDITS: &str = include_str!("message_current_6ad.json");
 const CURRENT_MESSAGE_EDITS_SHA256: &str =
     "8422bdcd7d41458a3e009db6ccaec9577dabc2a8ba5217a810a7fb3e38623822";
 
+// Reviewed handwritten traversal from Teloxide 48756757c41c. Only the
+// iterator implementation changes; the Bot API contract and archived
+// structural profile stay pinned.
+const MESSAGE_USER_EDITS: &str = include_str!("message_users_iterative.json");
+const MESSAGE_USER_EDITS_SHA256: &str =
+    "3e0b8ea62fa0532b7de124809085fa28bb58408c49c6ebd991ab3df4ceed692f";
+
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct CurrentRawSegment {
@@ -477,15 +484,30 @@ fn current_raw_segments(
     profile: &MessageProfile,
     raw_edits: &str,
 ) -> Result<std::collections::BTreeMap<usize, String>, String> {
-    if sha256(raw_edits) != CURRENT_MESSAGE_EDITS_SHA256 {
+    apply_raw_segment_edits(
+        profile,
+        raw_edits,
+        CURRENT_MESSAGE_EDITS_SHA256,
+        &[119, 121],
+        Default::default(),
+    )
+}
+
+fn apply_raw_segment_edits(
+    profile: &MessageProfile,
+    raw_edits: &str,
+    expected_sha: &str,
+    expected_indices: &[usize],
+    mut out: std::collections::BTreeMap<usize, String>,
+) -> Result<std::collections::BTreeMap<usize, String>, String> {
+    if sha256(raw_edits) != expected_sha {
         return Err("Message current raw-segment overlay fingerprint changed".into());
     }
     let updates: Vec<CurrentRawSegment> =
         serde_json::from_str(raw_edits).map_err(|e| format!("Message current overlay: {e}"))?;
-    if updates.iter().map(|u| u.index).collect::<Vec<_>>() != [119, 121] {
-        return Err("Message current overlay must name the two reviewed raw segments".into());
+    if updates.iter().map(|u| u.index).collect::<Vec<_>>() != expected_indices {
+        return Err("Message current overlay must name exactly the reviewed raw segments".into());
     }
-    let mut out = std::collections::BTreeMap::new();
     for update in updates {
         let source = profile
             .segments
@@ -497,7 +519,8 @@ fn current_raw_segments(
                     update.index
                 )
             })?;
-        if sha256(&source.text) != update.before {
+        let source = out.get(&update.index).unwrap_or(&source.text);
+        if sha256(source) != update.before {
             return Err(format!(
                 "Message current overlay: raw segment {} no longer matches historical source",
                 update.index
@@ -508,19 +531,19 @@ fn current_raw_segments(
         for edit in update.edits {
             if cursor > edit.start
                 || edit.start > edit.end
-                || !source.text.is_char_boundary(edit.start)
-                || !source.text.is_char_boundary(edit.end)
+                || !source.is_char_boundary(edit.start)
+                || !source.is_char_boundary(edit.end)
             {
                 return Err(format!(
                     "Message current overlay: invalid edit in segment {}",
                     update.index
                 ));
             }
-            updated.push_str(&source.text[cursor..edit.start]);
+            updated.push_str(&source[cursor..edit.start]);
             updated.push_str(&edit.replacement);
             cursor = edit.end;
         }
-        updated.push_str(&source.text[cursor..]);
+        updated.push_str(&source[cursor..]);
         if sha256(&updated) != update.after {
             return Err(format!(
                 "Message current overlay: updated segment {} hash differs",
@@ -539,7 +562,7 @@ pub fn generate_message_file(
     rustfmt_toml: &std::path::Path,
 ) -> Result<String, String> {
     validate(contract, profile)?;
-    generate_message_with_raw_segments(profile, &Default::default(), rustfmt, rustfmt_toml)
+    generate_message_with_raw_segments(profile, &Default::default(), false, rustfmt, rustfmt_toml)
 }
 
 /// Generate the Message shape and handwritten extensions of
@@ -555,12 +578,32 @@ pub fn generate_current_message_file(
 ) -> Result<String, String> {
     validate(contract, profile)?;
     let raw = current_raw_segments(profile, CURRENT_MESSAGE_EDITS)?;
-    generate_message_with_raw_segments(profile, &raw, rustfmt, rustfmt_toml)
+    generate_message_with_raw_segments(profile, &raw, false, rustfmt, rustfmt_toml)
+}
+
+/// Generate the release layout while retaining both older replay modes.
+pub fn generate_release_message_file(
+    contract: &crate::contract::Contract,
+    profile: &MessageProfile,
+    rustfmt: &str,
+    rustfmt_toml: &std::path::Path,
+) -> Result<String, String> {
+    validate(contract, profile)?;
+    let raw = current_raw_segments(profile, CURRENT_MESSAGE_EDITS)?;
+    let raw = apply_raw_segment_edits(
+        profile,
+        MESSAGE_USER_EDITS,
+        MESSAGE_USER_EDITS_SHA256,
+        &[121, 123],
+        raw,
+    )?;
+    generate_message_with_raw_segments(profile, &raw, true, rustfmt, rustfmt_toml)
 }
 
 fn generate_message_with_raw_segments(
     profile: &MessageProfile,
     raw: &std::collections::BTreeMap<usize, String>,
+    copy_user_sources: bool,
     rustfmt: &str,
     rustfmt_toml: &std::path::Path,
 ) -> Result<String, String> {
@@ -580,7 +623,18 @@ fn generate_message_with_raw_segments(
         }
         match seg.kind.as_str() {
             "struct" => {
-                super::segment_model::emit_struct(&mut out, seg);
+                if copy_user_sources && idx == 122 {
+                    if seg.name != "MessageUserSources"
+                        || seg.prefix.get(1).map(String::as_str) != Some("#[derive(Default)]")
+                    {
+                        return Err("MessageUserSources: pinned derive anchor changed".into());
+                    }
+                    let mut seg = seg.clone();
+                    seg.prefix[1] = "#[derive(Clone, Copy, Default)]".into();
+                    super::segment_model::emit_struct(&mut out, &seg);
+                } else {
+                    super::segment_model::emit_struct(&mut out, seg);
+                }
             }
             "enum" => {
                 super::segment_model::emit_enum(&mut out, seg, false);
@@ -600,6 +654,40 @@ fn generate_message_with_raw_segments(
 #[cfg(test)]
 mod current_profile_tests {
     use super::*;
+
+    #[test]
+    fn release_overlay_rejects_drift_after_current_overlay() {
+        let profile = parse_message_profile(include_str!(
+            "../../tests/fixtures/teloxide-message-profile.json"
+        ))
+        .unwrap();
+        let mut current = current_raw_segments(&profile, CURRENT_MESSAGE_EDITS).unwrap();
+        let release = apply_raw_segment_edits(
+            &profile,
+            MESSAGE_USER_EDITS,
+            MESSAGE_USER_EDITS_SHA256,
+            &[121, 123],
+            current.clone(),
+        )
+        .unwrap();
+        assert_eq!(release.keys().copied().collect::<Vec<_>>(), [119, 121, 123]);
+        assert!(release[&121].contains("struct MentionedMessageUsers"));
+        assert!(release[&121].contains("fn size_hint"));
+        assert!(!release[&121].contains("mentioned_users_rec"));
+        assert!(release[&123].contains("fn remaining_users"));
+        current.get_mut(&121).unwrap().push(' ');
+        assert!(
+            apply_raw_segment_edits(
+                &profile,
+                MESSAGE_USER_EDITS,
+                MESSAGE_USER_EDITS_SHA256,
+                &[121, 123],
+                current,
+            )
+            .unwrap_err()
+            .contains("historical source")
+        );
+    }
 
     #[test]
     fn current_overlay_fails_closed_on_overlay_or_raw_source_drift() {

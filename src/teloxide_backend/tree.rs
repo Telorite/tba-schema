@@ -599,7 +599,7 @@ pub fn generate_teloxide_tree_with_type_layout(
     add(
         "types/message.rs",
         if current_types {
-            message::generate_current_message_file(c, inputs.message_profile, rustfmt, toml)?
+            message::generate_release_message_file(c, inputs.message_profile, rustfmt, toml)?
         } else {
             message::generate_message_file(c, inputs.message_profile, rustfmt, toml)?
         },

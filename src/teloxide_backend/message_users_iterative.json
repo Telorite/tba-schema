@@ -1,0 +1,26 @@
+[
+  {
+    "index": 121,
+    "before": "73e8cfbf92a6d288f20d9d96827d56020cad1f70dd80211c5896b4785f87adcc",
+    "after": "5bed465ff5ae14cee3291c9776b7be4d7e3ed836e66e7787d1e08ed5d060453d",
+    "edits": [
+      {
+        "start": 9411,
+        "end": 10833,
+        "replacement": "    pub fn mentioned_users(&self) -> impl Iterator<Item = &User> {\n        MentionedMessageUsers {\n            next_message: Some(self),\n            prefix: None,\n            suffix: None,\n            after_reply: Vec::new(),\n            prefix_for: Self::direct_mentioned_users,\n            suffix_for: MessageUserSources::remaining_users,\n        }\n    }\n\n    fn direct_mentioned_users(&self) -> impl Iterator<Item = &User> {\n        self.from\n            .iter()\n            .chain(self.via_bot.as_ref())\n            .chain(self.sender_business_bot.as_ref())\n            .chain(self.receiver_user.as_ref())\n            .chain(self.direct_messages_topic.as_ref().and_then(|topic| topic.user.as_ref()))\n    }\n}\n\n// Direct users precede the reply; other sources follow it. Keep the\n// delayed suffixes instead of recursively calling a boxed iterator.\nstruct MentionedMessageUsers<'a, P, S, Prefix, Suffix> {\n    next_message: Option<&'a Message>,\n    prefix: Option<P>,\n    suffix: Option<S>,\n    after_reply: Vec<MessageUserSources<'a>>,\n    prefix_for: Prefix,\n    suffix_for: Suffix,\n}\n\nimpl<'a, P, S, Prefix, Suffix> Iterator for MentionedMessageUsers<'a, P, S, Prefix, Suffix>\nwhere\n    P: Iterator<Item = &'a User>,\n    S: Iterator<Item = &'a User>,\n    Prefix: Fn(&'a Message) -> P,\n    Suffix: Fn(MessageUserSources<'a>) -> S,\n{\n    type Item = &'a User;\n\n    fn next(&mut self) -> Option<Self::Item> {\n        loop {\n            if let Some(user) = self.prefix.as_mut().and_then(Iterator::next) {\n                return Some(user);\n            }\n            if let Some(message) = self.next_message.take() {\n                let sources = MessageUserSources::from_kind(&message.kind);\n                self.prefix = Some((self.prefix_for)(message));\n                if let Some(reply) = sources.reply {\n                    self.after_reply.push(sources);\n                    self.next_message = Some(reply);\n                } else {\n                    self.suffix = Some((self.suffix_for)(sources));\n                }\n                continue;\n            }\n            if let Some(user) = self.suffix.as_mut().and_then(Iterator::next) {\n                return Some(user);\n            }\n            self.suffix = Some((self.suffix_for)(self.after_reply.pop()?));\n        }\n    }\n\n    fn size_hint(&self) -> (usize, Option<usize>) {\n        let mut lower = 0_usize;\n        let mut upper = Some(0_usize);\n        let mut add = |(min, max): (usize, Option<usize>)| {\n            lower = lower.saturating_add(min);\n            upper = upper.zip(max).and_then(|(left, right)| left.checked_add(right));\n        };\n        if let Some(prefix) = &self.prefix {\n            add(prefix.size_hint());\n        }\n        if let Some(suffix) = &self.suffix {\n            add(suffix.size_hint());\n        }\n        for &sources in &self.after_reply {\n            add((self.suffix_for)(sources).size_hint());\n        }\n        let mut next = self.next_message;\n        while let Some(message) = next {\n            let sources = MessageUserSources::from_kind(&message.kind);\n            next = sources.reply;\n            add((self.prefix_for)(message).size_hint());\n            add((self.suffix_for)(sources).size_hint());\n        }\n        (lower, upper)\n    }\n}"
+      }
+    ]
+  },
+  {
+    "index": 123,
+    "before": "42af9407e2c1cf0d8bbed6f5ff9508ba5e8180041285eab62859fd490ab3fdfe",
+    "after": "a9b58c216ab7c82f88c14366321aab3e4d03dbd99601b983b362d83e4c4049d6",
+    "edits": [
+      {
+        "start": 34,
+        "end": 34,
+        "replacement": "    fn remaining_users(self) -> impl Iterator<Item = &'a User> {\n        use crate::util::flatten;\n\n        let forwarded_user = match self.forward_origin {\n            Some(MessageOrigin::User { sender_user, .. }) => Some(sender_user),\n            Some(\n                MessageOrigin::HiddenUser { .. }\n                | MessageOrigin::Chat { .. }\n                | MessageOrigin::Channel { .. },\n            )\n            | None => None,\n        };\n        forwarded_user\n            .into_iter()\n            .chain(self.other_users)\n            .chain(flatten(self.proximity))\n            .chain(flatten(self.media.map(MediaKind::mentioned_users)))\n    }\n\n"
+      }
+    ]
+  }
+]
