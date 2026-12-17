@@ -1242,7 +1242,7 @@ pub fn generate_rich_file(
     out.push_str("        }\n    }\n}\n\n");
 
     // serialize helper + Serialize impl
-    out.push_str("fn serialize_rich_text_object<S, T>(\n    serializer: S,\n    type_name: &'static str,\n    value: &T,\n) -> Result<S::Ok, S::Error>\nwhere\n    S: Serializer,\n    T: Serialize,\n{\n    let mut object = serde_json::to_value(value).map_err(serde::ser::Error::custom)?;\n    let map = object\n        .as_object_mut()\n        .ok_or_else(|| serde::ser::Error::custom(\"rich-text object must serialize to an object\"))?;\n    map.insert(\"type\".to_owned(), Value::String(type_name.to_owned()));\n    object.serialize(serializer)\n}\n\n");
+    out.push_str("fn serialize_rich_text_object<S, T>(\n    serializer: S,\n    type_name: &'static str,\n    value: &T,\n) -> Result<S::Ok, S::Error>\nwhere\n    S: Serializer,\n    T: Serialize,\n{\n    // Keep typed numerics native for RON/CBOR instead of passing them\n    // through serde_json::Number's arbitrary-precision serialization.\n    #[derive(Serialize)]\n    struct Tagged<'a, T> {\n        #[serde(rename = \"type\")]\n        type_name: &'static str,\n        #[serde(flatten)]\n        payload: &'a T,\n    }\n\n    Tagged { type_name, payload: value }.serialize(serializer)\n}\n\n");
     out.push_str("impl Serialize for RichTextObject {\n    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>\n    where\n        S: Serializer,\n    {\n        match self {\n");
     for v in &profile.known_enum.variants {
         out.push_str(&format!(
