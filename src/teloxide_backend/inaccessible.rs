@@ -4,10 +4,11 @@
 //! (P3 flatten-kind): teloxide drops the contract's constant
 //! `date` field from the struct (message_id flattened), and its
 //! custom `Serialize` re-emits `date` from a policy constant via a
-//! wire helper struct. Data comes from
+//! wire helper struct. The current Rust layout additionally allows
+//! legacy omission only on direct deserialization. Data comes from
 //! `tests/fixtures/teloxide-inaccessible-profile.json` (extracted
-//! by `research/p3_extract_inaccessible.py`); wire/Serialize bodies
-//! are fixed scaffolding with profile-derived constants. The
+//! by `research/p3_extract_inaccessible.py`). Codec scaffolding uses
+//! the profile's fields and policy. The
 //! handwritten `#[cfg(test)]` module is excluded by the harness.
 
 use serde::Deserialize;
@@ -38,6 +39,14 @@ pub struct InaccessibleProfile {
     pub wire_field_order: Vec<String>,
     pub date_const_path: String,
     pub date_const_name: String,
+    #[serde(default)]
+    pub current_direct_date_decode: Option<DirectDateDecode>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum DirectDateDecode {
+    AllowMissingValidateZero,
 }
 
 #[derive(Debug, Deserialize, Clone, Default)]
@@ -65,7 +74,11 @@ fn doc_lines(out: &mut String, indent: &str, doc: &str) {
     }
 }
 
-fn validate(contract: &Contract, profile: &InaccessibleProfile) -> Result<(), String> {
+fn validate(
+    contract: &Contract,
+    profile: &InaccessibleProfile,
+    current_types: bool,
+) -> Result<(), String> {
     use std::collections::BTreeSet;
     if profile.header_uses.is_empty() {
         return Err("InaccessibleMessage: header_uses must be non-empty".into());
@@ -78,6 +91,8 @@ fn validate(contract: &Contract, profile: &InaccessibleProfile) -> Result<(), St
     let ObjectKind::Struct(cfields) = &obj.kind else {
         return Err("InaccessibleMessage is not a struct object in the contract".into());
     };
+    // Field pins include the required Integer and its exact zero/no-default
+    // facets. The Rust reader's legacy omission rule is not a wire default.
     super::pin_field_kinds(
         "InaccessibleMessage",
         cfields,
@@ -104,6 +119,25 @@ fn validate(contract: &Contract, profile: &InaccessibleProfile) -> Result<(), St
             "InaccessibleMessage.date: contract must document the always-0 discriminator, got description {:?}",
             date_f.description
         ));
+    }
+    if current_types {
+        if !matches!(
+            profile.current_direct_date_decode,
+            Some(DirectDateDecode::AllowMissingValidateZero)
+        ) {
+            return Err("InaccessibleMessage: no reviewed current direct date policy".into());
+        }
+        if !profile
+            .header_uses
+            .iter()
+            .any(|line| line == "use serde::{Deserialize, Serialize, Serializer};")
+            || !profile
+                .struct_attrs
+                .iter()
+                .any(|attr| attr == "#[derive(Clone, Debug, PartialEq, Deserialize)]")
+        {
+            return Err("InaccessibleMessage: unexpected archived derives or imports".into());
+        }
     }
     // Key sets exact (no stale/orphan entries).
     let field_keys: BTreeSet<&str> = profile.fields.keys().map(|s| s.as_str()).collect();
@@ -204,10 +238,24 @@ pub fn generate_inaccessible_file(
     rustfmt: &str,
     rustfmt_toml: &std::path::Path,
 ) -> Result<String, String> {
-    validate(contract, profile)?;
+    generate_inaccessible_file_for_layout(contract, profile, rustfmt, rustfmt_toml, false)
+}
+
+pub fn generate_inaccessible_file_for_layout(
+    contract: &Contract,
+    profile: &InaccessibleProfile,
+    rustfmt: &str,
+    rustfmt_toml: &std::path::Path,
+    current_types: bool,
+) -> Result<String, String> {
+    validate(contract, profile, current_types)?;
     let mut out = String::new();
     for (i, line) in profile.header_uses.iter().enumerate() {
-        out.push_str(line);
+        if current_types && line == "use serde::{Deserialize, Serialize, Serializer};" {
+            out.push_str("use serde::{de, Deserialize, Deserializer, Serialize, Serializer};");
+        } else {
+            out.push_str(line);
+        }
         out.push('\n');
         if profile.header_blank_after.contains(&i) {
             out.push('\n');
@@ -216,8 +264,22 @@ pub fn generate_inaccessible_file(
     out.push('\n');
 
     doc_lines(&mut out, "", &profile.struct_doc);
+    if current_types {
+        doc_lines(
+            &mut out,
+            "",
+            concat!(
+                "\nOlder archives may omit the `date` discriminator. If present, it must be\n",
+                "the integer zero; serialization always writes it.",
+            ),
+        );
+    }
     for a in &profile.struct_attrs {
-        out.push_str(&format!("{a}\n"));
+        if current_types && a == "#[derive(Clone, Debug, PartialEq, Deserialize)]" {
+            out.push_str("#[derive(Clone, Debug, PartialEq)]\n");
+        } else {
+            out.push_str(&format!("{a}\n"));
+        }
     }
     out.push_str("pub struct InaccessibleMessage {\n");
     for fname in &profile.field_order {
@@ -226,11 +288,19 @@ pub fn generate_inaccessible_file(
             doc_lines(&mut out, "    ", doc);
         }
         for a in &f.attrs {
-            out.push_str(&format!("    {a}\n"));
+            if current_types && a == "#[serde(flatten)]" {
+                out.push_str("    #[cfg_attr(test, serde(flatten))]\n");
+            } else {
+                out.push_str(&format!("    {a}\n"));
+            }
         }
         out.push_str(&format!("    pub {fname}: {},\n", f.ty));
     }
     out.push_str("}\n\n");
+
+    if current_types {
+        render_direct_date_decode(&mut out, profile);
+    }
 
     doc_lines(&mut out, "", &profile.wire_doc);
     for a in &profile.wire_attrs {
@@ -259,4 +329,58 @@ pub fn generate_inaccessible_file(
     out.push_str("        }\n        .serialize(serializer)\n    }\n}\n");
 
     Ok(super::reformat(out, rustfmt, rustfmt_toml))
+}
+
+/// Render the reviewed Rust-only direct decode policy. The archive policy
+/// permits missing the field, not defaulting a present non-integer value.
+fn render_direct_date_decode(out: &mut String, profile: &InaccessibleProfile) {
+    out.push_str(
+        r"impl<'de> Deserialize<'de> for InaccessibleMessage {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        #[derive(Deserialize)]
+        struct Wire {
+",
+    );
+    for name in &profile.field_order {
+        let field = &profile.fields[name];
+        for attr in &field.attrs {
+            out.push_str(&format!("            {attr}\n"));
+        }
+        out.push_str(&format!("            {name}: {},\n", field.ty));
+    }
+    out.push_str(
+        r#"            #[serde(default, deserialize_with = "deserialize_inaccessible_date")]
+            date: (),
+        }
+
+"#,
+    );
+    let names = profile.field_order.join(", ");
+    out.push_str(&format!(
+        r"        let Wire {{ {names}, date: () }} = Wire::deserialize(deserializer)?;
+        Ok(Self {{ {names} }})
+    }}
+}}
+
+"
+    ));
+    out.push_str(&format!(
+        r#"fn deserialize_inaccessible_date<'de, D>(deserializer: D) -> Result<(), D::Error>
+where
+    D: Deserializer<'de>,
+{{
+    let date = {}::deserialize(deserializer)?;
+    if {}::is_inaccessible(date) {{
+        Ok(())
+    }} else {{
+        Err(de::Error::custom("inaccessible message date must be zero"))
+    }}
+}}
+
+"#,
+        profile.wire_fields["date"].ty, profile.date_const_path,
+    ));
 }

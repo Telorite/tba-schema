@@ -2640,6 +2640,55 @@ fn teloxide_inaccessible_matches_tree() {
 }
 
 #[test]
+fn current_inaccessible_layout_requires_the_wire_zero_contract() {
+    use tba_schema::contract::{ObjectKind, Ty};
+    use tba_schema::teloxide_backend::inaccessible::{
+        generate_inaccessible_file_for_layout, parse_inaccessible_profile,
+    };
+
+    let profile =
+        parse_inaccessible_profile(include_str!("fixtures/teloxide-inaccessible-profile.json"))
+            .expect("inaccessible profile");
+    for (required, default, literals) in [
+        (false, None, vec![0]),
+        (true, Some(0), vec![0]),
+        (true, None, vec![0, 1]),
+        (true, None, vec![]),
+    ] {
+        let (mut contract, _, _) = load_schema();
+        let kind = &mut contract
+            .objects
+            .iter_mut()
+            .find(|obj| obj.name == "InaccessibleMessage")
+            .expect("contract object")
+            .kind;
+        let ObjectKind::Struct(fields) = kind else {
+            panic!("expected fields")
+        };
+        let date = fields
+            .iter_mut()
+            .find(|field| field.name == "date")
+            .unwrap();
+        date.required = required;
+        date.ty = Ty::Int {
+            default,
+            literals,
+            min: None,
+            max: None,
+        };
+        let error = generate_inaccessible_file_for_layout(
+            &contract,
+            &profile,
+            "unreachable-rustfmt",
+            std::path::Path::new("unreachable-rustfmt.toml"),
+            true,
+        )
+        .expect_err("wrong documented shape must fail before formatting");
+        assert!(error.contains("InaccessibleMessage.date"), "{error}");
+    }
+}
+
+#[test]
 fn teloxide_poll_answer_matches_tree() {
     let Some(rustfmt) = nightly_rustfmt() else {
         return;

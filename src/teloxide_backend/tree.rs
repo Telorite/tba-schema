@@ -440,7 +440,13 @@ pub fn generate_teloxide_tree_with_type_layout(
     );
     add(
         "types/inaccessible_message.rs",
-        inaccessible::generate_inaccessible_file(c, inputs.inaccessible_profile, rustfmt, toml)?,
+        inaccessible::generate_inaccessible_file_for_layout(
+            c,
+            inputs.inaccessible_profile,
+            rustfmt,
+            toml,
+            current_types,
+        )?,
     );
     add(
         "types/poll_answer.rs",
