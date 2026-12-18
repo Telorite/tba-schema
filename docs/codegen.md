@@ -186,3 +186,21 @@ Expressiveness gaps found while building the first backend:
 - Finite generation + compilation does not prove semantic equivalence with
   the Bot API or with Teloxide; each future parity divergence is recorded
   as an incident in the coverage/defect ledger process.
+
+## Typed visitor eligibility audit
+
+```sh
+python3 scripts/typed_visitor_eligibility.py InlineQueryResult
+python3 scripts/typed_visitor_eligibility.py InputMessageContent
+python3 -m unittest discover -s scripts -p 'test_typed_visitor_eligibility.py'
+```
+
+This standalone Python check reads the pinned documented IR by default.
+Pass `--ir` to compare another snapshot. It reports exact declared wire types,
+required and optional fields, and where a field can be considered for typing
+after selecting a member. It does not infer that a field undeclared by a
+member is ignored or forbidden there, or that optional fields accept null.
+A field is only a pre-route typing candidate if all members declare the same
+type. The report does not approve any runtime migration or change codegen;
+verify actual field-order, duplicate, unknown-field and format behavior
+separately.
