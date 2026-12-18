@@ -563,7 +563,7 @@ pub fn generate_teloxide_tree_with_type_layout(
     );
     add(
         "types/rich_message.rs",
-        rich::generate_rich_file(c, inputs.rich_profile, rustfmt, toml)?,
+        rich::generate_rich_file_for_layout(c, inputs.rich_profile, rustfmt, toml, current_types)?,
     );
     add(
         "types/input_rich_message.rs",
