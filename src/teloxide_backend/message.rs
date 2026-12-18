@@ -597,7 +597,38 @@ pub fn generate_release_message_file(
         &[121, 123],
         raw,
     )?;
-    generate_message_with_raw_segments(profile, &raw, true, rustfmt, rustfmt_toml)
+    let generated = generate_message_with_raw_segments(profile, &raw, true, rustfmt, rustfmt_toml)?;
+    apply_release_clone_route_layout(generated)
+}
+
+// The release Message uses handwritten typed Clone and route selection.
+// Keep these edits constrained to exact generated Message spans; the
+// structural profile, legacy modes and existing test-position verifier
+// remain unmodified.
+fn apply_release_clone_route_layout(mut generated: String) -> Result<String, String> {
+    const LAYOUT: &str = include_str!("message_clone_route_release.json");
+    const LAYOUT_SHA256: &str = "ebdf576bb3b949f36581a7ca1e716c6044b6f64da530c0339b8d4b97f1b7f97e";
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct Edit {
+        before: String,
+        after: String,
+    }
+
+    if sha256(LAYOUT) != LAYOUT_SHA256 {
+        return Err("Message clone/route release overlay fingerprint is stale".into());
+    }
+    let edits: Vec<Edit> = serde_json::from_str(LAYOUT)
+        .map_err(|error| format!("Message clone/route layout: {error}"))?;
+    for (index, edit) in edits.into_iter().enumerate() {
+        if edit.before.is_empty() || generated.matches(&edit.before).count() != 1 {
+            return Err(format!(
+                "Message clone/route edit {index} has no unique generated anchor"
+            ));
+        }
+        generated = generated.replacen(&edit.before, &edit.after, 1);
+    }
+    Ok(generated)
 }
 
 fn generate_message_with_raw_segments(
