@@ -397,7 +397,16 @@ pub fn generate_teloxide_tree_with_type_layout(
     // Handwritten-shaped type files (one per generator module).
     add(
         "types/input_media.rs",
-        input_media::generate_input_media_file(c, inputs.input_media_profile, rustfmt, toml)?,
+        if current_types {
+            input_media::generate_current_input_media_file(
+                c,
+                inputs.input_media_profile,
+                rustfmt,
+                toml,
+            )?
+        } else {
+            input_media::generate_input_media_file(c, inputs.input_media_profile, rustfmt, toml)?
+        },
     );
     add(
         "types/passport_element_error.rs",

@@ -1601,6 +1601,33 @@ pub fn generate_input_media_file(
     rustfmt: &str,
     rustfmt_toml: &std::path::Path,
 ) -> Result<String, String> {
+    generate_input_media_file_revision(contract, profile, rustfmt, rustfmt_toml, false)
+}
+
+pub fn generate_current_input_media_file(
+    contract: &Contract,
+    profile: &InputMediaProfile,
+    rustfmt: &str,
+    rustfmt_toml: &std::path::Path,
+) -> Result<String, String> {
+    if profile.enum_file_fields != profile.enum_file_fields_move
+        || profile
+            .types
+            .values()
+            .any(|entry| entry.file_fields != entry.file_fields_move)
+    {
+        return Err("InputMedia: immutable/mutable attachment slot profiles differ".into());
+    }
+    generate_input_media_file_revision(contract, profile, rustfmt, rustfmt_toml, true)
+}
+
+fn generate_input_media_file_revision(
+    contract: &Contract,
+    profile: &InputMediaProfile,
+    rustfmt: &str,
+    rustfmt_toml: &std::path::Path,
+    typed_leaves: bool,
+) -> Result<String, String> {
     validate(contract, profile)?;
     let mut out = String::new();
     out.push_str("use serde::{Deserialize, Serialize};\n\n");
@@ -1656,38 +1683,60 @@ pub fn generate_input_media_file(
 
     // ---- enum InputFileLike ----
     out.push_str("impl InputFileLike for InputMedia {\n");
-    for mode in ["copy_into", "move_into"] {
-        let sig = if mode == "copy_into" {
-            "fn copy_into(&self, only_attachments: bool, into: &mut dyn FnMut(InputFile))"
-        } else {
-            "fn move_into(&mut self, only_attachments: bool, into: &mut dyn FnMut(InputFile))"
-        };
-        let field_map = if mode == "copy_into" {
-            &profile.enum_file_fields
-        } else {
-            &profile.enum_file_fields_move
-        };
-        out.push_str(&format!("    {sig} {{\n        match self {{\n"));
-        for v in &profile.enum_variants {
-            let fields = field_map
-                .get(&v.variant)
-                .ok_or_else(|| format!("no file fields for variant {} in {mode}", v.variant))?;
-            if fields.len() == 1 && fields[0] == "media" {
-                out.push_str(&format!(
-                    "            Self::{} (media) => media.{mode}(only_attachments, into),\n",
-                    v.variant
-                ));
+    if typed_leaves {
+        out.push_str(
+            r#"    fn copy_into(&self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {
+        self.visit_file_refs(&mut |file| file.copy_into(only_attachments, into));
+    }
+
+    fn move_into(&mut self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {
+        self.visit_files_mut(&mut |file| file.move_into(only_attachments, into));
+    }
+
+    fn visit_file_refs<'a>(&'a self, visit: &mut dyn FnMut(&'a InputFile)) -> bool {
+        self.files().for_each(visit);
+        true
+    }
+
+    fn visit_files_mut(&mut self, visit: &mut dyn FnMut(&mut InputFile)) {
+        self.files_mut().for_each(visit);
+    }
+"#,
+        );
+    } else {
+        for mode in ["copy_into", "move_into"] {
+            let sig = if mode == "copy_into" {
+                "fn copy_into(&self, only_attachments: bool, into: &mut dyn FnMut(InputFile))"
             } else {
-                out.push_str(&format!("            Self::{}(media) => {{\n", v.variant));
-                for f in fields {
+                "fn move_into(&mut self, only_attachments: bool, into: &mut dyn FnMut(InputFile))"
+            };
+            let field_map = if mode == "copy_into" {
+                &profile.enum_file_fields
+            } else {
+                &profile.enum_file_fields_move
+            };
+            out.push_str(&format!("    {sig} {{\n        match self {{\n"));
+            for v in &profile.enum_variants {
+                let fields = field_map
+                    .get(&v.variant)
+                    .ok_or_else(|| format!("no file fields for variant {} in {mode}", v.variant))?;
+                if fields.len() == 1 && fields[0] == "media" {
                     out.push_str(&format!(
-                        "                media.{f}.{mode}(only_attachments, into);\n"
+                        "            Self::{} (media) => media.{mode}(only_attachments, into),\n",
+                        v.variant
                     ));
+                } else {
+                    out.push_str(&format!("            Self::{}(media) => {{\n", v.variant));
+                    for f in fields {
+                        out.push_str(&format!(
+                            "                media.{f}.{mode}(only_attachments, into);\n"
+                        ));
+                    }
+                    out.push_str("            }\n");
                 }
-                out.push_str("            }\n");
             }
+            out.push_str("        }\n    }\n\n");
         }
-        out.push_str("        }\n    }\n\n");
     }
     out.push_str("}\n\n");
 
