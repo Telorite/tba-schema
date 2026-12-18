@@ -2646,9 +2646,13 @@ fn current_inaccessible_layout_requires_the_wire_zero_contract() {
         generate_inaccessible_file_for_layout, parse_inaccessible_profile,
     };
 
-    let profile =
+    let mut profile =
         parse_inaccessible_profile(include_str!("fixtures/teloxide-inaccessible-profile.json"))
             .expect("inaccessible profile");
+    assert!(profile.current_direct_date_decode.is_none());
+    profile.current_direct_date_decode = Some(
+        tba_schema::teloxide_backend::inaccessible::DirectDateDecode::AllowMissingValidateZero,
+    );
     for (required, default, literals) in [
         (false, None, vec![0]),
         (true, Some(0), vec![0]),

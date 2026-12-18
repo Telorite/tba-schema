@@ -429,10 +429,17 @@ fn run_teloxide(args: &Args) -> ExitCode {
             tba_schema::teloxide_backend::input_poll_option::parse_input_poll_option_profile(
                 &load("teloxide-input-poll-option-profile.json")?,
             )?;
-        let inaccessible_profile_v =
+        let mut inaccessible_profile_v =
             tba_schema::teloxide_backend::inaccessible::parse_inaccessible_profile(&load(
                 "teloxide-inaccessible-profile.json",
             )?)?;
+        if args.teloxide_current_types {
+            // The archive fixture is pinned to the historical consumer. The
+            // explicit current-layout flag selects the reviewed current policy.
+            inaccessible_profile_v.current_direct_date_decode.get_or_insert(
+                tba_schema::teloxide_backend::inaccessible::DirectDateDecode::AllowMissingValidateZero,
+            );
+        }
         let poll_answer_profile_v =
             tba_schema::teloxide_backend::poll_answer::parse_poll_answer_profile(&load(
                 "teloxide-poll-answer-profile.json",
