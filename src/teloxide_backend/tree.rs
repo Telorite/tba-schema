@@ -668,6 +668,7 @@ pub fn generate_teloxide_tree_with_type_layout(
         ));
     }
     if current_types {
+        apply_mentioned_user_docs(&mut out)?;
         for (path, contents) in &mut out {
             if path.starts_with("types/") {
                 *contents =
@@ -676,6 +677,108 @@ pub fn generate_teloxide_tree_with_type_layout(
         }
     }
     Ok(out)
+}
+
+// Current Rustdoc is a description of the audited runtime traversal, not
+// a reflection of every User reachable through the neutral field schema.
+// Keep archived generated source and the actual iterator methods unchanged.
+fn apply_mentioned_user_docs(files: &mut BTreeMap<String, String>) -> Result<(), String> {
+    const METHOD: &str = "    pub fn mentioned_users(&self) -> impl Iterator<Item = &User> {";
+    const DOCS: &[(&str, &str, &str)] = &[
+        (
+            "types/message.rs",
+            r#"    /// Returns all users that are "contained" in this `Message` structure.
+    ///
+    /// This might be useful to track information about users.
+    ///
+    /// Note that this function may return quite a few users as it scans
+    /// replies, message entities and more. Also note that this
+    /// function can return duplicate users.
+    ///
+    /// Direct user fields are yielded after `from`/`via_bot` in the order
+    /// `sender_business_bot`, `receiver_user`,
+    /// `direct_messages_topic.user`. Nested service payloads (e.g.
+    /// checklist completion users) are intentionally not traversed.
+    ///
+    /// In earlier versions of the `teloixde-core`, this function
+    /// returned mentioned users in [`chat`] from which the Message was
+    /// forwarded. E.g. from pinned messages in the chat. This functionality
+    /// was lost with the TBA 7.3 update.
+    ///
+    /// [`chat`]: Self::forward_from_chat
+"#,
+            r"    /// Iterates over users in the supported message sources, retaining
+    /// duplicates.
+    ///
+    /// Yields `from`, `via_bot`, `sender_business_bot`, `receiver_user`, and
+    /// `direct_messages_topic.user` when present. Then visits ordinary replies
+    /// in the same order before yielding each message's remaining sources:
+    /// user forward origins, supported service events, and user mentions from
+    /// supported message text, captions, games and polls.
+    ///
+    /// This is not a recursive scan of every field. It does not follow guest
+    /// callers, the nested message in a pin event, external replies, quotes,
+    /// checklist users, or bare user IDs.
+",
+        ),
+        (
+            "types/chat_full_info.rs",
+            r#"    /// Returns all users that are "contained" in this `Chat`
+    /// structure.
+    ///
+    /// This might be useful to track information about users.
+    ///
+    /// Note that this function can return duplicate users.
+    ///
+    /// Yields the pinned message's users first, then `guard_bot` (the
+    /// only other direct `User` field).
+"#,
+            r"    /// Yields users from the pinned message, then `guard_bot`, when present.
+    ///
+    /// The pinned message uses
+    /// [`Message::mentioned_users`](crate::types::Message::mentioned_users)
+    /// and duplicate users are retained. Other chat fields are not traversed.
+",
+        ),
+        (
+            "types/update.rs",
+            r#"    /// Returns all users that are "contained" in this `Update` structure.
+    ///
+    /// This might be useful to track information about users.
+    ///
+    /// Note that this function may return quite a few users as it scans
+    /// replies, pinned messages, message entities, "via bot" fields and more.
+    /// Also note that this function can return duplicate users.
+"#,
+            r"    /// Yields typed users from the supported sources for this update kind,
+    /// retaining duplicates.
+    ///
+    /// Message-bearing updates use
+    /// [`Message::mentioned_users`](crate::types::Message::mentioned_users).
+    /// Callback queries, polls and chat-member updates use their own
+    /// traversal. Other supported updates yield typed users from direct
+    /// fields or from the reaction actor, poll voter or boost source.
+    /// Join requests also yield the invite-link creator when present.
+    ///
+    /// This does not recursively scan every payload: chat actors, bare IDs,
+    /// and opaque errors or quarantined updates do not yield users.
+",
+        ),
+    ];
+    for &(path, before, after) in DOCS {
+        let source = files
+            .get_mut(path)
+            .ok_or_else(|| format!("{path}: missing generated user traversal"))?;
+        let mut methods = source.match_indices(METHOD);
+        let (end, _) = methods
+            .next()
+            .ok_or_else(|| format!("{path}: missing mentioned_users anchor"))?;
+        if methods.next().is_some() || !source[..end].ends_with(before) {
+            return Err(format!("{path}: unexpected mentioned_users Rustdoc"));
+        }
+        source.replace_range(end - before.len()..end, after);
+    }
+    Ok(())
 }
 
 /// sha256 manifest text (sorted `path  hex` lines).
