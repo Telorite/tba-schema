@@ -386,6 +386,9 @@ pub struct TeloxideProfile {
     /// BC-021-09: use a signed ChatId for SetGameScore in this profile.
     #[serde(default)]
     pub signed_game_score_chat_id: bool,
+    /// Use the server int32 score representation in this profile.
+    #[serde(default)]
+    pub signed_game_score: bool,
     #[serde(default)]
     pub derive_inline_reply_markup: bool,
     /// Selects the corrected frozen IR for the documented numeric literal sets.
@@ -7789,6 +7792,11 @@ pub fn build_schema(
                                 && pname == "chat_id"
                             {
                                 "ChatId"
+                            } else if profile.signed_game_score
+                                && method.name == "setGameScore"
+                                && pname == "score"
+                            {
+                                "i32"
                             } else {
                                 *pin
                             };
@@ -8033,12 +8041,18 @@ pub fn build_schema(
                 .find(|(m, pp, _)| *m == name.as_str() && *pp == p.name)
             {
                 Some((_, _, pin)) => {
-                    let pin = if profile.derive_inline_reply_markup
+                    let pin = if profile.signed_game_score
+                        && name == "setGameScoreInline"
+                        && p.name == "score"
+                    {
+                        "i32"
+                    } else if profile.derive_inline_reply_markup
                         && p.name == "reply_markup"
                         && matches!(
                             name.as_str(),
                             "editMessageLiveLocationInline" | "stopMessageLiveLocationInline"
-                        ) {
+                        )
+                    {
                         "Option<InlineKeyboardMarkup>"
                     } else {
                         *pin
