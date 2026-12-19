@@ -576,7 +576,13 @@ pub fn generate_teloxide_tree_with_type_layout(
     );
     add(
         "types/input_rich_message.rs",
-        input_rich::generate_input_rich_file(c, inputs.input_rich_profile, rustfmt, toml)?,
+        input_rich::generate_input_rich_file_for_layout(
+            c,
+            inputs.input_rich_profile,
+            rustfmt,
+            toml,
+            current_types,
+        )?,
     );
     add(
         "types/chat.rs",

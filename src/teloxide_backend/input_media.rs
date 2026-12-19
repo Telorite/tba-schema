@@ -1741,21 +1741,61 @@ fn generate_input_media_file_revision(
     out.push_str("}\n\n");
 
     // ---- member InputFileLike impls ----
-    for type_name in &profile.file_like_order {
-        let entry = profile
-            .types
-            .get(type_name)
-            .ok_or_else(|| format!("file_like_order entry {type_name} has no profile entry"))?;
-        let fields = entry
-            .file_fields
-            .as_ref()
-            .ok_or_else(|| format!("{type_name}: InputFileLike without file_fields"))?;
-        let move_fields = entry
-            .file_fields_move
-            .as_ref()
-            .ok_or_else(|| format!("{type_name}: InputFileLike without file_fields_move"))?;
-        out.push_str(&file_like_impl(type_name, fields, move_fields));
+    if typed_leaves {
+        out.push_str(
+            r#"macro_rules! file_fields {
+    ($media:ty: $($field:ident),+) => {
+        impl InputFileLike for $media {
+            fn copy_into(&self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {
+                self.visit_file_refs(&mut |file| file.copy_into(only_attachments, into));
+            }
+
+            fn move_into(&mut self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {
+                self.visit_files_mut(&mut |file| file.move_into(only_attachments, into));
+            }
+
+            fn visit_file_refs<'a>(&'a self, visit: &mut dyn FnMut(&'a InputFile)) -> bool {
+                true $(&& self.$field.visit_file_refs(visit))+
+            }
+
+            fn visit_files_mut(&mut self, visit: &mut dyn FnMut(&mut InputFile)) {
+                $(self.$field.visit_files_mut(visit);)+
+            }
+        }
+    };
+}
+
+"#,
+        );
+        for type_name in &profile.file_like_order {
+            let fields = profile.types[type_name]
+                .file_fields
+                .as_ref()
+                .ok_or_else(|| format!("{type_name}: InputFileLike without file_fields"))?;
+            out.push_str(&format!(
+                "file_fields!({type_name}: {});
+",
+                fields.join(", ")
+            ));
+        }
         out.push('\n');
+    } else {
+        for type_name in &profile.file_like_order {
+            let entry = profile
+                .types
+                .get(type_name)
+                .ok_or_else(|| format!("file_like_order entry {type_name} has no profile entry"))?;
+            let fields = entry
+                .file_fields
+                .as_ref()
+                .ok_or_else(|| format!("{type_name}: InputFileLike without file_fields"))?;
+            let move_fields = entry
+                .file_fields_move
+                .as_ref()
+                .ok_or_else(|| format!("{type_name}: InputFileLike without file_fields_move"))?;
+            out.push_str(&file_like_impl(type_name, fields, move_fields));
+            out.push('\n');
+        }
     }
 
     // ---- types in file order ----

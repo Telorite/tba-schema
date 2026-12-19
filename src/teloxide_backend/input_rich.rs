@@ -1387,6 +1387,16 @@ pub fn generate_input_rich_file(
     rustfmt: &str,
     rustfmt_toml: &std::path::Path,
 ) -> Result<String, String> {
+    generate_input_rich_file_for_layout(contract, profile, rustfmt, rustfmt_toml, false)
+}
+
+pub(crate) fn generate_input_rich_file_for_layout(
+    contract: &Contract,
+    profile: &InputRichProfile,
+    rustfmt: &str,
+    rustfmt_toml: &std::path::Path,
+    current_types: bool,
+) -> Result<String, String> {
     validate(contract, profile)?;
     let mut out = String::new();
     for (i, line) in profile.header_uses.iter().enumerate() {
@@ -1479,7 +1489,32 @@ pub fn generate_input_rich_file(
     out.push_str("struct WireInputRichMessageObject(WireInputRichMessage);\n\n");
     out.push_str("impl<'de> Deserialize<'de> for WireInputRichMessageObject {\n    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>\n    where\n        D: Deserializer<'de>,\n    {\n        struct Object;\n\n        impl<'de> de::Visitor<'de> for Object {\n            type Value = WireInputRichMessage;\n\n            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {\n                formatter.write_str(\"a rich message object\")\n            }\n\n            fn visit_map<A>(self, map: A) -> Result<Self::Value, A::Error>\n            where\n                A: de::MapAccess<'de>,\n            {\n                WireInputRichMessage::deserialize(de::value::MapAccessDeserializer::new(map))\n            }\n        }\n\n        deserializer.deserialize_map(Object).map(Self)\n    }\n}\n\n");
     out.push_str("impl InputRichMessage {\n    pub(crate) fn from_wire(text: &str) -> serde_json::Result<Self> {\n        super::unique_json_value::validate_unique_json_keys(text)?;\n        let WireInputRichMessageObject(wire) = serde_json::from_str(text)?;\n        Self::from_wire_fields(wire)\n    }\n\n    pub(crate) fn from_buffered_value(value: serde_json::Value) -> serde_json::Result<Self> {\n        let WireInputRichMessageObject(wire) = serde_json::from_value(value)?;\n        Self::from_wire_fields(wire)\n    }\n\n    fn from_wire_fields<E>(wire: WireInputRichMessage) -> Result<Self, E>\n    where\n        E: de::Error,\n    {\n        let mut message = match (wire.blocks, wire.html, wire.markdown) {\n            (Some(blocks), None, None) => {\n                Self::blocks(blocks.into_iter().map(InputRichBlock::from))\n            }\n            (None, Some(html), None) => Self::html(html),\n            (None, None, Some(markdown)) => Self::markdown(markdown),\n            _ => {\n                return Err(de::Error::custom(\"expected exactly one of blocks, html, or markdown\"))\n            }\n        };\n        message.media =\n            wire.media.map(|media| media.into_iter().map(InputRichMessageMedia::from).collect());\n        message.is_rtl = wire.is_rtl;\n        message.skip_entity_detection = wire.skip_entity_detection;\n        Ok(message)\n    }\n}\n\n");
-    out.push_str("impl InputFileLike for InputRichMessage {\n    fn copy_into(&self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {\n        self.files().for_each(|file| file.copy_into(only_attachments, into));\n        self.blocks.copy_into(only_attachments, into);\n    }\n\n    fn move_into(&mut self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {\n        self.files_mut().for_each(|file| file.move_into(only_attachments, into));\n        self.blocks.move_into(only_attachments, into);\n    }\n}\n\n");
+    if current_types {
+        out.push_str(
+            r#"impl InputFileLike for InputRichMessage {
+    fn copy_into(&self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {
+        self.visit_file_refs(&mut |file| file.copy_into(only_attachments, into));
+    }
+
+    fn move_into(&mut self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {
+        self.visit_files_mut(&mut |file| file.move_into(only_attachments, into));
+    }
+
+    fn visit_file_refs<'a>(&'a self, visit: &mut dyn FnMut(&'a InputFile)) -> bool {
+        self.files().for_each(&mut *visit);
+        self.blocks.visit_file_refs(visit)
+    }
+
+    fn visit_files_mut(&mut self, visit: &mut dyn FnMut(&mut InputFile)) {
+        self.files_mut().for_each(&mut *visit);
+        self.blocks.visit_files_mut(visit);
+    }
+}
+"#,
+        );
+    } else {
+        out.push_str("impl InputFileLike for InputRichMessage {\n    fn copy_into(&self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {\n        self.files().for_each(|file| file.copy_into(only_attachments, into));\n        self.blocks.copy_into(only_attachments, into);\n    }\n\n    fn move_into(&mut self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {\n        self.files_mut().for_each(|file| file.move_into(only_attachments, into));\n        self.blocks.move_into(only_attachments, into);\n    }\n}\n\n");
+    }
 
     // InputRichMessageMedia wire struct + impl
     let media_ws = profile
@@ -1563,7 +1598,30 @@ pub fn generate_input_rich_file(
         .unwrap();
     emit_wire_struct_invocation(&mut out, vn);
     out.push_str("impl InputMediaVoiceNote {\n    pub const fn new(media: InputFile) -> Self {\n        Self { media, caption: None, parse_mode: None, caption_entities: None, duration: None }\n    }\n\n    pub fn caption(mut self, caption: impl Into<String>) -> Self {\n        self.caption = Some(caption.into());\n        self\n    }\n\n    pub const fn parse_mode(mut self, parse_mode: ParseMode) -> Self {\n        self.parse_mode = Some(parse_mode);\n        self\n    }\n\n    pub fn caption_entities(mut self, entities: impl IntoIterator<Item = MessageEntity>) -> Self {\n        self.caption_entities = Some(entities.into_iter().collect());\n        self\n    }\n\n    pub const fn duration(mut self, duration: u32) -> Self {\n        self.duration = Some(duration);\n        self\n    }\n}\n\n");
-    out.push_str("impl InputFileLike for InputMediaVoiceNote {\n    fn copy_into(&self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {\n        self.media.copy_into(only_attachments, into);\n    }\n\n    fn move_into(&mut self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {\n        self.media.move_into(only_attachments, into);\n    }\n}\n\n");
+    if current_types {
+        out.push_str(
+            r#"impl InputFileLike for InputMediaVoiceNote {
+    fn copy_into(&self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {
+        self.visit_file_refs(&mut |file| file.copy_into(only_attachments, into));
+    }
+
+    fn move_into(&mut self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {
+        self.visit_files_mut(&mut |file| file.move_into(only_attachments, into));
+    }
+
+    fn visit_file_refs<'a>(&'a self, visit: &mut dyn FnMut(&'a InputFile)) -> bool {
+        self.media.visit_file_refs(visit)
+    }
+
+    fn visit_files_mut(&mut self, visit: &mut dyn FnMut(&mut InputFile)) {
+        self.media.visit_files_mut(visit);
+    }
+}
+"#,
+        );
+    } else {
+        out.push_str("impl InputFileLike for InputMediaVoiceNote {\n    fn copy_into(&self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {\n        self.media.copy_into(only_attachments, into);\n    }\n\n    fn move_into(&mut self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {\n        self.media.move_into(only_attachments, into);\n    }\n}\n\n");
+    }
 
     // InputRichBlock tagged enum + InputFileLike
     let block_tagged = &profile.tagged_inputs[1];
@@ -1617,37 +1675,95 @@ pub fn generate_input_rich_file(
         "Map",
         "Thinking",
     ];
-    out.push_str("impl InputFileLike for InputRichBlock {\n");
-    for mode in ["copy_into", "move_into"] {
-        let sig = if mode == "copy_into" {
-            "    fn copy_into(&self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {\n        match self {\n"
-        } else {
-            "    fn move_into(&mut self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {\n        match self {\n"
-        };
-        out.push_str(sig);
+    if current_types {
+        out.push_str(
+            r#"// Keep the occurrence scan and attachment extraction on the same leaves.
+macro_rules! visit_rich_block {
+    ($value:expr, $method:ident, $visit:expr, $empty:expr) => {
+        match $value {
+"#,
+        );
         for (variant, field) in &delegate {
             if *variant == "Document" {
-                out.push_str("            Self::Buttons(_) => {}\n");
+                out.push_str(
+                    "            Self::Buttons(_) => $empty,
+",
+                );
             }
             out.push_str(&format!(
-                "            Self::{variant}(value) => value.{field}.{mode}(only_attachments, into),\n"
+                "            Self::{variant}(value) => value.{field}.$method($visit),
+"
             ));
         }
         for (i, variant) in empty_variants.iter().enumerate() {
-            let sep = if i == 0 { "" } else { " | " };
+            let sep = if i == 0 { "" } else { "| " };
             out.push_str(&format!("            {sep}Self::{variant}(_)"));
             if i + 1 == empty_variants.len() {
-                out.push_str(" => {}\n");
+                out.push_str(
+                    " => $empty,
+",
+                );
             } else {
                 out.push('\n');
             }
         }
-        out.push_str("        }\n    }\n");
-        if mode == "copy_into" {
-            out.push('\n');
-        }
+        out.push_str(
+            r#"        }
+    };
+}
+
+impl InputFileLike for InputRichBlock {
+    fn copy_into(&self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {
+        self.visit_file_refs(&mut |file| file.copy_into(only_attachments, into));
     }
-    out.push_str("}\n\n");
+
+    fn move_into(&mut self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {
+        self.visit_files_mut(&mut |file| file.move_into(only_attachments, into));
+    }
+
+    fn visit_file_refs<'a>(&'a self, visit: &mut dyn FnMut(&'a InputFile)) -> bool {
+        visit_rich_block!(self, visit_file_refs, visit, true)
+    }
+
+    fn visit_files_mut(&mut self, visit: &mut dyn FnMut(&mut InputFile)) {
+        visit_rich_block!(self, visit_files_mut, visit, ());
+    }
+}
+"#,
+        );
+    } else {
+        out.push_str("impl InputFileLike for InputRichBlock {\n");
+        for mode in ["copy_into", "move_into"] {
+            let sig = if mode == "copy_into" {
+                "    fn copy_into(&self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {\n        match self {\n"
+            } else {
+                "    fn move_into(&mut self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {\n        match self {\n"
+            };
+            out.push_str(sig);
+            for (variant, field) in &delegate {
+                if *variant == "Document" {
+                    out.push_str("            Self::Buttons(_) => {}\n");
+                }
+                out.push_str(&format!(
+                    "            Self::{variant}(value) => value.{field}.{mode}(only_attachments, into),\n"
+                ));
+            }
+            for (i, variant) in empty_variants.iter().enumerate() {
+                let sep = if i == 0 { "" } else { " | " };
+                out.push_str(&format!("            {sep}Self::{variant}(_)"));
+                if i + 1 == empty_variants.len() {
+                    out.push_str(" => {}\n");
+                } else {
+                    out.push('\n');
+                }
+            }
+            out.push_str("        }\n    }\n");
+            if mode == "copy_into" {
+                out.push('\n');
+            }
+        }
+        out.push_str("}\n\n");
+    }
 
     // identity helpers (fixed)
     out.push_str("fn rich_identity<T>(value: T) -> T {\n    value\n}\n\nfn rich_blocks_to_public(blocks: Vec<WireInputRichBlock>) -> Vec<InputRichBlock> {\n    blocks.into_iter().map(InputRichBlock::from).collect()\n}\n\nfn rich_list_items_to_public(\n    items: Vec<WireInputRichBlockListItem>,\n) -> Vec<InputRichBlockListItem> {\n    items.into_iter().map(InputRichBlockListItem::from).collect()\n}\n\n");
@@ -1662,7 +1778,30 @@ pub fn generate_input_rich_file(
         }
         emit_wire_struct_invocation(&mut out, w);
         if w.name == "InputRichBlockListItem" {
-            out.push_str("impl InputFileLike for InputRichBlockListItem {\n    fn copy_into(&self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {\n        self.blocks.copy_into(only_attachments, into);\n    }\n\n    fn move_into(&mut self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {\n        self.blocks.move_into(only_attachments, into);\n    }\n}\n\n");
+            if current_types {
+                out.push_str(
+                    r#"impl InputFileLike for InputRichBlockListItem {
+    fn copy_into(&self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {
+        self.visit_file_refs(&mut |file| file.copy_into(only_attachments, into));
+    }
+
+    fn move_into(&mut self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {
+        self.visit_files_mut(&mut |file| file.move_into(only_attachments, into));
+    }
+
+    fn visit_file_refs<'a>(&'a self, visit: &mut dyn FnMut(&'a InputFile)) -> bool {
+        self.blocks.visit_file_refs(visit)
+    }
+
+    fn visit_files_mut(&mut self, visit: &mut dyn FnMut(&mut InputFile)) {
+        self.blocks.visit_files_mut(visit);
+    }
+}
+"#,
+                );
+            } else {
+                out.push_str("impl InputFileLike for InputRichBlockListItem {\n    fn copy_into(&self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {\n        self.blocks.copy_into(only_attachments, into);\n    }\n\n    fn move_into(&mut self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {\n        self.blocks.move_into(only_attachments, into);\n    }\n}\n\n");
+            }
         }
         if w.name == "InputRichBlockButtons" {
             let bdocs = profile.impl_docs.get("InputRichBlockButtons");
@@ -1694,7 +1833,30 @@ pub fn generate_input_rich_file(
     }
     out.push_str("}\n\n");
     out.push_str("impl InputRichMessageContent {\n    /// Wraps a rich message as inline-query message content.\n    pub const fn new(rich_message: InputRichMessage) -> Self {\n        Self { rich_message }\n    }\n}\n\n");
-    out.push_str("impl InputFileLike for InputRichMessageContent {\n    fn copy_into(&self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {\n        self.rich_message.copy_into(only_attachments, into);\n    }\n\n    fn move_into(&mut self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {\n        self.rich_message.move_into(only_attachments, into);\n    }\n}\n\n");
+    if current_types {
+        out.push_str(
+            r#"impl InputFileLike for InputRichMessageContent {
+    fn copy_into(&self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {
+        self.visit_file_refs(&mut |file| file.copy_into(only_attachments, into));
+    }
+
+    fn move_into(&mut self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {
+        self.visit_files_mut(&mut |file| file.move_into(only_attachments, into));
+    }
+
+    fn visit_file_refs<'a>(&'a self, visit: &mut dyn FnMut(&'a InputFile)) -> bool {
+        self.rich_message.visit_file_refs(visit)
+    }
+
+    fn visit_files_mut(&mut self, visit: &mut dyn FnMut(&mut InputFile)) {
+        self.rich_message.visit_files_mut(visit);
+    }
+}
+"#,
+        );
+    } else {
+        out.push_str("impl InputFileLike for InputRichMessageContent {\n    fn copy_into(&self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {\n        self.rich_message.copy_into(only_attachments, into);\n    }\n\n    fn move_into(&mut self, only_attachments: bool, into: &mut dyn FnMut(InputFile)) {\n        self.rich_message.move_into(only_attachments, into);\n    }\n}\n\n");
+    }
 
     // ChatJoinRequestQueryResult
     doc_lines(&mut out, "", &profile.query_result_enum.doc);
