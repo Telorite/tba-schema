@@ -1768,7 +1768,11 @@ fn generate_input_media_file_revision(
 "#,
         );
         for type_name in &profile.file_like_order {
-            let fields = profile.types[type_name]
+            let entry = profile
+                .types
+                .get(type_name)
+                .ok_or_else(|| format!("file_like_order entry {type_name} has no profile entry"))?;
+            let fields = entry
                 .file_fields
                 .as_ref()
                 .ok_or_else(|| format!("{type_name}: InputFileLike without file_fields"))?;
