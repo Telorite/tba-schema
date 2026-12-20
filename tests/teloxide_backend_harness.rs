@@ -767,6 +767,43 @@ fn discriminator_literal_table_covers_pinned_ir() {
 }
 
 #[test]
+fn invoice_tip_profiles_keep_one_width_across_both_methods_and_fields() {
+    use tba_schema::teloxide_backend::{build_schema, parse_profile};
+
+    let (contract, _, _) = load_schema();
+    let mut profile_json: serde_json::Value =
+        serde_json::from_str(include_str!("fixtures/teloxide/schema_overrides.json")).unwrap();
+    let tip_fields = [
+        ("createInvoiceLink", "max_tip_amount", false),
+        ("createInvoiceLink", "suggested_tip_amounts", true),
+        ("sendInvoice", "max_tip_amount", false),
+        ("sendInvoice", "suggested_tip_amounts", true),
+    ];
+    let wide_mask = (1 << tip_fields.len()) - 1;
+    for mask in 0..=wide_mask {
+        for (i, (method, param, array)) in tip_fields.iter().enumerate() {
+            let width = if mask & (1 << i) == 0 { "u32" } else { "u64" };
+            profile_json["methods"][method]["param_ty"][param] = if *array {
+                serde_json::json!({"Option": {"ArrayOf": width}})
+            } else {
+                serde_json::json!({"Option": width})
+            };
+        }
+        let mut profile = parse_profile(&profile_json.to_string()).unwrap();
+        profile.strict_pins = true;
+        let result = build_schema(&contract, &profile);
+        if mask == 0 || mask == wide_mask {
+            assert!(result.is_ok(), "complete profile {mask:04b}: {result:?}");
+        } else {
+            assert!(
+                result.unwrap_err().contains("invoice tip width must agree"),
+                "mixed width test {mask:04b}"
+            );
+        }
+    }
+}
+
+#[test]
 fn param_ty_pins_bidirectional_vs_pinned_profile() {
     // Every param_ty/return_ty override in the pinned profile must
     // have a pin entry with the identical rendered Type, every pin

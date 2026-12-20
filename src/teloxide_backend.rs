@@ -6490,7 +6490,7 @@ pub const PARAM_TY_PINS: &[(&str, &str, &str)] = &[
         "business_connection_id",
         "Option<BusinessConnectionId>",
     ),
-    ("createInvoiceLink", "max_tip_amount", "Option<u64>"),
+    ("createInvoiceLink", "max_tip_amount", "Option<u32>"),
     ("createInvoiceLink", "photo_height", "Option<u32>"),
     ("createInvoiceLink", "photo_size", "Option<u32>"),
     ("createInvoiceLink", "photo_width", "Option<u32>"),
@@ -6502,7 +6502,7 @@ pub const PARAM_TY_PINS: &[(&str, &str, &str)] = &[
     (
         "createInvoiceLink",
         "suggested_tip_amounts",
-        "Option<Vec<u64>>",
+        "Option<Vec<u32>>",
     ),
     ("createNewStickerSet", "sticker_type", "Option<StickerType>"),
     ("createNewStickerSet", "user_id", "UserId"),
@@ -6915,13 +6915,13 @@ pub const PARAM_TY_PINS: &[(&str, &str, &str)] = &[
     ("sendGift", "user_id", "UserId"),
     ("sendInvoice", "chat_id", "Recipient"),
     ("sendInvoice", "direct_messages_topic_id", "Option<TopicId>"),
-    ("sendInvoice", "max_tip_amount", "Option<u64>"),
+    ("sendInvoice", "max_tip_amount", "Option<u32>"),
     ("sendInvoice", "message_effect_id", "Option<EffectId>"),
     ("sendInvoice", "message_thread_id", "Option<ThreadId>"),
     ("sendInvoice", "photo_height", "Option<u32>"),
     ("sendInvoice", "photo_size", "Option<u32>"),
     ("sendInvoice", "photo_width", "Option<u32>"),
-    ("sendInvoice", "suggested_tip_amounts", "Option<Vec<u64>>"),
+    ("sendInvoice", "suggested_tip_amounts", "Option<Vec<u32>>"),
     (
         "sendLivePhoto",
         "business_connection_id",
@@ -7430,6 +7430,19 @@ fn check_documented_numeric_rules(contract: &Contract) -> Result<(), String> {
     Ok(())
 }
 
+// The historical checkout uses narrow tips. The release opts into the wide
+// layout with all four explicit overrides; never accept a partially migrated pair.
+const WIDE_INVOICE_TIP_PINS: &[(&str, &str, &str)] = &[
+    ("createInvoiceLink", "max_tip_amount", "Option<u64>"),
+    (
+        "createInvoiceLink",
+        "suggested_tip_amounts",
+        "Option<Vec<u64>>",
+    ),
+    ("sendInvoice", "max_tip_amount", "Option<u64>"),
+    ("sendInvoice", "suggested_tip_amounts", "Option<Vec<u64>>"),
+];
+
 pub fn build_schema(
     contract: &Contract,
     profile: &TeloxideProfile,
@@ -7437,6 +7450,23 @@ pub fn build_schema(
     if profile.documented_numeric_domains {
         check_documented_numeric_rules(contract)?;
     }
+    let wide_tip_count = WIDE_INVOICE_TIP_PINS
+        .iter()
+        .filter(|(method, param, pin)| {
+            profile
+                .methods
+                .get(*method)
+                .and_then(|entry| entry.param_ty.get(*param))
+                .is_some_and(|ty| ty.to_string() == *pin)
+        })
+        .count();
+    let wide_invoice_tips = wide_tip_count == WIDE_INVOICE_TIP_PINS.len();
+    if wide_tip_count != 0 && !wide_invoice_tips {
+        return Err(
+            "build_schema: invoice tip width must agree across both methods and fields".into(),
+        );
+    }
+
     // Profile consistency: a sibling pointer must resolve to a
     // synthetic method, otherwise descriptions silently fall back.
     for (mname, ov) in &profile.methods {
@@ -7797,6 +7827,15 @@ pub fn build_schema(
                                 && pname == "score"
                             {
                                 "i32"
+                            } else if let Some((_, _, wide_pin)) = WIDE_INVOICE_TIP_PINS
+                                .iter()
+                                .find(|(method_name, param, _)| {
+                                    wide_invoice_tips
+                                        && *method_name == method.name
+                                        && *param == pname
+                                })
+                            {
+                                *wide_pin
                             } else {
                                 *pin
                             };
