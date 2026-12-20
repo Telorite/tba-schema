@@ -645,18 +645,7 @@ pub fn generate_teloxide_tree_with_type_layout(
         }
         // Project production tokens before inserting tests from current
         // checkout. The RON/IR DateTime and archived Rust stay unchanged.
-        for (path, contents) in &mut out {
-            if let Some(projected) = super::timestamp_binding::project(contents)
-                .map_err(|error| format!("{path}: {error}"))?
-            {
-                *contents = super::reformat_with_layout(
-                    projected,
-                    rustfmt,
-                    toml,
-                    !path.starts_with("types/"),
-                );
-            }
-        }
+        super::project_timestamp_bindings(&mut out, rustfmt, toml)?;
     }
 
     // Preservation: append upstream #[cfg(test)] items extracted

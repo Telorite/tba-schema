@@ -185,6 +185,29 @@ pub mod segment_model;
 pub mod sticker;
 pub mod sticker_set;
 mod timestamp_binding;
+
+/// Project emitted Rust method/type artifacts to the current Jiff binding.
+/// Historical profiles leave the artifact map untouched by not calling this.
+pub fn project_timestamp_bindings(
+    files: &mut BTreeMap<String, String>,
+    rustfmt: &str,
+    rustfmt_toml: &std::path::Path,
+) -> Result<(), String> {
+    for (path, contents) in files {
+        if let Some(projected) =
+            timestamp_binding::project(contents).map_err(|error| format!("{path}: {error}"))?
+        {
+            *contents = reformat_with_layout(
+                projected,
+                rustfmt,
+                rustfmt_toml,
+                !path.starts_with("types/"),
+            );
+        }
+    }
+    Ok(())
+}
+
 pub mod transaction;
 pub mod tree;
 pub mod types_check;
