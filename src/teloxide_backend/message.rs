@@ -601,13 +601,14 @@ pub fn generate_release_message_file(
     apply_release_clone_route_layout(generated)
 }
 
-// The release Message uses handwritten typed Clone and route selection.
+// The release Message uses handwritten typed Clone and route selection,
+// including the Rust projection for Telegram's typed invoice reply.
 // Keep these edits constrained to exact generated Message spans; the
 // structural profile, legacy modes and existing test-position verifier
 // remain unmodified.
 fn apply_release_clone_route_layout(mut generated: String) -> Result<String, String> {
     const LAYOUT: &str = include_str!("message_clone_route_release.json");
-    const LAYOUT_SHA256: &str = "ebdf576bb3b949f36581a7ca1e716c6044b6f64da530c0339b8d4b97f1b7f97e";
+    const LAYOUT_SHA256: &str = "5c78876142c335ce0deda33bb11ceb15ccd45fc0b13f1867f0a9ac54583e6437";
     #[derive(Deserialize)]
     #[serde(deny_unknown_fields)]
     struct Edit {
