@@ -46,5 +46,29 @@
   {
     "before": "            | MessageKind::GeneralForumTopicUnhidden(_) => Self::default(),\n            // Payment, giveaway and other service data.\n            MessageKind::Giveaway(_)\n            | MessageKind::GiveawayCreated(_)\n            | MessageKind::Invoice(_)\n            | MessageKind::SuccessfulPayment(_)\n            | MessageKind::RefundedPayment(_)\n            | MessageKind::TonWalletTransfer(_)\n            | MessageKind::PaidMessagesWaived(_)\n",
     "after": "            | MessageKind::GeneralForumTopicUnhidden(_) => Self::default(),\n            // Payment, giveaway and other service data.\n            MessageKind::Giveaway(_)\n            | MessageKind::GiveawayCreated(_)\n            | MessageKind::SuccessfulPayment(_)\n            | MessageKind::RefundedPayment(_)\n            | MessageKind::TonWalletTransfer(_)\n            | MessageKind::PaidMessagesWaived(_)\n"
+  },
+  {
+    "before": "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]\n#[cfg_attr(test, derive(schemars::JsonSchema))]\npub struct MessageDice {\n    /// Message is a dice with random value from 1 to 6.\n    pub dice: Dice,\n}\n\n#[serde_with::skip_serializing_none]\n",
+    "after": "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]\n#[cfg_attr(test, derive(schemars::JsonSchema))]\npub struct MessageDice {\n    /// Message is a dice with a random value.\n    pub dice: Dice,\n\n    /// The original message for a dice sent as a reply in the same chat and\n    /// thread.\n    pub reply_to_message: Option<Box<Message>>,\n}\n\n#[serde_with::skip_serializing_none]\n"
+  },
+  {
+    "before": "            match &self.kind {\n                Common(common) => common.reply_to_message.as_deref(),\n                Invoice(invoice) => invoice.reply_to_message.as_deref(),\n                Unknown(content) => content.metadata.reply_to_message.as_deref(),\n                _ => None,\n            }\n",
+    "after": "            match &self.kind {\n                Common(common) => common.reply_to_message.as_deref(),\n                Invoice(invoice) => invoice.reply_to_message.as_deref(),\n                Dice(dice) => dice.reply_to_message.as_deref(),\n                Unknown(content) => content.metadata.reply_to_message.as_deref(),\n                _ => None,\n            }\n"
+  },
+  {
+    "before": "            match self.kind {\n                Common(mut common) => common.reply_to_message.take().map(|reply| *reply),\n                Invoice(invoice) => invoice.reply_to_message.map(|reply| *reply),\n                Unknown(mut content) => {\n                    content.metadata.reply_to_message.take().map(|reply| *reply)\n                }\n",
+    "after": "            match self.kind {\n                Common(mut common) => common.reply_to_message.take().map(|reply| *reply),\n                Invoice(invoice) => invoice.reply_to_message.map(|reply| *reply),\n                Dice(dice) => dice.reply_to_message.map(|reply| *reply),\n                Unknown(mut content) => {\n                    content.metadata.reply_to_message.take().map(|reply| *reply)\n                }\n"
+  },
+  {
+    "before": "        #[must_use]\n        pub fn dice(&self) -> Option<&types::Dice> {\n            match &self.kind {\n                Dice(MessageDice { dice }) => Some(dice),\n                _ => None,\n            }\n        }\n",
+    "after": "        #[must_use]\n        pub fn dice(&self) -> Option<&types::Dice> {\n            match &self.kind {\n                Dice(MessageDice { dice, .. }) => Some(dice),\n                _ => None,\n            }\n        }\n"
+  },
+  {
+    "before": "            MessageKind::Invoice(message) => {\n                Self { reply: message.reply_to_message.as_deref(), ..Self::default() }\n            }\n            MessageKind::NewChatMembers(message) => {\n                Self { other_users: &message.new_chat_members, ..Self::default() }\n            }\n",
+    "after": "            MessageKind::Invoice(message) => {\n                Self { reply: message.reply_to_message.as_deref(), ..Self::default() }\n            }\n            MessageKind::Dice(message) => {\n                Self { reply: message.reply_to_message.as_deref(), ..Self::default() }\n            }\n            MessageKind::NewChatMembers(message) => {\n                Self { other_users: &message.new_chat_members, ..Self::default() }\n            }\n"
+  },
+  {
+    "before": "            | MessageKind::UsersShared(_)\n            | MessageKind::ConnectedWebsite(_)\n            | MessageKind::PassportData(_)\n            | MessageKind::Dice(_)\n            | MessageKind::VideoChatScheduled(_)\n            | MessageKind::VideoChatStarted(_)\n            | MessageKind::VideoChatEnded(_)\n",
+    "after": "            | MessageKind::UsersShared(_)\n            | MessageKind::ConnectedWebsite(_)\n            | MessageKind::PassportData(_)\n            | MessageKind::VideoChatScheduled(_)\n            | MessageKind::VideoChatStarted(_)\n            | MessageKind::VideoChatEnded(_)\n"
   }
 ]
