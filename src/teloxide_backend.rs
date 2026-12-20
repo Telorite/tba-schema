@@ -184,6 +184,7 @@ pub mod rich;
 pub mod segment_model;
 pub mod sticker;
 pub mod sticker_set;
+mod timestamp_binding;
 pub mod transaction;
 pub mod tree;
 pub mod types_check;
@@ -402,6 +403,10 @@ pub struct TeloxideProfile {
     /// rather than declaring them universal. Archived profiles stay exact.
     #[serde(default)]
     pub scoped_bool_defaults: bool,
+    /// Current Rust API binding for integer Unix timestamps. Archive profiles
+    /// retain the old binding and the neutral contract is unchanged.
+    #[serde(default)]
+    pub jiff_timestamps: bool,
     // `_provenance` is documentation only. `patch_ty` is *not*
     // applied from the profile (applying both tables would
     // double-apply and panic on the from-type assertion); instead

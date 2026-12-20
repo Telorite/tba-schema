@@ -639,6 +639,26 @@ pub fn generate_teloxide_tree_with_type_layout(
         add(&format!("types/{}", entry.file), contents);
     }
 
+    if inputs.profile.jiff_timestamps {
+        if !current_types {
+            return Err("the Jiff timestamp binding requires the current Rust layout".into());
+        }
+        // Project production tokens before inserting tests from current
+        // checkout. The RON/IR DateTime and archived Rust stay unchanged.
+        for (path, contents) in &mut out {
+            if let Some(projected) = super::timestamp_binding::project(contents)
+                .map_err(|error| format!("{path}: {error}"))?
+            {
+                *contents = super::reformat_with_layout(
+                    projected,
+                    rustfmt,
+                    toml,
+                    !path.starts_with("types/"),
+                );
+            }
+        }
+    }
+
     // Preservation: append upstream #[cfg(test)] items extracted
     // from the existing checkout to generated type files, then
     // reformat the whole file. Empty existing map = production-only.
